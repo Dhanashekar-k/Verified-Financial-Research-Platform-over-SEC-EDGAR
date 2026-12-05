@@ -7,7 +7,15 @@ from typing import Any
 
 import pytest
 
-from app.engine.answer import Answer, ChunkProvenance, Claim, ExprProvenance, Refusal
+from app.engine.answer import (
+    Answer,
+    CalcInput,
+    CalcProvenance,
+    ChunkProvenance,
+    Claim,
+    ExprProvenance,
+    Refusal,
+)
 from app.engine.engine import Diagnostics
 from eval.schemas import UnanswerableRow
 from eval.systems import record_retrieval, record_route
@@ -78,6 +86,31 @@ def test_capture_records_a_failure_without_stopping() -> None:
 def test_cited_ids_come_from_claims() -> None:
     row = TraceRow(id="x", set="numeric", question="q", answer=ANSWER)
     assert cited_ids([row]) == ({7}, {"a#1#0001"})
+
+
+def test_cited_ids_include_the_inputs_of_a_calc_claim() -> None:
+    """A calc cites a fact (fact_id) and a passage (chunk_id + quote) as inputs. Before this was
+    pinned the capture saved neither, so the verifier could not re-run any calc claim from the
+    trace and reported a correct one as "chunk ... is not one of the passages provided"."""
+    calc = Claim(
+        id="c1",
+        kind="numeric_derived",
+        text="{c1}",
+        unit="ratio",
+        provenance=CalcProvenance(
+            type="calc",
+            expr="x1 / x2",
+            inputs=[
+                CalcInput(ref="x1", fact_id=11),
+                CalcInput(
+                    ref="x2", chunk_id="p#62#0000", quote="Total | 5", number="5", scale="millions"
+                ),
+            ],
+        ),
+    )
+    row = TraceRow(id="x", set="financebench", question="q", answer=Answer(
+        answer_markdown="{c1}", claims=[calc]))  # fmt: skip
+    assert cited_ids([row]) == ({11}, {"p#62#0000"})
 
 
 def source_for(rows: list[TraceRow]) -> dict[str, Any]:

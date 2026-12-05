@@ -25,7 +25,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from app.engine.answer import Answer, ChunkProvenance, ExprProvenance
+from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.engine.plan.schema import NotFound, NumericResult, QueryPlan
 from app.llm.client import LLMClient
 from app.llm.types import LLMMode
@@ -201,6 +201,12 @@ def cited_ids(rows: Sequence[TraceRow]) -> tuple[set[int], set[str]]:
                 facts.update(p.fact_ids)
             elif isinstance(p, ChunkProvenance):
                 chunks.add(p.chunk_id)
+            elif isinstance(p, CalcProvenance):  # a calc cites facts and passages as inputs
+                for item in p.inputs:
+                    if item.fact_id is not None:
+                        facts.add(item.fact_id)
+                    if item.chunk_id is not None:
+                        chunks.add(item.chunk_id)
     return facts, chunks
 
 

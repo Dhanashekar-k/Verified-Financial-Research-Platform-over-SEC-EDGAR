@@ -1,11 +1,11 @@
 {
   "kind": "verifier_injected_dev",
   "status": "DRAFT: mechanical rows, not hand-written, not gold; mutations of known shapes by the author of the checks, so an upper bound on unseen errors; controls are all dev bases, kept or not, and a dropped control is a false flag; the 20-row hand check is pending (adversarial_review.md)",
-  "git_sha": "38d847c",
+  "git_sha": "13a3f23",
   "rows_file": "eval/sets/drafts/adversarial_claims.jsonl",
   "rows_sha256": "3facbdef671726e32d93a24a2c18e713aa0379c8050a09eb29695da8a6c0eed3",
   "trace_file": "eval/results/verifier/gate0_dev_trace.json",
-  "trace_sha256": "bcd7546fe3ded1b32da611f40faa77c992726aeaa85326c770ddd0fd1dc9099e",
+  "trace_sha256": "abfbc95e913553c94888d65d0ab42689c07472b4b4f2861bb322c9f80b84a0ec",
   "seed": 13,
   "llm_calls": 0,
   "per_error_type": {
@@ -395,20 +395,17 @@
   },
   "controls": {
     "n": 60,
-    "false_flagged": 3,
-    "false_flag_rate": 0.05,
+    "false_flagged": 0,
+    "false_flag_rate": 0.0,
     "ci95_wilson": [
-      0.01714950216439568,
-      0.1370051647634852
+      0.0,
+      0.06017185214208986
     ],
-    "false_flagged_by": {
-      "provenance_exec": 2,
-      "metadata_match": 1
-    },
+    "false_flagged_by": {},
     "by_kind": {
       "unchanged_calc": {
         "n": 8,
-        "false_flagged": 1
+        "false_flagged": 0
       },
       "unchanged_chunk": {
         "n": 22,
@@ -416,7 +413,7 @@
       },
       "unchanged_expr": {
         "n": 30,
-        "false_flagged": 2
+        "false_flagged": 0
       }
     }
   },
@@ -3137,9 +3134,9 @@
       "scope": "original",
       "variant": "unchanged_expr",
       "base": "fb-03718/c1",
-      "outcome": "dropped",
-      "failed_check": "provenance_exec",
-      "reason": "the expression cannot be evaluated over the cited facts"
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0273",
@@ -3267,9 +3264,9 @@
       "scope": "original",
       "variant": "unchanged_expr",
       "base": "fb-00711/c1",
-      "outcome": "dropped",
-      "failed_check": "metadata_match",
-      "reason": "the cited facts are not of the periods the result is for"
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0286",
@@ -3327,9 +3324,9 @@
       "scope": "original",
       "variant": "unchanged_calc",
       "base": "fb-00517/c3",
-      "outcome": "dropped",
-      "failed_check": "provenance_exec",
-      "reason": "the calculation cannot be re-run: x1: chunk fb:BOEING_2022_10K#p62#0000 is not one of the passages provided"
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0292",
