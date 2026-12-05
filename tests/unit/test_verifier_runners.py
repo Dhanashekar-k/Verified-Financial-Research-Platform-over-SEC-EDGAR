@@ -41,7 +41,8 @@ LABELS = {(v["question_id"], v["claim_id"]): v["label"] for v in GATE0["verdicts
 
 @pytest.fixture(scope="module")
 def trace() -> Any:
-    return load_trace()
+    # frozen Gate 0 trace: GATE0 verdicts and the recorded-run checks below belong to that run
+    return load_trace(Path("tests/fixtures/verifier/gate0_dev_trace_frozen.json"))
 
 
 @pytest.fixture(scope="module")

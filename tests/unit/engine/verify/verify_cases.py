@@ -571,7 +571,9 @@ def text_case(
 
 @lru_cache(maxsize=1)
 def dev_trace() -> Trace:
-    return load_trace(ROOT / "eval/results/verifier/gate0_dev_trace.json")
+    # frozen: the run these cases were written against (Gate 0, 2026-11-26). The live trace under
+    # eval/results/verifier/ is refreshed from each new engine run (Sprint B) and has other claims.
+    return load_trace(ROOT / "tests/fixtures/verifier/gate0_dev_trace_frozen.json")
 
 
 @lru_cache(maxsize=1)
