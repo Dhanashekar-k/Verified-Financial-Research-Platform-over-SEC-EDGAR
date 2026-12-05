@@ -1,0 +1,51 @@
+id,set,outcome,route,category,subcause,catalog_addressable,gold_in_answer_text,note
+fb-00216,financebench,refused,narrative,retrieval,gold page not in top 8 (balance sheet),yes,no,quick ratio is not a catalog metric; 3 of 8 chunks from the gold PDF and 5 from the EDGAR twin
+fb-00283,financebench,refused,narrative,retrieval,gold page not in top 8 (10-Q PDF),no,no,0 of 8 chunks from the gold document
+fb-00288,financebench,refused,numeric,gold,question names no company,no,no,clarification is the right behaviour in an open-corpus setting; the baseline refused for the same reason
+fb-00438,financebench,refused,hybrid,front_end,plan has FY2022 only but the question asks for a trend,no,no,one margin computed; the prior year was never requested
+fb-00494,financebench,refused,narrative,retrieval,year filter wrong (FY2023 named; answer is in the FY2022 10-K),no,no,0 of 8 chunks from the gold document; baseline hit it with no filter
+fb-00499,financebench,refused,narrative,retrieval,gold page not in top 8 (statements),yes,no,capex/revenue and fixed-asset ratios; inputs are XBRL line items
+fb-00517,financebench,refused,narrative,composition,calculation needed (share of revenue),no,no,gold page retrieved; inputs quoted; refused for lack of a computed share
+fb-00603,financebench,refused,narrative,retrieval,gold page not in top 8 (earnings release PDF),no,no,0 of 8 chunks from the gold document
+fb-00605,financebench,refused,narrative,retrieval,gold page not in top 8 (earnings release PDF),no,no,would also need a calculation
+fb-00651,financebench,refused,narrative,retrieval,year filter wrong (FY2023 named; answer is in the 2022Q4 release),no,no,0 of 8 chunks from the gold document
+fb-00669,financebench,refused,hybrid,retrieval,gold page not in top 8 (MD&A drivers),no,no,gross margin computed for one year; drivers not retrieved
+fb-00685,financebench,refused,hybrid,front_end,unnecessary period clarification,no,no,a default (the years in the latest 10-K) exists
+fb-00711,financebench,refused,narrative,retrieval,gold page not in top 8 (balance sheet),yes,no,inventory turnover; inputs are XBRL line items
+fb-00723,financebench,refused,hybrid,composition,refused where the question invites 'state that and explain',no,no,operating_margin missing_input; gold says the metric does not apply
+fb-00724,financebench,refused,narrative,retrieval,gold page not in top 8 (10-Q table),no,no,
+fb-00735,financebench,refused,narrative,retrieval,gold page not in top 8 (legal proceedings),no,no,
+fb-00941,financebench,refused,narrative,retrieval,gold page not in top 8 (10-Q cover page),no,no,
+fb-01319,financebench,refused,narrative,retrieval,gold page not in top 8 (income statement),no,no,the baseline's correct '0' was given without the gold page (recall 0)
+fb-01328,financebench,wrong,narrative,gold,gold answer disputable,no,no,question asks for the income-statement line or 0; gold gives the Note 3 total of $411M; engine said 0 and cited 411
+fb-01346,financebench,refused,narrative,composition,refused with both inputs stated,no,yes,answer text gives 20.5% and 22.9%; gold is 20% to 23%
+fb-01858,financebench,refused,numeric,front_end,unnecessary clarification (which years),no,no,
+fb-01912,financebench,refused,narrative,retrieval,gold page not in top 8 (earnings release PDF),no,no,
+fb-01930,financebench,refused,narrative,retrieval,gold page not in top 8 (earnings release PDF),no,no,
+fb-01936,financebench,refused,narrative,retrieval,gold page not in top 8 (10-Q PDF),no,no,0 of 8 chunks from the gold document
+fb-02119,financebench,refused,out_of_scope,front_end,wrong intent,no,no,a book-value-per-share question read as out of scope
+fb-02419,financebench,refused,narrative,gold,gold answer disputable,no,no,gold says Pfizer 'is spinning off Upjohn' as of Q2 2023; the cited passage and the engine say it was completed in 2020
+fb-02608,financebench,refused,numeric,front_end,compiler abstained (facts before the loaded FSDS quarters); no text fallback,no,no,FY2015-FY2017; the FinanceBench PDF is embedded but was never searched
+fb-03282,financebench,refused,narrative,composition,unit conversion needed,no,yes,answer text gives 5466312 thousand; gold is $5466 million
+fb-03473,financebench,refused,numeric,front_end,compiler rejects a ratio of two catalog metrics; no text fallback,yes,no,ROA with average assets; FY2016 inputs also predate the loaded quarters
+fb-03718,financebench,refused,numeric,composition,calculation needed (CAGR),yes,no,growth result returned (0.9% cumulative); CAGR is not an operation
+fb-04171,financebench,refused,narrative,composition,unit conversion needed,no,yes,answer text gives $302578 thousand; gold is $303 million
+fb-04302,financebench,refused,numeric,front_end,compiler rejects a ratio of two catalog metrics; no text fallback,yes,no,FY2016-FY2018 inputs predate the loaded quarters
+fb-04412,financebench,refused,numeric,front_end,compiler rejects a ratio of two catalog metrics; no text fallback,yes,no,asset turnover with average assets
+fb-04417,financebench,refused,narrative,retrieval,gold page not in top 8 (balance sheet),yes,no,also a fiscal-year label mismatch: the engine's FY2019 is the year ended Feb 2020
+fb-04784,financebench,refused,numeric,front_end,compiler abstained (revenue conflicting_candidates); no text fallback,no,no,the Path B revenue resolver
+fb-04980,financebench,refused,numeric,front_end,compiler abstained (capex no_fact); no text fallback,no,no,tag chain misses PepsiCo's capex tag
+fb-06272,financebench,refused,numeric,front_end,compiler rejects a ratio of two catalog metrics; no text fallback,yes,no,dividend payout = dividends_paid / net_income
+fb-07507,financebench,refused,numeric,front_end,compiler abstained (facts before the loaded FSDS quarters); no text fallback,no,no,FY2015-FY2016
+fb-10420,financebench,refused,numeric,front_end,compiler rejects a ratio of two catalog metrics; no text fallback,yes,no,ROA with average assets
+nar-002,narrative,refused,narrative,retrieval,gold chunk not in top 8,no,no,coverage 0
+nar-019,narrative,refused,narrative,retrieval,gold chunk not in top 8,no,no,coverage 0
+nar-021,narrative,refused,narrative,retrieval,gold chunk not in top 5,no,no,also needs a share-of-revenue calculation
+nar-033,narrative,refused,narrative,retrieval,gold chunk not in top 8,no,no,coverage 0
+nar-036,narrative,refused,narrative,composition,refused with the gold chunk retrieved,no,no,asked for segment trends; passage had no segment figures
+nar-046,narrative,refused,narrative,retrieval,gold chunk not in top 8,no,no,coverage 0
+nar-026,narrative,partial,narrative,unattributed,coverage 0.75 (per-point verdicts not stored),no,no,composition or judging; NOT MEASURED
+nar-029,narrative,partial,narrative,unattributed,coverage 0.75 (per-point verdicts not stored),no,no,composition or judging; NOT MEASURED
+nar-032,narrative,partial,narrative,unattributed,coverage 0.75 (per-point verdicts not stored),no,no,composition or judging; NOT MEASURED
+nar-040,narrative,partial,narrative,unattributed,coverage 0.75 (per-point verdicts not stored),no,no,composition or judging; NOT MEASURED
+nar-043,narrative,partial,narrative,unattributed,coverage 0.5 (per-point verdicts not stored),no,no,composition or judging; NOT MEASURED
