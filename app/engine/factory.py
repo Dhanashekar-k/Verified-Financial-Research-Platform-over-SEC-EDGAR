@@ -124,24 +124,30 @@ def reset_verification(token: contextvars.Token[dict[str, Any] | None]) -> None:
     _VERIFICATION.reset(token)
 
 
-_ROUTE: contextvars.ContextVar[dict[str, str] | None] = contextvars.ContextVar(
+_ROUTE: contextvars.ContextVar[dict[str, Any] | None] = contextvars.ContextVar(
     "eval_route", default=None
 )
 
 
-def record_route(route: str) -> None:
-    """Called by a system with the route it took (numeric | narrative | hybrid | dense ...)."""
+def record_route(route: str, source: str | None = None, confidence: float | None = None) -> None:
+    """Called by a system with the route it took (numeric | narrative | hybrid | dense ...) and,
+    when a learned router ran (ADR-074), who decided it (``classifier`` | ``planner``) and the
+    classifier's calibrated top probability. A later call keeps what an earlier one set for
+    ``source`` and ``confidence`` unless it passes them."""
     sink = _ROUTE.get()
     if sink is not None:
         sink["route"] = route
+        if source is not None:
+            sink["route_source"] = source
+            sink["route_conf"] = confidence
 
 
-def route_sink_set() -> tuple[dict[str, str], contextvars.Token[dict[str, str] | None]]:
-    sink: dict[str, str] = {}
+def route_sink_set() -> tuple[dict[str, Any], contextvars.Token[dict[str, Any] | None]]:
+    sink: dict[str, Any] = {}
     return sink, _ROUTE.set(sink)
 
 
-def reset_route(token: contextvars.Token[dict[str, str] | None]) -> None:
+def reset_route(token: contextvars.Token[dict[str, Any] | None]) -> None:
     _ROUTE.reset(token)
 
 

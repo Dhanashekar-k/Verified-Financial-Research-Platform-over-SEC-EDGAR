@@ -34,6 +34,7 @@ from pydantic import BaseModel
 from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.engine.longctx import NotApplicable
 from app.engine.previous import PreviousTurn
+from app.engine.router.cascade import parse_router_spec
 from app.llm.client import BatchGaveUp, BatchPending, LLMClient, LLMResponseError
 from app.llm.types import LLMMode, Usage
 from eval import metrics
@@ -145,6 +146,8 @@ class Outcome:
     judge_usage: list[Usage] = field(default_factory=list)
     scores: dict[str, Any] = field(default_factory=dict)
     route: str = "n/a"
+    route_source: str | None = None  # "classifier" | "planner" when a learned router ran
+    route_conf: float | None = None
     # fact ids the system's compiler returned for this answer; checked, never written out
     compiled_facts: set[int] = field(default_factory=set)
     verification: dict[str, Any] = field(default_factory=dict)  # empty: the verifier didn't run
@@ -666,6 +669,8 @@ def run_questions(
                     reset_compiled_facts(compiled_token)
                     reset_verification(verified_token)
                     o.route = route_sink.get("route", "n/a")
+                    o.route_source = route_sink.get("route_source")
+                    o.route_conf = route_sink.get("route_conf")
                     reset_route(route_token)
                 if qid in pending:
                     continue  # errored answers still go to score(), which marks them
@@ -736,6 +741,9 @@ def build_results(
         }
         if o.verification:
             extra["verification"] = o.verification
+        if o.route_source is not None:  # a learned router ran (ADR-074)
+            extra["route_source"] = o.route_source
+            extra["route_conf"] = o.route_conf
         if isinstance(o.row, FinanceBenchRow):
             extra["gold_answer"] = o.row.gold_answer
         if ans is not None:
@@ -865,6 +873,19 @@ def main(argv: list[str] | None = None) -> int:
         help="chunks to the writer: 24 (ADR-053), except 8 for the recorded `baseline` system",
     )
     ap.add_argument(
+        "--router",
+        default="planner",
+        help="engine only (ADR-074): 'planner' (default, the planner decides the route) or "
+        "'onnx+llm@<tau>' (the classifier decides when its calibrated top probability is at least "
+        "tau, else the planner)",
+    )
+    ap.add_argument(
+        "--router-dir",
+        type=Path,
+        default=Path("artifacts/router/latest"),
+        help="the trained router's artifacts (model.onnx, labels.json, calibration.json)",
+    )
+    ap.add_argument(
         "--verifier",
         default="off",
         choices=["on", "off"],
@@ -914,6 +935,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.request_timeout is not None and args.request_timeout <= 0:
         ap.error("--request-timeout must be positive")
 
+    try:
+        parse_router_spec(args.router)
+    except ValueError as err:
+        ap.error(str(err))
+    if args.router != "planner" and not args.system.startswith("engine"):
+        ap.error("--router applies to the engine systems only")
     if args.verifier == "on":
         if not args.system.startswith("engine"):
             ap.error("--verifier on applies to the engine systems only")
@@ -980,6 +1007,7 @@ def main(argv: list[str] | None = None) -> int:
         ef_search=args.ef_search,
         top_k=args.top_k,
         verifier=args.verifier if args.system.startswith("engine") else None,
+        router=args.router if args.system.startswith("engine") else None,
         judge=None if args.no_judge else client.resolve("judge"),
         judge_rubrics=_rubric_versions(),
         batches=batch_info["batches"],
@@ -1041,8 +1069,13 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def extra_from_args(args: argparse.Namespace) -> dict[str, Any]:
-    """Per-run switches a system reads from ``cfg.extra``: today only the old year filter."""
-    return {"year_mode": "hard"} if args.year_filter else {}
+    """Per-run switches a system reads from ``cfg.extra``: the old year filter and the router."""
+    extra: dict[str, Any] = {"year_mode": "hard"} if args.year_filter else {}
+    router = getattr(args, "router", "planner")
+    if router != "planner":
+        extra["router"] = router
+        extra["router_dir"] = str(args.router_dir)
+    return extra
 
 
 def _rubric_versions() -> dict[str, str]:

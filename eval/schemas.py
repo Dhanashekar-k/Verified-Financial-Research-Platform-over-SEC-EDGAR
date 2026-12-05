@@ -513,6 +513,7 @@ class RunConfig(BaseModel):
     sample_seed: int | None = None
     request_timeout_s: float | None = None  # raised from the 120 s default for long prompts
     verifier: str | None = None  # engine runs from M6: "on" | "off"
+    router: str | None = None  # engine runs from M7: "planner" | "onnx+llm@<tau>" (ADR-074)
 
 
 class ResultsFile(BaseModel):

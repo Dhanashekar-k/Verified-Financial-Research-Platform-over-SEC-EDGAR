@@ -58,6 +58,8 @@ from app.engine.plan.schema import (
 from app.engine.previous import PreviousTurn
 from app.engine.retrieval.query import RetrievalConfig, RetrievalResult, retrieve
 from app.engine.retrieval.rerank import CrossEncoderReranker, Reranker
+from app.engine.router.cascade import Cascade, Route, parse_router_spec
+from app.engine.router.rules import rule_plan
 from app.engine.telemetry import record_usage, stage
 from app.engine.verify.evidence import load_evidence
 from app.engine.verify.models import (
@@ -71,6 +73,10 @@ from app.engine.verify.pipeline import DEFAULT_VERIFIER, Verifier, verify_answer
 VERSION = "0.7.0"
 MIN_COMPANIES_FOR_A_FISCAL_YEAR = 100
 TRACKED_CIKS_PATH = Path("data/targets/tracked_ciks.csv")
+# The writer for a question the learned router sent down the numeric route (M07 section 1): the
+# answer is a number the compiler already computed, so the cheaper model writes it.
+NUMERIC_ROUTE_COMPOSER = "claude-haiku-5-5"
+
 OUT_OF_SCOPE_REASON = (
     "This question is outside what SEC filings can answer (a forecast, a price or a topic that is "
     "not about a listed company's reported results)."
@@ -116,6 +122,8 @@ class Diagnostics:
     violations: list[Violation] = field(default_factory=list)
     verification: VerificationReport | None = None  # set only when the verifier ran
     composed: bool = False
+    route: Route | None = None  # set only when a learned router ran (ADR-074)
+    rule_planned: bool = False  # a narrative route planned by rules, with no planner call
     timings_ms: dict[str, float] = field(default_factory=dict)
 
 
@@ -235,11 +243,14 @@ class EngineSystem:
         verifier: Verifier = DEFAULT_VERIFIER,
         use_sql: bool = True,
         use_calc: bool = True,
+        router: Cascade | None = None,
     ) -> None:
         # The ablation arms of ADR-053: ``use_sql`` False sends numeric plans to the text path
         # (the calculator still works); ``use_calc`` False removes calc claims.
         self.use_sql = use_sql
         self.use_calc = use_calc
+        self._router = router  # a cascade given here wins over ``cfg.extra['router']``
+        self._router_built: tuple[str, Cascade] | None = None
         self._index = index
         self._embedder = embedder
         self._reranker = reranker
@@ -310,6 +321,47 @@ class EngineSystem:
         conversation state; the caller keeps ``plan_for(question)`` and passes it back."""
         return asyncio.run(self.aanswer(question, cfg, previous))
 
+    def _cascade_for(self, cfg: Any) -> Cascade | None:
+        """The router this call uses: the one given to the constructor, else the one named by
+        ``cfg.extra['router']`` (``onnx+llm@<tau>``), loaded once from ``router_dir``."""
+        if self._router is not None:
+            return self._router
+        extra = getattr(cfg, "extra", None) or {}
+        spec = str(extra.get("router") or "planner")
+        tau = parse_router_spec(spec)
+        if tau is None:
+            return None
+        if self._router_built is None or self._router_built[0] != spec:
+            from app.engine.router.classifier import DEFAULT_ARTIFACTS, OnnxClassifier
+
+            directory = Path(extra.get("router_dir") or DEFAULT_ARTIFACTS)
+            self._router_built = (spec, Cascade(OnnxClassifier.load(directory), tau))
+        return self._router_built[1]
+
+    def _route(
+        self, question: str, cfg: Any, previous: PreviousTurn | None, diag: Diagnostics
+    ) -> Route | None:
+        """The learned router's decision (a span with no model call), or None: no router is
+        configured, or the question is a follow-up (an elliptical turn means nothing alone)."""
+        cascade = self._cascade_for(cfg)
+        if cascade is None or previous is not None:
+            return None
+        with stage("route") as span:
+            t0 = time.perf_counter()
+            vector = self._get_embedder().embed_queries([question])[0]
+            route = cascade.route(vector, question)
+            span.set_attribute("model", "router-onnx")
+            span.set_attribute("input_tokens", 0)
+            span.set_attribute("output_tokens", 0)
+            span.set_attribute("cost_usd", 0.0)
+            span.set_attribute("route", route.label or route.top)
+            span.set_attribute("route_source", route.source)
+            span.set_attribute("route_conf", route.confidence)
+            span.set_attribute("tau", cascade.tau)
+            diag.timings_ms["route"] = (time.perf_counter() - t0) * 1000
+        diag.route = route
+        return route
+
     def plan_for(self, question: str) -> QueryPlan | None:
         """The plan built for ``question`` here: what a follow-up's ``previous`` carries."""
         diag = self.diagnostics.get(question)
@@ -329,16 +381,38 @@ class EngineSystem:
         self.diagnostics[question] = diag
         t_all = time.perf_counter()
 
-        with stage("plan") as span:
-            if self._system is None:
-                self._system = build_system_prompt()
-            t0 = time.perf_counter()
-            plan, usage = plan_question(question, cfg.llm, system=self._system, previous=previous)
-            record_usage(span, usage)
-            plan = attach_ciks(plan, self._company_index(cfg.dsn))
-            diag.timings_ms["plan"] = (time.perf_counter() - t0) * 1000
+        route = self._route(question, cfg, previous, diag)
+        plan: QueryPlan | None = None
+        if route is not None and route.source == "classifier":
+            if route.label == "out_of_scope":  # no model call at all
+                record_route("out_of_scope", "classifier", route.confidence)
+                diag.timings_ms["total"] = (time.perf_counter() - t_all) * 1000
+                return refusal_answer(OUT_OF_SCOPE_REASON)
+            if route.label == "narrative":  # companies and years by rules; else the planner plans
+                plan = rule_plan(question, self._company_index(cfg.dsn))
+                diag.rule_planned = plan is not None
+        if plan is None:
+            with stage("plan") as span:
+                if self._system is None:
+                    self._system = build_system_prompt()
+                t0 = time.perf_counter()
+                plan, usage = plan_question(
+                    question, cfg.llm, system=self._system, previous=previous
+                )
+                record_usage(span, usage)
+                plan = attach_ciks(plan, self._company_index(cfg.dsn))
+                diag.timings_ms["plan"] = (time.perf_counter() - t0) * 1000
         diag.plan = plan
-        record_route(plan.intent)
+        if route is None:
+            record_route(plan.intent)
+        elif route.source == "classifier":
+            record_route(route.label or plan.intent, "classifier", route.confidence)
+        else:
+            record_route(plan.intent, "planner", route.confidence)
+        # numeric route: the compiler's numbers are the answer; no passages unless it abstains
+        numeric_route = (
+            route is not None and route.source == "classifier" and route.label == "numeric"
+        )
 
         names = {cik: r.name for cik, r in self._company_index(cfg.dsn).records.items()}
         if plan.intent == "out_of_scope":
@@ -355,6 +429,8 @@ class EngineSystem:
         want_numbers = asks_numbers and bool(plan.metrics) and self.use_sql
         diag.text_only_fallback = asks_numbers and not want_numbers
         want_text = plan.intent in ("narrative", "hybrid") or diag.text_only_fallback
+        if numeric_route and want_numbers:
+            want_text = False
 
         decision = self._resolve_periods(question, plan, cfg.dsn, want_numbers=want_numbers)
         if decision.clarification:
@@ -451,7 +527,7 @@ class EngineSystem:
                 assumed_period=diag.assumed_period,
                 unsupported=diag.unsupported,
                 text_only=bool(chunks) and not diag.results and asks_numbers,
-                role=cfg.composer,
+                role=NUMERIC_ROUTE_COMPOSER if numeric_route and diag.results else cfg.composer,
                 calc=self.use_calc,
             )
             record_usage(span, usage)
