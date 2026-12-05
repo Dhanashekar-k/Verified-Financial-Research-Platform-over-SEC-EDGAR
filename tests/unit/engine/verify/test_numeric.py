@@ -1137,3 +1137,16 @@ def test_the_exchange_operator_named_as_a_company_is_still_a_company() -> None:
     case = vc.revenue_case("NASDAQ, Inc.'s FY2023 revenue was $383.3 billion.")
     outcome = run(vc.with_real_companies(case))
     assert_fails(outcome, "metadata_match", others_pass=("provenance_exec", "number_in_text"))
+
+
+# --- a text with no number still says up or down (review finding, ADR-057) ----------------------
+
+
+def test_a_number_less_text_may_not_contradict_the_sign_of_its_display() -> None:
+    """Growth is -36.7%: "grew" with the display appended would read "grew: -36.7%"."""
+    assert_fails(
+        run(vc.growth_case("Apple's revenue grew in fiscal 2023.")), "metadata_match",
+        others_pass=("provenance_exec", "number_in_text"),
+    )  # fmt: skip
+    assert_passes(run(vc.growth_case("Apple's revenue fell in fiscal 2023.")))
+    assert_passes(run(vc.growth_case("Apple's revenue changed in fiscal 2023.")))

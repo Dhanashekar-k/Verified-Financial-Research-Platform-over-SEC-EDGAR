@@ -576,3 +576,42 @@ def test_the_policy_satisfies_the_pipelines_contract(
     out = through_pipeline(claims, ctx, drop=drop, refusal=composer)
     assert (out.refusal is None) is (status == "answered")
     assert out.claims == [c for i, c in enumerate(claims) if i not in drop]
+
+
+# --- caveats through the pipeline (review findings, ADR-057) --------------------------------------
+
+
+def test_a_composer_caveat_that_repeats_a_dropped_claim_is_removed() -> None:
+    kept, bad = value_claim(), vc.text_claim(
+        "Margins fell because China demand collapsed sharply.", "a quote of words", claim_id="t9"
+    )  # fmt: skip
+    answer = Answer(
+        answer_markdown="x",
+        claims=[kept, bad],
+        caveats=[
+            "Note: Margins fell because China demand collapsed sharply.",
+            "FY2023 was assumed.",
+        ],
+    )
+    failing = {id(answer.claims[1])}
+
+    def check(claim: Claim, *_: object) -> CheckOutcome:
+        fail = id(claim) in failing
+        checks = (
+            Checks(quote_substring="fail" if fail else "pass", metadata_match="pass")
+            if claim.kind == "text"
+            else Checks(provenance_exec="pass", metadata_match="pass", number_in_text="pass")
+        )
+        return CheckOutcome(checks=checks, reason="x" if fail else "")
+
+    verifier = Verifier(check_numeric=check, check_text=check, decide=decide, apply=apply)
+    verified, _ = verify_answer(answer, Evidence(), value_ctx(), CFG, verifier)
+    assert verified.caveats[0] == "FY2023 was assumed."
+    assert verified.caveats[1].startswith("One statement was removed")
+    assert not any("China" in c for c in verified.caveats)
+
+
+def test_a_short_claim_text_that_is_a_word_of_a_template_does_not_crash_the_pipeline() -> None:
+    short = vc.text_claim("removed", "a quote of words", claim_id="t9")
+    out = through_pipeline([value_claim(), short], value_ctx(), drop={1})
+    assert [c.id for c in out.claims] == ["c1"] and out.caveats

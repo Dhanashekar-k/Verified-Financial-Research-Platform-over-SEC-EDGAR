@@ -80,7 +80,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from app.engine.answer import CalcProvenance, Claim, ExprProvenance
-from app.engine.compose.calc import CalcError, evaluate_calc
+from app.engine.compose.calc import CalcError, evaluate_calc, input_value
 from app.engine.compose.composer import growth_base
 from app.engine.entities.resolve_company import name_variants, normalize_name, normalize_ticker
 from app.engine.plan.catalog import dependencies
@@ -527,6 +527,27 @@ def _targets(
     return main, supported
 
 
+_UP_WORDS = re.compile(
+    r"(?i)\b(?:increas\w*|grew|grow\w*|rose|ris(?:e|es|ing)|climb\w*|jump\w*|gain\w*|up|"
+    r"higher|expand\w*|surg\w*)\b"
+)
+_DOWN_WORDS = re.compile(
+    r"(?i)\b(?:decreas\w*|fell|fall(?:s|ing)?|declin\w*|drop\w*|down|lower|shr[ua]nk|shrink\w*|"
+    r"contract\w*|reduc\w*|slump\w*)\b"
+)
+
+
+def _bare_direction_problem(text: str, figure: Decimal) -> str | None:
+    """A text with no number still says up or down: that must not contradict the figure's sign
+    (a growth rate shown in the display). Mixed wording is not judged."""
+    up, down = _UP_WORDS.search(text), _DOWN_WORDS.search(text)
+    if up and not down and figure < 0:
+        return "a direction word contradicts the sign of the figure"
+    if down and not up and figure > 0:
+        return "a direction word contradicts the sign of the figure"
+    return None
+
+
 def _text_check(
     text: str, main: _Target, supported: Sequence[_Target], match: _Match, *, display_states: bool
 ) -> tuple[list[str], str | None]:
@@ -544,6 +565,13 @@ def _text_check(
 
     direction = None
     operation = match.result.operation
+    if (
+        not values
+        and display_states
+        and match.restated is None
+        and operation in ("growth", "difference")
+    ):  # no number to bind a direction word to: the words in the text meet the sign of the figure
+        direction = _bare_direction_problem(text, main.value)
     if match.restated is None and operation in ("growth", "difference"):
         for n, w in values:
             if w.direction is None or n.unit_hint not in main.hints:
@@ -603,26 +631,128 @@ def _check_calc(
         if any(cik not in ctx.allowed_ciks for cik in owners):
             metadata.append("a calculation input belongs to another company")
 
+    owners_all = set(owners) if ctx.allowed_ciks else {evidence.facts[i].cik for i in fact_ids}
     found = parse_numbers(claim.text)
     target = _Target(v, _HINTS[claim.unit], ratio=claim.unit == "ratio")
-    stated = any(
-        _states(n, wording(claim.text, found, k), target)
-        for k, n in enumerate(found)
-        if n.kind == "value"
-    ) or (
-        claim.display is not None
-        and value_problem is None
-        and not any(n.kind == "value" for n in found)
+    written = [(n, wording(claim.text, found, k)) for k, n in enumerate(found) if n.kind == "value"]
+    stated = any(_states(n, w, target) for n, w in written) or (
+        claim.display is not None and value_problem is None and not written
     )
+    # Every other number the text writes must be the result or one of the calc's own inputs
+    # (an invented figure beside a correct one is the same lie as a wrong one).
+    inputs_seen = [target]
+    for item in provenance.inputs:
+        inputs_seen.append(
+            _Target(input_value(item, values_by_fact(evidence, fact_ids), passages), _ANY)
+        )
+    unsupported = [n.raw for n, w in written if not any(_states(n, w, t) for t in inputs_seen)]
+    number_problems = [] if stated else ["no number in the text states the figure"]
+    if unsupported:
+        number_problems.append(f"nothing supports: {', '.join(unsupported)}")
+
+    allowed_years = _calc_years(provenance, evidence, ctx, passages)
+    wrong_years = [
+        int(n.value) for n in found if n.kind == "year" and int(n.value) not in allowed_years
+    ]
+    metadata += [f"the text names the wrong year ({y})" for y in wrong_years]
+    named = {c.ciks for c in _mentions(claim.text, ctx.companies)}
+    if any(not m & (owners_all | set(ctx.allowed_ciks)) for m in named):
+        metadata.append("the text names another company")
+    expected = _expected_unit(provenance, evidence)
+    if expected is not None and claim.unit != expected:
+        metadata.append(f"the claim's unit is not what its inputs give ({expected})")
+
     checks = Checks(
         provenance_exec="fail" if value_problem else "pass",
         metadata_match="fail" if metadata else "pass",
-        number_in_text="pass" if stated else "fail",
+        number_in_text="fail" if number_problems else "pass",
     )
-    reasons = [*([value_problem] if value_problem else []), *metadata]
-    if not stated:
-        reasons.append("no number in the text states the figure")
+    reasons = [*([value_problem] if value_problem else []), *metadata, *number_problems]
     return CheckOutcome(checks=checks, reason="; ".join(dict.fromkeys(reasons)))
+
+
+_ANY: _Hints = frozenset({None, "currency", "per_share", "shares", "percent", "bps", "multiple"})
+
+
+def values_by_fact(evidence: Evidence, fact_ids: Sequence[int]) -> dict[int, Decimal]:
+    return {i: evidence.facts[i].value for i in fact_ids}
+
+
+def _calc_years(
+    provenance: CalcProvenance, evidence: Evidence, ctx: VerifyContext, passages: Mapping[str, str]
+) -> set[int]:
+    """Years a calc's text may name: its fact inputs' fiscal years and period ends, the years of the
+    passages it quotes and of the question's periods (and the year before each)."""
+    years: set[int] = {p.fiscal_year for p in ctx.plan.periods}
+    for item in provenance.inputs:
+        if item.fact_id is not None and item.fact_id in evidence.facts:
+            fact = evidence.facts[item.fact_id]
+            years |= {fact.fiscal_year, fact.period_end.year}
+        elif item.chunk_id in evidence.chunks:
+            chunk = evidence.chunks[item.chunk_id]
+            if chunk.fiscal_year is not None:
+                years.add(chunk.fiscal_year)
+            years |= {
+                int(n.value) for n in parse_numbers(passages[item.chunk_id]) if n.kind == "year"
+            }
+    return years | {y - 1 for y in years}
+
+
+_Dim = dict[str, int]
+_UOM_DIM: dict[str, _Dim] = {
+    "USD": {"USD": 1},
+    "shares": {"shares": 1},
+    "USD/shares": {"USD": 1, "shares": -1},
+}
+_UNIT_OF_DIM: dict[tuple[tuple[str, int], ...], str] = {
+    (): "ratio",
+    (("USD", 1),): "USD",
+    (("shares", 1),): "shares",
+    (("USD", 1), ("shares", -1)): "USD/shares",
+}
+
+
+def _expected_unit(provenance: CalcProvenance, evidence: Evidence) -> str | None:
+    """The unit the inputs' own units give the expression ("USD over USD is a ratio"), or None when
+    an input's unit is unknown (a number read from a passage) or the expression mixes units."""
+    dims: dict[str, _Dim | None] = {}
+    for item in provenance.inputs:
+        if item.fact_id is not None:
+            fact = evidence.facts.get(item.fact_id)
+            dims[item.ref] = _UOM_DIM.get(fact.uom) if fact else None
+        else:
+            dims[item.ref] = {} if item.scale == "percent" else None
+
+    def walk(node: ast.expr) -> _Dim | None:
+        if isinstance(node, ast.Name):
+            return dims.get(node.id)
+        if isinstance(node, ast.Constant):
+            return {}
+        if isinstance(node, ast.UnaryOp):
+            return walk(node.operand)
+        if not isinstance(node, ast.BinOp):
+            return None
+        a, b = walk(node.left), walk(node.right)
+        if a is None or b is None:
+            return None
+        if isinstance(node.op, ast.Add | ast.Sub):
+            return a if a == b else (a if not b else b if not a else None)
+        if isinstance(node.op, ast.Mult | ast.Div):
+            sign = 1 if isinstance(node.op, ast.Mult) else -1
+            out = dict(a)
+            for k, e in b.items():
+                out[k] = out.get(k, 0) + sign * e
+            return {k: e for k, e in out.items() if e}
+        if isinstance(node.op, ast.Pow):
+            if not a:
+                return {}
+            exp = node.right
+            if isinstance(exp, ast.Constant) and isinstance(exp.value, int):
+                return {k: e * exp.value for k, e in a.items()}
+        return None
+
+    dim = walk(ast.parse(provenance.expr.strip(), mode="eval").body)
+    return None if dim is None else _UNIT_OF_DIM.get(tuple(sorted(dim.items())))
 
 
 def check_numeric(

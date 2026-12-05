@@ -192,3 +192,75 @@ def test_through_the_pipeline_a_bad_calc_is_dropped_with_a_caveat_and_the_rest_s
         "One statement was removed from this answer (its figure could not be recomputed from "
         "the facts it cites)."
     ]
+
+
+# --- what else the text of a calc claim may say (review findings, ADR-057) -----------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Apple's current ratio was {c1}, up from 9.99x last year.",  # an invented second figure
+        "Apple's current ratio was {c1} on revenue of $999 billion.",
+        "Apple's current ratio fell 40% to {c1}.",
+    ],
+)
+def test_another_number_in_a_calc_text_must_be_the_result_or_an_input(text: str) -> None:
+    outcome = run(calc_claim(text=text))
+    assert outcome.checks.number_in_text == "fail" and "nothing supports" in outcome.reason
+
+
+def test_an_input_figure_may_be_named_in_the_text() -> None:
+    text = "Apple's current assets of $1,577 million over liabilities gave {c1}."
+    assert_passes(run(calc_claim(text=text)))
+
+
+def test_a_calc_text_may_not_name_another_year() -> None:
+    outcome = run(calc_claim(text="Apple's FY2019 current ratio was {c1}."))
+    assert outcome.checks.metadata_match == "fail" and "wrong year (2019)" in outcome.reason
+
+
+def test_a_calc_text_may_not_name_another_company() -> None:
+    outcome = run(calc_claim(text="Microsoft's current ratio was {c1}."))
+    assert outcome.checks.metadata_match == "fail" and "another company" in outcome.reason
+
+
+def test_a_calc_unit_must_be_what_its_fact_inputs_give() -> None:
+    """Two USD facts divided are a ratio; a claim that calls the result USD is dropped (its display
+    would read "$2")."""
+    ins = [CalcInput(ref="x1", fact_id=ASSET_FACT), CalcInput(ref="x2", fact_id=ASSET_FACT + 1)]
+    ev = vc.evidence(
+        vc.fact(ASSET_FACT, "1577000000", tag="AssetsCurrent"),
+        vc.fact(ASSET_FACT + 1, "800000000", tag="LiabilitiesCurrent"),
+    )
+    claim = Claim(
+        id="c1", kind="numeric_derived", text="Apple's current ratio was {c1}.", unit="ratio",
+        provenance=CalcProvenance(type="calc", expr="x1 / x2", inputs=ins),
+    )  # fmt: skip
+    good = resolve_calcs(
+        Answer(answer_markdown="{c1}", claims=[claim]),
+        {i.fact_id: ev.facts[i.fact_id].value for i in ins}, {},
+    )[0].claims[0]  # fmt: skip
+    assert_passes(run(good, ev))
+    bad = good.model_copy(update={"unit": "USD", "display": "$2"})
+    outcome = run(bad, ev)
+    assert outcome.checks.metadata_match == "fail" and "unit" in outcome.reason
+
+
+def test_a_difference_of_two_usd_facts_is_usd_not_a_ratio() -> None:
+    ins = [CalcInput(ref="x1", fact_id=ASSET_FACT), CalcInput(ref="x2", fact_id=ASSET_FACT + 1)]
+    ev = vc.evidence(
+        vc.fact(ASSET_FACT, "1577000000", tag="AssetsCurrent"),
+        vc.fact(ASSET_FACT + 1, "800000000", tag="LiabilitiesCurrent"),
+    )
+    claim = Claim(
+        id="c1", kind="numeric_derived", text="Apple's working capital was {c1}.", unit="USD",
+        provenance=CalcProvenance(type="calc", expr="x1 - x2", inputs=ins),
+    )  # fmt: skip
+    done = resolve_calcs(
+        Answer(answer_markdown="{c1}", claims=[claim]),
+        {i.fact_id: ev.facts[i.fact_id].value for i in ins}, {},
+    )[0].claims[0]  # fmt: skip
+    assert_passes(run(done, ev))
+    wrong = done.model_copy(update={"unit": "ratio", "display": "77700.0%"})
+    assert run(wrong, ev).checks.metadata_match == "fail"

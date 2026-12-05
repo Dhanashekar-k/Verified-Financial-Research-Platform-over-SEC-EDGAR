@@ -106,6 +106,13 @@ def verify_claim(
     return result
 
 
+MIN_REPEAT = 20  # a shorter text ("removed") is a word of a template, not a repeated claim
+
+
+def _repeats(text: str, caveat: str) -> bool:
+    return len(text) >= MIN_REPEAT and text in caveat
+
+
 def _enforce(answer: Answer, results: Sequence[VerifierResult], decision: PolicyDecision) -> None:
     survivors = [c for c, r in zip(answer.claims, results, strict=True) if r.action != "drop"]
     if decision.kept != survivors:
@@ -126,7 +133,7 @@ def _enforce(answer: Answer, results: Sequence[VerifierResult], decision: Policy
     if (refusal is not None) != (decision.status == "refused"):
         raise VerifierContractError(f"status {decision.status!r} does not match the refusal")
     lost = [c.text for c, r in zip(answer.claims, results, strict=True) if r.action == "drop"]
-    if any(text and text in caveat for text in lost for caveat in decision.caveats):
+    if any(_repeats(text, caveat) for text in lost for caveat in decision.caveats):
         raise VerifierContractError("a caveat repeats the text of a dropped claim (H)")
     dropped = len(answer.claims) - len(decision.kept)
     if refusal is None and (decision.status == "verified") != (dropped == 0):
@@ -156,10 +163,13 @@ def verify_answer(
         results=results,
         dropped_by_check=dict(first_failed),
     )
+    lost = [c.text for c, r in zip(answer.claims, results, strict=True) if r.action == "drop"]
+    # the composer's own caveats stay, except one that repeats what a dropped claim said (H)
+    kept_caveats = [c for c in answer.caveats if not any(_repeats(t, c) for t in lost)]
     verified = Answer(
         answer_markdown=render(decision, ctx),
         claims=decision.kept,
         refusal=decision.refusal,
-        caveats=[*answer.caveats, *decision.caveats],
+        caveats=[*kept_caveats, *decision.caveats],
     )
     return verified, report
