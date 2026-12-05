@@ -6,14 +6,17 @@
       numeric / hybrid  : compile_plan over `facts`   \\ run in parallel (asyncio.gather)
       narrative / hybrid: retrieve over `chunks`      /
       numeric / hybrid with no catalog metric: nothing to compile, so search the text (ADR-048)
+      numeric / hybrid the compiler gave no number for: search the text and say so (ADR-052)
+      a "calc" claim is evaluated by code from its named inputs (compose/calc.py)
     -> compose (Sonnet or Haiku) -> grounding check
     -> verify (deterministic, no LLM; only with ``cfg.verifier == "on"``, ADR-049)
 
 The LLM never writes SQL here and never does arithmetic: numbers come from the compiler with
-provenance, text from retrieval. Every collaborator is injectable, so the orchestration is tested
-without a database or a model. Batch mode works because ``answer`` is re-entrant: a stage that needs
-a model call not yet in the cassettes raises ``BatchPending`` and the harness re-runs the question
-after the round (plan, then compose: two rounds).
+provenance, from a calc claim code evaluates, or from quoted text. Every collaborator is
+injectable, so the orchestration is tested without a database or a model. Batch mode works because
+``answer`` is re-entrant: a stage that needs a model call not yet in the cassettes raises
+``BatchPending`` and the harness re-runs the question after the round (plan, then compose: two
+rounds).
 """
 
 from __future__ import annotations
