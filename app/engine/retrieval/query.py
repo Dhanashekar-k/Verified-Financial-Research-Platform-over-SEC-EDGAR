@@ -50,6 +50,11 @@ class QueryEmbedder(Protocol):
 # about 1 / (k + 1)^2). A starting point, tuned on dev by the ablation, never on test.
 DEFAULT_YEAR_BONUS = 0.004
 YEAR_OFFSETS = (0, 1)  # the filing's fiscal year is the plan's year, or the next (its comparatives)
+# A forward-looking question about FY2023 is answered in the filing before it (FY2022's outlook).
+FORWARD_YEAR_OFFSETS = (-1, 0, 1)
+_FORWARD = re.compile(
+    r"(?i)\b(?:guidance|forecast\w*|outlook|expect\w*|plans?\s+to|planned\s+to)\b"
+)
 WIDE_TOKEN_CAP = 60_000  # keeps the writer's prompt under Haiku's long-prompt tier
 WIDE_MAX_YEARS = 2
 FOLLOWING_CHUNKS = (
@@ -144,6 +149,12 @@ def plan_filters(plan: QueryPlan) -> dict[str, list[int]]:
 def approx_tokens(text: str) -> int:
     """The chars/4 rule the long-context system uses; good enough for a cap."""
     return max(1, len(text) // 4)
+
+
+def year_offsets_for(question: str) -> tuple[int, ...]:
+    """The filing years that earn the year bonus, relative to the plan's year: ``(0, 1)``, and
+    ``-1`` too when the question looks ahead (guidance, forecast, outlook, expect, plan to)."""
+    return FORWARD_YEAR_OFFSETS if _FORWARD.search(question) else YEAR_OFFSETS
 
 
 def year_boosts(
@@ -330,7 +341,9 @@ def retrieve(
         fetch_sections(candidates)  # section, year only: the text of ~200 candidates is not needed
         boosts = {c: cfg.section_bonus for c in candidates if sections.get(c) in hints}
         if want_year:
-            for cid, bonus in year_boosts(years, plan_years, cfg.year_bonus).items():
+            for cid, bonus in year_boosts(
+                years, plan_years, cfg.year_bonus, year_offsets_for(question)
+            ).items():
                 boosts[cid] = boosts.get(cid, 0.0) + bonus
     fused = rrf_boosted(rank_lists, boosts)
     head = [cid for cid, _ in fused[: max(cfg.rerank_cap, cfg.top_k)]]

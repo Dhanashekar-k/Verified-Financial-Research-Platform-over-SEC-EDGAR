@@ -20,6 +20,7 @@ from app.engine.retrieval.query import (
     retrieve,
     wide_applies,
     year_boosts,
+    year_offsets_for,
 )
 from app.engine.retrieval.types import ChunkHit
 
@@ -251,3 +252,27 @@ def test_the_token_cap_covers_what_search_already_shows(monkeypatch: pytest.Monk
     room, _ = run(big, ["cur"], plan([2023]), monkeypatch, wide_token_cap=1_500)
     assert [c.chunk_id for c in room.chunks][0] == "cur" and room.wide
     assert room.shown_tokens <= 1_500
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What guidance did Apple give for fiscal 2023?",
+        "What is the revenue forecast for FY2023?",
+        "What is management's outlook for 2023?",
+        "What does Tesla expect for capital expenditures in 2023?",
+        "Which products does Intel plan to launch in 2023?",
+    ],
+)
+def test_a_forward_looking_question_also_boosts_the_filing_before(question: str) -> None:
+    """ADR-057: FY2023 guidance sits in the FY2022 filing, so offset -1 earns the bonus."""
+    offsets = year_offsets_for(question)
+    assert offsets == (-1, 0, 1)
+    got = year_boosts({"a": 2022, "b": 2023, "c": 2024, "d": 2021}, [2023], 0.5, offsets)
+    assert set(got) == {"a", "b", "c"}
+
+
+def test_a_question_about_the_past_keeps_the_two_offsets() -> None:
+    assert year_offsets_for("What was Apple's revenue in FY2023?") == (0, 1)
+    got = year_boosts({"a": 2022, "b": 2023, "c": 2024}, [2023], 0.5, (0, 1))
+    assert set(got) == {"b", "c"}
