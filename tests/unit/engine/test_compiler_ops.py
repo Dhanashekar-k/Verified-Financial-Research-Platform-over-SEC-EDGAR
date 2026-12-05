@@ -395,3 +395,168 @@ def test_adding_average_of_did_not_move_any_existing_definition_sha() -> None:
     assert definition_sha(shipped["revenue"]) == definition_sha(
         MetricDef.model_validate(shipped["revenue"].model_dump())
     )
+
+
+# --- the metrics added for analyst_v2 compile from the shipped catalog (ADR-054) -----------------
+
+
+class TagConn(FakeConn):
+    """Facts keyed by (cik, tag, fiscal_year); instant or duration follows the shipped catalog."""
+
+    def __init__(self, by_tag: dict[tuple[int, str, int], int]) -> None:
+        shipped = load_catalog()
+        instants = {t for m in shipped.values() if m.period_type == "instant" for t in m.tags or []}
+        self.rows = []
+        self.ids = {}
+        for n, ((cik, tag, year), value) in enumerate(sorted(by_tag.items()), start=1):
+            qtrs = 0 if tag in instants else 4
+            self.rows.append(
+                (n, n, cik, tag, "USD", qtrs, date(year, 12, 31), D(value), "10-K", False, None)
+            )
+            self.ids[n] = D(value)
+        self._result = []
+
+
+def shipped(by_tag: dict[tuple[int, str, int], int], metric: str, year: int = 2023) -> Any:
+    out = compile_plan(
+        QueryPlan(
+            intent="numeric",
+            companies=[CompanyRef(mention="X", cik=CIK)],
+            periods=fy(year),
+            metrics=[metric],
+            operation="value",
+        ),
+        TagConn(by_tag),  # type: ignore[arg-type]
+        verified=set(),
+    )
+    return out, TagConn(by_tag)
+
+
+M = 1_000_000
+PRETAX = (
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+)
+
+
+@pytest.mark.parametrize(
+    ("metric", "tags", "expected"),
+    [
+        (
+            "current_ratio",
+            {"AssetsCurrent": 150 * M, "LiabilitiesCurrent": 100 * M},
+            D("1.5"),
+        ),
+        (
+            "quick_ratio",
+            {"AssetsCurrent": 150 * M, "InventoryNet": 50 * M, "LiabilitiesCurrent": 100 * M},
+            D("1"),
+        ),
+        ("working_capital", {"AssetsCurrent": 150 * M, "LiabilitiesCurrent": 100 * M}, D(50 * M)),
+        (
+            "total_debt",
+            {"DebtCurrent": 10 * M, "LongTermDebtNoncurrent": 90 * M},
+            D(100 * M),
+        ),
+        (
+            "debt_to_equity",
+            {
+                "DebtCurrent": 10 * M,
+                "LongTermDebtNoncurrent": 90 * M,
+                "StockholdersEquity": 200 * M,
+            },
+            D("0.5"),
+        ),
+        (
+            "interest_coverage",
+            {"OperatingIncomeLoss": 60 * M, "InterestExpense": 20 * M},
+            D(3),
+        ),
+        (
+            "free_cash_flow",
+            {
+                "NetCashProvidedByUsedInOperatingActivities": 90 * M,
+                "PaymentsToAcquirePropertyPlantAndEquipment": 30 * M,
+            },
+            D(60 * M),
+        ),
+        (
+            "capex_intensity",
+            {"PaymentsToAcquirePropertyPlantAndEquipment": 30 * M, "Revenues": 300 * M},
+            D("0.1"),
+        ),
+        (
+            "payout_ratio",
+            {"PaymentsOfDividendsCommonStock": 20 * M, "NetIncomeLoss": 80 * M},
+            D("0.25"),
+        ),
+        (
+            "effective_tax_rate",
+            {
+                "IncomeTaxExpenseBenefit": 20 * M,
+                PRETAX: 80 * M,
+            },
+            D("0.25"),
+        ),
+    ],
+)
+def test_the_added_single_year_metrics_compile(
+    metric: str, tags: dict[str, int], expected: Decimal
+) -> None:
+    by_tag = {(CIK, tag, 2023): v for tag, v in tags.items()}
+    out, conn = shipped(by_tag, metric)
+    assert out.not_found == [], out.not_found
+    (r,) = out.results
+    assert r.value == expected and reexecute(r, conn) == r.value
+
+
+@pytest.mark.parametrize(
+    ("metric", "extra", "expected"),
+    [
+        (
+            "roa",
+            {"NetIncomeLoss": {2023: 60 * M}, "Assets": {2022: 400 * M, 2023: 800 * M}},
+            D("0.1"),
+        ),
+        (
+            "roe",
+            {"NetIncomeLoss": {2023: 60 * M}, "StockholdersEquity": {2022: 100 * M, 2023: 300 * M}},
+            D("0.3"),
+        ),
+        (
+            "asset_turnover",
+            {"Revenues": {2023: 300 * M}, "Assets": {2022: 400 * M, 2023: 600 * M}},
+            D("0.6"),
+        ),
+        (
+            "inventory_turnover",
+            {"CostOfRevenue": {2023: 90 * M}, "InventoryNet": {2022: 20 * M, 2023: 40 * M}},
+            D(3),
+        ),
+        (
+            "days_sales_outstanding",
+            {
+                "Revenues": {2023: 365 * M},
+                "AccountsReceivableNetCurrent": {2022: 20 * M, 2023: 40 * M},
+            },
+            D(30),
+        ),
+    ],
+)
+def test_the_added_ratios_over_an_average_balance_compile(
+    metric: str, extra: dict[str, dict[int, int]], expected: Decimal
+) -> None:
+    by_tag = {(CIK, tag, y): v for tag, series in extra.items() for y, v in series.items()}
+    out, conn = shipped(by_tag, metric)
+    assert out.not_found == [], out.not_found
+    (r,) = out.results
+    assert r.value == expected and reexecute(r, conn) == r.value
+
+
+def test_negative_equity_abstains_on_debt_to_equity() -> None:
+    by_tag = {
+        (CIK, "DebtCurrent", 2023): 10 * M,
+        (CIK, "LongTermDebtNoncurrent", 2023): 90 * M,
+        (CIK, "StockholdersEquity", 2023): -50 * M,
+    }
+    out, _ = shipped(by_tag, "debt_to_equity")
+    assert out.results == [] and out.not_found[0].reason == "nonpositive_denominator"

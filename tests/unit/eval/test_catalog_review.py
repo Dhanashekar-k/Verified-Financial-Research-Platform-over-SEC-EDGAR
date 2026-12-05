@@ -41,9 +41,9 @@ from eval.gen.catalog_review import (
 # --- the real catalog --------------------------------------------------------------------
 
 
-def test_real_catalog_loads_and_has_about_twenty_metrics() -> None:
+def test_real_catalog_loads_and_has_the_reviewed_and_added_metrics() -> None:
     catalog = load_catalog(CATALOG_PATH)
-    assert 18 <= len(catalog) <= 30
+    assert len(catalog) == 54  # 25 reviewed, 29 added unreviewed (ADR-054)
     for required in ("revenue", "operating_income", "operating_margin", "total_assets"):
         assert required in catalog
 

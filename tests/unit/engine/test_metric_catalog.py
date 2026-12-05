@@ -32,7 +32,7 @@ from app.engine.plan.catalog import (
 from app.engine.plan.schema import METRIC_NAMES
 
 EVIDENCE_PATH = Path(__file__).resolve().parents[2] / "fixtures" / "catalog_tags_in_fsds.json"
-EXPECTED_METRIC_COUNT = 25  # Shekar decided not to expand; change it consciously, with this test.
+EXPECTED_METRIC_COUNT = 54  # 25 reviewed + 29 added 2026-12-05 unreviewed (ADR-054)
 REGENERATE = "uv run python tests/fixtures/make_catalog_tag_evidence.py"
 
 Catalog = dict[str, MetricDef]
@@ -52,6 +52,7 @@ def expressions(m: MetricDef) -> list[str]:
 def formula_graph(catalog: Catalog) -> dict[str, set[str]]:
     return {
         name: {ref for expr in expressions(m) for ref in formula_refs(expr)}
+        | ({m.average_of} if m.average_of else set())
         for name, m in catalog.items()
     }
 
@@ -94,6 +95,8 @@ def leaf_tags(catalog: Catalog, name: str, _seen: frozenset[str] = frozenset()) 
     for expr in expressions(m):
         for ref in formula_refs(expr):
             out |= leaf_tags(catalog, ref, _seen | {name})
+    if m.average_of:  # the mean of another metric reads that metric's tags (ADR-054)
+        out |= leaf_tags(catalog, m.average_of, _seen | {name})
     return out
 
 
@@ -123,8 +126,34 @@ def infer_unit(node: ast.expr, catalog: Catalog) -> str:
     return "ratio"
 
 
+def period_type_of(name: str, catalog: Catalog) -> str | None:
+    """An average has the period type of the metric it averages; a formula, of its inputs."""
+    m = catalog[name]
+    if m.average_of:
+        return period_type_of(m.average_of, catalog)
+    if m.formula is not None:
+        types = input_period_types(m.formula, catalog)
+        return next(iter(types)) if len(types) == 1 else None
+    return m.period_type
+
+
 def input_period_types(expr: str, catalog: Catalog) -> set[str | None]:
-    return {catalog[ref].period_type for ref in formula_refs(expr)}
+    return {period_type_of(ref, catalog) for ref in formula_refs(expr)}
+
+
+def mixed_sums(expr: str, catalog: Catalog) -> list[str]:
+    """Each + or - whose two sides differ in period type: an instant balance added to or taken from
+    a duration flow. A DIVISION may mix them (net income over total assets is a return, ADR-054)."""
+    bad = []
+    for node in ast.walk(ast.parse(expr, mode="eval")):
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add | ast.Sub):
+            sides = [
+                {period_type_of(n.id, catalog) for n in ast.walk(side) if isinstance(n, ast.Name)}
+                for side in (node.left, node.right)
+            ]
+            if len(sides[0] | sides[1]) > 1:
+                bad.append(ast.unparse(node))
+    return bad
 
 
 def load_evidence() -> dict[str, dict[str, object]]:
@@ -150,7 +179,7 @@ def test_catalog_loads_through_load_catalog(catalog: Catalog) -> None:
     assert all(isinstance(m, MetricDef) for m in catalog.values())
 
 
-def test_catalog_has_exactly_25_metrics(catalog: Catalog) -> None:
+def test_catalog_has_the_reviewed_and_the_added_metrics(catalog: Catalog) -> None:
     """Shekar decided not to expand the catalog (the runbook said about 50). The count is pinned
     so that adding or removing a metric is a conscious edit of this test, which also reminds the
     author to review the tag chain, the numeric gold allowlist and the planner prompt."""
@@ -296,7 +325,9 @@ def test_formula_metrics_have_no_tags_and_tag_metrics_no_formula(catalog: Catalo
     """Exactly one of tags/formula per metric (ADR-042 header). A formula metric reads tags only
     through its inputs, and a tag metric's only formula is its labelled `fallback_formula`."""
     for name, m in catalog.items():
-        if m.formula is not None:
+        if m.average_of is not None:  # stands alone: the mean of another metric (ADR-054)
+            assert m.tags is None and m.formula is None and m.fallback_formula is None, name
+        elif m.formula is not None:
             assert m.tags is None, f"{name}: formula metric must not list tags"
             assert m.fallback_formula is None, f"{name}: formula metric cannot have a fallback"
         else:
@@ -336,9 +367,7 @@ def test_ratio_metrics_are_a_division_of_like_units(catalog: Catalog) -> None:
             f"{name}: a ratio's formula must be a division, got {m.formula!r}"
         )
         assert infer_unit(tree, catalog) == "ratio", name
-        assert len(input_period_types(m.formula, catalog)) == 1, (
-            f"{name}: numerator and denominator must share a period type"
-        )
+        assert not mixed_sums(m.formula, catalog), f"{name}: a sum mixes a balance and a flow"
 
 
 def test_formula_units_are_consistent_with_declared_unit(catalog: Catalog) -> None:
@@ -353,7 +382,7 @@ def test_formula_units_are_consistent_with_declared_unit(catalog: Catalog) -> No
             periods = input_period_types(m.fallback_formula, catalog)
             assert periods == {m.period_type}, f"{name}: fallback mixes period types {periods}"
         if m.formula is not None:
-            assert len(input_period_types(m.formula, catalog)) == 1, f"{name}: mixed periods"
+            assert not mixed_sums(m.formula, catalog), f"{name}: a sum mixes a balance and a flow"
 
 
 def test_unit_matches_the_kind_of_tag(catalog: Catalog) -> None:
@@ -395,6 +424,14 @@ def test_duration_and_instant_tags_follow_the_statement(catalog: Catalog) -> Non
         "cash",
         "long_term_debt",
         "shares_outstanding",
+        # added 2026-12-05 (ADR-054)
+        "current_assets",
+        "current_liabilities",
+        "inventory",
+        "receivables",
+        "payables",
+        "ppe_net",
+        "current_debt",
     }
     for name, m in catalog.items():
         if m.tags is None:

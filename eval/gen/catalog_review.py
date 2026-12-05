@@ -387,6 +387,10 @@ def render_metric(
             else:
                 lines.append("- fallback inputs include derived metrics: fire count not computed")
     else:
+        if m.average_of is not None:  # no tags to review: the mean of another metric (ADR-054)
+            lines.append(f"- average_of: `{m.average_of}` (this and the prior year end)")
+            lines.append(f"- review the chain of `{m.average_of}`; this metric has none of its own")
+            return "\n".join([*lines, ""])
         assert m.formula is not None
         lines.append(f"- formula: `{m.formula}` (derived; its inputs must be verified too)")
         parts = _ratio_parts(m.formula)

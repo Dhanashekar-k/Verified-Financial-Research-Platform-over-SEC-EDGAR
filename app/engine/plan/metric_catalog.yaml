@@ -222,3 +222,196 @@ net_margin:
   unit: ratio
   formula: net_income / revenue
   synonyms: [profit margin, net profit margin]
+
+# =====================================================================================================
+# ADDED 2026-12-05 for the analyst_v2 ratio family (docs/review/05_eval_design.md, ADR-054).
+# NOT HAND-REVIEWED: Shekar's tag-chain review of these entries was skipped on purpose (08, "what
+# changes"); none is on eval/gen/numeric_metrics_verified.txt. The analyst_v2 gold does not read this
+# file (it has its own SQL), so a wrong chain here shows up as an engine error, never as a wrong gold
+# value. The packet for the record is docs/review/catalog_packet.md.
+# =====================================================================================================
+
+# --- balance sheet line items (instant) --------------------------------------------------------
+
+current_assets:
+  label: Total current assets
+  unit: USD
+  period_type: instant
+  tags: [AssetsCurrent]
+  synonyms: [current assets]
+
+current_liabilities:
+  label: Total current liabilities
+  unit: USD
+  period_type: instant
+  tags: [LiabilitiesCurrent]
+  synonyms: [current liabilities]
+
+inventory:
+  label: Inventory, net
+  unit: USD
+  period_type: instant
+  tags: [InventoryNet]
+  synonyms: [inventories]
+
+receivables:
+  label: Accounts receivable, net
+  unit: USD
+  period_type: instant
+  tags: [AccountsReceivableNetCurrent]
+  synonyms: [accounts receivable, trade receivables]
+
+payables:
+  label: Accounts payable
+  unit: USD
+  period_type: instant
+  tags: [AccountsPayableCurrent]
+  synonyms: [accounts payable, trade payables]
+
+ppe_net:
+  label: Property, plant and equipment, net
+  unit: USD
+  period_type: instant
+  tags: [PropertyPlantAndEquipmentNet]
+  synonyms: [net PP&E, property and equipment, fixed assets]
+
+current_debt:
+  label: Current debt (short-term borrowings and current maturities of long-term debt)
+  unit: USD
+  period_type: instant
+  # Two candidates, not first-wins: if both are reported and differ, the metric abstains.
+  tags: [DebtCurrent, LongTermDebtCurrent]
+  synonyms: [short-term debt, current portion of long-term debt]
+
+total_debt:
+  label: Total debt (current plus noncurrent long-term debt)
+  unit: USD
+  period_type: instant
+  formula: current_debt + long_term_debt
+  synonyms: [debt, total borrowings, total indebtedness]
+
+working_capital:
+  label: Working capital
+  unit: USD
+  period_type: instant
+  formula: current_assets - current_liabilities
+
+# --- income statement and cash flow line items (duration) --------------------------------------
+
+depreciation_amortization:
+  label: Depreciation and amortization
+  unit: USD
+  period_type: duration
+  tags: [DepreciationDepletionAndAmortization]
+  synonyms: [D&A, depreciation]
+
+pretax_income:
+  label: Income before income taxes
+  unit: USD
+  period_type: duration
+  tags:
+    - IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    - IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments
+  synonyms: [pretax income, income before taxes, earnings before taxes]
+
+free_cash_flow:
+  label: Free cash flow (operating cash flow minus capital expenditures)
+  unit: USD
+  period_type: duration
+  formula: operating_cash_flow - capex
+  synonyms: [FCF]
+
+# --- averages of a balance over this and the prior year end (average_of, ADR-054) --------------
+
+average_total_assets:
+  label: Average total assets
+  unit: USD
+  average_of: total_assets
+
+average_stockholders_equity:
+  label: Average stockholders' equity
+  unit: USD
+  average_of: stockholders_equity
+
+average_inventory:
+  label: Average inventory
+  unit: USD
+  average_of: inventory
+
+average_receivables:
+  label: Average accounts receivable
+  unit: USD
+  average_of: receivables
+
+# --- ratios (a "ratio" is a plain fraction: 1.97 is a current ratio of 1.97, shown as 197.0%) ---
+
+current_ratio:
+  label: Current ratio
+  unit: ratio
+  formula: current_assets / current_liabilities
+
+quick_ratio:
+  label: Quick ratio (current assets less inventory, over current liabilities)
+  unit: ratio
+  formula: (current_assets - inventory) / current_liabilities
+  synonyms: [acid-test ratio]
+
+debt_to_equity:
+  label: Debt to equity
+  unit: ratio
+  formula: total_debt / stockholders_equity
+  synonyms: [D/E, leverage ratio]
+
+debt_to_assets:
+  label: Debt to assets
+  unit: ratio
+  formula: total_debt / total_assets
+
+interest_coverage:
+  label: Interest coverage (operating income over interest expense)
+  unit: ratio
+  formula: operating_income / interest_expense
+  synonyms: [times interest earned]
+
+roa:
+  label: Return on assets (net income over average total assets)
+  unit: ratio
+  formula: net_income / average_total_assets
+  synonyms: [return on assets]
+
+roe:
+  label: Return on equity (net income over average stockholders' equity)
+  unit: ratio
+  formula: net_income / average_stockholders_equity
+  synonyms: [return on equity]
+
+asset_turnover:
+  label: Asset turnover (revenue over average total assets)
+  unit: ratio
+  formula: revenue / average_total_assets
+
+inventory_turnover:
+  label: Inventory turnover (cost of revenue over average inventory)
+  unit: ratio
+  formula: cost_of_revenue / average_inventory
+
+days_sales_outstanding:
+  label: Days sales outstanding (365 times average receivables over revenue; a number of days, not a percentage)
+  unit: ratio
+  formula: 365 * average_receivables / revenue
+  synonyms: [DSO]
+
+capex_intensity:
+  label: Capex intensity (capital expenditures over revenue)
+  unit: ratio
+  formula: capex / revenue
+
+payout_ratio:
+  label: Dividend payout ratio (dividends paid over net income)
+  unit: ratio
+  formula: dividends_paid / net_income
+
+effective_tax_rate:
+  label: Effective tax rate (income tax over income before income taxes)
+  unit: ratio
+  formula: income_tax / pretax_income
