@@ -27,6 +27,8 @@ case "$REL" in
   eval/sets/drafts/*) ;;  # drafts are allowed
   eval/sets/*.jsonl|eval/sets/CHECKSUMS|eval/judges/calibration.jsonl) \
     block "gold evaluation data curated by hand" ;;
+  eval/sets/analyst_v2/*|eval/gen/analyst_v2_prereg.json) \
+    block "the promoted analyst_v2 set or its pre-registration pin (human-promoted gold)" ;;
 esac
 
 # 3: Shekar-owned modules (allowed only if the file doesn't exist yet, or with the override)
