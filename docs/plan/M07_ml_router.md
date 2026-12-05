@@ -1,109 +1,62 @@
-# M7: Learned query router (the ML component)
+# M7: Learned query router (the ML component), as built (fast track, ADR-074)
 
-**Time:** about 10 h (fast track 6 h: logistic regression on frozen embeddings only) · **Roles:** AI/ML engineer (training, evaluation, serving), SDE (latency and cost engineering) · **Depends on:** M5, M6 (and the start of `router_test.jsonl` from M5)
+**Status:** code, tests and the stub-data run are done (Sprint R, 2026-12-05). Nothing real is trained or measured yet: the label job, the training run and the tau sweep need paid batch calls and the pool from the `analyst_v2` generator (Sprint B / Sprint C). Every result below is `NOT MEASURED` until those run.
 
-## 1. Goal and why it's real ML (not decoration)
+## 1. Goal
 
-The route decides **which pipeline runs and which model is paid for**:
+The route decides which pipeline runs and which model is paid for:
 
-| Route | Without M7 (planner decides everything) | With M7 |
+| Route | Planner decides everything (default) | With a confident classifier |
 |---|---|---|
-| out_of_scope | planner call + templated refusal | **0 LLM calls**: templated refusal |
-| narrative | planner (Haiku) → retrieval → composer (Sonnet) | **no planner call**: rule-based entities + query → retrieval → Sonnet |
-| numeric | planner → compiler **+ retrieval** → Sonnet composer | planner → compiler → **Haiku composer, no retrieval/rerank** |
-| hybrid | planner → both → Sonnet | same |
+| out_of_scope | planner call, then a templated refusal | **no LLM call**: templated refusal |
+| narrative | planner (Haiku), retrieval, composer (Sonnet) | **no planner call** when the rules place company and years; retrieval; composer (Sonnet) |
+| numeric | planner, compiler **and** retrieval, composer (Sonnet) | planner, compiler, **Haiku composer, no retrieval** |
+| hybrid | planner, both, Sonnet | unchanged |
 
-So the classifier changes cost and latency, and a wrong route costs accuracy. Both are measurable end to end. **T12:** % of traffic handled without an LLM routing decision, and cost/latency per question, at end-to-end accuracy no worse than the LLM-planner routing (paired bootstrap).
+The classifier input is the bge-small query embedding the engine already computes for dense retrieval, so a routing decision costs one ONNX call (CPU, one thread). Its p99 latency is reported by the training run (stub-data value is a code check, not a measurement).
 
-**A design point worth stating in interviews:** the classifier's input is the **bge-small query embedding you already compute for dense retrieval**, so routing adds roughly a dot product, not another model call [Likely; measure it].
+## 2. What exists
 
-## 2. Inputs → outputs
+| Piece | Where | Notes |
+|---|---|---|
+| Question pool and out-of-scope draws | `eval/sets/drafts/router_pool.jsonl` (written by the `analyst_v2` generator in Sprint B), `eval/sets/drafts/router_oos.jsonl` (`ml/router/oos.py`) | disjoint from every eval, legacy and FinanceBench question and the planner few-shots; `assert_disjoint` stops on an overlap |
+| Labels | `ml/router/label_job.py`, `make router-label` | the **planner's `intent`** is the label (distillation); batch mode only; prints the token and dollar estimate and spends nothing without `CONFIRM=1` |
+| Data | `ml/router/data.py` | group split (template, else source) 60/20/20, every class in every part, near-duplicate drop at cosine 0.92 against val and test, data hash |
+| Models | `ml/router/model_fns.py` (Shekar-owned stub: `fit_model`, `evaluate_model`) | majority floor, logistic regression, gradient boosting on frozen embeddings |
+| Calibration | same file | temperature scaling on val; ECE (15 bins) before and after, on test |
+| Export | `ml/router/export_onnx.py` | skl2onnx; equivalence test against scikit-learn on 1,000 vectors, tolerance 1e-5 |
+| Training | `ml/router/train.py`, `make router-train SEED=13` (`STUB=1` for planted data) | MLflow file store `ml/router/mlruns/`; report `eval/results/router/<date>_seed<S>_train.json`; artifacts `artifacts/router/v<n>/` (`model.onnx`, `labels.json`, `calibration.json`, `card.md`) |
+| Cascade | `app/engine/router/cascade.py` (Shekar-owned stub) | `Cascade(classifier, tau).route(embedding, question, fallback=None) -> Route(label, source, confidence, top)`; classifier decides at `max_p >= tau`, else the planner |
+| Classifier | `app/engine/router/classifier.py` | loads the ONNX artifacts, applies the temperature |
+| Narrative rules | `app/engine/router/rules.py` | company by the index, fiscal years by regex; declines relative wording, quarters, unknown companies (the planner then plans) |
+| Engine | `app/engine/engine.py` | a `route` span (`model=router-onnx`, tokens 0, cost 0, `route`, `route_source`, `route_conf`, `tau`); off by default and byte-identical; follow-up turns are not routed |
+| Eval | `eval/run.py --router planner|onnx+llm@<tau> --router-dir <dir>` | per-question `route_source`, `route_conf`; `config.router` |
+| Sweep | `ml/router/sweep.py`, `make router-sweep` | dev only; per tau: local share, accuracy per set, paired bootstrap difference to the planner baseline, cost, p95 latency (`NOT MEASURED` unless a live run) |
 
-| Inputs | Outputs |
-|---|---|
-| Templates and generators from M4 (new seeds, never test items) | `ml/router/data.py` → `data/router/{train,val}.parquet` with `source` and `group` columns |
-| Haiku paraphrases; Sonnet teacher labels (Batch API) | Teacher-label noise estimate (you check 100) |
-| `eval/sets/router_test.jsonl` (~250 real questions, **hand-labeled by you**) | `ml/router/train.py`, `evaluate.py`, `export_onnx.py`; MLflow runs in `ml/router/mlruns/` |
-| — | `artifacts/router/v{n}/{model.onnx, calibration.json, labels.json, card.md}` (also in S3) |
-| — | `app/engine/router/{classifier.py, cascade.py}` (**you**) + an engine flag `--router onnx+llm@τ` |
-| — | Report: per-class P/R/F1, confusion matrix, ECE before/after calibration, τ sweep, end-to-end cost/latency/accuracy table |
+## 3. Differences from the first plan, on purpose
 
-## 3. Steps
+- **Labels come from the planner, not a hand-labelled test set.** The router replaces the planner's route decision, so agreement with the planner is the thing to learn; the end-to-end tau sweep decides whether that is good enough. `eval/sets/router_test.jsonl` (Shekar's real-question labels) is still welcome: `train.py` adds a `real_test` block when it exists. The held-out split in the report is whole pool groups of synthetic questions with planner labels, so it is inflated by construction and is labelled as such in the report and the card.
+- **No TF-IDF model, no MLP, no fine-tuned encoder** (fast track). Models are the majority floor, logistic regression and gradient boosting on frozen embeddings. HistGradientBoosting is not used: skl2onnx cannot export it.
+- **No paraphrase or Sonnet-teacher stage.** One batch call per question by the existing Haiku planner.
+- **`llm` fallback is the existing planner.** The numeric route uses the Haiku composer and skips text retrieval; hybrid and narrative are unchanged.
 
-### 3.1 Labels and data (3 h)
-- **Classes:** `numeric`, `narrative`, `hybrid`, `out_of_scope`. Write one-paragraph definitions with 3 borderline examples each in `ml/router/LABELING.md`. You'll be asked about borderlines.
-- **Test set first (you):** label about 250 real questions: all 150 FinanceBench, the 50 narrative, 50 unanswerable/out-of-scope, and (later) user-log questions. Label blind to model output. Note your own uncertain cases.
-- **Training sources:**
-  1. Templates (known labels): numeric (M4 generator, new seed), narrative (`"What did {company} say about {topic} in its {year} 10-K?"` × a topic list of about 60), hybrid (numeric + "why/what drove"), out_of_scope (price, advice, forecasts, private companies, unrelated).
-  2. Paraphrases ×3 with Haiku 5.5 (label-preserving).
-  3. About 1,500 free-form "realistic analyst/student questions" drafted by Sonnet 5.5 and **labeled by a Sonnet teacher via the Batch API**. You audit 100 teacher labels and report the estimated label noise.
-- **Leakage controls:** group-split train/val by template ID / source document; drop any training item whose cosine similarity to any test item is > 0.92; report how many were dropped.
+## 4. How to run it (Sprint B and C, money gates)
 
-### 3.2 Models (3 h; **you write train/evaluate**, Claude scaffolds)
-Train and compare on val, then evaluate once on test:
-1. Majority class (floor).
-2. TF-IDF (word 1–2-grams + char 3–5-grams) + logistic regression.
-3. **Frozen bge-small query embeddings + logistic regression** (multinomial, class-weighted). This is the expected winner on the cost/benefit trade-off [Guessing].
-4. *(Optional)* a small MLP on embeddings.
-5. *(Optional, full track)* a fine-tuned small encoder on your Mac (MPS) or as a **SageMaker training job** (adds a cloud-ML keyword; new-customer credits reportedly apply to SageMaker training [Unclear: third-party report]).
-- Track every run in **MLflow**: params, data hash, metrics, confusion matrix PNG and model artifact.
-- **Calibration:** temperature scaling or Platt (`CalibratedClassifierCV`) on val; report **ECE** before and after.
+1. `make router-label` prints the estimate. After approval: `make router-label CONFIRM=1` (batch, then rerun until the batch returns).
+2. `make router-train SEED=13` (local, $0): report, artifacts, MLflow run.
+3. Sprint C: `make router-sweep` prints the dev runs it needs (`planner` and a grid of tau), runs them in batch with `CONFIRM=1`, and `python -m ml.router.sweep --aggregate ...` writes `eval/results/router/tau_sweep.json`. The knee rule is fixed before the sweep: the tau with the largest local share whose paired accuracy difference to the planner baseline has a 95% lower bound of at least -0.02; ties go to the higher tau. The choice and its ADR belong to Sprint C. The test split is not touched.
 
-### 3.3 Cascade and threshold (2 h; **you**)
-- `cascade.route(embedding, question) -> Route(label, source, confidence)`: if `max_p ≥ τ`, use the classifier; else call the LLM planner as before.
-- **Sweep τ** on dev end to end (not just classifier accuracy): % handled locally, accuracy per set, cost/question, p95 latency. Choose τ at the knee where accuracy ≥ the LLM-routing baseline and local share is maximized. Write ADR-011.
-- Narrative-route entity extraction without the planner: `resolve_company` over n-grams + a regex for years/quarters. If that fails, fall back to the planner.
+## 5. Definition of done (fast track)
 
-### 3.4 Export and serving (1 h)
-- Export with skl2onnx (or optimum for an encoder) → `model.onnx`. Load once at API start with onnxruntime (CPU, 1 thread). **Equivalence test:** ONNX vs sklearn predictions on 1,000 samples (max abs diff < 1e-5).
-- Model card `card.md`: data sources and sizes, label definitions, metrics, known failure modes, τ, and when to retrain.
-- Log `route`, `route_source` and `route_conf` in `usage_log` (M8). In M11, label user questions, add them to the test set (new version) and re-check.
+- [x] Code, contracts (05) and unit tests; ONNX equivalence test green on stub data.
+- [x] Default off; with no router configured the engine path and results are unchanged.
+- [ ] Real labels, real training run: macro-F1 per model and the majority floor, per-class P/R/F1, confusion matrix, ECE before and after: **NOT MEASURED**.
+- [ ] p99 routing latency on the real model: **NOT MEASURED** (the stub run measures plumbing only).
+- [ ] tau from the end-to-end dev sweep, T12 with paired bootstrap intervals: **NOT MEASURED**.
 
-### 3.5 End-to-end evaluation (1 h)
-Run test with `--router planner` vs `--router onnx+llm@τ`. Report the accuracy deltas (paired bootstrap), cost/question, p50/p95 latency and % local. These are T12.
+## 6. Pitfalls kept in view
 
-## 4. Claude Code session plan
-
-```
-/milestone M7
-Step 1: ml/router/data.py per M07 §3.1: template generation (reuse eval/gen with new seeds),
-paraphrase via the LLM client (record mode), the teacher-labeling batch job, leakage controls
-(group split + similarity dedup against eval/sets/router_test.jsonl). Print class counts per source.
-```
-```
-Step 2: scaffold ml/router/train.py and evaluate.py with MLflow logging (params, data hash, metrics,
-confusion matrix artifact). They call fit_model() and evaluate_model() from ml/router/model_fns.py:
-create that file as a stub once; it's mine after that. Write tests for the data pipeline and the
-ONNX equivalence check.
-```
-```
-Step 3: the τ-sweep runner over the M4 harness (end-to-end on dev) and the report tables.
-Then export_onnx.py and app/engine/router/classifier.py loading the ONNX model; cascade.py is mine.
-```
-
-## 5. You write
-
-Labels (`router_test.jsonl`, 100 teacher-label audits), `LABELING.md`, `ml/router/model_fns.py` (`fit_model`/`evaluate_model`), `app/engine/router/cascade.py`, the model card, ADR-011.
-
-## 6. Definition of done
-
-- [ ] Test macro-F1 for every model (+ majority floor); per-class P/R/F1 and confusion matrix for the chosen one.
-- [ ] ECE before/after calibration.
-- [ ] τ chosen from the end-to-end sweep; T12 reported with CIs.
-- [ ] ONNX equivalence test green; p99 routing latency on CPU reported.
-- [ ] MLflow runs reproducible from `make router-train SEED=…`.
-
-## 7. Pitfalls
-
-- Evaluating on synthetic paraphrases: inflated scores. Test is real questions only.
-- Template leakage (the same template in train and val) inflates val. Use group splits.
-- Optimizing classifier accuracy instead of end-to-end outcomes (a hybrid→narrative error may cost nothing; numeric→narrative costs a lot). Look at error **cost**, not just counts.
-- Forgetting that the planner is still needed for numeric routes. The savings come from route-dependent pipelines and model tiers, so say that precisely.
-
-## 8. Interview prep
-
-- Data provenance, label noise and leakage controls.
-- Why macro-F1; the confusion pattern; which errors are expensive.
-- Calibration and how τ was chosen (end to end, not on F1).
-- Why logistic regression on frozen embeddings beat (or lost to) a fine-tuned encoder, with numbers.
-- How you'd monitor drift (route confidence distribution in `usage_log`, periodic relabeling of user questions).
+- Planner labels carry the planner's mistakes; a router that matches it perfectly is as wrong as it is. The sweep scores outcomes, not agreement.
+- Template leakage inflates val: groups are split whole and near-duplicates are dropped; the count dropped is in the report.
+- Error cost is not symmetric (numeric sent down narrative loses the number; hybrid sent down narrative may cost nothing). The report carries the confusion matrix; the sweep carries the cost.
+- The planner is still needed on the numeric route; the saving is the dropped retrieval and the cheaper composer, and the planner calls avoided on out_of_scope and rule-planned narrative questions.
