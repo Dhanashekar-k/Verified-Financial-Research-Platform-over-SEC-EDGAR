@@ -543,8 +543,8 @@ def mutate_calc_arithmetic(claim: Claim, *_: Any) -> list[Mutation]:
     out: list[Mutation] = []
     refs = {i.ref for i in p.inputs}
     for variant, expr in (("operator_changed", "x1 * x2"), ("inputs_swapped", "x2 / x1")):
-        if not {"x1", "x2"} <= refs:
-            continue  # a real one-input calc (Sprint B trace) cannot take a two-input expression
+        if refs != {"x1", "x2"}:
+            continue  # a one-input or a four-input real calc cannot take a two-input expression
         changed = p.model_copy(update={"expr": expr})
         out.append(
             (

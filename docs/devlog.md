@@ -238,3 +238,12 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **NOT MEASURED:** T10 freshness (no deployed run), when `master.D.idx` first returns 200 (the probe has not run), cost of the path, behaviour of HNSW inserts under read load, how often `facts_missing` happens.
 - **Review (reviewer subagent on the branch):** found the rate sum was wrong (11.5 req/s possible), a rerun counting an old failure as done, T10 crediting empty facts deltas, a missing S3 list permission on the box role, delete filters that could leave duplicates across fiscal-year partitions, a DLQ peek that could miss messages, and `first_seen` written by catch-up runs; all fixed or documented (ADR-080, 081, 082), with tests.
 - **Open:** deploy and the five-day window; weekly compaction and snapshot expiry; a lifecycle rule for `ingest/staging/`; a revisit pass for `facts_missing`; Shekar's review of the `app/api` follow-up in ADR-083.
+
+## 2026-12-05 (Sprint C, part 1): bug fixes on dev, box 22:33 to 23:40 UTC
+- Fixed: the flaky rollback test (the fake docker did not drain stdin, SIGPIPE under pipefail; 3/60 to 0/60 failures); the calc double scale behind fb-02608 and fb-04784 (ADR-085, matrix test over operations and display units); three verifier false drops (`**`, prior-year balance in average metrics, calc inputs missing from the saved trace). Injected set rescored: 229/229, 0/60 controls flagged.
+- Left as policy (described in `docs/review/10_sprint_c_part1.md`): fb-04417, fb-01858, fb-00685 need a convention or a metric, not a default; "percentage points" wording; fb-00499 and fb-01346 in the verifier arm are not diagnosed.
+- Retrieval audit: 18 of 32 in context once EDGAR copies count (17 before); the match rule is a judgement.
+- Router: balanced train/val by class (ADR-086). OOS recall 0.239 to 0.500, but ECE 0.026 to 0.160: a regression for part 2. Latency with the embedding 5.0 ms p50 on this laptop.
+- feat/ingest merged; daily schedule ENABLED from the first apply at 06:00 UTC (ADR-084), hour not measured, no apply.
+- The injected-error generator tests now read a pinned copy of the Sprint B trace, because the recaptured trace changes which rows the generator draws and the committed rows are under hand review.
+- Next: part 2 tuning after analyst_v2 dev; Shekar's reviews. Box stopped and confirmed (`docs/review/box_sessions.json`), dollars NOT MEASURED.

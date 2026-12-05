@@ -130,5 +130,5 @@ def test_the_daily_schedule_is_enabled_from_the_first_apply_at_a_fixed_early_utc
     assert _default("ingest_schedule_state", env) == "ENABLED"
     assert _default("probe_schedule_state") == "ENABLED"
     assert _default("schedule_expression") == "cron(0 6 * * ? *)"
-    assert 'schedule_expression = var.schedule_expression' in MAIN
+    assert "schedule_expression = var.schedule_expression" in MAIN
     assert 'schedule_expression = "rate(1 hour)"' in MAIN  # the probe

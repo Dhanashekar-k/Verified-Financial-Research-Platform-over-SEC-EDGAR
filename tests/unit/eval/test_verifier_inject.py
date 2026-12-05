@@ -17,10 +17,15 @@ from app.engine.verify.pipeline import Verifier
 from eval import verifier_inject as inj
 from eval.verifier_inputs import load_reference, load_trace
 
+# The trace the committed draft rows were built from (Sprint B), pinned: Shekar reviews those rows
+# by id, and a trace that also holds the inputs of calc claims (the capture fix of Sprint C) makes
+# the generator produce other rows. The rows are scored against the live trace in injected_dev.json.
+ROWS_TRACE = Path(__file__).resolve().parents[2] / "fixtures/verifier/gate0_dev_trace_rows_v1.json"
+
 
 @cache
 def world():  # type: ignore[no-untyped-def]
-    trace, reference = load_trace(), load_reference()
+    trace, reference = load_trace(ROWS_TRACE), load_reference()
     return trace, reference, inj.build(trace, reference)
 
 
@@ -55,11 +60,22 @@ def test_the_build_is_deterministic() -> None:
     assert [r.model_dump_json() for r in again] == [r.model_dump_json() for r in rows]
 
 
-def test_the_committed_draft_file_is_what_the_generator_makes() -> None:
-    _, _, rows = world()
+def test_the_committed_draft_file_is_intact_and_is_the_file_that_was_scored() -> None:
+    """The draft rows are a frozen artefact under hand review (by id), so they are not compared
+    with what the generator makes today: it keeps only bases the verifier keeps, and a verifier fix
+    (Sprint C: ``**``, average balances) keeps more of them, which changes the seeded draw. What
+    must hold: the ids are unique, every error type has rows, and the file is the one
+    ``injected_dev.json`` was scored on."""
+    import hashlib
+    import json
+
     path = Path(inj.ROWS_PATH)
     assert path.exists(), "run: uv run python -m eval.verifier_inject"
-    assert path.read_text() == "".join(r.model_dump_json() + "\n" for r in rows)
+    committed = inj.load_rows(path)
+    assert len({r.id for r in committed}) == len(committed)
+    assert {r.category for r in committed} >= set(inj.ERROR_TYPES)
+    scored = json.loads(Path(inj.OUT_PATH).read_text())["rows_sha256"]
+    assert scored == hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def accept_all() -> Verifier:
