@@ -26,3 +26,18 @@ output "glue_job_names" {
 output "serving_box_instance_id" {
   value = module.serving_db.instance_id
 }
+
+output "api_repository_url" {
+  description = "Where the deploy workflow pushes the API image."
+  value       = module.app_registry.repository_url
+}
+
+output "cloudfront_domain" {
+  description = "The public URL host (https://<domain>); null while the box is disabled."
+  value       = one(module.cdn[*].domain_name)
+}
+
+output "github_deploy_role_arn" {
+  description = "Set as the repository variable AWS_DEPLOY_ROLE_ARN for the deploy workflow."
+  value       = one(module.github_oidc[*].role_arn)
+}

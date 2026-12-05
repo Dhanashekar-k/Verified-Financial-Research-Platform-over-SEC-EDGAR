@@ -6,3 +6,12 @@ output "instance_id" {
 output "role_arn" {
   value = var.enabled ? aws_iam_role.box[0].arn : null
 }
+
+output "public_dns" {
+  description = "The Elastic IP's public DNS name: the CloudFront origin (null when disabled)."
+  value       = var.enabled ? aws_eip.box[0].public_dns : null
+}
+
+output "public_ip" {
+  value = var.enabled ? aws_eip.box[0].public_ip : null
+}

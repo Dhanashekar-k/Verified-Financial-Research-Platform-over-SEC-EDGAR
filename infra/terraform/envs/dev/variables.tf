@@ -52,3 +52,9 @@ variable "serving_db_enabled" {
   type        = bool
   default     = false
 }
+
+variable "github_oidc_enabled" {
+  description = "Create the GitHub OIDC provider and the deploy role (M9). Off removes both."
+  type        = bool
+  default     = true
+}
