@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filings Q&amp;A</title>
+  <meta name="description" content="Questions about S&amp;P 500 companies answered from their SEC filings, with a source for every number.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Filings Q&amp;A</h1>
+    <button id="about-btn" class="link" type="button">About</button>
+  </header>
+
+  <main>
+    <!-- Invite redemption: shown until a key is stored. -->
+    <section id="gate" hidden>
+      <h2>Enter your invite code</h2>
+      <p class="muted">This is an invite-only alpha. Paste the code you were sent (it looks like EQA-XXXX-XXXX).</p>
+      <form id="gate-form" autocomplete="off">
+        <label for="code">Invite code</label>
+        <input id="code" name="code" maxlength="64" autocapitalize="characters" spellcheck="false" required>
+        <button type="submit">Continue</button>
+      </form>
+      <p id="gate-msg" class="msg" role="alert"></p>
+    </section>
+
+    <section id="app" hidden>
+      <p class="muted lead">Ask about the reported results of S&amp;P 500 companies. Every number comes with its source.</p>
+      <div id="examples" class="chips" aria-label="Example questions"></div>
+
+      <form id="ask-form">
+        <label for="q" class="sr">Your question</label>
+        <textarea id="q" rows="3" maxlength="500" placeholder="e.g. What was Apple's operating margin in fiscal 2023?" required></textarea>
+        <div class="row">
+          <span id="count" class="muted small">0 / 500</span>
+          <button id="ask-btn" type="submit">Ask</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <p id="error" class="msg" role="alert" hidden></p>
+
+      <article id="answer" hidden>
+        <div id="banner" class="banner" hidden></div>
+        <div id="answer-text" class="answer-text"></div>
+        <section id="refusal" class="panel" hidden>
+          <h3>What I found</h3>
+          <ul id="found"></ul>
+          <h3>What is missing</h3>
+          <ul id="missing"></ul>
+        </section>
+        <section id="caveats" class="panel caveats" hidden>
+          <h3>Worth knowing</h3>
+          <ul id="caveat-list"></ul>
+        </section>
+        <details id="details">
+          <summary>Details</summary>
+          <dl id="detail-list"></dl>
+        </details>
+        <div class="feedback" id="feedback">
+          <span class="muted small">Was this helpful?</span>
+          <button type="button" id="up" aria-label="Helpful" title="Helpful">&#128077;</button>
+          <button type="button" id="down" aria-label="Not helpful" title="Not helpful">&#128078;</button>
+          <input id="comment" maxlength="2000" placeholder="Optional comment" aria-label="Optional comment" hidden>
+          <button type="button" id="send-fb" hidden>Send</button>
+          <span id="fb-msg" class="muted small" role="status"></span>
+        </div>
+        <form id="follow-form" class="follow">
+          <label for="fq" class="small muted">Ask a follow-up about the same company or period</label>
+          <div class="row">
+            <input id="fq" maxlength="500" placeholder="e.g. And for operating income?" required>
+            <button type="submit">Ask</button>
+          </div>
+          <button id="new-q" type="button" class="link small">Start a new question</button>
+        </form>
+      </article>
+    </section>
+
+    <section id="about" hidden>
+      <h2>About</h2>
+      <p>Questions are answered from SEC 10-K filings. Numbers come from the filed XBRL facts through a typed query plan that code turns into SQL; the language model does not write SQL and does not do arithmetic. Text answers quote the filing, and a quote is checked to be a real substring of the passage it cites. When the filings do not support an answer the service says what it found and what is missing instead of guessing.</p>
+      <h3>Limits</h3>
+      <ul>
+        <li>S&amp;P 500 companies, annual filings, fiscal 2020 to 2025. Quarterly text is not searched.</li>
+        <li>The answer can still be wrong. Open the citations and read the source.</li>
+        <li>This is not investment advice.</li>
+      </ul>
+      <h3>Privacy</h3>
+      <p>Your questions, the answers and your feedback are logged against your invite code to improve the system. Do not enter personal data.</p>
+      <h3>Data sources</h3>
+      <p>SEC EDGAR filings and XBRL data. FinanceBench questions (CC BY-NC 4.0) were used for evaluation only.</p>
+      <button id="about-close" class="link" type="button">Back</button>
+    </section>
+  </main>
+
+  <!-- The citation drawer: a side panel on a wide screen, a full-screen sheet on a phone. -->
+  <aside id="drawer" hidden aria-label="Source" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Source</h2>
+      <button id="drawer-close" type="button" class="link" aria-label="Close">Close</button>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <script src="/static/lib.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

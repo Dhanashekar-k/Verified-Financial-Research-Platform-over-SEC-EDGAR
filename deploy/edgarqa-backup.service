@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up the API's user tables to the lake bucket
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/edgarqa/backup_users.sh __BUCKET__

@@ -20,3 +20,25 @@ variable "volume_gb" {
   type        = number
   default     = 60
 }
+
+variable "account_id" {
+  description = "AWS account ID, scopes the SSM parameter read."
+  type        = string
+}
+
+variable "region" {
+  description = "AWS region, scopes the SSM parameter read."
+  type        = string
+}
+
+variable "ssm_prefix" {
+  description = "SSM parameter path prefix holding the API's secrets (modules/app_secrets)."
+  type        = string
+  default     = "/edgarqa"
+}
+
+variable "ecr_repository_arn" {
+  description = "The API image repository the box may pull from (empty: no pull permission)."
+  type        = string
+  default     = ""
+}

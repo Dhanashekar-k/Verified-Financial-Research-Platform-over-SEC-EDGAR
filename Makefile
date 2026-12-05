@@ -35,6 +35,11 @@ test: ## Unit + property tests (no live services); JAVA_HOME is set for Spark-ba
 	$(PY) pytest tests/unit tests/property -m "not live" -q
 test-integration: ## Integration tests (local Spark/Iceberg, Testcontainers); needs a JDK 17, fails without one
 	$(PY) pytest tests/integration -m "not live" -q
+test-api: ## API integration tests against a real Postgres (Testcontainers; needs Docker) (M8)
+	$(PY) pytest tests/api -m "not live" -q
+api-dev: ## Run the API with the MOCK engine and the one-page UI at http://localhost:8000 (needs `make up`; no model, no filings) (M9)
+	EDGARQA_API_ENGINE=mock EDGARQA_API_PEPPER=dev-pepper EDGARQA_API_DSN=postgresql://edgarqa:edgarqa@localhost:5432/edgarqa \
+	  $(PY) uvicorn app.api.main:create_app --factory --port 8000
 lint: ## Lint + type check
 	$(PY) ruff check --no-cache . && $(PY) ruff format --no-cache --check . && $(PY) mypy app/engine app/llm
 fmt: ## Format
@@ -136,10 +141,15 @@ router-train: ## Train the router (M7), e.g. make router-train SEED=13
 	$(PY) python -m ml.router.train --seed $(SEED)
 
 # ---------- ops ----------
-llm-spend: ## LLM spend from usage_log + eval results (M4/M8)
-	@echo "TODO(M4): implement"
-latency-report: ## p50/p95 per route and stage (M8)
-	@echo "TODO(M8): implement"
+llm-spend: ## LLM spend per day and model from usage_log / api_stage_log; DSN from EDGARQA_API_DSN or EDGARQA_PG_DSN (M8)
+	$(PY) python -m app.api.ops llm-spend
+latency-report: ## p50/p95 per route and per stage from usage_log / api_stage_log (M8)
+	$(PY) python -m app.api.ops latency-report
+usage-report: ## Alpha usage -> eval/results/users/<date>_usage.json (n_users, n_questions, helpful_rate, ...) (M9/M11)
+	$(PY) python -m app.api.ops usage-report $(if $(DATE),--date $(DATE),)
+invite-codes: ## Create a tester and codes: make invite-codes NAME="Alice" N=1 (needs EDGARQA_API_PEPPER; prints codes once) (M9)
+	@test -n "$(NAME)" || { echo 'usage: make invite-codes NAME="Alice" [N=1]'; exit 2; }
+	$(PY) python -m app.api.ops invites --name "$(NAME)" --n $(or $(N),1)
 triage: ## User-feedback triage list (M11)
 	@echo "TODO(M11): implement"
 freshness-report: ## T10 freshness lag report (M10)
@@ -162,12 +172,29 @@ tf-plan: ## terraform plan
 	terraform -chdir=$(TF_DIR) plan -out=tfplan
 tf-apply: ## terraform apply (the saved plan)
 	terraform -chdir=$(TF_DIR) apply tfplan
-deploy: ## Tag-based deploy happens in GitHub Actions; this is a manual fallback (M9)
-	@echo "TODO(M9): implement"
-stop-serving: ## Stop the EC2 serving box (M9)
-	@echo "TODO(M9): implement"
-destroy-compute: ## Destroy serving/ingest/cdn modules, keep lake/budgets/IAM (M9)
-	@echo "TODO(M9): implement"
+# `deploy` is also a directory (deploy/), so the targets that share a name with a path are phony.
+.PHONY: deploy rollback start-serving stop-serving destroy-compute
+BOX_ID = $$(aws ec2 describe-instances --profile edgarqa --filters "Name=tag:Name,Values=edgarqa-serving-box" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[0].Instances[0].InstanceId' --output text)
+start-serving: ## Start the stopped serving box (spends money while it runs); YES=1 does it, else a dry run (M9)
+	@id=$(BOX_ID); test "$$id" != "None" -a -n "$$id" || { echo "no serving box found (serving_db_enabled = true and applied?)"; exit 1; }; \
+	if [ "$(YES)" != "1" ]; then echo "dry run: would start $$id (billed per second while running; the Elastic IP is billed always); add YES=1"; exit 0; fi; \
+	aws ec2 start-instances --profile edgarqa --instance-ids $$id --query 'StartingInstances[0].CurrentState.Name' --output text
+stop-serving: ## Stop the serving box (the API goes down; the disk and the Elastic IP keep billing); YES=1 does it (M9)
+	@id=$(BOX_ID); test "$$id" != "None" -a -n "$$id" || { echo "no serving box found"; exit 1; }; \
+	if [ "$(YES)" != "1" ]; then echo "dry run: would stop $$id; add YES=1"; exit 0; fi; \
+	aws ec2 stop-instances --profile edgarqa --instance-ids $$id --query 'StoppingInstances[0].CurrentState.Name' --output text
+deploy: ## Release by tag: make deploy TAG=v0.1.0 YES=1 pushes the tag; GitHub Actions builds and deploys it (M9)
+	@test -n "$(TAG)" || { echo "usage: make deploy TAG=v0.1.0 [YES=1]"; exit 2; }
+	@echo "$(TAG)" | grep -Eq '^v[0-9]+' || { echo "the tag must start with v and a number"; exit 2; }
+	@test -z "$$(git status --porcelain --untracked-files=no)" || { echo "uncommitted changes: commit first"; exit 2; }
+	@if [ "$(YES)" != "1" ]; then echo "dry run: would tag $$(git rev-parse --short HEAD) as $(TAG) and push it (starts .github/workflows/deploy.yml); add YES=1"; exit 0; fi; \
+	git tag $(TAG) && git push origin $(TAG)
+rollback: ## Roll the box back to the previous release over SSM; YES=1 does it (M9, docs/runbook.md)
+	@id=$(BOX_ID); if [ "$(YES)" != "1" ]; then echo "dry run: would run deploy.sh --rollback on $$id; add YES=1"; exit 0; fi; \
+	scripts/ssm_run.sh $$id 'bash /opt/edgarqa/releases/$$(cat /opt/edgarqa/current)/deploy/deploy.sh --rollback' 600
+destroy-compute: ## Take down the CDN, the box and its Elastic IP; keeps the lake, budgets, IAM, ECR, secrets. Back up first (docs/runbook.md). CONFIRM=yes
+	@[ "$(CONFIRM)" = "yes" ] || { echo "Refusing: pass CONFIRM=yes. First run the backup (docs/runbook.md, Teardown): the box's disk holds tenants, keys, usage_log and feedback."; exit 1; }
+	terraform -chdir=$(TF_DIR) destroy -target=module.cdn -target='module.serving_db.aws_eip.box[0]' -target='module.serving_db.aws_instance.box[0]'
 destroy-all: ## Destroy everything except the lake bucket (needs CONFIRM=yes)
 	@[ "$(CONFIRM)" = "yes" ] || (echo "Refusing: pass CONFIRM=yes" && exit 1)
 	@echo "TODO(M12): implement"

@@ -40,3 +40,8 @@ jobs:
 
       - name: Unit and property tests (no live services)
         run: uv run pytest tests/unit tests/property -m "not live" -q
+
+      # The API's auth, rate limit, spend cap, cache and single-flight run against a real Postgres 17
+      # (Testcontainers; GitHub-hosted runners have Docker). Only the LLM boundary is faked.
+      - name: API integration tests (Testcontainers Postgres)
+        run: uv run pytest tests/api -m "not live" -q

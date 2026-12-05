@@ -1,0 +1,139 @@
+name: deploy
+
+# A tag v* builds the API image, uploads the release bundle and has the serving box deploy it over
+# SSM (deploy/deploy.sh: health check, automatic rollback). No long-lived AWS keys: the job assumes
+# the edgarqa-github-actions role through GitHub's OIDC token (modules/github_oidc).
+#
+# One-time setup (repository variables, Settings > Secrets and variables > Actions > Variables):
+#   AWS_DEPLOY_ROLE_ARN   terraform output github_deploy_role_arn
+#   PUBLIC_HOST           terraform output cloudfront_domain
+#
+# The intentional bad deploy: Actions > deploy > Run workflow on the tag's ref with
+# intentional_bad_deploy ticked. The image is built so that it refuses to start; the job PASSES
+# only if the box reports a failed health check AND rolled back to the previous release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      intentional_bad_deploy:
+        description: "Deploy a release that refuses to start and check that it rolls back"
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write # the OIDC token for AWS
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-2
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assume the deploy role (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Work out the release names
+        id: rel
+        env:
+          BAD: ${{ inputs.intentional_bad_deploy && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          account=$(aws sts get-caller-identity --query Account --output text)
+          tag="${GITHUB_SHA::12}"
+          [ "$BAD" = "1" ] && tag="${tag}-bad"
+          {
+            echo "account=$account"
+            echo "tag=$tag"
+            echo "bad=$BAD"
+            echo "registry=${account}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+            echo "bucket=edgarqa-lake-${account}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Log in to ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-buildx-action@v3
+
+      # The box is x86_64 (ADR-034), so the image is linux/amd64 and builds natively on the runner.
+      - name: Build and push the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64
+          push: true
+          build-args: BAD_DEPLOY=${{ steps.rel.outputs.bad }}
+          tags: ${{ steps.rel.outputs.registry }}/edgarqa-api:${{ steps.rel.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Upload the release bundle
+        run: |
+          set -euo pipefail
+          tar czf bundle.tgz deploy serving/sql/api
+          aws s3 cp bundle.tgz "s3://${{ steps.rel.outputs.bucket }}/artifacts/serving/releases/${{ steps.rel.outputs.tag }}/bundle.tgz" --only-show-errors
+
+      - name: Find the serving box
+        id: box
+        run: |
+          set -euo pipefail
+          id=$(aws ec2 describe-instances \
+            --filters "Name=tag:Name,Values=edgarqa-serving-box" "Name=instance-state-name,Values=running" \
+            --query 'Reservations[0].Instances[0].InstanceId' --output text)
+          [ -n "$id" ] && [ "$id" != "None" ] || { echo "no running serving box: make start-serving first"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy on the box (health check, automatic rollback)
+        id: remote
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+          BUCKET: ${{ steps.rel.outputs.bucket }}
+          BAD: ${{ steps.rel.outputs.bad }}
+        run: |
+          set -uo pipefail
+          cat > remote.sh <<EOF
+          set -euo pipefail
+          R=/opt/edgarqa/releases/$TAG
+          mkdir -p "\$R"
+          aws s3 cp "s3://$BUCKET/artifacts/serving/releases/$TAG/bundle.tgz" "/tmp/bundle-$TAG.tgz" --only-show-errors
+          tar xzf "/tmp/bundle-$TAG.tgz" -C "\$R"
+          rm -f "/tmp/bundle-$TAG.tgz"
+          (ls -dt /opt/edgarqa/releases/* | tail -n +6 | xargs -r rm -rf) || true
+          bash "\$R/deploy/deploy.sh" "$TAG"
+          EOF
+          set +e
+          bash deploy/ssm_run.sh "${{ steps.box.outputs.id }}" remote.sh 1500 | tee remote.out
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$BAD" = "1" ]; then
+            # The intentional bad deploy passes when the deploy failed AND the previous release is serving again.
+            if [ "$rc" != "0" ] && grep -q "rolled back to" remote.out; then
+              echo "The bad deploy failed its health check and rolled back, as intended."; exit 0
+            fi
+            echo "The bad deploy did not roll back as expected"; exit 1
+          fi
+          exit "$rc"
+
+      - name: Check the public URL
+        if: ${{ steps.rel.outputs.bad == '0' && vars.PUBLIC_HOST != '' }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            if curl -fsS "https://${{ vars.PUBLIC_HOST }}/v1/health"; then echo; exit 0; fi
+            sleep 5
+          done
+          echo "the CloudFront URL is not healthy"; exit 1

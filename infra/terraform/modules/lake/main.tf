@@ -49,6 +49,20 @@ resource "aws_s3_bucket_lifecycle_configuration" "lake" {
       days = 7
     }
   }
+
+  # Nightly pg_dump of the tables the box cannot rebuild (M9 3.2); a week of them is enough.
+  rule {
+    id     = "expire-backups"
+    status = "Enabled"
+
+    filter {
+      prefix = "backups/"
+    }
+
+    expiration {
+      days = 7
+    }
+  }
 }
 
 resource "aws_glue_catalog_database" "raw" {
