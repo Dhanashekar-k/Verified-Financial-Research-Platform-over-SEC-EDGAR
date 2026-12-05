@@ -175,12 +175,33 @@ def create_app(
             )
         )
     evid: Evidence = evidence or (MOCK_EVIDENCE if s.engine == "mock" else PgEvidence(database))
-    svc = AskService(s, database, engine, evid, collector, corpus_version)
+    stub_engine: AnswerEngine | None = None
+    if s.engine == "real" and not isinstance(engine, MockEngine):
+        from app.api.stubs import StubLLM, StubReranker
+
+        def stub_system(tracked: list[int]) -> Any:
+            from app.engine.engine import EngineSystem
+
+            return EngineSystem(tracked_ciks=tracked, reranker=StubReranker())
+
+        # The admin load path: the real pipeline with the model calls and the reranker stubbed.
+        stub_engine = RealEngine(
+            dsn_from_env(s, os.environ),
+            size=s.engine_pool,
+            verifier="off",
+            corpus_version=corpus_version,
+            llm_client=StubLLM(),
+            system_factory=stub_system,
+        )
+        stub_engine.version = "stub"
+    svc = AskService(s, database, engine, evid, collector, corpus_version, stub_engine)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         yield
         engine.close()
+        if stub_engine is not None:
+            stub_engine.close()
         database.close()
 
     app = FastAPI(

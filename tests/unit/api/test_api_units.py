@@ -136,3 +136,22 @@ def test_json_logs_carry_the_request_id() -> None:
     rec.request_id = "req_1"
     out = json.loads(JsonFormatter().format(rec))
     assert out["msg"] == "hello x" and out["request_id"] == "req_1" and "trace_id" in out
+
+
+def test_the_stub_planner_builds_valid_plans_the_stub_composer_makes_no_claim() -> None:
+    from app.api.stubs import StubLLM, stub_plan
+    from app.engine.answer import Answer
+    from app.engine.plan.schema import QueryPlan
+
+    numeric = stub_plan("What was the revenue in fiscal 2023?")
+    text = stub_plan("Describe the risks of export controls")
+    assert numeric.intent == "numeric" and numeric.metrics and text.intent == "narrative"
+    assert stub_plan("same question") == stub_plan("same question")  # deterministic
+    seen = {stub_plan(f"revenue question {i}").companies[0].mention for i in range(40)}
+    assert len(seen) > 3  # a load run spreads over several companies
+    llm = StubLLM()
+    msgs = [{"role": "user", "content": "q? revenue"}]
+    plan, usage = llm.structured("planner", "s", msgs, QueryPlan)
+    answer, _ = llm.structured("composer", "s", [], Answer)
+    assert isinstance(plan, QueryPlan) and usage.cost_usd == 0
+    assert answer.claims == [] and answer.refusal is not None

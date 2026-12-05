@@ -58,11 +58,12 @@ class AskService:
         evidence: Evidence,
         collector: StageCollector,
         corpus_version: Any,
+        stub_engine: AnswerEngine | None = None,
     ) -> None:
         self.s, self.db, self.engine, self.evidence = settings, db, engine, evidence
         self.cache = AnswerCache(db, settings.cache_ttl_days)
         self.collector, self.corpus_version = collector, corpus_version
-        self._stub = StubEngine(settings.stub_delay_ms)
+        self._stub: AnswerEngine = stub_engine or StubEngine(settings.stub_delay_ms)
 
     # --- helpers ----------------------------------------------------------------------------
 
@@ -129,7 +130,7 @@ class AskService:
                         )  # fmt: skip
                     took_day = True
             engine = self._stub if stub else self.engine
-            evidence = MOCK_EVIDENCE if stub else self.evidence
+            evidence = MOCK_EVIDENCE if stub and self.s.engine == "mock" else self.evidence
             corpus = None if stub else self.corpus_version()
             prev_key = (
                 previous_digest(previous.question, previous.plan.model_dump_json())
