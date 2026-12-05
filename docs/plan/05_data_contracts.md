@@ -353,6 +353,31 @@ CREATE TABLE api_stage_log (id bigserial PRIMARY KEY, request_id text NOT NULL, 
 ```
 `cost_usd` is `Decimal` in storage (`numeric`); the API response's `usage.cost_usd` is a float for display only.
 
+### 3.1 Incremental ingestion (M10, ADR-080; added, nothing above changed)
+
+Code: `pipelines/common/ingest_models.py` (the Pydantic models and the S3 key layout), `serving/sql/ingest/001_ingest_log.sql` (idempotent, applied by the loader at start).
+
+**`ingest_log`** (Postgres; the S3 mirror `ingest/log/{accession}.json` holds the same fields plus `filed`). One row per accession, filled stage by stage; a stage never moves a status backwards and a timestamp that is already set is never overwritten.
+```sql
+CREATE TABLE ingest_log (accession text PRIMARY KEY, cik int NOT NULL, form text NOT NULL, day date NOT NULL,
+  accepted_at timestamptz,      -- the SEC acceptance time (submissions `acceptanceDateTime`): the freshness clock starts here
+  processed_at timestamptz,     -- staging Parquet written by process_filing
+  merged_at timestamptz,        -- committed to the curated Iceberg tables by merge
+  searchable_at timestamptz,    -- the loader's transaction that applied the LAST of expected_kinds; set once
+  status text NOT NULL,         -- accepted | processed | merged | searchable | failed
+  expected_kinds text[] NOT NULL,   -- 10-K, 10-K/A: {chunks,facts}; 10-Q, 10-Q/A: {facts} (10-Q text is not served, ADR-037)
+  applied_kinds text[] NOT NULL DEFAULT '{}', facts_missing boolean NOT NULL DEFAULT false,  -- companyfacts had no facts for it yet
+  error text, updated_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE corpus_state ADD COLUMN minor int NOT NULL DEFAULT 0;   -- incremental transactions applied to the live version
+```
+Freshness (T10) = `searchable_at - accepted_at`.
+
+**S3 layout** under the lake bucket: `ingest/manifests/{day}.json` (`DayManifest`: `day`, `generated_at`, `index_url`, `filings[]` of `ManifestEntry` {`accession`, `cik`, `form`, `filed`, `accepted_at`, `period_of_report`, `primary_doc_url`, `fye_mmdd`, `label_offset`, `label_offset_is_constant`}, `skipped[]` of {`accession`, `cik`, `form`, `reason`}); `ingest/done/{day}.json` (`DoneMarker`; `complete=false` means rerun the day); `ingest/first_seen/{day}.json` (when the daily index first answered 200); `ingest/staging/{day}/{accession}/{filing,chunks,embeddings}.parquet` (the `curated.filings`, `curated.chunks`, `curated.chunk_embeddings` columns) then `_META.json` (`StagingMeta`, written last) or `_FAILED.json` (`FailureMarker`); `raw/filings/{cik}/{accession}.htm.gz` (the M2 layout); `ingest/log/{accession}.json`.
+
+**Messages.** `filings` queue body = `FilingMessage` {`day`, `entry`: ManifestEntry}. `serving-loads` queue body = `DeltaMessage` {`schema_version`, `kind` (`chunks`|`facts`), `day`, `accession`, `cik`, `form`, `delta_uri`, `n_upserts`, `n_deletes`, `expected_kinds`, `accepted_at`, `processed_at`, `merged_at`, `facts_missing`}.
+
+**Delta export**, `s3://<lake>/exports/serving/incremental/{day}/{accession}/{kind}/`: `chunks.parquet` or `facts.parquet` with exactly the columns of the serving export (section 2.3: `chunks` incl. `tenant_id` NULL and the `embedding` as `list<float32>[384]`; `facts` with `value decimal(28,4)`, `derived_from list<int64>`), filtered as the export is (10-K and 10-K/A chunks with `n_tokens > 5` and a vector; facts of taxonomy us-gaap, dei, srt and uom USD, shares, USD/shares, pure), plus `_DELTA.json` (`DeltaManifest`: `kind`, `accession`, `n_upserts`, and `keep_ids` for chunks or `delete_ids` for facts), written last. Loader semantics: chunks are upserted by `chunk_id` and the accession's chunks NOT in `keep_ids` are deleted; facts are upserted by `fact_id` and `delete_ids` are deleted. Applying a delta twice changes nothing.
+
 Sizing [Guessing; measure in M3]: S&P 500 10-K + 10-Q text for FY2020–2025 is about 0.5–1M chunks of about 400 tokens. `halfvec(384)` is 768 bytes per vector, so about 0.4–0.8 GB of vectors plus the HNSW graph. That's tight but workable on 4 GiB RAM. The fast-track (10-K only) roughly halves it.
 
 ---

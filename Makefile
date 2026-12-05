@@ -147,13 +147,15 @@ latency-report: ## p50/p95 per route and per stage from usage_log / api_stage_lo
 	$(PY) python -m app.api.ops latency-report
 usage-report: ## Alpha usage -> eval/results/users/<date>_usage.json (n_users, n_questions, helpful_rate, ...) (M9/M11)
 	$(PY) python -m app.api.ops usage-report $(if $(DATE),--date $(DATE),)
+freshness-report: ## T10: p50/p95/max lag accepted_at -> searchable_at by day -> eval/results/ingest/<date>_freshness.json; SOURCE=s3://<lake-bucket> reads S3 with your AWS credentials; default data/ingest (a local directory: no data = NOT MEASURED) (M10)
+	$(PY) python -m pipelines.ingest.freshness --source "$(or $(SOURCE),data/ingest)"
+ingest-image: ## Build the ingestion Lambda image (linux/arm64, the model fetched at build time); YES=1 pushes it to ECR: make ingest-image [YES=1] (M10)
+	scripts/ingest_image.sh
 invite-codes: ## Create a tester and codes: make invite-codes NAME="Alice" N=1 (needs EDGARQA_API_PEPPER; prints codes once) (M9)
 	@test -n "$(NAME)" || { echo 'usage: make invite-codes NAME="Alice" [N=1]'; exit 2; }
 	$(PY) python -m app.api.ops invites --name "$(NAME)" --n $(or $(N),1)
 triage: ## User-feedback triage list (M11)
 	@echo "TODO(M11): implement"
-freshness-report: ## T10 freshness lag report (M10)
-	@echo "TODO(M10): implement"
 status: ## What's running in AWS (EMR jobs, EC2, queues)
 	@echo "EMR Serverless apps:"; aws emr-serverless list-applications --profile edgarqa --query 'applications[].{name:name,state:state}' --output table 2>/dev/null || echo "  (none / AWS not configured)"
 	@echo "EC2 (tag project=edgarqa):"; aws ec2 describe-instances --profile edgarqa --filters "Name=tag:project,Values=edgarqa" --query 'Reservations[].Instances[].{id:InstanceId,state:State.Name,type:InstanceType}' --output table 2>/dev/null || echo "  (none)"
