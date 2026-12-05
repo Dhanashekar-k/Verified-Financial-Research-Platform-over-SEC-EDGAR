@@ -120,3 +120,62 @@ def test_the_planner_message_carries_the_earlier_question_and_plan() -> None:
     assert "PREVIOUS PLAN (JSON):" in msg and "revenue" in msg
     assert msg.endswith("QUESTION: And net income?")
     assert "FOLLOW-UP" in FOLLOW_UP_NOTE
+
+
+class PlanKeeper(Recorder):
+    """Like the engine: one plan per question TEXT, so a repeated follow-up overwrites it."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.by_text: dict[str, QueryPlan] = {}
+        self.made: list[QueryPlan] = []
+
+    def answer(self, question: str, cfg: EvalCfg, previous: PreviousTurn | None = None) -> Answer:
+        plan = QueryPlan(intent="numeric", period_text=f"call-{len(self.made)}")
+        self.made.append(plan)
+        self.by_text[question] = plan
+        return super().answer(question, cfg, previous)
+
+    def plan_for(self, question: str) -> QueryPlan | None:
+        return self.by_text.get(question)
+
+
+def test_a_follow_up_gets_the_plan_its_own_conversation_made_not_the_last_with_that_text(
+    sets_dir: Path,
+) -> None:
+    """Several conversations share follow-up wording ("And the year before?"); the plan is taken
+    when the turn answered, so a later conversation cannot overwrite it (batch rounds, resume)."""
+    system = PlanKeeper()
+    rows = items(sets_dir)
+    go(system, rows)
+    texts = [r.question for _, r, _ in rows]
+    assert len(set(texts)) < len(texts), "the stub world must repeat a follow-up text"
+    for k, (_, row, _) in enumerate(rows):
+        if row.previous_id is None:
+            continue
+        before = next(i for i, (_, r, _) in enumerate(rows) if r.id == row.previous_id)
+        assert system.calls[k][1].plan == system.made[before]  # type: ignore[union-attr]
+
+
+def test_a_sample_keeps_whole_conversations(sets_dir: Path) -> None:
+    rows = items(sets_dir)
+    got = run.sample_items(rows, 2, 7)
+    ids = {r.conversation_id for _, r, _ in got}
+    assert len(ids) == 2
+    for _, r, _ in rows:
+        if r.conversation_id in ids:
+            assert any(g.id == r.id for _, g, _ in got)
+    assert go(Recorder(), got)  # no KeyError on a missing previous turn
+
+
+def test_a_turn_after_a_not_applicable_turn_is_not_applicable_too(sets_dir: Path) -> None:
+    from app.engine.longctx import NotApplicable
+
+    class SecondTurnNA(Recorder):
+        def answer(self, question, cfg, previous=None):  # type: ignore[no-untyped-def]
+            if previous is None:
+                raise NotApplicable("no")
+            raise AssertionError("must not be asked after a not-applicable turn")
+
+    outcomes = go(SecondTurnNA(), items(sets_dir))
+    assert all("not_applicable" in o.scores and o.error is None for o in outcomes)

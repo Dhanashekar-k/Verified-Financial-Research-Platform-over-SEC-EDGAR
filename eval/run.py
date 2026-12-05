@@ -148,6 +148,9 @@ class Outcome:
     # fact ids the system's compiler returned for this answer; checked, never written out
     compiled_facts: set[int] = field(default_factory=set)
     verification: dict[str, Any] = field(default_factory=dict)  # empty: the verifier didn't run
+    # the plan the system built for this question, captured right after it answered (family G
+    # hands it to the next turn: the engine keys its diagnostics by question text, which repeats)
+    plan: Any = None
 
 
 def _unimplemented(fn: Callable[..., Any], *args: Any) -> Any:
@@ -564,24 +567,28 @@ def sample_items(
     items: list[tuple[str, BaseModel, str | None]], n: int, seed: int
 ) -> list[tuple[str, BaseModel, str | None]]:
     """A seeded random sample of ``n`` rows per set (all of them when a set has fewer), in the
-    original order. The same seed and rows give the same questions on every run."""
+    original order. The same seed and rows give the same questions on every run. Rows are picked by
+    position; the turns of a family G conversation are one unit, so a follow-up is never drawn
+    without the turns before it (ADR-057)."""
     out: list[tuple[str, BaseModel, str | None]] = []
     for name in dict.fromkeys(i[0] for i in items):
         positions = [k for k, i in enumerate(items) if i[0] == name]
-        chosen = set(random.Random(f"{seed}|{name}").sample(positions, min(n, len(positions))))
-        out += [items[k] for k in sorted(chosen)]
+        unit_of = {
+            k: getattr(items[k][1], "conversation_id", k)  # a conversation shares one unit key
+            for k in positions
+        }
+        units = list(dict.fromkeys(unit_of[k] for k in positions))
+        chosen = set(random.Random(f"{seed}|{name}").sample(units, min(n, len(units))))
+        out += [items[k] for k in positions if unit_of[k] in chosen]
     return out
 
 
-def previous_turn(system: Any, before: Outcome) -> PreviousTurn:
+def previous_turn(before: Outcome) -> PreviousTurn:
     """What a follow-up is given of the turn before it (ADR-057): its question, the plan the
-    system built for it (the engine keeps it; ``plan_for``) and its answer's text. A turn that
+    system built for it (kept on the outcome when it answered) and its answer's text. A turn that
     failed leaves the plan and answer out, so the follow-up is still asked."""
-    question = before.row.question  # type: ignore[attr-defined]
-    plan_for = getattr(system, "plan_for", None)
-    plan = plan_for(question) if callable(plan_for) else None
     text = before.answer.answer_markdown if before.answer is not None else None
-    return PreviousTurn(question=question, plan=plan, answer=text)
+    return PreviousTurn(question=before.row.question, plan=before.plan, answer=text)  # type: ignore[attr-defined]
 
 
 def run_questions(
@@ -616,10 +623,13 @@ def run_questions(
                         o.scores["not_applicable"] = "a system that holds no conversation"
                     elif o.row.previous_id is not None:
                         before = outcomes[o.row.previous_id]
-                        if before.answer is None and before.error is None:
+                        if "not_applicable" in before.scores:
+                            o.scores["not_applicable"] = before.scores["not_applicable"]
+                        elif before.answer is None and before.error is None:
                             pending.append(qid)  # turn k-1 is still waiting on a batch
                             continue
-                        previous = previous_turn(system, before)
+                        else:
+                            previous = previous_turn(before)
                 if "not_applicable" in o.scores:
                     continue
                 sink, token = retrieval_sink()
@@ -634,6 +644,9 @@ def run_questions(
                     else:
                         o.answer = system.answer(o.row.question, cfg, previous=previous)
                     o.latency_ms = int((time.monotonic() - start) * 1000)
+                    plan_for = getattr(system, "plan_for", None)
+                    if isinstance(o.row, AnalystTurnRow) and callable(plan_for):
+                        o.plan = plan_for(o.row.question)
                     o.retrieved = list(sink) if getattr(system, "retrieves", True) else None
                     o.compiled_facts = set(compiled)
                     o.verification = dict(verified)
