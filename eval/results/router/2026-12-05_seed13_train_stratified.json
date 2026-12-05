@@ -1,0 +1,579 @@
+{
+  "kind": "router_train",
+  "stub": false,
+  "status": "held-out pool groups are synthetic and planner-labelled (inflated); tau comes from the dev sweep",
+  "seed": 13,
+  "created": "2026-12-05T23:09:16+00:00",
+  "embedder": "Qdrant/bge-small-en-v1.5-onnx-Q/model_optimized.onnx (quantized) + BGE query instruction",
+  "data_sha256": "ee58d78aa8edc33362ad4e1e73ab788b064dbef9ee8a1380d93e7967f3caab0e",
+  "n_rows": 3088,
+  "labels_file": "data/router/labels.jsonl",
+  "splits": {
+    "mode": "stratified",
+    "sizes": {
+      "train": 1750,
+      "val": 723,
+      "test": 615
+    },
+    "class_counts": {
+      "train": {
+        "numeric": 715,
+        "narrative": 349,
+        "hybrid": 516,
+        "out_of_scope": 170
+      },
+      "val": {
+        "numeric": 290,
+        "narrative": 166,
+        "hybrid": 207,
+        "out_of_scope": 60
+      },
+      "test": {
+        "numeric": 142,
+        "narrative": 332,
+        "hybrid": 95,
+        "out_of_scope": 46
+      }
+    }
+  },
+  "leakage": {
+    "threshold": 0.92,
+    "dropped_from_train": 341,
+    "train_before": 1750
+  },
+  "test_kind": "held-out pool groups (synthetic, planner-labelled)",
+  "models": {
+    "majority": {
+      "params": {},
+      "val": {
+        "n": 723,
+        "accuracy": 0.40110650069156295,
+        "macro_f1": 0.14313919052319843,
+        "per_class": {
+          "numeric": {
+            "precision": 0.40110650069156295,
+            "recall": 1.0,
+            "f1": 0.5725567620927937,
+            "support": 290
+          },
+          "narrative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 166
+          },
+          "hybrid": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 207
+          },
+          "out_of_scope": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 60
+          }
+        },
+        "confusion": [
+          [
+            290,
+            0,
+            0,
+            0
+          ],
+          [
+            166,
+            0,
+            0,
+            0
+          ],
+          [
+            207,
+            0,
+            0,
+            0
+          ],
+          [
+            60,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece": 0.016210745582390107
+      },
+      "test": {
+        "n": 615,
+        "accuracy": 0.23089430894308943,
+        "macro_f1": 0.09379128137384413,
+        "per_class": {
+          "numeric": {
+            "precision": 0.23089430894308943,
+            "recall": 1.0,
+            "f1": 0.3751651254953765,
+            "support": 142
+          },
+          "narrative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 332
+          },
+          "hybrid": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 95
+          },
+          "out_of_scope": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 46
+          }
+        },
+        "confusion": [
+          [
+            142,
+            0,
+            0,
+            0
+          ],
+          [
+            332,
+            0,
+            0,
+            0
+          ],
+          [
+            95,
+            0,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece": 0.18642293733086357
+      },
+      "calibration": {
+        "note": "the floor predicts the prior; not calibrated"
+      }
+    },
+    "logreg": {
+      "params": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      },
+      "val": {
+        "n": 723,
+        "accuracy": 0.7053941908713693,
+        "macro_f1": 0.6925762325296847,
+        "per_class": {
+          "numeric": {
+            "precision": 0.7258883248730964,
+            "recall": 0.9862068965517241,
+            "f1": 0.8362573099415205,
+            "support": 290
+          },
+          "narrative": {
+            "precision": 0.47619047619047616,
+            "recall": 0.42168674698795183,
+            "f1": 0.4472843450479233,
+            "support": 166
+          },
+          "hybrid": {
+            "precision": 0.8306451612903226,
+            "recall": 0.4975845410628019,
+            "f1": 0.622356495468278,
+            "support": 207
+          },
+          "out_of_scope": {
+            "precision": 0.8793103448275862,
+            "recall": 0.85,
+            "f1": 0.864406779661017,
+            "support": 60
+          }
+        },
+        "confusion": [
+          [
+            286,
+            0,
+            0,
+            4
+          ],
+          [
+            73,
+            70,
+            21,
+            2
+          ],
+          [
+            26,
+            77,
+            103,
+            1
+          ],
+          [
+            9,
+            0,
+            0,
+            51
+          ]
+        ],
+        "ece": 0.132080813908478
+      },
+      "test": {
+        "n": 615,
+        "accuracy": 0.8699186991869918,
+        "macro_f1": 0.8082394359215761,
+        "per_class": {
+          "numeric": {
+            "precision": 0.7784431137724551,
+            "recall": 0.9154929577464789,
+            "f1": 0.8414239482200647,
+            "support": 142
+          },
+          "narrative": {
+            "precision": 0.9931506849315068,
+            "recall": 0.8734939759036144,
+            "f1": 0.9294871794871795,
+            "support": 332
+          },
+          "hybrid": {
+            "precision": 0.7022900763358778,
+            "recall": 0.968421052631579,
+            "f1": 0.8141592920353983,
+            "support": 95
+          },
+          "out_of_scope": {
+            "precision": 0.92,
+            "recall": 0.5,
+            "f1": 0.647887323943662,
+            "support": 46
+          }
+        },
+        "confusion": [
+          [
+            130,
+            0,
+            12,
+            0
+          ],
+          [
+            14,
+            290,
+            26,
+            2
+          ],
+          [
+            3,
+            0,
+            92,
+            0
+          ],
+          [
+            20,
+            2,
+            1,
+            23
+          ]
+        ],
+        "ece": 0.043929337582937086
+      },
+      "calibration": {
+        "temperature": 1.8037250225178145,
+        "ece_val_before": 0.132080813908478,
+        "ece_val_after": 0.03891357187515376,
+        "ece_test_before": 0.043929337582937086,
+        "ece_test_after": 0.16044088651676644
+      },
+      "test_calibrated": {
+        "n": 615,
+        "accuracy": 0.8699186991869918,
+        "macro_f1": 0.8082394359215761,
+        "per_class": {
+          "numeric": {
+            "precision": 0.7784431137724551,
+            "recall": 0.9154929577464789,
+            "f1": 0.8414239482200647,
+            "support": 142
+          },
+          "narrative": {
+            "precision": 0.9931506849315068,
+            "recall": 0.8734939759036144,
+            "f1": 0.9294871794871795,
+            "support": 332
+          },
+          "hybrid": {
+            "precision": 0.7022900763358778,
+            "recall": 0.968421052631579,
+            "f1": 0.8141592920353983,
+            "support": 95
+          },
+          "out_of_scope": {
+            "precision": 0.92,
+            "recall": 0.5,
+            "f1": 0.647887323943662,
+            "support": 46
+          }
+        },
+        "confusion": [
+          [
+            130,
+            0,
+            12,
+            0
+          ],
+          [
+            14,
+            290,
+            26,
+            2
+          ],
+          [
+            3,
+            0,
+            92,
+            0
+          ],
+          [
+            20,
+            2,
+            1,
+            23
+          ]
+        ],
+        "ece": 0.16044088651676644
+      }
+    },
+    "gboost": {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "subsample": 0.8
+      },
+      "val": {
+        "n": 723,
+        "accuracy": 0.6154910096818811,
+        "macro_f1": 0.5566684074805224,
+        "per_class": {
+          "numeric": {
+            "precision": 0.632420091324201,
+            "recall": 0.9551724137931035,
+            "f1": 0.760989010989011,
+            "support": 290
+          },
+          "narrative": {
+            "precision": 0.36885245901639346,
+            "recall": 0.2710843373493976,
+            "f1": 0.3125,
+            "support": 166
+          },
+          "hybrid": {
+            "precision": 0.7238805970149254,
+            "recall": 0.46859903381642515,
+            "f1": 0.5689149560117303,
+            "support": 207
+          },
+          "out_of_scope": {
+            "precision": 0.896551724137931,
+            "recall": 0.43333333333333335,
+            "f1": 0.5842696629213483,
+            "support": 60
+          }
+        },
+        "confusion": [
+          [
+            277,
+            11,
+            2,
+            0
+          ],
+          [
+            86,
+            45,
+            35,
+            0
+          ],
+          [
+            41,
+            66,
+            97,
+            3
+          ],
+          [
+            34,
+            0,
+            0,
+            26
+          ]
+        ],
+        "ece": 0.1669698985683588
+      },
+      "test": {
+        "n": 615,
+        "accuracy": 0.6991869918699187,
+        "macro_f1": 0.6217934871221313,
+        "per_class": {
+          "numeric": {
+            "precision": 0.5759162303664922,
+            "recall": 0.7746478873239436,
+            "f1": 0.6606606606606606,
+            "support": 142
+          },
+          "narrative": {
+            "precision": 0.9375,
+            "recall": 0.7228915662650602,
+            "f1": 0.8163265306122449,
+            "support": 332
+          },
+          "hybrid": {
+            "precision": 0.4276315789473684,
+            "recall": 0.6842105263157895,
+            "f1": 0.5263157894736842,
+            "support": 95
+          },
+          "out_of_scope": {
+            "precision": 0.9375,
+            "recall": 0.32608695652173914,
+            "f1": 0.4838709677419355,
+            "support": 46
+          }
+        },
+        "confusion": [
+          [
+            110,
+            3,
+            28,
+            1
+          ],
+          [
+            33,
+            240,
+            59,
+            0
+          ],
+          [
+            30,
+            0,
+            65,
+            0
+          ],
+          [
+            18,
+            13,
+            0,
+            15
+          ]
+        ],
+        "ece": 0.06941519437229317
+      },
+      "calibration": {
+        "temperature": 1.8097723169068243,
+        "ece_val_before": 0.1669698985683588,
+        "ece_val_after": 0.04769960856636731,
+        "ece_test_before": 0.06941519437229317,
+        "ece_test_after": 0.0792686280873961
+      },
+      "test_calibrated": {
+        "n": 615,
+        "accuracy": 0.6991869918699187,
+        "macro_f1": 0.6217934871221313,
+        "per_class": {
+          "numeric": {
+            "precision": 0.5759162303664922,
+            "recall": 0.7746478873239436,
+            "f1": 0.6606606606606606,
+            "support": 142
+          },
+          "narrative": {
+            "precision": 0.9375,
+            "recall": 0.7228915662650602,
+            "f1": 0.8163265306122449,
+            "support": 332
+          },
+          "hybrid": {
+            "precision": 0.4276315789473684,
+            "recall": 0.6842105263157895,
+            "f1": 0.5263157894736842,
+            "support": 95
+          },
+          "out_of_scope": {
+            "precision": 0.9375,
+            "recall": 0.32608695652173914,
+            "f1": 0.4838709677419355,
+            "support": 46
+          }
+        },
+        "confusion": [
+          [
+            110,
+            3,
+            28,
+            1
+          ],
+          [
+            33,
+            240,
+            59,
+            0
+          ],
+          [
+            30,
+            0,
+            65,
+            0
+          ],
+          [
+            18,
+            13,
+            0,
+            15
+          ]
+        ],
+        "ece": 0.0792686280873961
+      }
+    }
+  },
+  "chosen": "logreg",
+  "chosen_rule": "best val macro-F1 among logreg and gboost; a tie goes to logreg",
+  "onnx_equivalence": {
+    "logreg": {
+      "n": 1000,
+      "max_abs_diff": 1.7881393432617188e-07,
+      "tolerance": 1e-05,
+      "within_tolerance": true,
+      "argmax_agrees": true
+    },
+    "gboost": {
+      "n": 1000,
+      "max_abs_diff": 3.0332731648652356e-07,
+      "tolerance": 1e-05,
+      "within_tolerance": true,
+      "argmax_agrees": true
+    }
+  },
+  "routing_latency_ms": {
+    "n": 1000,
+    "p50": 0.011416967026889324,
+    "p99": 0.016207934822887182,
+    "note": "ONNX classifier only, one CPU thread, one vector at a time; the embedding is not included"
+  },
+  "artifacts": "artifacts/router/v2",
+  "mlflow": {
+    "tracking_uri": "ml/router/mlruns",
+    "run_ids": {
+      "majority": "d287f8eb959f480bbdfa113ac769a2a4",
+      "logreg": "d7fd3d001ca845f88020d71242d43f0b",
+      "gboost": "b53787ac0eaa4463a56c4c3e26ac1588"
+    }
+  },
+  "real_test": "NOT MEASURED: eval/sets/router_test.jsonl does not exist"
+}

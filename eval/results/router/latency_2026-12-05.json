@@ -1,0 +1,30 @@
+{
+  "kind": "router_latency",
+  "created": "2026-12-05T23:09:49+00:00",
+  "router": "v2",
+  "n": 1000,
+  "embedder_threads": 2,
+  "classifier_threads": 1,
+  "one_question_at_a_time": true,
+  "embedding_ms": {
+    "p50": 5.001,
+    "p95": 6.598,
+    "p99": 7.081
+  },
+  "classifier_ms": {
+    "p50": 0.02,
+    "p95": 0.026,
+    "p99": 0.037
+  },
+  "total_ms": {
+    "p50": 5.029,
+    "p95": 6.622,
+    "p99": 7.104
+  },
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "processor": "arm",
+    "cpu_count": 12
+  },
+  "note": "this machine (a laptop), not the serving box; questions are the labelled router pool's, drawn with seed 13"
+}

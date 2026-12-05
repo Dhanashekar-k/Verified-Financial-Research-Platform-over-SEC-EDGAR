@@ -197,6 +197,48 @@ def split_by_group(
     )
 
 
+def rebalance_train_val(
+    rows: Sequence[LabeledQuestion],
+    seed: int,
+    test_groups: Iterable[str],
+    *,
+    val_fraction: float = 0.25,
+) -> Split:
+    """The same test groups, with the rest of the groups divided between train and val **by class**.
+
+    ``split_by_group`` balances only the number of rows, so with 23 out-of-scope templates seed 13
+    gave train 9 of them (107 rows), val 9 (139) and test 5 (54): the router was validated on more
+    out-of-scope templates than it trained on. Here ``test_groups`` stay exactly as given (so a
+    score is comparable with the earlier run's test set) and each remaining group goes to train
+    or val, whichever is further below its target share of that group's classes (a seeded shuffle
+    breaks ties). Every group stays whole; deterministic in ``seed``."""
+    frozen = set(test_groups)
+    by_group: dict[str, list[LabeledQuestion]] = defaultdict(list)
+    for r in rows:
+        by_group[r.group].append(r)
+    rest = sorted(g for g in by_group if g not in frozen)
+    random.Random(seed).shuffle(rest)
+    rest.sort(key=lambda g: -len(by_group[g]))  # big groups first; the shuffle orders equal sizes
+    totals = Counter(r.label for g in rest for r in by_group[g])
+    share = {"train": 1 - val_fraction, "val": val_fraction}
+    held: dict[str, Counter[str]] = {"train": Counter(), "val": Counter()}
+    placed: dict[str, list[LabeledQuestion]] = {"train": [], "val": []}
+    for g in rest:
+        mix = Counter(r.label for r in by_group[g])
+
+        def need(part: str, mix: Counter[str] = mix) -> float:
+            return sum(
+                n * (share[part] * totals[c] - held[part][c]) / max(share[part] * totals[c], 1)
+                for c, n in mix.items()
+            )
+
+        part = max(("train", "val"), key=lambda p: (need(p), p == "train"))
+        placed[part].extend(by_group[g])
+        held[part].update(mix)
+    test = [r for r in rows if r.group in frozen]
+    return Split(placed["train"], placed["val"], test)
+
+
 # --- leakage -------------------------------------------------------------------------------------
 
 

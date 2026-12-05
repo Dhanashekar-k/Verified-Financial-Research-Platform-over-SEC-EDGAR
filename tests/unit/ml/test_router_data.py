@@ -113,3 +113,22 @@ def test_the_label_file_must_exist_and_round_trips(tmp_path: Path) -> None:
     assert D.load_labeled(p) == rows
     assert D.data_sha256(rows) == D.data_sha256(list(reversed(rows)))
     assert LabeledQuestion.model_validate_json(rows[0].model_dump_json()) == rows[0]
+
+
+def test_rebalancing_keeps_the_test_groups_and_spreads_each_class_over_train_and_val() -> None:
+    rows = stub_labeled(13)
+    legacy = D.split_by_group(rows, 13)
+    frozen = {r.group for r in legacy.test}
+    s = D.rebalance_train_val(rows, 13, frozen)
+    assert {r.id for r in s.test} == {r.id for r in legacy.test}  # the test set did not move
+    assert sorted(r.id for r in s.train + s.val) == sorted(r.id for r in legacy.train + legacy.val)
+    owner: dict[str, str] = {}
+    for name, part in (("train", s.train), ("val", s.val)):
+        for r in part:
+            assert owner.setdefault(r.group, name) == name, "a group was split"
+    for label in CLASSES:  # train holds about three times what val holds, in every class
+        tr = sum(r.label == label for r in s.train)
+        va = sum(r.label == label for r in s.val)
+        assert tr > va > 0, (label, tr, va)
+    again = D.rebalance_train_val(rows, 13, frozen)
+    assert [r.id for r in again.train] == [r.id for r in s.train]

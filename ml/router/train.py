@@ -120,6 +120,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         D.assert_disjoint(rows, D.forbidden_questions())
     embedder, embedder_name = load_embedder("stub" if args.stub else args.embedder)
     split = D.split_by_group(rows, seed)
+    if args.split == "stratified":  # same test groups, train and val balanced by class
+        split = D.rebalance_train_val(rows, seed, {r.group for r in split.test})
 
     def feats(part: list[LabeledQuestion]) -> tuple[np.ndarray, np.ndarray]:
         return embed(embedder, [r.question for r in part]), to_indices([r.label for r in part])
@@ -274,7 +276,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "data_sha256": data_hash,
         "n_rows": len(rows),
         "labels_file": None if args.stub else str(args.labels),
-        "splits": {"sizes": split.sizes(), "class_counts": split.class_counts()},
+        "splits": {
+            "mode": args.split,
+            "sizes": split.sizes(),
+            "class_counts": split.class_counts(),
+        },
         "leakage": leakage,
         "test_kind": "held-out pool groups (synthetic, planner-labelled)",
         "models": models,
@@ -297,7 +303,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     report_dir = Path(args.reports)
     report_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y-%m-%d")
-    path = report_dir / f"{stamp}_seed{seed}_{'stub' if args.stub else 'train'}.json"
+    kind = "stub" if args.stub else ("train" if args.split == "legacy" else "train_stratified")
+    path = report_dir / f"{stamp}_seed{seed}_{kind}.json"
     path.write_text(json.dumps(report, indent=2) + "\n")
     report["report_path"] = str(path)
     return report
@@ -308,6 +315,13 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--labels", default=str(D.LABELS_PATH))
     ap.add_argument("--embedder", default="bge", choices=["bge", "stub"])
+    ap.add_argument(
+        "--split",
+        default="stratified",
+        choices=["stratified", "legacy"],
+        help="legacy: groups balanced by row count only (the first run); stratified: the same "
+        "test groups, train and val balanced by class (Sprint C)",
+    )
     ap.add_argument(
         "--stub", action="store_true", help="planted data + hashed features (a code check)"
     )
