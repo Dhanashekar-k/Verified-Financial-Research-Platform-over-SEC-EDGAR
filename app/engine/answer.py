@@ -105,6 +105,9 @@ class Answer(BaseModel):
     answer_markdown: str
     claims: list[Claim] = []
     refusal: Refusal | None = None
+    # Limits on an answer that was given (ADR-051): assumed period, "read from the filing text",
+    # a restatement. A partial answer is claims + caveats, not a refusal.
+    caveats: list[str] = []
 
     def primary_claim(self) -> Claim | None:
         """The claim numeric scoring reads: the one marked primary, else the first numeric one."""

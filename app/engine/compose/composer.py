@@ -50,17 +50,20 @@ Rules, all of them binding:
    restated value only through the note's own latest_provenance, and when a note has none, say
    that it was restated without giving a number. For a growth result, say which period it is
    measured from (`growth_from`).
-6. If the material does not answer the question, or answers only part of it, say what is
-   missing: set `refusal` {"reason": one sentence, "found": [what the material does support],
-   "missing": [what would have been needed]}. List a NOT FOUND result under "missing". Never
-   fill a gap from memory or guess. You may keep supported claims in a partial answer.
+6. Answer as much as the material supports. If it supports part of the question, state that part
+   in claims and put each limit in `caveats` (a list of short strings: what is missing, an
+   assumed period, a restatement, "read from the filing text, not from XBRL"); do NOT set
+   `refusal` for a partial answer. Set `refusal` {"reason": one sentence, "found": [what the
+   material does support], "missing": [what would have been needed]} only when no claim in the
+   material addresses the question, and then leave `claims` empty. List a NOT FOUND result under
+   `caveats` (or `missing` in a refusal). Never fill a gap from memory or guess.
 7. `answer_markdown` cites claims with [n] markers in the order of `claims`. Mark the claim that
    answers the question directly with "primary": true (one claim).
 8. State a period the user did not name only when a PERIOD NOTE says how it was chosen: then say
    which fiscal period the figures are for.
 9. When TEXT ONLY is present, no computed figure exists for what was asked. Answer from PASSAGES
-   with claims of kind "text" and verbatim quotes (rules 3 and 4); write no numeric claim. Set
-   `refusal` only if the passages do not answer the question.
+   with claims of kind "text" and verbatim quotes (rules 3 and 4); write no numeric claim. Put
+   any limit in `caveats`; set `refusal` only if the passages do not answer the question.
 """
 
 

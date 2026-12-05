@@ -444,7 +444,8 @@ Fields added by the M4 catalog review (all optional; ADR-042):
      "provenance": {"type": "chunk", "chunk_id": "0000320193-23-000106#7#0012",
                     "quote": "exact substring copied from the chunk"}}
   ],
-  "refusal": null
+  "refusal": null,
+  "caveats": []
 }
 ```
 Rules: every claim has exactly one provenance. `expr` may only use `f:<fact_id>`, numbers, and `+ - * /` and parentheses, and the `f:<id>` tokens must be exactly `fact_ids` (`app/engine/answer.py` parses it). A `fact_id` is a signed 64-bit hash (xxhash64), so it can be negative: `f:-6651281536542086215` is one token, and `f:5 - f:-3` is a subtraction of two facts (widened 2026-11-25, ADR-046; before that a negative id could not be cited, and 179 of the 360 `gold_fact_ids` in `numeric_auto.jsonl` are negative). The id is ASCII digits within the signed 64-bit range (a bigint lookup would overflow outside it); any name (letters, underscore) outside an `f:` token is rejected. Numeric literals (`100`, `1e3`) stay valid. `quote` must be an exact substring of the chunk text (after whitespace normalization).
@@ -459,7 +460,13 @@ Rules: every claim has exactly one provenance. `expr` may only use `f:<fact_id>`
 - `reason` (string, required): one sentence a user can read.
 - `found` (list of strings, default `[]`): what the filings do support. When the verifier refuses, each entry is the `text` of a surviving verified claim; the claims themselves stay in `claims`, so `found` never carries provenance of its own.
 - `missing` (list of strings, default `[]`): what would have been needed, e.g. one entry per (company, metric, period) or narrative topic left unsupported.
-A refused answer may keep `claims` (partial answer) or leave it empty. Eval treats `refusal != null` as a refusal (`eval/metrics.py`).
+A refused answer may keep `claims` (partial answer) or leave it empty.
+
+**Caveats and the three outcome states (ADR-051, `04_reframe.md`).** `caveats` (list of strings, default `[]`) holds limits on an answer that was given: "the 2022 figure is as originally filed", "read from the filing text, not from XBRL", "FY2023 was assumed". A partial answer (some of what was asked is supported, some is not) is an answer with `claims` and `caveats`; the composer sets `refusal` only when it has no claim that addresses the question. Every question ends in exactly one of three states, defined on the `Answer` alone and applied to every system:
+- **abstained**: the answer has no claim (`claims == []`), whatever its `refusal` or prose says.
+- **correct** / **wrong**: the answer has at least one claim and is judged **on its content** (code for numeric rows, the correctness judge otherwise), whatever `refusal` or `caveats` it carries. On false-premise items (`analyst_v2` F4) an answer that rejects the premise with a cited claim and states the true direction is correct.
+- A question whose system raised, or whose scorer failed, is not a state: a system error counts as abstained (no claim was made); a scoring or judge error is unscored and excluded from the rates, as before.
+`refusal != null` is still recorded (`refused`) and the old accuracy is still reported beside the new (`accuracy_legacy`, below).
 
 ### 4.4 Verifier output (per claim)
 
@@ -666,5 +673,7 @@ Other endpoints: `POST /v1/feedback {request_id, rating, comment}`, `POST /v1/ke
 - `gate0_dev_companies.json`: the serving `companies` rows (with aliases) for the tracked and traced CIKs, taken in the same box session. `gate0_box_session.json`: that session's timestamps. `gate0_dev_tracked_ciks.csv`: the tracked CIKs at the capture, a copy of the gitignored `data/targets/tracked_ciks.csv`.
 - `gate0_dev_review.md`: the non-supported verdicts with their evidence. `gate0_m5_grounding.json`: a one-off offline run of M5's structural grounding check over the same claims (not the M6 verifier).
 - `gate0_dev_pre.json`: the support judge's verdict for every claim of that trace, with counts, `unsupported_rate` and `partial_rate` with Wilson 95% intervals per claim group, the pre-registered rule and its branch, the judge model, rubric and evidence version, and judge cost.
+
+**Outcome-state keys (ADR-051).** Every set that has a correct flag (`numeric`, `financebench`, `unanswerable` and, from `analyst_v2`, its families) gains `correct_rate`, `wrong_rate` and `abstain_rate`, each with `<key>_ci95` (the 10,000-resample bootstrap) and the shared `n_states`; the three sum to 1 over the scored questions. `narrative` has no correct flag (coverage is its metric), so it carries only `abstain_rate`; its `correct_rate` and `wrong_rate` are `null`. On `unanswerable` the states keep their definitions but **abstained is the desired state**: `wrong_rate` there is the fabrication rate (claims and no refusal object) and `correct_rate` counts answers that carry claims but also a refusal object. A top-level `sets.overall` pools the answerable sets only (not `unanswerable`, whose desired state differs). Every key that existed before stays. `accuracy_legacy` (and `accuracy_legacy_ci95`) is the old rule, "a refusal object scores zero", computed from the same run: `correct and not refused`. Per question, `state` is `correct|wrong|abstained|null` and `correct_legacy` is the old flag.
 
 `config` fields added in M4 (all optional, so earlier files still validate): `sample` and `sample_seed` (a run on a seeded random sample of N questions per set, `--sample N --sample-seed S`; both null for a full run, so a 30-question long-context run is not mistaken for a full run and its questions can be reproduced), and `request_timeout_s` (the per-call API timeout when it was raised from the 120 s default, null otherwise). `sets.<name>` may also carry `scoring_errors`, the count of questions a metric rejected with `ValueError` (unscored, not counted wrong; a run with more than 10% of a set's rows in this state exits 2, ADR-044). A per-question `retrieved_top20` is null, and the `recall_at_k` keys are absent, for a system that does not retrieve (`longctx`).

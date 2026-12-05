@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from decimal import Decimal
+from typing import Literal
 
 from app.engine.answer import Answer
 from eval.schemas import NumericRow
@@ -32,12 +33,51 @@ _GOLD_UNITS = {"USD", "shares", "USD/shares", "ratio"}  # the units a NumericRow
 _PER_SHARE = {"usd/shares", "usd/share", "usd per share", "$/share", "usd", "$", "dollars"}
 
 
+OutcomeState = Literal["correct", "wrong", "abstained"]
+
+
 def refused(answer: Answer) -> bool:
     """Deterministic refusal test: ``answer.refusal is not None``.
 
     Used for the unanswerable set (refusal rate) and the answerable sets (false-refusal rate).
+    Since ADR-051 a refusal no longer decides correctness: see ``abstained`` and ``outcome_state``.
     """
     return answer.refusal is not None
+
+
+def abstained(answer: Answer) -> bool:
+    """The answer makes no claim (ADR-051, 04_reframe.md). Whatever its ``refusal``, ``caveats``
+    or prose say, an answer with at least one claim is judged on its content."""
+    return not answer.claims
+
+
+def outcome_state(
+    answer: Answer | None, correct: bool | None, *, unanswerable: bool = False
+) -> OutcomeState | None:
+    """The one of three states a question ends in.
+
+    ``answer is None`` (the system raised) is abstained: no claim was made. A question whose
+    scorer failed (``correct is None`` with claims) has no state. With claims, ``correct``
+    decides correct or wrong; on the unanswerable set no claim is wrong-or-right on content, so
+    claims plus a refusal object are ``correct`` and claims alone are ``wrong`` (a fabrication).
+    """
+    if answer is None or abstained(answer):
+        return "abstained"
+    if unanswerable:
+        return "correct" if refused(answer) else "wrong"
+    if correct is None:
+        return None
+    return "correct" if correct else "wrong"
+
+
+def premise_corrected(answer: Answer, judge_label: str) -> bool:
+    """False-premise items (ADR-051): correct when the answer states the correction with at
+    least one cited claim. ``judge_label`` is the correctness judge's label against the gold
+    correction sentence; a refusal with no claim is not a correction. An unknown label raises
+    ValueError (a judge-contract break)."""
+    if judge_label not in ("correct", "incorrect", "refused"):
+        raise ValueError(f"unknown correctness label {judge_label!r}")
+    return judge_label == "correct" and bool(answer.claims)
 
 
 def _scaled(tokens: list[str], head: set[str]) -> Decimal | None:
@@ -92,15 +132,15 @@ def numeric_correct(answer: Answer, row: NumericRow) -> bool:
 
     ``gold_value`` is the as-filed value (ADR-017): a claim equal to ``latest_value`` on a
     restated row is incorrect. At gold == 0 the relative term is 0, so ``tolerance_abs`` alone
-    decides. A refusal, a missing primary claim, a claim without a value, or units that can't be
-    reconciled are all incorrect. A row whose own gold unit is not one of ``_GOLD_UNITS`` is
-    malformed: it raises ValueError (a scoring error, unscored, counted by the 10% guard in
-    ``eval/run.py``) for every system, instead of scoring them all incorrect.
+    decides. A missing primary claim, a claim without a value, or units that can't be
+    reconciled are incorrect. A refusal object does not decide (ADR-051): an answer that carries
+    a refusal or caveats and also a correct primary claim is correct. A row whose own gold unit
+    is not one of ``_GOLD_UNITS`` is malformed: it raises ValueError (a scoring error, unscored,
+    counted by the 10% guard in ``eval/run.py``) for every system, instead of scoring them all
+    incorrect.
     """
     if row.unit not in _GOLD_UNITS:
         raise ValueError(f"{row.id}: gold unit {row.unit!r} is not one of {sorted(_GOLD_UNITS)}")
-    if refused(answer):
-        return False
     claim = answer.primary_claim()
     if claim is None or claim.kind == "text" or claim.value is None:
         return False

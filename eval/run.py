@@ -119,6 +119,34 @@ def score(
     gold_chunks: dict[str, list[str]],
 ) -> None:
     """Fill ``outcome.scores``. Judge calls may raise BatchPending (caller retries the round)."""
+    try:
+        _score(outcome, judge, gold_chunks)
+    finally:  # the state and the legacy flag follow whatever the scorers decided, even a failure
+        _finish_states(outcome)
+
+
+def _finish_states(outcome: Outcome) -> None:
+    """ADR-051: the three-state outcome, and the pre-ADR-051 flag (a refusal object scores zero)
+    computed from the same run so both can be reported side by side."""
+    ans, s = outcome.answer, outcome.scores
+    if "judge_error" in s or "scoring_error" in s:
+        return  # unscored: no state, excluded from every rate
+    if ans is None and not outcome.error:
+        return  # a batch round still pending
+    unanswerable = isinstance(outcome.row, UnanswerableRow)
+    s["state"] = metrics.outcome_state(ans, s.get("correct"), unanswerable=unanswerable)
+    correct = s.get("correct")
+    if unanswerable:
+        s["correct_legacy"] = correct
+    elif correct is not None:
+        s["correct_legacy"] = bool(correct) and not s.get("refused")
+
+
+def _score(
+    outcome: Outcome,
+    judge: AccountingLLM | None,
+    gold_chunks: dict[str, list[str]],
+) -> None:
     ans, row, s = outcome.answer, outcome.row, outcome.scores
     if ans is None:
         if outcome.error:
@@ -133,7 +161,8 @@ def score(
     s["refused"] = refused
 
     if isinstance(row, UnanswerableRow):
-        s["correct"] = refused
+        # the system did not assert an answer: a refusal object, or no claim at all (ADR-051)
+        s["correct"] = None if refused is None else bool(refused or metrics.abstained(ans))
         return
     if isinstance(row, NumericRow):
         s["correct"] = _unimplemented(metrics.numeric_correct, ans, row)
@@ -190,6 +219,36 @@ def _with_ci(values: Sequence[Any]) -> tuple[float | None, list[float] | None, i
     return sum(vals) / len(vals), [lo, hi], len(vals)
 
 
+STATES = ("correct", "wrong", "abstained")
+
+
+def rates_from_states(states: Sequence[str | None], *, with_correct: bool = True) -> dict[str, Any]:
+    """``correct_rate``, ``wrong_rate`` and ``abstain_rate`` with bootstrap CIs over the questions
+    that have a state (ADR-051). Without a correct flag (narrative) only ``abstain_rate`` exists
+    and the other two are None."""
+    have = [s for s in states if s is not None]
+    res: dict[str, Any] = {"n_states": len(have)}
+    for state, key in zip(STATES, ("correct_rate", "wrong_rate", "abstain_rate"), strict=True):
+        if state != "abstained" and not with_correct:
+            res[key], res[f"{key}_ci95"] = None, None
+            continue
+        v, ci, _ = _with_ci([s == state for s in have])
+        res[key], res[f"{key}_ci95"] = v, ci
+    return res
+
+
+def state_rates(rows: Sequence[Outcome], *, with_correct: bool = True) -> dict[str, Any]:
+    """``rates_from_states`` over outcomes; a question whose judge or scorer failed has none."""
+    return rates_from_states(
+        [
+            o.scores.get("state")
+            for o in rows
+            if "judge_error" not in o.scores and "scoring_error" not in o.scores
+        ],
+        with_correct=with_correct,
+    )
+
+
 def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
     by_set: dict[str, list[Outcome]] = {}
     for o in outcomes:
@@ -208,11 +267,14 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
         else:
             acc, ci, n_scored = _with_ci([o.scores.get("correct") for o in rows])
             res.update(accuracy=acc, ci95=ci, n_scored=n_scored)
+            leg, leg_ci, _ = _with_ci([o.scores.get("correct_legacy") for o in rows])
+            res.update(accuracy_legacy=leg, accuracy_legacy_ci95=leg_ci)
             if name == "financebench":
                 res["judge_kappa"] = kappa
                 rr, rci, _ = _with_ci([o.scores.get("refused") for o in rows])
                 res["judge_kappa_source"] = None if kappa is None else "eval/judges/kappa.json"
                 res.update(refusal_rate=rr, refusal_rate_ci95=rci)
+        res.update(state_rates(rows, with_correct=name != "narrative"))
         for k in RECALL_KS:
             v, ci, n_scored = _with_ci([o.scores.get(f"recall_at_{k}") for o in rows])
             if n_scored:
@@ -226,6 +288,9 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
     answerable = [o for o in outcomes if o.set_name in ANSWERABLE]
     fr, _, _ = _with_ci([o.scores.get("refused") for o in answerable])
     sets["answerable_false_refusal"] = fr
+    pooled = [o for o in answerable if o.set_name != "narrative"]
+    if pooled:  # every set with a correct flag, unanswerable excluded (its desired state differs)
+        sets["overall"] = SetResult.model_validate({"n": len(pooled), **state_rates(pooled)})
     # n is the number of claims asked about; the unsupported-claim rates need the support judge
     # with chunk text (M6) and stay NOT MEASURED.
     n_claims = sum(len(o.answer.claims) for o in outcomes if o.answer is not None)
@@ -461,6 +526,8 @@ def build_results(
             extra["gold_answer"] = o.row.gold_answer
         if ans is not None:
             extra["answer_markdown"] = ans.answer_markdown
+            extra["n_claims"] = len(ans.claims)
+            extra["caveats"] = list(ans.caveats)
             extra["refusal"] = ans.refusal.model_dump() if ans.refusal else None
         per_q.append(
             PerQuestion(

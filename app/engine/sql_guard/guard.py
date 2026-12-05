@@ -5,8 +5,8 @@ Shekar-owned module. Implemented by Claude at Shekar's request (2026-11-25, ADR-
 
 M05 section 3.5: exactly one SELECT; tables limited to ``{facts, companies}``; functions limited
 to an allow-list; no comments, no chained statements, no writing CTEs; LIMIT injected or clamped
-to 200. Nothing in the engine calls it: the text-to-SQL fallback was removed (ADR-050) and the guard and
-its tests are kept as a security artefact.
+to 200. Nothing in the engine calls it: the text-to-SQL fallback was removed (ADR-050) and the
+guard and its tests are kept as a security artefact.
 
 How it holds:
 
