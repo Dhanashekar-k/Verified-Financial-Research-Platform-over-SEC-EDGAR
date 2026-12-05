@@ -206,7 +206,7 @@ edgar-verified-qa/
 2. **Auth:** `Authorization: Bearer <key>` → SHA-256 → lookup in `api_keys` (one indexed read; no key cache, ADR-070).
 3. **Rate limit:** token bucket per key in Postgres (`api_bucket`, one atomic upsert) (for example 20 requests/hour, burst 5). Global **spend guard:** if today's LLM cost is at or above the cap, return 503 with a friendly message.
 4. **Cache:** key = sha256(normalized question + tenant + corpus_version + engine_version). On a hit, return in under 100 ms.
-5. **Router:** the ONNX classifier gives probabilities over {numeric, narrative, hybrid, out_of_scope}. If max p < τ, an LLM router (Haiku 5.5, structured output) decides.
+5. **Router:** the ONNX classifier gives probabilities over {numeric, narrative, hybrid, out_of_scope}. If max p < τ, the planner (step 6) decides the route as it always did; a confident `out_of_scope` skips the planner, a confident `narrative` is planned by rules when they can place company and years, and a confident `numeric` skips retrieval and uses the Haiku composer (ADR-074).
 6. **Plan:** Haiku 5.5 with structured output → `QueryPlan` (companies, periods, metrics from the catalog enum, operation, narrative topics, section hints). Entity resolution in code (rapidfuzz + aliases) fills in CIKs.
 7. **Numeric branch:** the plan compiler turns metric + period + operation into parameterized SQL over `facts` and returns values with fact IDs and a provenance expression.
 8. **Narrative branch:** lexical top-50 and dense top-50 (filtered by CIK/year with `hnsw.iterative_scan`) → RRF → rerank the top 30 → top 8 chunks.

@@ -109,3 +109,20 @@ def test_rules_decline_what_they_cannot_place() -> None:
 
 def test_a_word_that_is_a_ticker_in_lower_case_is_not_a_company() -> None:
     assert rule_plan("what did all the analysts say about it", idx()) is None
+
+
+def test_rules_decline_a_name_they_cannot_place_and_a_span_of_years() -> None:
+    i = idx()
+    # one company is known, the other is not: the planner decides, never "Apple only"
+    assert rule_plan("What did Apple and Zzyzx Quantum say about tariffs in 2023?", i) is None
+    # a span would lose the middle year
+    assert rule_plan("How did Apple describe risks from 2021 to 2023?", i) is None
+    assert rule_plan("How did Apple describe risks in 2021-2023?", i) is None
+    # a capitalised word that is not a company is a reason to decline too
+    assert rule_plan("What did Apple say about Risk Factors in 2023?", i) is None
+
+
+def test_rules_read_a_possessive_and_a_conjunction_without_eating_them() -> None:
+    plan = rule_plan("Compare Apple's and Microsoft's risk factors in 2023", idx())
+    assert plan is not None
+    assert [c.mention for c in plan.companies] == ["Apple", "Microsoft"]

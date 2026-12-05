@@ -49,3 +49,12 @@ def test_the_factory_builds_the_engine_and_each_arm() -> None:
         for flag, value in flags.items():
             if flag in ("use_sql", "use_calc"):
                 assert getattr(system, flag) is value
+
+
+def test_an_unknown_engine_system_is_refused() -> None:
+    import pytest
+
+    from app.engine.factory import engine_system
+
+    with pytest.raises(KeyError, match="unknown engine system"):
+        engine_system("typo")

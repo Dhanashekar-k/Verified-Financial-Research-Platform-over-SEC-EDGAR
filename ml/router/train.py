@@ -214,6 +214,10 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     for name in contenders:
         path = export(fitted[name], vdir / "models" / f"{name}.onnx")
         equivalence[name] = check_equivalence(fitted[name], path, sample)
+    if not (equivalence[chosen]["within_tolerance"] and equivalence[chosen]["argmax_agrees"]):
+        raise RuntimeError(
+            f"the ONNX export of {chosen} differs from scikit-learn: {equivalence[chosen]}"
+        )
     shutil.copy(vdir / "models" / f"{chosen}.onnx", vdir / "model.onnx")
     (vdir / "labels.json").write_text(
         json.dumps(

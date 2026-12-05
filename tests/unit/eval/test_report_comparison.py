@@ -350,3 +350,17 @@ def test_the_filtered_ablation_is_a_second_table_that_does_not_replace_the_first
     )
     assert "2026-1_cumulative" in full and "2026-2_filtered" in full
     assert report.FILTERED_TITLE in full
+
+
+def test_a_router_run_never_stands_in_for_the_planner_run(tmp_path: Any) -> None:
+    """ADR-074: a tau-sweep run is an engine dev run with the same sets; it must not replace the
+    planner-routed run in the tables, but it can still be asked for by id."""
+    base = with_config(run("engine", "h", "dev", {"a": True}, run_id="2026-1"), mode="batch")
+    routed = with_config(
+        run("engine", "h", "dev", {"a": False}, run_id="2026-2"),
+        mode="batch",
+        router="onnx+llm@0.9",
+    )
+    write_all(tmp_path, base, routed)
+    assert [r["run_id"] for r in report.select_runs(tmp_path)] == ["2026-1"]
+    assert [r["run_id"] for r in report.select_runs(tmp_path, explicit=["2026-2"])] == ["2026-2"]

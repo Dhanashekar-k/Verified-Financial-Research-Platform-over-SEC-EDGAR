@@ -60,8 +60,8 @@ def _correct_by_id(results: dict[str, Any]) -> dict[str, float]:
 def summarize(path: Path, baseline: dict[str, Any] | None) -> dict[str, Any]:
     r = json.loads(path.read_text())
     cfg = r["config"]
-    if cfg.get("split") == "test":
-        raise ValueError(f"{path} is a test-split run: the sweep reads dev only")
+    if cfg.get("split") != "dev":
+        raise ValueError(f"{path} is a {cfg.get('split')!r}-split run: the sweep reads dev only")
     pq = r["per_question"]
     n = len(pq)
     local = sum(q.get("route_source") == "classifier" for q in pq)
@@ -112,7 +112,7 @@ def aggregate(paths: Sequence[Path], *, margin: float = -0.02) -> dict[str, Any]
         row["tau"] = float(row["router"].split("@")[1])
     rows.sort(key=lambda r: r["tau"])
     ok = [r for r in rows if r.get("accuracy_vs_planner", {}).get("ci95", [-1.0])[0] >= margin]
-    knee = max(ok, key=lambda r: (r["local_share"] or 0.0, -r["tau"]), default=None)
+    knee = max(ok, key=lambda r: (r["local_share"] or 0.0, r["tau"]), default=None)
     return {
         "kind": "router_tau_sweep",
         "status": "DRAFT until Sprint C chooses tau and writes the ADR",

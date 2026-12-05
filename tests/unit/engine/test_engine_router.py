@@ -257,3 +257,10 @@ def test_the_router_named_in_cfg_extra_is_loaded_from_its_directory(tmp_path: Pa
     c.extra = {"router": "bogus"}
     with pytest.raises(ValueError, match="unknown router"):
         engine(spy).answer("How much net income did Apple report?", c)
+
+
+def test_the_recorded_route_is_the_one_the_engine_ran() -> None:
+    # classifier says numeric, the planner's plan is narrative: the engine runs the narrative plan
+    llm, spy = LLM(narrative_plan(), TEXT_ANSWER), Spy()
+    _, route = ask(engine(spy, "numeric"), llm, "What did Apple say about services?")
+    assert route["route"] == "narrative" and route["route_source"] == "classifier"

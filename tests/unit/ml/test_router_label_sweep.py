@@ -190,3 +190,22 @@ def test_the_sweep_commands_are_dev_runs_with_the_router_flag() -> None:
     ]
     assert "planner" in cmds[0] and "--router-dir" not in cmds[0]
     assert "onnx+llm@0.7" in cmds[1] and cmds[1][cmds[1].index("--split") + 1] == "dev"
+
+
+def test_equal_local_share_goes_to_the_higher_tau(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(sweep, "OUT", tmp_path / "sweep.json")
+    good = [True] * 90 + [False] * 10
+    base = results(tmp_path / "b.json", "planner", good, 0)
+    a = results(tmp_path / "a.json", "onnx+llm@0.8", good, 50)
+    b = results(tmp_path / "c.json", "onnx+llm@0.9", good, 50)
+    assert sweep.aggregate([base, a, b])["knee_tau"] == 0.9
+
+
+def test_only_a_dev_run_is_read(tmp_path: Path) -> None:
+    base = results(tmp_path / "b.json", "planner", [True, False], 0)
+    for split in ("all", "test"):
+        other = results(tmp_path / f"{split}.json", "onnx+llm@0.5", [True, False], 1, split=split)
+        with pytest.raises(ValueError, match="dev only"):
+            sweep.aggregate([base, other])

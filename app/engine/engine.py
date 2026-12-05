@@ -403,16 +403,17 @@ class EngineSystem:
                 plan = attach_ciks(plan, self._company_index(cfg.dsn))
                 diag.timings_ms["plan"] = (time.perf_counter() - t0) * 1000
         diag.plan = plan
-        if route is None:
-            record_route(plan.intent)
-        elif route.source == "classifier":
-            record_route(route.label or plan.intent, "classifier", route.confidence)
-        else:
-            record_route(plan.intent, "planner", route.confidence)
         # numeric route: the compiler's numbers are the answer; no passages unless it abstains
         numeric_route = (
             route is not None and route.source == "classifier" and route.label == "numeric"
         )
+        # the route recorded is the one the engine runs: the plan's intent, except that a
+        # confident numeric route over a hybrid plan runs as numeric (no passages)
+        taken = "numeric" if numeric_route and plan.intent == "hybrid" else plan.intent
+        if route is None:
+            record_route(taken)
+        else:
+            record_route(taken, route.source, route.confidence)
 
         names = {cik: r.name for cik, r in self._company_index(cfg.dsn).records.items()}
         if plan.intent == "out_of_scope":

@@ -193,6 +193,8 @@ def engine_system(name: str = "engine", **kwargs: Any) -> System:
     from app.engine.engine import EngineSystem
     from app.engine.retrieval.query import RetrievalConfig
 
+    if name != "engine" and name not in ENGINE_ARMS:
+        raise KeyError(f"unknown engine system {name!r}; known: engine, {', '.join(ENGINE_ARMS)}")
     flags = ENGINE_ARMS.get(name, {})
     system = EngineSystem(
         use_sql=flags.get("use_sql", True),

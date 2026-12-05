@@ -182,3 +182,22 @@ def test_a_real_run_without_labels_says_what_to_do(tmp_path: Path) -> None:
 def test_stub_labels_have_all_four_classes() -> None:
     assert {r.label for r in stub_labeled(13)} == set(CLASSES)
     assert to_indices(["numeric", "out_of_scope"]).tolist() == [0, 3]
+
+
+def test_a_chosen_model_whose_onnx_differs_from_scikit_learn_is_never_shipped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = train.check_equivalence
+
+    def broken(*a: object, **k: object) -> dict:
+        out = real(*a, **k)  # type: ignore[arg-type]
+        return {**out, "within_tolerance": False}
+
+    monkeypatch.setattr(train, "check_equivalence", broken)
+    args = train.build_parser().parse_args(
+        ["--seed", "13", "--stub", "--out", str(tmp_path / "a"), "--reports", str(tmp_path / "r"),
+         "--mlruns", str(tmp_path / "m")]
+    )  # fmt: skip
+    with pytest.raises(RuntimeError, match="differs from scikit-learn"):
+        train.run(args)
+    assert not list((tmp_path / "a").rglob("model.onnx"))

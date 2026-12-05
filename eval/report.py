@@ -51,6 +51,9 @@ def select_runs(results_dir: Path, explicit: list[str] | None = None) -> list[di
     if explicit:
         wanted = set(explicit)
         return [r for r in runs if r["run_id"] in wanted]
+    # a router run (ADR-074) is read by ml/router/sweep.py, not shown here as "the engine": left
+    # out unless named, so it never stands in for the planner-routed run
+    runs = [r for r in runs if (r["config"].get("router") or "planner") == "planner"]
     # Latest per configuration: a partial (--sets), unjudged or sampled run never replaces a
     # full one, and a later replay (which spends nothing) never replaces a paid run's record.
     latest: dict[tuple[Any, ...], dict[str, Any]] = {}
