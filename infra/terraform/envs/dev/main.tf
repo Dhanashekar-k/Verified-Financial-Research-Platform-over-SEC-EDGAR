@@ -77,3 +77,19 @@ module "cdn" {
   origin_domain        = module.serving_db.public_dns
   origin_verify_secret = module.app_secrets.origin_verify_secret
 }
+
+# M10: incremental ingestion (ADR-080). Daily Scheduler -> Step Functions -> Lambdas + SQS; the
+# box's loader long-polls the serving-loads queue. The repository, queues, topic and IAM exist
+# with ingest_image_tag = ""; the functions, state machine and schedules appear once an image
+# has been pushed and the tag is set.
+module "ingest" {
+  source                = "../../modules/ingest"
+  account_id            = var.account_id
+  region                = var.region
+  lake_bucket_name      = module.lake.bucket_name
+  alert_email           = var.alert_email
+  sec_user_agent        = var.ingest_sec_user_agent
+  image_tag             = var.ingest_image_tag
+  schedule_state        = var.ingest_schedule_state
+  serving_box_role_name = var.serving_db_enabled ? module.serving_db.role_name : ""
+}

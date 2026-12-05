@@ -58,3 +58,22 @@ variable "github_oidc_enabled" {
   type        = bool
   default     = true
 }
+
+variable "ingest_sec_user_agent" {
+  description = "SEC_USER_AGENT for the ingestion Lambdas: a name and a contact email (SEC fair-access rules)."
+  type        = string
+  sensitive   = true
+  default     = "edgarqa-ingest contact@example.org"
+}
+
+variable "ingest_image_tag" {
+  description = "Tag of the ingest Lambda image in its ECR repository (make ingest-image). Empty: no functions, state machine or schedules yet."
+  type        = string
+  default     = ""
+}
+
+variable "ingest_schedule_state" {
+  description = "ENABLED or DISABLED for the daily ingestion schedule. Start DISABLED, run the state machine once by hand, then enable."
+  type        = string
+  default     = "DISABLED"
+}

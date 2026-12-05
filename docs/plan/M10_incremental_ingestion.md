@@ -1,104 +1,121 @@
 # M10: Incremental ingestion (the platform stays current without you)
 
-**Time:** about 8 h build + a 5-day measurement clock (fast track: one EventBridge-scheduled Lambda, about 5 h) · **Roles:** data engineering, SDE (idempotency, retries), cloud · **Depends on:** M2 (parsing library), M3 (loader), M9 (serving box)
+**Status (2026-12-05, Track I):** built and tested locally; **not deployed**. Nothing here has run against AWS or the live SEC. The freshness numbers (T10), the index-publication time and the cost of the path are **NOT MEASURED**; the five-day window of automated runs has not started. What exists and how it was checked is in section 7. The decisions are ADR-080 to ADR-083 in `docs/decisions.md`; the contract additions are `05_data_contracts.md` section 3.1.
+
+**Depends on:** M2 (parsing library), M3 (loader, versioned tables), M9 (serving box).
 
 ## 1. Goal
 
-New 10-K/10-Q filings from tracked companies become searchable within 24 h, with no manual steps. Rerunning a day changes nothing, missed days can be backfilled, and failures alert you.
+New 10-K/10-Q filings from tracked companies become searchable within 24 h, with no manual steps. Rerunning a day changes nothing, missed days are backfilled, and failures alert you.
 
-## 2. Inputs → outputs
+## 2. Inputs and outputs, as built
 
 | Inputs | Outputs |
 |---|---|
-| Daily index `master.{YYYYMMDD}.idx` | DAG `filings_daily_incremental` (local Airflow → MWAA Serverless; Step Functions fallback) |
-| submissions + companyfacts APIs | Lambdas `discover`, `process_filing`, `merge`, `companyfacts_refresh` (arm64 container images) |
-| `pipelines/parsing`, the M1 Python fiscal reference | SQS `filings` + DLQ; SQS `serving-loads`; SNS email alarms |
-| Loader on EC2 | `loader-incremental` systemd service (long-polls `serving-loads`) |
-| — | `ingest_log` (per accession: `accepted_at`, `processed_at`, `merged_at`, `searchable_at`, status) and a **T10 freshness report over 5+ days** |
+| Daily index `master.{YYYYMMDD}.idx`, submissions API, companyfacts API (all through `sec_client`) | EventBridge Scheduler (daily) -> Step Functions state machine `edgarqa-ingest-daily` (ADR-080) |
+| `pipelines/parsing`, `pipelines/common/fiscal_ref.py` (the M1 reference), the bge-small model | Six arm64 container Lambdas from one image: `discover`, `process_filing`, `drain`, `merge`, `companyfacts`, `probe` |
+| `tracked_ciks.csv` in the lake bucket | SQS `filings` + DLQ; SQS `serving-loads` + DLQ; SNS email alarms |
+| The serving box | `edgarqa-incremental-loader.service` (systemd; long-polls `serving-loads`) |
+| | `ingest_log` (Postgres + S3 mirror) and `make freshness-report` -> `eval/results/ingest/<date>_freshness.json` |
 
-## 3. Design
-
-```
-EventBridge Scheduler (daily, time chosen from measurement, see 3.6)
-  └─> DAG run for logical date D  (catchup=True → missed days backfill automatically)
-       1. discover(D)        Lambda: read master.D.idx (404 → no filings, success) → filter forms
-                             {10-K,10-K/A,10-Q,10-Q/A} ∩ tracked CIKs → resolve primary doc via the
-                             submissions API → manifest s3://…/manifests/D.json → SQS messages
-       2. wait_for_drain     sensor (reschedule mode): queue empty AND staging outputs + DLQ count == manifest
-       3. merge(D)           Lambda (PyIceberg + Glue catalog): upsert staging → curated.filings,
-                             curated.chunks, curated.chunk_embeddings; write a delta export; send
-                             a message to serving-loads
-       4. companyfacts(D)    Lambda: companyfacts JSON for CIKs that filed on D → your M1 Python
-                             fiscal/dedup reference → upsert curated.facts_history / facts → delta export
-SQS filings → process_filing  Lambda (reserved concurrency 2, ≤ 4 req/s each → ≤ 8 req/s total):
-                             fetch HTML → S3 raw → parse/section/chunk (pipelines/parsing) → fastembed
-                             (model baked into the image) → staging Parquet. Idempotent by accession + sha256.
-                             3 attempts → DLQ → alarm.
-EC2 loader-incremental        long-polls serving-loads → INSERT … ON CONFLICT DO NOTHING / DO UPDATE into
-                             the live version tables → bump corpus_state.minor → the cache key includes
-                             it → stale cached answers age out → record searchable_at
-```
-
-Why this shape: SQS gives per-filing retries and a DLQ. Reserved concurrency enforces SEC's rate limit across workers. The Airflow logical date makes "process day D" idempotent and back-fillable. **No Kafka:** about 50–300 filings/day in earnings season [Guessing] is well within SQS + daily batch (ADR-004).
-
-## 4. Steps
-
-1. **Lambda images (2 h):** one arm64 image with `pipelines/` + fastembed + model weights, plus separate handlers. Terraform: functions (memory 2–3 GB for `process_filing`; timeout 5 min), SQS + DLQ (`maxReceiveCount=3`), event source mapping (batch size 1, max concurrency 2), IAM least privilege, log retention 7 days. **The Lambdas run outside the VPC (no NAT).**
-2. **Handlers (2 h):** the four above. Each is idempotent: it checks its output before working and writes atomically (temp key → final key).
-3. **DAG (1.5 h):**
-   - Write it as **YAML in dag-factory format**. MWAA Serverless uses YAML workflow definitions [Likely; confirm in the MWAA Serverless docs], and the same YAML runs locally with the `dag-factory` package under `airflow standalone`.
-   - Operators: Lambda invoke and an SQS sensor in **reschedule mode** (so you aren't billed while waiting [Likely]).
-   - `catchup: true`, `start_date` = the day you deploy, `max_active_runs: 1`.
-   - **Decision gate:** time-box MWAA Serverless to 2 h. If operator support, IAM or regional availability blocks you, switch to **Step Functions** (discover → wait loop with a Choice state → merge → companyfacts) triggered by EventBridge Scheduler, and record the switch in ADR-013.
-4. **Loader-incremental (1 h):** systemd service on EC2; long-polls `serving-loads`; applies deltas in one transaction per accession; HNSW accepts inserts; bumps `corpus_state.minor` and writes `searchable_at`.
-5. **Alarms (0.5 h):** CloudWatch alarm on DLQ `ApproximateNumberOfMessagesVisible > 0` → SNS email; DAG/state-machine failure → EventBridge rule → SNS.
-6. **Weekly lake maintenance (0.5 h):** compact the small files from daily appends and expire old snapshots. Use Athena `OPTIMIZE … REWRITE DATA USING BIN_PACK` / `VACUUM` on the Iceberg tables [Likely; check that Athena supports both for your table settings] or a small weekly EMR Serverless job.
-7. **Measure when the daily index appears (start on day 1):** a tiny scheduled Lambda logs the first time `master.D.idx` returns 200. Choose the DAG schedule from that data. If the measured lag would exceed 24 h for early-day filings, add an intraday poll of the submissions API for tracked CIKs (every 4 h) [Unclear: depends on SEC's publish time; that's why you measure it].
-
-## 5. Tests
-
-- Handlers: unit tests with recorded SEC responses (respx) and moto for S3/SQS.
-- **Idempotency:** process day D twice → identical row counts and no duplicate `chunk_id`s. Run catch-up over D−3…D → the same final state as running each day once.
-- **Poison message:** a filing that fails parsing goes to the DLQ after 3 attempts, and the DAG still completes for the others (the drain condition counts the DLQ).
-
-## 6. Claude Code session plan
+## 3. Design (as built)
 
 ```
-/milestone M10
-Step 1: Lambda image + handlers discover/process_filing/merge/companyfacts per M10 §3–4, reusing
-pipelines/parsing and my fiscal reference implementation. moto + respx tests including idempotency
-and the poison-message case. Plan first.
+EventBridge Scheduler  cron(0 13 * * ? *), input {"scheduled_time": "<aws.scheduler.scheduled-time>"}   (state DISABLED until enabled)
+  └─> Step Functions (Standard, TimeoutSeconds 14400)
+       Discover ──> AnyDays? ──no──> Succeed
+                      │yes
+                      v
+       Map over days, MaxConcurrency 1:   CheckDrain ──> Drained? ──no──> Wait 60 s ──> CheckDrain
+                                                          │yes
+                                                          v
+                                                        Merge ──> CompanyFacts
+EventBridge rule (FAILED | TIMED_OUT | ABORTED) ──> SNS email
+CloudWatch alarms: filings DLQ visible > 0, serving-loads DLQ visible > 0 ──> SNS email
+EventBridge Scheduler rate(1 hour) ──> probe  (logs when master.D.idx first returns 200)
+
+discover(event)       read master.D.idx (404 = no filings, see below) -> forms {10-K, 10-K/A, 10-Q, 10-Q/A} of tracked
+                      CIKs -> submissions API: primary document, acceptance time, fiscal year end -> ingest/manifests/D.json
+                      -> one SQS message per filing. Days = the target day (the day before scheduled_time) plus every
+                      day of the 3-day lookback without a complete done marker. Refuses to start beside a RUNNING execution.
+SQS filings -> process_filing   batch 1, max concurrency 2, reserved concurrency 2, 2 req/s each. download -> raw/ (gz) -> parse
+                      -> chunk -> embed (10-K/10-K/A only) -> staging Parquet, then _META.json last. Idempotent by accession
+                      and sha256. A failure on the third receive writes _FAILED.json; SQS then dead-letters it.
+drain(day)            drained = manifest older than 150 s AND queue empty AND (staged + failed) == manifest, where failed =
+                      _FAILED.json or in the DLQ (peeked repeatedly). A rerun of the day clears the old _FAILED.json first.
+merge(day)            the single writer: PyIceberg delete-then-append per table in one transaction each, order filings,
+                      chunks, chunk_embeddings; a chunks delta export + one serving-loads message per 10-K; ingest_log "merged".
+companyfacts(day)     per CIK that filed: companyfacts JSON -> fiscal_ref (derive_fiscal, select_versions_ref) over the whole
+                      company -> rows of the touched fact keys + ids to delete -> curated.facts, a facts delta + message per
+                      accession, then the day's done marker.
+serving box loader    per message, one transaction: lock corpus_state FOR SHARE, delete what the delta drops, upsert into
+                      facts_v<live> / chunks_v<live>, ingest_log (searchable_at once), corpus_state.minor + 1; then purge
+                      api_cache (again after 90 s) and mirror the log record to S3.
 ```
-```
-Step 2: Terraform for Lambdas, SQS+DLQ, event source mapping with max concurrency 2, alarms, SNS,
-EventBridge Scheduler. fmt/validate only.
-```
-```
-Step 3: The DAG in dag-factory YAML + a local runner under airflow standalone; then the MWAA
-Serverless deployment (Terraform or CLI). If you hit a blocker that needs more than small changes,
-stop and tell me. We'll switch to the Step Functions fallback.
-```
-```
-Step 4: loader-incremental systemd service + ingest_log + make freshness-report (p50/p95/max lag by day).
-```
+
+Why this shape: SQS gives per-filing retries and a DLQ. Reserved concurrency plus per-function rate enforce the SEC limit (Hard rule 9). One writer commits to Iceberg, so there is no commit race. The day's done marker and the lookback make "process day D" idempotent and back-fillable. **No Kafka:** a day is tens to a few hundred filings (a guess, not measured) which SQS plus a daily batch covers (ADR-004).
+
+### SEC rate arithmetic
+
+Every function builds its own `SecClient`; the worst case is the sum of what can run at the same time. The module variable `sec_requests` holds: `process_filing` 2 x 2.0 = 4.0, one phase function (`discover` or `companyfacts`, never both at once) 3.0, `probe` 0.5: 7.5 in total, and the validation requires `workers_concurrency x workers_rate + phase_rate + probe_rate <= 8`. The phase functions do overlap the workers (`discover` enqueues every open day before it reads the next day's submissions; a day's `companyfacts` runs while later days are still queued), which is why they are in the sum. The specified "2 x 4" would be 11.5 with them (ADR-080). Tested by `terraform test` (section 5).
+
+### Day boundaries and 404s
+
+`master.D.idx` does not exist on weekends and holidays. A 404 on a weekend, or on a weekday that is at least `gave_up_after_days` (3) old, closes the day with no filings. A 404 on a younger weekday leaves the day open, so the next run looks again (the index may not be published yet; when it appears is what `probe` records).
+
+### Cache invalidation without touching the API
+
+`app/api` keys its answer cache on `live_version` (cached 30 s per process). The loader deletes `api_cache` rows after each commit, and again 90 s later, instead of the API reading `minor` (ADR-083). Suggested follow-up for the API owner (not applied): read `live_version, minor` in `app/api/main.py` `corpus_version()` and fold the minor into the cache key.
+
+## 4. Operating it (in order; Shekar runs these, nothing here has been applied)
+
+Prerequisites: `aws login --profile edgarqa`, then export credentials (`eval "$(aws configure export-credentials --profile edgarqa --format env)"; export AWS_REGION=us-east-2; unset AWS_PROFILE`). The `terraform plan` of this module (with no image tag: 34 of the plan's 50 resources to add are this module's, from a plan run on 2026-12-05) also contains Track P's unapplied resources and 3 in-place changes that are not this module's; read the plan before applying.
+
+1. **Tracked CIKs:** `aws s3 cp data/targets/tracked_ciks.csv s3://<lake-bucket>/reference/tracked_ciks.csv` (the file `make export-companies` writes; columns `cik,ticker,name`).
+2. **Terraform, first stage** (repository, queues, topic, IAM, alarms; no functions yet): in `infra/terraform/envs/dev/terraform.tfvars` set `ingest_sec_user_agent = "<name> <email>"`; `terraform plan`, `terraform apply`. **Click the SNS confirmation link** that arrives at `alert_email`.
+3. **Image:** `scripts/ingest_image.sh` builds locally (dry run); `YES=1 scripts/ingest_image.sh` pushes `<account>.dkr.ecr.us-east-2.amazonaws.com/edgarqa-ingest:<git-sha>` (commit first: a dirty tree is refused).
+4. **Terraform, second stage:** set `ingest_image_tag = "<git-sha>"`; plan and apply (creates the six functions, the event source mapping, the state machine and the two schedules; the daily schedule stays `DISABLED`; the hourly probe is `ENABLED`).
+5. **Serving box:** `YES=1 scripts/serving_deploy.sh`, then on the box (`scripts/ssm_run.sh <instance-id> '...'`): `bash /opt/edgarqa/code/serving/box/pull_bundle.sh <lake-bucket>` and `bash /opt/edgarqa/code/serving/box/setup_incremental_loader.sh <lake-bucket> <serving-loads-queue-url>` (the URL is the Terraform output `ingest_serving_loads_queue_url`). The loader creates `ingest_log` and the `minor` column itself at start.
+6. **First run by hand:** start an execution with `{"date": "<a recent weekday>"}` (console or `aws stepfunctions start-execution`), watch the DLQ and the log groups, query `ingest_log`.
+7. **After a few days of the probe:** read `s3://<lake-bucket>/ingest/first_seen/*.json`, choose `schedule_expression` from it, set `ingest_schedule_state = "ENABLED"`.
+8. **Report:** `make freshness-report SOURCE=s3://<lake-bucket>` (writes `eval/results/ingest/<date>_freshness.json`; with no data it writes `NOT MEASURED`).
+
+A poisoned filing: read the message in the DLQ and `ingest/staging/{day}/{accession}/_FAILED.json`, fix the cause, then rerun the day with `{"date": "<day>"}` (a rerun is safe and clears the failure marker). Redriving the DLQ alone stages the accession but does not merge it: rerun the day afterwards.
+
+## 5. Tests (all local; no real AWS or SEC)
+
+- `tests/unit/ingest/`: discover (index parsing, 404 rules, tracked filter, lookback, done markers, probe), process_filing (staging, idempotency, skip, poison marker, 503), companyfacts (restatements, derived Q4, deletes, served filter, missing), pipeline end to end (idempotency, catch-up, backfill, poison with drain), freshness, schema equivalence with the Spark schemas, the Terraform module's static checks.
+- `tests/integration/test_incremental_loader_pg.py`: the loader against Postgres 17 + pgvector in a memory-capped Testcontainer.
+- `tests/integration/test_xxhash_spark.py`: Python `fact_key` / `fact_id` against Spark `xxhash64`.
+- `terraform -chdir=infra/terraform/modules/ingest test`: the rate arithmetic and the planned shape, with a mocked provider (no credentials).
+- Image: built locally for linux/arm64 and smoke-tested (handlers import without Spark, a sentence embeds to 384 dimensions).
+
+## 6. Pitfalls (kept from the plan, with what was done)
+
+- SEC rate across Lambdas: per-function budget and validation above. Hard rule 9 holds only while nobody raises `sec_requests` past the validation. The workers are slower at 2 req/s; the effect on a day's lag is NOT MEASURED.
+- Index timing, weekends, holidays: the 404 rules in section 3. `first_seen` is written by the probe only and says whether the probe saw a 404 first (`earlier_404_seen`); without it the time is only an upper bound.
+- A killed Lambda (timeout, out of memory) writes no failure marker; if the DLQ peek misses it the day does not drain and the execution times out after 4 hours (alarm mail). The first run on the smoke namespace should check the memory and time of `merge` and `companyfacts`; the delete on `chunk_embeddings` on a rerun is the heaviest step and is NOT MEASURED.
+- Iceberg commit conflicts: only `merge` and `companyfacts` write, and `discover` refuses to overlap executions.
+- Upserts into the live HNSW table: fine at this volume by reasoning, **NOT MEASURED** under load (ADR-083).
+- `facts_missing`: companyfacts may not hold a new accession yet; the day is still marked done and the accession is flagged (ADR-082).
+- Lambda concurrency quota: a read-only `aws lambda get-account-settings` (2026-12-05) showed `ConcurrentExecutions` 400 and `UnreservedConcurrentExecutions` 400; this module reserves 7 (2 + 5 x 1), so Lambda's rule of at least 10 unreserved holds. The variable `apply_reserved_concurrency = false` turns the reservations off for an account with a low quota; the event source mapping's maximum concurrency of 2 still limits the workers.
 
 ## 7. Definition of done
 
-- [ ] Five consecutive days of automated runs with no manual intervention (in M11's window).
-- [ ] **T10** freshness report: p50/p95/max `accepted_at → searchable_at`, with any > 24 h explained.
-- [ ] Idempotency and catch-up tests green; one deliberate failure produced an alarm email.
-- [ ] Cost of the incremental path for the 5 days, from Cost Explorer by tag (expected ≈ $0) [Likely].
+- [x] Lambdas, queues, alarms, state machine, schedules, loader and `ingest_log` built; `terraform validate` and `terraform test` pass.
+- [x] Idempotency and catch-up tests green; the poison-message test green (DLQ after 3 attempts, the day completes for the others, the drain counts the DLQ).
+- [ ] Deployed and one deliberate failure produced an alarm email: **not done**.
+- [ ] Five consecutive days of automated runs with no manual intervention: **not started** (M11's window).
+- [ ] **T10** freshness report over those days: **NOT MEASURED** (`make freshness-report` writes that status until `ingest_log` has searchable rows).
+- [ ] Cost of the incremental path for the window, from Cost Explorer by tag `component=ingest`: **NOT MEASURED**.
+- [ ] When `master.D.idx` first returns 200 (the decision gate): **NOT MEASURED**; the `probe` function and the hourly schedule exist to measure it. If the lag from acceptance would exceed 24 h for early-day filings, add the intraday submissions poll (M10 plan, step 7), which is not built.
+- [ ] Weekly lake maintenance (compact small files, expire snapshots): **not built**.
 
-## 8. Pitfalls
+## 8. Interview prep
 
-- Concurrency across Lambdas breaking SEC's 10 req/s. Reserved concurrency × per-function rate must stay ≤ 8.
-- Daily-index file names and timing: weekends and holidays have no index (handle 404 as success).
-- Iceberg commit conflicts if multiple writers commit at once. Only `merge` commits; workers write staging only.
-- Upserts into the live HNSW table during peak traffic are fine at this volume, but say so in an ADR.
-
-## 9. Interview prep
-
-- Why Airflow's data-interval semantics matter (idempotent "process day D" and catch-up).
-- How you enforce a global rate limit across distributed workers.
-- Why the workers write staging and a single merger commits (Iceberg optimistic concurrency).
+- Why idempotency is by key (accession, sha256, day, `fact_id`) and not by the scheduler's date semantics; what the done marker and the lookback replace from Airflow.
+- How the global SEC rate limit is enforced across distributed workers (reserved concurrency x per-function rate, validated in Terraform).
+- Why workers write staging and one step commits (Iceberg optimistic concurrency), and why every write is delete-then-append in one transaction.
+- What a poisoned filing does to the day, and how the drain counts it.
+- Why the loader purges the cache instead of the API reading the minor version, and what that costs.
 - Why not Kafka; what volume would change your mind (continuous intraday streams, many consumers, replay needs).
