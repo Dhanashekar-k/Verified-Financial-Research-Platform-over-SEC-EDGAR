@@ -14,6 +14,7 @@ from collections.abc import Sequence
 from app.engine.answer import Claim, ExprProvenance
 from app.engine.plan.schema import NumericResult, PeriodRef
 from app.engine.verify.models import PolicyDecision, VerifyContext
+from app.engine.verify.numbers import parse_numbers
 
 SUPPORTED_HEADING = "What the filings do support:"
 
@@ -68,9 +69,22 @@ def period_line(ctx: VerifyContext) -> str | None:
     return f"{read}, based on the latest filings on record."
 
 
+def claim_line(claim: Claim) -> str:
+    """The claim's text. A numeric claim whose text writes no number gets its display (checked
+    against the recomputed figure) added, so the reader sees the figure (ADR-057)."""
+    text = claim.text.strip()
+    if (
+        claim.kind != "text"
+        and claim.display
+        and not any(n.kind == "value" for n in parse_numbers(text))
+    ):
+        return f"{text.rstrip('.')}: {claim.display}."
+    return text
+
+
 def render(decision: PolicyDecision, ctx: VerifyContext) -> str:
     """Kept claims in composer order; ``[n]`` is the claim's position in ``Answer.claims``."""
-    cited = [f"{claim.text.strip()} [{n}]" for n, claim in enumerate(decision.kept, start=1)]
+    cited = [f"{claim_line(claim)} [{n}]" for n, claim in enumerate(decision.kept, start=1)]
     extra = [f"Note: {note}" for note in compiler_notes(decision.kept, ctx.results)]
     period = period_line(ctx)
     if period and cited:

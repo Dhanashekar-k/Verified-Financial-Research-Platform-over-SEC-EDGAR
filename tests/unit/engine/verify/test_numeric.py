@@ -247,9 +247,30 @@ def test_extra_unsupported_number_in_text_fails() -> None:
     assert_fails(run(case), "number_in_text")
 
 
-def test_text_without_the_value_fails() -> None:
-    """At least one value in the text must state v*; years alone do not."""
+def test_text_without_the_value_fails_when_nothing_else_states_it() -> None:
+    """At least one value in the text must state v*; years alone do not. With no display either,
+    nothing the reader sees carries the figure."""
+    case = with_claim(
+        vc.revenue_case("Apple reported higher revenue in fiscal 2023."), display=None
+    )
+    assert_fails(run(case), "number_in_text")
+
+
+def test_a_text_with_no_number_passes_when_its_checked_display_states_it() -> None:
+    """ADR-057: the composer wrote the figure only in ``display`` (dev num-0177 and num-0199); the
+    display was recomputed in provenance_exec, so the claim is kept and ``render`` shows it."""
     case = vc.revenue_case("Apple reported higher revenue in fiscal 2023.")
+    assert case.claim.display is not None
+    assert_passes(run(case))
+
+
+def test_a_text_with_no_number_and_a_wrong_display_still_fails() -> None:
+    case = vc.revenue_case("Apple reported higher revenue in fiscal 2023.", display="$38.3 billion")
+    assert_fails(run(case), "provenance_exec")
+
+
+def test_a_text_that_writes_a_wrong_number_fails_whatever_the_display_says() -> None:
+    case = vc.revenue_case("Apple's FY2023 revenue was $38.3 billion.")
     assert_fails(run(case), "number_in_text")
 
 
@@ -1050,21 +1071,42 @@ def test_a_restated_value_under_a_difference_has_no_direction_rule() -> None:
 @pytest.mark.parametrize(
     "build", [vc.revenue_case, vc.eps_case, vc.growth_case], ids=["usd", "eps", "growth_of_usd"]
 )
-def test_a_missing_unit_fails_closed_when_the_metric_has_a_unit(build) -> None:
-    """Only a catalog-unitless metric (unit "ratio") may omit its unit. The rule reads the
-    metric's unit, so growth of a USD metric may not omit it either."""
-    case = with_claim(build(), unit=None)
-    assert_fails(run(case), "metadata_match", others_pass=("provenance_exec", "number_in_text"))
+def test_a_missing_unit_fails_closed_when_nothing_else_names_it(build) -> None:
+    """Only a catalog-unitless metric (unit "ratio") may omit its unit, unless the claim's display
+    names it (below). The rule reads the metric's unit, so growth of a USD metric may not omit it
+    either."""
+    case = with_claim(build(), unit=None, display=None)
+    assert_fails(run(case), "metadata_match", others_pass=("provenance_exec",))
+
+
+@pytest.mark.parametrize(
+    "build", [vc.revenue_case, vc.eps_case, vc.growth_case], ids=["usd", "eps", "growth_of_usd"]
+)
+def test_a_missing_unit_is_allowed_when_the_checked_display_names_it(build) -> None:
+    """ADR-057, reversing decision D's first reading: "$383.3 billion" says USD, "$6.13 per
+    share" says per share, "-36.7%" says a ratio, and the figure was recomputed."""
+    assert_passes(run(with_claim(build(), unit=None)))
+
+
+def test_a_display_that_names_no_unit_does_not_stand_in_for_the_unit() -> None:
+    case = with_claim(vc.revenue_case(), unit=None, display="383.3 billion")
+    assert_fails(run(case), "metadata_match", others_pass=("provenance_exec",))
 
 
 def test_a_ratio_metric_may_omit_its_unit() -> None:
     assert_passes(run(with_claim(vc.margin_case(), unit=None)))
 
 
-def test_dev_num_0213_without_a_unit_is_dropped() -> None:
-    """num-0213 c1: judge-supported, but capex is a USD metric and the claim has no unit."""
-    outcome = run(vc.dev_case("num-0213", "c1"))
-    assert_fails(outcome, "metadata_match", others_pass=("provenance_exec", "number_in_text"))
+def test_dev_num_0213_without_a_unit_is_kept() -> None:
+    """num-0213 c1: judge-supported; capex is a USD metric and the claim has no unit, but its
+    display is "$1.3 billion" (was dropped under the first reading of decision D)."""
+    assert_passes(run(vc.dev_case("num-0213", "c1")))
+
+
+def test_dev_num_0177_and_num_0199_state_their_figure_only_in_the_display() -> None:
+    """Dev ablation: both were dropped for "no number in the text states the figure"."""
+    for question in ("num-0177", "num-0199"):
+        assert_passes(run(vc.dev_case(question, "c1")))
 
 
 # --- values, not digits --------------------------------------------------------------------------

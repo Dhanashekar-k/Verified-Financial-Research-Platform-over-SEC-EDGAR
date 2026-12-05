@@ -1,0 +1,214 @@
+{
+  "kind": "verifier_ablation_dev",
+  "git_sha": "019497d",
+  "source_run_id": "2026-11-26T00-27-09Z_engine-0.6.1_haiku",
+  "corpus_version": 1,
+  "trace_sha256": "3ff463b1f015f26a51459f1ba97f25cfbdf6f9bccd2067d7d6e32662974b3add",
+  "gate0_file": "eval/results/verifier/gate0_dev_pre.json",
+  "method": "the same composer outputs, with and without verify_answer (not a second run)",
+  "labels": "Gate 0 support-judge verdicts (uncalibrated); no new judge call",
+  "llm_calls": 0,
+  "arms": {
+    "engine": {
+      "claims": {
+        "all": {
+          "unsupported": {
+            "n": 220,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.01716151619513562
+            ]
+          },
+          "partial": {
+            "n": 220,
+            "count": 4,
+            "rate": 0.01818181818181818,
+            "ci95": [
+              0.0070927016399128864,
+              0.04580839578449052
+            ]
+          }
+        },
+        "text": {
+          "unsupported": {
+            "n": 118,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03152833902249433
+            ]
+          },
+          "partial": {
+            "n": 118,
+            "count": 4,
+            "rate": 0.03389830508474576,
+            "ci95": [
+              0.013259833647159602,
+              0.08392760103482663
+            ]
+          }
+        },
+        "numeric": {
+          "unsupported": {
+            "n": 102,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03629446214646319
+            ]
+          },
+          "partial": {
+            "n": 102,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03629446214646319
+            ]
+          }
+        }
+      },
+      "answerable_false_refusal": {
+        "n": 132,
+        "count": 44,
+        "rate": 0.3333333333333333,
+        "ci95": [
+          0.25757575757575757,
+          0.4166666666666667
+        ]
+      },
+      "unanswerable_refusal_rate": {
+        "n": 15,
+        "count": 15,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "numeric_accuracy": {
+        "n": 72,
+        "count": 72,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "financebench_accuracy": "NOT MEASURED",
+      "narrative_coverage": "NOT MEASURED",
+      "added_latency_ms": "NOT MEASURED"
+    },
+    "engine_plus_verifier": {
+      "claims": {
+        "all": {
+          "unsupported": {
+            "n": 220,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.01716151619513562
+            ]
+          },
+          "partial": {
+            "n": 220,
+            "count": 4,
+            "rate": 0.01818181818181818,
+            "ci95": [
+              0.0070927016399128864,
+              0.04580839578449052
+            ]
+          }
+        },
+        "text": {
+          "unsupported": {
+            "n": 118,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03152833902249433
+            ]
+          },
+          "partial": {
+            "n": 118,
+            "count": 4,
+            "rate": 0.03389830508474576,
+            "ci95": [
+              0.013259833647159602,
+              0.08392760103482663
+            ]
+          }
+        },
+        "numeric": {
+          "unsupported": {
+            "n": 102,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03629446214646319
+            ]
+          },
+          "partial": {
+            "n": 102,
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.03629446214646319
+            ]
+          }
+        }
+      },
+      "answerable_false_refusal": {
+        "n": 132,
+        "count": 44,
+        "rate": 0.3333333333333333,
+        "ci95": [
+          0.25757575757575757,
+          0.4166666666666667
+        ]
+      },
+      "unanswerable_refusal_rate": {
+        "n": 15,
+        "count": 15,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "numeric_accuracy": {
+        "n": 72,
+        "count": 72,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "financebench_accuracy": "NOT MEASURED",
+      "narrative_coverage": "NOT MEASURED",
+      "added_latency_ms": "NOT MEASURED"
+    }
+  },
+  "false_refusal_difference": {
+    "verifier_minus_engine": 0.0,
+    "paired_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "n": 132,
+    "newly_refused": 0
+  },
+  "dropped_claims_by_check": {},
+  "dropped_claims_by_judge_label": {},
+  "newly_refused": [],
+  "dropped_claims": []
+}

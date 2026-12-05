@@ -29,6 +29,8 @@ provenance_exec
 
 number_in_text
   - At least one number of kind ``value`` in ``claim.text`` states ``v*`` at its own precision.
+    A text that writes **no** value number at all passes when the claim's display is present and
+    was checked against ``v*`` (``render`` shows the display then; ADR-057).
   - Every other value number states ``v*``, a cited fact's value or a restated note's latest
     value (decision F; the latter only when that fact is live and agrees with the note).
   - Percent and ratio are the same thing in base units, but a bare whole number never states a
@@ -46,8 +48,10 @@ metadata_match (facts)
   - Its ``tag`` is one of the catalog tags of the result's metric, or of an operand of its
     formula or fallback formula; its ``uom`` fits the unit of a metric that has that tag.
     ``USD/shares`` metrics accept ``USD`` or ``USD/shares``.
-  - **D:** ``claim.unit`` is the result's unit. It may be missing only for a metric whose
-    catalog unit is ``ratio``.
+  - **D:** ``claim.unit`` is the result's unit. It may be missing for a metric whose catalog
+    unit is ``ratio``, and (ADR-057, reversing the first reading) when the claim's display
+    names the unit ("$1.3 billion"): the figure is recomputed and the display checked, so a
+    missing label hid nothing.
 
 metadata_match (wording, D3; fails this same check)
   - **Years:** "fiscal YYYY" / "FYYYYY" is a cited fact's ``fiscal_year``. Any other year is
@@ -264,10 +268,22 @@ def _fact_problems(match: _Match, facts: Sequence[FactRow], ctx: VerifyContext) 
     return problems
 
 
+def _display_names_the_unit(claim: Claim, result: NumericResult) -> bool:
+    """A claim with no ``unit`` field still says what its figure is when its (verified) display
+    does: "$1.3 billion", "15.7 billion shares", "$6.13 per share" (ADR-057)."""
+    if claim.display is None:
+        return False
+    named = _HINTS[result.unit] - {None}
+    shown = [n for n in parse_numbers(claim.display) if n.kind == "value"]
+    return bool(shown) and all(n.unit_hint in named for n in shown)
+
+
 def _unit_problem(claim: Claim, result: NumericResult, ctx: VerifyContext) -> str | None:
     if claim.unit is None:
         metric = ctx.catalog.get(result.metric)
         if metric is not None and metric.unit == "ratio":
+            return None
+        if _display_names_the_unit(claim, result):
             return None
         return "the claim has no unit"
     return None if claim.unit == result.unit else "the claim's unit is not the figure's unit"
@@ -512,13 +528,15 @@ def _targets(
 
 
 def _text_check(
-    text: str, main: _Target, supported: Sequence[_Target], match: _Match
+    text: str, main: _Target, supported: Sequence[_Target], match: _Match, *, display_states: bool
 ) -> tuple[list[str], str | None]:
-    """``(number problems, direction problem)``."""
+    """``(number problems, direction problem)``. ``display_states``: the claim's display, already
+    checked against the recomputed figure, carries it, so a text that writes no number at all has
+    nothing wrong (``render`` then shows the display; ADR-057)."""
     found = parse_numbers(text)
     values = [(n, wording(text, found, i)) for i, n in enumerate(found) if n.kind == "value"]
     problems = []
-    if not any(_states(n, w, main) for n, w in values):
+    if not any(_states(n, w, main) for n, w in values) and not (display_states and not values):
         problems.append("no number in the text states the figure")
     unsupported = [n.raw for n, w in values if not any(_states(n, w, t) for t in supported)]
     if unsupported:
@@ -591,6 +609,10 @@ def _check_calc(
         _states(n, wording(claim.text, found, k), target)
         for k, n in enumerate(found)
         if n.kind == "value"
+    ) or (
+        claim.display is not None
+        and value_problem is None
+        and not any(n.kind == "value" for n in found)
     )
     checks = Checks(
         provenance_exec="fail" if value_problem else "pass",
@@ -626,7 +648,10 @@ def check_numeric(
     value_problem = _value_problem(claim, v, cfg)
 
     main, supported = _targets(match, v, facts, evidence, ctx, claim.text)
-    number_problems, direction_problem = _text_check(claim.text, main, supported, match)
+    number_problems, direction_problem = _text_check(
+        claim.text, main, supported, match,
+        display_states=claim.display is not None and value_problem is None,
+    )  # fmt: skip
 
     metadata = _fact_problems(match, facts, ctx)
     mentions = _mentions(claim.text, ctx.companies)
