@@ -33,6 +33,10 @@ esac
 """
 FAKE_DOCKER = r"""#!/usr/bin/env bash
 echo "docker $*" >> "$STATE/calls"
+# Like the real `docker login --password-stdin`, read all of stdin. A fake that exits without
+# reading made `aws ecr get-login-password | docker login ...` die of SIGPIPE (exit 141 under
+# `set -o pipefail`) whenever the writer lost the race: the cause of the old flaky failures.
+case "$*" in *--password-stdin*) cat >/dev/null ;; esac
 case "$1" in
   run)  # remember the image tag of the api container (the last argument)
     case "$*" in *edgarqa-api*) echo "${@: -1}" | sed 's/.*://' > "$STATE/running" ;; esac ;;
