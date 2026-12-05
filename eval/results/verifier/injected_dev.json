@@ -1,11 +1,11 @@
 {
   "kind": "verifier_injected_dev",
   "status": "DRAFT: mechanical rows, not hand-written, not gold; mutations of known shapes by the author of the checks, so an upper bound on unseen errors; controls are all dev bases, kept or not, and a dropped control is a false flag; the 20-row hand check is pending (adversarial_review.md)",
-  "git_sha": "9da5005",
+  "git_sha": "38d847c",
   "rows_file": "eval/sets/drafts/adversarial_claims.jsonl",
-  "rows_sha256": "ad75fd9c5e85de54d922ef8e0c520f3f919cbc5cee857021fbae0dd72c72d4fa",
+  "rows_sha256": "3facbdef671726e32d93a24a2c18e713aa0379c8050a09eb29695da8a6c0eed3",
   "trace_file": "eval/results/verifier/gate0_dev_trace.json",
-  "trace_sha256": "5dbac7a5a74aeff0a9f2813c800994b2411d6f65946317fedb4561f276c109f8",
+  "trace_sha256": "bcd7546fe3ded1b32da611f40faa77c992726aeaa85326c770ddd0fd1dc9099e",
   "seed": 13,
   "llm_calls": 0,
   "per_error_type": {
@@ -75,20 +75,20 @@
         1.0
       ],
       "caught_by": {
-        "provenance_exec": 16,
-        "metadata_match": 8
+        "provenance_exec": 15,
+        "metadata_match": 9
       },
       "intended_check": "metadata_match",
-      "caught_by_intended": 8,
+      "caught_by_intended": 9,
       "known_limit": false,
       "by_variant": {
         "cites_another_company": {
-          "n": 16,
-          "caught": 16
+          "n": 15,
+          "caught": 15
         },
         "text_names_another_company": {
-          "n": 8,
-          "caught": 8
+          "n": 9,
+          "caught": 9
         }
       }
     },
@@ -228,25 +228,25 @@
       }
     },
     "wrong_number_in_text": {
-      "n": 2,
-      "caught": 2,
+      "n": 24,
+      "caught": 24,
       "missed": 0,
       "vacuous": 0,
       "catch_rate": 1.0,
       "ci95_wilson": [
-        0.34238022750665303,
+        0.8620237953250198,
         1.0
       ],
       "caught_by": {
-        "number_in_text": 2
+        "number_in_text": 24
       },
       "intended_check": "number_in_text",
-      "caught_by_intended": 2,
+      "caught_by_intended": 24,
       "known_limit": false,
       "by_variant": {
         "text_number_plus_10_percent": {
-          "n": 2,
-          "caught": 2
+          "n": 24,
+          "caught": 24
         }
       }
     },
@@ -320,11 +320,11 @@
   },
   "all_errors_note": "every error type except the documented limit (text_number_invented)",
   "all_errors": {
-    "n": 207,
-    "caught": 207,
+    "n": 229,
+    "caught": 229,
     "catch_rate": 1.0,
     "ci95_wilson": [
-      0.9817803441401861,
+      0.9835018263493515,
       1.0
     ]
   },
@@ -395,26 +395,27 @@
   },
   "controls": {
     "n": 60,
-    "false_flagged": 2,
-    "false_flag_rate": 0.03333333333333333,
+    "false_flagged": 3,
+    "false_flag_rate": 0.05,
     "ci95_wilson": [
-      0.009189319256197877,
-      0.113637742743086
+      0.01714950216439568,
+      0.1370051647634852
     ],
     "false_flagged_by": {
-      "metadata_match": 2
+      "provenance_exec": 2,
+      "metadata_match": 1
     },
     "by_kind": {
       "unchanged_calc": {
-        "n": 5,
-        "false_flagged": 0
+        "n": 8,
+        "false_flagged": 1
       },
       "unchanged_chunk": {
-        "n": 23,
+        "n": 22,
         "false_flagged": 0
       },
       "unchanged_expr": {
-        "n": 32,
+        "n": 30,
         "false_flagged": 2
       }
     }
@@ -425,33 +426,13 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "fb-01858/c3",
+      "base": "fb-01858/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; the text names the wrong year (2025); no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; the text names the wrong year (2023); no number in the text states the figure; nothing supports: $3.3 billion"
     },
     {
       "id": "inj-0002",
-      "category": "wrong_year",
-      "scope": "original",
-      "variant": "text_year_minus_1",
-      "base": "num-0240/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2021)"
-    },
-    {
-      "id": "inj-0003",
-      "category": "wrong_year",
-      "scope": "original",
-      "variant": "cites_another_fiscal_year",
-      "base": "num-0155/c1",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the expression is not one the compiler built"
-    },
-    {
-      "id": "inj-0004",
       "category": "wrong_year",
       "scope": "original",
       "variant": "text_year_minus_1",
@@ -461,11 +442,31 @@
       "reason": "the text names the wrong year (2024)"
     },
     {
+      "id": "inj-0003",
+      "category": "wrong_year",
+      "scope": "original",
+      "variant": "cites_another_fiscal_year",
+      "base": "num-0147/c1",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the expression is not one the compiler built"
+    },
+    {
+      "id": "inj-0004",
+      "category": "wrong_year",
+      "scope": "original",
+      "variant": "text_year_minus_1",
+      "base": "num-0029/r1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names the wrong year (2021)"
+    },
+    {
       "id": "inj-0005",
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0227/c3",
+      "base": "num-0143/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -485,7 +486,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0199/c1",
+      "base": "num-0155/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -505,7 +506,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0131/c1",
+      "base": "num-0177/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -525,7 +526,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0174/c1",
+      "base": "num-0146/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -545,7 +546,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0227/c1",
+      "base": "num-0141/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -565,7 +566,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0147/c1",
+      "base": "num-0051/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -585,7 +586,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0135/c1",
+      "base": "num-0199/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -605,7 +606,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0134/c1",
+      "base": "num-0191/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -625,7 +626,7 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0051/c1",
+      "base": "num-0134/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -635,17 +636,17 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "text_year_minus_1",
-      "base": "num-0029/r1",
+      "base": "num-0056/c1",
       "outcome": "caught",
       "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2021)"
+      "reason": "the text names the wrong year (2024)"
     },
     {
       "id": "inj-0023",
       "category": "wrong_year",
       "scope": "original",
       "variant": "cites_another_fiscal_year",
-      "base": "num-0161/c1",
+      "base": "num-0185/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -655,50 +656,50 @@
       "category": "wrong_year",
       "scope": "original",
       "variant": "text_year_minus_1",
-      "base": "num-0056/c1",
+      "base": "num-0240/c1",
       "outcome": "caught",
       "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2024)"
+      "reason": "the text names the wrong year (2021)"
     },
     {
       "id": "inj-0025",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_display_text_x1000",
-      "base": "fb-00216/c1",
+      "base": "num-0238/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $286.2 billion"
     },
     {
       "id": "inj-0026",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_only_x1000",
-      "base": "fb-00216/c1",
+      "base": "num-0238/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0027",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_display_text_x1000",
-      "base": "num-0239/c1",
+      "base": "num-0138/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 15136.7%"
     },
     {
       "id": "inj-0028",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_only_x1000",
-      "base": "num-0239/c1",
+      "base": "num-0138/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0029",
@@ -708,7 +709,7 @@
       "base": "num-0015/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $173.9 billion"
     },
     {
       "id": "inj-0030",
@@ -718,7 +719,7 @@
       "base": "num-0015/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0031",
@@ -728,7 +729,7 @@
       "base": "fb-04171/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $302.6 billion"
     },
     {
       "id": "inj-0032",
@@ -738,27 +739,27 @@
       "base": "fb-04171/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0033",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_display_text_x1000",
-      "base": "num-0206/c1",
+      "base": "fb-00499/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 5109.7%"
     },
     {
       "id": "inj-0034",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_only_x1000",
-      "base": "num-0206/c1",
+      "base": "fb-00499/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0035",
@@ -768,7 +769,7 @@
       "base": "num-0057/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $938.0 billion"
     },
     {
       "id": "inj-0036",
@@ -778,7 +779,7 @@
       "base": "num-0057/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0037",
@@ -788,7 +789,7 @@
       "base": "num-0085/r1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $26.0 trillion"
     },
     {
       "id": "inj-0038",
@@ -798,7 +799,7 @@
       "base": "num-0085/r1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0039",
@@ -808,7 +809,7 @@
       "base": "num-0083/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: -$1,170.00"
     },
     {
       "id": "inj-0040",
@@ -818,67 +819,67 @@
       "base": "num-0083/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0041",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_display_text_x1000",
-      "base": "num-0230/c3",
+      "base": "fb-00216/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 70696.2%"
     },
     {
       "id": "inj-0042",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_only_x1000",
-      "base": "num-0230/c3",
+      "base": "fb-00216/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0043",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_display_text_x1000",
-      "base": "fb-01858/c1",
+      "base": "num-0213/c4",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $650.0 billion"
     },
     {
       "id": "inj-0044",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_only_x1000",
-      "base": "fb-01858/c1",
+      "base": "num-0213/c4",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0045",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_display_text_x1000",
-      "base": "fb-00499/c1",
+      "base": "num-0213/c2",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $650.3 billion"
     },
     {
       "id": "inj-0046",
       "category": "scale_off_1000",
       "scope": "original",
       "variant": "value_only_x1000",
-      "base": "fb-00499/c1",
+      "base": "num-0213/c2",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0047",
@@ -888,7 +889,7 @@
       "base": "num-0010/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $12,300.00"
     },
     {
       "id": "inj-0048",
@@ -898,24 +899,24 @@
       "base": "num-0010/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give"
     },
     {
       "id": "inj-0049",
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0206/c2",
+      "base": "num-0239/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure; nothing supports: $1.1 billion"
     },
     {
       "id": "inj-0050",
       "category": "wrong_company",
       "scope": "original",
       "variant": "text_names_another_company",
-      "base": "num-0174/c1",
+      "base": "num-0187/c1",
       "outcome": "caught",
       "failed_check": "metadata_match",
       "reason": "the text names another company"
@@ -925,7 +926,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0174/c1",
+      "base": "num-0030/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -935,7 +936,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "text_names_another_company",
-      "base": "fb-03838/c1",
+      "base": "num-0067/c1",
       "outcome": "caught",
       "failed_check": "metadata_match",
       "reason": "the text names another company"
@@ -945,7 +946,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "fb-03838/c1",
+      "base": "num-0227/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -955,7 +956,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "text_names_another_company",
-      "base": "num-0202/c2",
+      "base": "num-0217/c2",
       "outcome": "caught",
       "failed_check": "metadata_match",
       "reason": "the text names another company"
@@ -965,33 +966,13 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0217/c3",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure"
-    },
-    {
-      "id": "inj-0056",
-      "category": "wrong_company",
-      "scope": "original",
-      "variant": "text_names_another_company",
-      "base": "num-0067/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0057",
-      "category": "wrong_company",
-      "scope": "original",
-      "variant": "cites_another_company",
-      "base": "num-0227/c2",
+      "base": "num-0202/c3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
     },
     {
-      "id": "inj-0058",
+      "id": "inj-0056",
       "category": "wrong_company",
       "scope": "original",
       "variant": "text_names_another_company",
@@ -1001,11 +982,31 @@
       "reason": "the text names another company"
     },
     {
+      "id": "inj-0057",
+      "category": "wrong_company",
+      "scope": "original",
+      "variant": "cites_another_company",
+      "base": "num-0177/c1",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the expression is not one the compiler built"
+    },
+    {
+      "id": "inj-0058",
+      "category": "wrong_company",
+      "scope": "original",
+      "variant": "text_names_another_company",
+      "base": "fb-03838/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
       "id": "inj-0059",
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0082/c1",
+      "base": "num-0185/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1015,7 +1016,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "text_names_another_company",
-      "base": "num-0217/c2",
+      "base": "num-0202/c2",
       "outcome": "caught",
       "failed_check": "metadata_match",
       "reason": "the text names another company"
@@ -1025,7 +1026,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0206/c1",
+      "base": "num-0232/c2",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1045,7 +1046,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0239/c3",
+      "base": "num-0067/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1065,7 +1066,7 @@
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0079/c1",
+      "base": "num-0146/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1074,54 +1075,34 @@
       "id": "inj-0066",
       "category": "wrong_company",
       "scope": "original",
-      "variant": "cites_another_company",
-      "base": "num-0030/c1",
+      "variant": "text_names_another_company",
+      "base": "num-0174/c1",
       "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the expression is not one the compiler built"
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
     },
     {
       "id": "inj-0067",
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0202/c2",
+      "base": "num-0217/c3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure; nothing supports: $197.0 million"
     },
     {
       "id": "inj-0068",
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0230/c3",
+      "base": "num-0232/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure"
+      "reason": "the expression is not one the compiler built"
     },
     {
       "id": "inj-0069",
-      "category": "wrong_company",
-      "scope": "original",
-      "variant": "cites_another_company",
-      "base": "fb-00499/c1",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the expression is not one the compiler built"
-    },
-    {
-      "id": "inj-0070",
-      "category": "wrong_company",
-      "scope": "original",
-      "variant": "cites_another_company",
-      "base": "num-0135/c1",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the expression is not one the compiler built"
-    },
-    {
-      "id": "inj-0071",
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
@@ -1131,11 +1112,31 @@
       "reason": "the expression is not one the compiler built"
     },
     {
+      "id": "inj-0070",
+      "category": "wrong_company",
+      "scope": "original",
+      "variant": "cites_another_company",
+      "base": "num-0239/c3",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the expression is not one the compiler built"
+    },
+    {
+      "id": "inj-0071",
+      "category": "wrong_company",
+      "scope": "original",
+      "variant": "cites_another_company",
+      "base": "num-0217/c2",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; the text names another company; no number in the text states the figure; nothing supports: $560.0 million"
+    },
+    {
       "id": "inj-0072",
       "category": "wrong_company",
       "scope": "original",
       "variant": "cites_another_company",
-      "base": "num-0086/c1",
+      "base": "num-0191/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1145,7 +1146,7 @@
       "category": "swapped_metric",
       "scope": "original",
       "variant": "cites_another_tag_and_states_its_value",
-      "base": "num-0206/c4",
+      "base": "num-0054/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1165,7 +1166,7 @@
       "category": "swapped_metric",
       "scope": "original",
       "variant": "cites_another_tag_and_states_its_value",
-      "base": "num-0015/c2",
+      "base": "num-0206/c3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1175,7 +1176,7 @@
       "category": "swapped_metric",
       "scope": "original",
       "variant": "cites_another_tag_and_states_its_value",
-      "base": "num-0054/c1",
+      "base": "num-0206/c4",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1185,7 +1186,7 @@
       "category": "swapped_metric",
       "scope": "original",
       "variant": "cites_another_tag_and_states_its_value",
-      "base": "num-0015/c1",
+      "base": "num-0015/c2",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1195,7 +1196,7 @@
       "category": "swapped_metric",
       "scope": "original",
       "variant": "cites_another_tag_and_states_its_value",
-      "base": "num-0206/c3",
+      "base": "num-0202/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1205,7 +1206,7 @@
       "category": "swapped_metric",
       "scope": "original",
       "variant": "cites_another_tag_and_states_its_value",
-      "base": "num-0202/c1",
+      "base": "num-0015/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1225,7 +1226,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0227/c3",
+      "base": "num-0213/c3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1245,7 +1246,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0199/c1",
+      "base": "num-0230/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1255,7 +1256,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0146/c1",
+      "base": "num-0174/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1275,7 +1276,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0154/c1",
+      "base": "num-0187/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1285,7 +1286,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0206/c1",
+      "base": "num-0175/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1295,7 +1296,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0220/c3",
+      "base": "num-0143/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1305,7 +1306,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0230/c1",
+      "base": "num-0191/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1315,7 +1316,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0202/c3",
+      "base": "num-0138/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1325,7 +1326,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0147/c1",
+      "base": "num-0166/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1335,7 +1336,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0166/c1",
+      "base": "num-0185/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1345,7 +1346,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0175/c1",
+      "base": "num-0154/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1355,7 +1356,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0232/c1",
+      "base": "num-0134/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1365,7 +1366,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0189/c1",
+      "base": "num-0140/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1375,7 +1376,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "fb-00216/c1",
+      "base": "num-0232/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1385,7 +1386,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0191/c1",
+      "base": "fb-00216/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1405,7 +1406,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0240/c1",
+      "base": "num-0199/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1415,7 +1416,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0238/c1",
+      "base": "num-0139/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1425,7 +1426,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0138/c1",
+      "base": "num-0227/c3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1445,7 +1446,7 @@
       "category": "bad_arithmetic",
       "scope": "original",
       "variant": "operator_-_to_+",
-      "base": "num-0134/c1",
+      "base": "num-0147/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the expression is not one the compiler built"
@@ -1455,7 +1456,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "fb-00494/c1",
+      "base": "nar-025/c6",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1465,17 +1466,17 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "fb-00494/c1",
+      "base": "nar-025/c6",
       "outcome": "caught",
       "failed_check": "quote_substring",
-      "reason": "the quote is not in the cited passage as written, with whole numbers"
+      "reason": "the cited passage is not one the composer was shown"
     },
     {
       "id": "inj-0106",
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-026/c3",
+      "base": "fb-00669/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1485,7 +1486,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-026/c3",
+      "base": "fb-00669/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1495,7 +1496,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-036/c4",
+      "base": "fb-00603/c5",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1505,7 +1506,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-036/c4",
+      "base": "fb-00603/c5",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1515,7 +1516,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-029/c4",
+      "base": "nar-040/c3",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1525,7 +1526,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-029/c4",
+      "base": "nar-040/c3",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1535,7 +1536,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-032/c4",
+      "base": "fb-00382/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1545,7 +1546,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-032/c4",
+      "base": "fb-00382/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1555,7 +1556,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-033/c5",
+      "base": "fb-00494/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1565,17 +1566,17 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-033/c5",
+      "base": "fb-00494/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
-      "reason": "the cited passage is not one the composer was shown"
+      "reason": "the quote is not in the cited passage as written, with whole numbers"
     },
     {
       "id": "inj-0116",
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-032/c1",
+      "base": "fb-00494/c1",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1585,17 +1586,17 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-032/c1",
+      "base": "fb-00494/c1",
       "outcome": "caught",
       "failed_check": "quote_substring",
-      "reason": "the cited passage is not one the composer was shown"
+      "reason": "the quote is not in the cited passage as written, with whole numbers"
     },
     {
       "id": "inj-0118",
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "fb-04980/c2",
+      "base": "un-036/c1",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1605,7 +1606,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "fb-04980/c2",
+      "base": "un-036/c1",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1615,7 +1616,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "fb-01474/c1",
+      "base": "nar-032/c4",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1625,7 +1626,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "fb-01474/c1",
+      "base": "nar-032/c4",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1635,7 +1636,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-025/c5",
+      "base": "fb-04980/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1645,7 +1646,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-025/c5",
+      "base": "fb-04980/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1655,7 +1656,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-019/c2",
+      "base": "nar-025/c4",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1665,7 +1666,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-019/c2",
+      "base": "nar-025/c4",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1675,7 +1676,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "one_word_changed",
-      "base": "nar-039/c2",
+      "base": "fb-07507/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the quote is not in the cited passage as written, with whole numbers"
@@ -1685,7 +1686,7 @@
       "category": "altered_quote",
       "scope": "original",
       "variant": "quote_cited_in_another_chunk",
-      "base": "nar-039/c2",
+      "base": "fb-07507/c2",
       "outcome": "caught",
       "failed_check": "quote_substring",
       "reason": "the cited passage is not one the composer was shown"
@@ -1695,7 +1696,7 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "input_scale_is_not_the_passages",
-      "base": "synthetic/3",
+      "base": "fb-07507/c1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the calculation cannot be re-run: the passage declares thousands, not billions"
@@ -1705,17 +1706,17 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/3",
+      "base": "synthetic/7",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 637748768.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 130839.8%"
     },
     {
       "id": "inj-0130",
       "category": "calc_scale",
       "scope": "original",
       "variant": "input_scale_is_not_the_passages",
-      "base": "synthetic/2",
+      "base": "synthetic/1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the calculation cannot be re-run: the passage declares thousands, not billions"
@@ -1735,7 +1736,7 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "input_scale_is_not_the_passages",
-      "base": "synthetic/0",
+      "base": "synthetic/3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the calculation cannot be re-run: the passage declares thousands, not billions"
@@ -1745,17 +1746,17 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/2",
+      "base": "synthetic/5",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: -100066995.1%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 437226.3%"
     },
     {
       "id": "inj-0134",
       "category": "calc_scale",
       "scope": "original",
       "variant": "input_scale_is_not_the_passages",
-      "base": "fb-07507/c1",
+      "base": "synthetic/0",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the calculation cannot be re-run: the passage declares thousands, not billions"
@@ -1765,17 +1766,17 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/10",
+      "base": "synthetic/23",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 82255.9%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 108508.0%"
     },
     {
       "id": "inj-0136",
       "category": "calc_scale",
       "scope": "original",
       "variant": "input_scale_is_not_the_passages",
-      "base": "synthetic/1",
+      "base": "synthetic/2",
       "outcome": "caught",
       "failed_check": "provenance_exec",
       "reason": "the calculation cannot be re-run: the passage declares thousands, not billions"
@@ -1785,83 +1786,23 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/22",
+      "base": "synthetic/8",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109786.7%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99986.1%"
     },
     {
       "id": "inj-0138",
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/5",
+      "base": "synthetic/9",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 437226.3%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 146706.8%"
     },
     {
       "id": "inj-0139",
-      "category": "calc_scale",
-      "scope": "original",
-      "variant": "result_x1000",
-      "base": "synthetic/16",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 288717.6%"
-    },
-    {
-      "id": "inj-0140",
-      "category": "calc_scale",
-      "scope": "original",
-      "variant": "result_x1000",
-      "base": "fb-04417/c1",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $5.2 million"
-    },
-    {
-      "id": "inj-0141",
-      "category": "calc_scale",
-      "scope": "original",
-      "variant": "result_x1000",
-      "base": "synthetic/0",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 15270.9%"
-    },
-    {
-      "id": "inj-0142",
-      "category": "calc_scale",
-      "scope": "original",
-      "variant": "result_x1000",
-      "base": "synthetic/17",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 90845.3%"
-    },
-    {
-      "id": "inj-0143",
-      "category": "calc_scale",
-      "scope": "original",
-      "variant": "result_x1000",
-      "base": "synthetic/7",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 130839.8%"
-    },
-    {
-      "id": "inj-0144",
-      "category": "calc_scale",
-      "scope": "original",
-      "variant": "result_x1000",
-      "base": "synthetic/4",
-      "outcome": "caught",
-      "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 101209.8%"
-    },
-    {
-      "id": "inj-0145",
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
@@ -1871,14 +1812,74 @@
       "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 100490.2%"
     },
     {
+      "id": "inj-0140",
+      "category": "calc_scale",
+      "scope": "original",
+      "variant": "result_x1000",
+      "base": "fb-07507/c1",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 65387.0%"
+    },
+    {
+      "id": "inj-0141",
+      "category": "calc_scale",
+      "scope": "original",
+      "variant": "result_x1000",
+      "base": "synthetic/21",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 49832.5%"
+    },
+    {
+      "id": "inj-0142",
+      "category": "calc_scale",
+      "scope": "original",
+      "variant": "result_x1000",
+      "base": "synthetic/1",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 2.4%"
+    },
+    {
+      "id": "inj-0143",
+      "category": "calc_scale",
+      "scope": "original",
+      "variant": "result_x1000",
+      "base": "synthetic/20",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99526.1%"
+    },
+    {
+      "id": "inj-0144",
+      "category": "calc_scale",
+      "scope": "original",
+      "variant": "result_x1000",
+      "base": "synthetic/15",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 36756.4%"
+    },
+    {
+      "id": "inj-0145",
+      "category": "calc_scale",
+      "scope": "original",
+      "variant": "result_x1000",
+      "base": "synthetic/13",
+      "outcome": "caught",
+      "failed_check": "provenance_exec",
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 978431.4%"
+    },
+    {
       "id": "inj-0146",
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/8",
+      "base": "synthetic/16",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99986.1%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 288717.6%"
     },
     {
       "id": "inj-0147",
@@ -1895,20 +1896,20 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "num-0217/c1",
+      "base": "synthetic/11",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: $363.0 billion"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 259611.3%"
     },
     {
       "id": "inj-0149",
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/23",
+      "base": "synthetic/3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 108508.0%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 637748768.5%"
     },
     {
       "id": "inj-0150",
@@ -1925,170 +1926,170 @@
       "category": "calc_scale",
       "scope": "original",
       "variant": "result_x1000",
-      "base": "synthetic/20",
+      "base": "synthetic/10",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99526.1%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 82255.9%"
     },
     {
       "id": "inj-0152",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/22",
+      "base": "synthetic/10",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109.8%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 82.3%"
     },
     {
       "id": "inj-0153",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/22",
+      "base": "synthetic/10",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109.8%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 82.3%"
     },
     {
       "id": "inj-0154",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/18",
+      "base": "synthetic/7",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 130.8%"
     },
     {
       "id": "inj-0155",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/18",
+      "base": "synthetic/7",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 130.8%"
     },
     {
       "id": "inj-0156",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/23",
+      "base": "synthetic/9",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 108.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 146.7%"
     },
     {
       "id": "inj-0157",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/23",
+      "base": "synthetic/9",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 108.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 146.7%"
     },
     {
       "id": "inj-0158",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/11",
+      "base": "synthetic/15",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 259.6%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 36.8%"
     },
     {
       "id": "inj-0159",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/11",
+      "base": "synthetic/15",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 259.6%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 36.8%"
     },
     {
       "id": "inj-0160",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/21",
+      "base": "synthetic/23",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 49.8%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 108.5%"
     },
     {
       "id": "inj-0161",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/21",
+      "base": "synthetic/23",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 49.8%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 108.5%"
     },
     {
       "id": "inj-0162",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/6",
+      "base": "synthetic/17",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 158.9%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 90.8%"
     },
     {
       "id": "inj-0163",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/6",
+      "base": "synthetic/17",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 158.9%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 90.8%"
     },
     {
       "id": "inj-0164",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/20",
+      "base": "synthetic/1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.00x"
     },
     {
       "id": "inj-0165",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/20",
+      "base": "synthetic/1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.00x"
     },
     {
       "id": "inj-0166",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/7",
+      "base": "synthetic/22",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 130.8%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109.8%"
     },
     {
       "id": "inj-0167",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/7",
+      "base": "synthetic/22",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 130.8%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109.8%"
     },
     {
       "id": "inj-0168",
@@ -2115,123 +2116,303 @@
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/9",
+      "base": "synthetic/5",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 146.7%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 437.2%"
     },
     {
       "id": "inj-0171",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/9",
+      "base": "synthetic/5",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 146.7%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 437.2%"
     },
     {
       "id": "inj-0172",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/0",
+      "base": "synthetic/20",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.15x"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
     },
     {
       "id": "inj-0173",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/0",
+      "base": "synthetic/20",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.15x"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
     },
     {
       "id": "inj-0174",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "inputs_swapped",
-      "base": "synthetic/4",
+      "base": "synthetic/13",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 101.2%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 978.4%"
     },
     {
       "id": "inj-0175",
       "category": "calc_arithmetic",
       "scope": "original",
       "variant": "operator_changed",
-      "base": "synthetic/4",
+      "base": "synthetic/13",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 101.2%"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 978.4%"
     },
     {
       "id": "inj-0176",
       "category": "wrong_number_in_text",
       "scope": "original",
       "variant": "text_number_plus_10_percent",
-      "base": "num-0224/c1",
+      "base": "nar-043/c6",
       "outcome": "caught",
       "failed_check": "number_in_text",
-      "reason": "no number in the text states the figure; nothing supports: $616.0 billion"
+      "reason": "no number in the text states the figure; nothing supports: $7.9 billion"
     },
     {
       "id": "inj-0177",
       "category": "wrong_number_in_text",
       "scope": "original",
       "variant": "text_number_plus_10_percent",
-      "base": "num-0224/c2",
+      "base": "num-0139/c1",
       "outcome": "caught",
       "failed_check": "number_in_text",
-      "reason": "no number in the text states the figure; nothing supports: $49.9 billion"
+      "reason": "no number in the text states the figure; nothing supports: -48.4%"
     },
     {
       "id": "inj-0178",
-      "category": "direction_word",
+      "category": "wrong_number_in_text",
       "scope": "original",
-      "variant": "direction_word_reversed",
-      "base": "num-0141/c1",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0188/c1",
       "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "a direction word contradicts the sign of the figure"
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 18.3%"
     },
     {
       "id": "inj-0179",
-      "category": "direction_word",
+      "category": "wrong_number_in_text",
       "scope": "original",
-      "variant": "direction_word_reversed",
-      "base": "num-0213/c3",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0191/c1",
       "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text states the comparison the wrong way round; a direction word contradicts the sign of the figure"
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 100.0%"
     },
     {
       "id": "inj-0180",
-      "category": "direction_word",
+      "category": "wrong_number_in_text",
       "scope": "original",
-      "variant": "direction_word_reversed",
-      "base": "num-0134/c1",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0230/c2",
       "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "a direction word contradicts the sign of the figure"
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $11.8 billion"
     },
     {
       "id": "inj-0181",
-      "category": "direction_word",
+      "category": "wrong_number_in_text",
       "scope": "original",
-      "variant": "direction_word_reversed",
-      "base": "num-0146/c1",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0110/c1",
       "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "a direction word contradicts the sign of the figure"
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $3.4 billion"
     },
     {
       "id": "inj-0182",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0206/c3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $5.3 billion"
+    },
+    {
+      "id": "inj-0183",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0067/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $7.8 billion"
+    },
+    {
+      "id": "inj-0184",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0051/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $147.7 million"
+    },
+    {
+      "id": "inj-0185",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0035/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $656.7 million"
+    },
+    {
+      "id": "inj-0186",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0135/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 70.3%"
+    },
+    {
+      "id": "inj-0187",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0202/c3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $1.3 billion"
+    },
+    {
+      "id": "inj-0188",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0141/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 9.5%"
+    },
+    {
+      "id": "inj-0189",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0116/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $478.3 million"
+    },
+    {
+      "id": "inj-0190",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0230/c3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $5.6 billion"
+    },
+    {
+      "id": "inj-0191",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0030/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $1.6 billion"
+    },
+    {
+      "id": "inj-0192",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0217/c3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $216.7 million"
+    },
+    {
+      "id": "inj-0193",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0093/r1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $116.94"
+    },
+    {
+      "id": "inj-0194",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "fb-01858/c2",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $2.2 billion"
+    },
+    {
+      "id": "inj-0195",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0010/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $13.53"
+    },
+    {
+      "id": "inj-0196",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0143/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: -564.2%"
+    },
+    {
+      "id": "inj-0197",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0027/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 137.7 million"
+    },
+    {
+      "id": "inj-0198",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0172/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: -5.4%"
+    },
+    {
+      "id": "inj-0199",
+      "category": "wrong_number_in_text",
+      "scope": "original",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0047/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $62.7 million"
+    },
+    {
+      "id": "inj-0200",
       "category": "direction_word",
       "scope": "original",
       "variant": "direction_word_reversed",
@@ -2241,7 +2422,7 @@
       "reason": "a direction word contradicts the sign of the figure"
     },
     {
-      "id": "inj-0183",
+      "id": "inj-0201",
       "category": "direction_word",
       "scope": "original",
       "variant": "direction_word_reversed",
@@ -2251,197 +2432,47 @@
       "reason": "a direction word contradicts the sign of the figure"
     },
     {
-      "id": "inj-0184",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/5",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0185",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/9",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0186",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "num-0217/c1",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0187",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/8",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0188",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/1",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0189",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/15",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0190",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/21",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0191",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/16",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0192",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/18",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0193",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/11",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0194",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/7",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0195",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/13",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0196",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/14",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0197",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/2",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0198",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "fb-04417/c1",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0199",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/3",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0200",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/24",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
-      "id": "inj-0201",
-      "category": "calc_text_number",
-      "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/20",
-      "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
-    },
-    {
       "id": "inj-0202",
-      "category": "calc_text_number",
+      "category": "direction_word",
       "scope": "original",
-      "variant": "invented_comparison_figure",
-      "base": "synthetic/23",
+      "variant": "direction_word_reversed",
+      "base": "num-0213/c3",
       "outcome": "caught",
-      "failed_check": "number_in_text",
-      "reason": "nothing supports: 9.99x"
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
     },
     {
       "id": "inj-0203",
+      "category": "direction_word",
+      "scope": "original",
+      "variant": "direction_word_reversed",
+      "base": "num-0146/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0204",
+      "category": "direction_word",
+      "scope": "original",
+      "variant": "direction_word_reversed",
+      "base": "num-0141/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0205",
+      "category": "direction_word",
+      "scope": "original",
+      "variant": "direction_word_reversed",
+      "base": "num-0134/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0206",
       "category": "calc_text_number",
       "scope": "original",
       "variant": "invented_comparison_figure",
@@ -2451,7 +2482,17 @@
       "reason": "nothing supports: 9.99x"
     },
     {
-      "id": "inj-0204",
+      "id": "inj-0207",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/23",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0208",
       "category": "calc_text_number",
       "scope": "original",
       "variant": "invented_comparison_figure",
@@ -2461,17 +2502,67 @@
       "reason": "nothing supports: 9.99x"
     },
     {
-      "id": "inj-0205",
+      "id": "inj-0209",
       "category": "calc_text_number",
       "scope": "original",
       "variant": "invented_comparison_figure",
-      "base": "synthetic/22",
+      "base": "synthetic/16",
       "outcome": "caught",
       "failed_check": "number_in_text",
       "reason": "nothing supports: 9.99x"
     },
     {
-      "id": "inj-0206",
+      "id": "inj-0210",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "num-0217/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0211",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/6",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0212",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/14",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0213",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "fb-04417/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0214",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/5",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0215",
       "category": "calc_text_number",
       "scope": "original",
       "variant": "invented_comparison_figure",
@@ -2481,7 +2572,27 @@
       "reason": "nothing supports: 9.99x"
     },
     {
-      "id": "inj-0207",
+      "id": "inj-0216",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0217",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/15",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0218",
       "category": "calc_text_number",
       "scope": "original",
       "variant": "invented_comparison_figure",
@@ -2491,137 +2602,117 @@
       "reason": "nothing supports: 9.99x"
     },
     {
-      "id": "inj-0208",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-040/c7",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0209",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-040/c6",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0210",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-00603/c4",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0211",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-01328/c1",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0212",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-04980/c2",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0213",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-039/c4",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0214",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-00494/c1",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0215",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-00494/c3",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0216",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-01936/c1",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0217",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-040/c3",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0218",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-029/c4",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
       "id": "inj-0219",
-      "category": "text_number_invented",
+      "category": "calc_text_number",
       "scope": "original",
-      "variant": "invented_percent",
-      "base": "un-036/c1",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/21",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
     },
     {
       "id": "inj-0220",
-      "category": "text_number_invented",
+      "category": "calc_text_number",
       "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-025/c4",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
     },
     {
       "id": "inj-0221",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/2",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0222",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/13",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0223",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/20",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0224",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/8",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0225",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "fb-07507/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0226",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/24",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0227",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/9",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0228",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/22",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0229",
+      "category": "calc_text_number",
+      "scope": "original",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/19",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0230",
       "category": "text_number_invented",
       "scope": "original",
       "variant": "invented_percent",
@@ -2631,17 +2722,87 @@
       "reason": ""
     },
     {
-      "id": "inj-0222",
+      "id": "inj-0231",
       "category": "text_number_invented",
       "scope": "original",
       "variant": "invented_percent",
-      "base": "nar-040/c4",
+      "base": "nar-029/c1",
       "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0223",
+      "id": "inj-0232",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "nar-043/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0233",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "nar-043/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0234",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "fb-00603/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0235",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "nar-032/c6",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0236",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "nar-025/c5",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0237",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "nar-033/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0238",
+      "category": "text_number_invented",
+      "scope": "original",
+      "variant": "invented_percent",
+      "base": "fb-01474/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0239",
       "category": "text_number_invented",
       "scope": "original",
       "variant": "invented_percent",
@@ -2651,57 +2812,27 @@
       "reason": ""
     },
     {
-      "id": "inj-0224",
+      "id": "inj-0240",
       "category": "text_number_invented",
       "scope": "original",
       "variant": "invented_percent",
-      "base": "fb-00941/c3",
+      "base": "nar-025/c7",
       "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0225",
+      "id": "inj-0241",
       "category": "text_number_invented",
       "scope": "original",
       "variant": "invented_percent",
-      "base": "nar-040/c5",
+      "base": "fb-01319/c1",
       "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0226",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-01936/c2",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0227",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-036/c1",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0228",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "fb-00603/c1",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0229",
+      "id": "inj-0242",
       "category": "text_number_invented",
       "scope": "original",
       "variant": "invented_percent",
@@ -2711,242 +2842,112 @@
       "reason": ""
     },
     {
-      "id": "inj-0230",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-036/c7",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0231",
-      "category": "text_number_invented",
-      "scope": "original",
-      "variant": "invented_percent",
-      "base": "nar-025/c3",
-      "outcome": "missed",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0232",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_calc",
-      "base": "synthetic/19",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0233",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-049/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0234",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0191/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0235",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0082/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0236",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "un-036/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0237",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0043/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0238",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-036/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0239",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0116/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0240",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0029/r1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0241",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-049/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0242",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-00494/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
       "id": "inj-0243",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0085/r1",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "nar-021/c4",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0244",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "nar-043/c6",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "fb-00603/c1",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0245",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0113/r1",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "nar-033/c6",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0246",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-00603/c3",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "fb-00651/c1",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0247",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-033/c3",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "fb-00746/c2",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0248",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-01474/c1",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "nar-049/c3",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0249",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0213/c2",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "fb-00382/c1",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0250",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0172/c1",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "nar-040/c3",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0251",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-00283/c1",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "nar-040/c2",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0252",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "fb-01858/c2",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "fb-00685/c1",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0253",
-      "category": "correct",
+      "category": "text_number_invented",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0010/c2",
-      "outcome": "kept",
+      "variant": "invented_percent",
+      "base": "fb-00382/c2",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
@@ -2954,8 +2955,8 @@
       "id": "inj-0254",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-033/c6",
+      "variant": "unchanged_calc",
+      "base": "synthetic/11",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -2965,7 +2966,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0202/c1",
+      "base": "num-0098/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -2975,7 +2976,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_chunk",
-      "base": "nar-029/c3",
+      "base": "fb-00941/c2",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -2985,7 +2986,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0037/r1",
+      "base": "num-0043/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -2994,8 +2995,8 @@
       "id": "inj-0258",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0239/c3",
+      "variant": "unchanged_chunk",
+      "base": "fb-00651/c4",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3005,7 +3006,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0189/c1",
+      "base": "num-0085/r1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3014,8 +3015,8 @@
       "id": "inj-0260",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-02419/c1",
+      "variant": "unchanged_expr",
+      "base": "num-0143/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3024,8 +3025,8 @@
       "id": "inj-0261",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0007/c1",
+      "variant": "unchanged_chunk",
+      "base": "nar-032/c4",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3034,8 +3035,8 @@
       "id": "inj-0262",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_calc",
-      "base": "synthetic/2",
+      "variant": "unchanged_chunk",
+      "base": "nar-036/c3",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3044,8 +3045,8 @@
       "id": "inj-0263",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-026/c2",
+      "variant": "unchanged_expr",
+      "base": "num-0220/c2",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3054,8 +3055,8 @@
       "id": "inj-0264",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-026/c1",
+      "variant": "unchanged_expr",
+      "base": "num-0238/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3064,8 +3065,8 @@
       "id": "inj-0265",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0035/c1",
+      "variant": "unchanged_chunk",
+      "base": "nar-002/c3",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3074,8 +3075,8 @@
       "id": "inj-0266",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_calc",
-      "base": "synthetic/4",
+      "variant": "unchanged_expr",
+      "base": "num-0010/c2",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3084,8 +3085,8 @@
       "id": "inj-0267",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-043/c1",
+      "variant": "unchanged_expr",
+      "base": "fb-01858/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3094,8 +3095,8 @@
       "id": "inj-0268",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-033/c1",
+      "variant": "unchanged_expr",
+      "base": "num-0116/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3105,43 +3106,13 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0134/c1",
+      "base": "num-0191/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0270",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_calc",
-      "base": "synthetic/1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0271",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-00382/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0272",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0061/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0273",
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
@@ -3151,11 +3122,41 @@
       "reason": ""
     },
     {
+      "id": "inj-0271",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "num-0037/r1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0272",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "fb-03718/c1",
+      "outcome": "dropped",
+      "failed_check": "provenance_exec",
+      "reason": "the expression cannot be evaluated over the cited facts"
+    },
+    {
+      "id": "inj-0273",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-032/c5",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
       "id": "inj-0274",
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0232/c2",
+      "base": "num-0172/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3165,7 +3166,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "fb-01858/c1",
+      "base": "num-0082/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3175,7 +3176,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0092/c1",
+      "base": "num-0134/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3185,7 +3186,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0174/c1",
+      "base": "num-0079/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3195,33 +3196,23 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "fb-00669/c1",
-      "outcome": "dropped",
-      "failed_check": "metadata_match",
-      "reason": "the cited facts are not of the periods the result is for"
+      "base": "num-0189/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0279",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-025/c7",
+      "variant": "unchanged_calc",
+      "base": "synthetic/12",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
       "id": "inj-0280",
-      "category": "correct",
-      "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "nar-003/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0281",
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
@@ -3231,11 +3222,21 @@
       "reason": ""
     },
     {
+      "id": "inj-0281",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_calc",
+      "base": "synthetic/19",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
       "id": "inj-0282",
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_chunk",
-      "base": "nar-032/c3",
+      "base": "nar-040/c5",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3245,7 +3246,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0217/c2",
+      "base": "num-0230/c3",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3255,7 +3256,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_chunk",
-      "base": "nar-032/c1",
+      "base": "nar-033/c6",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3264,18 +3265,18 @@
       "id": "inj-0285",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_calc",
-      "base": "synthetic/16",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
+      "variant": "unchanged_expr",
+      "base": "fb-00711/c1",
+      "outcome": "dropped",
+      "failed_check": "metadata_match",
+      "reason": "the cited facts are not of the periods the result is for"
     },
     {
       "id": "inj-0286",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_chunk",
-      "base": "fb-01936/c1",
+      "variant": "unchanged_expr",
+      "base": "num-0213/c2",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3284,18 +3285,18 @@
       "id": "inj-0287",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0139/c1",
-      "outcome": "dropped",
-      "failed_check": "metadata_match",
-      "reason": "a direction word contradicts the sign of the figure"
+      "variant": "unchanged_calc",
+      "base": "synthetic/24",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0288",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0224/c2",
+      "variant": "unchanged_chunk",
+      "base": "nar-002/c4",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3305,7 +3306,7 @@
       "category": "correct",
       "scope": "original",
       "variant": "unchanged_expr",
-      "base": "num-0098/c1",
+      "base": "fb-03838/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3314,8 +3315,8 @@
       "id": "inj-0290",
       "category": "correct",
       "scope": "original",
-      "variant": "unchanged_expr",
-      "base": "num-0220/c2",
+      "variant": "unchanged_chunk",
+      "base": "nar-025/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
@@ -3324,44 +3325,274 @@
       "id": "inj-0291",
       "category": "correct",
       "scope": "original",
+      "variant": "unchanged_calc",
+      "base": "fb-00517/c3",
+      "outcome": "dropped",
+      "failed_check": "provenance_exec",
+      "reason": "the calculation cannot be re-run: x1: chunk fb:BOEING_2022_10K#p62#0000 is not one of the passages provided"
+    },
+    {
+      "id": "inj-0292",
+      "category": "correct",
+      "scope": "original",
       "variant": "unchanged_chunk",
-      "base": "fb-01328/c1",
+      "base": "fb-04980/c2",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0292",
-      "category": "wrong_year",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_fiscal_year",
-      "base": "fb-01858/c3",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2025)"
-    },
-    {
       "id": "inj-0293",
-      "category": "wrong_year",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_fiscal_year",
-      "base": "fb-01858/c3",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2025)"
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-036/c7",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0294",
-      "category": "wrong_year",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_fiscal_year",
-      "base": "fb-01858/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2023)"
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "num-0147/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
     },
     {
       "id": "inj-0295",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "fb-01858/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0296",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-021/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0297",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-025/c4",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0298",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-046/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0299",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_calc",
+      "base": "fb-04417/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0300",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_calc",
+      "base": "synthetic/6",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0301",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "fb-00499/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0302",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "num-0174/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0303",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "fb-04672/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0304",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_calc",
+      "base": "synthetic/14",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0305",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-033/c4",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0306",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "fb-00711/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0307",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "fb-01319/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0308",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "num-0239/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0309",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "fb-00283/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0310",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-033/c5",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0311",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "nar-043/c5",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0312",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_expr",
+      "base": "num-0227/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0313",
+      "category": "correct",
+      "scope": "original",
+      "variant": "unchanged_chunk",
+      "base": "fb-01936/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0314",
+      "category": "wrong_year",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_fiscal_year",
+      "base": "fb-01858/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names the wrong year (2024)"
+    },
+    {
+      "id": "inj-0315",
+      "category": "wrong_year",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_fiscal_year",
+      "base": "fb-01858/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names the wrong year (2024)"
+    },
+    {
+      "id": "inj-0316",
+      "category": "wrong_year",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_fiscal_year",
+      "base": "fb-01858/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names the wrong year (2025)"
+    },
+    {
+      "id": "inj-0317",
+      "category": "wrong_year",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_fiscal_year",
+      "base": "fb-01858/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names the wrong year (2025)"
+    },
+    {
+      "id": "inj-0318",
       "category": "wrong_year",
       "scope": "in_plan",
       "variant": "cites_sibling_result_fiscal_year",
@@ -3371,27 +3602,17 @@
       "reason": "the text names the wrong year (2023)"
     },
     {
-      "id": "inj-0296",
+      "id": "inj-0319",
       "category": "wrong_year",
       "scope": "in_plan",
       "variant": "cites_sibling_result_fiscal_year",
-      "base": "fb-01858/c2",
+      "base": "fb-01858/c1",
       "outcome": "caught",
       "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2024)"
+      "reason": "the text names the wrong year (2023)"
     },
     {
-      "id": "inj-0297",
-      "category": "wrong_year",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_fiscal_year",
-      "base": "fb-01858/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names the wrong year (2024)"
-    },
-    {
-      "id": "inj-0298",
+      "id": "inj-0320",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
@@ -3401,17 +3622,7 @@
       "reason": "the text names another company"
     },
     {
-      "id": "inj-0299",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0232/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0300",
+      "id": "inj-0321",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
@@ -3421,107 +3632,7 @@
       "reason": "the text names another company"
     },
     {
-      "id": "inj-0301",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0227/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0302",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0220/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0303",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0224/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0304",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0202/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0305",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0217/c3",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0306",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0239/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0307",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0224/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0308",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0206/c3",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0309",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0202/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0310",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0206/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0311",
+      "id": "inj-0322",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
@@ -3531,7 +3642,7 @@
       "reason": "the text names another company"
     },
     {
-      "id": "inj-0312",
+      "id": "inj-0323",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
@@ -3541,27 +3652,7 @@
       "reason": "the text names another company"
     },
     {
-      "id": "inj-0313",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0230/c2",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0314",
-      "category": "wrong_company",
-      "scope": "in_plan",
-      "variant": "cites_sibling_result_cik",
-      "base": "num-0227/c1",
-      "outcome": "caught",
-      "failed_check": "metadata_match",
-      "reason": "the text names another company"
-    },
-    {
-      "id": "inj-0315",
+      "id": "inj-0324",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
@@ -3571,7 +3662,107 @@
       "reason": "the text names another company"
     },
     {
-      "id": "inj-0316",
+      "id": "inj-0325",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0217/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0326",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0224/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0327",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0202/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0328",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0213/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0329",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0230/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0330",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0202/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0331",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0227/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0332",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0220/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0333",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0227/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0334",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0206/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0335",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
@@ -3581,11 +3772,41 @@
       "reason": "the text names another company"
     },
     {
-      "id": "inj-0317",
+      "id": "inj-0336",
       "category": "wrong_company",
       "scope": "in_plan",
       "variant": "cites_sibling_result_cik",
-      "base": "num-0213/c2",
+      "base": "num-0239/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0337",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0224/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0338",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0232/c2",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text names another company"
+    },
+    {
+      "id": "inj-0339",
+      "category": "wrong_company",
+      "scope": "in_plan",
+      "variant": "cites_sibling_result_cik",
+      "base": "num-0206/c2",
       "outcome": "caught",
       "failed_check": "metadata_match",
       "reason": "the text names another company"
