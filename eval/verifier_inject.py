@@ -541,7 +541,10 @@ def mutate_calc_arithmetic(claim: Claim, *_: Any) -> list[Mutation]:
     if not isinstance(p, CalcProvenance):
         return []
     out: list[Mutation] = []
+    refs = {i.ref for i in p.inputs}
     for variant, expr in (("operator_changed", "x1 * x2"), ("inputs_swapped", "x2 / x1")):
+        if not {"x1", "x2"} <= refs:
+            continue  # a real one-input calc (Sprint B trace) cannot take a two-input expression
         changed = p.model_copy(update={"expr": expr})
         out.append(
             (
@@ -633,7 +636,10 @@ def mutate_in_plan(category: str, claim: Claim, trace: Trace, ctx: Context) -> l
     p = claim.provenance
     if ctx.question_id is None or not isinstance(p, ExprProvenance) or claim.value is None:
         return []
-    if not claim.display or claim.display not in claim.text:
+    placeholder = (
+        "{" + claim.id + "}" in claim.text
+    )  # the engine's text since ADR-057: figure is rendered
+    if not claim.display or not (placeholder or claim.display in claim.text):
         return []
     results = row_by_id(trace, ctx.question_id).results
     mine = next(
@@ -654,7 +660,7 @@ def mutate_in_plan(category: str, claim: Claim, trace: Trace, ctx: Context) -> l
         new = _shown(other.value, claim.unit)
         if new is None or new == claim.display:
             continue
-        text = claim.text.replace(claim.display, new)
+        text = claim.text if placeholder else claim.text.replace(claim.display, new)
         prov = ExprProvenance(type="expr", expr=other.expr, fact_ids=list(other.fact_ids))
         changed = _edit(
             claim,

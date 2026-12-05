@@ -4,8 +4,10 @@ or drops everything, and the committed draft file is what the generator makes.""
 
 from __future__ import annotations
 
+from decimal import Decimal
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -37,7 +39,9 @@ def test_every_error_type_has_rows_and_each_changes_its_claim() -> None:
 def test_the_calc_rows_are_built_from_real_facts_and_passages() -> None:
     _, _, rows = world()
     calc = [r for r in rows if r.category.startswith("calc_")]
-    assert calc and all(r.synthetic and r.claim.provenance.type == "calc" for r in calc)
+    # the Sprint B trace has real calc claims too; the synthetic ones still come from real facts
+    assert calc and all(r.claim.provenance.type == "calc" for r in calc)
+    assert any(r.synthetic for r in calc)
     assert any(
         i.chunk_id
         for r in calc
@@ -175,10 +179,13 @@ def test_in_plan_rows_pass_provenance_exec_so_only_the_label_checks_can_catch_th
     assert scored and not any(s["failed_check"] == "provenance_exec" for s in scored)
     block = report["in_plan"]
     assert block["label"] == "DRAFT"
-    assert block["per_error_type"]["wrong_company"]["n"] == len(scored)
-    # nothing in the dev trace differs only by year or metric within one answer: not measured
-    for t in ("wrong_year", "swapped_metric"):
-        assert block["per_error_type"][t] == {"n": 0, "catch_rate": "NOT MEASURED"}
+    per = block["per_error_type"]
+    assert sum(per[t]["n"] for t in ("wrong_year", "wrong_company", "swapped_metric")) == len(
+        scored
+    )
+    for t in ("wrong_year", "wrong_company", "swapped_metric"):
+        if per[t]["n"] == 0:  # a type with no eligible rows says so instead of a rate
+            assert per[t] == {"n": 0, "catch_rate": "NOT MEASURED"}
     # the original table is unchanged by the new rows
     assert all(
         s["scope"] == "original" for s in report["rows"] if s["category"] == "scale_off_1000"
@@ -188,7 +195,22 @@ def test_in_plan_rows_pass_provenance_exec_so_only_the_label_checks_can_catch_th
 def test_year_and_metric_swaps_are_built_when_an_answer_has_such_sibling_results() -> None:
     """The dev trace has none, so the mutator is exercised on a trace with the siblings added."""
     trace = world()[0].model_copy(deep=True)  # world() is cached: never edit it in place
-    row = next(r for r in trace.rows if r.answer and r.composed and len(r.results) == 1)
+
+    def usable(r: Any) -> bool:
+        if not (r.answer and r.composed and len(r.results) == 1):
+            return False
+        mine_ = r.results[0]
+        return mine_.operation == "value" and any(
+            c.provenance.type == "expr"
+            and c.provenance.fact_ids == mine_.fact_ids
+            and c.value is not None
+            and c.display
+            and (c.display in c.text or "{" + c.id + "}" in c.text)
+            and abs(c.value - mine_.value) <= Decimal("0.005") * abs(mine_.value)
+            for c in r.answer.claims
+        )
+
+    row = next(r for r in trace.rows if usable(r))
     mine = row.results[0]
     fact = trace.facts[mine.fact_ids[0]]
     year_id, metric_id = 7_000_000_001, 7_000_000_002
