@@ -37,6 +37,9 @@ test-integration: ## Integration tests (local Spark/Iceberg, Testcontainers); ne
 	$(PY) pytest tests/integration -m "not live" -q
 test-api: ## API integration tests against a real Postgres (Testcontainers; needs Docker) (M8)
 	$(PY) pytest tests/api -m "not live" -q
+api-dev: ## Run the API with the MOCK engine and the one-page UI at http://localhost:8000 (needs `make up`; no model, no filings) (M9)
+	EDGARQA_API_ENGINE=mock EDGARQA_API_PEPPER=dev-pepper EDGARQA_API_DSN=postgresql://edgarqa:edgarqa@localhost:5432/edgarqa \
+	  $(PY) uvicorn app.api.main:create_app --factory --port 8000
 lint: ## Lint + type check
 	$(PY) ruff check --no-cache . && $(PY) ruff format --no-cache --check . && $(PY) mypy app/engine app/llm
 fmt: ## Format
@@ -135,10 +138,15 @@ router-train: ## Train the router (M7), e.g. make router-train SEED=13
 	$(PY) python -m ml.router.train --seed $(SEED)
 
 # ---------- ops ----------
-llm-spend: ## LLM spend from usage_log + eval results (M4/M8)
-	@echo "TODO(M4): implement"
-latency-report: ## p50/p95 per route and stage (M8)
-	@echo "TODO(M8): implement"
+llm-spend: ## LLM spend per day and model from usage_log / api_stage_log; DSN from EDGARQA_API_DSN or EDGARQA_PG_DSN (M8)
+	$(PY) python -m app.api.ops llm-spend
+latency-report: ## p50/p95 per route and per stage from usage_log / api_stage_log (M8)
+	$(PY) python -m app.api.ops latency-report
+usage-report: ## Alpha usage -> eval/results/users/<date>_usage.json (n_users, n_questions, helpful_rate, ...) (M9/M11)
+	$(PY) python -m app.api.ops usage-report $(if $(DATE),--date $(DATE),)
+invite-codes: ## Create a tester and codes: make invite-codes NAME="Alice" N=1 (needs EDGARQA_API_PEPPER; prints codes once) (M9)
+	@test -n "$(NAME)" || { echo 'usage: make invite-codes NAME="Alice" [N=1]'; exit 2; }
+	$(PY) python -m app.api.ops invites --name "$(NAME)" --n $(or $(N),1)
 triage: ## User-feedback triage list (M11)
 	@echo "TODO(M11): implement"
 freshness-report: ## T10 freshness lag report (M10)

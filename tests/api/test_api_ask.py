@@ -232,3 +232,11 @@ def test_openapi_matches_the_committed_snapshot(client: TestClient) -> None:
 def _count(db: Database, table_where: str) -> int:
     with db.conn() as c:
         return int(c.execute(f"SELECT count(*) FROM {table_where}").fetchone()[0])
+
+
+def test_the_ui_is_served_by_the_api(client: TestClient) -> None:
+    page = client.get("/")
+    assert page.status_code == 200 and "Filings Q&amp;A" in page.text
+    assert page.headers["cache-control"] == "no-cache"
+    assert client.get("/static/app.js").status_code == 200
+    assert client.get("/static/lib.js").status_code == 200
