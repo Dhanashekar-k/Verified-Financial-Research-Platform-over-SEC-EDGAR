@@ -1,0 +1,122 @@
+"""The injected-error set (ADR-057): the rows are built mechanically and deterministically from
+the saved dev trace, each error type has rows, the scorer cannot be gamed by a verifier that keeps
+or drops everything, and the committed draft file is what the generator makes."""
+
+from __future__ import annotations
+
+from functools import cache
+from pathlib import Path
+
+import pytest
+
+from app.engine.answer import Claim
+from app.engine.verify.models import CheckOutcome, Checks
+from app.engine.verify.pipeline import Verifier
+from eval import verifier_inject as inj
+from eval.verifier_inputs import load_reference, load_trace
+
+
+@cache
+def world():  # type: ignore[no-untyped-def]
+    trace, reference = load_trace(), load_reference()
+    return trace, reference, inj.build(trace, reference)
+
+
+def test_every_error_type_has_rows_and_each_changes_its_claim() -> None:
+    _, _, rows = world()
+    for category in inj.ERROR_TYPES:
+        made = [r for r in rows if r.category == category]
+        assert made, category
+        assert all(r.expected == "drop" and r.claim != r.base for r in made), category
+    controls = [r for r in rows if r.category == inj.CONTROL]
+    assert len(controls) == inj.CONTROLS
+    assert all(r.expected == "keep" and r.claim == r.base for r in controls)
+    assert {r.authored_by for r in rows} == {"mechanical:seed13"}
+
+
+def test_the_calc_rows_are_built_from_real_facts_and_passages() -> None:
+    _, _, rows = world()
+    calc = [r for r in rows if r.category.startswith("calc_")]
+    assert calc and all(r.synthetic and r.claim.provenance.type == "calc" for r in calc)
+    assert any(
+        i.chunk_id
+        for r in calc
+        for i in r.base.provenance.inputs  # type: ignore[union-attr]
+    ), "scale errors need quoted inputs"
+
+
+def test_the_build_is_deterministic() -> None:
+    trace, reference, rows = world()
+    again = inj.build(trace, reference)
+    assert [r.model_dump_json() for r in again] == [r.model_dump_json() for r in rows]
+
+
+def test_the_committed_draft_file_is_what_the_generator_makes() -> None:
+    _, _, rows = world()
+    path = Path(inj.ROWS_PATH)
+    assert path.exists(), "run: uv run python -m eval.verifier_inject"
+    assert path.read_text() == "".join(r.model_dump_json() + "\n" for r in rows)
+
+
+def accept_all() -> Verifier:
+    def keep(claim: Claim, *_: object) -> CheckOutcome:
+        return CheckOutcome(
+            checks=Checks(
+                provenance_exec="pass",
+                metadata_match="pass",
+                number_in_text="pass",
+                quote_substring="pass",
+            )  # fmt: skip
+        )
+
+    return Verifier(check_numeric=keep, check_text=keep)
+
+
+def drop_all() -> Verifier:
+    def drop(claim: Claim, *_: object) -> CheckOutcome:
+        return CheckOutcome(
+            checks=Checks(provenance_exec="fail", quote_substring="fail"), reason="x"
+        )
+
+    return Verifier(check_numeric=drop, check_text=drop)
+
+
+def test_a_verifier_that_keeps_everything_catches_nothing() -> None:
+    trace, reference, rows = world()
+    report = inj.score(rows, trace, reference, accept_all())
+    assert report["all_errors"]["caught"] == 0 and report["controls"]["false_flagged"] == 0
+    assert all(t["caught"] == 0 for t in report["per_error_type"].values())
+
+
+def test_a_verifier_that_drops_everything_scores_nothing_either() -> None:
+    """A drop of a claim that was already dropped proves nothing: the rows are vacuous."""
+    trace, reference, rows = world()
+    report = inj.score(rows, trace, reference, drop_all())
+    assert report["all_errors"]["caught"] == 0 and report["all_errors"]["n"] == 0
+    assert report["controls"]["n"] == 0
+
+
+def test_the_reshaped_verifier_on_the_dev_rows() -> None:
+    """A regression guard on the measured draft result (injected_dev.json), not a target."""
+    trace, reference, rows = world()
+    report = inj.score(rows, trace, reference)
+    for category, stats in report["per_error_type"].items():
+        assert stats["catch_rate"] >= 0.9, (category, stats)
+    assert report["controls"]["false_flag_rate"] <= 0.05
+    assert all(s["outcome"] != "vacuous" for s in report["rows"])
+
+
+def test_the_review_sheet_has_twenty_rows_across_the_types() -> None:
+    _, _, rows = world()
+    sheet = inj.review_sheet(rows)
+    assert sheet.count("\n## ") == inj.REVIEW_ROWS
+    assert all(f"({c}," in sheet for c in (*inj.ERROR_TYPES[:6], inj.CONTROL))
+
+
+@pytest.mark.parametrize("variant", ["value_display_text_x1000", "value_only_x1000"])
+def test_a_scale_mutation_moves_the_value_by_exactly_a_thousand(variant: str) -> None:
+    _, _, rows = world()
+    pairs = [r for r in rows if r.category == "scale_off_1000" and r.variant == variant]
+    assert pairs
+    for r in pairs:
+        assert r.base.value is not None and r.claim.value == r.base.value * 1000
