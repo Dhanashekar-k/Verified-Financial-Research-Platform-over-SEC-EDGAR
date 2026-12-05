@@ -472,3 +472,25 @@ def test_tags_are_not_listed_by_two_unrelated_metrics(catalog: Catalog) -> None:
     counts = Counter(tag for m in catalog.values() for tag in (m.tags or []))
     dupes = {t: c for t, c in counts.items() if c > 1}
     assert not dupes, f"tags in more than one metric: {dupes}"
+
+
+def test_every_ratio_metric_names_its_display_unit_and_it_fits() -> None:
+    """ADR-057: a ratio is a percent, a multiple or a number of days; none is left to a default,
+    and the choice never enters the definition sha (it changes no value)."""
+    from app.engine.plan.catalog import definition_sha
+
+    catalog = load_catalog()
+    ratios = {k: m for k, m in catalog.items() if m.unit == "ratio"}
+    assert ratios and all(m.display_unit is not None for m in ratios.values())
+    assert {k for k, m in ratios.items() if m.display_unit == "days"} == {"days_sales_outstanding"}
+    assert {k for k, m in ratios.items() if m.display_unit == "multiple"} == {
+        "current_ratio", "quick_ratio", "debt_to_equity", "interest_coverage",
+        "asset_turnover", "inventory_turnover",
+    }  # fmt: skip
+    m = catalog["current_ratio"]
+    assert definition_sha(m) == definition_sha(m.model_copy(update={"display_unit": "percent"}))
+
+
+def test_a_display_unit_that_does_not_fit_the_unit_is_rejected() -> None:
+    with pytest.raises(ValueError, match="does not fit"):
+        MetricDef(label="x", unit="USD", period_type="duration", tags=["T"], display_unit="days")

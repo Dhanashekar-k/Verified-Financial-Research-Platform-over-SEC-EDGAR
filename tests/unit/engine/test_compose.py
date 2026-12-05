@@ -17,7 +17,7 @@ from app.engine.compose.composer import (
     compose,
     result_view,
 )
-from app.engine.compose.format import format_value
+from app.engine.compose.format import display_unit_of, format_result, format_value
 from app.engine.compose.grounding import check_grounding, check_markdown, numbers_in
 from app.engine.plan.schema import Note, NotFound, NumericResult, PeriodRef, QueryPlan
 from app.engine.retrieval.query import RankedChunk
@@ -91,6 +91,94 @@ def test_a_value_that_rounds_to_zero_has_no_minus_sign() -> None:
     assert format_value(D("-0.4"), "USD") == "$0"
     assert format_value(D("-0.004"), "USD/shares") == "$0.00 per share"
     assert format_value(D("-0.0006"), "ratio") == "-0.1%"
+
+
+# --- display units (ADR-057): one test per unit ------------------------------------------------
+
+
+def test_display_unit_percent() -> None:
+    assert format_value(D("0.2982"), "ratio", "percent") == "29.8%"
+
+
+def test_display_unit_multiple() -> None:
+    assert format_value(D("1.97125"), "ratio", "multiple") == "1.97x"
+    assert format_value(D("-0.001"), "ratio", "multiple") == "0.00x"  # never "-0.00x"
+    assert format_value(D("1234.5"), "ratio", "multiple") == "1,234.50x"
+
+
+def test_display_unit_days() -> None:
+    assert format_value(D("45.349"), "ratio", "days") == "45.3 days"
+    assert format_value(D("45.35"), "ratio", "days") == "45.4 days"
+
+
+def test_display_unit_usd() -> None:
+    assert format_value(D("383285000000"), "USD", "usd") == "$383.3 billion"
+
+
+def test_display_unit_shares() -> None:
+    assert format_value(D("15744231000"), "shares", "shares") == "15.7 billion shares"
+
+
+def test_display_unit_usd_per_share() -> None:
+    assert format_value(D("6.13"), "USD/shares", "usd_per_share") == "$6.13 per share"
+
+
+def test_a_display_unit_must_fit_the_unit() -> None:
+    with pytest.raises(ValueError, match="does not fit"):
+        format_value(D("0.3"), "USD", "percent")
+    with pytest.raises(ValueError, match="does not fit"):
+        format_value(D("1.5"), "ratio", "usd")
+
+
+def test_a_result_is_written_in_its_metric_display_unit() -> None:
+    """A current ratio is a multiple, a margin a percent; growth and CAGR of a multiple are
+    percents; the value and the unit stay as the compiler made them."""
+    current = res(
+        "1.97125",
+        metric="current_ratio",
+        unit="ratio",
+        kind="derived",
+        expr="f:1 / f:2",
+        ids=[1, 2],
+    )
+    assert display_unit_of(current) == "multiple" and format_result(current) == "1.97x"
+    assert current.value == D("1.97125") and current.unit == "ratio"
+    margin = res(
+        "0.298",
+        metric="operating_margin",
+        unit="ratio",
+        kind="derived",
+        expr="f:1 / f:2",
+        ids=[1, 2],
+    )
+    assert format_result(margin) == "29.8%"
+    dso = res(
+        "45.349",
+        metric="days_sales_outstanding",
+        unit="ratio",
+        kind="derived",
+        expr="f:1 / f:2",
+        ids=[1, 2],
+    )
+    assert format_result(dso) == "45.3 days"
+    growth = res(
+        "0.05", metric="current_ratio", unit="ratio", operation="growth", kind="derived",
+        expr="(f:1 - f:2) / f:2", ids=[1, 2],
+    )  # fmt: skip
+    assert format_result(growth) == "5.0%"
+    assert format_result(res()) == "$97.0 billion"
+
+
+def test_the_composer_is_shown_the_display_unit_of_a_ratio() -> None:
+    current = res(
+        "1.97125",
+        metric="current_ratio",
+        unit="ratio",
+        kind="derived",
+        expr="f:1 / f:2",
+        ids=[1, 2],
+    )
+    assert result_view(current, NAMES, "r1")["display"] == "1.97x"
 
 
 # --- inputs ------------------------------------------------------------------------------------

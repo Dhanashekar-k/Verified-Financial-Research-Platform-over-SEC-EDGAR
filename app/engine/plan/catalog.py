@@ -26,6 +26,22 @@ VERIFIED_PATH = (
 )
 SHA_LEN = 12
 
+# How a value is written for a reader (ADR-057). It never changes a value or its ``unit``.
+DisplayUnit = Literal["usd", "percent", "multiple", "days", "shares", "usd_per_share"]
+DISPLAY_UNITS: tuple[str, ...] = get_args(DisplayUnit)
+DEFAULT_DISPLAY: dict[str, DisplayUnit] = {
+    "USD": "usd",
+    "shares": "shares",
+    "USD/shares": "usd_per_share",
+    "ratio": "percent",
+}
+FITS_UNIT: dict[str, frozenset[str]] = {
+    "USD": frozenset({"usd"}),
+    "shares": frozenset({"shares"}),
+    "USD/shares": frozenset({"usd_per_share"}),
+    "ratio": frozenset({"percent", "multiple", "days"}),
+}
+
 
 FallbackCondition = Literal[
     "same_entity",  # every input fact has the same cik
@@ -61,6 +77,18 @@ class MetricDef(BaseModel):
     # The mean of another catalog metric at this period and at the same period one year earlier
     # ("average total assets" for ROA, ADR-054). Exactly one of tags / formula / average_of.
     average_of: str | None = None
+    # How the value is written (ADR-057); follows ``unit`` when missing. A ratio metric names it.
+    display_unit: DisplayUnit | None = None
+
+    @property
+    def shown_as(self) -> DisplayUnit:
+        return self.display_unit or DEFAULT_DISPLAY[self.unit]
+
+    @model_validator(mode="after")
+    def _display_fits_unit(self) -> MetricDef:
+        if self.display_unit is not None and self.display_unit not in FITS_UNIT[self.unit]:
+            raise ValueError(f"display_unit {self.display_unit!r} does not fit unit {self.unit!r}")
+        return self
 
     @model_validator(mode="after")
     def _tags_xor_formula(self) -> MetricDef:
@@ -103,6 +131,7 @@ def definition_sha(m: MetricDef) -> str:
             "only_if",
             "fallback_result",
             "average_of",
+            "display_unit",
         },
     )
     # ADR-042 fields enter the payload only when set, so adding them to the model left the sha

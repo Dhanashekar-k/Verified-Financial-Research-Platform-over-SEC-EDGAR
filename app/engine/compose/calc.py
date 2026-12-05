@@ -266,6 +266,16 @@ def _renumber(markdown: str, kept: list[int]) -> str:
     return _MARKER.sub(lambda m: f"[{new[int(m[1])]}]" if int(m[1]) in new else "", markdown)
 
 
+def calc_display(claim: Claim, value: Decimal) -> str:
+    """The calc result written in the claim's unit and the writer's display unit (ADR-057)."""
+    prov = claim.provenance
+    assert isinstance(prov, CalcProvenance)
+    try:
+        return format_value(value, claim.unit or "", prov.display_unit)
+    except ValueError as err:
+        raise CalcError(f"{claim.id}: {err}") from err
+
+
 def _calc_claim(
     claim: Claim, fact_values: Mapping[int, Decimal], passages: Mapping[str, str]
 ) -> Decimal:
@@ -304,7 +314,7 @@ def resolve_calcs(
             if not enabled:
                 raise CalcError(f"{claim.id}: calculator disabled")
             value = _calc_claim(claim, fact_values, passages)
-            display = format_value(value, claim.unit or "")
+            display = calc_display(claim, value)
         except CalcError as err:
             problems.append(str(err))
             markdown = markdown.replace(_PLACEHOLDER % claim.id, NOT_COMPUTED)
@@ -357,6 +367,7 @@ __all__ = [
     "SCALE_FACTORS",
     "CalcError",
     "CalcScale",
+    "calc_display",
     "declared_scales",
     "evaluate_arithmetic",
     "evaluate_calc",

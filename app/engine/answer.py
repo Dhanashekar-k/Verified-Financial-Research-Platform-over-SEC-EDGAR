@@ -127,6 +127,9 @@ class ExprProvenance(BaseModel):
 
 CalcScale = Literal["units", "thousands", "millions", "billions", "percent"]
 CalcUnit = Literal["USD", "ratio", "shares", "USD/shares"]
+# How code writes a calc result (ADR-057); it must fit the claim's unit, and a missing one follows
+# the unit (a ratio is then a percentage).
+CalcDisplayUnit = Literal["percent", "multiple", "days", "usd", "shares", "usd_per_share"]
 
 
 class CalcInput(BaseModel):
@@ -163,6 +166,7 @@ class CalcProvenance(BaseModel):
     type: Literal["calc"]
     expr: str
     inputs: list[CalcInput]
+    display_unit: CalcDisplayUnit | None = None
 
     @model_validator(mode="after")
     def _grammar(self) -> CalcProvenance:

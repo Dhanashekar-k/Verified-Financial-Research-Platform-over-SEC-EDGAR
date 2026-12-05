@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
-from app.engine.compose.format import format_value
+from app.engine.compose.format import format_result, format_value
 from app.engine.plan.schema import NumericResult
 
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -45,7 +45,7 @@ def numbers_in(text: str) -> set[str]:
 
 def allowed_numbers(r: NumericResult) -> set[str]:
     """Numbers a claim about ``r`` may say: its value, its display, its fiscal year and quarter."""
-    out = numbers_in(format_value(r.value, r.unit)) | numbers_in(str(r.value))
+    out = numbers_in(format_result(r)) | numbers_in(str(r.value))
     out.add(str(r.fiscal_year))
     if r.operation == "growth":
         out.add(str(r.fiscal_year - 1))  # year over year; a named base year arrives via `years`
@@ -102,7 +102,7 @@ def check_grounding(
                 if c.value is None or c.value != r.value:
                     out.append(Violation(c.id, "value_changed", f"{c.value} != {r.value}"))
                     continue
-                shown = format_value(r.value, r.unit)
+                shown = format_result(r)
                 if c.display is not None and c.display != shown:
                     out.append(Violation(c.id, "display_changed", f"{c.display!r} != {shown!r}"))
                 stray = numbers_in(c.text) - allowed_numbers(r) - {str(y) for y in years}

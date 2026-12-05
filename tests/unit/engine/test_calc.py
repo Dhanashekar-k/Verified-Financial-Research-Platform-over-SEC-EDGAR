@@ -391,6 +391,33 @@ def test_resolve_fills_value_and_display_and_the_placeholders() -> None:
     assert out.claims[0] == ans.claims[0]
 
 
+def test_a_calc_is_written_in_the_writers_display_unit() -> None:
+    """ADR-057: a current ratio asked as a multiple reads 1.97x; the value and unit are as before;
+    a missing display unit is a percent for a ratio."""
+    claim = calc_claim()
+    prov = claim.provenance.model_copy(update={"display_unit": "multiple"})  # type: ignore[union-attr]
+    ans = Answer(
+        answer_markdown="The current ratio was {c2} [1].",
+        claims=[claim.model_copy(update={"provenance": prov})],
+    )
+    out, problems = resolve_calcs(ans, {}, {"c#1": TABLE})
+    assert problems == []
+    c = out.claims[0]
+    assert c.display == "1.97x" and c.unit == "ratio" and c.value == D(1577) / D(800)
+    assert out.answer_markdown == "The current ratio was 1.97x [1]."
+
+
+def test_a_display_unit_that_does_not_fit_the_unit_removes_the_calc() -> None:
+    claim = calc_claim()
+    prov = claim.provenance.model_copy(update={"display_unit": "usd"})  # type: ignore[union-attr]
+    ans = Answer(
+        answer_markdown="The current ratio was {c2} [1].",
+        claims=[claim.model_copy(update={"provenance": prov})],
+    )
+    out, problems = resolve_calcs(ans, {}, {"c#1": TABLE})
+    assert out.claims == [] and "does not fit" in problems[0]
+
+
 def test_a_value_the_writer_put_on_a_calc_claim_is_discarded() -> None:
     ans = Answer(
         answer_markdown="{c2} [1]",

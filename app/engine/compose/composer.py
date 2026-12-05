@@ -13,7 +13,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from app.engine.answer import Answer
-from app.engine.compose.format import format_value
+from app.engine.compose.format import format_result
 from app.engine.plan.planner import LLM
 from app.engine.plan.schema import NotFound, NumericResult, QueryPlan
 from app.engine.retrieval.query import RankedChunk
@@ -51,10 +51,12 @@ Rules, all of them binding:
    for a CALC and code will compute it: a claim of kind "numeric_derived" with `unit` one of
    USD, ratio, shares, USD/shares (what the result is: a ratio or growth rate is "ratio"), no
    `value` and no `display`, whose provenance is
-   {"type": "calc", "expr": <arithmetic over the input names>, "inputs": [...]}. Input names are
-   x1, x2, ...; expr uses them with numbers, + - * / and parentheses, and ** with a constant
-   exponent. An input is either {"ref": "x1", "fact_id": <the single fact id of a NUMERIC RESULTS
-   entry whose kind is "numeric">}, or a number from a passage:
+   {"type": "calc", "expr": <arithmetic over the input names>, "display_unit": <how the result is
+   written: percent (a margin or growth rate), multiple (a current ratio or turnover, "1.97x"),
+   days, usd, shares or usd_per_share; it must fit the claim's unit>, "inputs": [...]}. Input
+   names are x1, x2, ...; expr uses them with numbers, + - * / and parentheses, and ** with a
+   constant exponent. An input is either {"ref": "x1", "fact_id": <the single fact id of a
+   NUMERIC RESULTS entry whose kind is "numeric">}, or a number from a passage:
    {"ref": "x2", "chunk_id": <a passage id>, "quote": <an exact substring of that passage that
    contains the number>, "number": <the number exactly as printed inside the quote>, "scale":
    <the scale that passage declares for it>}. scale is "units", "thousands", "millions",
@@ -156,7 +158,7 @@ def result_view(
         "operation": r.operation,
         "value": str(r.value),
         "unit": r.unit,
-        "display": format_value(r.value, r.unit),
+        "display": format_result(r),
         "kind": "numeric" if r.kind == "reported" else "numeric_derived",
         "provenance": {"type": prov.type, "expr": prov.expr, "fact_ids": prov.fact_ids},
     }
@@ -179,7 +181,7 @@ def result_view(
                 **(
                     {
                         "latest_value": str(n.latest_value),
-                        "latest_display": format_value(n.latest_value, r.unit),
+                        "latest_display": format_result(r, n.latest_value),
                         "latest_provenance": {
                             "type": "expr",
                             "expr": f"f:{n.latest_fact_id}",
