@@ -13,6 +13,7 @@ from __future__ import annotations
 import hmac
 import time
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
@@ -99,12 +100,15 @@ class AskService:
         self.collector.watch(current_trace_id())
         trace_hex = f"{current_trace_id():032x}"
         record = UsageRecord(request_id, principal.tenant_id, question, trace_hex, None, False, 0)
+        bucket = f"key:{principal.key_id}"
+        took_token = took_day = False
+        day = limits.utc_now().date()
         try:
             if not stub:
                 with api_span("api.rate_limit"):
                     ok, retry = limits.take_token(
                         self.db,
-                        f"key:{principal.key_id}",
+                        bucket,
                         capacity=self.s.rate_capacity,
                         refill_per_hour=self.s.rate_refill_per_hour,
                     )
@@ -113,7 +117,7 @@ class AskService:
                             429, "rate_limited", "Too many questions; slow down.",
                             headers={"Retry-After": str(retry)}, extra={"retry_after": retry},
                         )  # fmt: skip
-                    day = limits.utc_now().date()
+                    took_token = True
                     if not limits.take_daily_question(
                         self.db, principal.tenant_id, principal.daily_question_cap, day
                     ):
@@ -121,7 +125,9 @@ class AskService:
                             429, "daily_cap_reached",
                             f"You have used your {principal.daily_question_cap} questions for "
                             "today (UTC). Try again tomorrow.",
+                            headers={"Retry-After": str(limits.seconds_until_utc_midnight())},
                         )  # fmt: skip
+                    took_day = True
             engine = self._stub if stub else self.engine
             evidence = MOCK_EVIDENCE if stub else self.evidence
             corpus = None if stub else self.corpus_version()
@@ -151,11 +157,14 @@ class AskService:
                 span.set_attribute("cache_hit", role != "leader")
                 span.set_attribute("role", role)
         except ApiError as err:
+            if err.code != "rate_limited":
+                self._refund(principal, bucket, day, took_token, took_day)
             record.error = err.code
             record.latency_ms = round((time.perf_counter() - t0) * 1000)
             record.stages = self.collector.pop(current_trace_id())
             raise _WithRecord(err, record) from err
         except Exception as err:
+            self._refund(principal, bucket, day, took_token, took_day)
             record.error = "internal"
             record.latency_ms = round((time.perf_counter() - t0) * 1000)
             record.stages = self.collector.pop(current_trace_id())
@@ -175,6 +184,16 @@ class AskService:
         record.latency_ms = round(total_ms)
         record.stages = self.collector.pop(current_trace_id())
         return resp, record
+
+    def _refund(
+        self, principal: Principal, bucket: str, day: date, took_token: bool, took_day: bool
+    ) -> None:
+        """A request that returned no answer (budget reached, busy, failed) does not use up the
+        tester's quota. The daily-cap refusal itself never took the day's count."""
+        if took_token:
+            limits.refund_token(self.db, bucket, self.s.rate_capacity)
+        if took_day:
+            limits.refund_daily_question(self.db, principal.tenant_id, day)
 
     def _compute(
         self,

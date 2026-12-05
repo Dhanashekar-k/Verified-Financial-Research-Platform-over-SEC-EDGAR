@@ -8,7 +8,6 @@ is memory-capped because the Docker VM is shared with other projects.
 from __future__ import annotations
 
 from collections.abc import Iterator
-from decimal import Decimal
 from typing import Any
 
 import pytest
@@ -17,11 +16,10 @@ pytest.importorskip("testcontainers")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.api import auth  # noqa: E402
-from app.api.config import Settings  # noqa: E402
 from app.api.db import Database  # noqa: E402
 from app.api.engines import MOCK_EVIDENCE  # noqa: E402
 from app.api.main import create_app  # noqa: E402
-from tests.api_helpers import PEPPER, FakeEngine  # noqa: E402
+from tests.api_helpers import PEPPER, FakeEngine, make_settings  # noqa: E402
 
 TABLES = (
     "feedback, usage_log, api_stage_log, api_cache, api_spend, api_tenant_day, api_bucket, "
@@ -53,14 +51,6 @@ def db(pg_dsn: str) -> Iterator[Database]:
 @pytest.fixture
 def engine() -> FakeEngine:
     return FakeEngine()
-
-
-def make_settings(**over: Any) -> Settings:
-    base: dict[str, Any] = {
-        "pepper": PEPPER, "admin_token": "admin-secret", "engine": "mock",
-        "default_cost_estimate_usd": Decimal("0.05"), "singleflight_wait_s": 5.0,
-    }  # fmt: skip
-    return Settings(**{**base, **over})
 
 
 @pytest.fixture

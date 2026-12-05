@@ -20,12 +20,14 @@ class Settings(BaseSettings):
     # Postgres (the serving store holds the API tables too). EDGARQA_PG_DSN is what the box's
     # env.sh exports, so it is the fallback in ``dsn_from_env``.
     dsn: str = ""
-    pool_max: int = 48  # >= the sync threadpool (40): a request never waits for a connection
+    # >= the sync threadpool (40) plus the connections single-flight leaders hold for their lock.
+    pool_max: int = 48
 
     # Secrets: HMAC pepper for keys and invite codes; the header CloudFront adds; the admin token.
     pepper: str = ""
     origin_verify: str = ""  # empty = the check is off (local development only)
     admin_token: str = ""  # empty = the admin stub header is disabled
+    allow_open_origin: bool = False  # dev only: allow a real engine with no origin secret
     cors_origin: str = ""  # the CloudFront domain, e.g. https://d123.cloudfront.net
 
     # Limits.

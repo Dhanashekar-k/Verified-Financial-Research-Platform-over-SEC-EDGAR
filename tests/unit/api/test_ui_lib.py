@@ -53,9 +53,8 @@ def test_blocks_split_paragraphs_and_lists() -> None:
 
 def test_find_quote_ignores_whitespace_differences() -> None:
     text = "Results.  Operating   income\nincreased on higher revenue. Cash was steady."
-    got = node(
-        f"console.log(JSON.stringify(E.findQuote({json.dumps(text)}, 'Operating income increased')))"
-    )
+    call = f"E.findQuote({json.dumps(text)}, 'Operating income increased')"
+    got = node(f"console.log(JSON.stringify({call}))")
     assert isinstance(got, dict)
     assert text[got["start"] : got["end"]].split() == ["Operating", "income", "increased"]
     assert (

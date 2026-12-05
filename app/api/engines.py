@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import queue
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -66,6 +67,7 @@ class RealEngine:
         self._factory = system_factory or self._default_factory
         self._slots: queue.Queue[Any] = queue.Queue()
         self._size, self._made = size, 0
+        self._make_lock = threading.Lock()
         self._tracked: list[int] | None = None
 
     def _default_factory(self, tracked: list[int]) -> Any:
@@ -86,12 +88,16 @@ class RealEngine:
             return self._slots.get_nowait()
         except queue.Empty:
             pass
-        if self._made < self._size:  # lazy: the first requests build the instances
-            self._made += 1
+        with self._make_lock:  # lazy: the first requests build the instances, never more than size
+            build = self._made < self._size
+            if build:
+                self._made += 1
+        if build:
             try:
                 return self._factory(self._tracked_ciks())
             except Exception:
-                self._made -= 1
+                with self._make_lock:
+                    self._made -= 1
                 raise
         try:
             return self._slots.get(timeout=30)

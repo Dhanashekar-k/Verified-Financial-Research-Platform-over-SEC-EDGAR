@@ -193,3 +193,51 @@ def test_a_failing_engine_is_a_500_without_internals_and_keeps_the_reservation(
     assert limits.spent_today(db, datetime.now(UTC).date()) == Decimal("0.05")  # fail safe
     with db.conn() as c:
         assert c.execute("SELECT error FROM usage_log").fetchone() == ("internal",)
+
+
+# --- a refused request does not use up the tester's quota -----------------------------------------
+
+
+def test_a_refused_or_failed_request_gives_its_quota_back(
+    make_client,
+    db: Database,
+    api_key: str,
+    engine: FakeEngine,  # type: ignore[no-untyped-def]
+) -> None:
+    client = make_client(daily_spend_cap_usd=Decimal("0.01"), rate_capacity=2.0)
+    # The budget cannot cover the 0.05 estimate: every question is a 503, none uses a token.
+    codes = [ask(client, api_key, f"over budget {i}").status_code for i in range(5)]
+    assert codes == [503] * 5
+    with db.conn() as c:
+        assert c.execute("SELECT n FROM api_tenant_day").fetchone() == (0,)
+    client2 = make_client(rate_capacity=2.0)
+    engine.fail = True
+    assert [ask(client2, api_key, f"fails {i}").status_code for i in range(4)] == [500] * 4
+    engine.fail = False
+    assert ask(client2, api_key, "now it works").status_code == 200  # the bucket was refunded
+
+
+def test_the_daily_cap_answer_says_when_to_retry(make_client, db: Database) -> None:  # type: ignore[no-untyped-def]
+    client = make_client(rate_capacity=100.0)
+    (code,) = auth.create_invites(db, PEPPER, "erin", daily_question_cap=1)
+    key = auth.redeem(db, PEPPER, code)
+    assert key is not None
+    assert ask(client, key, "first").status_code == 200
+    r = ask(client, key, "second")
+    assert r.status_code == 429 and 1 <= int(r.headers["Retry-After"]) <= 86400
+
+
+def test_citation_lookups_are_rate_limited_too(client: TestClient, api_key: str) -> None:
+    codes = [client.get("/v1/facts/9001", headers=bearer(api_key)).status_code for _ in range(62)]
+    assert codes[:60] == [200] * 60 and codes[60] == 429
+
+
+def test_a_real_engine_refuses_to_start_without_the_origin_secret(db: Database) -> None:
+    import pytest
+
+    from app.api.main import create_app
+    from tests.api_helpers import make_settings
+
+    with pytest.raises(RuntimeError, match="ORIGIN_VERIFY"):
+        create_app(make_settings(engine="real", origin_verify=""), db=db, engine=FakeEngine())
+    create_app(make_settings(engine="real", origin_verify="s"), db=db, engine=FakeEngine())

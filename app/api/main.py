@@ -142,6 +142,10 @@ def create_app(
         raise RuntimeError("intentional bad deploy: refusing to start")  # health check fails
     if not s.pepper:
         raise RuntimeError("EDGARQA_API_PEPPER is not set")
+    if s.engine == "real" and not s.origin_verify and not s.allow_open_origin:
+        # Fail closed: without the secret the box would serve anyone who can reach it, and the
+        # redeem throttle would key on the wrong address (docs/runbook.md).
+        raise RuntimeError("EDGARQA_API_ORIGIN_VERIFY is not set (or set ALLOW_OPEN_ORIGIN=1)")
     collector = setup_tracing(s.otlp_endpoint)
     database = db or Database(dsn_from_env(s, os.environ), max_size=s.pool_max)
     database.migrate()
@@ -203,6 +207,16 @@ def create_app(
         FastAPIInstrumentor.instrument_app(app, excluded_urls="/v1/health,/static")
     except Exception:  # noqa: BLE001 - tracing is optional at runtime
         pass
+
+    def drawer_limit(who: auth.Principal) -> None:
+        """The citation drawer reads one row per click; 60 in a burst, 600 an hour per key."""
+        ok, retry = limits.take_token(
+            database, f"drawer:{who.key_id}", capacity=60, refill_per_hour=600
+        )
+        if not ok:
+            raise ApiError(
+                429, "rate_limited", "Too many lookups.", headers={"Retry-After": str(retry)}
+            )
 
     # --- routes -----------------------------------------------------------------------------
 
@@ -290,7 +304,8 @@ def create_app(
         return out
 
     @app.get("/v1/chunks/{chunk_id:path}", response_model=ChunkOut)
-    def get_chunk(chunk_id: str, _: Who) -> ChunkOut:
+    def get_chunk(chunk_id: str, who: Who) -> ChunkOut:
+        drawer_limit(who)
         info = evid.chunks([chunk_id]).get(chunk_id)
         if info is None:
             raise ApiError(404, "not_found", "No such chunk.")
@@ -303,7 +318,8 @@ def create_app(
         )  # fmt: skip
 
     @app.get("/v1/facts/{fact_id}", response_model=FactOut)
-    def get_fact(fact_id: int, _: Who) -> FactOut:
+    def get_fact(fact_id: int, who: Who) -> FactOut:
+        drawer_limit(who)
         f = evid.facts([fact_id]).get(fact_id)
         if f is None:
             raise ApiError(404, "not_found", "No such fact.")

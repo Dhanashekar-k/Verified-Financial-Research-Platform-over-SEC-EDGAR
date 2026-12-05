@@ -7,6 +7,7 @@ import time
 from decimal import Decimal
 from typing import Any
 
+from app.api.config import Settings
 from app.api.engines import EngineRun, canned_answer
 from app.engine.previous import PreviousTurn
 from app.llm.types import Usage
@@ -54,3 +55,11 @@ class FakeEngine:
 
     def close(self) -> None:
         pass
+
+
+def make_settings(**over: Any) -> Settings:
+    base: dict[str, Any] = {
+        "pepper": PEPPER, "admin_token": "admin-secret", "engine": "mock",
+        "default_cost_estimate_usd": Decimal("0.05"), "singleflight_wait_s": 5.0,
+    }  # fmt: skip
+    return Settings(**{**base, **over})

@@ -111,10 +111,8 @@ def usage_report(db: Database, through: date) -> dict[str, Any]:
         ).fetchone()
         up, rated, cached = c.execute(
             "SELECT count(*) FILTER (WHERE f.rating = 1), count(*), "
-            "(SELECT count(*) FROM usage_log WHERE "
-            + _REAL
-            + " AND cached AND created_at < %s) FROM feedback f JOIN usage_log u USING (request_id) "
-            "WHERE f.created_at < %s",
+            "(SELECT count(*) FROM usage_log WHERE " + _REAL + " AND cached AND created_at < %s) "
+            "FROM feedback f JOIN usage_log u USING (request_id) WHERE f.created_at < %s",
             (end, end),
         ).fetchone()
     nm = NOT_MEASURED

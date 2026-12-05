@@ -20,7 +20,7 @@ the next request is refused.
 from __future__ import annotations
 
 import math
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 from app.api.db import Database
@@ -119,3 +119,26 @@ def estimate_cost(db: Database, default: Decimal) -> Decimal:
     if row is None or row[0] < 20 or row[1] is None:
         return default
     return max(default, Decimal(str(row[1])).quantize(Decimal("0.000001")))
+
+
+def refund_token(db: Database, bucket: str, capacity: float) -> None:
+    """Give back the token of a request that was refused or failed before it returned anything."""
+    with db.conn() as c:
+        c.execute(
+            "UPDATE api_bucket SET tokens = LEAST(%s, tokens + 1) WHERE bucket = %s",
+            (capacity, bucket),
+        )
+
+
+def refund_daily_question(db: Database, tenant_id: int, day: date) -> None:
+    with db.conn() as c:
+        c.execute(
+            "UPDATE api_tenant_day SET n = GREATEST(0, n - 1) WHERE tenant_id = %s AND day = %s",
+            (tenant_id, day),
+        )
+
+
+def seconds_until_utc_midnight(now: datetime | None = None) -> int:
+    now = now or utc_now()
+    tomorrow = datetime.combine(now.date() + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
+    return max(1, int((tomorrow - now).total_seconds()))
