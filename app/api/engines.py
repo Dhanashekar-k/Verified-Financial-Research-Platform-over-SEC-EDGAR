@@ -71,9 +71,9 @@ class RealEngine:
         self._tracked: list[int] | None = None
 
     def _default_factory(self, tracked: list[int]) -> Any:
-        from app.engine.engine import EngineSystem
+        from app.engine.factory import engine_system
 
-        return EngineSystem(tracked_ciks=tracked)
+        return engine_system("engine", tracked_ciks=tracked)
 
     def _tracked_ciks(self) -> list[int]:
         if self._tracked is None:
@@ -105,7 +105,7 @@ class RealEngine:
             raise ApiError(503, "busy", "All answer workers are busy; please retry.") from err
 
     def run(self, question: str, previous: PreviousTurn | None, composer: str) -> EngineRun:
-        from eval.systems import AccountingLLM, EvalCfg
+        from app.engine.factory import AccountingLLM, EvalCfg
 
         system = self._borrow()
         try:

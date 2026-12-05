@@ -27,7 +27,7 @@ from app.engine.previous import PreviousTurn
 from app.engine.retrieval.types import ChunkHit
 
 if TYPE_CHECKING:
-    from eval.systems import EvalCfg
+    from app.engine.factory import EvalCfg
 
 VERSION = "0.2.0"  # 0.2.0: numeric claims must carry a unit from NUMERIC_UNITS, full precision
 
@@ -241,7 +241,7 @@ class BaselineSystem:
     # --- the system --------------------------------------------------------------------
 
     def answer(self, question: str, cfg: EvalCfg, previous: PreviousTurn | None = None) -> Answer:
-        from eval.systems import record_retrieval, record_route
+        from app.engine.factory import record_retrieval, record_route
 
         record_route("dense")
         # a follow-up is searched with the earlier question and answer in front (ADR-057)

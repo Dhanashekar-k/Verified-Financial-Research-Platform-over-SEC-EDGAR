@@ -4,7 +4,7 @@
 # The serving box is x86_64 (ADR-034: m7i-flex.large), so the image is linux/amd64 and is built
 # natively on the GitHub runner (no QEMU). If the box ever becomes Graviton, build linux/arm64.
 #
-# What goes in: the app, the engine's one import from eval (eval/systems.py), the embedding code,
+# What goes in: the app (nothing from eval/, ADR-075), the embedding code,
 # and the migration. What stays out (the repo's .dockerignore): gold sets,
 # results, cassettes, data, tests, docs, the Spark code. The embedding model and the reranker are
 # NOT baked in: they are mounted from /opt/edgarqa/data (staged from the lake bucket).
@@ -18,7 +18,6 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --group api --no-install-project
 
 COPY app ./app
-COPY eval/__init__.py eval/systems.py ./eval/
 COPY pipelines/__init__.py ./pipelines/__init__.py
 COPY pipelines/common ./pipelines/common
 COPY serving/sql/api ./serving/sql/api

@@ -595,3 +595,10 @@ Contract 05 §6 gains `tolerance_abs`, `tolerance_basis`, `value_basis`, `latest
 **Consequences:** no model or code change was needed; the API's OpenAPI snapshot is unchanged. The `docker-compose.yml` Redis service is left in place (unused by the API) and is a candidate to remove. `route.source` may now be `"classifier"` once ADR-074's router serves.
 **How to revisit:** any further API shape change goes through 05 first.
 
+## ADR-075: The engine's runtime pieces move from `eval/systems.py` into `app/engine/factory.py` (2026-12-05)
+**Status:** accepted (Shekar, 2026-12-05; approved in the Sprint R and Track I prompt).
+**Context:** `app/engine/engine.py`, `app/engine/baseline.py` and `app/api/engines.py` imported `AccountingLLM`, `EvalCfg` and the record sinks from `eval/systems.py`, so the API image had to copy `eval/systems.py` and `eval/__init__.py`.
+**Decision:** `app/engine/factory.py` holds `AccountingLLM`, `EvalCfg`, `System`, the five sinks, `ENGINE_ARMS` and `engine_system(name, **kwargs)`; `eval/systems.py` re-exports them (and keeps `StubSystem`, B1, which reads `eval.analyst_filings`, and the registry), with `engine_arm` kept as an alias. The API builds its pool through `engine_system`. The Dockerfile no longer copies anything from `eval/`; `tests/unit/test_app_free_of_eval.py` fails if a module under `app/` imports `eval` or the Dockerfile copies it.
+**Consequences:** no behaviour change (the unit suite is unchanged apart from the new test). Sinks outside the harness are still no-ops.
+**How to revisit:** none needed.
+

@@ -214,7 +214,7 @@ def describe_missing(not_found: Sequence[NotFound], names: Mapping[int, str]) ->
 
 
 class EngineSystem:
-    """The eval-harness ``System`` for the engine (`eval/systems.py`)."""
+    """The `System` for the engine, as the harness and the API run it (`factory.py`)."""
 
     name = "engine"
     version = VERSION
@@ -318,7 +318,7 @@ class EngineSystem:
     async def aanswer(
         self, question: str, cfg: Any, previous: PreviousTurn | None = None
     ) -> Answer:
-        from eval.systems import (
+        from app.engine.factory import (
             record_compiled_facts,
             record_retrieval,
             record_route,

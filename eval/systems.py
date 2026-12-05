@@ -1,171 +1,38 @@
 """Systems the harness can score, behind one interface: ``answer(question, cfg) -> Answer``.
 
-The baseline and the engine return the same ``Answer`` schema, so scoring is identical. Usage
-and retrieval are observed around the call, not returned by it:
-
-- ``AccountingLLM`` wraps the run's ``LLMClient`` and records every call's ``Usage`` (including
-  billed-but-failed responses), so per-question cost comes from accounting, not estimates.
-- ``record_retrieval(ids)`` lets a system report the chunk ids it retrieved, in rank order, for
-  recall@k; it writes into a context variable that ``eval.run`` sets per question.
-- ``record_compiled_facts(ids)`` lets the engine report the fact ids its compiler returned, so the
-  harness can reject a claim that cites any other id. It is used in memory only.
+The runtime pieces (``AccountingLLM``, ``EvalCfg``, the record sinks, ``System``, the engine and its
+ablation arms) live in ``app.engine.factory`` so the API image needs nothing under ``eval/``
+(ADR-075); they are re-exported here, and this module adds only what the harness alone uses: the
+stub system, B1 (which reads ``eval.analyst_filings``) and the name registry.
 """
 
 from __future__ import annotations
 
-import contextvars
-from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
-from typing import Any, Protocol
-
-from pydantic import BaseModel
+from collections.abc import Callable
 
 from app.engine.answer import Answer, Refusal
+from app.engine.factory import (  # noqa: F401 - re-exported for eval and its tests
+    ENGINE_ARMS,
+    AccountingLLM,
+    EvalCfg,
+    System,
+    compiled_facts_sink,
+    engine_system,
+    record_compiled_facts,
+    record_retrieval,
+    record_route,
+    record_verification,
+    reset_compiled_facts,
+    reset_retrieval,
+    reset_route,
+    reset_verification,
+    retrieval_sink,
+    route_sink_set,
+    verification_sink,
+)
 from app.engine.previous import PreviousTurn
-from app.llm.client import LLMClient, LLMResponseError
-from app.llm.types import Usage
 
-
-class AccountingLLM:
-    """Delegates to an LLMClient and keeps a ledger of every call's Usage."""
-
-    def __init__(self, client: LLMClient) -> None:
-        self.client = client
-        self.ledger: list[Usage] = []
-
-    @property
-    def mode(self) -> Any:
-        return self.client.mode
-
-    def structured(
-        self,
-        role_or_model: str,
-        system: str,
-        messages: list[dict[str, Any]],
-        schema: type[BaseModel],
-        *,
-        max_tokens: int = 2048,
-    ) -> tuple[Any, Usage]:
-        try:
-            obj, usage = self.client.structured(
-                role_or_model, system, messages, schema, max_tokens=max_tokens
-            )
-        except LLMResponseError as err:
-            self.ledger.append(err.usage)
-            raise
-        self.ledger.append(usage)
-        return obj, usage
-
-
-_RETRIEVED: contextvars.ContextVar[list[str] | None] = contextvars.ContextVar(
-    "eval_retrieved", default=None
-)
-
-
-def record_retrieval(chunk_ids: list[str]) -> None:
-    """Called by a system with the chunk ids it retrieved, best first."""
-    sink = _RETRIEVED.get()
-    if sink is not None:
-        sink.extend(chunk_ids)
-
-
-def retrieval_sink() -> tuple[list[str], contextvars.Token[list[str] | None]]:
-    sink: list[str] = []
-    return sink, _RETRIEVED.set(sink)
-
-
-def reset_retrieval(token: contextvars.Token[list[str] | None]) -> None:
-    _RETRIEVED.reset(token)
-
-
-_COMPILED: contextvars.ContextVar[set[int] | None] = contextvars.ContextVar(
-    "eval_compiled_facts", default=None
-)
-
-
-def record_compiled_facts(fact_ids: Iterable[int]) -> None:
-    """Called by a system with every fact id its compiler handed to the composer."""
-    sink = _COMPILED.get()
-    if sink is not None:
-        sink.update(fact_ids)
-
-
-def compiled_facts_sink() -> tuple[set[int], contextvars.Token[set[int] | None]]:
-    sink: set[int] = set()
-    return sink, _COMPILED.set(sink)
-
-
-def reset_compiled_facts(token: contextvars.Token[set[int] | None]) -> None:
-    _COMPILED.reset(token)
-
-
-_VERIFICATION: contextvars.ContextVar[dict[str, Any] | None] = contextvars.ContextVar(
-    "eval_verification", default=None
-)
-
-
-def record_verification(report: dict[str, Any]) -> None:
-    """Called by a system whose verifier ran on this answer, with its report (05 4.4)."""
-    sink = _VERIFICATION.get()
-    if sink is not None:
-        sink.update(report)
-
-
-def verification_sink() -> tuple[dict[str, Any], contextvars.Token[dict[str, Any] | None]]:
-    sink: dict[str, Any] = {}
-    return sink, _VERIFICATION.set(sink)
-
-
-def reset_verification(token: contextvars.Token[dict[str, Any] | None]) -> None:
-    _VERIFICATION.reset(token)
-
-
-_ROUTE: contextvars.ContextVar[dict[str, str] | None] = contextvars.ContextVar(
-    "eval_route", default=None
-)
-
-
-def record_route(route: str) -> None:
-    """Called by a system with the route it took (numeric | narrative | hybrid | dense ...)."""
-    sink = _ROUTE.get()
-    if sink is not None:
-        sink["route"] = route
-
-
-def route_sink_set() -> tuple[dict[str, str], contextvars.Token[dict[str, str] | None]]:
-    sink: dict[str, str] = {}
-    return sink, _ROUTE.set(sink)
-
-
-def reset_route(token: contextvars.Token[dict[str, str] | None]) -> None:
-    _ROUTE.reset(token)
-
-
-@dataclass
-class EvalCfg:
-    """Runtime configuration handed to a system (the results file records a copy of it)."""
-
-    llm: AccountingLLM
-    composer: str = "composer"
-    ef_search: int = 800  # ADR-040 default; pinned and recorded in every results file
-    top_k: int = 24  # chunks to the writer (ADR-053; 8 before)
-    embedder: str | None = None
-    corpus_version: int | None = None
-    dsn: str | None = None
-    verifier: str = "off"  # "on" | "off" (engine only, ADR-049)
-    extra: dict[str, Any] = field(default_factory=dict)
-
-
-class System(Protocol):
-    """``previous`` (ADR-057) is the turn before, for family G; the harness passes it only to a
-    follow-up, so a system that takes no conversation may leave it out of its signature (and then
-    says ``multi_turn = False``)."""
-
-    name: str
-
-    def answer(
-        self, question: str, cfg: EvalCfg, previous: PreviousTurn | None = None
-    ) -> Answer: ...
+engine_arm = engine_system  # the name the harness and its tests used before ADR-075
 
 
 class StubSystem:
@@ -214,36 +81,11 @@ def b1() -> System:
 
 
 def _engine() -> System:
-    from app.engine.engine import EngineSystem
-
-    return EngineSystem()
-
-
-# The ablation arms (ADR-053): the engine with exactly one part switched off. Each is its own
-# system name, so a results file says which arm it is and ``eval.report`` keeps the runs apart.
-ENGINE_ARMS: dict[str, dict[str, bool]] = {
-    "engine_nosql": {"use_sql": False},  # numeric plans go to the text path (calculator still on)
-    "engine_nocalc": {"use_calc": False},  # no calc claims, no calc option in the prompt
-    "engine_nowide": {"wide_context": False},  # top-k chunks only; no filing statements
-}
-
-
-def engine_arm(name: str) -> System:
-    from app.engine.engine import EngineSystem
-    from app.engine.retrieval.query import RetrievalConfig
-
-    flags = ENGINE_ARMS[name]
-    system = EngineSystem(
-        use_sql=flags.get("use_sql", True),
-        use_calc=flags.get("use_calc", True),
-        retrieval_cfg=RetrievalConfig(wide_context=flags.get("wide_context", True)),
-    )
-    system.name = name
-    return system
+    return engine_system("engine")
 
 
 def _arm(name: str) -> Callable[[], System]:
-    return lambda: engine_arm(name)
+    return lambda: engine_system(name)
 
 
 SYSTEMS: dict[str, Callable[[], System]] = {

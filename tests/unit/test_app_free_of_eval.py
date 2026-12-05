@@ -1,0 +1,51 @@
+"""The API image carries ``app/`` and no ``eval/`` (ADR-075): nothing under app/ may import it, and
+``deploy/Dockerfile`` must not copy it."""
+
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _imports_eval(path: Path) -> list[int]:
+    hits: list[int] = []
+    for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.Import):
+            hits += [node.lineno for a in node.names if a.name.split(".")[0] == "eval"]
+        elif isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] == "eval":
+            hits.append(node.lineno)
+    return hits
+
+
+def test_no_module_under_app_imports_eval() -> None:
+    bad = {
+        str(p.relative_to(ROOT)): lines
+        for p in (ROOT / "app").rglob("*.py")
+        if (lines := _imports_eval(p))
+    }
+    assert bad == {}
+
+
+def test_the_api_image_does_not_copy_eval() -> None:
+    copies = [
+        line
+        for line in (ROOT / "deploy" / "Dockerfile").read_text().splitlines()
+        if line.startswith(("COPY", "ADD"))
+        and "eval" in line.split()[1:-1]
+        or line.startswith("COPY eval")
+    ]
+    assert copies == []
+
+
+def test_the_factory_builds_the_engine_and_each_arm() -> None:
+    from app.engine.factory import ENGINE_ARMS, engine_system
+
+    assert engine_system("engine").name == "engine"
+    for arm, flags in ENGINE_ARMS.items():
+        system = engine_system(arm)
+        assert system.name == arm
+        for flag, value in flags.items():
+            if flag in ("use_sql", "use_calc"):
+                assert getattr(system, flag) is value
