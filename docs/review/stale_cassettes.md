@@ -12,8 +12,8 @@ cap (`app/llm/client.py` `request_key`). Counted by the shape of each recorded o
 | Narrative judge (Sonnet) | 123 | no | prompt and schema untouched |
 | Support judge | 0 recorded | n/a | |
 
-So Sprint B must re-record: the planner for every question it runs (dev: 4 legacy sets, 168 + 45 +
-15 + 15 ... per `eval/sets/splits.json`), the engine writer, the baseline writer (B0 now uses Haiku
+So Sprint B must re-record: the planner for every question it runs (the dev split of each legacy set,
+`eval/sets/splits.json`), the engine writer, the baseline writer (B0 now uses Haiku
 and k 24, so it is a new run in any case), the long-context writer if B1 is run on FinanceBench,
 and the correctness judge on every FinanceBench row. `eval.rejudge` re-judges the two old results
 files from their stored answer text and is the only call that needs no re-run of a system.
