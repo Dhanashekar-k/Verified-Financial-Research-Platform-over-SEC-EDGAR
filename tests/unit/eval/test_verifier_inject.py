@@ -147,3 +147,87 @@ def test_a_scale_mutation_moves_the_value_by_exactly_a_thousand(variant: str) ->
     assert pairs
     for r in pairs:
         assert r.base.value is not None and r.claim.value == r.base.value * 1000
+
+
+# --- in-plan swaps (ADR-076) -------------------------------------------------------------------
+
+
+def test_in_plan_rows_cite_a_result_the_compiler_returned_for_that_answer() -> None:
+    trace, _, rows = world()
+    in_plan = [r for r in rows if r.scope == "in_plan"]
+    assert in_plan and {r.category for r in in_plan} <= set(inj.IN_PLAN_TYPES)
+    for r in in_plan:
+        assert r.context.question_id is not None
+        results = inj.row_by_id(trace, r.context.question_id).results
+        prov = r.claim.provenance
+        assert any(x.expr == prov.expr and x.fact_ids == prov.fact_ids for x in results)  # type: ignore[union-attr]
+        assert r.claim.provenance != r.base.provenance and r.expected == "drop"
+    # the first set is untouched: same rows, in the same order, ahead of the in-plan ones
+    assert [r.scope for r in rows].index("in_plan") > max(
+        i for i, r in enumerate(rows) if r.scope == "original" and r.category != inj.CONTROL
+    )
+
+
+def test_in_plan_rows_pass_provenance_exec_so_only_the_label_checks_can_catch_them() -> None:
+    trace, reference, rows = world()
+    report = inj.score(rows, trace, reference)
+    scored = [s for s in report["rows"] if s["scope"] == "in_plan"]
+    assert scored and not any(s["failed_check"] == "provenance_exec" for s in scored)
+    block = report["in_plan"]
+    assert block["label"] == "DRAFT"
+    assert block["per_error_type"]["wrong_company"]["n"] == len(scored)
+    # nothing in the dev trace differs only by year or metric within one answer: not measured
+    for t in ("wrong_year", "swapped_metric"):
+        assert block["per_error_type"][t] == {"n": 0, "catch_rate": "NOT MEASURED"}
+    # the original table is unchanged by the new rows
+    assert all(
+        s["scope"] == "original" for s in report["rows"] if s["category"] == "scale_off_1000"
+    )
+
+
+def test_year_and_metric_swaps_are_built_when_an_answer_has_such_sibling_results() -> None:
+    """The dev trace has none, so the mutator is exercised on a trace with the siblings added."""
+    trace = world()[0].model_copy(deep=True)  # world() is cached: never edit it in place
+    row = next(r for r in trace.rows if r.answer and r.composed and len(r.results) == 1)
+    mine = row.results[0]
+    fact = trace.facts[mine.fact_ids[0]]
+    year_id, metric_id = 7_000_000_001, 7_000_000_002
+    trace.facts[year_id] = fact.model_copy(
+        update={"fact_id": year_id, "fiscal_year": fact.fiscal_year - 1, "value": fact.value * 2}
+    )
+    trace.facts[metric_id] = fact.model_copy(
+        update={"fact_id": metric_id, "tag": "OtherTag", "value": fact.value * 3}
+    )
+    row.results.append(
+        mine.model_copy(
+            update={
+                "fiscal_year": mine.fiscal_year - 1,
+                "value": mine.value * 2,
+                "expr": f"f:{year_id}",
+                "fact_ids": [year_id],
+            }
+        )
+    )
+    row.results.append(
+        mine.model_copy(
+            update={
+                "metric": "other_metric",
+                "value": mine.value * 3,
+                "expr": f"f:{metric_id}",
+                "fact_ids": [metric_id],
+            }
+        )
+    )
+    claim = next(
+        c
+        for c in row.answer.claims
+        if c.provenance.type == "expr" and c.provenance.fact_ids == mine.fact_ids  # type: ignore[union-attr]
+    )
+    ctx = inj.Context(question_id=row.id)
+    year = inj.mutate_in_plan("wrong_year", claim, trace, ctx)
+    metric = inj.mutate_in_plan("swapped_metric", claim, trace, ctx)
+    company = inj.mutate_in_plan("wrong_company", claim, trace, ctx)
+    assert [v for v, *_ in year] == ["cites_sibling_result_fiscal_year"]
+    assert [v for v, *_ in metric] == ["cites_sibling_result_metric"]
+    assert company == []  # no sibling differs by company alone
+    assert year[0][1].value == mine.value * 2 and metric[0][1].value == mine.value * 3

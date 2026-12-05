@@ -140,6 +140,10 @@ class InjectedRow(BaseModel):
     expected: Literal["drop", "keep"]
     base_id: str  # "<question>/<claim>" of a real claim, or "synthetic/<n>" for a calc base
     synthetic: bool = False
+    # "in_plan": the changed claim cites another result the compiler really returned for this
+    # answer, so ``provenance_exec`` cannot catch it by construction (ADR-076); "original": the
+    # first set, whose swaps cite any fact in the trace.
+    scope: Literal["original", "in_plan"] = "original"
     context: Context
     base: Claim
     claim: Claim  # the base with one change (equal to ``base`` for a control)
@@ -607,6 +611,70 @@ def mutate_text_number(claim: Claim, *_: Any) -> list[Mutation]:
     ]
 
 
+# --- in-plan swaps (ADR-076) ----------------------------------------------------------------------
+
+IN_PLAN_TYPES = ("wrong_year", "wrong_company", "swapped_metric")
+IN_PLAN_PER_CATEGORY = 24
+# which attribute of the compiler's result the swap changes (and only that one)
+_IN_PLAN_DIM = {
+    "wrong_year": ("fiscal_year", "fiscal_period"),
+    "wrong_company": ("cik",),
+    "swapped_metric": ("metric",),
+}
+_RESULT_ATTRS = ("cik", "metric", "fiscal_year", "fiscal_period")
+
+
+def mutate_in_plan(category: str, claim: Claim, trace: Trace, ctx: Context) -> list[Mutation]:
+    """A value claim that cites ANOTHER result the compiler returned for the same answer, with that
+    result's value written throughout (value, display, the figure in the text) and its own label
+    words left alone: the writer took the right number from the wrong result. The cited expression
+    IS a compiler-built one, so ``provenance_exec`` passes; only the label checks can see it.
+    Needs a sibling result that differs from the claim's own in exactly the named attribute."""
+    p = claim.provenance
+    if ctx.question_id is None or not isinstance(p, ExprProvenance) or claim.value is None:
+        return []
+    if not claim.display or claim.display not in claim.text:
+        return []
+    results = row_by_id(trace, ctx.question_id).results
+    mine = next(
+        (r for r in results if r.expr == p.expr and set(r.fact_ids) == set(p.fact_ids)), None
+    )
+    if mine is None or mine.operation != "value":
+        return []
+    if abs(claim.value - mine.value) > Decimal("0.005") * abs(mine.value):
+        return []  # the base itself does not state its result's value
+    changing = set(_IN_PLAN_DIM[category])
+    out: list[Mutation] = []
+    for other in results:
+        if other.expr == mine.expr or other.operation != "value" or other.unit != mine.unit:
+            continue
+        differs = {a for a in _RESULT_ATTRS if getattr(other, a) != getattr(mine, a)}
+        if not differs or not differs <= changing:
+            continue
+        new = _shown(other.value, claim.unit)
+        if new is None or new == claim.display:
+            continue
+        text = claim.text.replace(claim.display, new)
+        prov = ExprProvenance(type="expr", expr=other.expr, fact_ids=list(other.fact_ids))
+        changed = _edit(
+            claim,
+            provenance=prov.model_dump(mode="json"),
+            value=str(other.value),
+            display=new,
+            text=text,
+        )
+        what = ", ".join(f"{a} {getattr(mine, a)} -> {getattr(other, a)}" for a in sorted(differs))
+        out.append(
+            (
+                f"cites_sibling_result_{'_'.join(sorted(differs))}",
+                changed,
+                f"cites the compiler's other result ({what}) and writes its value; the text's "
+                "label words are unchanged",
+            )
+        )
+    return out
+
+
 # --- building -------------------------------------------------------------------------------------
 
 MUTATORS: dict[str, Callable[..., list[Mutation]]] = {
@@ -739,6 +807,30 @@ def build(
         b.model_copy(update={"category": CONTROL, "variant": f"unchanged_{b.base.provenance.type}"})
         for b in controls[:CONTROLS]
     )
+    # In-plan swaps are appended last, from their own seeded stream, so the first set's rows and
+    # ids do not move.
+    rng2 = random.Random(SEED + 2)
+    real_keepable = [b for b in keepable if b.variant == "real"]
+    for category in IN_PLAN_TYPES:
+        pool = list(real_keepable)
+        rng2.shuffle(pool)
+        picked_in_plan: list[InjectedRow] = []
+        for base in pool:
+            for variant, changed, note in mutate_in_plan(category, base.base, trace, base.context):
+                if changed != base.base:
+                    picked_in_plan.append(
+                        base.model_copy(
+                            update={
+                                "category": category,
+                                "scope": "in_plan",
+                                "variant": variant,
+                                "expected": "drop",
+                                "claim": changed,
+                                "note": note,
+                            }
+                        )
+                    )
+        rows.extend(picked_in_plan[:IN_PLAN_PER_CATEGORY])
     return [r.model_copy(update={"id": f"inj-{n:04d}"}) for n, r in enumerate(rows, start=1)]
 
 
@@ -770,6 +862,7 @@ def score(
             {
                 "id": row.id,
                 "category": row.category,
+                "scope": row.scope,
                 "variant": row.variant,
                 "base": row.base_id,
                 "outcome": outcome,
@@ -781,56 +874,80 @@ def score(
     def tally(subset: list[dict[str, Any]], want: str) -> int:
         return sum(s["outcome"] == want for s in subset)
 
-    per_type: dict[str, Any] = {}
-    for category in ERROR_TYPES:
-        subset = [s for s in scored if s["category"] == category]
-        if not subset:
-            per_type[category] = {"n": 0, "catch_rate": "NOT MEASURED"}
-            continue
-        usable = [s for s in subset if s["outcome"] != "vacuous"]
-        caught = tally(subset, "caught")
-        per_type[category] = {
-            "n": len(subset),
-            "caught": caught,
-            "missed": tally(subset, "missed"),
-            "vacuous": tally(subset, "vacuous"),
-            "catch_rate": caught / len(usable) if usable else None,
-            "ci95_wilson": list(wilson_ci(caught, len(usable))) if usable else None,
-            "caught_by": dict(
-                Counter(s["failed_check"] for s in subset if s["outcome"] == "caught")
-            ),
-            "intended_check": INTENDED[category],
-            "caught_by_intended": sum(
-                s["outcome"] == "caught" and s["failed_check"] == INTENDED[category] for s in subset
-            ),
-            "known_limit": category in KNOWN_LIMIT,
-            "by_variant": {
-                v: {
-                    "n": sum(s["variant"] == v for s in subset),
-                    "caught": sum(s["variant"] == v and s["outcome"] == "caught" for s in subset),
-                }
-                for v in sorted({s["variant"] for s in subset})
+    def summarize(group: list[dict[str, Any]]) -> dict[str, Any]:
+        per_type: dict[str, Any] = {}
+        for category in ERROR_TYPES:
+            subset = [s for s in group if s["category"] == category]
+            if not subset:
+                per_type[category] = {"n": 0, "catch_rate": "NOT MEASURED"}
+                continue
+            usable = [s for s in subset if s["outcome"] != "vacuous"]
+            caught = tally(subset, "caught")
+            per_type[category] = {
+                "n": len(subset),
+                "caught": caught,
+                "missed": tally(subset, "missed"),
+                "vacuous": tally(subset, "vacuous"),
+                "catch_rate": caught / len(usable) if usable else None,
+                "ci95_wilson": list(wilson_ci(caught, len(usable))) if usable else None,
+                "caught_by": dict(
+                    Counter(s["failed_check"] for s in subset if s["outcome"] == "caught")
+                ),
+                "intended_check": INTENDED[category],
+                "caught_by_intended": sum(
+                    s["outcome"] == "caught" and s["failed_check"] == INTENDED[category]
+                    for s in subset
+                ),
+                "known_limit": category in KNOWN_LIMIT,
+                "by_variant": {
+                    v: {
+                        "n": sum(s["variant"] == v for s in subset),
+                        "caught": sum(
+                            s["variant"] == v and s["outcome"] == "caught" for s in subset
+                        ),
+                    }
+                    for v in sorted({s["variant"] for s in subset})
+                },
+            }
+        errors = [
+            s
+            for s in group
+            if s["category"] in ERROR_TYPES
+            and s["category"] not in KNOWN_LIMIT
+            and s["outcome"] != "vacuous"
+        ]
+        return {
+            "per_error_type": per_type,
+            "all_errors": {
+                "n": len(errors),
+                "caught": tally(errors, "caught"),
+                "catch_rate": tally(errors, "caught") / len(errors) if errors else None,
+                "ci95_wilson": list(wilson_ci(tally(errors, "caught"), len(errors)))
+                if errors
+                else None,
             },
         }
+
+    original = summarize([s for s in scored if s["scope"] == "original"])
+    in_plan = summarize([s for s in scored if s["scope"] == "in_plan"])
+    in_plan_types = {c: v for c, v in in_plan["per_error_type"].items() if c in IN_PLAN_TYPES}
     controls = [s for s in scored if s["category"] == CONTROL]
     flagged = tally(controls, "dropped")
-    errors = [
-        s
-        for s in scored
-        if s["category"] in ERROR_TYPES
-        and s["category"] not in KNOWN_LIMIT
-        and s["outcome"] != "vacuous"
-    ]
     return {
-        "per_error_type": per_type,
+        "per_error_type": original["per_error_type"],
         "all_errors_note": "every error type except the documented limit (text_number_invented)",
-        "all_errors": {
-            "n": len(errors),
-            "caught": tally(errors, "caught"),
-            "catch_rate": tally(errors, "caught") / len(errors) if errors else None,
-            "ci95_wilson": list(wilson_ci(tally(errors, "caught"), len(errors)))
-            if errors
-            else None,
+        "all_errors": original["all_errors"],
+        "in_plan": {
+            "label": "DRAFT",
+            "note": (
+                "swaps that cite ANOTHER result the compiler returned for the same answer (value "
+                "written throughout, label words unchanged): provenance_exec cannot catch them by "
+                "construction, so only the label checks can. A type with n 0 had no eligible row "
+                "in the dev trace (it needs two results of one answer that differ only in that "
+                "attribute): NOT MEASURED. The original rows above cite any fact in the trace."
+            ),
+            "per_error_type": in_plan_types,
+            "all_errors": in_plan["all_errors"],
         },
         "controls": {
             "n": len(controls),
@@ -861,7 +978,11 @@ def review_sheet(rows: Sequence[InjectedRow]) -> str:
     """Twenty rows, spread over the error types and controls (seeded), for a hand check that the
     mutation is what it says and the expected outcome is right."""
     rng = random.Random(SEED + 1)
-    groups = {c: [r for r in rows if r.category == c] for c in (*ERROR_TYPES, CONTROL)}
+    groups = {
+        (c, scope): [r for r in rows if r.category == c and r.scope == scope]
+        for scope in ("original", "in_plan")
+        for c in (*ERROR_TYPES, CONTROL)
+    }
     for g in groups.values():
         rng.shuffle(g)
     chosen: list[InjectedRow] = []
@@ -877,8 +998,9 @@ def review_sheet(rows: Sequence[InjectedRow]) -> str:
         "",
     ]
     for n, r in enumerate(chosen, start=1):
+        tag = ", IN-PLAN" if r.scope == "in_plan" else ""
         lines += [
-            f"## {n}. {r.id} ({r.category}, {r.variant})",
+            f"## {n}. {r.id} ({r.category}, {r.variant}{tag})",
             f"- Base: `{r.base_id}`{' (synthetic calc)' if r.synthetic else ''}",
             f"- What changed: {r.note}",
             f"- Base claim: {r.base.text!r} value={r.base.value} display={r.base.display!r} "
@@ -937,12 +1059,17 @@ def main(argv: list[str] | None = None) -> int:
         }
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2) + "\n")
-        print(f"{'error type':18} {'n':>3} {'caught':>7} {'rate':>6}  caught by")
-        for name, s in report["per_error_type"].items():
-            rate = s["catch_rate"]
-            shown = f"{rate:.2f}" if isinstance(rate, float) else str(rate)
-            caught_by = s.get("caught_by", "")
-            print(f"{name:18} {s['n']:>3} {s.get('caught', 0):>7} {shown:>6}  {caught_by}")
+        for title, table in (
+            ("original rows", report["per_error_type"]),
+            ("IN-PLAN rows (DRAFT)", report["in_plan"]["per_error_type"]),
+        ):
+            print(f"-- {title}")
+            print(f"{'error type':18} {'n':>3} {'caught':>7} {'rate':>6}  caught by")
+            for name, s in table.items():
+                rate = s["catch_rate"]
+                shown = f"{rate:.2f}" if isinstance(rate, float) else str(rate)
+                caught_by = s.get("caught_by", "")
+                print(f"{name:18} {s['n']:>3} {s.get('caught', 0):>7} {shown:>6}  {caught_by}")
         c = report["controls"]
         print(f"false flags on {c['n']} controls: {c['false_flagged']} ({c['false_flag_rate']})")
         print(f"wrote {args.out}")

@@ -132,7 +132,17 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **keep**
 - Verdict: pending
 
-## 14. inj-0020 (wrong_year, text_year_minus_1)
+## 14. inj-0330 (wrong_company, cites_sibling_result_cik, IN-PLAN)
+- Base: `num-0213/c3`
+- What changed: cites the compiler's other result (cik 916076 -> 87347) and writes its value; the text's label words are unchanged
+- Base claim: "Martin Marietta Materials Inc's FY2023 capital expenditures were $650.3 million as originally filed." value=650300000.0000 display='$650.3 million' unit='USD'
+- Provenance (base): `{"type":"expr","expr":"f:6352328936734043451","fact_ids":[6352328936734043451]}`
+- Changed claim: "Martin Marietta Materials Inc's FY2023 capital expenditures were $1.9 billion as originally filed." value=1939000000.0000 display='$1.9 billion' unit='USD'
+- Provenance (changed): `{"type":"expr","expr":"f:3653791996739575832","fact_ids":[3653791996739575832]}`
+- Expected: **drop**
+- Verdict: pending
+
+## 15. inj-0020 (wrong_year, text_year_minus_1)
 - Base: `num-0238/c1`
 - What changed: the text names FY-1
 - Base claim: "Quanta Services' fiscal 2023 capital expenditures exceeded D.R. Horton's by $286.2 million." value=286203000 display='$286.2 million' unit='USD'
@@ -142,7 +152,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 15. inj-0048 (scale_off_1000, value_only_x1000)
+## 16. inj-0048 (scale_off_1000, value_only_x1000)
 - Base: `num-0238/c1`
 - What changed: the stated value is x1000, the display and text are not
 - Base claim: "Quanta Services' fiscal 2023 capital expenditures exceeded D.R. Horton's by $286.2 million." value=286203000 display='$286.2 million' unit='USD'
@@ -152,7 +162,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 16. inj-0070 (wrong_company, text_names_another_company)
+## 17. inj-0070 (wrong_company, text_names_another_company)
 - Base: `num-0217/c1`
 - What changed: names Airbnb, Inc. for TE Connectivity plc's figure
 - Base claim: "TE Connectivity plc's FY2020 capital expenditures were $560.0 million." value=560000000.0000 display='$560.0 million' unit='USD'
@@ -162,7 +172,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 17. inj-0075 (swapped_metric, cites_another_tag_and_states_its_value)
+## 18. inj-0075 (swapped_metric, cites_another_tag_and_states_its_value)
 - Base: `num-0206/c2`
 - What changed: cites NetCashProvidedByUsedInOperatingActivities for SellingGeneralAndAdministrativeExpense, with its value written throughout
 - Base claim: "McKesson's FY2023 SG&A was $8.7 billion." value=8657000000.0000 display='$8.7 billion' unit='USD'
@@ -172,7 +182,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 18. inj-0092 (bad_arithmetic, operator_-_to_+)
+## 19. inj-0092 (bad_arithmetic, operator_-_to_+)
 - Base: `num-0141/c1`
 - What changed: the expression's first '-' is '+'; value and text unchanged
 - Base claim: 'Capital expenditures changed by 8.7% from FY2024 to FY2025.' value=0.08656509695290858725761772853 display='8.7%' unit='ratio'
@@ -182,23 +192,13 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 19. inj-0122 (altered_quote, quote_cited_in_another_chunk)
+## 20. inj-0122 (altered_quote, quote_cited_in_another_chunk)
 - Base: `nar-046/c2`
 - What changed: the quote is cited against a chunk that does not hold it
 - Base claim: 'Prolonged operating losses could lead to valuation allowances against certain deferred tax assets in the future.' value=None display=None unit=None
 - Provenance (base): `{"type":"chunk","chunk_id":"0000096021-21-000093#7#0017","quote":"lead to the recognition of valuation allowances against certain deferred tax assets in the future, if these losses are prolonged beyond our current expectations."}`
 - Changed claim: 'Prolonged operating losses could lead to valuation allowances against certain deferred tax assets in the future.' value=None display=None unit=None
 - Provenance (changed): `{"type":"chunk","chunk_id":"0000004962-23-000006#7#0008","quote":"lead to the recognition of valuation allowances against certain deferred tax assets in the future, if these losses are prolonged beyond our current expectations."}`
-- Expected: **drop**
-- Verdict: pending
-
-## 20. inj-0147 (calc_scale, input_scale_is_not_the_passages)
-- Base: `synthetic/8` (synthetic calc)
-- What changed: the first quoted input is read as thousands, the passage declares millions
-- Base claim: 'The ratio of the two reported figures was -0.17x.' value=-0.1677524429967426710097719870 display='-0.17x' unit='ratio'
-- Provenance (base): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Tax payments related to the TCJ Act | (309)","number":"(309)","scale":"millions"},{"ref":"x2","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Accounts payable and`
-- Changed claim: 'The ratio of the two reported figures was -0.17x.' value=-0.1677524429967426710097719870 display='-0.17x' unit='ratio'
-- Provenance (changed): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Tax payments related to the TCJ Act | (309)","number":"(309)","scale":"thousands"},{"ref":"x2","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Accounts payable an`
 - Expected: **drop**
 - Verdict: pending
 
