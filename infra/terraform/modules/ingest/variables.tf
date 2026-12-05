@@ -93,15 +93,15 @@ variable "apply_reserved_concurrency" {
 }
 
 variable "schedule_expression" {
-  description = "When the daily run starts (UTC). The run processes the day BEFORE the scheduled time plus any not-done day of the lookback window. Choose it from ingest/first_seen/*.json once a few days of the probe have run."
+  description = "When the daily run starts (UTC), fixed at 06:00: early morning, after the previous day's index is out (EDGAR builds it in the evening US Eastern, 02:00 to 03:00 UTC). The run processes the day BEFORE the scheduled time plus any not-done day of the lookback window (ADR-084). The hourly probe keeps writing ingest/first_seen/*.json so the time can be checked against what was seen."
   type        = string
-  default     = "cron(0 13 * * ? *)"
+  default     = "cron(0 6 * * ? *)"
 }
 
 variable "schedule_state" {
-  description = "ENABLED or DISABLED. Default DISABLED: run the state machine by hand once (docs/plan/M10_incremental_ingestion.md), then enable."
+  description = "ENABLED or DISABLED. Default ENABLED, from the first apply that creates the schedule (ADR-084): a day that is not done is retried by the lookback window, and every step is idempotent."
   type        = string
-  default     = "DISABLED"
+  default     = "ENABLED"
 
   validation {
     condition     = contains(["ENABLED", "DISABLED"], var.schedule_state)

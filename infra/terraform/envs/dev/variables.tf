@@ -73,7 +73,7 @@ variable "ingest_image_tag" {
 }
 
 variable "ingest_schedule_state" {
-  description = "ENABLED or DISABLED for the daily ingestion schedule. Start DISABLED, run the state machine once by hand, then enable."
+  description = "ENABLED or DISABLED for the daily ingestion schedule (06:00 UTC, processes the previous day). ENABLED from the first apply (ADR-084)."
   type        = string
-  default     = "DISABLED"
+  default     = "ENABLED"
 }

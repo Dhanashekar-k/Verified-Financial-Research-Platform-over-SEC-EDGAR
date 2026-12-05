@@ -21,7 +21,7 @@ New 10-K/10-Q filings from tracked companies become searchable within 24 h, with
 ## 3. Design (as built)
 
 ```
-EventBridge Scheduler  cron(0 13 * * ? *), input {"scheduled_time": "<aws.scheduler.scheduled-time>"}   (state DISABLED until enabled)
+EventBridge Scheduler  cron(0 6 * * ? *), input {"scheduled_time": "<aws.scheduler.scheduled-time>"}   (state ENABLED from the first apply, ADR-084)
   └─> Step Functions (Standard, TimeoutSeconds 14400)
        Discover ──> AnyDays? ──no──> Succeed
                       │yes
@@ -74,10 +74,10 @@ Prerequisites: `aws login --profile edgarqa`, then export credentials (`eval "$(
 1. **Tracked CIKs:** `aws s3 cp data/targets/tracked_ciks.csv s3://<lake-bucket>/reference/tracked_ciks.csv` (the file `make export-companies` writes; columns `cik,ticker,name`).
 2. **Terraform, first stage** (repository, queues, topic, IAM, alarms; no functions yet): in `infra/terraform/envs/dev/terraform.tfvars` set `ingest_sec_user_agent = "<name> <email>"`; `terraform plan`, `terraform apply`. **Click the SNS confirmation link** that arrives at `alert_email`.
 3. **Image:** `scripts/ingest_image.sh` builds locally (dry run); `YES=1 scripts/ingest_image.sh` pushes `<account>.dkr.ecr.us-east-2.amazonaws.com/edgarqa-ingest:<git-sha>` (commit first: a dirty tree is refused).
-4. **Terraform, second stage:** set `ingest_image_tag = "<git-sha>"`; plan and apply (creates the six functions, the event source mapping, the state machine and the two schedules; the daily schedule stays `DISABLED`; the hourly probe is `ENABLED`).
+4. **Terraform, second stage:** set `ingest_image_tag = "<git-sha>"`; plan and apply (creates the six functions, the event source mapping, the state machine and the two schedules; both schedules are `ENABLED`: the daily run starts at 06:00 UTC the next morning and catches up the lookback days, the hourly probe keeps logging when the index first answers).
 5. **Serving box:** `YES=1 scripts/serving_deploy.sh`, then on the box (`scripts/ssm_run.sh <instance-id> '...'`): `bash /opt/edgarqa/code/serving/box/pull_bundle.sh <lake-bucket>` and `bash /opt/edgarqa/code/serving/box/setup_incremental_loader.sh <lake-bucket> <serving-loads-queue-url>` (the URL is the Terraform output `ingest_serving_loads_queue_url`). The loader creates `ingest_log` and the `minor` column itself at start.
 6. **First run by hand:** start an execution with `{"date": "<a recent weekday>"}` (console or `aws stepfunctions start-execution`), watch the DLQ and the log groups, query `ingest_log`.
-7. **After a few days of the probe:** read `s3://<lake-bucket>/ingest/first_seen/*.json`, choose `schedule_expression` from it, set `ingest_schedule_state = "ENABLED"`.
+7. **After a few days of the probe:** read `s3://<lake-bucket>/ingest/first_seen/*.json` and check that the index was out before 06:00 UTC on each day; if it was not, change `schedule_expression` (ADR-084 says how to revisit). The schedule is already enabled; a by-hand run (step 6) is optional before the first scheduled one.
 8. **Report:** `make freshness-report SOURCE=s3://<lake-bucket>` (writes `eval/results/ingest/<date>_freshness.json`; with no data it writes `NOT MEASURED`).
 
 A poisoned filing: read the message in the DLQ and `ingest/staging/{day}/{accession}/_FAILED.json`, fix the cause, then rerun the day with `{"date": "<day>"}` (a rerun is safe and clears the failure marker). Redriving the DLQ alone stages the accession but does not merge it: rerun the day afterwards.

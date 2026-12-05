@@ -111,3 +111,24 @@ def test_the_image_script_pushes_only_with_yes_and_never_a_dirty_tree() -> None:
     assert script.index('"${YES:-}" != "1"') < script.index("docker push")  # dry run exits first
     assert "refusing to push a dirty tree" in script
     assert "--provenance=false" in script
+
+
+def _default(variable: str, text: str = VARIABLES) -> str:
+    block = re.search(rf'variable "{variable}" \{{(.*?)\n\}}', text, re.S)
+    assert block, variable
+    found = re.search(r'default\s*=\s*"([^"]*)"', block.group(1))
+    assert found, variable
+    return found.group(1)
+
+
+def test_the_daily_schedule_is_enabled_from_the_first_apply_at_a_fixed_early_utc_hour() -> None:
+    """ADR-084: ENABLED in the module and in the dev environment, 06:00 UTC, the hourly probe
+    still on. The run processes the day before the scheduled time, so a fixed morning hour is the
+    previous day's index."""
+    env = (MODULE.parents[1] / "envs" / "dev" / "variables.tf").read_text()
+    assert _default("schedule_state") == "ENABLED"
+    assert _default("ingest_schedule_state", env) == "ENABLED"
+    assert _default("probe_schedule_state") == "ENABLED"
+    assert _default("schedule_expression") == "cron(0 6 * * ? *)"
+    assert 'schedule_expression = var.schedule_expression' in MAIN
+    assert 'schedule_expression = "rate(1 hour)"' in MAIN  # the probe
