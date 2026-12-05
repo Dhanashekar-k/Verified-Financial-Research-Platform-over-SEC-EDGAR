@@ -112,3 +112,17 @@ def test_the_page_is_phone_ready_and_has_the_required_parts() -> None:
         assert f'id="{part}"' in html, part
     assert "not investment advice" in html.lower() and "FinanceBench" in html
     assert "@media (max-width: 640px)" in (STATIC / "style.css").read_text()
+
+
+def test_the_page_code_runs_the_whole_flow_against_a_fake_dom() -> None:
+    """Gate, ask, render, citation drawer with the quote marked, feedback and a follow-up."""
+    exe = shutil.which("node")
+    assert exe is not None, "node is required for the UI tests"
+    harness = Path(__file__).with_name("ui_harness.js")
+    out = subprocess.run([exe, str(harness), str(STATIC)], capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr
+    result = json.loads(out.stdout.strip().splitlines()[-1])
+    assert result["examples"] == 4 and result["cite_buttons"] == 2
+    assert result["caveats"] == "A caveat."
+    flags = {k: v for k, v in result.items() if isinstance(v, bool)}
+    assert flags and all(flags.values()), flags
