@@ -338,6 +338,21 @@ CREATE TABLE feedback (feedback_id serial PRIMARY KEY, request_id text REFERENCE
   triage_label text, triaged_at timestamptz);          -- data|mapping|retrieval|generation|verification|ux
 ```
 
+**API tables (ADR-070; `serving/sql/api/001_api_schema.sql`, idempotent).** The API keeps its rate limit, spend guard, answer cache and per-stage timings in Postgres, with no Redis. `usage_log` above is unchanged (it has no per-stage columns).
+```sql
+CREATE TABLE api_bucket (bucket text PRIMARY KEY, tokens double precision NOT NULL,
+  updated_at timestamptz NOT NULL);                          -- token bucket per "key:<key_id>" / "redeem:<ip>"; one atomic upsert per request
+CREATE TABLE api_tenant_day (tenant_id int NOT NULL, day date NOT NULL, n int NOT NULL DEFAULT 0,
+  PRIMARY KEY (tenant_id, day));                             -- questions per tenant per UTC day (tenants.daily_question_cap)
+CREATE TABLE api_spend (day date PRIMARY KEY, usd numeric(12,6) NOT NULL DEFAULT 0);   -- global LLM spend per UTC day: reservations + reconciled actuals
+CREATE TABLE api_cache (cache_key text PRIMARY KEY, response jsonb NOT NULL, corpus_version int,
+  created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL, hits int NOT NULL DEFAULT 0);   -- key includes corpus_version
+CREATE TABLE api_stage_log (id bigserial PRIMARY KEY, request_id text NOT NULL, stage text NOT NULL,
+  duration_ms double precision NOT NULL, model text, input_tokens int, output_tokens int,
+  cost_usd numeric(10,6), attrs jsonb, created_at timestamptz NOT NULL DEFAULT now());   -- one row per span
+```
+`cost_usd` is `Decimal` in storage (`numeric`); the API response's `usage.cost_usd` is a float for display only.
+
 Sizing [Guessing; measure in M3]: S&P 500 10-K + 10-Q text for FY2020–2025 is about 0.5–1M chunks of about 400 tokens. `halfvec(384)` is 768 bytes per vector, so about 0.4–0.8 GB of vectors plus the HNSW graph. That's tight but workable on 4 GiB RAM. The fast-track (10-K only) roughly halves it.
 
 ---
@@ -470,7 +485,7 @@ has `kind: "numeric_derived"`, a `unit` (`USD`, `ratio`, `shares`, `USD/shares`)
 
 `expr` in `expr` provenance may also use `**` with a constant exponent (a CAGR root); the compiler's `cagr` results rely on it. The verifier re-executes both `expr` and `calc` claims with the same grammar (ADR-057).
 
-**A previous turn (ADR-057).** `Engine.answer(question, cfg, previous=None)` takes an optional `PreviousTurn` (`app/engine/previous.py`): `{question: str, plan: QueryPlan | None}`, the question of the turn before and the plan the engine built for it. With `previous` the planner is shown that question and plan and may fill what an elliptical follow-up leaves out ("And for operating income?": same company and period, new metric). Without it nothing changes: the planner prompt, and so every recorded cassette, is byte-identical. The caller keeps the previous plan (`engine.diagnostics[question_id].plan`); the engine holds no conversation state. Systems that do not take `previous` are given the previous question and answer prepended to their query and prompt by the harness (B0), or are not applicable (B1).
+**A previous turn (ADR-057).** `Engine.answer(question, cfg, previous=None)` takes an optional `PreviousTurn` (`app/engine/previous.py`): `{question: str, plan: QueryPlan | None, answer: str | None}`, the question of the turn before, the plan the engine built for it and (optionally) its answer text, which the engine does not read (only the naive baseline B0 prepends it). With `previous` the planner is shown that question and plan and may fill what an elliptical follow-up leaves out ("And for operating income?": same company and period, new metric). Without it nothing changes: the planner prompt, and so every recorded cassette, is byte-identical. The caller keeps the previous plan (`engine.diagnostics[question_id].plan`); the engine holds no conversation state. Systems that do not take `previous` are given the previous question and answer prepended to their query and prompt by the harness (B0), or are not applicable (B1).
 
 **Refusal** (ADR-041): `refusal` is `null` or an object with three fields, the same shape everywhere it appears (composer output, the M6 verifier's sufficiency refusal, the API response):
 
@@ -590,8 +605,11 @@ class UnsupportedPlan(Exception):      # `reason: str`; the plan cannot be compi
 Request:
 ```json
 {"question": "What was Apple's operating margin in fiscal 2023, and what drove it?",
- "options": {"composer": "auto", "max_citations": 8, "include_plan": true}}
+ "options": {"composer": "auto", "max_citations": 8, "include_plan": true},
+ "previous": null}
 ```
+`previous` is optional: `{"question": str (at most 500 chars), "plan": QueryPlan | null, "answer": str | null (at most 4000 chars)}`, the turn before, sent back by the caller. This is the stateless follow-up: the server keeps no conversation and passes it to the engine as a `PreviousTurn` (§4.3). A response's `plan` is what the UI sends back as `previous.plan`.
+
 Headers: `Authorization: Bearer <api key>`, optional `Idempotency-Key`.
 
 Response 200 *(illustrative values)*:
@@ -610,6 +628,7 @@ Response 200 *(illustrative values)*:
      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm"},
     {"n": 2, "kind": "chunk", "chunk_id": "0000320193-23-000106#7#0012", "section": "Item 7",
      "quote": "...", "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm"}],
+  "caveats": [],
   "verification": {"status": "verified", "claims_total": 2, "claims_verified": 2, "claims_dropped": 0},
   "refusal": null,
   "usage": {"llm_calls": 4, "input_tokens": 15200, "output_tokens": 1180, "cost_usd": 0.0213},
@@ -620,7 +639,27 @@ Response 200 *(illustrative values)*:
 ```
 `refusal` is `null` or `{"reason", "found", "missing"}` exactly as in §4.3 (ADR-041).
 
-Errors use `application/problem+json` (RFC 9457): `400 invalid_question`, `401 invalid_key`, `429 rate_limited` (+ `Retry-After`), `503 spend_cap_reached`, `500 internal` (always with `request_id`).
+- **`caveats`** (list of strings, default `[]`) is `Answer.caveats` of §4.3, copied through; the UI shows them.
+- **`verification` is `null` when the verifier did not run** (it is off by default until Sprint C decides). Each claim's own `verification` is then `null` too.
+- **`route`:** until the learned router (M7) is in the serving path, `route.source` is `"planner"` and `route.confidence` is `null`; `source` is `"classifier"` only for a route the classifier decided (M7, ADR-074).
+- **Citations for a `calc` claim (ADR-052):** a calc over facts is `kind: "fact"` with the `fact_ids` of its fact inputs and a label naming the expression ("calculation x2 / x1 over ..."); a calc that reads a number from a passage is `kind: "chunk"` with the quotes joined by `" ... "`. No new field.
+- `usage.cost_usd` is a float for display; storage is `numeric` (§3).
+
+Errors use `application/problem+json` (RFC 9457), each with `request_id`, `code` and `status`:
+
+| status | `code` | when |
+|---|---|---|
+| 400 | `invalid_question` | empty or over-long question, malformed body |
+| 400 | `invalid_invite` | the invite code is unknown, used up or expired |
+| 401 | `invalid_key` | missing, unknown or revoked key |
+| 403 | `forbidden` | the request did not come through the public URL (origin header), or the stub path without the admin token |
+| 404 | `not_found` | unknown route, chunk or fact |
+| 413 | `invalid_question` | body over the size limit (same `code` as 400) |
+| 429 | `rate_limited` (+ `Retry-After`) | the key's token bucket, a redeem or lookup limit |
+| 429 | `daily_cap_reached` | the tenant's daily question cap |
+| 503 | `spend_cap_reached` | the global daily LLM spend cap |
+| 503 | `busy` | no answer worker free, or single-flight timed out; nothing ran, quota refunded |
+| 500 | `internal` | anything else; never a stack trace |
 
 Other endpoints: `POST /v1/feedback {request_id, rating, comment}`, `POST /v1/keys/redeem {invite_code}` → `{api_key}` (shown once), `GET /v1/health`, `GET /v1/chunks/{chunk_id}` (citation drawer), `GET /v1/facts/{fact_id}`.
 

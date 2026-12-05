@@ -38,7 +38,7 @@ flowchart LR
   subgraph SERVE[Serving box - EC2 t4g.medium, Docker Compose]
     LOADER[loader: Parquet -> Postgres\natomic corpus swap]
     PG[(Postgres 17 + pgvector\nfacts, chunks, tenants,\nusage, feedback)]
-    RD[(Redis\ncache, rate limit,\nspend guard)]
+    RD[(Postgres\napi_* tables:\ncache, rate limit,\nspend guard)]
     API[FastAPI /v1/ask]
     JG[Jaeger traces]
   end
@@ -82,7 +82,7 @@ flowchart LR
 | 002 | Numbers come only from XBRL facts via a typed plan compiler; the LLM never writes SQL on the main path | Verifiable, safe and debuggable |
 | 003 | Iceberg over plain Parquet | Atomic commits, MERGE for restatements, time travel for reproducible evals |
 | 004 | No Kafka | Daily volume is a few hundred filings; SQS + a scheduler covers it. Project 2 shows streaming |
-| 005 | One EC2 box for API + Postgres + Redis rather than Lambda + Aurora + ElastiCache | Lower cost, no cold starts, fits HNSW in RAM; scale path documented. **M3 evidence (2026-11-21, ADR-034):** the served corpus is 1,081,461 chunks (vectors alone 0.84 GB, text 1.40 GB); a 4 GiB `t4g.medium` is not Free-plan-eligible by the EC2 API flag and likely cannot hold it with the HNSW graph, so M3 builds and benchmarks on an 8 GiB `m7i.large` and M9 re-decides the final box |
+| 005 | One EC2 box for API + Postgres (no Redis, ADR-070) rather than Lambda + Aurora + ElastiCache | Lower cost, no cold starts, fits HNSW in RAM; scale path documented. **M3 evidence (2026-11-21, ADR-034):** the served corpus is 1,081,461 chunks (vectors alone 0.84 GB, text 1.40 GB); a 4 GiB `t4g.medium` is not Free-plan-eligible by the EC2 API flag and likely cannot hold it with the HNSW graph, so M3 builds and benchmarks on an 8 GiB `m7i.large` and M9 re-decides the final box |
 | 006 | No NAT gateway | Lambdas run outside the VPC; EC2 sits in a public subnet with no inbound ports except from CloudFront |
 | 007 | DuckDB vs Spark: measured crossover | Honest big-data framing |
 | 008 | Chunks of about 400 embedder tokens, never crossing section boundaries | Fits the 512-token embedder; citations stay meaningful |
@@ -119,7 +119,7 @@ flowchart LR
 | Reranker | Cross-encoder via fastembed (start with a MiniLM-L6 ms-marco model; try `bge-reranker-base`) | latest | CPU latency vs quality, measured | No reranker |
 | Serving DB | PostgreSQL + pgvector | PG 17, pgvector **0.8.x** (0.8.2 latest seen) [Likely] | HNSW, `halfvec` (0.7+), iterative scans for filtered ANN (0.8+) [Certain] | Aurora PG (Free plan capped at 1 GiB storage) |
 | Lexical search | Postgres FTS (`tsvector`, `ts_rank_cd`) | — | No extra service; call it "lexical," not BM25 | ParadeDB `pg_search` for true BM25 |
-| Cache/limits | Redis 7 (or Valkey 8) | 7.x | Lua token bucket, spend counter, answer cache | DynamoDB |
+| Cache/limits | Postgres `api_*` tables (ADR-070; was Redis 7) | n/a | atomic-upsert token bucket, spend counter, answer cache, advisory-lock single-flight | Redis (behind the same functions) |
 | API | FastAPI + Pydantic v2 + uvicorn (gunicorn workers) | latest | Typed contracts, OpenAPI for free | — |
 | LLM SDK | `anthropic` Python SDK | latest | Structured outputs (`output_config.format`), prompt caching, Message Batches [Certain] | — |
 | LLM models | `claude-haiku-5-5`, `claude-sonnet-5-5` (judge: Sonnet 5.5 or Opus 5.5) | current | Prices in `04_aws_and_cost_plan.md` §5 | — |
@@ -143,7 +143,7 @@ flowchart LR
 | Spark | `pyspark` in the uv venv, `local[*]`, 8–10 GB driver memory | EMR Serverless application, arm64, auto-stop after 5 min idle, **max capacity cap** (e.g. 64 vCPU / 256 GB) |
 | Iceberg catalog | `hadoop` catalog at `./warehouse` | Glue Data Catalog, warehouse `s3://<lake-bucket>/warehouse` |
 | Postgres + pgvector | `pgvector/pgvector:pg17` in docker compose | The same image on EC2 t4g.medium, data on gp3 EBS |
-| Redis | `redis:7` in compose | The same, on EC2 |
+| Redis | not used by the API (ADR-070); the compose service remains for local experiments | none on EC2 |
 | API | `uvicorn --reload` | Container on EC2 (arm64 image from ECR) |
 | Tracing | Jaeger container | Jaeger container on EC2, bound to localhost (view via SSM port-forward) |
 | UI | `next dev` | Static files in S3, served by CloudFront |
@@ -203,8 +203,8 @@ edgar-verified-qa/
 ## 5. Request lifecycle (what happens on `POST /v1/ask`)
 
 1. **Edge:** CloudFront `/api/*` → EC2:80. The security group admits only the CloudFront origin-facing prefix list, and the API also checks a secret `X-Origin-Verify` header that CloudFront adds.
-2. **Auth:** `Authorization: Bearer <key>` → SHA-256 → lookup in `api_keys` (cached in Redis for 60 s).
-3. **Rate limit:** Redis Lua token bucket per key (for example 20 requests/hour, burst 5). Global **spend guard:** if today's LLM cost is at or above the cap, return 503 with a friendly message.
+2. **Auth:** `Authorization: Bearer <key>` → SHA-256 → lookup in `api_keys` (one indexed read; no key cache, ADR-070).
+3. **Rate limit:** token bucket per key in Postgres (`api_bucket`, one atomic upsert) (for example 20 requests/hour, burst 5). Global **spend guard:** if today's LLM cost is at or above the cap, return 503 with a friendly message.
 4. **Cache:** key = sha256(normalized question + tenant + corpus_version + engine_version). On a hit, return in under 100 ms.
 5. **Router:** the ONNX classifier gives probabilities over {numeric, narrative, hybrid, out_of_scope}. If max p < τ, an LLM router (Haiku 5.5, structured output) decides.
 6. **Plan:** Haiku 5.5 with structured output → `QueryPlan` (companies, periods, metrics from the catalog enum, operation, narrative topics, section hints). Entity resolution in code (rapidfuzz + aliases) fills in CIKs.

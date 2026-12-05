@@ -82,8 +82,8 @@ The concurrency argument for the spend guard (ADR-019 in the manual's numbering;
 - Why Postgres instead of Redis here, and what number would make you reverse that.
 - Your latency breakdown and the top optimization by measured impact (**NOT MEASURED** until Track L).
 
-## 9. Contract requests (05 was not edited; Hard rule 7)
-Each needs `docs/plan/05_data_contracts.md` updated, then an ADR if it changes a shape, before the models are treated as settled:
+## 9. Contract requests (applied to 05 on 2026-12-05, ADR-073; Hard rule 7)
+The text below is what Track P asked for; `05_data_contracts.md` now holds all eight (sections 3, 4.3 and 5). Each needed `docs/plan/05_data_contracts.md` updated, then an ADR if it changes a shape, before the models are treated as settled:
 1. **`POST /v1/ask` request: optional top-level `previous: {question, plan, answer?}`** (the stateless follow-up of 08/M09; the server keeps no conversation). `AskRequest.previous` in `app/api/schemas.py`.
 2. **`AskResponse.caveats: list[str]`** (05 §4.3's `Answer.caveats`; the UI shows them).
 3. **`verification` is `null` when the verifier did not run** (it is off by default until Sprint C decides); `route.source` is `"planner"` and `route.confidence` null until the router (M7) is in the serving path.

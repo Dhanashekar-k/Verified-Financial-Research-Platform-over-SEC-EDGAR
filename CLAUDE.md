@@ -43,7 +43,7 @@ Plans and contracts live in `docs/plan/`:
 Kafka/Kinesis, Kubernetes, LangChain/LlamaIndex, a second vector database, ORMs for the hot path, new AWS services not in `03_architecture_and_stack.md`, fine-tuning of LLMs, NAT gateways, ALBs.
 
 ## Commands
-- `make up` / `make down`: local stack (Postgres+pgvector, Redis, Jaeger)
+- `make up` / `make down`: local stack (Postgres+pgvector, Jaeger; the API keeps its cache, rate limit and spend guard in Postgres, ADR-070; a Redis service is still in the compose file)
 - `make test`, `make lint`, `make fmt`, `make check-gold`
 - `make bench SYSTEM=engine SPLIT=dev MODE=replay`: eval harness (MODE: replay|live|batch)
 - `make status`, `make cost-today`, `make llm-spend`: what's running and what it costs
