@@ -31,7 +31,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from app.engine.answer import Answer, ChunkProvenance, ExprProvenance
+from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.llm.client import BatchGaveUp, BatchPending, LLMClient, LLMResponseError
 from app.llm.types import LLMMode, Usage
 from eval import metrics
@@ -320,6 +320,14 @@ def provenance_gaps(
                 unknown = sorted(set(p.fact_ids) - set(compiled))
                 if unknown:
                     gaps.append(f"{c.id}: cites fact ids the compiler did not return: {unknown}")
+            elif isinstance(p, CalcProvenance):
+                ids = {i.fact_id for i in p.inputs if i.fact_id is not None}
+                if unknown := sorted(ids - set(compiled)):
+                    gaps.append(
+                        f"{c.id}: a calc cites fact ids the compiler did not return: {unknown}"
+                    )
+                if c.value is None:
+                    gaps.append(f"{c.id}: a calc claim code never evaluated")
             elif c.kind != "text":
                 gaps.append(f"{c.id}: a numeric claim without fact-id provenance")
         if isinstance(p, ExprProvenance):

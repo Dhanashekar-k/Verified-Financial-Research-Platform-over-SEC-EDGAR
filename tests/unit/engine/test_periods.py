@@ -254,12 +254,36 @@ def test_trailing_and_ttm_forms_clarify(text: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "text", ["last 3 years", "past 5 years", "last three years", "last 4 quarters"]
+    "text", ["last 4 quarters", "last 20 years", "last 0 years", "past 3 years 2020"]
 )
-def test_multi_period_windows_clarify(text: str) -> None:
-    """DECISION: multi-period windows ('last 3 years') are not supported by this resolver (the
-    planner emits explicit periods for trends), so they clarify rather than expand."""
+def test_windows_we_cannot_expand_clarify(text: str) -> None:
+    """Quarter windows, more than ten years, and wording around a window still ask."""
     assert_clarifies(resolve_period(text, LATEST_FY))
+
+
+@pytest.mark.parametrize(
+    ("text", "n"),
+    [
+        ("last 3 years", 3),
+        ("past 5 years", 5),
+        ("last three years", 3),
+        ("in the last five years", 5),
+        ("historically", 3),
+        ("over the years", 3),
+        ("the past few years", 3),
+    ],
+)
+def test_year_windows_and_history_use_the_years_ending_at_the_latest_annual(
+    text: str, n: int
+) -> None:
+    """ADR-052 reverses the earlier DECISION that every window asks: a window of fiscal years is
+    fixed by what the company filed ("historically" is the three years a 10-K's income statement
+    covers), and the resolution is flagged as assumed so the answer states the years used."""
+    got = resolve_period(text, LATEST_FY)
+    years = [p.fiscal_year for p in got.periods]
+    assert got.clarification is None and got.assumed
+    assert years == list(range(LATEST_FY.fiscal_year - n + 1, LATEST_FY.fiscal_year + 1))
+    assert all(p.fiscal_period == "FY" for p in got.periods)
 
 
 @pytest.mark.parametrize("text", ["2022-2023", "2022 and 2023", "FY2022 FY2023", "2022 or 2023"])

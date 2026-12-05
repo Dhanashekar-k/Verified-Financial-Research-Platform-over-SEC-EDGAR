@@ -95,8 +95,27 @@ _LATEST_QUARTER = frozenset(
 )
 _TRAILING = re.compile(r"\b(?:trailing|ttm|ltm|ytd|year to date|last twelve months)\b")
 _WINDOW = re.compile(
-    r"\b(?:last|past|previous) (?:[0-9]+|two|three|four|five|six|seven|eight|nine|ten) "
-    r"(?:fiscal )?(?:years|quarters)\b"
+    r"\b(?:last|past|previous) (?P<n>[0-9]+|two|three|four|five|six|seven|eight|nine|ten) "
+    r"(?:fiscal )?(?P<unit>years|quarters)\b"
+)
+_NUMBER_WORDS = {
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+}
+MAX_WINDOW_YEARS = 10
+# The default span when the user wants history without a number: the fiscal years a 10-K's income
+# statement covers (ADR-052).
+HISTORY_YEARS = 3
+_HISTORICAL = re.compile(
+    r"^(?:historically|over the years|in recent years|recent years|the past few years|"
+    r"past few years|the last few years|last few years|over time|the trend|its history)$"
 )
 
 
@@ -114,6 +133,21 @@ def _checked(year: int, fiscal_period: FiscalPeriodName, upper: int) -> PeriodRe
     return PeriodResolution(periods=[PeriodRef(fiscal_year=year, fiscal_period=fiscal_period)])
 
 
+def _fiscal_years(n: int, latest: LatestFiled, upper: int) -> PeriodResolution:
+    """The ``n`` fiscal years ending at the latest annual filing, earliest first. A stated
+    default, so the answer says which years were used (``assumed``)."""
+    first = latest.fiscal_year - n + 1
+    if first < MIN_FISCAL_YEAR or latest.fiscal_year > upper:
+        return _ask(ASK_ONE_PERIOD)
+    return PeriodResolution(
+        periods=[
+            PeriodRef(fiscal_year=y, fiscal_period="FY")
+            for y in range(first, latest.fiscal_year + 1)
+        ],
+        assumed=True,
+    )
+
+
 def resolve_period(text: str | None, latest: LatestFiled) -> PeriodResolution:
     """Normalize ``text`` ("FY2023", "fiscal 2023", "2023", "Q3 2022", "last year", "most recent
     quarter", None, "trailing twelve months", ...) against ``latest``."""
@@ -126,9 +160,16 @@ def resolve_period(text: str | None, latest: LatestFiled) -> PeriodResolution:
     phrase = " ".join(text.split()).lower()
     if _TRAILING.search(phrase):
         return _ask(ASK_NO_TRAILING)
-    if _WINDOW.search(phrase):
-        return _ask(ASK_ONE_PERIOD)
     phrase = _FILLER.sub("", phrase, count=1)
+    if window := _WINDOW.search(phrase):
+        if window["unit"] == "quarters":
+            return _ask(ASK_ONE_PERIOD)
+        n = int(window["n"]) if window["n"].isdigit() else _NUMBER_WORDS[window["n"]]
+        if not 1 <= n <= MAX_WINDOW_YEARS or phrase != window.group(0):
+            return _ask(ASK_ONE_PERIOD)
+        return _fiscal_years(n, latest, upper)
+    if _HISTORICAL.match(phrase):
+        return _fiscal_years(HISTORY_YEARS, latest, upper)
 
     if phrase in _LATEST_FY:
         return _checked(latest.fiscal_year, "FY", upper)

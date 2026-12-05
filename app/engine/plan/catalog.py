@@ -58,6 +58,9 @@ class MetricDef(BaseModel):
     only_if: list[FallbackCondition] | None = None
     # How a fallback_formula value is labelled: "derived" (computed), never "reported".
     fallback_result: Literal["derived"] | None = None
+    # The mean of another catalog metric at this period and at the same period one year earlier
+    # ("average total assets" for ROA, ADR-054). Exactly one of tags / formula / average_of.
+    average_of: str | None = None
 
     @model_validator(mode="after")
     def _tags_xor_formula(self) -> MetricDef:
@@ -69,8 +72,12 @@ class MetricDef(BaseModel):
             raise ValueError("`only_if` must list at least one condition (omit it instead)")
         if self.only_if is not None and len(set(self.only_if)) != len(self.only_if):
             raise ValueError(f"duplicate condition in only_if {self.only_if}")
+        if self.average_of is not None:
+            if self.tags is not None or self.formula is not None or self.fallback_formula:
+                raise ValueError("`average_of` stands alone: no tags, formula or fallback_formula")
+            return self
         if (self.tags is None) == (self.formula is None):
-            raise ValueError("a metric needs exactly one of `tags` or `formula`")
+            raise ValueError("a metric needs exactly one of `tags`, `formula` or `average_of`")
         if self.tags is not None:
             if not self.tags:
                 raise ValueError("`tags` must not be empty")
@@ -89,11 +96,18 @@ def definition_sha(m: MetricDef) -> str:
     doesn't invalidate a verification, while any chain change does."""
     payload = m.model_dump(
         mode="json",
-        exclude={"label", "synonyms", "presentation_basis", "only_if", "fallback_result"},
+        exclude={
+            "label",
+            "synonyms",
+            "presentation_basis",
+            "only_if",
+            "fallback_result",
+            "average_of",
+        },
     )
     # ADR-042 fields enter the payload only when set, so adding them to the model left the sha
     # of every metric that doesn't use them unchanged (no verification is invalidated by it).
-    for key in ("presentation_basis", "only_if", "fallback_result"):
+    for key in ("presentation_basis", "only_if", "fallback_result", "average_of"):
         value = getattr(m, key)
         if value is not None:
             payload[key] = value
@@ -135,6 +149,15 @@ def load_catalog(path: Path = CATALOG_PATH) -> dict[str, MetricDef]:
         raise ValueError(f"{path}: expected a non-empty mapping of metric -> definition")
     catalog = {str(name): MetricDef.model_validate(body) for name, body in raw.items()}
     for name, m in catalog.items():
+        if m.average_of is not None:
+            if m.average_of not in catalog or m.average_of == name:
+                raise ValueError(
+                    f"{name}: average_of {m.average_of!r} is not another catalog metric"
+                )
+            if catalog[m.average_of].average_of is not None:
+                raise ValueError(
+                    f"{name}: average_of must name a metric that is not itself an average"
+                )
         for expr in (m.formula, m.fallback_formula):
             if expr is None:
                 continue
@@ -153,11 +176,13 @@ def dependencies(name: str, catalog: dict[str, MetricDef]) -> set[str]:
     stack = [name]
     while stack:
         m = catalog[stack.pop()]
-        for expr in (m.formula, m.fallback_formula):
-            for ref in formula_refs(expr) if expr else set():
-                if ref not in seen:
-                    seen.add(ref)
-                    stack.append(ref)
+        refs = {r for expr in (m.formula, m.fallback_formula) if expr for r in formula_refs(expr)}
+        if m.average_of is not None:
+            refs.add(m.average_of)
+        for ref in sorted(refs):
+            if ref not in seen:
+                seen.add(ref)
+                stack.append(ref)
     seen.discard(name)
     return seen
 

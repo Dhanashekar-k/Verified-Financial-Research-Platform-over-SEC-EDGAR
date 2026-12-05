@@ -1,0 +1,397 @@
+"""The compiler's new operations (ADR-052/054): ratio over any two metrics, average, cagr, change,
+and catalog metrics that average a balance over two year ends.
+
+The compiler runs against a fake connection that serves ``facts`` rows from a dict, so the SQL text
+is not exercised here (tests/integration/test_compiler_pg.py does that); the rules are. Every
+result's ``expr`` is re-executed from its facts and must equal its value: that is the property the
+verifier and the calculator rely on.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from app.engine.answer import ExprProvenance
+from app.engine.compose.calc import evaluate_arithmetic
+from app.engine.plan.catalog import MetricDef, definition_sha, load_catalog
+from app.engine.plan.compiler import compile_plan
+from app.engine.plan.schema import (
+    CompanyRef,
+    NotFound,
+    NumericResult,
+    PeriodRef,
+    QueryPlan,
+    UnsupportedPlan,
+)
+
+D = Decimal
+CIK = 1
+CATALOG: dict[str, MetricDef] = {
+    "revenue": MetricDef(unit="USD", period_type="duration", tags=["Revenues"]),
+    "net_income": MetricDef(unit="USD", period_type="duration", tags=["NetIncomeLoss"]),
+    "total_assets": MetricDef(unit="USD", period_type="instant", tags=["Assets"]),
+    "avg_total_assets": MetricDef(unit="USD", average_of="total_assets"),
+    "roa": MetricDef(unit="ratio", formula="net_income / avg_total_assets"),
+    "net_margin": MetricDef(unit="ratio", formula="net_income / revenue"),
+}
+TAGS = {"revenue": "Revenues", "net_income": "NetIncomeLoss", "total_assets": "Assets"}
+INSTANT = {"total_assets"}
+
+
+class FakeConn:
+    """Serves the compiler's two queries from ``facts[(cik, metric, fiscal_year)] = value``."""
+
+    def __init__(self, facts: dict[tuple[int, str, int], str | int]) -> None:
+        self.rows: list[tuple[Any, ...]] = []
+        self.ids: dict[int, Decimal] = {}
+        for n, ((cik, metric, fy), value) in enumerate(sorted(facts.items()), start=1):
+            qtrs = 0 if metric in INSTANT else 4
+            self.rows.append(
+                (
+                    n,
+                    n,
+                    cik,
+                    TAGS[metric],
+                    "USD",
+                    qtrs,
+                    date(fy, 12, 31),
+                    D(value),
+                    "10-K",
+                    False,
+                    None,
+                )
+            )
+            self.ids[n] = D(value)
+        self._result: list[tuple[Any, ...]] = []
+
+    def execute(self, sql: str, params: Any = None) -> FakeConn:
+        if "is_latest" in sql:
+            self._result = []
+            return self
+        ciks, tags, fy, fp, _taxonomy = params
+        assert fp == "FY"
+        self._result = [r for r in self.rows if r[2] in ciks and r[3] in tags and r[6].year == fy]
+        return self
+
+    def fetchall(self) -> list[tuple[Any, ...]]:
+        return self._result
+
+
+def fy(*years: int) -> list[PeriodRef]:
+    return [PeriodRef(fiscal_year=y) for y in years]
+
+
+def plan(op: str, metrics: list[str], periods: list[PeriodRef]) -> QueryPlan:
+    # model_construct: this file's catalog has metrics the shipped catalog does not
+    return QueryPlan.model_construct(
+        intent="numeric",
+        companies=[CompanyRef(mention="X", cik=CIK)],
+        periods=periods,
+        metrics=metrics,
+        operation=op,
+        narrative_topics=[],
+        section_hints=[],
+        period_text=None,
+        needs_clarification=None,
+        assumptions=[],
+    )
+
+
+def run(
+    facts: dict[tuple[int, str, int], str | int], op: str, metrics: list[str], *years: int
+) -> tuple[list[NumericResult], list[NotFound], FakeConn]:
+    conn = FakeConn(facts)
+    out = compile_plan(
+        plan(op, metrics, fy(*years)),
+        conn,
+        catalog=CATALOG,
+        verified=set(),  # type: ignore[arg-type]
+    )
+    return out.results, out.not_found, conn
+
+
+def reexecute(result: NumericResult, conn: FakeConn) -> Decimal:
+    """The result's expression over its own facts: what a verifier would recompute."""
+    names: dict[str, int] = {}
+
+    def name(m: re.Match[str]) -> str:
+        names[f"_f{len(names)}"] = int(m[1])
+        return f" _f{len(names) - 1} "
+
+    py = re.sub(r"f:(-?[0-9]+)", name, result.expr)
+    return evaluate_arithmetic(py, {k: conn.ids[v] for k, v in names.items()})
+
+
+def facts(**series: dict[int, int | str]) -> dict[tuple[int, str, int], str | int]:
+    return {(CIK, m, y): v for m, by_year in series.items() for y, v in by_year.items()}
+
+
+# --- ratio over any two metrics -----------------------------------------------------------------
+
+
+def test_ratio_divides_the_first_metric_by_the_second_and_re_executes() -> None:
+    results, missing, conn = run(
+        facts(net_income={2023: 30}, revenue={2023: 200_000_000}),
+        "ratio",
+        ["net_income", "revenue"],
+        2023,
+    )
+    (r,) = results
+    assert missing == [] and r.operation == "ratio" and r.metric == "net_income"
+    assert r.metric_b == "revenue" and r.unit == "ratio" and r.kind == "derived"
+    assert r.value == D(30) / D(200_000_000) and reexecute(r, conn) == r.value
+    assert len(r.fact_ids) == 2
+
+
+def test_ratio_of_a_balance_over_a_flow_does_not_need_matching_dates_inside_the_year() -> None:
+    results, missing, _ = run(
+        facts(total_assets={2023: 400_000_000}, revenue={2023: 200_000_000}),
+        "ratio",
+        ["revenue", "total_assets"],
+        2023,
+    )
+    assert missing == [] and results[0].value == D("0.5")
+
+
+@pytest.mark.parametrize(
+    ("denominator", "reason"),
+    [
+        (0, "division_by_zero"),
+        (-5_000_000, "nonpositive_denominator"),
+        (10, "near_zero_denominator"),
+    ],
+)
+def test_ratio_refuses_a_bad_divisor(denominator: int, reason: str) -> None:
+    results, missing, _ = run(
+        facts(net_income={2023: 30}, revenue={2023: denominator}),
+        "ratio",
+        ["net_income", "revenue"],
+        2023,
+    )
+    assert results == [] and [n.reason for n in missing] == [reason]
+    assert missing[0].metric == "net_income / revenue"
+
+
+def test_ratio_names_the_input_it_could_not_find() -> None:
+    _, missing, _ = run(facts(net_income={2023: 30}), "ratio", ["net_income", "revenue"], 2023)
+    assert missing[0].reason == "missing_input" and missing[0].missing_inputs == ["revenue"]
+
+
+def test_one_ratio_metric_is_still_a_plain_value() -> None:
+    results, _, _ = run(
+        facts(net_income={2023: 30_000_000}, revenue={2023: 200_000_000}),
+        "ratio",
+        ["net_margin"],
+        2023,
+    )
+    assert results[0].operation == "value" and results[0].metric == "net_margin"
+
+
+@pytest.mark.parametrize("metrics", [["net_income"], ["net_income", "revenue", "total_assets"]])
+def test_a_ratio_plan_that_is_neither_a_pair_nor_ratio_metrics_is_unsupported(
+    metrics: list[str],
+) -> None:
+    with pytest.raises(UnsupportedPlan):
+        run({}, "ratio", metrics, 2023)
+
+
+# --- average, change, cagr ----------------------------------------------------------------------
+
+
+def test_average_is_the_mean_over_the_named_periods() -> None:
+    series = {2021: 100_000_000, 2022: 200_000_000, 2023: 600_000_000}
+    results, _, conn = run(facts(revenue=series), "average", ["revenue"], 2021, 2022, 2023)
+    (r,) = results
+    assert r.value == D(300_000_000) and r.operation == "average" and r.fiscal_year == 2023
+    assert [p.fiscal_year for p in r.periods] == [2021, 2022, 2023]
+    assert r.expr.endswith(") / 3") and reexecute(r, conn) == r.value
+
+
+def test_average_with_a_missing_year_says_which_one() -> None:
+    results, missing, _ = run(
+        facts(revenue={2021: 1, 2023: 3}), "average", ["revenue"], 2021, 2022, 2023
+    )
+    assert results == [] and missing[0].reason == "missing_input" and "FY2022" in missing[0].detail
+
+
+def test_change_is_the_last_period_minus_the_first() -> None:
+    results, _, conn = run(
+        facts(revenue={2021: 100_000_000, 2023: 130_000_000}), "change", ["revenue"], 2021, 2023
+    )
+    (r,) = results
+    assert r.value == D(30_000_000) and r.unit == "USD" and r.operation == "change"
+    assert reexecute(r, conn) == r.value
+
+
+def test_change_of_a_ratio_metric_is_in_fractions_of_a_point() -> None:
+    results, _, _ = run(
+        facts(
+            net_income={2022: 10_000_000, 2023: 30_000_000},
+            revenue={2022: 100_000_000, 2023: 120_000_000},
+        ),
+        "change",
+        ["net_margin"],
+        2022,
+        2023,
+    )
+    assert results[0].unit == "ratio" and results[0].value == D("0.25") - D("0.1")
+
+
+def test_change_with_no_base_year_is_growth_base_missing() -> None:
+    _, missing, _ = run(facts(revenue={2023: 1_000_000}), "change", ["revenue"], 2021, 2023)
+    assert missing[0].reason == "growth_base_missing"
+
+
+def test_cagr_is_the_compound_rate_and_re_executes_exactly() -> None:
+    results, _, conn = run(
+        facts(revenue={2020: 100_000_000, 2023: 250_000_000}), "cagr", ["revenue"], 2020, 2023
+    )
+    (r,) = results
+    expected = (D(250) / D(100)) ** (D(1) / D(3)) - 1
+    assert r.value == expected and r.unit == "ratio" and r.operation == "cagr"
+    assert r.expr == f"(f:{r.fact_ids[0]} / f:{r.fact_ids[1]}) ** (1 / 3) - 1".replace(
+        f"f:{r.fact_ids[0]} / f:{r.fact_ids[1]}", r.expr[1 : r.expr.index(")")]
+    )
+    assert reexecute(r, conn) == r.value
+    ExprProvenance(type="expr", expr=r.expr, fact_ids=r.fact_ids)  # inside the 4.3 grammar
+
+
+def test_cagr_ignores_the_years_between_the_ends() -> None:
+    both, _, _ = run(
+        facts(revenue={2020: 100_000_000, 2021: 1, 2022: 7, 2023: 250_000_000}),
+        "cagr",
+        ["revenue"],
+        2020,
+        2021,
+        2022,
+        2023,
+    )
+    assert both[0].value == (D(250) / D(100)) ** (D(1) / D(3)) - 1
+
+
+@pytest.mark.parametrize(
+    ("start", "end"), [(0, 100_000_000), (-5_000_000, 100_000_000), (100_000_000, -1)]
+)
+def test_cagr_needs_a_positive_value_at_both_ends(start: int, end: int) -> None:
+    results, missing, _ = run(
+        facts(revenue={2020: start, 2023: end}), "cagr", ["revenue"], 2020, 2023
+    )
+    assert results == [] and missing[0].reason == "growth_base_nonpositive"
+
+
+def test_cagr_from_a_tiny_base_is_refused() -> None:
+    _, missing, _ = run(
+        facts(revenue={2020: 10, 2023: 100_000_000}), "cagr", ["revenue"], 2020, 2023
+    )
+    assert missing[0].reason == "near_zero_denominator"
+
+
+@pytest.mark.parametrize(
+    ("op", "metrics", "years"),
+    [
+        ("cagr", ["revenue"], (2022, 2023)),  # fewer than three fiscal years
+        ("cagr", ["net_margin"], (2020, 2023)),  # a rate of a ratio
+        ("cagr", ["revenue"], (2023,)),
+        ("average", ["revenue"], (2023,)),
+        ("change", ["revenue"], (2023,)),
+    ],
+)
+def test_ops_that_cannot_be_computed_are_unsupported(
+    op: str, metrics: list[str], years: tuple[int, ...]
+) -> None:
+    with pytest.raises(UnsupportedPlan):
+        run({}, op, metrics, *years)
+
+
+def test_cagr_and_average_of_quarters_are_rejected_or_like() -> None:
+    quarterly = QueryPlan(
+        intent="numeric",
+        companies=[CompanyRef(mention="X", cik=CIK)],
+        periods=[
+            PeriodRef(fiscal_year=2020, fiscal_period="Q1"),
+            PeriodRef(fiscal_year=2023, fiscal_period="Q1"),
+        ],
+        metrics=["revenue"],
+        operation="cagr",
+    )
+    with pytest.raises(UnsupportedPlan, match="fiscal years"):
+        compile_plan(quarterly, FakeConn({}), catalog=CATALOG, verified=set())  # type: ignore[arg-type]
+
+
+# --- catalog metrics that average a balance (ADR-054) -------------------------------------------
+
+
+def test_a_catalog_average_feeds_a_ratio_like_roa() -> None:
+    results, missing, conn = run(
+        facts(
+            net_income={2023: 60_000_000},
+            total_assets={2022: 400_000_000, 2023: 800_000_000},
+        ),
+        "value",
+        ["roa"],
+        2023,
+    )
+    (r,) = results
+    assert missing == [] and r.value == D(60_000_000) / D(600_000_000)
+    assert len(r.fact_ids) == 3 and r.kind == "derived"
+    assert "/ 2" in r.expr and reexecute(r, conn) == r.value
+
+
+def test_a_catalog_average_without_the_prior_year_end_is_missing_input() -> None:
+    results, missing, _ = run(
+        facts(net_income={2023: 60_000_000}, total_assets={2023: 800_000_000}),
+        "value",
+        ["roa"],
+        2023,
+    )
+    assert results == [] and missing[0].reason == "missing_input"
+    assert "FY2022" in missing[0].detail
+
+
+def test_the_average_balance_is_itself_a_metric() -> None:
+    results, _, _ = run(
+        facts(total_assets={2022: 400_000_000, 2023: 800_000_000}),
+        "value",
+        ["avg_total_assets"],
+        2023,
+    )
+    assert results[0].value == D(600_000_000)
+
+
+def test_catalog_average_rules(tmp_path: Any) -> None:
+    from app.engine.plan.catalog import load_catalog as load
+
+    def write(body: str) -> Any:
+        path = tmp_path / "c.yaml"
+        path.write_text(body)
+        return path
+
+    base = "a:\n  unit: USD\n  period_type: instant\n  tags: [T]\n"
+    assert load(write(base + "b:\n  unit: USD\n  average_of: a\n"))["b"].average_of == "a"
+    with pytest.raises(ValueError, match="not another catalog metric"):
+        load(write(base + "b:\n  unit: USD\n  average_of: zzz\n"))
+    with pytest.raises(ValueError, match="not another catalog metric"):
+        load(write(base + "b:\n  unit: USD\n  average_of: b\n"))
+    with pytest.raises(ValueError, match="not itself an average"):
+        load(write(base + "b:\n  unit: USD\n  average_of: a\nc:\n  unit: USD\n  average_of: b\n"))
+    with pytest.raises(ValueError, match="stands alone"):
+        load(
+            write(base + "b:\n  unit: USD\n  average_of: a\n  tags: [T]\n  period_type: instant\n")
+        )
+
+
+def test_adding_average_of_did_not_move_any_existing_definition_sha() -> None:
+    """The reviewed list pins each metric's sha; a new field that entered the payload would
+    invalidate every verification."""
+    shipped = load_catalog()
+    from app.engine.plan.catalog import load_verified_metrics
+
+    assert load_verified_metrics(catalog=shipped), "the verified list still matches the catalog"
+    assert definition_sha(shipped["revenue"]) == definition_sha(
+        MetricDef.model_validate(shipped["revenue"].model_dump())
+    )

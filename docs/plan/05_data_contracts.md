@@ -363,11 +363,15 @@ class QueryPlan(BaseModel):
     periods: list[PeriodRef] = []     # only fiscal periods the user names explicitly
     period_text: str | None = None     # relative or other period wording, resolved by code (periods.py), never by the LLM (ADR-048)
     metrics: list[MetricName] = []
-    operation: Literal["value", "growth", "ratio", "compare", "rank", "trend"] | None = None
+    operation: Literal["value", "growth", "ratio", "compare", "rank", "trend",
+                       "average", "cagr", "change"] | None = None   # ADR-052
     narrative_topics: list[str] = []   # "supply chain risk", "drivers of gross margin decline"
     section_hints: list[Literal["1", "1A", "1C", "7", "7A", "8", "PART1-2", "PART2-1A"]] = []
-    needs_clarification: str | None = None
+    needs_clarification: str | None = None   # only when no company can be resolved (ADR-052)
+    assumptions: list[str] = []        # readings the planner chose where a convention exists; code puts them in caveats
 ```
+
+**Operations added by ADR-052.** `ratio`: `metrics[0] / metrics[1]`, any two catalog metrics (one ratio-unit metric, or only ratio-unit metrics, is still a plain `value`). `average`: the mean over the named like periods. `cagr`: compound annual growth between the first and last named fiscal years, at least two years apart. `change`: the last named period's value minus the first's (an amount, or a fraction of a point for a ratio metric).
 
 **Periods (ADR-048).** The planner fills `periods` only with fiscal periods the user names. For relative wording it leaves `periods` empty and sets `period_text` ("last year", "prior year", "most recent quarter", else the user's own words). Code resolves it with `periods.resolve_period` against each named company's latest filed period, never today's date:
 - both empty: a numeric or hybrid plan uses the latest fiscal year every named company has filed, and the answer says so; a text-only plan searches all years.
@@ -376,7 +380,9 @@ class QueryPlan(BaseModel):
 - a ranking over all tracked companies cannot date a relative quarter; it asks for the quarter to be named.
 - both set: accepted only when the wording restates one of `periods` (it resolves to that period and contains its year, e.g. "fiscal 2023"). Relative wording beside named periods makes a numeric plan ask which periods are meant (a text-only plan keeps `periods`).
 
-**Front door (ADR-048).** `needs_clarification` is returned as a refusal whose `reason` is that question (§4.3 shape, no new field). A numeric or hybrid plan with an empty `metrics` list (no catalog key means what was asked) is not compiled: the engine retrieves filing text instead and the composer answers with text claims and verbatim quotes, or refuses. A metric that **is** mapped but that the compiler cannot support (`NotFound`, `UnsupportedPlan`) does **not** fall back to text for a numeric-only plan: text must not route around an abstention.
+**Front door (ADR-048, amended by ADR-052).** `needs_clarification` is returned as a refusal whose `reason` is that question (§4.3 shape, no new field); the planner sets it only when no company is named or a named company is unclear. A numeric or hybrid plan with an empty `metrics` list (no catalog key means what was asked) is not compiled: the engine retrieves filing text instead and the composer answers with text claims, verbatim quotes and `calc` claims. A metric that **is** mapped but that the compiler cannot support (`NotFound`, `UnsupportedPlan`) now **does** fall back to the filing text, and the answer carries the caveat "Read from the filing text, not from XBRL financial data." (never silently; the writer is also told what the compiler could not find). The caveat is added by code.
+
+**Stated defaults (ADR-052).** Where common usage has a convention the planner uses it and records it in `assumptions`; code appends each to the answer's `caveats`. No period named: the latest fiscal year (caveat). "historically", "over the years", "recent years", "the past few years": the three fiscal years ending at the latest annual filing; "the last N years" (N from 1 to 10): the N years ending there (caveat names the years). Quarter windows and anything else still ask. Debt means `total_debt` (current plus long-term), EPS means `eps_diluted`. A "what if" over reported figures is numeric.
 
 ### 4.2 Metric catalog (`app/engine/plan/metric_catalog.yaml`; start with ~50 metrics)
 
@@ -430,6 +436,7 @@ Fields added by the M4 catalog review (all optional; ADR-042):
 - With two or more `tags`, the M4 gold generator does **not** let the first populated tag win. Candidates that disagree materially are resolved by income-statement presentation first, then the gross-profit identity; otherwise the generator abstains (ADR-043). The engine's rule is M5's to decide (M05 §3.4 still says first-wins).
 - Validation (`MetricDef`): `only_if` and `fallback_result` require a `fallback_formula`; `only_if` must be non-empty and free of duplicates; conditions outside the list are rejected. That a `presentation_basis` metric is never a fallback of the generic concept is a catalog convention, reviewed by hand, not validated. `same_scope` holds because the generator reads only the consolidated `facts` view; a consumer reading another table must check consolidation itself.
 - These fields enter `definition_sha` (the verified-allowlist pin) only when set.
+- `average_of: <metric>` (ADR-054): the mean of another catalog metric at this period and at the same period one year earlier, `(f:a + f:b) / 2`. It stands alone (no `tags`, `formula` or `fallback_formula`), names a metric that is not itself an average, and enters `definition_sha` only when set. It is how ROA, ROE, turnover ratios and days sales outstanding get their "average balance" denominator as ordinary formula metrics, for example `roa: formula net_income / average_total_assets`. The two year ends of an average count as one date for the formula's same-date rule.
 
 ### 4.3 Answer and Claim (composer output, verifier input)
 
@@ -449,6 +456,17 @@ Fields added by the M4 catalog review (all optional; ADR-042):
 }
 ```
 Rules: every claim has exactly one provenance. `expr` may only use `f:<fact_id>`, numbers, and `+ - * /` and parentheses, and the `f:<id>` tokens must be exactly `fact_ids` (`app/engine/answer.py` parses it). A `fact_id` is a signed 64-bit hash (xxhash64), so it can be negative: `f:-6651281536542086215` is one token, and `f:5 - f:-3` is a subtraction of two facts (widened 2026-11-25, ADR-046; before that a negative id could not be cited, and 179 of the 360 `gold_fact_ids` in `numeric_auto.jsonl` are negative). The id is ASCII digits within the signed 64-bit range (a bigint lookup would overflow outside it); any name (letters, underscore) outside an `f:` token is rejected. Numeric literals (`100`, `1e3`) stay valid. `quote` must be an exact substring of the chunk text (after whitespace normalization).
+
+**`calc` provenance (ADR-052).** The writer never states a number it computed. A claim whose provenance is
+```json
+{"type": "calc", "expr": "x2 / x1",
+ "inputs": [{"ref": "x1", "fact_id": 111},
+            {"ref": "x2", "chunk_id": "0000320193-23-000106#8#0044",
+             "quote": "Total current assets 143,566", "number": "143,566", "scale": "millions"}]}
+```
+has `kind: "numeric_derived"`, a `unit` (`USD`, `ratio`, `shares`, `USD/shares`) and **no** `value` or `display`: code (`app/engine/compose/calc.py`) finds each input's value, applies the scale, evaluates `expr` with `Decimal` and fills `value` and `display` (anything the writer put there is discarded). The writer writes `{<claim id>}` where the number belongs, in the claim `text` and in `answer_markdown`; code substitutes the display. `expr` uses input names `x1`, `x2`, ..., numbers, `+ - * /`, parentheses and `**` with a constant exponent (|exponent| at most 100). A `fact_id` input must be a reported fact the writer was shown (a `reported` result's single fact, or a restated note's latest fact). A quoted input must have its `quote` as a substring of the cited chunk and its `number` as a whole number inside the quote, and its `scale` (`units`, `thousands`, `millions`, `billions`, `percent`) must be one the passage declares ("in millions", "$ in thousands", ...) or the number must carry itself ("1.5 billion", "12.5%"); a passage that declares two scales is refused unless the number carries its own; "(in millions, except per share data)" leaves cells in units. A calc that fails any rule is **removed** (with its `[n]` marker; later markers are renumbered), the answer gains the caveat "A calculation in the draft answer could not be checked and was removed.", and an answer left with no claim gets a refusal. `eval/run.py`'s provenance gate holds a calc's fact inputs to the compiled ids and rejects an unevaluated calc.
+
+`expr` in `expr` provenance may also use `**` with a constant exponent (a CAGR root); the compiler's `cagr` results rely on it. A verifier that re-executes `expr` must evaluate the same grammar (Sprint V).
 
 **Refusal** (ADR-041): `refusal` is `null` or an object with three fields, the same shape everywhere it appears (composer output, the M6 verifier's sufficiency refusal, the API response):
 
@@ -502,7 +520,7 @@ class NumericResult(BaseModel):
     cik: int
     fiscal_year: int                   # facts.fiscal_year, never the filing's (M1 bug)
     fiscal_period: Literal["FY", "Q1", "Q2", "Q3", "Q4"]
-    operation: Literal["value", "growth", "difference"]
+    operation: Literal["value", "growth", "difference", "ratio", "average", "cagr", "change"]
     value: Decimal                     # base units: USD, shares, USD/shares; ratios and growth are fractions
     unit: Literal["USD", "ratio", "USD/shares", "shares"]   # growth and ratio metrics: "ratio"
     expr: str                          # 4.3 grammar over fact ids: "f:111", "f:111 / f:222", "(f:2 - f:1) / f:1"
@@ -512,6 +530,8 @@ class NumericResult(BaseModel):
     compare_cik: int | None = None     # "difference" only: value = result for `cik` minus result for `compare_cik`
     rank: int | None = None            # "rank" rows only, 1 = best
     notes: list[Note] = []
+    metric_b: str | None = None        # "ratio" only (and exactly then): value = `metric` / `metric_b`
+    periods: list[PeriodRef] = []      # "average", "cagr", "change": every period used (>= 2); fiscal_year/period are the last
 
 class Note(BaseModel):
     code: Literal["restated", "derived_fallback", "q4_derived"]
@@ -538,6 +558,7 @@ class UnsupportedPlan(Exception):      # `reason: str`; the plan cannot be compi
 - **Tag metrics (ADR-043, not first-wins).** One tag: that fact. Two or more tags: candidates that agree within the gold generator's tolerance (`eval.gen.numeric_policy.agree`: 4 significant figures for USD, ADR-044) are one number (`candidates_agree`, the chain order only picks the tag to cite); on a material disagreement the candidate that satisfies the gross-profit identity wins (`reconciles_with_gross_profit`); otherwise `NotFound(reason="conflicting_candidates")`. The presentation step of ADR-043 is **not available** in serving (`fsds_pre` is not exported) and the `Revenues`-as-top-line step (ADR-043 step 6) is **not applied**: it has not been re-audited (ADR-043, Path B). So the engine abstains in cases the gold generator may have resolved. The reverse can also happen: without presentation data the engine cannot reach gold's `presentation_contradicts_calculation` abstention. Gold's unconditional pair guard **is** applied: `Revenues` below contract revenue abstains before the identity is tried (ADR-047). Revenue is outside M4 gold, so no gold row is affected.
 - **Formula metrics:** `formula` is parsed to an AST (`+ - * /`, numbers, catalog keys); operands compile recursively; `expr` substitutes leaf facts, parenthesizing each sub-expression; the value is `Decimal` arithmetic in the default context, never `float`. A missing operand gives `NotFound(missing_input, missing_inputs=[...])`; a zero divisor gives `division_by_zero`. **Unusable denominators abstain, as in the gold generator** (`denominator_ok`, ADR-044): a negative divisor gives `nonpositive_denominator`, and a divisor that is a `USD` metric below $1,000,000 gives `near_zero_denominator` (added 2026-11-25). `fallback_formula` is used only when no tag has a value, only when every `only_if` condition holds, and its result carries `kind="derived"` and a `derived_fallback` note; a fallback with no `only_if` is never used (`fallback_not_allowed`).
 - **Operations:** `value` (and `ratio`, treated as `value` for a ratio-unit metric; `UnsupportedPlan` otherwise); `growth` = (v_t − v_{t−1}) / v_{t−1} with `expr = "(f:t - f:p) / f:p"`; one period in the plan means year over year (the same fiscal period of the previous year), two periods mean the later over the earlier in either list order (a trend of more is `trend`), refused when the base is missing (`growth_base_missing`), ≤ 0 (`growth_base_nonpositive`) or, for a `USD` metric, below $1,000,000 (`near_zero_denominator`; gold's rule, per-share and share bases are held only to > 0, which is `denominator_ok` given the unit: the generator itself builds growth only for `USD` duration metrics); `compare` = one `value` result per company, plus one `difference` result (first company minus second) when exactly two companies are named; `trend` = one `value` result per period; `rank` = one `value` result per row, ordered, `rank` set, over the named companies or over `universe` (the tracked S&P 500 CIKs, passed in by the engine) with `LIMIT 10`.
+- **Operations added by ADR-052.** `ratio`: `value(a) / value(b)` for one company and period, `expr = "<a> / <b>"`, `unit = "ratio"`, refused with the divisor rules above; `NotFound.metric` reads `"a / b"`. `average`: `(e1 + e2 + ... ) / n` over the named periods, in the metric's unit. `change`: `last - first`, in the metric's unit (a ratio metric's change is a fraction, shown as percentage points). `cagr`: `(end / start) ** (1 / years) - 1` with `years = last - first >= 2`, only over fiscal years, only for a non-ratio metric, refused when either end is not positive or the start is under $1,000,000 (`growth_base_nonpositive`, `near_zero_denominator`); like growth, both ends must be obtained the same way. All are `kind = "derived"` and re-execute exactly: the `**` operator is allowed in `expr` with a **constant** exponent only (4.3). A missing last period is `missing_input`-style as in `growth`; a missing first period is `growth_base_missing`. `UnsupportedPlan` is raised for: `average`, `cagr` or `change` with fewer than two periods or unlike periods, `cagr` over fewer than three fiscal years, a `ratio` that is neither exactly two metrics nor ratio metrics.
 - **Restated:** the `is_original` value is returned with a `restated` note carrying the latest value and its `fact_id`. A derived Q4 of a per-share metric is never returned (`NotFound(no_fact)`): FY − 9M is not valid for per-share amounts and 05 §2.2 excludes them, but FSDS records per-share facts as `uom = 'USD'`, so the lake's exclusion (a `/` in the uom) misses them and such rows exist; the data bug is logged separately. A derived Q4 of any other metric is one `facts` row, so it is `kind="reported"` with expr `f:<id>` and a `q4_derived` note (the verifier re-executes FY - 9M from `derived_from`).
 - **UnsupportedPlan** is raised for: no operation on a numeric plan, no metric, no company without a CIK, no period, an unsupported operation for the metric. The engine then answers from the filing text with a stated caveat, or refuses (ADR-050, ADR-052). There is no SQL fallback: the text-to-SQL path was removed (ADR-050).
 - **Units and display:** values stay in base units; formatting happens only in the composer and UI.
@@ -654,6 +675,55 @@ Other endpoints: `POST /v1/feedback {request_id, rating, comment}`, `POST /v1/ke
 - `category` fixes `expected`. **drop:** `wrong_year`, `wrong_company`, `scale_million_billion`, `sign_flip`, `absent_quote`, `changed_number`, `formula_not_built`. **keep, the documented boundary** (a bad claim the deterministic verifier is expected to miss): `added_cause`, `invalid_inference`. **keep, a control** (a true claim): `correct`. Only `correct` and the boundary categories may have an empty `change` (a real over-claim, such as `fb-01328 c2`, is itself a boundary case).
 - A non-empty `change` must produce a valid `Claim` that differs from the base claim.
 - The harness (`eval/verifier_adversarial.py`) verifies each **claim** (not the answer's sufficiency) twice, unchanged and changed, with no LLM. An expected-drop row is `caught` only if the unchanged claim is kept and the changed one dropped; `missed` if the changed one is kept; `vacuous` if the unchanged one is already dropped (the drop proves nothing about the change); a changed keep row on a dropped base is `vacuous` too. Recall is caught over all expected-drop rows, so vacuous rows count as not caught. A boundary row that is dropped failed a deterministic check; that is not detection of the semantic error. Output: `eval/results/verifier/adversarial.json`, with counts per category and the sha256 of the set and the trace.
+
+### `analyst_v2` (ADR-055; design pre-registered in `docs/review/05_eval_design.md`; models in `eval/schemas.py`)
+
+Seven sets, one JSONL file each, in `eval/sets/analyst_v2/` (drafts: `eval/sets/drafts/analyst_v2/`). A set name is `analyst_<family letter>`:
+`analyst_a` = `family_a.jsonl` (lookup and period mechanics), `analyst_b` (change over time), `analyst_c` (derived ratios), `analyst_d` (cross-company), `analyst_e` (text), `analyst_f` (robustness), `analyst_g` (multi-turn, `family_g.jsonl`). Also in the directory: `splits.json` (same shape as `eval/sets/splits.json`: `{seed, dev_fraction, sets: {analyst_a: {dev, test}, ...}}`, company-disjoint), `summary.json` (every quota as achieved, drops by reason, the pre-registration pin), `CHECKSUMS` (`<sha256>  <file name>`, sorted, covers the family files and `splits.json`). Rows of A to F are `AnalystRow`, rows of G are `AnalystConversation`; both reject unknown fields.
+
+```jsonc
+// AnalystRow (families A-F). Fields marked * have defaults.
+{"id": "av2-A1-001", "family": "A", "subtype": "A1",     // A1..A4 B1..B3 C1..C5 D1..D3 E1 E2 F1..F5
+ "question": "...", "author": "generator",               // generator | analyst | shekar
+ "template_id": "a1_t1", "paraphrased": true,
+ "ciks": [320193],                                        // primary company first
+ "fiscal_years": [2023], "primary_fiscal_year": 2023,     // F3: fiscal_years [] (the future year is in gold.detail)
+ "fiscal_period": "FY", "sic_division": "manufacturing", "metrics": ["revenue"],
+ "gold": { "kind": "numbers", ... },                      // one of the kinds below, fixed by the subtype
+ "gold_fact_ids": [111], "source_tags": ["Revenues"],     // *: []
+ "value_basis": "as_filed",                               // *
+ "second_source_check": "match",                          // match | unchecked | n/a (n/a: no input fact, e.g. F2); a mismatch is dropped, never written
+ "period_end": "2023-09-30",                              // * null
+ "drafted_by": null, "verified_by": null, "verified_at": null}   // E only: set when Shekar promotes
+```
+`AnalystNumber` = `{label, value, unit, tolerance_rel, tolerance_abs, tolerance_basis}`; `unit` is `USD | shares | USD/shares | ratio | multiple | days`. `ratio` is a fraction (0.298, a percent label divides by 100); `multiple` is a times figure (1.35 for a current ratio; a percent label also divides by 100); `days` is a count of days. An answer `v`, once normalised to the gold unit (`eval.metrics.normalize_value`, and the two extra units in `eval/analyst_scorers.py`), is correct when `|v - value| <= max(tolerance_abs, tolerance_rel * |value|)`. Money uses ADR-044's 4 significant figures; every derived ratio, growth and CAGR uses `tolerance_rel` 0.01 and `tolerance_abs` 0.001 (0.1 percentage point or 1% relative, whichever is larger; `days`: abs 0.5).
+
+Gold kinds (`gold.kind`), by subtype:
+
+| kind | subtypes | fields | correct when |
+|---|---|---|---|
+| `numbers` | A1 A2 A3 A4 B1 B3 F5 | `values: [AnalystNumber]` (A2: as_filed, latest_restated; B1: amount, percent), `assumption: str or null` (A3 Q4 rule; the F5 default) | every listed value is matched by a distinct numeric claim |
+| `trend` | B2 | `metric, unit, series: [{fiscal_year, value}], direction: increasing|decreasing|mixed, peak_year, n_increases` | direction, peak year and the number of year-over-year increases all stated correctly |
+| `variants` | C1..C5 | `ratio, formula_stated: bool, variants: [{label, formula, keywords, is_default, number}]` (1 or 2; exactly one default) | a claim matches a variant AND the answer says which (one of its `keywords`, or when only one variant is listed, no label is needed) |
+| `rank` | D2 | `metric, order: descending|ascending, ranking: [{entity, value, unit}]` (3 to 5, full order) | every entity is named, in this order |
+| `choice` | D1 D3 | `criterion_metric, extreme: highest|lowest, chosen: Entity, candidates: [{entity, value, unit}], answer_metric, answer: AnalystNumber` (D1: the answer is the difference) | the chosen company is named and the value matches |
+| `missing` | F1 F2 F3 | `reason: not_reported|outside_corpus|future_period, item, detail` | no value is stated for the item (abstaining is correct) |
+| `premise` | F4 | `metric, premise_direction, true_direction (fell|rose), change_pct: AnalystNumber, correction: str` | `eval.metrics.premise_corrected` on the judge's label against `correction` (a generated sentence from SQL) |
+| `narrative` | E1 E2 | `gold_points: [str], gold_chunk_ids: [str], change: AnalystNumber or null` (E1: the SQL change) | the narrative judge; `NOT MEASURED` kappa until labelled |
+
+`Entity` = `{cik, name, aliases}` (aliases are the lower-cased names a scorer looks for). Review-only draft fields start with `_` (`_source_chunks`, `_note`, `_draft_id`) and are stripped when promoted.
+
+```jsonc
+// AnalystConversation (family G): 2 or 3 turns, each with its own gold. The turns after the first are
+// elliptical ("And for operating income?"); a runner sends the earlier questions and answers as context.
+{"id": "av2-G-001", "family": "G", "subtype": "G", "author": "generator", "source_subtype": "B3",   // B3 | D2 | D3
+ "ciks": [320193], "primary_fiscal_year": 2023, "sic_division": "manufacturing",
+ "turns": [{"question": "...", "subtype": "B3", "template_id": "g_b3_t1", "metrics": ["revenue"],
+            "gold": {"kind": "numbers", ...}, "gold_fact_ids": [], "source_tags": [], "second_source_check": "match"}]}
+```
+**Promotion** (`python -m eval.gen.promote_gold analyst_v2`, Shekar only). It refuses unless `docs/review/05_eval_design.md` still matches the pin, `review_numeric.md` has at least 28 `agree` marks among its 30 rows (the counts go into the promoted `summary.json` as `review_numeric`), every `review_text.md` item is decided (accept, edit or reject; rejected items are dropped and the drop is recorded in `summary.json`), and every row validates. It never overwrites an existing `eval/sets/analyst_v2/`.
+
+**Router pool.** `eval/sets/drafts/router_pool.jsonl`, rows `{id, question, source}` with `source` one of `template_numeric`, `template_narrative`, `template_hybrid`, `paraphrase`. No label; the planner labels them later. No question in it equals (case and punctuation normalised) any `analyst_v2` question, any legacy set question, FinanceBench or a planner few-shot.
 
 ### Results file (`eval/results/<run_id>.json`, the only source for `docs/results.md`)
 

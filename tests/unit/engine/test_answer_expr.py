@@ -15,8 +15,9 @@ from pydantic import ValidationError
 
 from app.engine.answer import Answer, ExprProvenance
 
-# 2026-12-05: Answer gained `caveats` on purpose (ADR-051); every Answer cassette key moved with it.
-PINNED_ANSWER_SCHEMA_SHA256 = "d8a1986b6b09bd6cf2276ef71598044dad7fcb5570921c36dc00dcf577cf8baa"
+# 2026-12-05: Answer gained `caveats` (ADR-051) and the `calc` provenance (ADR-052) on purpose;
+# every Answer cassette key moved with them.
+PINNED_ANSWER_SCHEMA_SHA256 = "adb9799486faf055fd971e834a0b52dd05556522e0c0832dd68c7672d06246f2"
 NEG = -6651281536542086215
 POS = 5106506160777097432
 

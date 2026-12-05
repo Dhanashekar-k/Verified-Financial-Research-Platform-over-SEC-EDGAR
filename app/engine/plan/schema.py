@@ -64,10 +64,20 @@ class QueryPlan(BaseModel):
     periods: list[PeriodRef] = []  # only fiscal periods the user names explicitly
     period_text: str | None = None  # relative wording; periods.py resolves it, never the LLM
     metrics: list[MetricName] = []
-    operation: Literal["value", "growth", "ratio", "compare", "rank", "trend"] | None = None
+    # ratio: metrics[0] / metrics[1] (any two catalog metrics; one ratio metric is still a value).
+    # average: the mean over the named periods. cagr: compound annual growth between the first and
+    # last named fiscal years. change: the last period's value minus the first's (an amount, or
+    # percentage points for a ratio metric). ADR-052.
+    operation: (
+        Literal["value", "growth", "ratio", "compare", "rank", "trend", "average", "cagr", "change"]
+        | None
+    ) = None
     narrative_topics: list[str] = []  # "supply chain risk", "drivers of gross margin decline"
     section_hints: list[Literal["1", "1A", "1C", "7", "7A", "8", "PART1-2", "PART2-1A"]] = []
     needs_clarification: str | None = None
+    # Readings the planner chose where the wording left a choice that has a convention (which
+    # measure, which debt). Code states them in the answer's caveats (ADR-052).
+    assumptions: list[str] = []
 
 
 # --- 4.5 the compiler's results ----------------------------------------------------------------
@@ -103,7 +113,7 @@ class NumericResult(BaseModel):
     cik: int
     fiscal_year: int  # facts.fiscal_year, never the filing's
     fiscal_period: FiscalPeriodName
-    operation: Literal["value", "growth", "difference"]
+    operation: Literal["value", "growth", "difference", "ratio", "average", "cagr", "change"]
     value: Decimal  # base units; ratios and growth are fractions
     unit: Unit
     expr: str  # 05 4.3 grammar over fact ids
@@ -115,6 +125,10 @@ class NumericResult(BaseModel):
     compare_cik: int | None = None  # "difference" only: value(cik) - value(compare_cik)
     rank: int | None = None  # rank rows only, 1 = best
     notes: list[Note] = []
+    # ratio only: ``metric`` / ``metric_b``. average, cagr and change: every period used, in order
+    # (``fiscal_year`` / ``fiscal_period`` are the last one).
+    metric_b: str | None = None
+    periods: list[PeriodRef] = []
 
     @model_validator(mode="after")
     def _consistent(self) -> NumericResult:
@@ -128,8 +142,12 @@ class NumericResult(BaseModel):
             raise ValueError("only a 'value' result can be 'reported'")
         if (self.operation == "difference") != (self.compare_cik is not None):
             raise ValueError("compare_cik is set exactly for 'difference' results")
-        if self.operation == "growth" and self.unit != "ratio":
-            raise ValueError("a growth result is a ratio")
+        if self.operation in ("growth", "cagr", "ratio") and self.unit != "ratio":
+            raise ValueError(f"a {self.operation} result is a ratio")
+        if (self.operation == "ratio") != (self.metric_b is not None):
+            raise ValueError("metric_b is set exactly for 'ratio' results")
+        if self.operation in ("average", "cagr", "change") and len(self.periods) < 2:
+            raise ValueError(f"a {self.operation} result names at least two periods")
         if self.rank is not None and self.rank < 1:
             raise ValueError("rank starts at 1")
         return self

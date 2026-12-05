@@ -462,7 +462,7 @@ def test_stale_splits_file_fails(tmp_path: Path) -> None:
         ("()", []),
         ("f:1 / f:2", [9]),
         ("abs(f:1)", [1]),
-        ("f:1 ** 2", [1]),
+        ("f:1 ** f:2", [1, 2]),  # a power needs a constant exponent (ADR-052)
     ],
 )
 def test_expr_provenance_rejects_bad_expressions(expr: str, ids: list[int]) -> None:

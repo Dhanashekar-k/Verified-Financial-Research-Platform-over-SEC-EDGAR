@@ -30,6 +30,7 @@ from typing import Any
 
 from app.engine.answer import Answer, Refusal
 from app.engine.baseline import DEFAULT_MODEL_DIR, MODEL_DIR_ENV
+from app.engine.compose.calc import provided_fact_values, resolve_calcs
 from app.engine.compose.composer import citable_fact_ids, compose
 from app.engine.compose.grounding import Violation, check_grounding, check_markdown
 from app.engine.entities.resolve_company import CompanyIndex, load_aliases
@@ -97,7 +98,10 @@ class Diagnostics:
     results: list[NumericResult] = field(default_factory=list)
     not_found: list[NotFound] = field(default_factory=list)
     unsupported: str | None = None
-    text_only_fallback: bool = False  # no catalog metric: answered from filing text (ADR-048)
+    text_only_fallback: bool = False  # no catalog metric, or the SQL path is off: filing text
+    compiler_fallback: bool = False  # the compiler gave no number: answered from filing text
+    calc_problems: list[str] = field(default_factory=list)  # calc claims that were removed
+    caveats: list[str] = field(default_factory=list)  # what code added to the answer's caveats
     retrieval: RetrievalResult | None = None
     violations: list[Violation] = field(default_factory=list)
     verification: VerificationReport | None = None  # set only when the verifier ran
@@ -113,6 +117,19 @@ def default_model_dir() -> Path:
 def load_tracked_ciks(path: Path = TRACKED_CIKS_PATH) -> list[int]:
     with path.open(newline="") as fh:
         return sorted({int(r["cik"]) for r in csv.DictReader(fh)})
+
+
+TEXT_FALLBACK_CAVEAT = "Read from the filing text, not from XBRL financial data."
+
+
+def add_caveats(answer: Answer, caveats: Sequence[str]) -> Answer:
+    """The caveats code adds (an assumed period, an assumption, the text fallback) beside the
+    writer's own, without repeats. An answer with no claim keeps none: it is a refusal."""
+    if not answer.claims or not caveats:
+        return answer
+    seen = {c.strip().lower() for c in answer.caveats}
+    fresh = [c for c in dict.fromkeys(caveats) if c.strip().lower() not in seen]
+    return answer.model_copy(update={"caveats": [*answer.caveats, *fresh]}) if fresh else answer
 
 
 def refusal_answer(reason: str, found: Sequence[str] = (), missing: Sequence[str] = ()) -> Answer:
@@ -136,6 +153,7 @@ class PeriodDecision:
     plan: QueryPlan
     note: str | None = None
     clarification: str | None = None
+    caveat: str | None = None  # the period note as a plain sentence for the answer's caveats
 
 
 def years_named(text: str) -> set[int]:
@@ -188,7 +206,13 @@ class EngineSystem:
         tracked_ciks: Collection[int] | None = None,
         model_dir: Path | None = None,
         verifier: Verifier = DEFAULT_VERIFIER,
+        use_sql: bool = True,
+        use_calc: bool = True,
     ) -> None:
+        # The ablation arms of ADR-053: ``use_sql`` False sends numeric plans to the text path
+        # (the calculator still works); ``use_calc`` False removes calc claims.
+        self.use_sql = use_sql
+        self.use_calc = use_calc
         self._index = index
         self._embedder = embedder
         self._reranker = reranker
@@ -288,11 +312,11 @@ class EngineSystem:
             )
 
         asks_numbers = plan.intent in ("numeric", "hybrid")
-        # No catalog key means what was asked: nothing to compile, so quote the filings instead.
-        # A mapped metric the compiler abstains on does NOT come here: text must not route
-        # around an abstention.
-        diag.text_only_fallback = asks_numbers and not plan.metrics
-        want_numbers = asks_numbers and bool(plan.metrics)
+        # No catalog key (or no SQL path in an ablation): nothing to compile, so read the filings.
+        # A mapped metric the compiler abstains on falls back to the text below, labelled in the
+        # answer's caveats (ADR-052, which amends ADR-048): never silently.
+        want_numbers = asks_numbers and bool(plan.metrics) and self.use_sql
+        diag.text_only_fallback = asks_numbers and not want_numbers
         want_text = plan.intent in ("narrative", "hybrid") or diag.text_only_fallback
 
         decision = self._resolve_periods(question, plan, cfg.dsn, want_numbers=want_numbers)
@@ -300,6 +324,7 @@ class EngineSystem:
             return refusal_answer(decision.clarification, missing=["a fiscal period to answer for"])
         plan, diag.assumed_period = decision.plan, decision.note
         diag.plan = plan
+        diag.caveats = [*plan.assumptions, *([decision.caveat] if decision.caveat else [])]
 
         async def numbers() -> CompileOutcome | None:
             if not want_numbers:
@@ -319,8 +344,8 @@ class EngineSystem:
             finally:
                 diag.timings_ms["compile"] = (time.perf_counter() - t) * 1000
 
-        async def passages() -> RetrievalResult | None:
-            if not want_text:
+        async def passages(force: bool = False) -> RetrievalResult | None:
+            if not want_text and not force:
                 return None
             with stage("retrieve"):
                 return await asyncio.to_thread(
@@ -334,6 +359,11 @@ class EngineSystem:
                 )
 
         outcome, retrieved = await asyncio.gather(numbers(), passages())
+        if outcome is not None and not outcome.results and retrieved is None:
+            # The compiler abstained (unsupported plan, or every number not found): read the
+            # filing text with the calculator instead, and say so (ADR-052).
+            retrieved = await passages(force=True)
+            diag.compiler_fallback = True
         diag.timings_ms["retrieve"] = sum(
             (retrieved.timings_ms.values() if retrieved else ()), start=0.0
         )
@@ -345,6 +375,7 @@ class EngineSystem:
         record_retrieval([c.chunk_id for c in chunks])
 
         if not diag.results and not chunks:
+            diag.compiler_fallback = False
             missing = describe_missing(diag.not_found, names)
             if diag.unsupported:
                 missing.append(f"a supported way to compute this ({diag.unsupported})")
@@ -367,13 +398,20 @@ class EngineSystem:
                 cfg.llm,
                 assumed_period=diag.assumed_period,
                 unsupported=diag.unsupported,
-                text_only=diag.text_only_fallback,
+                text_only=bool(chunks) and not diag.results and asks_numbers,
                 role=cfg.composer,
+                calc=self.use_calc,
             )
             record_usage(span, usage)
             diag.timings_ms["compose"] = (time.perf_counter() - t0) * 1000
         diag.composed = True
         by_id = {c.chunk_id: c.text for c in chunks}
+        answer, diag.calc_problems = resolve_calcs(
+            answer, provided_fact_values(diag.results), by_id, enabled=self.use_calc
+        )
+        if asks_numbers and not diag.results and chunks:
+            diag.caveats.append(TEXT_FALLBACK_CAVEAT)
+        answer = add_caveats(answer, diag.caveats)
         years = {p.fiscal_year for p in plan.periods}
         diag.violations = check_grounding(answer, diag.results, by_id, years) + check_markdown(
             answer, diag.results, by_id, years
@@ -471,9 +509,13 @@ class EngineSystem:
                     "Please name the quarter (for example Q3 2022)."
                 )
             return PeriodDecision(plan, clarification=ask)
-        found = [r.periods[0] for r in resolutions]
-        # The earliest of them: the latest period every named company has filed.
-        chosen = min(found, key=lambda p: (p.fiscal_year, _PERIOD_ORDER[p.fiscal_period]))
+        spans = [r.periods for r in resolutions]
+        # The earliest of them: the latest period every named company has filed. A window
+        # ("historically", "last 5 years") is a list of periods ending there.
+        span = min(spans, key=lambda ps: (ps[-1].fiscal_year, _PERIOD_ORDER[ps[-1].fiscal_period]))
+        chosen = span[-1]
+        found = [ps[-1] for ps in spans]
+        shown = ", ".join(period_label(p) for p in span)
         if plan.periods:
             # Beside named periods, wording is accepted only when it restates one of them
             # ("fiscal 2023"). "FY2023 and the year before" must not collapse into one year.
@@ -495,21 +537,30 @@ class EngineSystem:
             else ""
         )
         if wording:
+            caveat = f"'{wording}' was read as {shown}."
             note = (
-                f"'{wording}' was read as {period_label(chosen)}, from the latest filings on "
+                f"'{wording}' was read as {shown}, from the latest filings on "
                 f"record.{differ} Say which fiscal period the figures are for."
             )
         elif any(c.cik is not None for c in plan.companies):
+            caveat = (
+                "No period was named; the latest fiscal year filed by every company asked about "
+                f"({period_label(chosen)}) was used."
+            )
             note = (
                 "The question named no period; the latest fiscal year filed by every company "
                 f"asked about ({period_label(chosen)}) is used. Say so in the answer."
             )
         else:
+            caveat = (
+                "No period was named; the latest fiscal year most companies have filed "
+                f"({period_label(chosen)}) was used."
+            )
             note = (
                 "The question named no period; the latest fiscal year most companies have filed "
                 f"({period_label(chosen)}) is used. Say so in the answer."
             )
-        return PeriodDecision(plan.model_copy(update={"periods": [chosen]}), note)
+        return PeriodDecision(plan.model_copy(update={"periods": list(span)}), note, caveat=caveat)
 
     def _anchors(self, plan: QueryPlan, dsn: str | None) -> list[LatestFiled]:
         """One ``LatestFiled`` per named company; with none named (a rank over the tracked set),

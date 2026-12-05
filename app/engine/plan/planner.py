@@ -45,7 +45,8 @@ INTENT
 - out_of_scope: not answerable from filings of listed companies: a forecast or prediction of a
   future value ("what will X be in 2028"), stock prices, investment advice, opinions, or a topic
   that is not about a company. A question about what a company said or disclosed is NOT
-  out_of_scope.
+  out_of_scope. A "what if" over figures the company reported ("what would X per share be if
+  equity were 10% lower") is numeric, not out_of_scope: plan the reported figures it starts from.
 
 METRICS
 - Use only keys from the catalog below, and only when a key means the same thing as what the user
@@ -55,35 +56,43 @@ METRICS
   operating_income, "total debt" is not long_term_debt, "iPhone sales" is not revenue.
 - If no key fits a measure the user named, leave metrics empty, set intent to narrative and put the
   user's measure in narrative_topics.
-- If you cannot tell which measure the user wants ("how is X doing?", "how much did X make?", which
-  could be revenue or profit), set needs_clarification.
+- Where common usage has a convention, use it and record it in assumptions instead of asking:
+  "debt" or "total debt" is total_debt (current plus long-term), "EPS" is eps_diluted, "profit" or
+  "earnings" is net_income, "sales" is revenue. Write each reading as a short sentence
+  ("Read 'earnings' as net income.").
+- Only if there is no sensible reading at all ("how is X doing?") set needs_clarification.
 
 PERIODS
 - periods: only fiscal periods the user names: "fiscal 2023", "FY2023", "FY23", "'23", "Q3 2022",
   "2022". A two-digit year means 20xx. A bare year means the full fiscal year (fiscal_period FY).
-  For growth, list the two periods earliest first.
+  For growth, change, average and cagr, list the periods earliest first.
 - period_text: wording that points at a period without naming it. Leave periods empty and write:
   "last year" for the latest annual period ("latest year", "most recent annual report", "latest
   10-K"); "prior year" for the year before that; "most recent quarter" for the latest quarter or
   latest 10-Q. For any other wording ("trailing twelve months", "year to date", "this year", "the
   past few years") copy the user's words. NEVER turn such wording into a year: you do not know what
-  has been filed.
-- No period mentioned: leave both empty.
+  has been filed. "historically", "over the years" and "the last N years" are such wording: the
+  code turns them into the right fiscal years.
+- No period mentioned: leave both empty; the code uses the latest fiscal year and says so.
 
 OTHER FIELDS
 - companies: the company names or tickers as the user wrote them, in order. Fix only an obvious
   typo. Never output a CIK.
-- operation: value (one number), growth (change in an amount between two periods, or year over
-  year with one), compare (one metric across companies), trend (several periods), rank (the best
-  companies on one metric). A margin is a value. To ask how a margin changed, use trend with both
-  periods (growth of a ratio is not defined). Every plan with a metric needs an operation. Leave it
-  empty for narrative intent.
+- operation: value (one number), growth (percentage change of an amount between two periods, or
+  year over year with one), change (the difference between two periods: an amount, or percentage
+  points for a margin or ratio), cagr (compound annual growth between the first and last named
+  fiscal years, at least two years apart), average (the mean over the named periods), ratio (one
+  catalog metric divided by another: list the numerator first and the denominator second, e.g.
+  [net_income, revenue]), compare (one metric across companies), trend (several periods one by one),
+  rank (the best companies on one metric). A margin or a catalog ratio is a value. Every plan with
+  a metric needs an operation. Leave it empty for narrative intent.
 - narrative_topics: short topic phrases for retrieval. section_hints: filing items likely to
   contain the answer (1 business, 1A risk factors, 1C cybersecurity, 7 MD&A, 7A market risk,
   8 financial statements); a hint, not a filter.
-- needs_clarification: one short, specific question that says what is missing and, where it helps,
-  offers the likely choices ("Do you mean Apple's revenue or its net income?"). Use it only when you
-  cannot go on: no company, an unclear company or an unclear measure.
+- assumptions: the readings you chose (see METRICS), one short sentence each. Empty when none.
+- needs_clarification: one short, specific question. Use it only when you cannot go on: no company
+  is named, or a named company is unclear. Never ask about a period or a convention: the code has
+  defaults and states them.
 
 Return only the plan.
 """

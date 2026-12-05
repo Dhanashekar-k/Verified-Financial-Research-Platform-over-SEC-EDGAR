@@ -182,7 +182,7 @@ def test_an_unsupported_numeric_part_reaches_the_composer_as_not_found() -> None
 def test_the_prompt_forbids_arithmetic_and_demands_provenance() -> None:
     flat = " ".join(COMPOSER_SYSTEM.split())
     for needle in (
-        "DO NOT DO ARITHMETIC",
+        "NEVER DO ARITHMETIC",
         "exactly one provenance",
         "contiguous substring",
         "`refusal`",

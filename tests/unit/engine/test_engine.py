@@ -21,6 +21,7 @@ from app.engine.answer import Answer, ChunkProvenance, Claim, ExprProvenance
 from app.engine.compose.composer import COMPOSER_SYSTEM
 from app.engine.engine import (
     OUT_OF_SCOPE_REASON,
+    TEXT_FALLBACK_CAVEAT,
     EngineSystem,
     describe_missing,
     load_tracked_ciks,
@@ -319,13 +320,15 @@ def test_an_unresolved_company_asks_instead_of_answering() -> None:
 
 
 def test_not_found_everywhere_refuses_and_lists_what_is_missing() -> None:
+    """The compiler found nothing and the text search finds nothing either: refuse, no composer."""
     nf = NotFound(
         metric="net_income", cik=APPLE, fiscal_year=2024, fiscal_period="FY", reason="no_fact"
     )
     llm = ScriptedLLM(numeric_plan(periods=[PeriodRef(fiscal_year=2024)]))
-    ans = engine(Spy(CompileOutcome(not_found=[nf]))).answer("q", cfg(llm))
+    spy = Spy(CompileOutcome(not_found=[nf]), retrieved())
+    ans = engine(spy).answer("q", cfg(llm))
     assert ans.refusal is not None and ans.claims == []
-    assert ans.refusal.missing == ["net_income for Apple Inc., FY2024 (no_fact)"]
+    assert ans.refusal.missing[0] == "net_income for Apple Inc., FY2024 (no_fact)"
     assert [c["role"] for c in llm.calls] == ["planner"], "nothing to compose: no composer spend"
 
 
@@ -657,8 +660,8 @@ def test_a_measure_with_no_catalog_metric_falls_through_to_the_text() -> None:
     assert diag.text_only_fallback and diag.violations == []
 
 
-def test_an_abstained_metric_never_falls_back_to_the_text() -> None:
-    """Text must not route around a compiler abstention (ADR-048)."""
+def test_an_abstained_metric_falls_back_to_the_text_and_says_so() -> None:
+    """ADR-052 amends ADR-048: text may answer where the compiler abstained, never silently."""
     nf = NotFound(
         metric="revenue",
         cik=APPLE,
@@ -667,12 +670,16 @@ def test_an_abstained_metric_never_falls_back_to_the_text() -> None:
         reason="conflicting_candidates",
     )
     plan = numeric_plan(metrics=["revenue"], periods=[PeriodRef(fiscal_year=2024)])
-    llm = ScriptedLLM(plan)
-    spy = Spy(CompileOutcome(not_found=[nf]), retrieved(chunk()))
+    c = chunk()
+    llm = ScriptedLLM(plan, text_answer(c))
+    spy = Spy(CompileOutcome(not_found=[nf]), retrieved(c))
     eng = engine(spy)
     ans = eng.answer("q", cfg(llm))
-    assert ans.refusal is not None and not spy.retrieve_calls
-    assert not eng.diagnostics["q"].text_only_fallback
+    assert ans.refusal is None and ans.claims and spy.retrieve_calls
+    assert TEXT_FALLBACK_CAVEAT in ans.caveats
+    content = llm.calls[1]["messages"][0]["content"]
+    assert "TEXT ONLY" in content and "NOT FOUND" in content, "the writer is told why"
+    assert eng.diagnostics["q"].compiler_fallback
 
 
 def test_an_ordinary_narrative_question_is_not_marked_text_only() -> None:
@@ -869,3 +876,118 @@ def test_the_engine_looks_for_the_embedder_where_the_baseline_does(
     assert DEFAULT_MODEL_DIR.name == "bge-small-en-v1.5" and ARTIFACT_ONNX_FILE.endswith(".onnx")
     monkeypatch.setenv(MODEL_DIR_ENV, "/elsewhere")
     assert default_model_dir() == Path("/elsewhere")
+
+
+# --- ADR-052: calculator, labelled fallback, stated defaults, ablation arms ----------------------
+
+TABLE_CHUNK_TEXT = (
+    "CONSOLIDATED BALANCE SHEETS (in millions) Total current assets 1,577 "
+    "Total current liabilities 800"
+)
+
+
+def calc_answer(c: RankedChunk) -> Answer:
+    from app.engine.answer import CalcInput, CalcProvenance
+
+    prov = CalcProvenance(
+        type="calc",
+        expr="x1 / x2",
+        inputs=[
+            CalcInput(
+                ref="x1",
+                chunk_id=c.chunk_id,
+                quote="Total current assets 1,577",
+                number="1,577",
+                scale="millions",
+            ),
+            CalcInput(
+                ref="x2",
+                chunk_id=c.chunk_id,
+                quote="Total current liabilities 800",
+                number="800",
+                scale="millions",
+            ),
+        ],
+    )
+    return Answer(
+        answer_markdown="The current ratio was {c1} [1].",
+        claims=[
+            Claim(
+                id="c1",
+                kind="numeric_derived",
+                text="The current ratio was {c1}.",
+                unit="ratio",
+                primary=True,
+                provenance=prov,
+            )
+        ],
+    )
+
+
+def test_the_text_path_computes_with_the_calculator_and_labels_the_answer() -> None:
+    c = chunk(text=TABLE_CHUNK_TEXT)
+    plan = numeric_plan(metrics=[], operation=None, narrative_topics=["current ratio"])
+    llm = ScriptedLLM(plan, calc_answer(c))
+    eng = engine(Spy(retrieved=retrieved(c)))
+    ans = eng.answer("q", cfg(llm))
+    assert ans.refusal is None and ans.claims[0].value == Decimal(1577) / Decimal(800)
+    assert ans.answer_markdown == "The current ratio was 197.1% [1]."
+    assert ans.caveats == [TEXT_FALLBACK_CAVEAT]
+    assert eng.diagnostics["q"].violations == [] and eng.diagnostics["q"].calc_problems == []
+
+
+def test_a_calc_with_a_scale_the_passage_does_not_declare_is_removed_not_shown() -> None:
+    c = chunk(text=TABLE_CHUNK_TEXT.replace("(in millions)", ""))
+    plan = numeric_plan(metrics=[], operation=None, narrative_topics=["current ratio"])
+    eng = engine(Spy(retrieved=retrieved(c)))
+    ans = eng.answer("q", cfg(ScriptedLLM(plan, calc_answer(c))))
+    assert ans.claims == [] and ans.refusal is not None
+    assert eng.diagnostics["q"].calc_problems
+
+
+def test_an_assumed_period_and_the_planners_assumptions_become_caveats_by_code() -> None:
+    plan = numeric_plan(assumptions=["Read 'earnings' as net income."])
+    llm = ScriptedLLM(plan, numeric_answer())
+    ans = engine(Spy(CompileOutcome(results=[result()]))).answer("q", cfg(llm))
+    assert "Read 'earnings' as net income." in ans.caveats
+    assert any("No period was named" in c and "FY2024" in c for c in ans.caveats)
+
+
+def test_a_refusal_carries_no_code_caveats() -> None:
+    nf = NotFound(
+        metric="net_income", cik=APPLE, fiscal_year=2024, fiscal_period="FY", reason="no_fact"
+    )
+    llm = ScriptedLLM(numeric_plan())
+    ans = engine(Spy(CompileOutcome(not_found=[nf]), retrieved())).answer("q", cfg(llm))
+    assert ans.claims == [] and ans.caveats == []
+
+
+def test_historically_is_the_three_filed_years_and_the_answer_says_which() -> None:
+    plan = numeric_plan(operation="trend", period_text="historically")
+    llm = ScriptedLLM(plan, numeric_answer())
+    spy = Spy(CompileOutcome(results=[result()]))
+    ans = engine(spy).answer("q", cfg(llm))
+    assert [p.fiscal_year for p in spy.compile_calls[0][0].periods] == [2022, 2023, 2024]
+    assert any("FY2022, FY2023, FY2024" in c for c in ans.caveats)
+
+
+def test_the_nosql_arm_sends_numeric_plans_to_the_text_path() -> None:
+    c = chunk(text=TABLE_CHUNK_TEXT)
+    spy = Spy(CompileOutcome(results=[result()]), retrieved(c))
+    eng = engine(spy)
+    eng.use_sql = False
+    llm = ScriptedLLM(numeric_plan(periods=[PeriodRef(fiscal_year=2024)]), calc_answer(c))
+    ans = eng.answer("q", cfg(llm))
+    assert not spy.compile_calls and spy.retrieve_calls
+    assert ans.claims[0].display == "197.1%" and TEXT_FALLBACK_CAVEAT in ans.caveats
+
+
+def test_the_nocalc_arm_has_no_calc_in_the_prompt_and_drops_calc_claims() -> None:
+    c = chunk(text=TABLE_CHUNK_TEXT)
+    plan = numeric_plan(metrics=[], operation=None, narrative_topics=["current ratio"])
+    llm = ScriptedLLM(plan, calc_answer(c))
+    eng = engine(Spy(retrieved=retrieved(c)))
+    eng.use_calc = False
+    ans = eng.answer("q", cfg(llm))
+    assert "calc" not in llm.calls[1]["system"].lower().replace("calculat", "")
+    assert ans.claims == [] and ans.refusal is not None

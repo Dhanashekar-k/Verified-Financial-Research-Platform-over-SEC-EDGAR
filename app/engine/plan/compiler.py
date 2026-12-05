@@ -124,6 +124,12 @@ class _Value:
         None
     ) = None
     fallbacks: tuple[str, ...] = ()  # metrics on the way here that used their fallback formula
+    # The period ends this value is "at": an average over this and the prior year ends at this
+    # year's date only. None means every row's own date.
+    at: tuple[object, ...] | None = None
+
+    def ends(self) -> frozenset[object]:
+        return frozenset(self.at if self.at is not None else (r.period_end for r in self.rows))
 
 
 @dataclass(frozen=True)
@@ -261,7 +267,9 @@ class _Run:
                 raise UnsupportedPlan(f"the catalog formula for {name!r} refers back to itself")
             metric = self.catalog[name]
             inside = visiting | {name}
-            if metric.formula is not None:
+            if metric.average_of is not None:
+                self.values[key] = self._from_average(name, metric.average_of, cik, period, inside)
+            elif metric.formula is not None:
                 self.values[key] = self._from_formula(name, metric.formula, cik, period, inside)
             else:
                 self.values[key] = self._from_tags(name, metric, cik, period, inside)
@@ -359,6 +367,33 @@ class _Run:
                 return True
         return False
 
+    def _from_average(
+        self, name: str, base: str, cik: int, period: PeriodRef, visiting: frozenset[str]
+    ) -> _Outcome:
+        """The mean of ``base`` at this period and the same period one year earlier (ADR-054):
+        ``(f:a + f:b) / 2``. Both ends must exist; a balance sheet average over two year ends."""
+        prior = period.model_copy(update={"fiscal_year": period.fiscal_year - 1})
+        now = self.evaluate(base, cik, period, visiting)
+        before = self.evaluate(base, cik, prior, visiting)
+        if isinstance(now, _Missing) or isinstance(before, _Missing):
+            why = [
+                f"{_period_label(p)} {base}: {got.reason}"
+                for p, got in ((period, now), (prior, before))
+                if isinstance(got, _Missing)
+            ]
+            return _Missing("missing_input", "; ".join(why), (base,))
+        value = (now.value + before.value) / 2
+        return _Value(
+            name,
+            value,
+            f"({_wrap(now.expr)} + {_wrap(before.expr)}) / 2",
+            (*now.rows, *before.rows),
+            True,
+            None,
+            tuple(dict.fromkeys((*now.fallbacks, *before.fallbacks))),
+            at=tuple(now.ends()),
+        )
+
     def _from_fallback(
         self,
         name: str,
@@ -404,10 +439,10 @@ class _Run:
                 inputs[ref] = got
             else:
                 missing.append(ref)
-                why.append(f"{ref}: {got.reason}")
+                why.append(f"{ref}: {got.reason}" + (f" ({got.detail})" if got.detail else ""))
         if missing:
             return _Missing("missing_input", "; ".join(why), tuple(missing))
-        if len({r.period_end for v in inputs.values() for r in v.rows}) > 1:
+        if len({end for v in inputs.values() for end in v.ends()}) > 1:
             return _Missing("conflicting_candidates", "the inputs end on different dates")
 
         rows: list[_Row] = []
@@ -455,7 +490,14 @@ class _Run:
         if isinstance(computed, _Missing):
             return computed
         return _Value(
-            name, computed[0], computed[1], tuple(rows), True, None, tuple(dict.fromkeys(fallbacks))
+            name,
+            computed[0],
+            computed[1],
+            tuple(rows),
+            True,
+            None,
+            tuple(dict.fromkeys(fallbacks)),
+            at=tuple({end for v in inputs.values() for end in v.ends()}),
         )
 
     # --- results ---------------------------------------------------------------------------
@@ -483,7 +525,12 @@ class _Run:
                     ),
                 )
             )
-        derived_in = [(r.metric, p) for value, p in parts for r in value.rows if r.derived]
+        derived_in = [
+            (r.metric, p)
+            for value, p in parts
+            for r in value.rows
+            if r.derived and r.period_end in value.ends()
+        ]
         if derived_in:
             named = " and ".join(dict.fromkeys(self._label(m) for m, _ in derived_in))
             notes.append(
@@ -498,7 +545,7 @@ class _Run:
         seen: set[int] = set()
         for value, period in parts:
             for row in value.rows:
-                if not row.is_restated or row.fact_id in seen:
+                if not row.is_restated or row.fact_id in seen or row.period_end not in value.ends():
                     continue
                 seen.add(row.fact_id)
                 latest = self.latest_version(row)
@@ -614,6 +661,171 @@ class _Run:
             notes=self.notes([(now, current), (before, base)]),
         )
 
+    def ratio(
+        self, metric_a: str, metric_b: str, cik: int, period: PeriodRef
+    ) -> NumericResult | NotFound:
+        """``metric_a / metric_b`` for one company and period (any two catalog metrics)."""
+        name = f"{metric_a} / {metric_b}"
+        a = self.evaluate(metric_a, cik, period)
+        b = self.evaluate(metric_b, cik, period)
+        bad = [(m, got) for m, got in ((metric_a, a), (metric_b, b)) if isinstance(got, _Missing)]
+        if bad:
+            why = "; ".join(f"{m}: {got.reason}" for m, got in bad if isinstance(got, _Missing))
+            return self.not_found(
+                name, cik, period, _Missing("missing_input", why, tuple(m for m, _ in bad))
+            )
+        assert isinstance(a, _Value) and isinstance(b, _Value)
+        if len(a.ends() | b.ends()) > 1:
+            return self.not_found(
+                name,
+                cik,
+                period,
+                _Missing("conflicting_candidates", "the inputs end on different dates"),
+            )
+        why_not = _bad_divisor(b.value, self.catalog[metric_b].unit)
+        if why_not is not None:
+            return self.not_found(
+                name, cik, period, _Missing(why_not, f"{metric_b} is {b.value:f}")
+            )
+        return NumericResult(
+            metric=metric_a,
+            metric_b=metric_b,
+            cik=cik,
+            fiscal_year=period.fiscal_year,
+            fiscal_period=period.fiscal_period,
+            operation="ratio",
+            value=a.value / b.value,
+            unit="ratio",
+            expr=f"{_wrap(a.expr)} / {_wrap(b.expr)}",
+            fact_ids=_fact_ids((*a.rows, *b.rows)),
+            kind="derived",
+            notes=self.notes([(a, period), (b, period)]),
+        )
+
+    def average(
+        self, metric: str, cik: int, periods: Sequence[PeriodRef]
+    ) -> NumericResult | NotFound:
+        """The mean of ``metric`` over the named periods: ``(f:a + f:b + ...) / n``."""
+        last = periods[-1]
+        values: list[_Value] = []
+        for period in periods:
+            got = self.evaluate(metric, cik, period)
+            if isinstance(got, _Missing):
+                return self.not_found(
+                    metric,
+                    cik,
+                    last,
+                    _Missing("missing_input", f"{_period_label(period)}: {got.reason}", (metric,)),
+                )
+            values.append(got)
+        total = sum((v.value for v in values), Decimal(0))
+        rows = tuple(r for v in values for r in v.rows)
+        return NumericResult(
+            metric=metric,
+            cik=cik,
+            fiscal_year=last.fiscal_year,
+            fiscal_period=last.fiscal_period,
+            operation="average",
+            value=total / len(values),
+            unit=self.catalog[metric].unit,
+            expr=f"({' + '.join(_wrap(v.expr) for v in values)}) / {len(values)}",
+            fact_ids=_fact_ids(rows),
+            kind="derived",
+            periods=list(periods),
+            notes=self.notes(list(zip(values, periods, strict=True))),
+        )
+
+    def _ends_of_span(
+        self, metric: str, cik: int, first: PeriodRef, last: PeriodRef
+    ) -> tuple[_Value, _Value] | NotFound:
+        """The values at both ends of a span, or the NotFound: the last period missing is
+        ``missing_input``-style as in ``growth``, the first is ``growth_base_missing``."""
+        end = self.evaluate(metric, cik, last)
+        if isinstance(end, _Missing):
+            return self.not_found(metric, cik, last, end)
+        start = self.evaluate(metric, cik, first)
+        if isinstance(start, _Missing):
+            return self.not_found(
+                metric,
+                cik,
+                last,
+                _Missing(
+                    "growth_base_missing",
+                    f"no usable {_period_label(first)} value ({start.reason})",
+                ),
+            )
+        why_not = self._incomparable(cik, end, start, (last, first))
+        if why_not is not None:
+            return self.not_found(metric, cik, last, _Missing("conflicting_candidates", why_not))
+        return end, start
+
+    def change(
+        self, metric: str, cik: int, first: PeriodRef, last: PeriodRef
+    ) -> NumericResult | NotFound:
+        """The last period's value minus the first's (an amount; percentage points for a ratio)."""
+        got = self._ends_of_span(metric, cik, first, last)
+        if isinstance(got, NotFound):
+            return got
+        end, start = got
+        return NumericResult(
+            metric=metric,
+            cik=cik,
+            fiscal_year=last.fiscal_year,
+            fiscal_period=last.fiscal_period,
+            operation="change",
+            value=end.value - start.value,
+            unit=self.catalog[metric].unit,
+            expr=f"{_wrap(end.expr)} - {_wrap(start.expr)}",
+            fact_ids=_fact_ids((*end.rows, *start.rows)),
+            kind="derived",
+            periods=[first, last],
+            notes=self.notes([(end, last), (start, first)]),
+        )
+
+    def cagr(
+        self, metric: str, cik: int, first: PeriodRef, last: PeriodRef
+    ) -> NumericResult | NotFound:
+        """Compound annual growth: ``(end / start) ** (1 / years) - 1`` (ADR-052)."""
+        got = self._ends_of_span(metric, cik, first, last)
+        if isinstance(got, NotFound):
+            return got
+        end, start = got
+        if start.value <= 0 or end.value <= 0:
+            return self.not_found(
+                metric,
+                cik,
+                last,
+                _Missing(
+                    "growth_base_nonpositive",
+                    "a compound rate needs a positive value at both ends",
+                ),
+            )
+        if _too_small(start.value, self.catalog[metric].unit):
+            return self.not_found(
+                metric,
+                cik,
+                last,
+                _Missing(
+                    "near_zero_denominator", f"the {_period_label(first)} value is under $1 million"
+                ),
+            )
+        years = last.fiscal_year - first.fiscal_year
+        value = (end.value / start.value) ** (Decimal(1) / Decimal(years)) - 1
+        return NumericResult(
+            metric=metric,
+            cik=cik,
+            fiscal_year=last.fiscal_year,
+            fiscal_period=last.fiscal_period,
+            operation="cagr",
+            value=value,
+            unit="ratio",
+            expr=f"({_wrap(end.expr)} / {_wrap(start.expr)}) ** (1 / {years}) - 1",
+            fact_ids=_fact_ids((*end.rows, *start.rows)),
+            kind="derived",
+            periods=[first, last],
+            notes=self.notes([(end, last), (start, first)]),
+        )
+
     def _incomparable(
         self, cik: int, now: _Value, before: _Value, periods: tuple[PeriodRef, PeriodRef]
     ) -> str | None:
@@ -682,6 +894,8 @@ def _tags_reachable(catalog: Mapping[str, MetricDef], metrics: Sequence[str]) ->
         for formula in (metric.formula, metric.fallback_formula):
             if formula is not None:
                 todo.extend(_formula_names(formula))
+        if metric.average_of is not None:
+            todo.append(metric.average_of)
         if name in IDENTITY and metric.tags and len(metric.tags) > 1:
             todo.extend((IDENTITY[name][0], GROSS_PROFIT))
     return tags
@@ -722,8 +936,24 @@ def _check_plan(
     periods = sorted(unique.values(), key=_chronological)
     if not periods:
         raise UnsupportedPlan("the plan names no period")
-    if op == "ratio" and any(catalog[m].unit != "ratio" for m in metrics):
-        raise UnsupportedPlan("'ratio' applies only to a ratio metric in the catalog")
+    if op == "ratio":
+        pair = len(metrics) == 2 and any(catalog[m].unit != "ratio" for m in metrics)
+        if not pair and any(catalog[m].unit != "ratio" for m in metrics):
+            raise UnsupportedPlan("'ratio' takes two metrics (numerator first) or ratio metrics")
+        if len(metrics) > 2 and pair:
+            raise UnsupportedPlan("'ratio' takes exactly two metrics")
+    if op in ("average", "cagr", "change"):
+        if len(periods) < 2:
+            raise UnsupportedPlan(f"'{op}' needs two or more periods")
+        if len({p.fiscal_period for p in periods}) > 1:
+            raise UnsupportedPlan(f"'{op}' compares like periods (all years, or the same quarter)")
+    if op == "cagr":
+        if any(p.fiscal_period != "FY" for p in periods):
+            raise UnsupportedPlan("a compound annual rate is over fiscal years")
+        if periods[-1].fiscal_year - periods[0].fiscal_year < 2:
+            raise UnsupportedPlan("a compound annual rate needs at least three fiscal years")
+        if any(catalog[m].unit == "ratio" for m in metrics):
+            raise UnsupportedPlan("a compound rate of a ratio metric is not defined")
     if op == "growth":
         if any(catalog[m].unit == "ratio" for m in metrics):
             raise UnsupportedPlan("growth of a ratio metric is not defined")
@@ -756,7 +986,26 @@ def compile_plan(
     run = _Run(catalog, conn, _tags_reachable(catalog, metrics), verified)
     out = CompileOutcome()
     with localcontext(Context()):  # the default context, whatever the caller changed
+        if op == "ratio" and len(metrics) == 2 and any(catalog[m].unit != "ratio" for m in metrics):
+            for period in periods:
+                run.load(ciks, period)
+                for cik in ciks:
+                    got = run.ratio(metrics[0], metrics[1], cik, period)
+                    _collect(out, got)
+            return out
         for metric in metrics:
+            if op in ("average", "cagr", "change"):
+                for period in periods:
+                    run.load(ciks, period)
+                for cik in ciks:
+                    if op == "average":
+                        got = run.average(metric, cik, periods)
+                    elif op == "change":
+                        got = run.change(metric, cik, periods[0], periods[-1])
+                    else:
+                        got = run.cagr(metric, cik, periods[0], periods[-1])
+                    _collect(out, got)
+                continue
             if op == "growth":
                 current = periods[-1]
                 base = (
@@ -789,6 +1038,10 @@ def compile_plan(
                 if op == "compare" and len(ciks) == 2 and len(found) == 2:
                     out.results.append(run.difference_result(metric, found[0], found[1], period))
     return out
+
+
+def _collect(out: CompileOutcome, got: NumericResult | NotFound) -> None:
+    (out.results if isinstance(got, NumericResult) else out.not_found).append(got)  # type: ignore[arg-type]
 
 
 def _rank(

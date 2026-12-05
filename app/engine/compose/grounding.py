@@ -19,7 +19,7 @@ from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 
-from app.engine.answer import Answer, ChunkProvenance, ExprProvenance
+from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.engine.compose.format import format_value
 from app.engine.plan.schema import NumericResult
 
@@ -49,6 +49,10 @@ def _allowed_numbers(r: NumericResult) -> set[str]:
     out.add(str(r.fiscal_year))
     if r.operation == "growth":
         out.add(str(r.fiscal_year - 1))  # year over year; a named base year arrives via `years`
+    for period in r.periods:  # average, cagr, change: every year it spans
+        out.add(str(period.fiscal_year))
+    if r.operation == "cagr":
+        out.add(str(len(r.periods) and r.periods[-1].fiscal_year - r.periods[0].fiscal_year))
     if r.fiscal_period != "FY":
         out.add(r.fiscal_period[1:])
     for n in r.notes:
@@ -76,6 +80,19 @@ def check_grounding(
     for c in answer.claims:
         p = c.provenance
         if c.kind in ("numeric", "numeric_derived"):
+            if isinstance(p, CalcProvenance):
+                # code evaluated it (compose.calc.resolve_calcs); a claim that is still unevaluated
+                # slipped past the engine, and the words around a figure must not add one
+                if c.value is None:
+                    out.append(Violation(c.id, "calc_not_evaluated", p.expr))
+                    continue
+                said = {i.number for i in p.inputs if i.number is not None}
+                allowed = numbers_in(c.display or "") | numbers_in(str(c.value))
+                allowed |= {str(y) for y in years} | {n for s in said for n in numbers_in(s)}
+                stray = numbers_in(c.text) - allowed
+                if stray:
+                    out.append(Violation(c.id, "number_not_in_calc", ",".join(sorted(stray))))
+                continue
             if not isinstance(p, ExprProvenance):
                 out.append(Violation(c.id, "numeric_needs_expr", f"cites a {p.type}"))
                 continue

@@ -253,7 +253,7 @@ class BaselineSystem:
             max_tokens=MAX_ANSWER_TOKENS,
         )
         result: Answer = answer
-        invented = [c.id for c in result.claims if c.provenance.type == "expr"]
+        invented = [c.id for c in result.claims if c.provenance.type in ("expr", "calc")]
         if invented:
             # The baseline has no fact ids, so any expr provenance is invented.
             raise BaselineOutputError(f"claims {invented} cite fact ids the baseline never saw")

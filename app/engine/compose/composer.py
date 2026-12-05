@@ -24,9 +24,17 @@ COMPOSER_ROLE = "composer"
 # 12 questions failed after a retry. A higher limit costs nothing unless a reply uses it.
 MAX_ANSWER_TOKENS = 8192
 TEXT_ONLY_NOTE = (
-    "The question's measure is not one that is computed from XBRL facts, so there are no NUMERIC "
+    "The question's measure could not be computed from XBRL facts, so there are no NUMERIC "
     "RESULTS. Rule 9 applies."
 )
+_RULE_9_PLAIN = """\
+9. When TEXT ONLY is present, no figure was computed from XBRL for what was asked. Answer from
+   PASSAGES with claims of kind "text" and verbatim quotes (rules 3 and 4); a number that is not
+   in a passage is not stated. Add the caveat "read from the filing text, not from XBRL". Put any
+   other limit in `caveats`; set `refusal` only if the passages do not answer the question.
+"""
+# The ablation "engine_nocalc" (ADR-052): rule 2 without the calc option, as before the calculator.
+_CALC_PARAGRAPH_START = "   YOU NEVER DO ARITHMETIC"
 
 COMPOSER_SYSTEM = """\
 You answer a question about public companies from two kinds of material only: NUMERIC RESULTS
@@ -37,9 +45,23 @@ Rules, all of them binding:
 2. A numeric claim (kind "numeric", or "numeric_derived" for a computed one) may state only a
    value from NUMERIC RESULTS. Copy that result's `provenance` object verbatim (type, expr,
    fact_ids), copy its `value` exactly, and use its `display` string as the claim's `display`.
-   DO NOT DO ARITHMETIC: no sums, differences, ratios, percentages, rounding, unit changes or
-   growth rates of your own. If a number you would like to state is not in NUMERIC RESULTS, do
-   not state it.
+   YOU NEVER DO ARITHMETIC: no sums, differences, ratios, percentages, rounding, unit changes or
+   growth rates of your own, and you never write a number that is not in NUMERIC RESULTS or
+   quoted from a passage. When the question needs a number that follows from such numbers, ask
+   for a CALC and code will compute it: a claim of kind "numeric_derived" with `unit` one of
+   USD, ratio, shares, USD/shares (what the result is: a ratio or growth rate is "ratio"), no
+   `value` and no `display`, whose provenance is
+   {"type": "calc", "expr": <arithmetic over the input names>, "inputs": [...]}. Input names are
+   x1, x2, ...; expr uses them with numbers, + - * / and parentheses, and ** with a constant
+   exponent. An input is either {"ref": "x1", "fact_id": <the single fact id of a NUMERIC RESULTS
+   entry whose kind is "numeric">}, or a number from a passage:
+   {"ref": "x2", "chunk_id": <a passage id>, "quote": <an exact substring of that passage that
+   contains the number>, "number": <the number exactly as printed inside the quote>, "scale":
+   <the scale that passage declares for it>}. scale is "units", "thousands", "millions",
+   "billions" or "percent". A table headed "(in millions)" or "$ in thousands" declares that scale
+   for every cell in it; a number followed by "million" or "%" carries its own. Never state a
+   scale the passage does not declare. In the claim's `text` and in `answer_markdown`, write
+   {<claim id>} (for claim c3, the text {c3}) where the number belongs, never the number.
 3. A number that appears only in a passage may be stated only in a claim of kind "text" whose
    `quote` contains that number, and the number must appear in the claim text exactly as it
    appears in the quote.
@@ -61,10 +83,32 @@ Rules, all of them binding:
    answers the question directly with "primary": true (one claim).
 8. State a period the user did not name only when a PERIOD NOTE says how it was chosen: then say
    which fiscal period the figures are for.
-9. When TEXT ONLY is present, no computed figure exists for what was asked. Answer from PASSAGES
-   with claims of kind "text" and verbatim quotes (rules 3 and 4); write no numeric claim. Put
-   any limit in `caveats`; set `refusal` only if the passages do not answer the question.
+9. When TEXT ONLY is present, no figure was computed from XBRL for what was asked. Answer from
+   PASSAGES: a number stated in a passage goes in a claim of kind "text" (rules 3 and 4); a number
+   that follows from passage numbers goes in a calc claim (rule 2) whose inputs are quoted
+   numbers with their declared scale. Add the caveat "read from the filing text, not from XBRL".
+   Put any other limit in `caveats`; set `refusal` only if the passages do not answer the
+   question.
 """
+
+
+def _without_calc(system: str) -> str:
+    """The system prompt with no calc option (the ``engine_nocalc`` arm): the writer states only
+    what NUMERIC RESULTS or a quote gives, and names a missing number under `caveats`."""
+    start = system.index(_CALC_PARAGRAPH_START)
+    end = system.index("3. A number that appears only")
+    plain = (
+        "   DO NOT DO ARITHMETIC: no sums, differences, ratios, percentages, rounding, unit\n"
+        "   changes or growth rates of your own. If a number you would like to state is not in\n"
+        "   NUMERIC RESULTS, do not state it.\n"
+    )
+    out = system[:start] + plain + system[end:]
+    rule9 = out.index("9. When TEXT ONLY")
+    return out[:rule9] + _RULE_9_PLAIN
+
+
+def system_prompt(*, calc: bool = True) -> str:
+    return COMPOSER_SYSTEM if calc else _without_calc(COMPOSER_SYSTEM)
 
 
 def _shows_latest(r: NumericResult) -> bool:
@@ -120,6 +164,10 @@ def result_view(
         view["growth_from"] = compared_with
     if r.compare_cik is not None:
         view["minus_company"] = names.get(r.compare_cik, f"CIK {r.compare_cik}")
+    if r.metric_b is not None:
+        view["divided_by"] = r.metric_b
+    if r.periods:
+        view["periods"] = [_label(p.fiscal_year, p.fiscal_period) for p in r.periods]
     if r.rank is not None:
         view["rank"] = r.rank
     if r.notes:
@@ -221,10 +269,11 @@ def compose(
     unsupported: str | None = None,
     text_only: bool = False,
     role: str = COMPOSER_ROLE,
+    calc: bool = True,
 ) -> tuple[Answer, Usage]:
     answer, usage = llm.structured(
         role,
-        COMPOSER_SYSTEM,
+        system_prompt(calc=calc),
         build_messages(
             question,
             plan,
