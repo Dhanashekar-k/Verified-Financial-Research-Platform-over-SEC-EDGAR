@@ -20,7 +20,6 @@ from pyiceberg.catalog.sql import SqlCatalog
 
 from pipelines.common.embedding import Embedder
 from pipelines.common.embedding_artifact import ARTIFACT_ONNX_FILE, ARTIFACT_ONNX_SHA256
-from pipelines.common.ingest_models import FilingMessage
 from pipelines.fetch.sec_client import SecClient, TokenBucket
 from pipelines.ingest.config import IngestConfig
 from pipelines.ingest.lake import Lake, create_curated_tables
@@ -192,14 +191,3 @@ def run_worker(
         sqs.delete_message(QueueUrl=cfg.filings_queue_url, ReceiptHandle=m["ReceiptHandle"])
         done += 1
     return done
-
-
-def messages_of(sqs: Any, url: str) -> list[FilingMessage]:
-    out = []
-    while True:
-        resp = sqs.receive_message(QueueUrl=url, MaxNumberOfMessages=10, VisibilityTimeout=0)
-        if not resp.get("Messages"):
-            return out
-        out += [FilingMessage.model_validate_json(m["Body"]) for m in resp["Messages"]]
-        if len(out) > 100:
-            return out

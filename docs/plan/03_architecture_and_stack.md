@@ -90,7 +90,7 @@ flowchart LR
 | 010 | Verifier separate from the composer; deterministic checks before the LLM entailment check | Cheap checks catch most errors; the LLM only judges entailment |
 | 011 | Learned router with an LLM fallback (cascade) | Cost and latency at equal accuracy |
 | 012 | Claude Haiku 5.5 for plan, router fallback and verifier; Sonnet 5.5 vs Haiku 5.5 composer chosen from the Pareto curve | Measured, not assumed |
-| 013 | Daily orchestration on MWAA Serverless, with Step Functions as the fallback | Airflow's date-interval semantics give idempotent, catch-up-able daily runs, paid per task |
+| 013 | Daily orchestration on MWAA Serverless, with Step Functions as the fallback | Airflow's date-interval semantics give idempotent, catch-up-able daily runs, paid per task. **Amended by ADR-080 (decisions.md): built on EventBridge Scheduler + Step Functions; both are additions to the service list in this document.** |
 | 014 | Embedding model: bge-small-en-v1.5 (384-d) as halfvec | Memory: about 0.5–1 M vectors fit in a 4 GB box |
 | 015 | Public demo protected by invite codes, per-key rate limit and a global daily spend cap | Abuse and credit drain |
 
