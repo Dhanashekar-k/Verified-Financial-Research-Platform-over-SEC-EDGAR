@@ -19,8 +19,10 @@ One entry point, ``score_row(row, answer, judge_label)``, pure and deterministic
   value, direction, peak year and number of increases are computed from those values; otherwise
   they are read from the answer text with word-boundary patterns (a percentage or dollar figure is
   never a count or a year; the peak year is the one right after "peak"/"highest").
-- D2 (rank): when every ranked company has a claimed value (a claim whose text names that company
-  and no other ranked one), the order is read from the values in the gold's direction (ties fall
+- D2 (rank): when every ranked company has a claimed value (a claim ABOUT the ranked metric whose
+  text names that company and no other ranked one; a claim about another metric never decides an
+  order or a winner: it cites only the row's gold facts, or its text names the metric and no other),
+  the order is read from the values in the gold's direction (ties fall
   back to the text); otherwise it is the position of each company's first mention (prose, then
   claim texts), and every company must be named. D1/D3 (choice): the winner is read from the
   claimed values when each named candidate has one and the answer's metric is the criterion
@@ -36,13 +38,15 @@ One entry point, ``score_row(row, answer, judge_label)``, pure and deterministic
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from typing import Any
 
-from app.engine.answer import Answer, Claim
+from app.engine.answer import Answer, CalcProvenance, Claim, ExprProvenance
 from eval.gen.analyst.core import normalize_question
+from eval.gen.analyst.metrics import METRICS, RATIOS
 from eval.metrics import financebench_correct, normalize_value, premise_corrected
 from eval.schemas import (
     AnalystConversation,
@@ -340,16 +344,83 @@ def _mention_re(e: Any) -> re.Pattern[str]:
     return re.compile(rf"(?<![a-z0-9])(?:{alts})(?![a-z0-9])")
 
 
-def _claim_values(answer: Answer, entities: Sequence[Any], unit: str) -> list[Decimal | None]:
-    """Per entity, the value of the first numeric claim whose text names it and no other entity of
-    ``entities`` (a claim naming two companies says nothing about either alone), brought into
-    ``unit``. None when no such claim exists or its unit cannot be reconciled."""
+@lru_cache(maxsize=1)
+def _metric_phrases() -> tuple[tuple[re.Pattern[str], str], ...]:
+    """Every phrase that names a metric of the generator's own tables (``eval.gen.analyst.metrics``,
+    independent of the engine's catalog): its label, its aliases and its XBRL tags, longest first,
+    so "cost of revenue" is read before "revenue"."""
+    phrases: dict[str, str] = {}
+    for name, m in METRICS.items():
+        for p in (m.label, *m.aliases, *(t.lower() for t in m.tags)):
+            phrases.setdefault(p.lower(), name)
+    for name, r in RATIOS.items():
+        for p in (r.label, *r.aliases):
+            phrases.setdefault(p.lower(), name)
+    ordered = sorted(phrases.items(), key=lambda kv: len(kv[0]), reverse=True)
+    return tuple(
+        (re.compile(rf"(?<![a-z0-9]){re.escape(p)}(?![a-z0-9])"), name) for p, name in ordered
+    )
+
+
+def _metrics_named(text: str, metric: str) -> set[str]:
+    """The metrics a claim's text names: matches are taken longest first and a shorter phrase inside
+    one already taken does not count ("revenue" inside "cost of revenue"). A metric the tables do
+    not know is named by its own name with spaces."""
+    low = text.lower()
+    taken: list[tuple[int, int]] = []
+    found: set[str] = set()
+    phrases = list(_metric_phrases())
+    if metric not in METRICS and metric not in RATIOS:
+        own = metric.replace("_", " ").lower()
+        phrases.insert(0, (re.compile(rf"(?<![a-z0-9]){re.escape(own)}(?![a-z0-9])"), metric))
+    for rx, name in phrases:
+        for m in rx.finditer(low):
+            if any(a <= m.start() and m.end() <= b for a, b in taken):
+                continue
+            taken.append((m.start(), m.end()))
+            found.add(name)
+    return found
+
+
+def _cited_fact_ids(claim: Claim) -> set[int]:
+    prov = claim.provenance
+    if isinstance(prov, ExprProvenance):
+        return set(prov.fact_ids)
+    if isinstance(prov, CalcProvenance):
+        return {i.fact_id for i in prov.inputs if getattr(i, "fact_id", None) is not None}
+    return set()
+
+
+def _about_metric(claim: Claim, metric: str, gold_fact_ids: Collection[int]) -> bool:
+    """Is this claim a statement of ``metric``? Yes when it cites only facts the gold row names
+    (the facts ARE the metric's values), or its text names ``metric`` and no other metric. A claim
+    whose evidence is silent, or names another metric, or names two, never counts: it falls back to
+    the prose rules rather than decide an order or a winner."""
+    cited = _cited_fact_ids(claim)
+    if cited and gold_fact_ids and cited <= set(gold_fact_ids):
+        return True
+    return _metrics_named(f"{claim.text} {claim.display or ''}", metric) == {metric}
+
+
+def _claim_values(
+    answer: Answer,
+    entities: Sequence[Any],
+    unit: str,
+    metric: str,
+    gold_fact_ids: Collection[int] = (),
+) -> list[Decimal | None]:
+    """Per entity, the value of the first numeric claim ABOUT ``metric`` (``_about_metric``) whose
+    text names it and no other entity of ``entities`` (a claim naming two companies says nothing
+    about either alone), brought into ``unit``. None when no such claim exists or its unit cannot
+    be reconciled. A claim about another metric never counts."""
     rx = [_mention_re(e) for e in entities]
     out: list[Decimal | None] = [None] * len(entities)
     for c in numeric_claims(answer):
         text = normalize_question(c.text)
         named = [i for i, r in enumerate(rx) if r.search(text)]
         if len(named) != 1 or out[named[0]] is not None:
+            continue
+        if not _about_metric(c, metric, gold_fact_ids):
             continue
         try:
             v = to_gold_unit(c.value, c.unit, unit)  # type: ignore[arg-type]
@@ -374,11 +445,16 @@ def _first_mention_order(answer: Answer, entities: Sequence[Any]) -> list[int] |
 
 
 def _order(
-    answer: Answer, entities: Sequence[Any], unit: str, descending: bool
+    answer: Answer,
+    entities: Sequence[Any],
+    unit: str,
+    descending: bool,
+    metric: str,
+    gold_fact_ids: Collection[int] = (),
 ) -> tuple[list[int] | None, str]:
     """Entity indices in rank order: by claimed values in the gold's direction when every entity
     has one and no two are equal (``claim_values``), else by first mention (``first_mention``)."""
-    values = _claim_values(answer, entities, unit)
+    values = _claim_values(answer, entities, unit, metric, gold_fact_ids)
     if all(v is not None for v in values) and len({*values}) == len(values):
         ordered = sorted(
             range(len(entities)), key=lambda i: values[i] or Decimal(0), reverse=descending
@@ -388,9 +464,11 @@ def _order(
     return order, ("first_mention" if order is not None else "missing_company")
 
 
-def _rank(g: RankGold, answer: Answer) -> AnalystScore:
+def _rank(g: RankGold, answer: Answer, fact_ids: Collection[int] = ()) -> AnalystScore:
     entities = [r.entity for r in g.ranking]
-    order, how = _order(answer, entities, g.ranking[0].unit, g.order == "descending")
+    order, how = _order(
+        answer, entities, g.ranking[0].unit, g.order == "descending", g.metric, fact_ids
+    )
     if order is None:
         return AnalystScore(False, {"reason": how, "method": how})
     return AnalystScore(order == list(range(len(entities))), {"read_order": order, "method": how})
@@ -445,9 +523,11 @@ def _comparative_scores(text: str, named: Sequence[Any]) -> tuple[dict[int, int]
     return larger, smaller
 
 
-def _winner(g: ChoiceGold, answer: Answer, named: list[Any]) -> tuple[Any | None, str]:
+def _winner(
+    g: ChoiceGold, answer: Answer, named: list[Any], fact_ids: Collection[int] = ()
+) -> tuple[Any | None, str]:
     if len(named) >= 2 and g.answer_metric == g.criterion_metric:
-        values = _claim_values(answer, named, g.candidates[0].unit)
+        values = _claim_values(answer, named, g.candidates[0].unit, g.criterion_metric, fact_ids)
         if all(v is not None for v in values) and len({*values}) == len(values):
             pick = max if g.extreme == "highest" else min
             return named[pick(range(len(named)), key=lambda i: values[i] or Decimal(0))], (
@@ -474,12 +554,12 @@ def _winner(g: ChoiceGold, answer: Answer, named: list[Any]) -> tuple[Any | None
     return None, "ambiguous_direction"
 
 
-def _choice(g: ChoiceGold, answer: Answer) -> AnalystScore:
+def _choice(g: ChoiceGold, answer: Answer, fact_ids: Collection[int] = ()) -> AnalystScore:
     text = answer_text(answer)
     named = [e for e in (r.entity for r in g.candidates) if _mention_re(e).search(text)]
     if not named:
         return AnalystScore(False, {"reason": "no_candidate_named", "method": "no_candidate_named"})
-    winner, method = _winner(g, answer, named)
+    winner, method = _winner(g, answer, named, fact_ids)
     value_ok = match_numbers(answer, [g.answer])[0]
     if winner is None:
         return AnalystScore(
@@ -534,7 +614,13 @@ def _narrative(
     return AnalystScore(financebench_correct(label), {"judge_label": label})
 
 
-def _score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | None) -> AnalystScore:
+def _score_gold(
+    gold: Any,
+    question: str,
+    answer: Answer,
+    judge: JudgeLabel | None,
+    fact_ids: Collection[int] = (),
+) -> AnalystScore:
     """Score one answer against one typed gold."""
     if isinstance(gold, MissingGold):
         return _missing(gold, answer)
@@ -547,9 +633,9 @@ def _score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | No
     if isinstance(gold, TrendGold):
         return _trend(gold, answer)
     if isinstance(gold, RankGold):
-        return _rank(gold, answer)
+        return _rank(gold, answer, fact_ids)
     if isinstance(gold, ChoiceGold):
-        return _choice(gold, answer)
+        return _choice(gold, answer, fact_ids)
     if isinstance(gold, PremiseGold):
         return _premise(gold, question, answer, judge)
     if isinstance(gold, NarrativeGold):
@@ -566,10 +652,17 @@ _DEFAULT_METHOD = {
 }
 
 
-def score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | None) -> AnalystScore:
-    """Score one answer against one typed gold (shared by rows and conversation turns). Every
-    result carries ``detail["method"]``: how the verdict was read."""
-    result = _score_gold(gold, question, answer, judge)
+def score_gold(
+    gold: Any,
+    question: str,
+    answer: Answer,
+    judge: JudgeLabel | None,
+    fact_ids: Collection[int] = (),
+) -> AnalystScore:
+    """Score one answer against one typed gold (shared by rows and conversation turns).
+    ``fact_ids`` are the row's ``gold_fact_ids``: a claim that cites only those facts is about the
+    gold's metric (D1, D2). Every result carries ``detail["method"]``: how the verdict was read."""
+    result = _score_gold(gold, question, answer, judge, fact_ids)
     if "method" in result.detail:
         return result
     method = "abstained" if result.detail.get("state") == "abstained" else None
@@ -605,4 +698,4 @@ def score_row(
         return score_conversation(row, answer, judge_label)
     if not isinstance(answer, Answer):
         raise ValueError(f"{row.id}: a single-turn row takes one Answer")
-    return score_gold(row.gold, row.question, answer, judge_label)
+    return score_gold(row.gold, row.question, answer, judge_label, row.gold_fact_ids)

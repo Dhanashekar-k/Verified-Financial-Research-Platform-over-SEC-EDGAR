@@ -389,7 +389,11 @@ def test_rank_falls_back_to_first_mention_when_a_value_is_missing_or_tied() -> N
 
 
 def test_rank_with_claims_only_reads_the_values() -> None:
-    claims = [num("30", "USD", "Alpha"), num("20", "USD", "Beta"), num("10", "USD", "Gamma")]
+    claims = [
+        num("30", "USD", "Alpha revenue"),
+        num("20", "USD", "Beta revenue"),
+        num("10", "USD", "Gamma revenue"),
+    ]
     s = score_row(row("D2", rank_gold()), ans(*claims))
     assert s.correct is True and s.detail["method"] == "claim_values"
 
@@ -632,17 +636,27 @@ def test_d1_superlative_and_loser_first() -> None:
 
 
 def test_d1_claimed_values_beat_the_prose() -> None:
-    ok = d1("Figures: Alpha 20, Beta 30.", num("20", "USD", "Alpha"), num("30", "USD", "Beta"))
+    ok = d1(
+        "Figures: Alpha 20, Beta 30.",
+        num("20", "USD", "Alpha revenue"),
+        num("30", "USD", "Beta revenue"),
+    )
     assert ok.correct is True and ok.detail["method"] == "claim_values"
-    flipped = d1("Figures: Alpha 30, Beta 20.", num("30", "USD", "Alpha"), num("20", "USD", "Beta"))
+    flipped = d1(
+        "Figures: Alpha 30, Beta 20.",
+        num("30", "USD", "Alpha revenue"),
+        num("20", "USD", "Beta revenue"),
+    )
     assert flipped.correct is False
     # the prose says Alpha is higher; the claimed values (and the gold) say Beta
     prose_wrong = d1(
-        "Alpha had more revenue than Beta.", num("20", "USD", "Alpha"), num("30", "USD", "Beta")
+        "Alpha had more revenue than Beta.",
+        num("20", "USD", "Alpha revenue"),
+        num("30", "USD", "Beta revenue"),
     )
     assert prose_wrong.correct is True and prose_wrong.detail["method"] == "claim_values"
     # no value for one candidate: back to the prose
-    half = d1("Beta had more revenue than Alpha.", num("30", "USD", "Beta"))
+    half = d1("Beta had more revenue than Alpha.", num("30", "USD", "Beta revenue"))
     assert half.correct is True and half.detail["method"] == "comparatives"
 
 
@@ -824,3 +838,98 @@ def test_b2_negated_directions_and_count_forms() -> None:
 def test_b2_mixed_with_detail() -> None:
     md = "Mixed: it rose 8% in 2021, fell in 2022, and peaked in 2022; two increases."
     assert b2(md, direction="mixed", peak=2022, n=2).correct is True
+
+
+# --- a claim about another metric never decides an order or a winner (Sprint R, scorer gap) ---
+
+
+def fact_claim(value: str, text: str, fact_ids: list[int]) -> Claim:
+    return Claim(
+        id="c",
+        kind="numeric",
+        text=text,
+        value=D(value),
+        unit="USD",
+        provenance=ExprProvenance(
+            type="expr", expr=" + ".join(f"f:{i}" for i in fact_ids), fact_ids=fact_ids
+        ),
+    )
+
+
+def test_rank_ignores_a_second_metrics_values_that_would_give_the_wrong_order() -> None:
+    # the ranked metric is revenue (Alpha 30 > Beta 20 > Gamma 10); the answer states net income
+    # first, and net income runs the other way. The first claim naming each company is its net
+    # income, so reading "the first claim that names it" would rank Gamma first.
+    claims = [
+        num("1", "USD", "Alpha net income"),
+        num("2", "USD", "Beta net income"),
+        num("3", "USD", "Gamma net income"),
+        num("30", "USD", "Alpha revenue"),
+        num("20", "USD", "Beta revenue"),
+        num("10", "USD", "Gamma revenue"),
+    ]
+    s = score_row(row("D2", rank_gold()), ans(*claims, md="Alpha, Beta, Gamma."))
+    assert s.correct is True and s.detail["method"] == "claim_values"
+    wrong = [
+        *claims[:3],
+        num("10", "USD", "Alpha revenue"),
+        num("20", "USD", "Beta revenue"),
+        num("30", "USD", "Gamma revenue"),
+    ]
+    s = score_row(row("D2", rank_gold()), ans(*wrong, md="Alpha, Beta, Gamma."))
+    assert s.correct is False and s.detail["method"] == "claim_values"
+
+
+def test_rank_with_only_another_metrics_claims_falls_back_to_the_prose() -> None:
+    other = [
+        num("3", "USD", "Alpha net income"),
+        num("2", "USD", "Beta net income"),
+        num("1", "USD", "Gamma net income"),
+    ]
+    s = score_row(row("D2", rank_gold()), ans(*other, md="Beta, Alpha, Gamma."))
+    assert s.correct is False and s.detail["method"] == "first_mention"
+
+
+def test_a_cost_of_revenue_claim_is_not_a_revenue_claim() -> None:
+    claims = [
+        num("1", "USD", "Alpha cost of revenue"),
+        num("2", "USD", "Beta cost of revenue"),
+        num("3", "USD", "Gamma cost of revenue"),
+    ]
+    s = score_row(row("D2", rank_gold()), ans(*claims, md="Gamma, Beta, Alpha."))
+    assert s.detail["method"] == "first_mention"
+
+
+def test_a_claim_naming_two_metrics_decides_nothing() -> None:
+    claims = [
+        num("1", "USD", "Alpha revenue and net income"),
+        num("2", "USD", "Beta revenue and net income"),
+        num("3", "USD", "Gamma revenue and net income"),
+    ]
+    s = score_row(row("D2", rank_gold()), ans(*claims, md="Alpha, Beta, Gamma."))
+    assert s.detail["method"] == "first_mention"
+
+
+def test_a_claim_that_cites_only_the_gold_facts_is_about_the_metric() -> None:
+    claims = [
+        fact_claim("30", "Alpha: 30", [11]),
+        fact_claim("20", "Beta: 20", [12]),
+        fact_claim("10", "Gamma: 10", [13]),
+        fact_claim("5", "Alpha: 5", [99]),  # not a gold fact, no metric named: never decides
+    ]
+    r = row("D2", rank_gold()).model_copy(update={"gold_fact_ids": [11, 12, 13]})
+    s = score_row(r, ans(*claims, md="Gamma, Beta, Alpha."))
+    assert s.correct is True and s.detail["method"] == "claim_values"
+    # without the row's gold facts the same claims name no metric and the prose decides
+    s = score_row(row("D2", rank_gold()), ans(*claims, md="Gamma, Beta, Alpha."))
+    assert s.correct is False and s.detail["method"] == "first_mention"
+
+
+def test_d1_winner_ignores_a_second_metrics_claims() -> None:
+    # revenue: Beta 30 > Alpha 20 (gold: Beta). Net income runs the other way and comes first.
+    ni = [num("9", "USD", "Alpha net income"), num("1", "USD", "Beta net income")]
+    rev = [num("20", "USD", "Alpha revenue"), num("30", "USD", "Beta revenue")]
+    good = d1("Figures stated.", *ni, *rev)
+    assert good.correct is True and good.detail["method"] == "claim_values"
+    only_other = d1("Beta had more revenue than Alpha, by $10.", *ni)
+    assert only_other.detail["method"] != "claim_values"
