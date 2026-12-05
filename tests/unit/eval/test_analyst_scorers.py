@@ -269,6 +269,44 @@ def test_trend_mixed_and_number_words() -> None:
     assert score_row(row("B2", g), ans(txt("x"), md=md2)).correct is True
 
 
+def year_claims(*values: str) -> list[Claim]:
+    return [num(v, "USD", f"Revenue in {2020 + i}") for i, v in enumerate(values)]
+
+
+def test_trend_is_computed_from_claimed_values_when_every_year_has_one() -> None:
+    g = trend_gold("increasing", 2023, 3)
+    # the prose says decreasing and peak 2020; the claimed series rises to a 2023 peak
+    a = ans(*year_claims("100", "101", "102", "103"), md="Decreasing; peak 2020; 0 increases.")
+    s = score_row(row("B2", g), a)
+    assert s.correct is True and s.detail["method"] == "claim_values"
+    # right prose, wrong claimed series (peak in 2021, mixed)
+    b = ans(*year_claims("100", "105", "102", "103"), md="Increasing; peak 2023; 3 increases.")
+    s = score_row(row("B2", g), b)
+    assert s.correct is False and s.detail["method"] == "claim_values"
+    assert s.detail["peak_years_read"] == [2021] and s.detail["n_increases_read"] == [2]
+
+
+def test_trend_mixed_from_values_and_prose_fallback() -> None:
+    g = trend_gold("mixed", 2022, 2)
+    a = ans(*year_claims("100", "104", "108", "103"), md="")
+    assert score_row(row("B2", g), a).correct is True
+    # a year without a value: prose is read
+    partial = ans(*year_claims("100", "104", "108"), md="Mixed; highest in 2022; two increases.")
+    s = score_row(row("B2", g), partial)
+    assert s.correct is True and s.detail["method"] == "prose"
+    # a tied peak is ambiguous: prose is read
+    tied = ans(
+        *year_claims("100", "108", "108", "103"), md="Mixed; highest in 2022; two increases."
+    )
+    assert score_row(row("B2", g), tied).detail["method"] == "prose"
+
+
+def test_every_scored_row_records_its_method() -> None:
+    assert score_row(row("A1", usd("5")), ans(num("5", "USD", primary=True))).detail["method"]
+    assert score_row(row("F1", MISSING), ans(md="none")).detail["method"] == "abstained"
+    assert score_row(row("A1", usd("5")), ans()).detail["method"] == "abstained"
+
+
 def test_trend_monotone_answer_that_hedges_is_not_clean() -> None:
     g = trend_gold("increasing", 2023, 3)
     md = "Revenue increased but declined once; peak 2023; 3 increases."
@@ -308,7 +346,7 @@ def test_rank_missing_company_is_wrong() -> None:
     assert s.correct is False and s.detail["reason"] == "missing_company"
 
 
-def test_rank_order_is_the_position_of_the_first_mention_not_the_claim_order() -> None:
+def test_rank_order_is_read_from_the_claimed_values_not_the_prose() -> None:
     claims = [
         num("30", "USD", "Alpha revenue"),
         num("20", "USD", "Beta revenue"),
@@ -316,16 +354,44 @@ def test_rank_order_is_the_position_of_the_first_mention_not_the_claim_order() -
     ]
     md = "Gamma lags behind. Alpha and Beta lead."  # the prose names Gamma first
     s = score_row(row("D2", rank_gold()), ans(*claims, md=md))
+    assert s.correct is True and s.detail["method"] == "claim_values"
+    wrong_values = [
+        num("10", "USD", "Alpha revenue"),
+        num("20", "USD", "Beta revenue"),
+        num("30", "USD", "Gamma revenue"),
+    ]
+    s = score_row(row("D2", rank_gold()), ans(*wrong_values, md="Alpha, Beta, Gamma."))
+    assert s.correct is False and s.detail["method"] == "claim_values"  # right prose, wrong values
+
+
+def test_rank_values_follow_the_golds_direction_and_units() -> None:
+    g = rank_gold("ascending").model_copy(update={"ranking": list(reversed(rank_gold().ranking))})
+    claims = [
+        num("0.01", "USD millions", "Gamma revenue"),
+        num("0.02", "USD millions", "Beta revenue"),
+        num("0.03", "USD millions", "Alpha revenue"),
+    ]
+    s = score_row(row("D2", g), ans(*claims, md="Alpha first, Beta, Gamma."))
+    assert s.correct is True and s.detail["method"] == "claim_values"
+
+
+def test_rank_falls_back_to_first_mention_when_a_value_is_missing_or_tied() -> None:
+    two = [num("30", "USD", "Alpha"), num("20", "USD", "Beta")]  # Gamma has no value
+    s = score_row(row("D2", rank_gold()), ans(*two, md="Gamma, Beta, Alpha."))
     assert s.correct is False and s.detail["method"] == "first_mention"
-    assert score_row(row("D2", rank_gold()), ans(*claims, md="Alpha, Beta, Gamma.")).correct is True
+    tied = [num("30", "USD", "Alpha"), num("30", "USD", "Beta"), num("10", "USD", "Gamma")]
+    s = score_row(row("D2", rank_gold()), ans(*tied, md="Alpha, Beta, Gamma."))
+    assert s.correct is True and s.detail["method"] == "first_mention"
+    # a claim naming two companies says nothing about either one
+    both = [num("30", "USD", "Alpha and Beta"), num("10", "USD", "Gamma")]
+    s = score_row(row("D2", rank_gold()), ans(*both, md="Alpha, Beta, Gamma."))
+    assert s.detail["method"] == "first_mention"
 
 
-def test_rank_with_every_company_in_the_wrong_order_is_wrong_even_if_claims_are_right() -> None:
+def test_rank_with_claims_only_reads_the_values() -> None:
     claims = [num("30", "USD", "Alpha"), num("20", "USD", "Beta"), num("10", "USD", "Gamma")]
-    wrong = ans(*claims, md="Gamma first, then Beta, then Alpha.")
-    assert score_row(row("D2", rank_gold()), wrong).correct is False
-    only_claims = ans(*claims)  # no prose: the claim texts give the order
-    assert score_row(row("D2", rank_gold()), only_claims).correct is True
+    s = score_row(row("D2", rank_gold()), ans(*claims))
+    assert s.correct is True and s.detail["method"] == "claim_values"
 
 
 def test_rank_ascending_gold_reads_the_same_way() -> None:
@@ -565,11 +631,31 @@ def test_d1_superlative_and_loser_first() -> None:
     assert d1("Alpha had the highest revenue, Beta the lowest.").correct is False
 
 
-def test_d1_falls_back_to_claimed_values_when_the_prose_says_nothing() -> None:
+def test_d1_claimed_values_beat_the_prose() -> None:
     ok = d1("Figures: Alpha 20, Beta 30.", num("20", "USD", "Alpha"), num("30", "USD", "Beta"))
-    assert ok.correct is True and ok.detail["winner_method"] == "claimed_values"
+    assert ok.correct is True and ok.detail["method"] == "claim_values"
     flipped = d1("Figures: Alpha 30, Beta 20.", num("30", "USD", "Alpha"), num("20", "USD", "Beta"))
     assert flipped.correct is False
+    # the prose says Alpha is higher; the claimed values (and the gold) say Beta
+    prose_wrong = d1(
+        "Alpha had more revenue than Beta.", num("20", "USD", "Alpha"), num("30", "USD", "Beta")
+    )
+    assert prose_wrong.correct is True and prose_wrong.detail["method"] == "claim_values"
+    # no value for one candidate: back to the prose
+    half = d1("Beta had more revenue than Alpha.", num("30", "USD", "Beta"))
+    assert half.correct is True and half.detail["method"] == "comparatives"
+
+
+def test_d3_does_not_decide_the_winner_by_the_answer_metric() -> None:
+    # net income values of the candidates are not the criterion (revenue): prose decides
+    g = d3_gold()
+    a = ans(
+        num("5", "USD millions", "Alpha net income", primary=True),
+        num("9", "USD millions", "Beta net income"),
+        md="Alpha beat Beta and Gamma.",
+    )
+    s = score_row(row("D3", g), a)
+    assert s.correct is True and s.detail["method"] == "comparatives"
 
 
 def test_a_lowest_criterion_inverts_the_comparison() -> None:

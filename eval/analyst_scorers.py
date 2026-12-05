@@ -15,13 +15,20 @@ One entry point, ``score_row(row, answer, judge_label)``, pure and deterministic
   picks it: none of the OTHER variants' distinguishing words appear, one of its own appears (a
   variant with none is picked by not naming the other), and no second variant's value is given
   (a hedge picks neither). The question's formula wording is dropped from the text searched.
-- B2 (trend): direction, peak year and number of increases are read from the answer text with
-  word-boundary patterns; a percentage or dollar figure is never a count or a year; the peak year
-  is the one right after "peak"/"highest" (or "2023 was the peak").
-- D2 (rank): every company must be named; the order is the position of each one's first mention
-  (prose, then claim texts). D1/D3 (choice): the winner is read from comparatives and superlatives
-  ("A had less than B" makes B the winner), else from claimed values, else a single named company;
-  naming several companies with no direction is not correct. The chosen company AND the value.
+- Claimed values beat prose (ADR-057). B2 (trend): when every year of the series has a claimed
+  value, direction, peak year and number of increases are computed from those values; otherwise
+  they are read from the answer text with word-boundary patterns (a percentage or dollar figure is
+  never a count or a year; the peak year is the one right after "peak"/"highest").
+- D2 (rank): when every ranked company has a claimed value (a claim whose text names that company
+  and no other ranked one), the order is read from the values in the gold's direction (ties fall
+  back to the text); otherwise it is the position of each company's first mention (prose, then
+  claim texts), and every company must be named. D1/D3 (choice): the winner is read from the
+  claimed values when each named candidate has one and the answer's metric is the criterion
+  metric (D1); else from comparatives and superlatives ("A had less than B" makes B the winner),
+  else a single named company; naming several companies with no direction is not correct. The
+  chosen company AND the value.
+- Every scored row records ``detail["method"]``: how the verdict was read (``claim_values``,
+  ``first_mention``, ``prose`` ...). The harness stores ``detail`` per question in the results file.
 - F4: ``eval.metrics.premise_corrected`` on the label a judge gives against the generated
   correction sentence; E: the correctness judge against the gold points. No judge: unscored.
 """
@@ -222,7 +229,63 @@ _PEAK_BEFORE = re.compile(
 )
 
 
+_YEAR_TOKEN = re.compile(r"(?<![\d.,$])(?:19|20)\d{2}(?![\d,]|\.\d)")
+
+
+def _claimed_series(g: TrendGold, answer: Answer) -> dict[int, Decimal] | None:
+    """Year -> claimed value, when every year of the gold series has one: a numeric claim whose
+    text names that year and no other year of the series. None otherwise (read the prose)."""
+    years = [p.fiscal_year for p in g.series]
+    out: dict[int, Decimal] = {}
+    for c in numeric_claims(answer):
+        named = {int(y) for y in _YEAR_TOKEN.findall(normalize_question(c.text))} & set(years)
+        if len(named) != 1:
+            continue
+        (year,) = named
+        if year in out:
+            continue
+        try:
+            v = to_gold_unit(c.value, c.unit, g.unit)  # type: ignore[arg-type]
+        except (ValueError, InvalidOperation):
+            continue
+        if v.is_finite():
+            out[year] = v
+    return out if set(out) == set(years) else None
+
+
+def _trend_from_values(g: TrendGold, series: dict[int, Decimal]) -> AnalystScore | None:
+    """Direction, peak year and number of increases computed from the claimed series, by the same
+    rules as the gold. None when the peak is tied (the shape is then ambiguous: read the prose)."""
+    years = sorted(series)
+    top = max(series.values())
+    peaks = [y for y in years if series[y] == top]
+    if len(peaks) != 1:
+        return None
+    diffs = [series[b] - series[a] for a, b in zip(years, years[1:], strict=False)]
+    ups = sum(d > 0 for d in diffs)
+    direction = "increasing" if ups == len(diffs) else "decreasing" if ups == 0 else "mixed"
+    direction_ok, peak_ok, count_ok = (
+        direction == g.direction,
+        peaks[0] == g.peak_year,
+        ups == g.n_increases,
+    )
+    return AnalystScore(
+        direction_ok and peak_ok and count_ok,
+        {
+            "method": "claim_values",
+            "direction_ok": direction_ok,
+            "peak_ok": peak_ok,
+            "peak_years_read": peaks,
+            "n_increases_ok": count_ok,
+            "n_increases_read": [ups],
+        },
+    )
+
+
 def _trend(g: TrendGold, answer: Answer) -> AnalystScore:
+    series = _claimed_series(g, answer)
+    if series is not None and (by_values := _trend_from_values(g, series)) is not None:
+        return by_values
     raw = " ".join([answer.answer_markdown, *answer.caveats, *(c.text for c in answer.claims)])
     raw = " ".join(raw.lower().split())
     up = bool(_UP.search(_NEGATED_UP.sub(" ", raw)))
@@ -258,6 +321,7 @@ def _trend(g: TrendGold, answer: Answer) -> AnalystScore:
     return AnalystScore(
         direction_ok and peak_ok and count_ok,
         {
+            "method": "prose",
             "direction_ok": direction_ok,
             "peak_ok": peak_ok,
             "peak_years_read": sorted(peak_years),
@@ -276,32 +340,60 @@ def _mention_re(e: Any) -> re.Pattern[str]:
     return re.compile(rf"(?<![a-z0-9])(?:{alts})(?![a-z0-9])")
 
 
-def _order(answer: Answer, entities: Sequence[Any]) -> tuple[list[int] | None, str]:
+def _claim_values(answer: Answer, entities: Sequence[Any], unit: str) -> list[Decimal | None]:
+    """Per entity, the value of the first numeric claim whose text names it and no other entity of
+    ``entities`` (a claim naming two companies says nothing about either alone), brought into
+    ``unit``. None when no such claim exists or its unit cannot be reconciled."""
+    rx = [_mention_re(e) for e in entities]
+    out: list[Decimal | None] = [None] * len(entities)
+    for c in numeric_claims(answer):
+        text = normalize_question(c.text)
+        named = [i for i, r in enumerate(rx) if r.search(text)]
+        if len(named) != 1 or out[named[0]] is not None:
+            continue
+        try:
+            v = to_gold_unit(c.value, c.unit, unit)  # type: ignore[arg-type]
+        except (ValueError, InvalidOperation):
+            continue
+        if v.is_finite():
+            out[named[0]] = v
+    return out
+
+
+def _first_mention_order(answer: Answer, entities: Sequence[Any]) -> list[int] | None:
     """Entity indices in the order of their FIRST mention in the answer text (the prose, then the
-    claim texts). Every entity must be mentioned."""
+    claim texts). None when an entity is not mentioned."""
     text = normalize_question(" ".join([answer.answer_markdown, *(c.text for c in answer.claims)]))
     pos: list[int] = []
     for e in entities:
         m = _mention_re(e).search(text)
         if m is None:
-            return None, "missing_company"
+            return None
         pos.append(m.start())
-    return sorted(range(len(entities)), key=lambda i: pos[i]), "first_mention"
+    return sorted(range(len(entities)), key=lambda i: pos[i])
+
+
+def _order(
+    answer: Answer, entities: Sequence[Any], unit: str, descending: bool
+) -> tuple[list[int] | None, str]:
+    """Entity indices in rank order: by claimed values in the gold's direction when every entity
+    has one and no two are equal (``claim_values``), else by first mention (``first_mention``)."""
+    values = _claim_values(answer, entities, unit)
+    if all(v is not None for v in values) and len({*values}) == len(values):
+        ordered = sorted(
+            range(len(entities)), key=lambda i: values[i] or Decimal(0), reverse=descending
+        )
+        return ordered, "claim_values"
+    order = _first_mention_order(answer, entities)
+    return order, ("first_mention" if order is not None else "missing_company")
 
 
 def _rank(g: RankGold, answer: Answer) -> AnalystScore:
     entities = [r.entity for r in g.ranking]
-    order, how = _order(answer, entities)
+    order, how = _order(answer, entities, g.ranking[0].unit, g.order == "descending")
     if order is None:
-        return AnalystScore(False, {"reason": how})
+        return AnalystScore(False, {"reason": how, "method": how})
     return AnalystScore(order == list(range(len(entities))), {"read_order": order, "method": how})
-
-
-def _claim_value_for(answer: Answer, entity: Any) -> Decimal | None:
-    for c in numeric_claims(answer):
-        if _mention_re(entity).search(normalize_question(c.text)):
-            return c.value
-    return None
 
 
 _POS_CMP = re.compile(
@@ -354,6 +446,13 @@ def _comparative_scores(text: str, named: Sequence[Any]) -> tuple[dict[int, int]
 
 
 def _winner(g: ChoiceGold, answer: Answer, named: list[Any]) -> tuple[Any | None, str]:
+    if len(named) >= 2 and g.answer_metric == g.criterion_metric:
+        values = _claim_values(answer, named, g.candidates[0].unit)
+        if all(v is not None for v in values) and len({*values}) == len(values):
+            pick = max if g.extreme == "highest" else min
+            return named[pick(range(len(named)), key=lambda i: values[i] or Decimal(0))], (
+                "claim_values"
+            )
     text = " ".join([answer.answer_markdown, *(c.text for c in answer.claims)])
     larger, smaller = _comparative_scores(text, named)
     for i in range(len(named)):
@@ -370,12 +469,6 @@ def _winner(g: ChoiceGold, answer: Answer, named: list[Any]) -> tuple[Any | None
         if len(losers) == len(named) - 1 and score[next(i for i in score if i not in losers)] >= 0:
             return named[next(i for i in score if i not in losers)], "comparatives_by_elimination"
         return None, "ambiguous_or_reversed_comparison"
-    attributed = {e.cik: _claim_value_for(answer, e) for e in named}
-    if len(named) >= 2 and all(v is not None for v in attributed.values()):
-        if len(set(attributed.values())) > 1:
-            pick = max if g.extreme == "highest" else min
-            winner = pick(named, key=lambda e: attributed[e.cik] or Decimal(0))
-            return winner, "claimed_values"
     if len(named) == 1:
         return named[0], "single_named"
     return None, "ambiguous_direction"
@@ -385,15 +478,17 @@ def _choice(g: ChoiceGold, answer: Answer) -> AnalystScore:
     text = answer_text(answer)
     named = [e for e in (r.entity for r in g.candidates) if _mention_re(e).search(text)]
     if not named:
-        return AnalystScore(False, {"reason": "no_candidate_named"})
+        return AnalystScore(False, {"reason": "no_candidate_named", "method": "no_candidate_named"})
     winner, method = _winner(g, answer, named)
     value_ok = match_numbers(answer, [g.answer])[0]
     if winner is None:
-        return AnalystScore(False, {"winner_method": method, "value_ok": value_ok})
+        return AnalystScore(
+            False, {"winner_method": method, "method": method, "value_ok": value_ok}
+        )
     chosen_ok = winner.cik == g.chosen.cik
     return AnalystScore(
         chosen_ok and value_ok,
-        {"chosen_ok": chosen_ok, "value_ok": value_ok, "winner_method": method},
+        {"chosen_ok": chosen_ok, "value_ok": value_ok, "winner_method": method, "method": method},
     )
 
 
@@ -439,8 +534,8 @@ def _narrative(
     return AnalystScore(financebench_correct(label), {"judge_label": label})
 
 
-def score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | None) -> AnalystScore:
-    """Score one answer against one typed gold (shared by rows and conversation turns)."""
+def _score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | None) -> AnalystScore:
+    """Score one answer against one typed gold."""
     if isinstance(gold, MissingGold):
         return _missing(gold, answer)
     if not answer.claims:
@@ -460,6 +555,26 @@ def score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | Non
     if isinstance(gold, NarrativeGold):
         return _narrative(gold, question, answer, judge)
     raise ValueError(f"no scorer for gold kind {getattr(gold, 'kind', type(gold))!r}")
+
+
+_DEFAULT_METHOD = {
+    "NumbersGold": "claim_value",
+    "VariantGold": "claim_value_and_label",
+    "MissingGold": "claims_stated",
+    "PremiseGold": "judge",
+    "NarrativeGold": "judge",
+}
+
+
+def score_gold(gold: Any, question: str, answer: Answer, judge: JudgeLabel | None) -> AnalystScore:
+    """Score one answer against one typed gold (shared by rows and conversation turns). Every
+    result carries ``detail["method"]``: how the verdict was read."""
+    result = _score_gold(gold, question, answer, judge)
+    if "method" in result.detail:
+        return result
+    method = "abstained" if result.detail.get("state") == "abstained" else None
+    method = method or _DEFAULT_METHOD.get(type(gold).__name__, "prose")
+    return AnalystScore(result.correct, {**result.detail, "method": method})
 
 
 def score_conversation(
