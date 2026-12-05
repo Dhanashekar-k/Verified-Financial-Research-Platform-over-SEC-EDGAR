@@ -7,6 +7,7 @@ categories are a hand audit by Claude (2026-12-03), not a measured result.
 
 from __future__ import annotations
 
+import argparse
 import collections
 import csv
 import json
@@ -34,9 +35,61 @@ def doctype(doc: str) -> str:
     return "10-Q" if re.search(r"Q\d_10Q", doc) else "10-K"
 
 
+def state_of(q: dict) -> str:
+    """correct / wrong / abstained, from the harness's own outcome state when the row has one."""
+    st = q.get("state")
+    if st in ("correct", "wrong", "abstained", "answered"):
+        return st
+    return {"correct": "correct", "refused": "abstained"}.get(outcome(q), "wrong")
+
+
+def gold_page_in_context(rows: list[dict], gold_chunks: dict, gold: dict, field: str, cap) -> str:
+    """Of the FinanceBench rows that reached retrieval, how many had a gold-document page among
+    the chunks the writer was shown (``field``; ``cap`` keeps only the first N for old files)."""
+    reached = hit = 0
+    for q in rows:
+        shown = q.get(field) or []
+        if not shown:
+            continue
+        shown = shown[:cap] if cap else shown
+        reached += 1
+        pages = set(gold_chunks[q["id"]])
+        hit += any(c in pages for c in shown)
+    return f"{hit} of {reached}"
+
+
+def new_run_report(new: dict, gold: dict, gold_chunks: dict, old: dict) -> None:
+    rows = new["per_question"]
+    print("\n== NEW RUN:", new["run_id"], "(", new["config"]["system"], ", verifier",
+          new["config"].get("verifier"), ")")
+    by_id = {q["id"]: q for q in rows}
+    cats = list(csv.DictReader(CATS.open()))
+    print("old miss buckets (dev_miss_categories.csv: set / category) -> outcome in the NEW run")
+    buckets: dict[tuple[str, str], collections.Counter] = collections.defaultdict(collections.Counter)
+    for r in cats:
+        q = by_id.get(r["id"])
+        buckets[(r["set"], r["category"])][state_of(q) if q else "not run"] += 1
+    for (st, cat), c in sorted(buckets.items()):
+        print(f"  {st:<13} {cat:<12} n={sum(c.values()):<3}",
+              {k: c.get(k, 0) for k in ("correct", "wrong", "abstained", "answered")})
+    fb = [q for q in rows if q["set"] == "financebench"]
+    print("FinanceBench dev outcomes now:", dict(collections.Counter(state_of(q) for q in fb)))
+    old_fb = [q for q in old["per_question"] if q["set"] == "financebench"]
+    print("gold page in the writer's context (rows that reached retrieval):")
+    print("  before (old engine, top 8 shown):", gold_page_in_context(old_fb, gold_chunks, gold, "retrieved_top20", 8))
+    print("  after  (this run, shown_chunk_ids):", gold_page_in_context(fb, gold_chunks, gold, "shown_chunk_ids", None))
+    print("  after, harness key recall_in_context: mean",
+          new["sets"]["financebench"].get("recall_in_context"))
+
+
 def main() -> None:
-    eng = json.loads(ENGINE.read_text())
-    base = json.loads(BASE.read_text())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--engine", type=Path, default=ENGINE, help="the old engine dev run (default)")
+    ap.add_argument("--baseline", type=Path, default=BASE)
+    ap.add_argument("--new", type=Path, default=None, help="a new engine run: per-bucket outcomes and the gold-page-in-context count")
+    args = ap.parse_args()
+    eng = json.loads(args.engine.read_text())
+    base = json.loads(args.baseline.read_text())
     gold = {
         r["id"]: r
         for r in map(json.loads, Path("eval/sets/financebench.jsonl").read_text().splitlines())
@@ -110,6 +163,10 @@ def main() -> None:
     print("  numeric accuracy with verifier:", arm["numeric_accuracy"]["count"], "/", arm["numeric_accuracy"]["n"])
     print("  false refusal:", v["arms"]["engine"]["answerable_false_refusal"]["count"], "->",
           arm["answerable_false_refusal"]["count"], "of", arm["answerable_false_refusal"]["n"])
+
+
+    if args.new:
+        new_run_report(json.loads(args.new.read_text()), gold, gold_chunks, eng)
 
 
 if __name__ == "__main__":
