@@ -58,7 +58,6 @@ from app.engine.verify.models import (
 from app.engine.verify.pipeline import DEFAULT_VERIFIER, Verifier, verify_answer
 
 VERSION = "0.7.0"
-SQL_FALLBACK_ENV = "ENGINE_SQL_FALLBACK"
 MIN_COMPANIES_FOR_A_FISCAL_YEAR = 100
 TRACKED_CIKS_PATH = Path("data/targets/tracked_ciks.csv")
 OUT_OF_SCOPE_REASON = (

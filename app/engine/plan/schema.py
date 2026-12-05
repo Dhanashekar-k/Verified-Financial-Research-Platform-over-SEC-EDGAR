@@ -176,7 +176,7 @@ class CompileOutcome(BaseModel):
 
 class UnsupportedPlan(Exception):
     """The plan cannot be compiled at all (no operation, no metric, a company without a CIK, ...).
-    The engine refuses, or uses the guarded SQL fallback when ``ENGINE_SQL_FALLBACK=on``."""
+    The engine falls back to the filing text (labelled) or refuses; it never writes SQL."""
 
     def __init__(self, reason: str) -> None:
         super().__init__(reason)

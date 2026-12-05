@@ -15,7 +15,7 @@ Plans and contracts live in `docs/plan/`:
 3. **Don't implement Shekar-owned modules** (listed below). You may create an initial stub file once, write tests for them, review them and explain them. Propose changes as diffs in chat only.
 4. **Tests never call real external services.** Only the LLM boundary (`app/llm`) and SEC HTTP (`pipelines/fetch/sec_client.py`) may be stubbed. Don't mock the unit under test. `EDGARQA_LLM_MODE=stub` is the default in tests; sockets to `api.anthropic.com` and `sec.gov` are blocked unless a test is marked `@pytest.mark.live`.
 5. **The API key variable is `EDGARQA_ANTHROPIC_API_KEY`.** Never create or reference `ANTHROPIC_API_KEY`.
-6. **The LLM never writes SQL on the main path and never does arithmetic.** Numbers come from the plan compiler with provenance expressions. Text-to-SQL exists only as the guarded fallback (`app/engine/sql_guard`), off by default.
+6. **The LLM never writes SQL on the main path and never does arithmetic.** Numbers come from the plan compiler with provenance expressions, or from a `calc` claim that code evaluates from cited inputs. There is no text-to-SQL path (ADR-050); `app/engine/sql_guard` is kept as a tested security artefact only.
 7. **Contracts first:** if a schema or JSON shape must change, stop and ask. Then update `docs/plan/05_data_contracts.md`, then the Pydantic models, then the code, then add an ADR.
 8. **Cloud safety:** never run `terraform apply/destroy`, mutating `aws` commands, `make emr-run`, `make deploy` or `make destroy*` unless Shekar explicitly asks in this session. `fmt`/`validate` are fine.
 9. **SEC access:** always go through `sec_client` (User-Agent from `SEC_USER_AGENT`, ≤ 8 req/s, retries with backoff).
@@ -63,12 +63,12 @@ Deadline reality: a working 80% shipped soon beats a perfect 100% weeks late. Op
 ## Explain before consequential actions
 Before any command that mutates cloud state (AWS, `terraform apply`, Glue/EMR runs), deploys, spends money, deletes or overwrites data, or pushes to git: first write ONE short plain-English paragraph (what it does, what it changes, the risk), then run it. Do not explain read-only commands (ls, grep, cat, Athena SELECTs).
 
-## Current status (2026-11-21)
-- **Milestones:** M0, M1, M2 complete. M2 parse success 88.5% strict / 99.06% lenient, closed on the DoD "or documented" branch (residual in ADR-028/031); section accuracy 49/50 = 98% (n=50, in-sample). Next: M3 (embeddings + serving store).
-- **Cloud:** AWS Free plan, account 019593222039, us-east-2, in an Org whose SCP denies EMR Serverless, so ALL Spark runs on AWS Glue 5.0, never EMR. M3's distributed embedding is therefore Glue or local fastembed.
+## Current status (2026-12-05)
+- **Milestones:** M0 to M5 closed (M5 engine, ADR-047/048). **M6 verifier: four cores committed, off by default until its reshape in Sprint V; it comes back in this release** (the dev ablation was negative as specified, `eval/results/verifier/ablation_dev.json`; ADR-050). The work now follows `docs/review/08_fast_finish.md`: full scope at about 80% polish, two lanes (main checkout and the `edgar-api` worktree). The eval pre-registration is `docs/review/05_eval_design.md` as committed in 226deee (pin: `eval/gen/analyst_v2_prereg.json`); `05b` was withdrawn.
+- **Cloud:** AWS Free plan, account 019593222039, us-east-2, in an Org whose SCP denies EMR Serverless, so ALL Spark runs on AWS Glue 5.0, never EMR.
 - **Auth:** `aws login --profile edgarqa` (session expires ~hourly). Terraform/boto3 need exported creds + `botocore[crt]`; us-east-1 only for Budgets/Cost Explorer APIs.
 - **Conventions:** smoke namespaces (`lake.*_smoke`) for first cloud runs; Glue jobs `max_retries 0`; commit AND push each step; decisions go to `docs/decisions.md` ADRs; gold eval stays parser-independent and is never edited to raise a score after seeing it.
-- **Gotchas:** zsh does not word-split `$A` (use a shell function); merge deletes use an anti-join / `NOT EXISTS`, never `NOT IN` (O(n²) on the full table; it timed out the M2 re-parse).
+- **Gotchas:** zsh does not word-split `$A` (use a shell function); merge deletes use an anti-join / `NOT EXISTS`, never `NOT IN`.
 - **Open loose ends (Shekar):** ADR Consequences review (026-031), 5-in-browser fragment check, `corpus_smoke` DB + orphaned `warehouse/` prefixes, Aurora `database-1`, dollar cost NOT MEASURED.
 
 ## Decision log + end-of-session commit

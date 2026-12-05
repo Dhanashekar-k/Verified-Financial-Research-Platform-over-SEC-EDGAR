@@ -1,12 +1,12 @@
-"""Guarded text-to-SQL fallback: validate a model-written SELECT before it can run.
+"""SQL guard: validate a model-written SELECT before it can run (a security artefact, not wired in).
 
 Shekar-owned module. Implemented by Claude at Shekar's request (2026-11-25, ADR-047) against
 `tests/unit/engine/test_sql_guard.py`; Shekar reviews it with /interview-me.
 
 M05 section 3.5: exactly one SELECT; tables limited to ``{facts, companies}``; functions limited
 to an allow-list; no comments, no chained statements, no writing CTEs; LIMIT injected or clamped
-to 200. The fallback is off by default (``ENGINE_SQL_FALLBACK``) and never on the main path
-(CLAUDE.md rule 6).
+to 200. Nothing in the engine calls it: the text-to-SQL fallback was removed (ADR-050) and the guard and
+its tests are kept as a security artefact.
 
 How it holds:
 

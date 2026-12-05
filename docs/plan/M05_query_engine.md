@@ -57,7 +57,7 @@ Write `metric_catalog.yaml` (format in `05_data_contracts.md` §4.2) for about 5
 `sql_guard.validate(sql) -> SafeSQL | Rejection`, using sqlglot:
 - Exactly one `SELECT` statement; tables/views limited to `{facts, companies}`; functions limited to an allow-list (`sum, avg, min, max, count, round, abs, coalesce`); no comments, no `;`-chained statements, no CTEs that write.
 - Inject or clamp `LIMIT 200`. Execute as the role `edgarqa_ro` (`GRANT SELECT` on views only) with `SET LOCAL statement_timeout = '2s'`.
-- Used only when `compile()` raises `UnsupportedPlan` **and** `ENGINE_SQL_FALLBACK=on`. Its results get `provenance.type = "sql"`, carrying the row fact IDs, and are verified the same way.
+- **Removed (ADR-050).** The text-to-SQL fallback was never wired in; the guard is kept as a tested security artefact only.
 - Tests: a corpus of 30 malicious or invalid SQL strings must all be rejected (DROP, UPDATE, `pg_sleep`, `COPY`, `;` chaining, comment tricks, system catalogs, `dblink`).
 
 ### 3.6 Retrieval pipeline (3 h)
