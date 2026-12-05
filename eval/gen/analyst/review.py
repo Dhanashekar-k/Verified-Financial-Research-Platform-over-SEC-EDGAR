@@ -1,0 +1,173 @@
+"""The two review sheets Shekar fills in, and the parsers ``promote_gold`` reads them with.
+
+``review_text.md``: every family E item (60): question, cited passage, gold points, and a
+decision line (accept, edit or reject). ``review_numeric.md``: 30 rows stratified across A to D:
+the SQL value, the filing URL, the statement line to check and a verdict line (agree or
+disagree). The sheets are plain markdown so they can be edited in any editor.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+
+from eval.gen.analyst.core import Cand, stable_int
+from eval.gen.analyst.family_e import TextDraft
+from eval.gen.analyst.metrics import METRICS, STATEMENT_NAME
+from eval.gen.analyst.source import FactSource
+from eval.schemas import AnalystRow
+
+NUMERIC_ROWS = 30
+NUMERIC_SUBTYPES = ("A1", "A2", "A3", "A4", "B1", "B2", "B3", "C1", "C2", "C3", "C4", "C5")
+NUMERIC_SUBTYPES += ("D1", "D2", "D3")
+MIN_AGREE = 28
+TAG_INFO = {t: (m.name, m.stmt, m.label) for m in METRICS.values() for t in m.tags}
+VERDICTS = ("agree", "disagree", "pending")
+DECISIONS = ("accept", "edit", "reject", "pending")
+
+
+def describe_gold(gold: Any) -> str:
+    k = gold.kind
+    if k == "numbers":
+        return "; ".join(f"{n.label} = {n.value} {n.unit}" for n in gold.values)
+    if k == "variants":
+        return "; ".join(
+            f"{v.label}{' (default)' if v.is_default else ''} = {v.number.value} {v.number.unit}"
+            for v in gold.variants
+        )
+    if k == "trend":
+        s = ", ".join(f"FY{p.fiscal_year}: {p.value}" for p in gold.series)
+        return f"{s}; {gold.direction}, peak {gold.peak_year}, {gold.n_increases} increases"
+    if k == "rank":
+        return f"{gold.order}: " + " > ".join(f"{r.entity.name} ({r.value})" for r in gold.ranking)
+    if k == "choice":
+        return (
+            f"{gold.extreme} {gold.criterion_metric}: {gold.chosen.name}; "
+            f"{gold.answer_metric} = {gold.answer.value} {gold.answer.unit}"
+        )
+    return k
+
+
+def pick_numeric_rows(
+    rows: list[tuple[AnalystRow, Cand]], seed: int
+) -> list[tuple[AnalystRow, Cand]]:
+    """30 rows, stratified across A to D: two per subtype in seeded order, then fill."""
+    by_sub: dict[str, list[tuple[AnalystRow, Cand]]] = {s: [] for s in NUMERIC_SUBTYPES}
+    for r, c in rows:
+        if r.subtype in by_sub and r.author == "generator":
+            by_sub[r.subtype].append((r, c))
+    for s in by_sub:
+        by_sub[s].sort(key=lambda rc: stable_int("rn", rc[0].id, seed))
+    out: list[tuple[AnalystRow, Cand]] = []
+    for rnd in range(NUMERIC_ROWS):  # round-robin until 30 or exhausted
+        for s in NUMERIC_SUBTYPES:
+            if len(out) < NUMERIC_ROWS and rnd < len(by_sub[s]):
+                out.append(by_sub[s][rnd])
+        if len(out) >= NUMERIC_ROWS:
+            break
+    return out
+
+
+def numeric_sheet(rows: list[tuple[AnalystRow, Cand]], source: FactSource) -> str:
+    lines = [
+        "# analyst_v2 numeric spot check (30 rows)",
+        "",
+        "For each row open the filing and look at the statement line named below. Set the "
+        "`Verdict:` line to `agree` if the line shows the SQL value (or the inputs that give it), "
+        "else `disagree`. At least 28 of 30 must agree before promotion; disagreements go back "
+        "for a generator fix, they are not edited away.",
+        "",
+    ]
+    for i, (row, cand) in enumerate(rows, start=1):
+        lines += [f"### {i}. {row.id} ({row.subtype})", f"- Question: {row.question}"]
+        lines.append(f"- SQL value: {describe_gold(row.gold)}")
+        for f in cand.facts:
+            metric, stmt, label = TAG_INFO.get(f.tag, (f.tag, "?", f.tag))
+            lines.append(
+                f'- Statement line: {STATEMENT_NAME.get(stmt, stmt)}, "{label}" ({f.tag}), '
+                f"period ending {f.period_end}, filed {f.filed}, value {f.value}, "
+                f"{source.filing_url(f.cik, f.accession)}"
+            )
+        lines += ["- Verdict: pending", ""]
+    return "\n".join(lines) + "\n"
+
+
+@dataclass(frozen=True)
+class NumericVerdict:
+    id: str
+    verdict: str
+
+
+def parse_numeric_sheet(text: str) -> list[NumericVerdict]:
+    out: list[NumericVerdict] = []
+    cur: str | None = None
+    for line in text.splitlines():
+        if m := re.match(r"^### \d+\. (\S+)", line):
+            cur = m.group(1)
+        elif cur and (m := re.match(r"^- Verdict:\s*(\w+)", line)):
+            v = m.group(1).lower()
+            if v not in VERDICTS:
+                raise ValueError(f"{cur}: verdict {v!r} is not one of {VERDICTS}")
+            out.append(NumericVerdict(cur, v))
+            cur = None
+    return out
+
+
+def text_sheet(items: list[tuple[AnalystRow, TextDraft]]) -> str:
+    lines = [
+        "# analyst_v2 text review (family E)",
+        "",
+        "For each item check every gold point against the cited passage. Set `Decision:` to "
+        "`accept`, `edit` (change the Question or the points below, then set edit) or `reject` "
+        "(the item is dropped). Nothing is gold until you promote it.",
+        "",
+    ]
+    for i, (row, d) in enumerate(items, start=1):
+        lines += [f"### {i}. {row.id} ({row.subtype})", f"Question: {row.question}"]
+        if d.gold.change is not None:
+            lines.append(f"SQL change: {d.gold.change.value} (fraction, from the facts view)")
+        lines.append("Passage:")
+        for ch in d.source_chunks:
+            lines.append(f"> [{ch['chunk_id']}]")
+            lines += [f"> {p}" for p in ch["text"].splitlines() if p.strip()]
+        lines.append("Gold points:")
+        lines += [f"- {p}" for p in d.gold.gold_points]
+        lines.append(f"Draft note: usable={d.usable}; {d.note}".rstrip("; "))
+        lines += ["Decision: pending", ""]
+    return "\n".join(lines) + "\n"
+
+
+@dataclass(frozen=True)
+class TextDecision:
+    id: str
+    decision: str
+    question: str
+    points: list[str]
+
+
+def parse_text_sheet(text: str) -> list[TextDecision]:
+    out: list[TextDecision] = []
+    cur: dict[str, Any] | None = None
+    in_points = False
+    for line in text.splitlines():
+        if m := re.match(r"^### \d+\. (\S+)", line):
+            cur = {"id": m.group(1), "question": "", "points": []}
+            in_points = False
+        elif cur is None:
+            continue
+        elif line.startswith("Question:"):
+            cur["question"] = line.removeprefix("Question:").strip()
+        elif line.startswith("Gold points:"):
+            in_points = True
+        elif in_points and line.startswith("- "):
+            cur["points"].append(line[2:].strip())
+        elif line.startswith("Draft note:") or line.startswith("Decision:"):
+            in_points = False
+            if line.startswith("Decision:"):
+                d = line.removeprefix("Decision:").strip().lower().split()[0]
+                if d not in DECISIONS:
+                    raise ValueError(f"{cur['id']}: decision {d!r} is not one of {DECISIONS}")
+                out.append(TextDecision(cur["id"], d, cur["question"], cur["points"]))
+                cur = None
+    return out

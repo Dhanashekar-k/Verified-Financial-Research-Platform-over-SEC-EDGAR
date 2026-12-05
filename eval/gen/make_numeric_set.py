@@ -964,9 +964,10 @@ def needed_tags(catalog: dict[str, MetricDef], verified: set[str]) -> list[str]:
     return sorted({t for n in names for t in (catalog[n].tags or [])})
 
 
-def fsds_pre_presentation(table_dir: Path) -> Presentation:
-    """Income-statement tags per accession from the local FSDS ``pre`` table (current Iceberg
-    snapshot): stmt = 'IS' and not parenthetical."""
+def fsds_pre_presentation(table_dir: Path, stmts: Sequence[str] = ("IS",)) -> Presentation:
+    """Tags per accession shown on the given statements (default: the income statement only) in
+    the local FSDS ``pre`` table (current Iceberg snapshot): ``stmt`` in ``stmts``, not
+    parenthetical. ``stmts`` was added for analyst_v2's face-statement rule (BS, IS, CF)."""
 
     def load(accessions: set[str]) -> dict[str, frozenset[str]]:
         import duckdb
@@ -978,9 +979,9 @@ def fsds_pre_presentation(table_dir: Path) -> Presentation:
             duckdb.connect()
             .execute(
                 "SELECT adsh, list(DISTINCT tag) FROM read_parquet(?) "
-                "WHERE stmt = 'IS' AND inpth = 0 "
+                "WHERE stmt IN (SELECT unnest(?::VARCHAR[])) AND inpth = 0 "
                 "AND adsh IN (SELECT unnest(?::VARCHAR[])) GROUP BY adsh",
-                [snap.files, sorted(accessions)],
+                [snap.files, list(stmts), sorted(accessions)],
             )
             .fetchall()
         )

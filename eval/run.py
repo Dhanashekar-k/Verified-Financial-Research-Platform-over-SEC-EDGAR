@@ -36,9 +36,14 @@ from app.engine.longctx import NotApplicable
 from app.llm.client import BatchGaveUp, BatchPending, LLMClient, LLMResponseError
 from app.llm.types import LLMMode, Usage
 from eval import metrics
+from eval.analyst_scorers import score_row
 from eval.judges.narrative import InvalidJudgeOutput
 from eval.schemas import (
+    ANALYST_DIR,
+    ANALYST_FAMILIES,
     SET_FILES,
+    AnalystConversation,
+    AnalystRow,
     ClaimsResult,
     CostSummary,
     FinanceBenchRow,
@@ -50,6 +55,7 @@ from eval.schemas import (
     RunConfig,
     SetResult,
     UnanswerableRow,
+    load_analyst_family,
     load_set,
 )
 from eval.splits import check_coverage, ids_for
@@ -89,6 +95,20 @@ RECORDED_BASELINE_TOP_K = 8  # eval/results/*baseline-0.2.0*: `--system baseline
 RECALL_KS = (5, 10, 20)
 MAX_BATCH_ROUNDS = 6
 ANSWERABLE = ("numeric", "financebench", "narrative")
+# analyst_v2 (ADR-055). Family G (multi-turn) needs a conversation runner; it is not in this
+# harness, and F is judged on abstaining (F1) or correcting (F4), so it is not "answerable".
+ANALYST_RUNNABLE = tuple(f"analyst_{f.lower()}" for f in ANALYST_FAMILIES if f != "G")
+ANALYST_ANSWERABLE = tuple(n for n in ANALYST_RUNNABLE if n != "analyst_f")
+
+
+def is_answerable(set_name: str) -> bool:
+    return set_name in ANSWERABLE or set_name in ANALYST_ANSWERABLE
+
+
+def analyst_dir(sets_dir: Path) -> Path:
+    """The promoted ``analyst_v2`` set, else its drafts (Sprint B runs on drafts)."""
+    promoted = sets_dir / ANALYST_DIR
+    return promoted if promoted.exists() else sets_dir / "drafts" / ANALYST_DIR
 
 
 @dataclass
@@ -193,6 +213,8 @@ def _score(
         else:
             s["correct"] = None
         _recall(outcome, gold_chunks.get(row.id, []))
+    elif isinstance(row, AnalystRow):
+        _score_analyst(outcome, row, ans, judge)
     elif isinstance(row, NarrativeRow):
         if judge is not None:
             from eval.judges.narrative import judge_narrative
@@ -210,6 +232,31 @@ def _score(
             s["contradiction"] = nverdict.contradiction
         s["correct"] = None  # narrative has no single correct flag; coverage is the metric
         _recall(outcome, row.gold_chunk_ids)
+
+
+def _score_analyst(
+    outcome: Outcome, row: AnalystRow, ans: Answer, judge: AccountingLLM | None
+) -> None:
+    """analyst_v2 rows (ADR-055): code scores numbers, ranks and abstentions; the correctness
+    judge sees F4 (against the generated correction) and E (against the gold points) only."""
+    s = outcome.scores
+    mark = len(judge.ledger) if judge is not None else 0
+
+    def label(question: str, gold_text: str, answer: Answer) -> str:
+        from eval.judges.correctness import judge_correctness
+
+        assert judge is not None
+        verdict, _ = judge_correctness(judge, question, gold_text, answer)  # type: ignore[arg-type]
+        s["judge_label"], s["judge_reason"] = verdict.label, verdict.reason
+        return verdict.label
+
+    try:
+        result = score_row(row, ans, label if judge is not None else None)
+    finally:  # a billed judge failure still costs money
+        if judge is not None:
+            outcome.judge_usage += judge.ledger[mark:]
+    s["correct"] = result.correct
+    s["detail"] = result.detail
 
 
 def _recall(outcome: Outcome, gold: list[str]) -> None:
@@ -306,7 +353,7 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
         res["judge_errors"] = sum("judge_error" in o.scores for o in rows)
         res["scoring_errors"] = sum("scoring_error" in o.scores for o in rows)
         sets[name] = SetResult.model_validate(res)
-    answerable = [o for o in outcomes if o.set_name in ANSWERABLE]
+    answerable = [o for o in outcomes if is_answerable(o.set_name)]
     fr, _, _ = _with_ci([o.scores.get("refused") for o in answerable])
     sets["answerable_false_refusal"] = fr
     pooled = [o for o in answerable if o.set_name != "narrative"]
@@ -404,19 +451,29 @@ def _git_sha() -> str:
 def _load_rows(
     set_names: list[str], split: str, sets_dir: Path, splits_path: Path
 ) -> list[tuple[str, BaseModel, str | None]]:
-    splits = json.loads(splits_path.read_text()) if splits_path.exists() else None
+    legacy = json.loads(splits_path.read_text()) if splits_path.exists() else None
+    a_dir = analyst_dir(sets_dir)
+    a_splits_path = a_dir / "splits.json"
+    analyst = json.loads(a_splits_path.read_text()) if a_splits_path.exists() else None
     out: list[tuple[str, BaseModel, str | None]] = []
     for name in set_names:
+        if name == "analyst_g":
+            raise SystemExit("analyst_g (multi-turn) needs a conversation runner; not built yet")
+        is_analyst = name in ANALYST_RUNNABLE
+        splits = analyst if is_analyst else legacy
         keep = ids_for(split, name, splits)
-        rows = load_set(name, sets_dir)
+        rows: list[Any] = (
+            load_analyst_family(name, a_dir) if is_analyst else load_set(name, sets_dir)
+        )
         if splits and name in splits["sets"]:
-            check_coverage(name, {r.id for r in rows}, splits)  # type: ignore[attr-defined]
+            check_coverage(name, {r.id for r in rows}, splits)
         for row in rows:
-            rid = row.id  # type: ignore[attr-defined]
-            if keep is None or rid in keep:
+            if isinstance(row, AnalystConversation):
+                continue
+            if keep is None or row.id in keep:
                 which = None
                 if splits and name in splits["sets"]:
-                    which = "dev" if rid in set(splits["sets"][name]["dev"]) else "test"
+                    which = "dev" if row.id in set(splits["sets"][name]["dev"]) else "test"
                 out.append((name, row, which))
     return out
 
@@ -711,7 +768,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--no-judge",
         action="store_true",
-        help="skip LLM judges (FinanceBench and narrative are then unscored)",
+        help="skip LLM judges (FinanceBench, narrative, analyst E and F4 are then unscored)",
     )
     ap.add_argument(
         "--sample",
@@ -753,6 +810,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.split == "test":
         print("NOTE: test split. Iterate on dev; run test only at milestones (rules/eval.md).")
     set_names = [s.strip() for s in args.sets.split(",") if s.strip()]
+    if "analyst" in set_names:  # every runnable analyst_v2 family
+        set_names = [n for s in set_names for n in (ANALYST_RUNNABLE if s == "analyst" else (s,))]
     composer = COMPOSERS[args.composer or default_composer(args.system)]
     timeout = {} if args.request_timeout is None else {"request_timeout_s": args.request_timeout}
     client = LLMClient(

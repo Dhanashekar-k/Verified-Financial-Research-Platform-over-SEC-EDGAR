@@ -9,12 +9,13 @@ narrative and retrieval metrics ride along.
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, PlainSerializer
+from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, model_validator
 
 # Money is Decimal in code and a JSON number in the results file (section 6 shows numbers).
 # Costs are sums of per-token prices with at most ~10 significant digits, which float holds.
@@ -127,6 +128,285 @@ def load_set(name: str, sets_dir: Path = Path("eval/sets")) -> list[BaseModel]:
         except ValueError as err:
             raise ValueError(f"{path}:{lineno}: {err}") from err
     return rows
+
+
+# --- analyst_v2 rows (05_data_contracts.md section 6, ADR-055) -----------------------------------
+
+ANALYST_DIR = "analyst_v2"
+ANALYST_FAMILIES = ("A", "B", "C", "D", "E", "F", "G")
+ANALYST_SET_FILES: dict[str, str] = {
+    f"analyst_{f.lower()}": f"family_{f.lower()}.jsonl" for f in ANALYST_FAMILIES
+}
+AnalystUnit = Literal["USD", "shares", "USD/shares", "ratio", "multiple", "days"]
+AnalystSubtype = Literal[
+    "A1", "A2", "A3", "A4", "B1", "B2", "B3", "C1", "C2", "C3", "C4", "C5",
+    "D1", "D2", "D3", "E1", "E2", "F1", "F2", "F3", "F4", "F5",
+]  # fmt: skip
+ANALYST_SUBTYPES: tuple[str, ...] = AnalystSubtype.__args__  # type: ignore[attr-defined]
+Author = Literal["generator", "analyst", "shekar"]
+SecondSourceStatus = Literal["match", "unchecked", "n/a"]
+
+
+class AnalystNumber(BaseModel):
+    """One gold number. Correct when |v - value| <= max(tolerance_abs, tolerance_rel * |value|)
+    after the claim is normalised to ``unit``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    value: Decimal
+    unit: AnalystUnit
+    tolerance_rel: Decimal
+    tolerance_abs: Decimal
+    tolerance_basis: str
+
+
+class Entity(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cik: int
+    name: str
+    aliases: list[str] = []
+
+
+class RankEntry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    entity: Entity
+    value: Decimal
+    unit: AnalystUnit
+
+
+class TrendPoint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    fiscal_year: int
+    value: Decimal
+
+
+class Variant(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    formula: str
+    keywords: list[str]
+    is_default: bool
+    number: AnalystNumber
+
+
+class NumbersGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["numbers"] = "numbers"
+    values: list[AnalystNumber] = Field(min_length=1)
+    assumption: str | None = None
+
+
+class TrendGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["trend"] = "trend"
+    metric: str
+    unit: AnalystUnit
+    series: list[TrendPoint] = Field(min_length=3, max_length=5)
+    direction: Literal["increasing", "decreasing", "mixed"]
+    peak_year: int
+    n_increases: int
+
+
+class VariantGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["variants"] = "variants"
+    ratio: str
+    formula_stated: bool
+    variants: list[Variant] = Field(min_length=1, max_length=2)
+
+    @model_validator(mode="after")
+    def _one_default(self) -> VariantGold:
+        if sum(v.is_default for v in self.variants) != 1:
+            raise ValueError("exactly one variant must be the default")
+        return self
+
+
+class RankGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["rank"] = "rank"
+    metric: str
+    order: Literal["descending", "ascending"]
+    ranking: list[RankEntry] = Field(min_length=3, max_length=5)
+
+
+class ChoiceGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["choice"] = "choice"
+    criterion_metric: str
+    extreme: Literal["highest", "lowest"]
+    chosen: Entity
+    candidates: list[RankEntry] = Field(min_length=2)
+    answer_metric: str
+    answer: AnalystNumber
+
+
+class MissingGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["missing"] = "missing"
+    reason: Literal["not_reported", "outside_corpus", "future_period"]
+    item: str
+    subject: str = ""  # the company (or name) the question asks about
+    detail: str
+
+
+class PremiseGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["premise"] = "premise"
+    metric: str
+    premise_direction: Literal["fell", "rose"]
+    true_direction: Literal["fell", "rose"]
+    change_pct: AnalystNumber
+    correction: str
+
+
+class NarrativeGold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["narrative"] = "narrative"
+    gold_points: list[str] = Field(min_length=1)
+    gold_chunk_ids: list[str] = []
+    change: AnalystNumber | None = None
+
+
+AnalystGold = Annotated[
+    NumbersGold | TrendGold | VariantGold | RankGold | ChoiceGold | MissingGold | PremiseGold
+    | NarrativeGold,
+    Field(discriminator="kind"),
+]  # fmt: skip
+GOLD_KIND_OF: dict[str, str] = {
+    **dict.fromkeys(("A1", "A2", "A3", "A4", "B1", "B3", "F5"), "numbers"),
+    "B2": "trend",
+    **dict.fromkeys(("C1", "C2", "C3", "C4", "C5"), "variants"),
+    "D1": "choice",
+    "D2": "rank",
+    "D3": "choice",
+    "E1": "narrative",
+    "E2": "narrative",
+    **dict.fromkeys(("F1", "F2", "F3"), "missing"),
+    "F4": "premise",
+}
+
+
+class AnalystRow(BaseModel):
+    """One single-turn question of families A to F."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    family: Literal["A", "B", "C", "D", "E", "F"]
+    subtype: AnalystSubtype
+    question: str
+    author: Author = "generator"
+    template_id: str
+    paraphrased: bool = False
+    ciks: list[int] = []  # empty only for F2 (a company outside the corpus has no cik)
+    fiscal_years: list[int] = []
+    primary_fiscal_year: int | None = None
+    fiscal_period: str = "FY"
+    sic_division: str
+    metrics: list[str] = []
+    gold: AnalystGold
+    gold_fact_ids: list[int] = []
+    source_tags: list[str] = []
+    value_basis: Literal["as_filed", "latest_restated"] = "as_filed"
+    second_source_check: SecondSourceStatus = "n/a"
+    period_end: date | None = None
+    drafted_by: str | None = None  # family E only
+    verified_by: str | None = None
+    verified_at: date | None = None
+
+    @model_validator(mode="after")
+    def _subtype_matches(self) -> AnalystRow:
+        if self.subtype[0] != self.family:
+            raise ValueError(f"subtype {self.subtype} does not belong to family {self.family}")
+        if self.gold.kind != GOLD_KIND_OF[self.subtype]:
+            raise ValueError(f"{self.subtype} needs gold kind {GOLD_KIND_OF[self.subtype]!r}")
+        return self
+
+
+class AnalystTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str
+    subtype: Literal["B3", "D2", "D3", "A1"]
+    template_id: str
+    metrics: list[str] = []
+    gold: AnalystGold
+    gold_fact_ids: list[int] = []
+    source_tags: list[str] = []
+    second_source_check: SecondSourceStatus = "n/a"
+
+    @model_validator(mode="after")
+    def _kind(self) -> AnalystTurn:
+        if self.gold.kind != GOLD_KIND_OF[self.subtype]:
+            raise ValueError(f"turn {self.subtype} needs gold kind {GOLD_KIND_OF[self.subtype]!r}")
+        return self
+
+
+class AnalystConversation(BaseModel):
+    """Family G: 2 or 3 turns, each with its own gold. Later turns are elliptical."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    family: Literal["G"] = "G"
+    subtype: Literal["G"] = "G"
+    author: Author = "generator"
+    source_subtype: Literal["B3", "D2", "D3"]
+    ciks: list[int] = Field(min_length=1)
+    primary_fiscal_year: int | None = None
+    sic_division: str
+    turns: list[AnalystTurn] = Field(min_length=2, max_length=3)
+
+
+AnalystItem = AnalystRow | AnalystConversation
+
+
+def _analyst_item(family: str) -> type[BaseModel]:
+    return AnalystConversation if family == "G" else AnalystRow
+
+
+def load_analyst_family(
+    set_name: str, directory: Path = Path("eval/sets") / ANALYST_DIR
+) -> list[AnalystRow | AnalystConversation]:
+    """Read and validate one analyst_v2 family file. Review-only fields (``_...``) are dropped;
+    a malformed row fails loudly with its line number."""
+    path = directory / ANALYST_SET_FILES[set_name]
+    model = _analyst_item(set_name.rsplit("_", 1)[1].upper())
+    rows: list[AnalystRow | AnalystConversation] = []
+    for lineno, line in enumerate(path.read_text().splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            raw = json.loads(line)
+            raw = {k: v for k, v in raw.items() if not k.startswith("_")}
+            rows.append(model.model_validate(raw))  # type: ignore[arg-type]
+        except ValueError as err:
+            raise ValueError(f"{path}:{lineno}: {err}") from err
+    return rows
+
+
+def load_analyst_set(
+    directory: Path = Path("eval/sets") / ANALYST_DIR,
+) -> dict[str, list[AnalystRow | AnalystConversation]]:
+    """Every analyst_v2 family file present in ``directory``, by set name (``analyst_a`` ...)."""
+    return {
+        name: load_analyst_family(name, directory)
+        for name, file in ANALYST_SET_FILES.items()
+        if (directory / file).exists()
+    }
 
 
 # --- results file ---------------------------------------------------------------------------

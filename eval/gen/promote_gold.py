@@ -11,6 +11,16 @@ overwrite an existing gold file. The unanswerable draft is validated and copied 
 schema has no reviewer field, so ``--verified-by`` is not recorded for it; your running this is
 the review).
 Claude does not run this: it writes gold (CLAUDE.md rule 2).
+
+``analyst_v2`` (ADR-055) is promoted as a directory, ``eval/sets/analyst_v2/``:
+
+    make promote-gold SET=analyst_v2 VERIFIED_BY=<your name>
+
+It refuses unless the pre-registered design file still matches its pin, ``review_numeric.md``
+has at least 28 ``agree`` verdicts among its 30 rows, every ``review_text.md`` item is decided
+(rejected items are dropped, edited ones take the sheet's text), every row validates against
+``eval/schemas.py``, and ``eval/sets/analyst_v2/`` does not exist yet. It writes the family files,
+``splits.json``, a ``summary.json`` carrying the review counts, and ``CHECKSUMS``.
 """
 
 from __future__ import annotations
@@ -23,7 +33,10 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from eval.schemas import ROW_MODELS
+from eval.gen.analyst import checksums as analyst_checksums
+from eval.gen.analyst import review as analyst_review
+from eval.gen.analyst.guards import GitLastCommit, GuardError, check_prereg, git_last_commit
+from eval.schemas import ANALYST_SET_FILES, ROW_MODELS, AnalystConversation, AnalystRow
 
 EXPECTED_N = {"narrative": 50, "unanswerable": 50}
 DRAFTS = {
@@ -57,13 +70,161 @@ def prepare(
     return out
 
 
+ANALYST_DRAFTS = Path("eval/sets/drafts/analyst_v2")
+ANALYST_NAME = "analyst_v2"
+
+
+def prepare_analyst(
+    drafts_dir: Path,
+    verified_by: str | None,
+    verified_on: date,
+    *,
+    root: Path = Path("."),
+    git_lookup: GitLastCommit = git_last_commit,
+) -> dict[str, Any]:
+    """Everything an analyst_v2 promotion would write, validated; nothing is written here.
+
+    Returns ``{"files": {name: text}, "summary": {...}}`` (``files`` includes ``splits.json``).
+    Raises ValueError (or GuardError) with the reason when the drafts may not be promoted."""
+    try:
+        check_prereg(root=root, git_lookup=git_lookup)
+    except GuardError as err:
+        raise ValueError(str(err)) from err
+    if not verified_by or not verified_by.strip():
+        raise ValueError("analyst_v2 needs --verified-by (who reviewed the text rows)")
+    summary = json.loads((drafts_dir / "summary.json").read_text())
+
+    numeric = analyst_review.parse_numeric_sheet((drafts_dir / "review_numeric.md").read_text())
+    want_n = int(summary["review_numeric"]["n"])
+    agree = sum(v.verdict == "agree" for v in numeric)
+    disagree = sum(v.verdict == "disagree" for v in numeric)
+    if len(numeric) != want_n or len({v.id for v in numeric}) != want_n:
+        raise ValueError(f"review_numeric.md has {len(numeric)} rows, expected {want_n}")
+    if agree < analyst_review.MIN_AGREE:
+        raise ValueError(
+            f"review_numeric.md: {agree} of {want_n} rows agree "
+            f"({disagree} disagree, {want_n - agree - disagree} pending); at least "
+            f"{analyst_review.MIN_AGREE} must agree. Send the disagreements back for a fix."
+        )
+
+    text_path = drafts_dir / "review_text.md"
+    decisions = (
+        {d.id: d for d in analyst_review.parse_text_sheet(text_path.read_text())}
+        if text_path.exists()
+        else {}
+    )
+    pending = sorted(i for i, d in decisions.items() if d.decision == "pending")
+    if pending:
+        raise ValueError(f"review_text.md: {len(pending)} items undecided, first {pending[0]}")
+
+    files: dict[str, str] = {}
+    kept: set[str] = set()
+    e_seen: set[str] = set()
+    counts = {"accept": 0, "edit": 0, "reject": 0}
+    for name, fname in ANALYST_SET_FILES.items():
+        path = drafts_dir / fname
+        model = AnalystConversation if name == "analyst_g" else AnalystRow
+        out: list[str] = []
+        for line in path.read_text().splitlines():
+            if not line.strip():
+                continue
+            raw = {k: v for k, v in json.loads(line).items() if not k.startswith("_")}
+            if raw.get("family") == "E":
+                d = decisions.get(raw["id"])
+                if d is None:
+                    raise ValueError(f"{raw['id']}: a text row with no entry in review_text.md")
+                e_seen.add(raw["id"])
+                counts[d.decision] += 1
+                if d.decision == "reject":
+                    continue
+                if d.decision == "edit":
+                    if not d.question or not d.points:
+                        raise ValueError(f"{raw['id']}: an edited item needs a question and points")
+                    raw["question"] = d.question
+                    raw["gold"]["gold_points"] = d.points
+                raw["verified_by"] = verified_by.strip()
+                raw["verified_at"] = verified_on.isoformat()
+            valid = model.model_validate(raw)
+            out.append(json.dumps(json.loads(valid.model_dump_json()), ensure_ascii=False))
+            kept.add(valid.id)
+        files[fname] = "".join(x + "\n" for x in out)
+    unknown = set(decisions) - e_seen
+    if unknown:
+        raise ValueError(f"review_text.md names ids that are not in the drafts: {sorted(unknown)}")
+    ids = [json.loads(x)["id"] for t in files.values() for x in t.splitlines()]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate ids")
+
+    splits = json.loads((drafts_dir / "splits.json").read_text())
+    for s in splits["sets"].values():
+        s["dev"] = [i for i in s["dev"] if i in kept]
+        s["test"] = [i for i in s["test"] if i in kept]
+    files["splits.json"] = json.dumps(splits, indent=2, sort_keys=True) + "\n"
+    summary["review_numeric"] = {
+        "n": want_n,
+        "agree": agree,
+        "disagree": disagree,
+        "pending": want_n - agree - disagree,
+        "required_agree": analyst_review.MIN_AGREE,
+    }
+    summary["review_text"] = {**counts, "verified_by": verified_by.strip()}
+    summary["promoted_at"] = verified_on.isoformat()
+    summary["n_rows"] = len(ids)
+    files["summary.json"] = json.dumps(summary, indent=2, default=str) + "\n"
+    return {"files": files, "summary": summary}
+
+
+def promote_analyst(
+    sets_dir: Path,
+    drafts_dir: Path,
+    verified_by: str | None,
+    verified_on: date,
+    *,
+    root: Path = Path("."),
+    git_lookup: GitLastCommit = git_last_commit,
+) -> Path:
+    """Write ``<sets_dir>/analyst_v2/`` (never over an existing one) and its CHECKSUMS."""
+    target = sets_dir / ANALYST_NAME
+    if target.exists():
+        raise ValueError(f"{target} already exists (gold is never overwritten)")
+    plan = prepare_analyst(drafts_dir, verified_by, verified_on, root=root, git_lookup=git_lookup)
+    tmp = sets_dir / f".{ANALYST_NAME}.tmp"
+    if tmp.exists():
+        raise ValueError(f"{tmp} is left over from an interrupted run; remove it by hand")
+    tmp.mkdir(parents=True)
+    try:
+        for name, text in plan["files"].items():
+            (tmp / name).write_text(text, encoding="utf-8")
+        (tmp / "CHECKSUMS").write_text(analyst_checksums.compute(tmp), encoding="utf-8")
+        tmp.replace(target)  # one rename: a truncated gold directory is never left behind
+    except BaseException:
+        for f in tmp.glob("*"):
+            f.unlink()
+        tmp.rmdir()
+        raise
+    return target
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("set", choices=sorted(DRAFTS))
+    ap.add_argument("set", choices=[*sorted(DRAFTS), ANALYST_NAME])
     ap.add_argument("--verified-by", default=None)
     ap.add_argument("--drafts", type=Path, default=None)
     ap.add_argument("--sets-dir", type=Path, default=Path("eval/sets"))
     args = ap.parse_args(argv)
+    if args.set == ANALYST_NAME:
+        try:
+            out = promote_analyst(
+                args.sets_dir, args.drafts or ANALYST_DRAFTS, args.verified_by, date.today()
+            )
+        except (ValueError, OSError, KeyError) as err:
+            print(f"refusing: {err}", file=sys.stderr)
+            return 2
+        print(
+            f"wrote {out}/ with CHECKSUMS. Verify with: "
+            f"python -m eval.gen.analyst.checksums --verify {out}"
+        )
+        return 0
     target = args.sets_dir / f"{args.set}.jsonl"
     if target.exists():
         print(f"refusing: {target} already exists (gold is never overwritten)", file=sys.stderr)
