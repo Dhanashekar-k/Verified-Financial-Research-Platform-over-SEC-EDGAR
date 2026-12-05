@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. The Q2 2023 10-Q passages describe no pending or planned spin-off. The only spin-off they mention is the Upjohn Business, which was spun off in November 2020 and combined with Mylan to form Viatris [1]. At the time, Pfizer managed its commercial operations through two operating segments, each led by a single manager, with Biopharma as the only reportable segment [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not describe any planned spin-off as of Q2 2023; they are excerpts and may not cover the whole filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p37#0001",
+          "quote": "in November 2020, we and Mylan completed the transaction to spin-off our Upjohn Business and combine it with Mylan to form Viatris",
+          "type": "chunk"
+        },
+        "text": "Pfizer's only spin-off mentioned in the Q2 2023 10-Q is the Upjohn Business, which was spun off in November 2020 and combined with Mylan to form Viatris.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p37#0001",
+          "quote": "We manage our commercial operations through two operating segments, each led by a single manager",
+          "type": "chunk"
+        },
+        "text": "Pfizer manages its commercial operations through two operating segments, each led by a single manager, and no spin-off of either segment is described.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7ba2fc95f441822b22b007de805fb4edca28aaf06b4a66929c232aecdbb4cc7c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001315930",
+    "input_tokens": 15552,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2066
+  }
+}

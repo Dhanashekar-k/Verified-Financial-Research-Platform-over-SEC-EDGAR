@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Occidental Petroleum spent {c1} on capital expenditures in fiscal 2023, as originally reported [1]. This figure was later restated, and the restated value is {c2} [2].",
+    "caveats": [
+      "FY2023 capital expenditures were restated after the original filing; the figure above is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$6.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4074339094931331830",
+          "fact_ids": [
+            -4074339094931331830
+          ],
+          "type": "expr"
+        },
+        "text": "Occidental Petroleum's capital expenditures for FY2023, as originally reported, were {c1}.",
+        "unit": "USD",
+        "value": "6270000000"
+      },
+      {
+        "display": "$5.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6037241551376231470",
+          "fact_ids": [
+            -6037241551376231470
+          ],
+          "type": "expr"
+        },
+        "text": "The later restated FY2023 capital expenditures figure is {c2}.",
+        "unit": "USD",
+        "value": "5696000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5fef759d8c9a9c9339628c69ab0037340a20097b50f14f9342572261d1f9dc50",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000134430",
+    "input_tokens": 417,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 367
+  }
+}

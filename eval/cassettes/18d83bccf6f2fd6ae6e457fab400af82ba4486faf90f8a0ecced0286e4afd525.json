@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Halliburton paid $500.6 million in dividends in 2023, counting dividends paid that were declared in the prior year [3]. The cash flow statement shows $576 million in dividends to shareholders for 2023 [19], a different measure of cash outflow.",
+    "caveats": [
+      "The $500.6 million figure is dividends paid in 2023 per the dividends disclosure; the $576 million cash flow figure is reported on a different basis and may differ in timing."
+    ],
+    "claims": [
+      {
+        "display": "$500.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-24-000866#5#0003",
+          "quote": "Dividends paid (including those declared in the prior year) | 500.6",
+          "type": "chunk"
+        },
+        "text": "Halliburton paid $500.6 million in dividends in 2023 (dividends paid, including those declared in the prior year).",
+        "unit": "USD millions",
+        "value": "500.6"
+      },
+      {
+        "display": "$576 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000045012-24-000007#8#0013",
+          "quote": "Dividends to shareholders | (576) | (435) | (161)",
+          "type": "chunk"
+        },
+        "text": "Halliburton's consolidated statement of cash flows reports dividends to shareholders of $576 million in 2023.",
+        "unit": "USD millions",
+        "value": "576"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "18d83bccf6f2fd6ae6e457fab400af82ba4486faf90f8a0ecced0286e4afd525",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000647035",
+    "input_tokens": 6809,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1157
+  }
+}

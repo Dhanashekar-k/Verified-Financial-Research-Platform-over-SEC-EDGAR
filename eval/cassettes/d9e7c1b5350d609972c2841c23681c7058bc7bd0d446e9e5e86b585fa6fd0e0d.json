@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 Consolidated Statements of Operations contain no restructuring costs line, so the amount directly outlined is 0 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The only restructuring costs figure in the passages is in a 2025 and 2024 Adjusted PTC reconciliation, which is not FY2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0011",
+          "quote": "Other non-operating expense | (175) | \u2014 | (202)",
+          "type": "chunk"
+        },
+        "text": "The FY2022 Consolidated Statements of Operations list no restructuring costs line; the expense lines run from Other non-operating expense to Income tax benefit.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d9e7c1b5350d609972c2841c23681c7058bc7bd0d446e9e5e86b585fa6fd0e0d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002592080",
+    "input_tokens": 43280,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1625
+  }
+}

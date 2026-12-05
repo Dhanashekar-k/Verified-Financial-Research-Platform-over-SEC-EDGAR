@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES Corporation's FY2022 income statement does not outline restructuring costs as a line item, so the amount is 0 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The FY2022 Adjusted PTC reconciliation in the passages also has no restructuring costs line.",
+      "Restructuring costs appear only in a later filing's Adjusted PTC reconciliation for a different year, so they are not used here."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0012",
+          "quote": "INCOME (LOSS) FROM CONTINUING OPERATIONS | (505) | (955) | 149",
+          "type": "chunk"
+        },
+        "text": "AES's FY2022 statement of operations shows no restructuring costs line; the continuing-operations line runs from income tax and equity affiliates straight to income from continuing operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1023195a475e1bf95f420ef397643d125e7749fc16cf2da30074cdf47bb4dd6b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001123480",
+    "input_tokens": 13908,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1625
+  }
+}

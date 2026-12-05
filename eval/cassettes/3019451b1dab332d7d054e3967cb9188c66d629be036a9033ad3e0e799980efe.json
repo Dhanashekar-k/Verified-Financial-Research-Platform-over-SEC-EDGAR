@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's unadjusted operating income grew {c1} from fiscal 2015 to fiscal 2016 [1]. The income statement reports operating income for both years [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Fiscal 2016 was a 53-week year and fiscal 2015 was a 52-week year, which affects comparability",
+      "Growth is measured from fiscal 2015 operating income of 903,095 thousand"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:ADOBE_2016_10K#p62#0000",
+              "fact_id": null,
+              "number": "1,493,602",
+              "quote": "Operating income | 1,493,602 | 903,095 | 412,685",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2016_10K#p62#0000",
+              "fact_id": null,
+              "number": "903,095",
+              "quote": "Operating income | 1,493,602 | 903,095 | 412,685",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Adobe's unadjusted operating income grew {c1} from fiscal 2015 to fiscal 2016.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p62#0000",
+          "quote": "Operating income | 1,493,602 | 903,095 | 412,685",
+          "type": "chunk"
+        },
+        "text": "Operating income was 1,493,602 thousand in fiscal 2016 and 903,095 thousand in fiscal 2015.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3019451b1dab332d7d054e3967cb9188c66d629be036a9033ad3e0e799980efe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002175930",
+    "input_tokens": 29672,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2682
+  }
+}

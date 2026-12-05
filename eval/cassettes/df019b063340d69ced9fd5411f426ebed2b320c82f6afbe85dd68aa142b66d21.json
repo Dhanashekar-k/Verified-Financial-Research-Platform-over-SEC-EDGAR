@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Henry Schein's interest expense for Q2 2021. They include only annual 10-K material. The one 2021 interest figure, a tax interest expense (credit) of approximately $(0.4) million, relates to income taxes, not debt interest expense [1].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Tax interest expense (credit) was approximately $(0.4) million in 2021, $(3.3) million in 2020 and $2.2 million in 2019, classified within the provision for income taxes [1].",
+        "Accrued interest included in other liabilities was approximately $12.4 million as of December 25, 2021 [1]."
+      ],
+      "missing": [
+        "Q2 2021 quarterly financial statements (Form 10-Q for the quarter ended June 2021) showing the interest expense line",
+        "The FY2021 consolidated statement of income, which would show annual interest expense but not the Q2 figure"
+      ],
+      "reason": "None of the passages report quarterly (Q2 2021) interest expense. The only related figure is annual tax interest expense (credit) for 2021, which is a tax item rather than interest expense on debt."
+    }
+  },
+  "request_key": "df019b063340d69ced9fd5411f426ebed2b320c82f6afbe85dd68aa142b66d21",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001007485",
+    "input_tokens": 16778,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 605
+  }
+}

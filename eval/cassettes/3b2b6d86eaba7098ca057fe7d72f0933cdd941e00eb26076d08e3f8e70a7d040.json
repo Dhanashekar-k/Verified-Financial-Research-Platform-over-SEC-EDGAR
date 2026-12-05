@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total revenue' as revenue.",
+      "Read the 2-year CAGR as compound annual growth from FY2020 to FY2022, shown in percent to one decimal place."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Lockheed Martin"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "cagr",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "8"
+    ]
+  },
+  "request_key": "3b2b6d86eaba7098ca057fe7d72f0933cdd941e00eb26076d08e3f8e70a7d040",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000105845",
+    "input_tokens": 76,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 287
+  }
+}

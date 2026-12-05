@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walmart's unadjusted operating income as a percentage of total revenues changed by {c1} percentage points from FY2018 to FY2019 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Margin is operating income divided by total revenues; the XBRL revenue tags for FY2019 conflicted, so the consolidated statement of income figures in the filing text were used.",
+      "The result is a change in percentage points, not a percent change."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-x3/x4)*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:WALMART_2019_10K#p48#0000",
+              "fact_id": null,
+              "number": "21,957",
+              "quote": "Operating income | 21,957 | 20,437 | 22,764",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:WALMART_2019_10K#p48#0000",
+              "fact_id": null,
+              "number": "514,405",
+              "quote": "Total revenues | 514,405 | 500,343 | 485,873",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:WALMART_2019_10K#p48#0000",
+              "fact_id": null,
+              "number": "20,437",
+              "quote": "Operating income | 21,957 | 20,437 | 22,764",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:WALMART_2019_10K#p48#0000",
+              "fact_id": null,
+              "number": "500,343",
+              "quote": "Total revenues | 514,405 | 500,343 | 485,873",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in Walmart's operating income as a percentage of total revenues, FY2018 to FY2019: {c1} percentage points.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8242257f7d2ec5093cccb7d729aa33bb234e4e4f2e3ba28fb19d9ad7a4ce141d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002492780",
+    "input_tokens": 36989,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2486
+  }
+}

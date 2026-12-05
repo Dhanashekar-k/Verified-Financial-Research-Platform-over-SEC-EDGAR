@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't compute Lockheed Martin's FY2020 asset turnover ratio from the passages provided. The formula needs FY2020 revenue, and none of the passages states Lockheed Martin's FY2020 revenue. The balance sheet data is available: total assets were $50,710 million at December 31, 2020 and $47,528 million at December 31, 2019 [1], so average total assets were $49,119 million.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total assets were $50,710 million at December 31, 2020 and $47,528 million at December 31, 2019 (USD millions) [1]",
+        "FY2020 net earnings were $6,833 million [7]"
+      ],
+      "missing": [
+        "Lockheed Martin's FY2020 total revenue (sales) from the consolidated statement of earnings (income statement)"
+      ],
+      "reason": "FY2020 total revenue for Lockheed Martin is not in the provided passages, so the asset turnover ratio cannot be calculated."
+    }
+  },
+  "request_key": "003be9357f68d2316e9bde80f10fe2ea2efc6e4c9c2f94ba89ab6706ed2cb5ba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000754685",
+    "input_tokens": 12197,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 510
+  }
+}

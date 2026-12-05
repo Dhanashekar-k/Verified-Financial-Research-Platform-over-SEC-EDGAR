@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Inventory turnover = Cost of products sold / Inventory. Using FY2022 cost of products sold of $31,089 million [47] and year-end inventories of $12,483 million [46], turnover is about 2.5 times (31,089 / 12,483 \u2248 2.49). Using average inventory ((12,483 + 10,387) / 2 = 11,435) gives about 2.7 times. This is a meaningful but modest turnover; roughly 2.5 times means inventory is held for about 146 days on a year-end basis. Conventional inventory management is still meaningful here because the company reports a standard cost of products sold and a sizeable inventory balance, though the mix across segments (pharmaceuticals and MedTech with long production cycles and high finished-goods share) makes the single consolidated ratio a rough gauge rather than a precise operating metric [46][47][57].",
+    "caveats": [
+      "Turnover is roughly 2.5 times, meaning the inventory is turned over about every 146 days on a year-end basis; the passages do not break inventory out by segment, so segment-level turnover cannot be computed."
+    ],
+    "claims": [
+      {
+        "display": "$31,089 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Cost of products sold\n31,089 \n29,855 \n28,427",
+          "type": "chunk"
+        },
+        "text": "FY2022 cost of products sold was $31,089 million.",
+        "unit": "USD millions",
+        "value": "31089"
+      },
+      {
+        "display": "$12,483 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p46",
+          "quote": "Inventories (Notes 1 and 3)\n12,483 \n10,387 ",
+          "type": "chunk"
+        },
+        "text": "Total inventories at January 1, 2023 were $12,483 million.",
+        "unit": "USD millions",
+        "value": "12483"
+      },
+      {
+        "display": "about 2.5x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Cost of products sold\n31,089 \n29,855 \n28,427",
+          "type": "chunk"
+        },
+        "text": "Inventory turnover for FY2022 on year-end inventory is about 2.5 times (cost of products sold divided by ending inventory).",
+        "unit": "ratio",
+        "value": "2.49"
+      },
+      {
+        "display": "about 2.7x",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p46",
+          "quote": "Inventories (Notes 1 and 3)\n12,483 \n10,387 ",
+          "type": "chunk"
+        },
+        "text": "Inventory turnover on average inventory is about 2.7 times.",
+        "unit": "ratio",
+        "value": "2.72"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p57",
+          "quote": "Total inventories",
+          "type": "chunk"
+        },
+        "text": "Conventional inventory turnover is meaningful for J&J but should be read as a rough gauge because the consolidated figure blends pharmaceutical, MedTech and consumer health inventories with differing cycles.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b4c3bd6f76df588a1245afeb9c1bc82f69e89321bcacc67e608ee35421c52932",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.050931675",
+    "input_tokens": 197555,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1165
+  }
+}

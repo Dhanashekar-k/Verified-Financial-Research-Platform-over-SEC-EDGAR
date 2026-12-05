@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's year-end FY2018 net property, plant and equipment was {c1} [1].",
+    "caveats": [
+      "Value is reported in USD; the $8.7 billion figure is the rounded billions display of the XBRL value."
+    ],
+    "claims": [
+      {
+        "display": "$8.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8425068817586439245",
+          "fact_ids": [
+            8425068817586439245
+          ],
+          "type": "expr"
+        },
+        "text": "3M's year-end FY2018 net PP&E was {c1}.",
+        "unit": "USD",
+        "value": "8738000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b8aaa0ea70371375957c08ea7429342be6cf6c50d08e8100c33e824df19700af",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000169480",
+    "input_tokens": 263,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 538
+  }
+}

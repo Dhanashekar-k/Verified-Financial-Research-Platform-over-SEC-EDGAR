@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'capital expenditure' as the capex line in the statement of cash flows, reported in USD and converted to billions in the answer."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PepsiCo"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "capex"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e55a416a346377ea95ea531e7266e0369165ce00ad749a7dcb97260c20098151",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000088345",
+    "input_tokens": 76,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 217
+  }
+}

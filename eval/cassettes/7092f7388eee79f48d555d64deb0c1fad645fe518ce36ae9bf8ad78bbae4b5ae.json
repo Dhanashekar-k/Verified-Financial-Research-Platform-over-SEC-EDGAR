@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ON Semiconductor's interest expense rose by {c1} from Q1 FY2022 to Q1 FY2023 [1]. The percentage is growth measured from Q1 FY2022.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "22.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8905319118681677468 - f:-361940208386760910) / f:-361940208386760910",
+          "fact_ids": [
+            -8905319118681677468,
+            -361940208386760910
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense growth from Q1 FY2022 to Q1 FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.2222222222222222222222222222"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7092f7388eee79f48d555d64deb0c1fad645fe518ce36ae9bf8ad78bbae4b5ae",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000254580",
+    "input_tokens": 325,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 866
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. 3M declared a first-quarter 2023 dividend of $1.50 per share, an increase of 1 percent, marking the 65th consecutive year of dividend increases [62][73]. The company also declared a second-quarter 2023 dividend of $1.50 per share [62]. Cash dividends declared and paid totaled $1.50 and $1.49 per share for the first and second quarters of 2023 and 2022, respectively, or $3.00 and $2.98 per share for the first six months of 2023 and 2022 [14].",
+    "caveats": [
+      "The passages cover only 2022 and 2023 dividend data plus the statement of 65 consecutive years of increases; they do not give the full multi-year dividend history."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p62",
+          "quote": "This marked the 65th consecutive\nyear of dividend increases for 3M.",
+          "type": "chunk"
+        },
+        "text": "3M has increased its dividend for 65 consecutive years, marking the 65th consecutive year of dividend increases in February 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$1.50 per share",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p62",
+          "quote": "declared a first-quarter 2023 dividend of $1.50 per share, an increase of 1 percent.",
+          "type": "chunk"
+        },
+        "text": "The first-quarter 2023 dividend was $1.50 per share, an increase of 1 percent.",
+        "unit": "USD/shares",
+        "value": "1.5"
+      },
+      {
+        "display": "$1.50 per share",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p62",
+          "quote": "In May 2023, 3M's Board of Directors declared a second-quarter 2023 dividend of $1.50 per share.",
+          "type": "chunk"
+        },
+        "text": "The second-quarter 2023 dividend was declared at $1.50 per share.",
+        "unit": "USD/shares",
+        "value": "1.5"
+      },
+      {
+        "display": "$3.00 per share",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p14",
+          "quote": "or $3.00 and $2.98 per share for the first six\nmonths of 2023 and 2022, respectively.",
+          "type": "chunk"
+        },
+        "text": "Cash dividends declared and paid were $3.00 per share for the first six months of 2023 versus $2.98 per share for the same period of 2022.",
+        "unit": "USD/shares",
+        "value": "3"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "87ec396b50045e8a4678ae9b847cfcde06e4caf9ba99a724f3e6dfa1d06e4214",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.032839425",
+    "input_tokens": 126466,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 909
+  }
+}

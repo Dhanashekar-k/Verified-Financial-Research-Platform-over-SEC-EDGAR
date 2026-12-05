@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "J&J turned over its inventory about {c1} times in FY2022 [1]. Inventory turnover is a meaningful measure for the company because it manufactures and sells products at scale, so a conventional turnover ratio applies [2].",
+    "caveats": [
+      "Cost of products sold and inventories for FY2022 were later restated; the calculation uses the figures as originally filed, and no restated turnover value is given.",
+      "Average inventory is the average of the FY2021 and FY2022 inventory balances, so the ratio is an approximation of how often inventory turned over during the year."
+    ],
+    "claims": [
+      {
+        "display": "2.72x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2508612241442366295 / ((f:4791400795546771 + f:-5439882817998097024) / 2)",
+          "fact_ids": [
+            2508612241442366295,
+            4791400795546771,
+            -5439882817998097024
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "2.718758198513336248360297333"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#8#0016",
+          "quote": "engaged in the research and development, manufacture and sale of a broad range of products in the healthcare field",
+          "type": "chunk"
+        },
+        "text": "The Company is engaged in the research and development, manufacture and sale of a broad range of products in the healthcare field.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9d484184be3c54feebfa00ce28d810e722daad4bbd9d07ad5e822d3318c0647a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002000130",
+    "input_tokens": 30511,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1811
+  }
+}

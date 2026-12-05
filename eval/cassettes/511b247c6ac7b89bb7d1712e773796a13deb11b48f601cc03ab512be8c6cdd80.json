@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'change as of FY2022' as the change in gross margin from FY2021 to FY2022, in percentage points.",
+      "Read 'JnJ' as Johnson & Johnson.",
+      "The question of whether gross margin is a useful metric for this company is a judgment for the answer, not a metric lookup."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "JnJ"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "gross_margin"
+    ],
+    "narrative_topics": [
+      "drivers of gross margin change",
+      "cost of products sold"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "511b247c6ac7b89bb7d1712e773796a13deb11b48f601cc03ab512be8c6cdd80",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000173745",
+    "input_tokens": 54,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 563
+  }
+}

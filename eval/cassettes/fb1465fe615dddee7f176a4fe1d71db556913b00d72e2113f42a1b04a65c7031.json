@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net income attributable to shareholders' as net income.",
+      "Read 'total cash dividends paid' as dividends paid."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Coca Cola"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "payout_ratio"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "fb1465fe615dddee7f176a4fe1d71db556913b00d72e2113f42a1b04a65c7031",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000067995",
+    "input_tokens": 99,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 131
+  }
+}

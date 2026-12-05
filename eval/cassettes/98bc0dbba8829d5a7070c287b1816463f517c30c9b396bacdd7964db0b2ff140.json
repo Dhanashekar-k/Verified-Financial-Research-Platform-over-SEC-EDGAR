@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give FY2025 interest expense for either ADM or Viatris, so the gap cannot be calculated. The only FY2025 Viatris debt figures are floating-rate debt and its rate sensitivity [6].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Viatris had approximately $259 million of floating rate debt as of December 31, 2025, and a one percentage point rate increase would add about $2.6 million of annual interest expense [6].",
+        "ADM's FY2025 passages cover bad debt provisions and credit facilities but give no interest expense figure [20][21]."
+      ],
+      "missing": [
+        "Viatris total interest expense for fiscal year 2025",
+        "ADM total interest expense for fiscal year 2025 (income statement or MD&A)"
+      ],
+      "reason": "The passages do not state FY2025 interest expense for either ADM or Viatris, so the gap cannot be computed."
+    }
+  },
+  "request_key": "98bc0dbba8829d5a7070c287b1816463f517c30c9b396bacdd7964db0b2ff140",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000757785",
+    "input_tokens": 11819,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 598
+  }
+}

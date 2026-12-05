@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing expects to gradually return 787 production to 5 per month in 2023 [1]. Production of the 777X is paused and is expected to resume in 2023 [2]. For the 737, Boeing plans to gradually increase production rates based on market demand and supply chain capacity, and the passage gives no 2023 rate target [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages are from Boeing's FY2022 10-K and do not state a specific 2023 737 production rate target."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#7#0038",
+          "quote": "We are currently producing at low rates and expect to gradually return to 5 per month in 2023.",
+          "type": "chunk"
+        },
+        "text": "Boeing expects to gradually return 787 production to 5 per month in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#1A#0004",
+          "quote": "Production of the 777X is currently paused and is expected to resume in 2023.",
+          "type": "chunk"
+        },
+        "text": "Production of the 777X is paused and is expected to resume in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#1A#0004",
+          "quote": "We plan to gradually increase 737 production rates based on market demand and supply chain capacity.",
+          "type": "chunk"
+        },
+        "text": "Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "16a4b3a24fa06f757b64034e01b17eaaf27524af237b9f08015408ab1919d09d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001745130",
+    "input_tokens": 22546,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2384
+  }
+}

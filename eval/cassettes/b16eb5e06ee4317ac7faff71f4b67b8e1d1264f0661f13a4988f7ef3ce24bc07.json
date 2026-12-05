@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give McKesson's fiscal 2023 net cash from operating activities, so the difference cannot be computed. For TE Connectivity, passage [19] reports $3,132 million for fiscal 2023, but that figure is for TE Connectivity Ltd., the former parent, not explicitly for TE Connectivity plc.",
+    "caveats": [
+      "Passage [19] names TE Connectivity Ltd., not plc, so the TE figure is an inference from the 2024 merger described in [4]."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity Ltd. net cash provided by operating activities was $3,132 million in fiscal 2023 [19].",
+        "TE Connectivity plc became the successor to TE Connectivity Ltd. effective fiscal 2025 [4]."
+      ],
+      "missing": [
+        "McKesson Corp net cash provided by operating activities for the fiscal year ended March 31, 2023",
+        "Confirmation that the TE Connectivity Ltd. fiscal 2023 figure applies to TE Connectivity plc"
+      ],
+      "reason": "McKesson Corp's fiscal 2023 net cash from operating activities does not appear in the passages, so the comparison cannot be made."
+    }
+  },
+  "request_key": "b16eb5e06ee4317ac7faff71f4b67b8e1d1264f0661f13a4988f7ef3ce24bc07",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000818835",
+    "input_tokens": 10605,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1085
+  }
+}

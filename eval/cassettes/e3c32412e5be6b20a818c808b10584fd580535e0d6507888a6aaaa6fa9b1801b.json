@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages cannot support a three-year average for FY2016 to FY2018. The income statement in [16] covers FY2017 through FY2019 only, so FY2016 cost of sales and revenue are missing. For the years that are available, FY2018 cost of sales was 20,441 on revenue of 36,397 (about 56.2%) and FY2017 was 19,038 on 34,350 (about 55.4%) [16].",
+    "caveats": [
+      "Figures for FY2018 and FY2017 are derived from the FY2019 10-K income statement, which shows three fiscal years."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2018: cost of sales 20,441 and revenues 36,397 (USD millions), about 56.2% [16]",
+        "FY2017: cost of sales 19,038 and revenues 34,350 (USD millions), about 55.4% [16]"
+      ],
+      "missing": [
+        "FY2016 revenues and cost of sales (USD millions) from Nike's FY2016 or FY2018 10-K income statement"
+      ],
+      "reason": "The passages do not include FY2016 revenue or cost of sales, so the three-year average cannot be computed."
+    }
+  },
+  "request_key": "e3c32412e5be6b20a818c808b10584fd580535e0d6507888a6aaaa6fa9b1801b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000917035",
+    "input_tokens": 14244,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 750
+  }
+}

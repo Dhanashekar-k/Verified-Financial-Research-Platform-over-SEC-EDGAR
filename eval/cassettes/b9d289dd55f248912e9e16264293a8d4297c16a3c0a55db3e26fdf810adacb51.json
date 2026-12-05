@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'cost of goods sold as a % of revenue' as cost of revenue divided by revenue for each year, then averaged over FY2016 to FY2018.",
+      "Read 'Nike' as Nike, Inc."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Nike"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue",
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "average",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2016
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2017
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2018
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "b9d289dd55f248912e9e16264293a8d4297c16a3c0a55db3e26fdf810adacb51",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000236045",
+    "input_tokens": 110,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 801
+  }
+}

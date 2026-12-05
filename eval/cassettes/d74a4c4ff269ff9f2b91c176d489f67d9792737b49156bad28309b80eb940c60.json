@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In FY2022, MGM China had the worst topline performance, with net revenues down 44% versus the prior year [16]. Las Vegas Strip Resorts rose 77% and Regional Operations rose 12% over the same period [16].",
+    "caveats": [
+      "Only the percentage changes for the three regions are given in the passages, so the comparison is based on those percentages rather than dollar amounts."
+    ],
+    "claims": [
+      {
+        "display": "44%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#7#0012",
+          "quote": "MGM China decreased 44% compared to the prior year",
+          "type": "chunk"
+        },
+        "text": "MGM China net revenues decreased 44% in 2022 compared to the prior year, the largest decline among the regions reported.",
+        "unit": "percent",
+        "value": "44"
+      },
+      {
+        "display": "12%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#7#0012",
+          "quote": "Regional Operations increased 12%",
+          "type": "chunk"
+        },
+        "text": "Regional Operations net revenues increased 12% in 2022 compared to the prior year.",
+        "unit": "percent",
+        "value": "12"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d74a4c4ff269ff9f2b91c176d489f67d9792737b49156bad28309b80eb940c60",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000787535",
+    "input_tokens": 11309,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 819
+  }
+}

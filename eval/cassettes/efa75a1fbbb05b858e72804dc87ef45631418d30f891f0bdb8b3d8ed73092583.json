@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gilead Sciences' net income growth for Q1 FY2024, measured from Q1 FY2023, is {c1} [1]. Because the Q1 FY2023 base is negative, this ratio's sign does not indicate a decline.",
+    "caveats": [
+      "Growth is measured from Q1 FY2023 (growth_from), not from a calendar quarter label.",
+      "The base-period net income is negative, so the percentage change is not a conventional increase or decrease."
+    ],
+    "claims": [
+      {
+        "display": "-512.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8259891191884170435 - f:-9192521476523468454) / f:-9192521476523468454",
+          "fact_ids": [
+            -8259891191884170435,
+            -9192521476523468454
+          ],
+          "type": "expr"
+        },
+        "text": "Gilead Sciences net income growth, Q1 FY2024 measured from Q1 FY2023: {c1}",
+        "unit": "ratio",
+        "value": "-5.128712871287128712871287129"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "efa75a1fbbb05b858e72804dc87ef45631418d30f891f0bdb8b3d8ed73092583",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000336780",
+    "input_tokens": 314,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1197
+  }
+}

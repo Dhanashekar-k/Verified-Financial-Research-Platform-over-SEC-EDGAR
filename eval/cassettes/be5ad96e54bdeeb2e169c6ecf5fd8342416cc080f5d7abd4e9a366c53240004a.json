@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's operating income rose from $903,095 thousand in FY2015 to $1,493,602 thousand in FY2016 [1], an increase of about 65.4% (derived: (1,493,602 \u2212 903,095) / 903,095).",
+    "caveats": [
+      "Unadjusted operating income as reported on the consolidated income statement; the change is computed as (FY2016 \u2212 FY2015) / FY2015."
+    ],
+    "claims": [
+      {
+        "display": "$1,493,602 thousand",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p62",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2016 operating income was $1,493,602 thousand.",
+        "unit": "USD thousands",
+        "value": "1493602"
+      },
+      {
+        "display": "$903,095 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p62",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2015 operating income was $903,095 thousand.",
+        "unit": "USD thousands",
+        "value": "903095"
+      },
+      {
+        "display": "65.4%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p62",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's year-over-year change in operating income from FY2015 to FY2016 is an increase of about 65.4%.",
+        "unit": "percent",
+        "value": "65.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "be5ad96e54bdeeb2e169c6ecf5fd8342416cc080f5d7abd4e9a366c53240004a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.038263175",
+    "input_tokens": 147136,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1114
+  }
+}

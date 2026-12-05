@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "International was the region with the biggest percentage drop in Pfizer's Q2 2023 revenues, falling {c1} year over year for the three months ended July 2, 2023 [1].",
+    "caveats": [
+      "Figures are for the three months ended July 2, 2023 compared with the three months ended July 3, 2022, read from the filing text, not from XBRL.",
+      "The reported change includes foreign exchange effects; the operational decline was smaller.",
+      "U.S. revenues rose in the quarter, so International is the only region with a decline."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:Pfizer_2023Q2_10Q#p49#0000",
+              "fact_id": null,
+              "number": "94",
+              "quote": "94 | 112 | (16) | (12)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:Pfizer_2023Q2_10Q#p49#0000",
+              "fact_id": null,
+              "number": "112",
+              "quote": "94 | 112 | (16) | (12)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "International revenue change year over year, three months ended July 2, 2023: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e79f49a9cbb031000bcf0a2d0974d19935028081ce6c6eb146e75fa913e5363a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001402080",
+    "input_tokens": 13235,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2874
+  }
+}

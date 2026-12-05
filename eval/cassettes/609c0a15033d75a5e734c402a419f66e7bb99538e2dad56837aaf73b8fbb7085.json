@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'how much higher' as the difference between SLB's and Martin Marietta's capital expenditures in fiscal 2023.",
+      "Use the figures as originally reported, not restated values."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "SLB Limited/NV"
+      },
+      {
+        "cik": null,
+        "mention": "Martin Marietta Materials Inc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "capex"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "609c0a15033d75a5e734c402a419f66e7bb99538e2dad56837aaf73b8fbb7085",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000129995",
+    "input_tokens": 64,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 386
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lululemon's committed revolving credit facility allows borrowings of up to $400.0 million at a variable rate, so it would be exposed to interest rate changes if it carried a meaningful balance [1]. The company does not currently engage in any interest rate hedging and has no intention to do so, though it may use derivatives in the future if it carries a meaningful revolver balance [2]. For foreign currency, it enters into forward currency contracts designed to hedge part of the translation exposure of its Canadian subsidiary, designated as net investment hedges [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The hedging described in the filing for foreign currency is separate from interest rate risk; no interest rate derivatives were in place."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001397187-23-000012#7A#0002",
+          "quote": "Our committed revolving credit facility provides us with available borrowings in an amount up to $400.0 million. Because our revolving credit facilities bear interest at a variable rate, we will be exposed to market risks relating to changes in interest rates, if we have a meaningful outstanding balance.",
+          "type": "chunk"
+        },
+        "text": "Lululemon's committed revolving credit facility allows borrowings of up to $400.0 million at a variable rate, so it would be exposed to interest rate changes if it has a meaningful outstanding balance.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001397187-23-000012#7A#0002",
+          "quote": "We currently do not engage in any interest rate hedging activity and currently have no intention to do so.",
+          "type": "chunk"
+        },
+        "text": "The company currently does not engage in any interest rate hedging activity and has no intention to do so.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001397187-23-000012#8#0080",
+          "quote": "The Company holds a significant portion of its assets in Canada and enters into forward currency contracts designed to hedge a portion of the foreign currency exposure that arises on translation of a Canadian subsidiary into U.S. dollars.",
+          "type": "chunk"
+        },
+        "text": "The company enters into forward currency contracts designed to hedge a portion of the foreign currency exposure that arises on translation of a Canadian subsidiary into U.S. dollars, designated as net investment hedges.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bb4bccd5424ea5bbea39fd01d85a86c9f226bf07b36a10027124a3003b700136",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001424580",
+    "input_tokens": 16085,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2394
+  }
+}

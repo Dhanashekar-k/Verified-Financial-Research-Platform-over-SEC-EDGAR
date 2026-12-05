@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Robinhood Markets, Inc.'s basic EPS for fiscal 2022. The Robinhood tables cover 2023 through 2025 only: basic EPS of $(0.61) for 2023, $1.60 for 2024 and $2.12 for 2025 [11], and diluted EPS of $(0.61), $1.56 and $2.05 for the same years [9].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Robinhood basic EPS: $(0.61) for 2023, $1.60 for 2024, $2.12 for 2025 (FY2025 10-K)",
+        "Robinhood diluted EPS: $(0.61) for 2023, $1.56 for 2024, $2.05 for 2025 (FY2025 10-K)"
+      ],
+      "missing": [
+        "Robinhood's basic EPS for fiscal 2022, which would appear in a 10-K covering fiscal 2022 or 2023 (for example, the 2023 or 2022 annual report's income statement or EPS note)"
+      ],
+      "reason": "The passages contain Robinhood EPS only for 2023 through 2025, not for 2022."
+    }
+  },
+  "request_key": "09fbf134ebeb278c0cd3eeda6bb12b74c2482cbd00ee5d31a12e65e567c9a5ca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000518935",
+    "input_tokens": 6422,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

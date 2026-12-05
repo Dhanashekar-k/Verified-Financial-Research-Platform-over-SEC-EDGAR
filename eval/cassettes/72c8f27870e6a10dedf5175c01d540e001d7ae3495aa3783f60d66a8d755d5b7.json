@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the inputs needed to compute Coca-Cola's FY2017 ROA. There is no FY2017 net income and no total assets for FY2016 or FY2017 for Coca-Cola. The Coca-Cola balance sheets cover only Dec 31, 2019 through 2025, and the ROA tables are for Walmart, not Coca-Cola.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Coca-Cola total assets were $87,296 million at Dec 31, 2020 and $94,354 million at Dec 31, 2021 [11][23]",
+        "Coca-Cola total assets were $92,763 million at Dec 31, 2022 [19]"
+      ],
+      "missing": [
+        "Coca-Cola consolidated net income for FY2017",
+        "Coca-Cola total assets as of Dec 31, 2016",
+        "Coca-Cola total assets as of Dec 31, 2017"
+      ],
+      "reason": "The passages lack Coca-Cola's FY2017 net income and its total assets at the end of FY2016 and FY2017, so the average total assets cannot be computed."
+    }
+  },
+  "request_key": "72c8f27870e6a10dedf5175c01d540e001d7ae3495aa3783f60d66a8d755d5b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3467,
+    "cost_usd": "0.0010415375",
+    "input_tokens": 12467,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 806
+  }
+}

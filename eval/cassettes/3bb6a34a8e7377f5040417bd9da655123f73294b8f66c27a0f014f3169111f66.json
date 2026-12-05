@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM Resorts' accounts payable at FY2018 year end was {c1} [1].",
+    "caveats": [
+      "The NUMERIC RESULTS figure is the 'payables' XBRL value, taken as the balance sheet accounts payable amount for FY2018."
+    ],
+    "claims": [
+      {
+        "display": "$302.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2743887874946281635",
+          "fact_ids": [
+            2743887874946281635
+          ],
+          "type": "expr"
+        },
+        "text": "Accounts payable at FY2018 year end was {c1} million.",
+        "unit": "USD",
+        "value": "302578000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3bb6a34a8e7377f5040417bd9da655123f73294b8f66c27a0f014f3169111f66",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000208180",
+    "input_tokens": 247,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 696
+  }
+}

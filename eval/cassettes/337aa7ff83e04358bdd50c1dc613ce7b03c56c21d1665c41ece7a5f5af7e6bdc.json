@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Using only the cash flow statement and the cash flow discussion, PepsiCo's FY2021 capital spending was $4.6 billion on the statement's gross 'Capital spending' line [2]. The MD&A describes FY2021 net capital spending as $4.5 billion, which is net of sales of property, plant and equipment [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no PaymentsToAcquirePropertyPlantAndEquipment fact was available.",
+      "The $4.5 billion figure is net capital spending from the MD&A, not the gross capital spending line on the cash flow statement.",
+      "The cash flow statement figure of 4,625 is stated in millions per the statement header, which is in a different passage, so the $4.6 billion equivalent is an unconverted reading."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000077476-22-000010#7#0050",
+          "quote": "net capital spending of $4.5 billion",
+          "type": "chunk"
+        },
+        "text": "In 2021, net capital spending was $4.5 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000077476-22-000010#7#0079",
+          "quote": "Capital spending | (4,625)",
+          "type": "chunk"
+        },
+        "text": "The cash flow statement reports Capital spending of 4,625 for 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "337aa7ff83e04358bdd50c1dc613ce7b03c56c21d1665c41ece7a5f5af7e6bdc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002036280",
+    "input_tokens": 29414,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2175
+  }
+}

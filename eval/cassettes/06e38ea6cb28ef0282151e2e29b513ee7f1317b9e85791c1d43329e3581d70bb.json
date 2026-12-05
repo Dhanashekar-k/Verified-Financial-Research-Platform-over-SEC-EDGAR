@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read ROA as net income over average total assets for FY2021 and FY2022, matching the user's definition.",
+      "Round the result to two decimal places as requested."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "AES"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "roa"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "06e38ea6cb28ef0282151e2e29b513ee7f1317b9e85791c1d43329e3581d70bb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000143345",
+    "input_tokens": 96,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 433
+  }
+}

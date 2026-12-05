@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM China had the worst topline performance in FY2022. Its net revenues fell to $674 million from $1.2 billion, a decrease of 44% [4]. By comparison, Las Vegas Strip Resorts grew 77% and Regional Operations grew 12% [3][4].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "44%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p4",
+          "quote": "Net revenues of $674 million in the current year compared to $1.2 billion in the prior year, a decrease of 44%",
+          "type": "chunk"
+        },
+        "text": "MGM China net revenues decreased 44% in FY2022 compared to the prior year.",
+        "unit": "percent",
+        "value": "44"
+      },
+      {
+        "display": "$674 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p4",
+          "quote": "Net revenues of $674 million in the current year compared to $1.2 billion in the prior year, a decrease of 44%",
+          "type": "chunk"
+        },
+        "text": "MGM China net revenues were $674 million in FY2022.",
+        "unit": "USD millions",
+        "value": "674"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p4",
+          "quote": "MGM China Adjusted Property EBITDAR loss of $203 million in the current year",
+          "type": "chunk"
+        },
+        "text": "MGM China was the only region of the three with declining FY2022 net revenues, making it the weakest topline performer.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2cd98e7343c0562330188a6588c1c0313623297c00a15eeedaac96775c7c61b8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001321485",
+    "input_tokens": 20848,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1047
+  }
+}

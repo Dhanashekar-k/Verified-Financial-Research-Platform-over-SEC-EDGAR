@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer's 2023 10-K says it expects to incur costs of approximately $700 million in connection with separating Upjohn [1]. This is a total estimate, and the filing does not give the remaining amount still to be paid.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The figure is the total expected separation cost in the 2023 Form 10-K; about 85% had been incurred through December 31, 2022, so the amount still to be paid is not stated and was not computed.",
+      "Earlier filings give the same approximately $700 million total with different incurred percentages as of their year-ends."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#7#0002",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn, of which approximately 85% has been incurred since inception and through December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0241496ea918f8d9543e2ac581525fa4e36371622a40a9e57e347e0f1c49820d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001257530",
+    "input_tokens": 15249,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1893
+  }
+}

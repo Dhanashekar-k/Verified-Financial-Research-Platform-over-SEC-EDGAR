@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain PulteGroup's net cash from operating activities for either Q1 2024 or Q1 2025, so no percentage change can be calculated. The passages give only annual figures, and the PulteGroup cash flow statement excerpts [5] and [9] contain headings but no amounts.",
+    "caveats": [
+      "Passage [13] reports operating cash flow for a different filer (CIK 1585689), not PulteGroup, so it was not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "PulteGroup's 10-K FY2025 cash flow statement heading covers the years ended December 31, 2025, 2024, and 2023 but shows no figures [5]",
+        "PulteGroup's 10-K FY2024 cash flow statement heading covers the years ended December 31, 2024, 2023, and 2022 but shows no figures [9]"
+      ],
+      "missing": [
+        "PulteGroup's net cash provided by operating activities for the three months ended March 31, 2024 and March 31, 2025 (Q1 10-Q data or equivalent)"
+      ],
+      "reason": "The passages contain no PulteGroup quarterly (Q1) net cash from operating activities figures for 2024 or 2025. The only PulteGroup cash flow statement excerpts are headings without amounts."
+    }
+  },
+  "request_key": "dc0ce7525f03dd41aaf9b1d1fbc2faf3115a70c649a10835b49f2e129e3fcb7a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000555185",
+    "input_tokens": 7077,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 736
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2022, NextEra Energy had $71.5 billion more in total liabilities than Kinder Morgan, based on total liabilities of {r1} for NextEra Energy and {r2} for Kinder Morgan [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$71.5 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6858922358882386646 - f:-8062226269064983841",
+          "fact_ids": [
+            -6858922358882386646,
+            -8062226269064983841
+          ],
+          "type": "expr"
+        },
+        "text": "NextEra Energy had {c1} more in total liabilities than Kinder Morgan at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "71535000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ba7fa990c1f9ff10a0e2101ea54b489c5daf79d19f3ba360c9dcb7ce46710386",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000123630",
+    "input_tokens": 686,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 270
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Hartford's second-quarter net income for 2022 or 2023, so the quarter-over-quarter change cannot be computed. They only give annual figures: net income available to common stockholders increased by $685 in 2023 compared with 2022 [11].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net income available to common stockholders increased by $685 for the year ended December 31, 2023 compared with 2022 (FY2023 10-K, passage 11).",
+        "Net income available to common stockholders decreased by $550 for 2022 compared with 2021 (FY2022 10-K, passage 18)."
+      ],
+      "missing": [
+        "Hartford Insurance Group's reported net income for the quarter ended June 30, 2022 (Q2 2022).",
+        "Hartford Insurance Group's reported net income for the quarter ended June 30, 2023 (Q2 2023), from a 10-Q or quarterly report."
+      ],
+      "reason": "The passages contain only annual net income changes, not Q2 2022 or Q2 2023 net income, so the requested quarter-over-quarter percentage cannot be calculated."
+    }
+  },
+  "request_key": "ba861d74137723ae1e5228190684e64e14f308b92ca9eff5fbf9e9cd19e4d20d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000761885",
+    "input_tokens": 11916,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 595
+  }
+}

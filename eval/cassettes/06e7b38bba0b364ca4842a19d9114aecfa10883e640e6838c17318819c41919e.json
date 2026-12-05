@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None gives Q1 operating cash flow for either fiscal 2021 or fiscal 2022, and none names Mastercard Inc.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [6] gives annual net cash flow from operating activities of $1,384.3 million (2022) and $3,639.9 million (2021), but these are full-year figures for an unnamed company, not Q1 figures.",
+        "Passage [4] reports quarterly-style days sales outstanding figures but no Q1 cash flow data."
+      ],
+      "missing": [
+        "Q1 fiscal 2021 and Q1 fiscal 2022 net cash provided by operating activities for Mastercard Inc., from its 10-Q filings or a filing that names Mastercard."
+      ],
+      "reason": "The passages contain no quarterly (Q1) operating cash flow figures, and none identifies the company as Mastercard Inc."
+    }
+  },
+  "request_key": "06e7b38bba0b364ca4842a19d9114aecfa10883e640e6838c17318819c41919e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000584385",
+    "input_tokens": 8351,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 598
+  }
+}

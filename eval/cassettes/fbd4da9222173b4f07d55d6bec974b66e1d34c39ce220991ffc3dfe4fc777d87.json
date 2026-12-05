@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Adobe's operating margin did not improve in FY2022. Operating income was $6,098 million on revenue of $17,606 million, a margin of about 34.6% [54]. In FY2021 it was $5,802 million on $15,785 million, about 36.8% [54], so the margin fell by about 2.1 percentage points. Operating margin is a useful metric for Adobe, a software company with a reported operating income line, so no caveat about its usefulness is needed.",
+    "caveats": [
+      "Margin is computed as GAAP operating income divided by total revenue from the consolidated statements of income; FY2021 was a 53-week year, which affected revenue."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's operating margin did not improve in FY2022; it declined from about 36.8% in FY2021 to about 34.6% in FY2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "34.6%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2022 operating margin (operating income of $6,098 million divided by total revenue of $17,606 million) was about 34.6%.",
+        "unit": "percent",
+        "value": "34.6"
+      },
+      {
+        "display": "36.8%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2021 operating margin (operating income of $5,802 million divided by total revenue of $15,785 million) was about 36.8%.",
+        "unit": "percent",
+        "value": "36.8"
+      },
+      {
+        "display": "32.9%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2020 operating margin (operating income of $4,237 million divided by total revenue of $12,868 million) was about 32.9%.",
+        "unit": "percent",
+        "value": "32.9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fbd4da9222173b4f07d55d6bec974b66e1d34c39ce220991ffc3dfe4fc777d87",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.035322425",
+    "input_tokens": 131698,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1849
+  }
+}

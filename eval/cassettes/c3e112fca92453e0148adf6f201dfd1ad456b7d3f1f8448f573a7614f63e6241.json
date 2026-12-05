@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Excluding FX movements, raw-material pass-through and items affecting comparability, Amcor's underlying net sales were flat in FY2023 versus FY2022: comparable constant currency net sales were in line with the prior year (about 0%) [2]. On a reported basis, net sales rose 1%, from $14,544 million to $14,694 million [1].",
+    "caveats": [
+      "The 0% figure is the comparable constant currency growth, which excludes FX, raw material pass-through and items affecting comparability; the passages do not give a separate dollar figure for the real change."
+    ],
+    "claims": [
+      {
+        "display": "0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p2",
+          "quote": "Net sales on a comparable constant currency basis were in line with the prior year",
+          "type": "chunk"
+        },
+        "text": "Amcor's FY2023 comparable constant currency change in net sales (excluding FX, raw material pass-through and items affecting comparability) was about 0% versus FY2022.",
+        "unit": "percent",
+        "value": "0"
+      },
+      {
+        "display": "1%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p2",
+          "quote": "Net sales for the Amcor Group increased by 1% on a reported basis",
+          "type": "chunk"
+        },
+        "text": "Amcor's reported net sales increased 1% in FY2023 versus FY2022.",
+        "unit": "percent",
+        "value": "1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c3e112fca92453e0148adf6f201dfd1ad456b7d3f1f8448f573a7614f63e6241",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001336435",
+    "input_tokens": 19177,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1441
+  }
+}

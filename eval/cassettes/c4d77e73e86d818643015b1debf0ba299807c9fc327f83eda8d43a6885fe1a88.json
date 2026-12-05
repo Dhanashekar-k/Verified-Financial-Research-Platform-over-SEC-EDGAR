@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn, and about 85% of that had been incurred through December 31, 2022 [12]. That implies roughly $105 million of the expected total remained to be incurred after that date.",
+    "caveats": [
+      "The $105 million remaining figure is derived (15% of $700 million) and assumes the 85% figure applies to the full expected cost."
+    ],
+    "claims": [
+      {
+        "display": "$700 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#7#0002",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn",
+          "type": "chunk"
+        },
+        "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.",
+        "unit": "USD millions",
+        "value": "700"
+      },
+      {
+        "display": "approximately $105 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#7#0002",
+          "quote": "of which approximately 85% has been incurred since inception and through December 31, 2022",
+          "type": "chunk"
+        },
+        "text": "About 85% of the expected $700 million separation costs had been incurred through December 31, 2022, leaving roughly $105 million to be incurred.",
+        "unit": "USD millions",
+        "value": "105"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c4d77e73e86d818643015b1debf0ba299807c9fc327f83eda8d43a6885fe1a88",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001023085",
+    "input_tokens": 15375,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 948
+  }
+}

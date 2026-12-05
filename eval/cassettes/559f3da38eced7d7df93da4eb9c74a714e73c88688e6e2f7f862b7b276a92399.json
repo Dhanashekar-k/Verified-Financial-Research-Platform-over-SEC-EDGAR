@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing says it expects to gradually increase 787 production to 5 per month in 2023, and to gradually increase 737 production rates from its current 31 per month based on market demand and supply chain capacity [9]. It also expects to resume 777X production in 2023, which is paused [9]. The filing notes the 777X-9 production pause during 2022 and 2023 [34].",
+    "caveats": [
+      "The passages do not give a specific 737 target rate for 2023; the 737 increase is described only as gradual and dependent on demand and supply chain capacity."
+    ],
+    "claims": [
+      {
+        "display": "5 per month",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p9",
+          "quote": "The 787 program is currently producing at low rates and we expect to gradually increase to 5 per month in 2023.",
+          "type": "chunk"
+        },
+        "text": "Boeing expects to gradually increase 787 production to 5 per month in 2023.",
+        "unit": "shares",
+        "value": "5"
+      },
+      {
+        "display": "31 per month",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p9",
+          "quote": "The 737 program has experienced operational and supply chain challenges stabilizing production at 31 per month. We plan to gradually increase 737 production rates based on market demand and supply chain capacity.",
+          "type": "chunk"
+        },
+        "text": "The 737 program is producing at 31 per month and Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity.",
+        "unit": "shares",
+        "value": "31"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p9",
+          "quote": "Production of the 777X is currently paused and is expected to resume in 2023.",
+          "type": "chunk"
+        },
+        "text": "Production of the 777X is currently paused and is expected to resume in 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "559f3da38eced7d7df93da4eb9c74a714e73c88688e6e2f7f862b7b276a92399",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.046101175",
+    "input_tokens": 180738,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 664
+  }
+}

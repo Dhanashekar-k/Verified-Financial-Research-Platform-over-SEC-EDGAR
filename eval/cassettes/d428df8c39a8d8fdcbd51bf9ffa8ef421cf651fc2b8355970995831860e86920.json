@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show PepsiCo's FY2022 or FY2021 legal proceedings. The FY2022 and FY2021 excerpts are cash flow statements, equity statements and MD&A text with no litigation disclosure [5][8][12][13][14][15][17][18][23]. The only litigation described is in later filings. The FY2023 10-K reports the New York Attorney General matter (NYS Matter), filed November 15, 2023 and pending, which postdates FY2022 [4].",
+    "caveats": [
+      "The NYS Matter was filed after the FY2022 fiscal year end, so it cannot be treated as an FY2022 legal battle on the passages provided."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 10-K describes the NYS Matter, a lawsuit filed November 15, 2023 by the People of the State of New York against PepsiCo, Frito-Lay, Inc. and Frito-Lay North America, Inc. over alleged plastic pollution in the Buffalo River, which is pending [4]."
+      ],
+      "missing": [
+        "Item 3 Legal Proceedings or the legal contingencies note from the FY2022 10-K and FY2021 10-K filings, which would show whether any material lawsuits were ongoing in those years."
+      ],
+      "reason": "The passages contain no legal proceedings disclosure from the FY2022 or FY2021 10-K filings. The FY2022 and FY2021 excerpts are financial statement pages and MD&A introductory text only."
+    }
+  },
+  "request_key": "d428df8c39a8d8fdcbd51bf9ffa8ef421cf651fc2b8355970995831860e86920",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000782985",
+    "input_tokens": 9698,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1123
+  }
+}

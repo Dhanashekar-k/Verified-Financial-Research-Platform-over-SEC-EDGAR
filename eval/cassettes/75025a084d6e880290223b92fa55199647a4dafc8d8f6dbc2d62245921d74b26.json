@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Hartford Insurance Group's net income changed by {c1} from Q2 FY2022 to Q2 FY2023 [1]. The Q2 FY2022 figure was later restated; this growth uses the figure as originally filed, and the restated value is not given here.",
+    "caveats": [
+      "Q2 FY2022 net income was later restated; the growth uses the figure as originally filed, and no restated value is stated.",
+      "Growth is measured from Q2 FY2022 to Q2 FY2023."
+    ],
+    "claims": [
+      {
+        "display": "23.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-9078646360532939454 - f:-6978844667715352050) / f:-6978844667715352050",
+          "fact_ids": [
+            -9078646360532939454,
+            -6978844667715352050
+          ],
+          "type": "expr"
+        },
+        "text": "Net income changed by {c1} from Q2 FY2022 to Q2 FY2023, as originally reported.",
+        "unit": "ratio",
+        "value": "0.2375565610859728506787330317"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "75025a084d6e880290223b92fa55199647a4dafc8d8f6dbc2d62245921d74b26",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000261330",
+    "input_tokens": 400,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 878
+  }
+}

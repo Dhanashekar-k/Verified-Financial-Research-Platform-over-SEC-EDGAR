@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Nike's three-year average cost of sales as a percentage of revenue for FY2016 to FY2018 is about 55.1%. Cost of sales divided by revenue was 56.2% in FY2018 ($20,441M / $36,397M), 55.4% in FY2017 ($19,038M / $34,350M) and 53.8% in FY2016 ($17,405M / $32,376M) [46]. The simple average of those three ratios is 55.1%.",
+    "caveats": [
+      "The average is the unweighted mean of three annual ratios, not a revenue-weighted figure."
+    ],
+    "claims": [
+      {
+        "display": "55.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2018_10K#p46",
+          "quote": "Cost of sales",
+          "type": "chunk"
+        },
+        "text": "Nike's three-year average cost of sales as a percentage of revenue from FY2016 to FY2018 is 55.1%.",
+        "unit": "percent",
+        "value": "55.1"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2018_10K#p46",
+          "quote": "Cost of sales",
+          "type": "chunk"
+        },
+        "text": "The three-year average is the simple average of the annual cost of sales to revenue ratios for FY2016, FY2017 and FY2018 as reported in the consolidated statements of income.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b16e9eb8d0d1fca13600f4457ad9c6b17888c001ed80af82542bfc4190aa59ff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.036828925",
+    "input_tokens": 140614,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1271
+  }
+}

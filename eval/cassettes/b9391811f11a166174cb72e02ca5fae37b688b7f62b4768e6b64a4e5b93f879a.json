@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's year-end FY2018 net property, plant and equipment (PP&E - net) was $8,738 million, or approximately $8.74 billion [58].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$8.74 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2018_10K#p58",
+          "quote": "Property, plant and equipment - net",
+          "type": "chunk"
+        },
+        "text": "3M's net property, plant and equipment at December 31, 2018 was $8,738 million.",
+        "unit": "USD millions",
+        "value": "8738"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2018_10K#p58",
+          "quote": "Less: Accumulated depreciation",
+          "type": "chunk"
+        },
+        "text": "The FY2018 year-end net PP&E figure is taken from the consolidated balance sheet, where it is reported net of accumulated depreciation of $16,135 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b9391811f11a166174cb72e02ca5fae37b688b7f62b4768e6b64a4e5b93f879a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.058291175",
+    "input_tokens": 231003,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 363
+  }
+}

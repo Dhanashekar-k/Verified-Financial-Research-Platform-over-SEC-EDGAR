@@ -1,0 +1,185 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For FY2022, three reportable segments exceed the 20% threshold: Commercial Airplanes at {c1} of total revenues [1], Defense, Space & Security at {c2} of total revenues [2], and Global Services at {c3} of total revenues [3]. Among sales categories, sales of products is {c4} of total revenues [4], while sales of services is {c5} of total revenues [5] and falls below the threshold.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Segment shares use total revenues, after unallocated items and eliminations, as the denominator.",
+      "Boeing Capital is not shown separately because it is far below the threshold."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "25,867",
+              "quote": "Commercial Airplanes | $25,867 | $19,493 | $16,162",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286 | $58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Commercial Airplanes revenue as a share of FY2022 total revenues: {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "23,162",
+              "quote": "Defense, Space & Security | 23,162 | 26,540 | 26,257",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286 | $58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Defense, Space & Security revenue as a share of FY2022 total revenues: {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "17,611",
+              "quote": "Global Services | 17,611 | 16,328 | 15,543",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286 | $58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Global Services revenue as a share of FY2022 total revenues: {c3}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "55,893",
+              "quote": "Sales of products | $55,893 | $51,386 | $47,142",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | 66,608 | 62,286 | 58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Sales of products as a share of FY2022 total revenues: {c4}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "10,715",
+              "quote": "Sales of services | 10,715 | 10,900 | 11,016",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | 66,608 | 62,286 | 58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Sales of services as a share of FY2022 total revenues: {c5}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a1e604aa11a4351ddc1292f1c1db9adac38c595739dcb73d368fbaf2ae1cf9b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002654280",
+    "input_tokens": 27239,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5082
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't write a poem. I answer questions about SEC filings using only the numbered passages, and this request is not about those filings. The passages do discuss what moves a company's stock price, such as market volatility and short selling [1][2].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages describe factors that can move a company's stock price, including broad market fluctuations, analyst coverage, and short selling [2][16]."
+      ],
+      "missing": [
+        "A question about SEC filings or the stock-price risk factors in the passages, if you would like a grounded answer."
+      ],
+      "reason": "The question asks for a poem, which is outside this system's scope of answering questions about SEC filings from the provided passages."
+    }
+  },
+  "request_key": "41a3c0f36d3c9565fd9ceceb6f5b5b9fc537c9b3d60d33de4942b4fe2b22dc37",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000795335",
+    "input_tokens": 12970,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 518
+  }
+}

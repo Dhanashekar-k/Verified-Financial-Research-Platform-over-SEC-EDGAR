@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. The passages do not describe any planned spin-off of a large business segment as of Q2 2023. The only spin-off mentioned is the Upjohn Business, completed in November 2020 [2]. Pfizer's pending portfolio action is a sale and license, not a spin-off: Alexion will buy and license its early-stage rare disease gene therapy portfolio for up to $1 billion plus royalties, with closing expected in Q3 2023 [3]. Biopharma is the only reportable segment [3].",
+    "caveats": [
+      "The passages cover only the filing itself. The Alexion transaction is a sale and license of assets, not a spin-off of a business segment."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "Biopharma is the only reportable segment.",
+          "type": "chunk"
+        },
+        "text": "As of Q2 2023, the filing does not describe any planned spin-off of a large business segment.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p6",
+          "quote": "that was spun-off on November 16, 2020 and combined with Mylan to create Viatris",
+          "type": "chunk"
+        },
+        "text": "The only spin-off mentioned is the Upjohn Business, which was spun off on November 16, 2020 and combined with Mylan to create Viatris.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "Alexion will pay us total consideration of up to $1 billion",
+          "type": "chunk"
+        },
+        "text": "Alexion will pay Pfizer total consideration of up to $1 billion to purchase and license its early-stage rare disease gene therapy portfolio, which is a divestiture rather than a spin-off.",
+        "unit": "USD billions",
+        "value": "1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e8e2cc201adaebc42ceae343a8b82a47e6c6273436ab8f954d2c4227f9d6b705",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.029054175",
+    "input_tokens": 106520,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1870
+  }
+}

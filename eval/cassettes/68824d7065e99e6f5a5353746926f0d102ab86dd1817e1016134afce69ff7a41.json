@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages don't contain Q1 2023 or Q1 2024 quarterly net income for Gilead. They only give full-year figures. Full-year 2023 net income attributable to Gilead was $5,665 million and full-year 2024 was $480 million, a (92)% change [4].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net income attributable to Gilead was $5,665 million in FY2023 and $480 million in FY2024, a change of (92)% [4]."
+      ],
+      "missing": [
+        "Gilead's Q1 2023 net income attributable to Gilead",
+        "Gilead's Q1 2024 net income attributable to Gilead, from a 10-Q or quarterly results"
+      ],
+      "reason": "The passages only report full-year (annual) results for Gilead Sciences. They contain no first-quarter 2023 or first-quarter 2024 net income figures, so a Q1-to-Q1 percentage change cannot be computed."
+    }
+  },
+  "request_key": "68824d7065e99e6f5a5353746926f0d102ab86dd1817e1016134afce69ff7a41",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000470285",
+    "input_tokens": 6319,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 548
+  }
+}

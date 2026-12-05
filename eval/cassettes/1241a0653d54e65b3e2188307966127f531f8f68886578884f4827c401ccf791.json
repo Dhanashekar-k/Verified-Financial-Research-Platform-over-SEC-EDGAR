@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From the filing text, not XBRL, PepsiCo's FY2021 net capital spending was $4.5 billion [1]. This is net capital spending, which is capital spending net of sales of property, plant and equipment, so it is not gross capital expenditure. The statement of cash flows line itself is not in the material.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "figure is net capital spending (net of sales of property, plant and equipment), not gross capital expenditure from the cash flow statement",
+      "no PaymentsToAcquirePropertyPlantAndEquipment fact was available for FY2021"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000077476-22-000010#7#0050",
+          "quote": "In 2021, net cash used for investing activities was $3.3 billion, primarily reflecting net capital spending of $4.5 billion",
+          "type": "chunk"
+        },
+        "text": "In 2021, PepsiCo's net capital spending was $4.5 billion.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1241a0653d54e65b3e2188307966127f531f8f68886578884f4827c401ccf791",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001103430",
+    "input_tokens": 15222,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1282
+  }
+}

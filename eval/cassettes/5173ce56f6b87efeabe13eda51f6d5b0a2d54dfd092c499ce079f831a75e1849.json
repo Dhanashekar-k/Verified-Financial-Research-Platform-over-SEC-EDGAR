@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's effective tax rate rose by about 2.4 percentage points, from 20.5% in FY2021 [3] to 22.9% in FY2022 [6]. The FY2022 filing restates FY2021 as 20.2% [6], which would make the increase about 2.7 points. The FY2022 income statement table shows rounded rates of 23% and 20% [2].",
+    "caveats": [
+      "The FY2022 10-K reconciliation shows FY2021 at 20.2%, while the FY2021 10-K reports 20.5%. Using 20.2% the change is about 2.7 percentage points.",
+      "The FY2022 income statement table shows rounded rates of 23% (FY2022) and 20% (FY2021) [2]."
+    ],
+    "claims": [
+      {
+        "display": "2.4 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2022_10K#p77#0000",
+          "quote": "Effective tax rate | 22.9% | 20.2% | 17.5%",
+          "type": "chunk"
+        },
+        "text": "Corning's effective tax rate increased by about 2.4 percentage points between FY2021 (20.5%) and FY2022 (22.9%).",
+        "unit": "percent",
+        "value": "2.4"
+      },
+      {
+        "display": "22.9%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2022_10K#p77#0000",
+          "quote": "Effective tax rate | 22.9% | 20.2% | 17.5%",
+          "type": "chunk"
+        },
+        "text": "Corning's effective tax rate for FY2022 was 22.9%.",
+        "unit": "percent",
+        "value": "22.9"
+      },
+      {
+        "display": "20.5%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2021_10K#p29#0000",
+          "quote": "Effective tax rate | 20.5% | 17.8% | 21.1%",
+          "type": "chunk"
+        },
+        "text": "Corning's effective tax rate for FY2021 was 20.5% as reported in the FY2021 10-K.",
+        "unit": "percent",
+        "value": "20.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5173ce56f6b87efeabe13eda51f6d5b0a2d54dfd092c499ce079f831a75e1849",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000897635",
+    "input_tokens": 9996,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1522
+  }
+}

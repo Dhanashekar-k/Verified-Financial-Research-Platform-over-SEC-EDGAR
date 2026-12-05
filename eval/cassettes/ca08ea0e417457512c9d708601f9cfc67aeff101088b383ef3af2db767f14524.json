@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer expects to incur about $70 million more in Upjohn separation costs. Its total expected cost is approximately $700 million, of which approximately 90% had been incurred through the second quarter of 2023 [40]. The remaining roughly 10% is derived from these figures.",
+    "caveats": [
+      "The remaining amount is derived: the passage says approximately 90% of the $700 million had been incurred, so about 10% (roughly $70 million) remains. The passage does not state the remaining amount directly."
+    ],
+    "claims": [
+      {
+        "display": "$700 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn",
+          "type": "chunk"
+        },
+        "text": "Pfizer expects to incur total costs of approximately $700 million in connection with separating Upjohn.",
+        "unit": "USD millions",
+        "value": "700"
+      },
+      {
+        "display": "about $70 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn",
+          "type": "chunk"
+        },
+        "text": "About 10% of the approximately $700 million Upjohn separation cost remains to be incurred after the second quarter of 2023, roughly $70 million.",
+        "unit": "USD millions",
+        "value": "70"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca08ea0e417457512c9d708601f9cfc67aeff101088b383ef3af2db767f14524",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.028480425",
+    "input_tokens": 106525,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1410
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't compute the difference from these passages. SLB reported capital investments of $2.6 billion for 2023 [1], but that figure includes APS investments and exploration data, not just capital expenditures. The passages do not give Martin Marietta Materials' 2023 capital expenditures. Passage [24] reports capital expenditures for a different company (not Martin Marietta), so I did not use it.",
+    "caveats": [
+      "SLB's 'capital investments' is not the same measure as capital expenditures."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "SLB's capital investments (capital expenditures, APS investments, and exploration data capitalized) were $2.6 billion in 2023 [1].",
+        "Passage [24] reports capital expenditures for a company other than Martin Marietta, so it does not apply."
+      ],
+      "missing": [
+        "Martin Marietta Materials' 2023 capital expenditures, from its FY2023 cash flow statement or MD&A.",
+        "SLB's 2023 capital expenditures excluding APS investments and exploration data, to compare like with like."
+      ],
+      "reason": "The passages do not state Martin Marietta Materials' fiscal 2023 capital expenditures, so the comparison cannot be made. SLB's figure is also a broader measure (capital investments including APS investments and exploration data) than capital expenditures alone."
+    }
+  },
+  "request_key": "60a863d90e9c36741d9aba8680c0d126abf4d49b2d2e70a2e1d0ac56c64ddd1b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000966635",
+    "input_tokens": 13966,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1004
+  }
+}

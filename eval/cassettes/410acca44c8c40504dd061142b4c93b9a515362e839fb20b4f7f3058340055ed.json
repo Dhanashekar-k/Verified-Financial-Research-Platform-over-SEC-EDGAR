@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not explain how to file personal income taxes. They cover corporate income tax disclosures from SEC filings (10-K notes on income taxes, effective tax rates, and taxes paid) and contain no personal filing instructions.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Companies such as those in the passages file a consolidated federal income tax return and report income taxes included in the income statement [7][8][9][10][11]."
+      ],
+      "missing": [
+        "Personal tax filing guidance from the IRS or a tax authority, such as forms, deadlines, and filing steps for individuals."
+      ],
+      "reason": "The question asks about personal income tax filing procedures, but the passages are excerpts from corporate 10-K filings about company income tax expense, returns, and payments. None address individual filing."
+    }
+  },
+  "request_key": "410acca44c8c40504dd061142b4c93b9a515362e839fb20b4f7f3058340055ed",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000199935",
+    "input_tokens": 2312,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 268
+  }
+}

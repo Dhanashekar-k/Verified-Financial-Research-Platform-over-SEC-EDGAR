@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Expand Energy's dividends paid in FY2022. Passage [4] says a table summarizes dividend payments for 2024, 2023 and 2022, but the table's figures are not included. The passages only give the base quarterly dividend of $0.575 per share declared in February 2025 [1] and [12], and the variable return program adopted in March 2022 [4].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [4] (FY2024 10-K): base annual dividend initiated May 2021, expected to be paid quarterly; variable return program adopted March 2022; a table summarizes dividend payments for 2024, 2023 and 2022, but the table values are not included.",
+        "Passage [3] (FY2025 10-K): a table summarizes dividend payments for 2025, 2024 and 2023; values not included.",
+        "Passage [1] and [12]: base quarterly dividend of $0.575 per share declared for 2025 and 2026 payments."
+      ],
+      "missing": [
+        "The dividend payments table (or total dividends paid) for the year ended December 31, 2022 from the Expand Energy FY2024 10-K, passage [4]'s source."
+      ],
+      "reason": "The FY2022 dividend payment amount is not in the passages. The dividend table in passage [4] is referenced but its figures are missing."
+    }
+  },
+  "request_key": "a715e686acddce302bea142b8d7062d83616fb461c60f97b4d911c552ee2ef84",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000769735",
+    "input_tokens": 11268,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 756
+  }
+}

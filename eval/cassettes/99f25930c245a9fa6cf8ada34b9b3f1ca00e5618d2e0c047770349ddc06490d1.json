@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the liquidation payout as book value: stockholders' equity (total assets minus total liabilities) divided by common shares outstanding.",
+      "Treat the bankruptcy as a hypothetical premise and use JPM's reported Q1 2021 figures as the starting point."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "JPM"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "stockholders_equity",
+      "shares_outstanding"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "ratio",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "Q1",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "99f25930c245a9fa6cf8ada34b9b3f1ca00e5618d2e0c047770349ddc06490d1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000200395",
+    "input_tokens": 57,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 669
+  }
+}

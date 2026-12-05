@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Hartford's interest expense for Q2 2020. They report only annual figures: interest expense on debt was $236 million for the year ended December 31, 2020 [20]. A quarterly figure would need the Q2 2020 10-Q or a quarterly breakdown of the debt footnote.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The Company incurred interest expense of $236, $259 and $298 on debt for the years ended December 31, 2020, 2019 and 2018 (FY2020 filing, passage 20)."
+      ],
+      "missing": [
+        "Quarterly (Q2 2020) interest expense, such as the Q2 2020 Form 10-Q or a quarterly breakdown of debt interest."
+      ],
+      "reason": "The passages give only annual interest expense and contain no Q2 2020 (quarterly) figure."
+    }
+  },
+  "request_key": "a659be23c82cc52d7a122f576e885cbf042a86726823df6fce5fa0d6c031ff29",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000873335",
+    "input_tokens": 13935,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 637
+  }
+}

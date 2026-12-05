@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2022 net income attributable to shareowners was 9,542 [1], and dividends in the FY2022 cash flow statement are shown as (7,616) [2]. The cash flow passage does not declare its units, so I cannot scale the dividend figure against net income and give a payout ratio.",
+    "caveats": [
+      "No payout ratio is given: the total dividends-paid figure is not stated with a declared unit in the cash flow passage, so it cannot be scaled against net income.",
+      "The statement of shareowners' equity shows 2022 dividends of 7,617, which differs from the cash flow figure of 7,616.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2022_10K#p63#0000",
+          "quote": "Company | $ | 9,542",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to shareowners of The Coca-Cola Company was 9,542 in 2022 (in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000021344-23-000011#8#0010",
+          "quote": "Dividends | (7,616) | (7,252) | (7,047)",
+          "type": "chunk"
+        },
+        "text": "Dividends in the 2022 cash flow statement are shown as (7,616).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "467d1fc109609e38f6ad7a0264685a3080829fd3d19a8fb35c9a7e21ac6f1a95",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001454180",
+    "input_tokens": 14047,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2920
+  }
+}

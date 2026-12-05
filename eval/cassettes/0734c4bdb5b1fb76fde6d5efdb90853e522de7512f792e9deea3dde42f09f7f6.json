@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For income taxes, Sysco says the pandemic may change its mix of earnings by jurisdiction and has increased the risk of operating losses in certain jurisdictions. Those losses could lead to valuation allowances against certain deferred tax assets, which would negatively impact income tax expense, net earnings and the balance sheet [1]. For asset valuation, the fiscal 2020 10-K risk factors say that sustained adverse impacts may affect the future valuation of certain assets, increasing the likelihood of an impairment charge, write-off or reserve for goodwill, long-lived intangibles, property and equipment, inventories, receivables, tax assets and other assets [2]. The fiscal 2021 passages provided do not contain that asset-valuation language.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The asset-valuation language and the 'even after the pandemic subsides' framing appear in the fiscal 2020 10-K risk factors, not in the fiscal 2021 10-K passages provided.",
+      "The fiscal 2021 passages address only the income tax effect."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-21-000093#7#0017",
+          "quote": "lead to the recognition of valuation allowances against certain deferred tax assets in the future, if these losses are prolonged beyond our current expectations. These effects would negatively impact our income tax expense, net earnings, and balance sheet.",
+          "type": "chunk"
+        },
+        "text": "The COVID-19 pandemic may change Sysco's mix of earnings by jurisdiction and has increased the risk of operating losses that could lead to valuation allowances against certain deferred tax assets, which would negatively impact income tax expense, net earnings and the balance sheet.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-20-000100#1A#0003",
+          "quote": "Sustained adverse impacts to our company, certain suppliers, and customers may also affect our future valuation of certain assets, and therefore, may increase the likelihood of an impairment charge, write-off, or reserve associated with such assets, including goodwill, long-lived intangible assets, property and equipment, inventories, accounts receivable, tax assets and other assets.",
+          "type": "chunk"
+        },
+        "text": "Sustained adverse impacts to the company, certain suppliers and customers may affect the future valuation of certain assets, increasing the likelihood of an impairment charge, write-off or reserve for goodwill, long-lived intangibles, property and equipment, inventories, accounts receivable, tax assets and other assets.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0734c4bdb5b1fb76fde6d5efdb90853e522de7512f792e9deea3dde42f09f7f6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001789980",
+    "input_tokens": 22168,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2639
+  }
+}

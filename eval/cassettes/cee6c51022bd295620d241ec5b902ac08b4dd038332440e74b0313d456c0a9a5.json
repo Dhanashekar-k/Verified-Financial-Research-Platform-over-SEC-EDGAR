@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon's FY2022 quick ratio is {c1} [1], which means its most liquid assets cover less than its current liabilities. The material does not give a benchmark for a healthy quick ratio, so the ratio alone cannot establish whether liquidity is reasonably healthy. The filing reports cash and cash equivalents of {c2} [2] and states that Verizon's sources of funds are sufficient to meet its ongoing operating and investing requirements [3]. Taken together, these support a view of adequate liquidity, but the quick ratio is only one indicator and the filings do not compare it with peers.",
+    "caveats": [
+      "Quick ratio computed from XBRL facts; the material gives no industry or peer benchmark for a healthy quick ratio.",
+      "Cash and cash equivalents balance read from the filing text, not from XBRL.",
+      "The statement on sources of funds is a qualitative management statement, not a computed figure."
+    ],
+    "claims": [
+      {
+        "display": "0.71x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:1266417489281966020 - f:-5886184041546148252) / f:715822258991750435",
+          "fact_ids": [
+            1266417489281966020,
+            -5886184041546148252,
+            715822258991750435
+          ],
+          "type": "expr"
+        },
+        "text": "Verizon's FY2022 quick ratio is {c1}.",
+        "unit": "ratio",
+        "value": "0.7069621893125510753223974009"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0056",
+          "quote": "Our cash and cash equivalents balance is $2.6 billion as of December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents balance was $2.6 billion as of December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0056",
+          "quote": "Our sources of funds, primarily from operations and, to the extent necessary, from external financing arrangements, are sufficient to meet ongoing operating and investing requirements over the next 12 months and beyond.",
+          "type": "chunk"
+        },
+        "text": "Verizon's sources of funds are sufficient to meet ongoing operating and investing requirements over the next 12 months and beyond.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cee6c51022bd295620d241ec5b902ac08b4dd038332440e74b0313d456c0a9a5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.001865225",
+    "input_tokens": 15577,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3254
+  }
+}

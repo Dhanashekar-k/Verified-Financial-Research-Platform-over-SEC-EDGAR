@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2022 consolidated statement of income does not explicitly outline restructuring costs, so the amount is 0 [1].",
+    "caveats": [
+      "Restructuring and impairment charges appear only in the cash flow statement and the MD&A reconciliation, not in the income statement.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+          "quote": "Impairment of intangible assets (see Notes 1 and 4) | 3,166 | \u2014 | 42",
+          "type": "chunk"
+        },
+        "text": "The FY2022 consolidated statement of income lists no restructuring line item.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4259461eae27f31c4edb95e26fb061cd31018315b7548c7ab104d3f2a03eef92",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001589680",
+    "input_tokens": 22617,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1748
+  }
+}

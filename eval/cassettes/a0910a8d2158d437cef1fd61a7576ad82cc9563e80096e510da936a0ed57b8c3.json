@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't compute this comparison from the passages. Passage [24] gives total liabilities of $7,196.2 million at September 30, 2025, but only for D.R. Horton's Guarantor Subsidiaries, not the consolidated company. The passages contain no PulteGroup total liabilities for fiscal 2025, so the difference can't be calculated.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "D.R. Horton, Inc. and Guarantor Subsidiaries summarized balance sheet at September 30, 2025 shows total liabilities of $7,196.2 million (in millions) [24]."
+      ],
+      "missing": [
+        "D.R. Horton's consolidated total liabilities at September 30, 2025",
+        "PulteGroup's total liabilities at fiscal 2025 year end"
+      ],
+      "reason": "The passages give D.R. Horton's total liabilities only for its Guarantor Subsidiaries, not consolidated, and contain no PulteGroup total liabilities for fiscal 2025."
+    }
+  },
+  "request_key": "a0910a8d2158d437cef1fd61a7576ad82cc9563e80096e510da936a0ed57b8c3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000694185",
+    "input_tokens": 10047,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 698
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lockheed Martin's total net sales were $65,398 million in 2020 [63] and $65,984 million in 2022 [63]. The two-year CAGR is (65,984 / 65,398)^(1/2) - 1, which is about 0.4%.",
+    "caveats": [
+      "The CAGR is computed from the two endpoint years (2020 and 2022) using total net sales from the consolidated statement of earnings; the 2021 figure is not used in the formula."
+    ],
+    "claims": [
+      {
+        "display": "0.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63",
+          "quote": "65,984",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's 2-year total net sales CAGR from FY2020 to FY2022 is 0.4%.",
+        "unit": "percent",
+        "value": "0.4"
+      },
+      {
+        "display": "$65,984 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63",
+          "quote": "65,984",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's total net sales in 2022 were $65,984 million.",
+        "unit": "USD millions",
+        "value": "65984"
+      },
+      {
+        "display": "$65,398 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63",
+          "quote": "65,398",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's total net sales in 2020 were $65,398 million.",
+        "unit": "USD millions",
+        "value": "65398"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2afb11e54495881e82f757a6c658bf29f973bfde3a382dda1821de686918ceff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.047548925",
+    "input_tokens": 182084,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1553
+  }
+}

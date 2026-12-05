@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's year-end FY2019 total inventories were USD {c1} million [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 4924205614186226336,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Best Buy's year-end FY2019 total inventories, in USD millions: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d210af6018e81d33a6570a09ce03d05801ad84798266daffb84d11e06f2e8fc3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000209080",
+    "input_tokens": 255,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 698
+  }
+}

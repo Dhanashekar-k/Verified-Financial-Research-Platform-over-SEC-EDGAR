@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total net revenue grew from $4,713.5 million in FY2019 to $9,497.6 million in FY2020, a growth rate of 101.5% [86]. Growth = (9,497,578 \u2212 4,713,500) / 4,713,500 \u00d7 100 \u2248 101.5%.",
+    "caveats": [
+      "The 10-K's own MD&A rounds this growth to 101%; the one-decimal figure is derived from the income statement values."
+    ],
+    "claims": [
+      {
+        "display": "$9,497.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2020_10K#p86",
+          "quote": "Total net revenue\n9,497,578 \n4,713,500 \n3,298,177",
+          "type": "chunk"
+        },
+        "text": "Square's total net revenue for FY2020 was $9,497.6 million.",
+        "unit": "USD thousands",
+        "value": "9497578"
+      },
+      {
+        "display": "$4,713.5 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2020_10K#p86",
+          "quote": "Total net revenue\n9,497,578 \n4,713,500 \n3,298,177",
+          "type": "chunk"
+        },
+        "text": "Square's total net revenue for FY2019 was $4,713.5 million.",
+        "unit": "USD thousands",
+        "value": "4713500"
+      },
+      {
+        "display": "101.5%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2020_10K#p86",
+          "quote": "Total net revenue\n9,497,578 \n4,713,500 \n3,298,177",
+          "type": "chunk"
+        },
+        "text": "Total net revenue growth from FY2019 to FY2020 was approximately 101.5%.",
+        "unit": "percent",
+        "value": "101.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e7580c37583a3790f623582cccf89e8c79ec9dcab3b81dccda3b72fee9c82e05",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.048273675",
+    "input_tokens": 189608,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 628
+  }
+}

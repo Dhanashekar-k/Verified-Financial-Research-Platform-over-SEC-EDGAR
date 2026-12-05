@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Developed Rest of World had the biggest percentage drop in Q2 2023 revenues versus Q2 2022, down 74% ($1,305 million vs. $5,034 million) [1]. For comparison, Emerging Markets fell 53%, Developed Europe 56%, and the United States 45%.",
+    "caveats": [
+      "Percentage changes are as reported in the filing's geographic revenue table, which Pfizer notes were calculated from unrounded amounts."
+    ],
+    "claims": [
+      {
+        "display": "74%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p38",
+          "quote": "Developed Rest of World",
+          "type": "chunk"
+        },
+        "text": "Developed Rest of World had the largest percentage decline in Q2 2023 revenues versus Q2 2022, down 74%.",
+        "unit": "percent",
+        "value": "74"
+      },
+      {
+        "display": "$1,305 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p38",
+          "quote": "Developed Rest of World",
+          "type": "chunk"
+        },
+        "text": "Developed Rest of World revenues were $1,305 million in the three months ended July 2, 2023, versus $5,034 million in the prior-year period.",
+        "unit": "USD millions",
+        "value": "1305"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "87b1d2c026b88e0261f55569ad38517ca1f279e39c96dea0951beff0eb5d3825",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.028089425",
+    "input_tokens": 106536,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1095
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's dividends paid were {c1} in FY2023, {c2} in FY2024 and {c3} in FY2025 [1][2][3]. Over these three fiscal years the amount fell each year, so the figures do not show a stable trend in dividend distribution.",
+    "caveats": [
+      "Figures are for fiscal years FY2023, FY2024 and FY2025, taken from the latest filings on record as set by the period note.",
+      "The figures are dividends paid from XBRL cash-flow data, not declared dividends per share, and no passage on dividend policy was provided."
+    ],
+    "claims": [
+      {
+        "display": "$3.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5921128015983015106",
+          "fact_ids": [
+            5921128015983015106
+          ],
+          "type": "expr"
+        },
+        "text": "3M paid dividends of {c1} in FY2023.",
+        "unit": "USD",
+        "value": "3311000000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4083738255665663629",
+          "fact_ids": [
+            -4083738255665663629
+          ],
+          "type": "expr"
+        },
+        "text": "3M paid dividends of {c2} in FY2024.",
+        "unit": "USD",
+        "value": "1982000000.0000"
+      },
+      {
+        "display": "$1.6 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3231431110417350539",
+          "fact_ids": [
+            -3231431110417350539
+          ],
+          "type": "expr"
+        },
+        "text": "3M paid dividends of {c3} in FY2025.",
+        "unit": "USD",
+        "value": "1562000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5fdbff03d24edcfe3696851cf872bf8d3d8f0ef1b404e94726a5e3c88c9ada12",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000417380",
+    "input_tokens": 616,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1459
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include the FY2022 cash flow statement or the income statement, so the payout ratio cannot be computed under the stated constraint. The closest figures are in the statement of shareowners' equity: net income attributable to shareowners of $9,542 million and dividends of $7,617 million [5]. Those dividends are declared amounts from reinvested earnings, not cash dividends paid.",
+    "caveats": [
+      "If the equity-statement figures are accepted instead, the ratio would be 7,617 / 9,542, about 0.80, but those dividends are declared amounts, not cash paid, and this does not meet the question's constraint."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net income attributable to shareowners of The Coca-Cola Company for 2022 was 9,542 (USD millions), per the shareowners' equity statement [5]",
+        "Dividends for 2022 were (7,617) (USD millions) in reinvested earnings, per the shareowners' equity statement [5]"
+      ],
+      "missing": [
+        "FY2022 cash dividends paid from the consolidated statement of cash flows",
+        "FY2022 net income attributable to shareowners from the consolidated statement of income"
+      ],
+      "reason": "The passages lack the FY2022 cash flow statement line for cash dividends paid and the income statement's net income attributable to shareowners. The only dividend figure for 2022 is the declared amount in the shareowners' equity statement, which the question excludes."
+    }
+  },
+  "request_key": "590e4fe737e35ce3c3e5cf54407f752a4b25baa14905140fbef57d6d61af0a94",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000823535",
+    "input_tokens": 11249,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 975
+  }
+}

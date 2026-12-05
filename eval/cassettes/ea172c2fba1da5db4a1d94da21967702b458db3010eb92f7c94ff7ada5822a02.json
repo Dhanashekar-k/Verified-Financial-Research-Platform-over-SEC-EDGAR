@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Crown Castle Inc. reported selling, general and administrative expenses of {c1} for fiscal 2022 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$750.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4058817378124257779",
+          "fact_ids": [
+            -4058817378124257779
+          ],
+          "type": "expr"
+        },
+        "text": "Crown Castle Inc. SG&A expense for FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "750000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ea172c2fba1da5db4a1d94da21967702b458db3010eb92f7c94ff7ada5822a02",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000081480",
+    "input_tokens": 233,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 192
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lockheed Martin's total net sales grew from $65,398 million in FY2020 to $65,984 million in FY2022 [8], a two-year CAGR of about 0.4%.",
+    "caveats": [
+      "CAGR computed as (65,984 / 65,398)^(1/2) - 1 using total net sales from the consolidated statements of earnings; this is a two-period compound rate."
+    ],
+    "claims": [
+      {
+        "display": "0.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63#0000",
+          "quote": "Total net sales | 65,984 | 67,044 | 65,398",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's two-year total revenue CAGR from FY2020 to FY2022 is about 0.4%.",
+        "unit": "percent",
+        "value": "0.4"
+      },
+      {
+        "display": "$65,984 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63#0000",
+          "quote": "Total net sales | 65,984 | 67,044 | 65,398",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's total net sales for FY2022 were $65,984 million.",
+        "unit": "USD millions",
+        "value": "65984"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e7685f8da3f56695450c818937a1fbe0fa8472480f9cbc78f9a0a7e6531820cc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000819235",
+    "input_tokens": 10263,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1155
+  }
+}

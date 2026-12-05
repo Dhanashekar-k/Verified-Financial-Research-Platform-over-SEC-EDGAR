@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain EchoStar's research and development expense for Q3 2021 or Q3 2022, so the percentage change cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "EchoStar's annual results for 2021 and 2022 (for example, net income attributable to EchoStar of $72,875 thousand for 2021 and $177,051 thousand for 2022) [2][5][14]",
+        "Capital expenditures of $296.3 million for 2021 in the Hughes segment [11]"
+      ],
+      "missing": [
+        "EchoStar's quarterly research and development expense for Q3 2021 and Q3 2022",
+        "Any EchoStar R&D line item in the consolidated results of operations for those periods"
+      ],
+      "reason": "No passage gives EchoStar's R&D expense for either quarter. The R&D tables in the passages belong to other companies, and the EchoStar passages cover annual figures only."
+    }
+  },
+  "request_key": "afa85b60f996f6ad0d8c24379243432cbcba1aab1ee4069882187a4f6e32031f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000534035",
+    "input_tokens": 7279,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 611
+  }
+}

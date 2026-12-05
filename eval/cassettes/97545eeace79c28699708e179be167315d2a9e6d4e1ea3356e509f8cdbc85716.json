@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's effective tax rate rose from 20.2% in FY2021 to 22.9% in FY2022, an increase of 2.7 percentage points [7][24].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "22.9%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2022_10K#p77",
+          "quote": "Effective tax rate\n   \n22.9%   \n20.2%   \n17.5%",
+          "type": "chunk"
+        },
+        "text": "Corning's effective tax rate was 22.9% in FY2022.",
+        "unit": "percent",
+        "value": "22.9"
+      },
+      {
+        "display": "20.2%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2022_10K#p77",
+          "quote": "Effective tax rate\n   \n22.9%   \n20.2%   \n17.5%",
+          "type": "chunk"
+        },
+        "text": "Corning's effective tax rate was 20.2% in FY2021.",
+        "unit": "percent",
+        "value": "20.2"
+      },
+      {
+        "display": "2.7 percentage points",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2022_10K#p77",
+          "quote": "Effective tax rate\n   \n22.9%   \n20.2%   \n17.5%",
+          "type": "chunk"
+        },
+        "text": "The effective tax rate increased by 2.7 percentage points from FY2021 to FY2022 (22.9% minus 20.2%).",
+        "unit": "percent",
+        "value": "2.7"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "97545eeace79c28699708e179be167315d2a9e6d4e1ea3356e509f8cdbc85716",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.045046925",
+    "input_tokens": 177101,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 548
+  }
+}

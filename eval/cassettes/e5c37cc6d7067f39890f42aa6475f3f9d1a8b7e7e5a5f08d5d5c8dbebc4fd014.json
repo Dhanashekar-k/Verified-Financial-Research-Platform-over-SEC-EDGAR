@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2017 ROA is about 1.43%: net income attributable to shareowners of $1,248 million divided by average total assets of $87,583 million (($87,896 + $87,270) / 2) [1][2]. Using consolidated net income of $1,283 million instead gives about 1.47%. The primary figure uses net income attributable to shareowners.",
+    "caveats": [
+      "Using consolidated net income of $1,283 million would give roughly 1.47%.",
+      "Average total assets use only the two year-end balance sheet values provided."
+    ],
+    "claims": [
+      {
+        "display": "$1,248 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p74",
+          "quote": "NET INCOME ATTRIBUTABLE TO SHAREOWNERS OF",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to shareowners of The Coca-Cola Company for FY2017 was $1,248 million.",
+        "unit": "USD millions",
+        "value": "1248"
+      },
+      {
+        "display": "$87,896 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p76",
+          "quote": "TOTAL ASSETS\n$\n87,896",
+          "type": "chunk"
+        },
+        "text": "Total assets were $87,896 million at December 31, 2017.",
+        "unit": "USD millions",
+        "value": "87896"
+      },
+      {
+        "display": "$87,270 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p76",
+          "quote": "TOTAL ASSETS\n$\n87,896\n$\n87,270",
+          "type": "chunk"
+        },
+        "text": "Total assets were $87,270 million at December 31, 2016.",
+        "unit": "USD millions",
+        "value": "87270"
+      },
+      {
+        "display": "$87,583 million",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p76",
+          "quote": "TOTAL ASSETS\n$\n87,896\n$\n87,270",
+          "type": "chunk"
+        },
+        "text": "Average total assets for FY2017 (FY2016 and FY2017) were $87,583 million.",
+        "unit": "USD millions",
+        "value": "87583"
+      },
+      {
+        "display": "1.43%",
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p74",
+          "quote": "NET INCOME ATTRIBUTABLE TO SHAREOWNERS OF",
+          "type": "chunk"
+        },
+        "text": "FY2017 return on assets is 1.43%, calculated as net income attributable to shareowners ($1,248 million) divided by average total assets ($87,583 million).",
+        "unit": "percent",
+        "value": "1.43"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e5c37cc6d7067f39890f42aa6475f3f9d1a8b7e7e5a5f08d5d5c8dbebc4fd014",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.065702175",
+    "input_tokens": 257562,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 980
+  }
+}

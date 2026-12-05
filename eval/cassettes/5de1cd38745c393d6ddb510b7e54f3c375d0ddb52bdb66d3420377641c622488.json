@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cincinnati Financial's parent-company-only balance sheet shows total assets of $15,677 million at December 31, 2024 [9]. This is the parent company figure, not consolidated total assets, which the passages do not provide.",
+    "caveats": [
+      "The figure is for the parent company only; consolidated total assets for fiscal 2024 are not given in the passages."
+    ],
+    "claims": [
+      {
+        "display": "$15,677 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000020286-25-000009#16#0007",
+          "quote": "Total assets | $15,677 | $13,733",
+          "type": "chunk"
+        },
+        "text": "Cincinnati Financial Corporation's parent-company-only total assets were $15,677 million at December 31, 2024.",
+        "unit": "USD millions",
+        "value": "15677"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000020286-25-000009#16#0007",
+          "quote": "Cincinnati Financial Corporation (parent company only)",
+          "type": "chunk"
+        },
+        "text": "The $15,677 million figure is from the parent-company-only condensed balance sheet, not the consolidated balance sheet.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5de1cd38745c393d6ddb510b7e54f3c375d0ddb52bdb66d3420377641c622488",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000794235",
+    "input_tokens": 12233,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 661
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the asset turnover definition as the catalog metric: revenue over average total assets of FY2019 and FY2020.",
+      "Lockheed Martin's FY2020 figures are used, with the FY2019 year-end total assets needed for the average."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Lockheed Martin"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "asset_turnover"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e11ac031ccd595bf7a191b083b1ba0ff06002c100dfe606cb529feb705d7efd3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000155895",
+    "input_tokens": 142,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 474
+  }
+}

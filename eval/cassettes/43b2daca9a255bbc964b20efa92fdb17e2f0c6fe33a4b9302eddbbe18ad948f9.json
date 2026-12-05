@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AppLovin's operating cash flow grew {c1} from FY2021 to FY2022 [1].",
+    "caveats": [
+      "Growth is measured from FY2021 to FY2022."
+    ],
+    "claims": [
+      {
+        "display": "14.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:532357956231109204 - f:3562431354299416787) / f:3562431354299416787",
+          "fact_ids": [
+            532357956231109204,
+            3562431354299416787
+          ],
+          "type": "expr"
+        },
+        "text": "AppLovin's operating cash flow grew {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.1407264315975360023877231236"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "43b2daca9a255bbc964b20efa92fdb17e2f0c6fe33a4b9302eddbbe18ad948f9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000184130",
+    "input_tokens": 296,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 590
+  }
+}

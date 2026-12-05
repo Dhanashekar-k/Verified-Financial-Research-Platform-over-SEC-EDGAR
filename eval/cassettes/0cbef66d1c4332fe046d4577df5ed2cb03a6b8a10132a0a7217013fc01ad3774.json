@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, the filings point to faster adjusted EPS growth in 2023, but the forward figures are guidance, not results. Adjusted EPS grew 3.6% in 2022 [1]. January 2023 guidance put 2023 adjusted EPS growth at 4.0% at the mid-point [2]. The August 2023 update raised this to 12.5% at the mid-point [3]. The Q2 2023 actual adjusted EPS growth was 8.1% [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The 2023 figures are company guidance, not reported full-year results",
+      "The August 2023 guidance reflects Kenvue separation effects, including a share count reduction worth about $0.28 to 2023 EPS, so the jump from 4.0% to 12.5% is not purely operational"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0000",
+          "quote": "adjusted EPS of $10.15 increasing by 3.6%*",
+          "type": "chunk"
+        },
+        "text": "Adjusted EPS grew 3.6% in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5#0000",
+          "quote": "3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "January 2023 guidance put 2023 adjusted EPS growth at 4.0% at the mid-point.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p4#0000",
+          "quote": "12.5% at the mid-point",
+          "type": "chunk"
+        },
+        "text": "August 2023 guidance puts 2023 adjusted reported EPS growth at 12.5% at the mid-point.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "adjusted EPS of $2.80 increasing by 8.1%*",
+          "type": "chunk"
+        },
+        "text": "Q2 2023 adjusted EPS of $2.80 increased 8.1%.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0cbef66d1c4332fe046d4577df5ed2cb03a6b8a10132a0a7217013fc01ad3774",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001628180",
+    "input_tokens": 12042,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4017
+  }
+}

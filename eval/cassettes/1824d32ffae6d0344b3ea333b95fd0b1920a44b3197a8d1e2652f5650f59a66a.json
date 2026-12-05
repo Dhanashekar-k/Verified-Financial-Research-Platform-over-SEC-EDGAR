@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2022 dividend payout ratio is {c1}, computed as total cash dividends paid divided by net income attributable to shareowners [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No PaymentsOfDividendsCommonStock fact was available; total cash dividends paid is the 'Dividends' line of the cash flow statement for 2022 (7,616 million)",
+      "The millions scale for the dividends line is taken from the cash flow statement heading, which is in a different passage than the dividends line"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2",
+          "inputs": [
+            {
+              "chunk_id": "0000021344-23-000011#8#0010",
+              "fact_id": null,
+              "number": "7,616",
+              "quote": "Dividends | (7,616)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:COCACOLA_2022_10K#p63#0000",
+              "fact_id": null,
+              "number": "9,542",
+              "quote": "Net Income Attributable to Shareowners of The Coca-Cola Company | $ | 9,542",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 dividend payout ratio: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1824d32ffae6d0344b3ea333b95fd0b1920a44b3197a8d1e2652f5650f59a66a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003071530",
+    "input_tokens": 41104,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3978
+  }
+}

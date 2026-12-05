@@ -1,0 +1,36 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'gross margins' as gross margin, a ratio of gross profit to revenue, which is relevant for a retailer like Best Buy.",
+      "Read 'historically consistent, not fluctuating more than roughly 2% each year' as a check of year-over-year changes in gross margin across the available annual periods."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Best Buy"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "gross_margin"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "trend",
+    "period_text": "historically",
+    "periods": [],
+    "section_hints": []
+  },
+  "request_key": "4a80d6e9ed8c55b001cf86e599878ab57c436971f53e52810f0165db1cc27987",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000129295",
+    "input_tokens": 70,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 382
+  }
+}

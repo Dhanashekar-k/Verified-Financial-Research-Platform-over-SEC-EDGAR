@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco's net cash from operating activities for fiscal 2023, as originally reported, was {c1} [1]. This figure was later restated, and the originally filed amount is the one stated here.",
+    "caveats": [
+      "The FY2023 figure was later restated; this answer gives the value as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$2.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7237626144651123771",
+          "fact_ids": [
+            -7237626144651123771
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco's net cash from operating activities for fiscal 2023, as originally reported, was {c1}.",
+        "unit": "USD",
+        "value": "2867602000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ac9d78da9ee514d09233732e146a5e3672169198e1704c0cdc2a80dd95425873",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.000456675",
+    "input_tokens": 406,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 654
+  }
+}

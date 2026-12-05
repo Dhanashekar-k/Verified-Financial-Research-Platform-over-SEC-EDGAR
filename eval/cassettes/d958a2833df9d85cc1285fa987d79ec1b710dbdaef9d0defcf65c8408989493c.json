@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The only Q2 2023 regional figures in the passages are for Inlyta, not total company revenue. For Inlyta's quarter-to-date sales, International fell the most, down 16% year over year (94 vs. 112 million) [1], while U.S. sales rose 3% (168 vs. 162 million) [1]. The passages do not give total Q2 2023 revenue by region, so this is a product-level answer.",
+    "caveats": [
+      "The passages do not include total Pfizer revenue by geography for Q2 2023; the answer relies on the Inlyta product table, which is not the company-wide regional breakdown.",
+      "Worldwide Inlyta revenue fell 4% in the same quarter, and the passages contain no total-company Q2 2023 regional comparison."
+    ],
+    "claims": [
+      {
+        "display": "16% decline",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p49#0000",
+          "quote": "94 | 112 | (16) | (12)",
+          "type": "chunk"
+        },
+        "text": "Inlyta's International (Int'l.) quarter-to-date revenue fell 16% year over year in Q2 2023 (94 million vs. 112 million).",
+        "unit": "percent",
+        "value": "-16"
+      },
+      {
+        "display": "3% increase",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p49#0000",
+          "quote": "$ | 168 | $ | 162 | 3",
+          "type": "chunk"
+        },
+        "text": "Inlyta's U.S. quarter-to-date revenue rose 3% year over year in Q2 2023 (168 million vs. 162 million).",
+        "unit": "percent",
+        "value": "3"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p49#0000",
+          "quote": "94 | 112 | (16) | (12)",
+          "type": "chunk"
+        },
+        "text": "Among the regions reported for Inlyta in Q2 2023, International had the largest year-over-year decline.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d958a2833df9d85cc1285fa987d79ec1b710dbdaef9d0defcf65c8408989493c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000893835",
+    "input_tokens": 9820,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1542
+  }
+}

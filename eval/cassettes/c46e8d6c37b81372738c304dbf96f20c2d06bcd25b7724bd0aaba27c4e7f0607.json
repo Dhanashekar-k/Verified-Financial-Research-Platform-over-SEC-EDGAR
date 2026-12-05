@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block, Inc. (formerly Square) total revenue grew {c1} from FY2019 to FY2020 [1], measured from the FY2019 base.",
+    "caveats": [
+      "Growth is measured from FY2019 as the base year.",
+      "Figure is computed from XBRL facts in the statement of income."
+    ],
+    "claims": [
+      {
+        "display": "101.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4865144004443266525 - f:-2596637729094699084) / f:-2596637729094699084",
+          "fact_ids": [
+            -4865144004443266525,
+            -2596637729094699084
+          ],
+          "type": "expr"
+        },
+        "text": "Block, Inc. total revenue growth, FY2020 versus FY2019: {c1}.",
+        "unit": "ratio",
+        "value": "1.014973586506842049432481171"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c46e8d6c37b81372738c304dbf96f20c2d06bcd25b7724bd0aaba27c4e7f0607",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000273980",
+    "input_tokens": 343,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 940
+  }
+}

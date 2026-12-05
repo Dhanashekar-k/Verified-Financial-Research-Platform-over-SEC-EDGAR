@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include Diamondback Energy's FY2021 diluted EPS as originally reported. The income statement excerpts cover 2022 through 2024 (passage [1]) and 2023 through 2024 (passage [2]), so 2021 is not shown.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Diluted EPS for 2022 was $25.74, 2023 was $18.95 and 2024 was $11.19 (passage [1], FY2024 10-K)."
+      ],
+      "missing": [
+        "The FY2021 Form 10-K (or the FY2022 10-K income statement, which would show 2021 as originally reported) with the consolidated statements of operations."
+      ],
+      "reason": "The passages contain no FY2021 diluted EPS figure. The income statement excerpts cover only 2022-2024 and 2023-2024, and no FY2021 10-K or FY2022 10-K income statement is provided."
+    }
+  },
+  "request_key": "a2c1136175656ae27e0ee86c31f5b0506baaffb201896a2ec41094b01e89cfdd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000672085",
+    "input_tokens": 10320,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 555
+  }
+}

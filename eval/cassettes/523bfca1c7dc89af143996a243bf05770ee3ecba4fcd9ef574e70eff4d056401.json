@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state PepsiCo's FY2021 capital expenditure amount, so I cannot give a figure in USD billions from the cash flow statement details provided.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "[16] PepsiCo FY2021 10-K excerpt describes financing cash flows (acquisition-related contingent consideration payments of $0.8 billion and long-term debt issuance proceeds of $4.1 billion) but no capital expenditure amount."
+      ],
+      "missing": [
+        "The PepsiCo FY2021 statement of cash flows line item for capital spending (purchases of property, plant and equipment), or a passage in the FY2021 10-K that states the 2021 capital expenditure total."
+      ],
+      "reason": "None of the passages gives PepsiCo's FY2021 capital expenditure figure. The FY2021 cash flow excerpt [16] covers financing activities only, and the capital expenditure figures in [23] are for a different filer's 2023 to 2025 periods."
+    }
+  },
+  "request_key": "523bfca1c7dc89af143996a243bf05770ee3ecba4fcd9ef574e70eff4d056401",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000958935",
+    "input_tokens": 14927,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 781
+  }
+}

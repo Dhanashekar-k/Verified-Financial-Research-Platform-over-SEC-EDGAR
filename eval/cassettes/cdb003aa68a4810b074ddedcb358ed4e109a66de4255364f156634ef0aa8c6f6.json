@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not establish Sempra's total stockholders' equity at the end of fiscal 2021. Several unlabeled equity tables show a 2021 figure, but none names the company. The Sempra passages [6], [13] and [22] discuss dividends, share repurchases and debt, not total equity.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [4] shows a 2021 'Total stockholders' (deficit) equity' of $(1,696) million, but the passage does not name the company.",
+        "Passages [6], [13] and [22] name Sempra but cover dividends, repurchases and debt, not total equity."
+      ],
+      "missing": [
+        "A Sempra consolidated balance sheet or equity table for the year ended December 31, 2021, with the company named."
+      ],
+      "reason": "The equity tables that report a 2021 figure do not identify the company, and the passages that name Sempra do not report total stockholders' equity."
+    }
+  },
+  "request_key": "cdb003aa68a4810b074ddedcb358ed4e109a66de4255364f156634ef0aa8c6f6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000571335",
+    "input_tokens": 4740,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1268
+  }
+}

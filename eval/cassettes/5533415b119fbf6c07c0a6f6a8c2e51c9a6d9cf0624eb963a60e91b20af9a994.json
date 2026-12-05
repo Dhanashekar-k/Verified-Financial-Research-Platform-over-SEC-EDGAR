@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Based on FY2022 figures, 3M's capital expenditure was {c1} of revenue [1], a relatively low share, which suggests a moderate rather than heavy capital intensity; this is a single-year ratio with no peer comparison in the material. FY2022 revenue was later restated, and the figure used here is as originally filed; the restated value is not given [1].",
+    "caveats": [
+      "FY2022 revenue was restated after filing; the figure used is as originally filed and no restated value is given.",
+      "Capital intensity is judged from one ratio for one year, with no peer comparison."
+    ],
+    "claims": [
+      {
+        "display": "5.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8299207333108705771 / f:-8041413208395727654",
+          "fact_ids": [
+            8299207333108705771,
+            -8041413208395727654
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditure was {c1} of FY2022 revenue.",
+        "unit": "ratio",
+        "value": "0.05109702299219959683309474422"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5533415b119fbf6c07c0a6f6a8c2e51c9a6d9cf0624eb963a60e91b20af9a994",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000365130",
+    "input_tokens": 316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1310
+  }
+}

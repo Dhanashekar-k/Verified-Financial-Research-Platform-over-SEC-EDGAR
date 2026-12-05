@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Excluding the impact of FX, pass-through raw material costs and items affecting comparability, Amcor's FY2023 net sales were roughly flat versus FY2022, about 0% [23]. Reported net sales rose 1%, including an unfavorable FX impact of about 3%, an unfavorable comparability impact of about 1%, and about $775 million (5% growth) of raw material pass-through price increases [23]. On a comparable constant currency basis, net sales were in line with the prior year [23].",
+    "caveats": [
+      "The FX, comparability and pass-through impacts are stated as approximate percentages, so the roughly 0% result is an approximation; the passage's comparable constant currency figure is described only as 'in line with the prior year'."
+    ],
+    "claims": [
+      {
+        "display": "0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p2#0001",
+          "quote": "Net sales on a comparable constant currency basis were in line with the prior year",
+          "type": "chunk"
+        },
+        "text": "Excluding FX, pass-through costs and one-off items, Amcor's FY2023 net sales change versus FY2022 was about 0% (in line with the prior year on a comparable constant currency basis).",
+        "unit": "percent",
+        "value": "0"
+      },
+      {
+        "display": "1%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p2#0001",
+          "quote": "Net sales for the Amcor Group increased by 1% on a reported basis",
+          "type": "chunk"
+        },
+        "text": "Amcor Group reported net sales increased 1% for the twelve months ended June 30, 2023 on a reported basis.",
+        "unit": "percent",
+        "value": "1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3327e8bc9fe1c902e411650b72906d6c2975acd578568274c648d60b482353f5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000667135",
+    "input_tokens": 5646,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1470
+  }
+}

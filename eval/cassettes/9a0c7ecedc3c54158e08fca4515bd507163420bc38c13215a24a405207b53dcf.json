@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Martin Marietta Materials' first-quarter 2023 or first-quarter 2024 interest expense, so I cannot compute a quarter-over-quarter percentage change. The passages give only annual figures: interest expense of $165.3 million for 2023 and $169.0 million for 2022 [4], and $169 million for 2024 and $165 million for 2023 [15].",
+    "caveats": [
+      "Other passages report interest expense, net for different companies and are not used here."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Martin Marietta annual interest expense: $165.3 million in 2023 and $169.0 million in 2022 [4].",
+        "Martin Marietta annual interest expense: $169 million in 2024 and $165 million in 2023 [15]."
+      ],
+      "missing": [
+        "Martin Marietta's Q1 2023 interest expense as originally reported in a 10-Q filing.",
+        "Martin Marietta's Q1 2024 interest expense as originally reported in a 10-Q filing."
+      ],
+      "reason": "The passages contain only Martin Marietta annual interest expense figures, not Q1 2023 or Q1 2024 quarterly figures, and no as-originally-reported quarterly data."
+    }
+  },
+  "request_key": "9a0c7ecedc3c54158e08fca4515bd507163420bc38c13215a24a405207b53dcf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000697735",
+    "input_tokens": 9653,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 791
+  }
+}

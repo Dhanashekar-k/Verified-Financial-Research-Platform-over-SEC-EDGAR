@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block's (formerly Square's) total net revenues grew from $10,721 million in 2019 to $11,691 million in 2020, a growth rate of 9.0% [1].",
+    "caveats": [
+      "Growth is computed from the reported 2020 ($11,691M) and 2019 ($10,721M) total net revenues: (11,691 - 10,721) / 10,721 = 9.05%, shown as 9.0%."
+    ],
+    "claims": [
+      {
+        "display": "9.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000316709-21-000012#7#0024",
+          "quote": "Total net revenues | 9% | $11,691 | 100% | $10,721 | 100%",
+          "type": "chunk"
+        },
+        "text": "Block's FY2019 to FY2020 total net revenue growth rate was 9.0%.",
+        "unit": "percent",
+        "value": "9"
+      },
+      {
+        "display": "$11,691 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000316709-21-000012#7#0024",
+          "quote": "Total net revenues | 9% | $11,691 | 100% | $10,721 | 100%",
+          "type": "chunk"
+        },
+        "text": "Block's total net revenues were $11,691 million in 2020.",
+        "unit": "USD millions",
+        "value": "11691"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "531dcc271ec3ce4a1d434301f50c00f40e5ca61f600197d1a5b327bd50c06267",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000813485",
+    "input_tokens": 10073,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1170
+  }
+}

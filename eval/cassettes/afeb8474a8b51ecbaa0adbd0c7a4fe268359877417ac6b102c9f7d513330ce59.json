@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'how much higher' as the dollar difference in total assets between PNC and VICI for FY2024."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PNC"
+      },
+      {
+        "cik": null,
+        "mention": "VICI"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "afeb8474a8b51ecbaa0adbd0c7a4fe268359877417ac6b102c9f7d513330ce59",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000107045",
+    "input_tokens": 35,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 300
+  }
+}

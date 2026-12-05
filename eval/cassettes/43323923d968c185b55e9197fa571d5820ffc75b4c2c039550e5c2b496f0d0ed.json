@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Johnson & Johnson's (JnJ) FY2022 inventory data, so I cannot calculate its inventory turnover or say whether turnover is meaningful for the company. Passage [24] reports average inventory turnover of 6.0 in 2022 versus 7.0 in 2021, but it does not name the company, so I have not attributed it to JnJ. Passage [12] mentions a JJMD asset acquisition by a different company, which does not give JnJ's inventory figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [24] (unnamed company, FY2022) reports average inventory turnover of 6.0 in 2022 compared to 7.0 in 2021, calculated from annualized fourth-quarter cost of products sold divided by year-end inventory.",
+        "Passage [12] refers to the acquisition of certain assets of Johnson & Johnson Medical Devices Companies (JJMD) by a different filer, not JnJ's own inventory data."
+      ],
+      "missing": [
+        "Johnson & Johnson's FY2022 10-K passages showing cost of goods sold (or cost of products sold) for FY2022.",
+        "Johnson & Johnson's inventory balances at the 2021 and 2022 fiscal year-ends (or the average inventory for FY2022).",
+        "Confirmation of the company's identity in the passages, so the calculation is not attributed to the wrong filer."
+      ],
+      "reason": "The passages do not identify Johnson & Johnson or provide its FY2022 cost of goods sold or inventory balances, so inventory turnover for JnJ cannot be computed from them."
+    }
+  },
+  "request_key": "43323923d968c185b55e9197fa571d5820ffc75b4c2c039550e5c2b496f0d0ed",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001109335",
+    "input_tokens": 15900,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1188
+  }
+}

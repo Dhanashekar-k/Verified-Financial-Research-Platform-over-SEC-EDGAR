@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta Materials' capital expenditures in Q1 FY2023, as originally filed, were {c1} [1]. This figure was later restated, and the latest restated value is {c2} [2].",
+    "caveats": [
+      "Q1 FY2023 capital expenditures were restated after the original filing; the primary figure is as originally reported."
+    ],
+    "claims": [
+      {
+        "display": "$173.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2926904239162775443",
+          "fact_ids": [
+            2926904239162775443
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures in Q1 FY2023, as originally filed: {c1}.",
+        "unit": "USD",
+        "value": "173900000.0000"
+      },
+      {
+        "display": "$174.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8451379711128423873",
+          "fact_ids": [
+            8451379711128423873
+          ],
+          "type": "expr"
+        },
+        "text": "Latest restated capital expenditures for Q1 FY2023: {c2}.",
+        "unit": "USD",
+        "value": "174000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca4d4139c49ecb305d45dcdf27d25836c08c4ae6a213d7522b677cfa18ed26e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000268430",
+    "input_tokens": 427,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 901
+  }
+}

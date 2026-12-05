@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support this premise. Nothing in them describes a 2022 spin-off of AWS. AWS is reported as an operating segment in Amazon's 10-K filings for FY2022 through FY2025, with its net sales and operating income shown in each year [12][20][24]. Consolidated net sales were $513,983 million in 2022 [12], with no spin-off adjustment shown. The passages therefore cannot say how a spin-off changed consolidated revenue.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "AWS net sales were $80,096 million in 2022 and $90,757 million in 2023, reported as a segment [20].",
+        "Consolidated net sales were $513,983 million in 2022 and $574,785 million in 2023 [20].",
+        "AWS remains a reported segment in the FY2025 filing, with net sales of $128,725 million in 2025 [24]."
+      ],
+      "missing": [
+        "A passage from Amazon's filings describing a 2022 spin-off of AWS, and the pro forma consolidated revenue figures that would result from it."
+      ],
+      "reason": "The question assumes Amazon spun off AWS in 2022, but the passages show AWS still reported as a segment in later years and describe no spin-off."
+    }
+  },
+  "request_key": "e656ff50261dc294f3c41e96f64d5f01244e7b529d9d4c226a62cb49f8a3960c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000511485",
+    "input_tokens": 6503,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 676
+  }
+}

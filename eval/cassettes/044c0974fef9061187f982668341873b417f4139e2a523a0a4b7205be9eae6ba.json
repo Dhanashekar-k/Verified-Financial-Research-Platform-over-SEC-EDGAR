@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "After excluding the pass-through of raw material costs, currency impacts and the disposed and ceased operations, Amcor's fiscal 2023 net sales rose $7 million, or 0%, versus fiscal 2022 [1]. The 10-K reports this remainder as reflecting price/mix benefits offset by lower volumes, and it is the closest figure in the filing to a 'real' change in sales.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The exclusions are the company's own: pass-through of raw material costs, negative currency impacts, and the negative impact of disposed and ceased operations; the question's 'one-off items' is taken to mean the disposed and ceased operations exclusion.",
+      "This is the company's reported adjusted remainder, not a figure computed here."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p32#0000",
+          "quote": "the remaining variation in net sales for the fiscal year 2023 was an increase of $7 million, or 0%",
+          "type": "chunk"
+        },
+        "text": "Excluding pass-through of raw material costs, currency impacts and disposed and ceased operations, net sales increased by $7 million, or 0%, in fiscal 2023 versus fiscal 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "044c0974fef9061187f982668341873b417f4139e2a523a0a4b7205be9eae6ba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003396980",
+    "input_tokens": 54953,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2510
+  }
+}

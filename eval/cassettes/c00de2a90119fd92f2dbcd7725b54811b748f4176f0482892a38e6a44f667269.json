@@ -1,0 +1,90 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating margin is not a reported measure for American Express, and the filings do not give operating income, so this uses pretax income as a share of total revenues net of interest expense as a proxy. On that proxy the margin did not improve: it was {c1} in 2022 [1], down from {c2} in 2021 [2].",
+    "caveats": [
+      "Operating income and revenue were not computed from XBRL; figures are read from the filing statement tables, not from XBRL.",
+      "Operating margin is not a reported measure for a card issuer; the pretax margin proxy is used instead.",
+      "Pretax income is after provisions for credit losses, which rose to 2,182 million in 2022 from a release of 1,419 million in 2021, so the decline partly reflects credit reserve builds; the denominator is before provisions.",
+      "The 2021 comparison uses the FY2021 figures as restated in the FY2022 filing's presentation."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000004962-23-000006#8#0011",
+              "fact_id": null,
+              "number": "9,585",
+              "quote": "Pretax income | 9,585 | 10,689 | 4,296",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000004962-23-000006#8#0010",
+              "fact_id": null,
+              "number": "52,862",
+              "quote": "Total revenues net of interest expense | 52,862 | 42,380 | 36,087",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Pretax margin proxy for 2022 (pretax income divided by total revenues net of interest expense): {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000004962-23-000006#8#0011",
+              "fact_id": null,
+              "number": "10,689",
+              "quote": "Pretax income | 9,585 | 10,689 | 4,296",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000004962-23-000006#8#0010",
+              "fact_id": null,
+              "number": "42,380",
+              "quote": "Total revenues net of interest expense | 52,862 | 42,380 | 36,087",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Pretax margin proxy for 2021 (pretax income divided by total revenues net of interest expense): {c2}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c00de2a90119fd92f2dbcd7725b54811b748f4176f0482892a38e6a44f667269",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003164580",
+    "input_tokens": 46830,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3205
+  }
+}

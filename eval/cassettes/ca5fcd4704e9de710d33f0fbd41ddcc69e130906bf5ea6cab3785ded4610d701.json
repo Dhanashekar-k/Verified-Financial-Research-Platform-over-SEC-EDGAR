@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Amcor's restructuring liability balance at June 30, 2023, so its size and composition cannot be determined from them. The closest support is [21], which describes restructuring charges under \"Other Restructuring Plans\" for fiscal 2023 (the year ended June 30, 2023). Those charges were $17 million, split into employee related expenses, fixed asset related expenses, other restructuring expenses and restructuring related expenses. In fiscal 2022, the charges were triggered by the Russia-Ukraine conflict and aimed to mitigate the impact of disposed earnings from the Russian sale [21]. The passages do not state the purpose of the liability itself, and the restructuring liability roll-forward for Amcor is not included.",
+    "caveats": [
+      "The passages do not state the restructuring liability balance as of June 30, 2023, or its nature beyond restructuring charges.",
+      "Amcor's fiscal year ends June 30, so 'Q2 FY2023' is ambiguous; the closest passage describes the fiscal year ended June 30, 2023.",
+      "The passages supplied do not include Amcor's restructuring liability roll-forward; the balance sheet passage [17] does not break out restructuring liability."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001748790-23-000030#8#0049",
+          "quote": "The Company has entered into other restructuring plans (\"Other Restructuring Plans\").",
+          "type": "chunk"
+        },
+        "text": "Amcor's Other Restructuring Plans were entered into to address restructuring activity, and the FY2023 charges under these plans were recorded as restructuring and related expenses across employee, fixed asset, other restructuring and related categories.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001748790-23-000030#8#0049",
+          "quote": "to help mitigate the impact of disposed earnings from the Russian sale",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2022 charges under the Other Restructuring Plans were triggered by the Russia-Ukraine conflict and aimed to mitigate the impact of disposed earnings from the Russian sale.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca5fcd4704e9de710d33f0fbd41ddcc69e130906bf5ea6cab3785ded4610d701",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000781085",
+    "input_tokens": 7140,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1627
+  }
+}

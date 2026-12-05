@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walmart's operating income as a percentage of net sales was 4.3% in FY2019 [34] and 4.1% in FY2018 [34]. The change is about 0.2 percentage points (4.30% vs. 4.12%, using operating income of $21,957 million and $20,437 million over net sales of $510,329 million and $495,761 million [48]).",
+    "caveats": [
+      "Margin uses net sales as the denominator; using total revenues instead gives the same rounded change of about 0.2 percentage points."
+    ],
+    "claims": [
+      {
+        "display": "4.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2019_10K#p34",
+          "quote": "Operating income as a percentage of net sales",
+          "type": "chunk"
+        },
+        "text": "Walmart's FY2019 operating income as a percentage of net sales was 4.3%.",
+        "unit": "percent",
+        "value": "4.3"
+      },
+      {
+        "display": "4.1%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2019_10K#p34",
+          "quote": "Operating income as a percentage of net sales",
+          "type": "chunk"
+        },
+        "text": "Walmart's FY2018 operating income as a percentage of net sales was 4.1%.",
+        "unit": "percent",
+        "value": "4.1"
+      },
+      {
+        "display": "0.2 percentage points",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2019_10K#p34",
+          "quote": "Operating income as a percentage of net sales",
+          "type": "chunk"
+        },
+        "text": "The FY2018 to FY2019 change in Walmart's unadjusted operating income % margin (operating income over net sales) is about 0.2 percentage points.",
+        "unit": "percent",
+        "value": "0.2"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "499e71de8cd1d05a99843c4dd2d07e4d12f146d21ceefb52f771ba98c1b4812c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.042341675",
+    "input_tokens": 161030,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1598
+  }
+}

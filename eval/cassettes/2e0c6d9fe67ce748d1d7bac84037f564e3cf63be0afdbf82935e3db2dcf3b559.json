@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not identify which debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 2023.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "In the Q2 2023 10-Q, 3M updated its well-known seasoned issuer (WKSI) shelf registration effective February 8, 2023, which registers an indeterminate amount of debt or equity securities for future issuance and sale [1].",
+        "The medium-term notes program (Series F) was amended in May 2016 to cover up to $18 billion aggregate principal amount, and about $17.6 billion had been issued as of June 30, 2023 [1].",
+        "As of June 30, 2023, 3M had $1.8 billion of commercial paper outstanding [21]."
+      ],
+      "missing": [
+        "The cover page or Item 5 disclosure of the Q2 2023 10-Q listing each class of registered debt security and the national securities exchange on which it trades under Section 12(b) of the Exchange Act."
+      ],
+      "reason": "The passages do not include the cover-page or Section 12(b) registration information that lists securities registered on a national exchange. They describe the WKSI shelf, the medium-term notes program and debt activity, but not exchange listings."
+    }
+  },
+  "request_key": "2e0c6d9fe67ce748d1d7bac84037f564e3cf63be0afdbf82935e3db2dcf3b559",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000894385",
+    "input_tokens": 14201,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 668
+  }
+}

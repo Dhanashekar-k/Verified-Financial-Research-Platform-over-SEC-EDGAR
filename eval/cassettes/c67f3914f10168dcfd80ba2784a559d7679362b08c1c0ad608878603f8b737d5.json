@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'exceed by how much' as the difference in operating income between the two companies for fiscal 2023.",
+      "Used operating income as originally reported in the fiscal 2023 filings, not restated figures."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Jacobs Solutions Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Comfort Systems USA Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "c67f3914f10168dcfd80ba2784a559d7679362b08c1c0ad608878603f8b737d5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000139145",
+    "input_tokens": 62,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 423
+  }
+}

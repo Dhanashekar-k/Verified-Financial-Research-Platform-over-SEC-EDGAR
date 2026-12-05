@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health paid {c1} in dividends in FY2025 [1], compared with {c2} for W.W. Grainger [2]. Cardinal Health's dividends paid were higher by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$494.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6832645275392474085",
+          "fact_ids": [
+            6832645275392474085
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health dividends paid in FY2025 were {c1}.",
+        "unit": "USD",
+        "value": "494000000"
+      },
+      {
+        "display": "$467.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1172612544828886667",
+          "fact_ids": [
+            1172612544828886667
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. Grainger dividends paid in FY2025 were {c2}.",
+        "unit": "USD",
+        "value": "467000000"
+      },
+      {
+        "display": "$27.0 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6832645275392474085 - f:1172612544828886667",
+          "fact_ids": [
+            6832645275392474085,
+            1172612544828886667
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health's FY2025 dividends paid exceeded W.W. Grainger's by {c3}.",
+        "unit": "USD",
+        "value": "27000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "de2ecc3cc8019489a289b616c515edfef76fbf70392e8898b1b0f9c62c3e25c7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000346030",
+    "input_tokens": 649,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1167
+  }
+}

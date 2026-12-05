@@ -1,0 +1,46 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'topline' as revenue.",
+      "Region-level revenue is not a catalog metric, so the filing text is searched for it."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "MGM"
+      }
+    ],
+    "intent": "narrative",
+    "metrics": [],
+    "narrative_topics": [
+      "revenue by region",
+      "regional revenue performance",
+      "topline decline by region"
+    ],
+    "needs_clarification": null,
+    "operation": null,
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "6987a4bffd279052b98d22153bc29fb7e9175f7c16585c78d647c4018e7f2d6d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000113395",
+    "input_tokens": 27,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 327
+  }
+}

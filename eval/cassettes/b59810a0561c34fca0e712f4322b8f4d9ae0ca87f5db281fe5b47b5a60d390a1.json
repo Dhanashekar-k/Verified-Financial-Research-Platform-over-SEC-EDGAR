@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At fiscal 2025 year-end, D.R. Horton's total liabilities exceeded PulteGroup's by {c1} [1]. Horton reported {c2} [2] against PulteGroup's {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$5.7 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3218532896988046432 - f:5171570860338939095",
+          "fact_ids": [
+            3218532896988046432,
+            5171570860338939095
+          ],
+          "type": "expr"
+        },
+        "text": "At fiscal 2025 year-end, D.R. Horton's total liabilities exceeded PulteGroup's by {c1}.",
+        "unit": "USD",
+        "value": "5666019000.0000"
+      },
+      {
+        "display": "$10.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3218532896988046432",
+          "fact_ids": [
+            3218532896988046432
+          ],
+          "type": "expr"
+        },
+        "text": "D.R. Horton's total liabilities at fiscal 2025 year-end were {c2}.",
+        "unit": "USD",
+        "value": "10729000000.0000"
+      },
+      {
+        "display": "$5.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5171570860338939095",
+          "fact_ids": [
+            5171570860338939095
+          ],
+          "type": "expr"
+        },
+        "text": "PulteGroup's total liabilities at fiscal 2025 year-end were {c3}.",
+        "unit": "USD",
+        "value": "5062981000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b59810a0561c34fca0e712f4322b8f4d9ae0ca87f5db281fe5b47b5a60d390a1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000393630",
+    "input_tokens": 666,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1354
+  }
+}

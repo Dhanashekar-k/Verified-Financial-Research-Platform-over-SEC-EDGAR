@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Johnson & Johnson's gross margin changed by {c1} from FY2021 to FY2022, measured from FY2021 [1]. The material does not break down cost of sales, so it cannot identify what drove this change. The filing text only describes the company's general approach to rising costs: it \"strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases\" [2]. Gross profit and revenue for both FY2021 and FY2022 were later restated; the figures used are as originally filed, and no restated value is given.",
+    "caveats": [
+      "Gross profit and revenue for FY2021 and FY2022 were restated; figures are as originally filed and no restated value is given.",
+      "No breakdown of cost of sales or the specific drivers of the FY2022 gross margin change appears in the material.",
+      "The qualitative statement about maintaining margins is read from the filing text, not from XBRL, and is not tied to the FY2022 change specifically.",
+      "Whether gross margin is a useful metric for this company was not addressed by the material."
+    ],
+    "claims": [
+      {
+        "display": "-0.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4263930307550363979 / f:3634032647140568781) - (f:-853237021436913197 / f:-7460595696868202210)",
+          "fact_ids": [
+            -4263930307550363979,
+            3634032647140568781,
+            -853237021436913197,
+            -7460595696868202210
+          ],
+          "type": "expr"
+        },
+        "text": "Gross margin changed by {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.0090806659555935051159643856"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-22-000022#7#0055",
+          "quote": "In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+          "type": "chunk"
+        },
+        "text": "In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "58669bff6cf56fb2224b8b5fda258baf8cd6c7fbab50d71f3858a32f26b2c591",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001289430",
+    "input_tokens": 13167,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2437
+  }
+}

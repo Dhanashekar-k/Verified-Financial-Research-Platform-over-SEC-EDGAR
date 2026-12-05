@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net income was $7.5 billion in 2022, compared with $8.1 billion a year earlier [1]. Provisions for credit losses increased, reflecting a reserve build of $617 million compared with a reserve release of $2.5 billion in the prior year [2]. Operating expenses increased 24 percent year-over-year [3].",
+    "caveats": [
+      "Operating margin could not be computed: no operating income or revenue figure was available from XBRL facts (FY2021 and FY2022) or from the passages, so whether American Express's operating margin improved in 2022 cannot be determined from this material.",
+      "The passages do not state an operating margin or an operating income figure; they report net income, provisions for credit losses and operating expense growth instead.",
+      "The passages do not address whether operating margin is a useful metric for a card network like American Express.",
+      "The figures above are read from the filing text, not from XBRL.",
+      "The comparison in the passages is 2022 against 2021."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#7#0006",
+          "quote": "For 2022, we reported net income of $7.5 billion, or $9.85 per share, compared with net income of $8.1 billion, or $10.02 per share, a year ago.",
+          "type": "chunk"
+        },
+        "text": "Net income was $7.5 billion in 2022, compared with $8.1 billion a year earlier.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#7#0008",
+          "quote": "Provisions for credit losses increased versus the prior year, reflecting a reserve build of $617 million compared with a reserve release of $2.5 billion in the prior year, and are expected to increase in 2023.",
+          "type": "chunk"
+        },
+        "text": "Provisions for credit losses increased, reflecting a reserve build of $617 million compared with a reserve release of $2.5 billion in the prior year.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#7#0008",
+          "quote": "Operating expenses increased 24 percent year-over-year",
+          "type": "chunk"
+        },
+        "text": "Operating expenses increased 24 percent year-over-year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "59fae973167eda0aa1249c23114497152d30a13b6ddfcbd98a16868b647a5a89",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001536730",
+    "input_tokens": 15383,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2983
+  }
+}
