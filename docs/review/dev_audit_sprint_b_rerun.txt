@@ -1,0 +1,31 @@
+# dev_audit.py --new, engine (placeholder fix applied; rerun of 2026-12-05T21-24-42Z)
+== NEW RUN: 2026-12-05T21-24-42Z_engine-0.7.0_haiku ( engine , verifier off )
+old miss buckets (dev_miss_categories.csv: set / category) -> outcome in the NEW run
+  financebench  composition  n=6   {'correct': 5, 'wrong': 0, 'abstained': 1, 'answered': 0}
+  financebench  front_end    n=13  {'correct': 3, 'wrong': 4, 'abstained': 6, 'answered': 0}
+  financebench  gold         n=3   {'correct': 0, 'wrong': 2, 'abstained': 1, 'answered': 0}
+  financebench  retrieval    n=17  {'correct': 6, 'wrong': 7, 'abstained': 4, 'answered': 0}
+  narrative     composition  n=1   {'correct': 0, 'wrong': 0, 'abstained': 0, 'answered': 1}
+  narrative     retrieval    n=5   {'correct': 0, 'wrong': 0, 'abstained': 0, 'answered': 5}
+  narrative     unattributed n=5   {'correct': 0, 'wrong': 0, 'abstained': 0, 'answered': 5}
+FinanceBench dev outcomes now: {'wrong': 13, 'abstained': 12, 'correct': 20}
+gold page in the writer's context (rows that reached retrieval):
+  before (old engine, top 8 shown): 8 of 30
+  after  (this run, shown_chunk_ids): 17 of 32
+  after, harness key recall_in_context: mean 0.53125
+
+# dev_audit.py --new, engine_nowide (rerun 21-36-54Z)
+== NEW RUN: 2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku ( engine_nowide , verifier off )
+old miss buckets (dev_miss_categories.csv: set / category) -> outcome in the NEW run
+  financebench  composition  n=6   {'correct': 4, 'wrong': 2, 'abstained': 0, 'answered': 0}
+  financebench  front_end    n=13  {'correct': 2, 'wrong': 6, 'abstained': 5, 'answered': 0}
+  financebench  gold         n=3   {'correct': 0, 'wrong': 2, 'abstained': 1, 'answered': 0}
+  financebench  retrieval    n=17  {'correct': 6, 'wrong': 7, 'abstained': 4, 'answered': 0}
+  narrative     composition  n=1   {'correct': 0, 'wrong': 0, 'abstained': 0, 'answered': 0}
+  narrative     retrieval    n=5   {'correct': 0, 'wrong': 0, 'abstained': 0, 'answered': 0}
+  narrative     unattributed n=5   {'correct': 0, 'wrong': 0, 'abstained': 0, 'answered': 0}
+FinanceBench dev outcomes now: {'wrong': 17, 'abstained': 10, 'correct': 18}
+gold page in the writer's context (rows that reached retrieval):
+  before (old engine, top 8 shown): 8 of 30
+  after  (this run, shown_chunk_ids): 12 of 32
+  after, harness key recall_in_context: mean 0.375
