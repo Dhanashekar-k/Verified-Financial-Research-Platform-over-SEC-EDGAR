@@ -12,8 +12,8 @@ so the final state does not change (never a blind append, `data-pipelines.md`).
 
 from __future__ import annotations
 
+import warnings
 from collections.abc import Iterable, Sequence
-from datetime import date
 from typing import Any
 
 import pyarrow as pa
@@ -213,7 +213,9 @@ class Lake:
             return
         with table.transaction() as tx:
             if delete_filter is not None:
-                tx.delete(delete_filter)
+                with warnings.catch_warnings():  # "matched no records" is the normal first run
+                    warnings.simplefilter("ignore", UserWarning)
+                    tx.delete(delete_filter)
             if arrow.num_rows:
                 tx.append(arrow)
 
@@ -253,13 +255,11 @@ class Lake:
     def replace_facts(
         self, rows: Sequence[dict[str, Any]], delete_ids: Iterable[int], fiscal_years: Iterable[int]
     ) -> None:
-        ids = set(delete_ids)
+        """Replace the rows of these fact ids: delete `delete_ids` and the ids of `rows` themselves,
+        then append `rows` (a rerun re-sends rows that are already there)."""
+        ids = set(delete_ids) | {r["fact_id"] for r in rows}
         if not ids:
             self.replace(self.table("facts"), None, rows)
             return
         flt: BooleanExpression = And(_in("fact_id", ids), _in("fiscal_year", set(fiscal_years)))
         self.replace(self.table("facts"), flt, rows)
-
-
-def day_bounds(day: date) -> tuple[str, str]:
-    return day.isoformat(), day.isoformat()

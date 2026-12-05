@@ -80,7 +80,7 @@ def _write(
     pq.write_table(table, buf, compression="zstd")
     storage.put(f"{prefix}{DELTA_FILES[kind]}", buf.getvalue())
     storage.put_model(f"{prefix}{DELTA_MANIFEST}", manifest)  # last: the loader reads it first
-    return storage.uri(prefix)
+    return storage.uri(prefix.rstrip("/")) + "/"
 
 
 def write_chunks_delta(
@@ -102,7 +102,7 @@ def write_facts_delta(
     rows: Sequence[dict[str, Any]],
     delete_ids: Sequence[int],
 ) -> tuple[str, int]:
-    rows = [{**r, "value": Decimal(r["value"])} for r in rows]
+    rows = [{**r, "value": None if r["value"] is None else Decimal(r["value"])} for r in rows]
     manifest = DeltaManifest(
         kind="facts", accession=accession, n_upserts=len(rows), delete_ids=sorted(set(delete_ids))
     )
