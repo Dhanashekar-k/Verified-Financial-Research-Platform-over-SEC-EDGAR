@@ -137,8 +137,12 @@ splits: ## Stratified dev/test splits -> eval/sets/drafts/splits.json (M4; Sheka
 	$(PY) python -m eval.splits
 report: ## Regenerate docs/results.md auto tables
 	$(PY) python -m eval.report
-router-train: ## Train the router (M7), e.g. make router-train SEED=13
-	$(PY) python -m ml.router.train --seed $(SEED)
+router-label: ## M7: the planner labels the router pool (batch; prints the estimate, spends only with CONFIRM=1)
+	$(PY) python -m ml.router.label_job $(if $(CONFIRM),--confirm-spend,)
+router-train: ## Train the router (M7), e.g. make router-train SEED=13 (STUB=1: planted data, a code check)
+	$(PY) python -m ml.router.train --seed $(or $(SEED),13) $(if $(STUB),--stub,)
+router-sweep: ## M7: the tau sweep on dev (Sprint C); prints the commands, spends only with CONFIRM=1
+	$(PY) python -m ml.router.sweep --mode $(or $(MODE),batch) $(if $(CONFIRM),--confirm-spend,)
 
 # ---------- ops ----------
 llm-spend: ## LLM spend per day and model from usage_log / api_stage_log; DSN from EDGARQA_API_DSN or EDGARQA_PG_DSN (M8)
