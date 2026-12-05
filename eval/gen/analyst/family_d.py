@@ -207,12 +207,13 @@ def choice_cand(ctx: Ctx, values: list[Value], answer: Value, extreme: str) -> C
     )
 
 
-def groups(ctx: Ctx) -> dict[tuple[str, int, str], list[Value]]:
-    """FY base-USD values by (metric, fiscal year, SIC division): the peer pools."""
-    out: dict[tuple[str, int, str], list[Value]] = defaultdict(list)
+def groups(ctx: Ctx) -> dict[tuple[str, int, str, str], list[Value]]:
+    """FY base-USD values by (metric, fiscal year, SIC division, split side): the peer pools.
+    A peer set is drawn inside one pool, so every company of an item is on the same side."""
+    out: dict[tuple[str, int, str, str], list[Value]] = defaultdict(list)
     for (m, c, y, p), v in ctx.book.values.items():
         if p == "FY" and v.unit == "USD" and MIN_FY <= y <= MAX_FY:
-            out[(m, y, ctx.division(c))].append(v)
+            out[(m, y, ctx.division(c), ctx.side(c))].append(v)
     return out
 
 
@@ -238,7 +239,7 @@ def peer_sets(
 
 def build(ctx: Ctx) -> dict[str, list[Cand]]:
     pools: dict[str, list[Cand]] = {"D1": [], "D2": [], "D3": []}
-    for (metric, fy, div), pool in sorted(groups(ctx).items()):
+    for (metric, fy, div, _side), pool in sorted(groups(ctx).items()):
         if len(pool) < 2 or div == "unknown":
             continue
         for chunk in peer_sets(ctx, pool, (2,), "D1"):

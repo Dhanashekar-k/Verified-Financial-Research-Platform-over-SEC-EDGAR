@@ -280,7 +280,11 @@ def test_summary_records_the_pin_and_every_quota(world) -> None:
         assert key in s["quotas"] and "met" in s["quotas"].get(key, {"met": 0}) or key == "phrasing"
     assert s["quotas"]["metrics"]["distinct"] >= 30
     assert s["quotas"]["fiscal_years"]["rows_outside_2020_2025"] == 0
-    assert s["review_numeric"] == {"n": 30, "agree": None, "required_agree": 28}
+    rn = s["review_numeric"]
+    assert (rn["n"], rn["agree"], rn["required_agree"]) == (30, None, 28)
+    assert len(rn["ids"]) == len(set(rn["ids"])) == 30
+    assert s["second_source_enabled"] is True
+    assert any("extension tags" in n for n in s["notes"])  # the F1 limit is stated
     on_disk = json.loads((world[2] / "analyst_v2/summary.json").read_text())
     assert on_disk["quotas"]["metrics"]["distinct"] == s["quotas"]["metrics"]["distinct"]
 
@@ -380,3 +384,11 @@ def test_checksums_cover_the_family_files(world) -> None:
     assert checksums.verify(world[2] / "analyst_v2") == []
     (world[2] / "analyst_v2/family_a.jsonl").write_text("tampered\n")
     assert any("family_a.jsonl" in p for p in checksums.verify(world[2] / "analyst_v2"))
+
+
+def test_the_split_report_is_in_the_summary_and_close_to_its_targets(world) -> None:
+    sp = world[1].summary["split"]
+    assert sp["company_disjoint"] is True  # over every company an item names, not just the first
+    r = sp["report"]
+    assert 0.25 < r["overall_dev_share"] < 0.35 and r["max_subtype_deviation"] < 0.1
+    assert r["largest_component_items"] < 150 and set(r["dev_share_by_division"])

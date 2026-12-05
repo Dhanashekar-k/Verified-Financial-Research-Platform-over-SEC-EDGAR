@@ -173,6 +173,9 @@ def generate(
         sel.reserve(mw.cand)
         picked[mw.cand.subtype].append(Picked(mw.cand, status))
 
+    # a company with a person-written question (and every peer in that question) is held in test
+    ctx.forced_test = {str(c) for mw in mapped_all for c in mw.cand.ciks}
+
     # -- families A to D and F: pools in plan order, then a fill round for any shortfall
     pools: dict[str, dict[str, list[Cand]]] = {}
     for fam in (*MAIN_FAMILIES, family_f):
@@ -181,15 +184,15 @@ def generate(
         for pool_key, subtype, n in fam.PLAN:
             room = want[subtype] - len(picked[subtype])
             check = family_f.absence_check(companyfacts) if subtype == "F1" else None
-            picked[subtype] += sel.pick(
-                pools[fam.__name__][pool_key], min(n, room), counter_key=subtype, extra_check=check
+            picked[subtype] += _pick_sided(
+                sel, ctx, pools[fam.__name__][pool_key], min(n, room), subtype, check
             )
         for subtype in {s for _, s, _ in fam.PLAN}:
             deficit = want[subtype] - len(picked[subtype])
             if deficit > 0:
                 rest = [c for k, s, _ in fam.PLAN if s == subtype for c in pools[fam.__name__][k]]
                 check = family_f.absence_check(companyfacts) if subtype == "F1" else None
-                picked[subtype] += sel.pick(rest, deficit, counter_key=subtype, extra_check=check)
+                picked[subtype] += _pick_sided(sel, ctx, rest, deficit, subtype, check)
 
     # -- family E: pick, then draft through the LLM boundary
     e_cost = Decimal(0)
@@ -197,8 +200,8 @@ def generate(
     if text is not None:
         e1_pool = family_e.build_e1(ctx, text)
         e2_pool = family_e.build_e2(ctx, text, want["E2"])
-        picked["E1"] += sel.pick(e1_pool, want["E1"] - len(picked["E1"]))
-        picked["E2"] += sel.pick(e2_pool, want["E2"] - len(picked["E2"]))
+        picked["E1"] += _pick_sided(sel, ctx, e1_pool, want["E1"] - len(picked["E1"]), "E1")
+        picked["E2"] += _pick_sided(sel, ctx, e2_pool, want["E2"] - len(picked["E2"]), "E2")
         e_cands = [p.cand for p in (*picked["E1"], *picked["E2"])]
         passages = text.passages([c.extra["text"] for c in e_cands])
         typ, worst = family_e.estimate(
@@ -227,7 +230,9 @@ def generate(
     # -- family G: conversations from draws not used above
     g_pools = family_g.build(ctx, sel.uids)
     for pool_key, _, n in family_g.PLAN:
-        picked["G"] += sel.pick(g_pools[pool_key], min(n, want["G"] - len(picked["G"])))
+        picked["G"] += _pick_sided(
+            sel, ctx, g_pools[pool_key], min(n, want["G"] - len(picked["G"])), "G"
+        )
 
     # -- phrasing: the share to paraphrase, with the drift check
     names = {c: x.name for c, x in book.companies.items()}
@@ -308,7 +313,10 @@ def generate(
             items_out.append(row)
 
     # -- splits, review sheets, summary
-    splits = split.split(split.split_item(i) for i in items_out)
+    split_items = [split.split_item(i) for i in items_out]
+    splits = split.split(
+        split_items, preassigned={k: ctx.side(k) for it in split_items for k in it.keys}
+    )
     numeric_rows = review.pick_numeric_rows(row_cands, SEED)
     summary = {
         "design": pin,
@@ -324,9 +332,8 @@ def generate(
         "split": {
             "dev_fraction": split.DEV_FRACTION,
             "seed": split.SEED,
-            "company_disjoint": split.company_disjoint(
-                splits, (split.split_item(i) for i in items_out)
-            ),
+            "company_disjoint": split.company_disjoint(splits, split_items),
+            "report": split.report(splits, split_items),
             "sizes": {
                 k: {sp: len(v[sp]) for sp in ("dev", "test")} for k, v in splits["sets"].items()
             },
@@ -355,8 +362,15 @@ def generate(
             "cost_usd": str(e_cost),
             **notes,
         },
+        "second_source_enabled": companyfacts is not None,
+        "family_drops": dict(ctx.drops),
+        "notes": [
+            "F1 absence is checked against us-gaap tags only: a company's own extension tags "
+            "(custom taxonomy) for the same item are not seen. Known limit, not solved.",
+        ],
         "review_numeric": {
             "n": len(numeric_rows),
+            "ids": [r.id for r, _ in numeric_rows],
             "agree": None,
             "required_agree": review.MIN_AGREE,
         },
@@ -418,9 +432,10 @@ def generate(
         json.dumps(summary, indent=2, default=str) + "\n",
         drafts_root=drafts_root,
     )
+    # the sheet is written last of the bound files and carries their hashes
     safe_write_text(
         out_dir / "review_numeric.md",
-        review.numeric_sheet(numeric_rows, source),
+        review.numeric_sheet(numeric_rows, source, review.compute_hashes(out_dir)),
         drafts_root=drafts_root,
     )
     if draft_rows:
@@ -434,6 +449,26 @@ def generate(
     safe_write_text(out_dir / "CHECKSUMS", compute_checksums(out_dir), drafts_root=drafts_root)
     safe_write_text(pool_out, pool_jsonl(pool), drafts_root=drafts_root)
     return res
+
+
+def _pick_sided(
+    sel: Selector,
+    ctx: Ctx,
+    cands: Sequence[Cand],
+    n: int,
+    subtype: str,
+    extra_check: Any = None,
+) -> list[Picked]:
+    """About 30% of ``n`` from dev-side companies, the rest from test-side ones; a shortage on
+    either side is filled from the other (the split report then shows the deviation)."""
+    n_dev = round(split.DEV_FRACTION * n)
+    dev = [c for c in cands if ctx.side(c.company_key) == "dev"]
+    test = [c for c in cands if ctx.side(c.company_key) != "dev"]
+    got = sel.pick(dev, n_dev, counter_key=subtype, extra_check=extra_check)
+    got += sel.pick(test, n - len(got), counter_key=subtype, extra_check=extra_check)
+    if len(got) < n:
+        got += sel.pick(list(cands), n - len(got), counter_key=subtype, extra_check=extra_check)
+    return got
 
 
 def _used_questions(picked: dict[str, list[Picked]]) -> set[str]:

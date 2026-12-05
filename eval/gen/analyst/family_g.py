@@ -132,7 +132,7 @@ def build(ctx: Ctx, used: Collection[str] = ()) -> dict[str, list[Cand]]:
             )
         pools["GB3"].append(_conv(ctx, "B3", first, turns))
     # D2 -> same peers on another metric -> gap between top and bottom
-    for (metric, fy, div), pool in sorted(family_d.groups(ctx).items()):
+    for (metric, fy, div, _side), pool in sorted(family_d.groups(ctx).items()):
         if len(pool) < 3 or div == "unknown":
             continue
         for chunk in family_d.peer_sets(ctx, pool, (3, 4), "GD2"):
@@ -176,7 +176,7 @@ def build(ctx: Ctx, used: Collection[str] = ()) -> dict[str, list[Cand]]:
                 pools["GD2"].append(_conv(ctx, "D2", first, turns))
                 break
     # D3 -> the chosen company's third metric -> the same a year earlier
-    for (metric, fy, div), pool in sorted(family_d.groups(ctx).items()):
+    for (metric, fy, div, _side), pool in sorted(family_d.groups(ctx).items()):
         if len(pool) < 3 or div == "unknown":
             continue
         for chunk in family_d.peer_sets(ctx, pool, (3, 4), "GD3"):

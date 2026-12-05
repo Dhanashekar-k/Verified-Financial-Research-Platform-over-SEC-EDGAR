@@ -236,6 +236,9 @@ def _f4(ctx: Ctx) -> list[Cand]:
         v0 = ctx.book.get(metric, cik, fy - 1)
         if v0 is None or v0.value <= 0:
             continue
+        if v1.is_restated or v0.is_restated:  # as-filed years from different 10-Ks do not compare
+            ctx.drops["f4_restated_input"] += 1
+            continue
         change = (v1.value - v0.value) / v0.value
         if abs(change) <= PREMISE_MIN_CHANGE:
             continue

@@ -243,3 +243,64 @@ def test_estimate_only_prints_the_paraphrase_worst_case_and_calls_nothing(tmp_pa
     out = capsys.readouterr().out
     assert "paraphrase of the set" in out and "router pool" in out and "worst case $" in out
     assert client.calls == 0
+
+
+# --- the split is connected over every company an item names ---
+
+
+def rank(i: str, *companies: str, forced: bool = False) -> split.SplitItem:
+    return split.SplitItem(
+        i, companies[0], "D2", "retail", "analyst_d", forced_test=forced, companies=companies
+    )
+
+
+def test_two_rankings_that_share_one_company_cannot_straddle_the_split() -> None:
+    a, b = rank("d2-1", "A", "B", "C"), rank("d2-2", "C", "D", "E")
+    for seed in range(40):  # whatever the seed, the two stay together
+        s = split.split([a, b], seed=seed)
+        assert split.company_disjoint(s, [a, b])
+        sp = s["sets"]["analyst_d"]
+        assert {"d2-1", "d2-2"} <= set(sp["dev"]) or {"d2-1", "d2-2"} <= set(sp["test"])
+    bad = {"sets": {"analyst_d": {"dev": ["d2-1"], "test": ["d2-2"]}}}
+    assert split.company_disjoint(bad, [a, b]) is False  # C is on both sides
+
+
+def test_a_chain_of_rankings_is_one_component_and_a_forced_item_moves_all_of_it() -> None:
+    chain = [rank("x1", "A", "B"), rank("x2", "B", "C"), rank("x3", "C", "D", forced=True)]
+    lone = rank("x4", "Z", "Y")
+    assert [len(c) for c in split.components([*chain, lone])] == [3, 1]
+    s = split.split([*chain, lone])
+    assert set(s["sets"]["analyst_d"]["test"]) >= {"x1", "x2", "x3"}
+
+
+def test_preassigned_sides_are_honoured_and_a_disagreeing_component_goes_to_test() -> None:
+    a, b, c = rank("a", "A", "B"), rank("b", "C", "D"), rank("c", "B", "C")
+    ok = split.split([a], preassigned={"A": "dev", "B": "dev"})
+    assert ok["sets"]["analyst_d"]["dev"] == ["a"]
+    s = split.split([a, b, c], preassigned={"A": "dev", "B": "dev", "C": "dev", "D": "test"})
+    assert s["sets"]["analyst_d"]["test"] == ["a", "b", "c"]  # one component, sides disagree
+    assert split.company_disjoint(s, [a, b, c])
+
+
+def test_the_report_states_how_far_the_split_is_from_its_targets() -> None:
+    its = items()
+    r = split.report(split.split(its), its)
+    assert 0.25 < r["overall_dev_share"] < 0.35 and r["components"] == 60
+    assert set(r["dev_share_by_subtype"]) == {"A1", "A2", "A3"} and r["max_subtype_deviation"] < 0.1
+
+
+def test_company_sides_are_stratified_by_division_and_fixed_before_picking() -> None:
+    from eval.gen.analyst import book as bk
+    from eval.gen.analyst.ctx import Ctx
+
+    src = st.build()
+    ctx = Ctx(bk.build_book(src), src)
+    by_div: dict[str, list[str]] = {}
+    for cik in ctx.book.ciks():
+        by_div.setdefault(ctx.division(cik), []).append(ctx.side(cik))
+    for div, sides in by_div.items():
+        assert abs(sides.count("dev") / len(sides) - 0.3) < 0.04, div
+    first = ctx.book.ciks()[0]
+    assert ctx.side(first) == Ctx(bk.build_book(src), src).side(first)  # deterministic
+    ctx.forced_test = {str(c) for c in ctx.book.ciks()}
+    assert {ctx.side(c) for c in ctx.book.ciks()} == {"test"}  # held in test

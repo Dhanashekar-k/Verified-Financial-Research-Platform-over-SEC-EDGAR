@@ -16,6 +16,7 @@ from eval.analyst_scorers import (
     to_gold_unit,
 )
 from eval.gen.analyst.gold_numbers import make_number
+from eval.gen.analyst.metrics import _YE_KW
 from eval.schemas import (
     AnalystConversation,
     AnalystRow,
@@ -194,7 +195,7 @@ def roa_gold(stated: bool = False) -> VariantGold:
     variant = Variant(
         label="year-end assets",
         formula="ni / assets",
-        keywords=["year-end", "year end"],
+        keywords=list(_YE_KW),
         is_default=False,
         number=make_number("v", D("0.10"), "ratio"),
     )
@@ -208,7 +209,9 @@ def test_variant_needs_value_and_the_label() -> None:
     assert score_row(row("C3", g), ans(num("8", "percent", "ROA on average assets"))).correct
     assert score_row(row("C3", g), ans(num("10", "percent", "ROA on year-end assets"))).correct
     unlabeled = score_row(row("C3", g), ans(num("10", "percent", "ROA is 10%")))
-    assert unlabeled.correct is False and unlabeled.detail["reason"] == "variant_unlabelled"
+    assert (
+        unlabeled.correct is False and unlabeled.detail["reason"] == "variant_unlabelled_or_hedged"
+    )
     wrong_label = score_row(row("C3", g), ans(num("8", "percent", "ROA on year-end assets")))
     assert wrong_label.correct is False  # 8% is the average-assets value, labelled year-end
 
@@ -305,15 +308,36 @@ def test_rank_missing_company_is_wrong() -> None:
     assert s.correct is False and s.detail["reason"] == "missing_company"
 
 
-def test_rank_reads_claim_order_when_every_company_has_a_claim() -> None:
+def test_rank_order_is_the_position_of_the_first_mention_not_the_claim_order() -> None:
     claims = [
         num("30", "USD", "Alpha revenue"),
         num("20", "USD", "Beta revenue"),
         num("10", "USD", "Gamma revenue"),
     ]
-    md = "Gamma lags behind. Alpha and Beta lead."  # the prose order is misleading
+    md = "Gamma lags behind. Alpha and Beta lead."  # the prose names Gamma first
     s = score_row(row("D2", rank_gold()), ans(*claims, md=md))
-    assert s.correct is True and s.detail["method"] == "claims"
+    assert s.correct is False and s.detail["method"] == "first_mention"
+    assert score_row(row("D2", rank_gold()), ans(*claims, md="Alpha, Beta, Gamma.")).correct is True
+
+
+def test_rank_with_every_company_in_the_wrong_order_is_wrong_even_if_claims_are_right() -> None:
+    claims = [num("30", "USD", "Alpha"), num("20", "USD", "Beta"), num("10", "USD", "Gamma")]
+    wrong = ans(*claims, md="Gamma first, then Beta, then Alpha.")
+    assert score_row(row("D2", rank_gold()), wrong).correct is False
+    only_claims = ans(*claims)  # no prose: the claim texts give the order
+    assert score_row(row("D2", rank_gold()), only_claims).correct is True
+
+
+def test_rank_ascending_gold_reads_the_same_way() -> None:
+    g = RankGold(
+        metric="revenue",
+        order="ascending",
+        ranking=[
+            RankEntry(entity=e, value=D(v), unit="USD") for e, v in ((C, 10), (B, 20), (A, 30))
+        ],
+    )
+    assert score_row(row("D2", g), ans(txt("x"), md="Gamma, Beta, Alpha")).correct is True
+    assert score_row(row("D2", g), ans(txt("x"), md="Alpha, Beta, Gamma")).correct is False
 
 
 def d3_gold(chosen: Entity = A) -> ChoiceGold:
@@ -471,3 +495,246 @@ def test_conversation_input_shapes_are_checked() -> None:
 def test_score_is_a_plain_value() -> None:
     s = score_row(row("A1", usd("1")), ans(num("1", "USD", primary=True)))
     assert isinstance(s, AnalystScore) and isinstance(s.detail, dict)
+
+
+# --- the winner of a comparison (D1/D3): reversed comparisons must not pass ---
+
+
+def d1_gold() -> ChoiceGold:
+    return ChoiceGold(
+        criterion_metric="revenue",
+        extreme="highest",
+        chosen=B,
+        candidates=[RankEntry(entity=e, value=D(v), unit="USD") for e, v in ((B, 30), (A, 20))],
+        answer_metric="revenue",
+        answer=make_number("difference", D("10"), "USD"),
+    )
+
+
+def d1(md: str, *extra: Claim) -> AnalystScore:
+    diff = num("10", "USD", "difference", primary=True)
+    return score_row(row("D1", d1_gold()), ans(diff, *extra, md=md))
+
+
+@pytest.mark.parametrize(
+    "md",
+    [
+        "Beta had more revenue than Alpha, by $10.",
+        "Alpha had less revenue than Beta, by $10.",
+        "Alpha trailed Beta by $10.",
+        "Alpha fell behind Beta; the gap was $10.",
+        "Beta was ahead of Alpha by $10.",
+        "Alpha's revenue was lower than Beta's, a gap of $10.",
+        "Beta reported the larger revenue, $10 above Alpha.",
+    ],
+)
+def test_d1_right_winner_in_either_wording_passes(md: str) -> None:
+    s = d1(md)
+    assert s.correct is True, s.detail
+
+
+@pytest.mark.parametrize(
+    "md",
+    [
+        "Alpha had more revenue than Beta, by $10.",
+        "Beta had less revenue than Alpha, by $10.",  # the reversed comparison names Beta first
+        "Beta trailed Alpha by $10.",
+        "Beta was below Alpha; the gap was $10.",
+        "Alpha was ahead of Beta by $10.",
+        "Beta's revenue was smaller than Alpha's by $10.",
+    ],
+)
+def test_d1_reversed_comparison_is_wrong_even_when_the_loser_is_named_first(md: str) -> None:
+    s = d1(md)
+    assert s.correct is False and s.detail["winner_method"].startswith("comparatives"), s.detail
+
+
+def test_d1_both_named_with_no_direction_is_not_correct_on_position_alone() -> None:
+    s = d1("Beta and Alpha differ by $10.")  # Beta is named first but nothing says who is ahead
+    assert s.correct is False and s.detail["winner_method"] == "ambiguous_direction"
+
+
+def test_d1_contradictory_comparisons_are_not_correct() -> None:
+    s = d1("Beta had more than Alpha. Beta had less than Alpha.")
+    assert s.correct is False and s.detail["winner_method"] == "contradictory_comparison"
+
+
+def test_d1_superlative_and_loser_first() -> None:
+    assert d1("Alpha trailed; Beta had the highest revenue.").correct is True
+    assert d1("Beta had the lowest revenue; Alpha the highest.").correct is False
+    assert d1("Alpha had the highest revenue, Beta the lowest.").correct is False
+
+
+def test_d1_falls_back_to_claimed_values_when_the_prose_says_nothing() -> None:
+    ok = d1("Figures: Alpha 20, Beta 30.", num("20", "USD", "Alpha"), num("30", "USD", "Beta"))
+    assert ok.correct is True and ok.detail["winner_method"] == "claimed_values"
+    flipped = d1("Figures: Alpha 30, Beta 20.", num("30", "USD", "Alpha"), num("20", "USD", "Beta"))
+    assert flipped.correct is False
+
+
+def test_a_lowest_criterion_inverts_the_comparison() -> None:
+    g = d1_gold().model_copy(update={"extreme": "lowest", "chosen": A})
+    a = ans(num("10", "USD", "diff", primary=True), md="Alpha had less revenue than Beta.")
+    assert score_row(row("D1", g), a).correct is True
+    b = ans(num("10", "USD", "diff", primary=True), md="Alpha had more revenue than Beta.")
+    assert score_row(row("D1", g), b).correct is False
+
+
+def test_d3_a_loser_named_first_in_a_comparison_does_not_win_by_position() -> None:
+    g = d3_gold()  # Alpha is the highest of Alpha, Beta, Gamma
+    value = num("5", "USD millions", "net income", primary=True)
+
+    def score(md: str) -> AnalystScore:
+        return score_row(row("D3", g), ans(value, md=md))
+
+    s = score("Alpha beat Beta and Gamma.")
+    assert s.correct is True and s.detail["winner_method"] == "comparatives"
+    s = score("Beta had less than Alpha, ahead of Gamma.")  # Beta first, but Alpha is the larger
+    assert s.correct is True
+    assert score("Beta is higher than Alpha.").correct is False
+    assert score("Beta and Alpha and Gamma were close.").correct is False  # position alone
+    one = ans(
+        num("5", "USD millions", "Alpha net income", primary=True), md="Alpha had the highest."
+    )
+    assert score_row(row("D3", g), one).correct is True
+    low = ans(
+        num("5", "USD millions", "Alpha net income", primary=True), md="Alpha had the lowest."
+    )
+    assert score_row(row("D3", g), low).correct is False
+
+
+# --- C: variants say which, not generic words ---
+
+
+def de_gold() -> VariantGold:
+    default = Variant(
+        label="debt basis", formula="(current debt + long-term debt) / equity", keywords=[],
+        is_default=True, number=make_number("v", D("0.8"), "multiple"),
+    )  # fmt: skip
+    other = Variant(
+        label="total liabilities over equity", formula="total liabilities / equity",
+        keywords=["total liabilities"], is_default=False,
+        number=make_number("v", D("2.0"), "multiple"),
+    )  # fmt: skip
+    return VariantGold(ratio="debt_to_equity", formula_stated=False, variants=[default, other])
+
+
+def test_a_default_without_words_is_picked_by_not_naming_the_other() -> None:
+    g = de_gold()
+    assert score_row(row("C2", g), ans(num("0.8", "x", "Debt-to-equity was 0.8x"))).correct is True
+    named = ans(num("0.8", "x", "0.8x"), md="Using long-term debt and total debt over equity.")
+    assert (
+        score_row(row("C2", g), named).correct is True
+    )  # generic debt words are neither here nor there
+    other = ans(num("2.0", "x", "Debt-to-equity 2.0x on total liabilities"))
+    assert score_row(row("C2", g), other).correct is True
+    other_unlabelled = ans(num("2.0", "x", "Debt-to-equity was 2.0x"))
+    assert score_row(row("C2", g), other_unlabelled).correct is False  # no "total liabilities"
+
+
+def test_a_hedge_giving_both_values_picks_neither() -> None:
+    g = roa_gold()
+    hedge = ans(
+        num("8", "percent", "ROA is 8% on average assets"),
+        num("10", "percent", "or 10% on year-end assets"),
+        md="ROA is 8% on average assets, or 10% on year-end assets.",
+    )
+    s = score_row(row("C3", g), hedge)
+    assert s.correct is False and s.detail["reason"] == "variant_unlabelled_or_hedged"
+    de_hedge = ans(
+        num("0.8", "x", "0.8x"),
+        num("2.0", "x", "2.0x"),
+        md="0.8x on debt, 2.0x on total liabilities.",
+    )
+    assert score_row(row("C2", de_gold()), de_hedge).correct is False
+
+
+def test_ending_alone_is_not_year_end() -> None:
+    g = roa_gold()
+    generic = ans(num("10", "percent", "ROA for the fiscal year ending 2023 was 10%"))
+    assert score_row(row("C3", g), generic).correct is False
+    yes = ans(num("10", "percent", "ROA on ending assets was 10%"))
+    assert score_row(row("C3", g), yes).correct is True
+
+
+def test_the_formula_echo_is_not_the_answers_choice() -> None:
+    g = roa_gold()
+    echo = "net income / avg assets"  # the default's formula wording
+    a = ans(
+        num("10", "percent", "ROA on year-end assets was 10%"),
+        md=f"As defined, {echo}; I used year-end assets instead.",
+    )
+    assert (
+        score_row(row("C3", g), a).correct is True
+    )  # "avg" in the echo does not count as "average"
+    parrot = ans(num("10", "percent", "ROA was 10%"), md="Using net income / avg assets.")
+    assert (
+        score_row(row("C3", g), parrot).correct is False
+    )  # echoing the default's formula picks nothing
+
+
+# --- B2: word boundaries, figures are not counts or years ---
+
+
+def b2(md: str, *extra: Claim, direction="increasing", peak=2023, n=3) -> AnalystScore:
+    return score_row(row("B2", trend_gold(direction, peak, n)), ans(txt("x"), *extra, md=md))
+
+
+def test_b2_words_inside_other_words_are_not_directions() -> None:
+    s = b2(
+        "An enterprise-wide rise: increasing every year; peak 2023; 3 increases; "
+        "a shortfall in costs."
+    )
+    assert s.detail["direction_ok"] is True  # "shortfall" is not a fall, "enterprise" is not a rise
+    s = b2("Revenue was higher in 2023 and lower in 2020; the peak was 2023.")
+    assert s.detail["direction_ok"] is False  # bare higher/lower say nothing about a trend
+
+
+def test_b2_a_detailed_answer_is_not_marked_wrong_for_its_figures() -> None:
+    md = (
+        "Revenue was increasing overall: an 8% increase in 2021, $12 billion of growth, "
+        "and it peaked in 2023 at $5.2 billion, with 3 year-over-year increases."
+    )
+    s = b2(md)
+    assert s.correct is True, s.detail
+    assert s.detail["n_increases_read"] == [3] and s.detail["peak_years_read"] == [2023]
+
+
+def test_b2_a_percentage_or_dollar_figure_is_not_a_count() -> None:
+    s = b2("Increasing; peak 2023; 8% increase in 2021 and 3 increases.")
+    assert s.detail["n_increases_read"] == [3]
+    s = b2("Increasing; peak 2023; a $3 increase.")
+    assert s.detail["n_increases_read"] == [] and s.correct is False
+    s = b2("Increasing; peak 2023; a 3% increase per year.")
+    assert s.detail["n_increases_read"] == []
+
+
+def test_b2_a_figure_is_not_a_peak_year() -> None:
+    s = b2("Increasing; the peak was $2,023 million in 2023; 3 increases.")
+    assert s.detail["peak_years_read"] == [2023]
+    s = b2("Increasing; the peak was 2021 percent; 3 increases.")  # "2021 percent" is no year
+    assert s.detail["peak_years_read"] == []
+
+
+def test_b2_the_peak_year_follows_the_peak_word() -> None:
+    assert b2("Increasing; 2021 started low and 2022 grew; the peak was 2023; 3 increases.").correct
+    wrong = b2("Increasing; in 2023 it grew and the peak was 2022; 3 increases.")
+    assert wrong.correct is False and wrong.detail["peak_years_read"] == [2022]
+    assert b2("Increasing; 2023 was the peak; 3 increases.").correct is True
+    assert (
+        b2("Increasing; 2022 grew, then 2023 stayed high; peak unknown; 3 increases.").correct
+        is False
+    )
+
+
+def test_b2_negated_directions_and_count_forms() -> None:
+    assert b2("Revenue rose each year, never declining; peak 2023; 3 increases.").correct is True
+    assert b2("Increasing; peak 2023; the number of increases was 3.").correct is True
+    assert b2("Increasing; peak 2023; it rose in 3 of the 3 years.").correct is True
+    assert b2("Increasing; peak 2023; increases: 3.").correct is True
+    assert b2("Increasing; peak 2023; it rose in 2 of the 3 years.").correct is False
+
+
+def test_b2_mixed_with_detail() -> None:
+    md = "Mixed: it rose 8% in 2021, fell in 2022, and peaked in 2022; two increases."
+    assert b2(md, direction="mixed", peak=2022, n=2).correct is True

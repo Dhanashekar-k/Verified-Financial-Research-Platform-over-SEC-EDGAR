@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal
 
 from eval.gen.analyst.book import ValueBook
-from eval.gen.analyst.core import SEED, normalize_question
+from eval.gen.analyst.core import SEED, normalize_question, stable_int
 from eval.gen.analyst.gold_numbers import make_number
 from eval.gen.analyst.source import CompanyInfo, FactSource
 from eval.gen.make_numeric_set import Value
@@ -38,6 +39,36 @@ class Ctx:
     source: FactSource
     seed: int = SEED
     _entities: dict[int, Entity] = field(default_factory=dict)
+    forced_test: set[str] = field(default_factory=set)  # company keys held in test (written)
+    _dev: set[str] = field(default_factory=set)
+    _dev_stamp: tuple[int, int] | None = None
+    drops: Counter[str] = field(default_factory=Counter)  # candidates a family refused, by reason
+
+    def side(self, key: int | str) -> str:
+        """The split side of a company (key: CIK or ``name:...``), fixed before any pick.
+
+        Inside each SIC division the 30% of companies with the smallest seeded hash are dev (so the
+        division stratification holds at the company level); a company held in test (a written
+        question) is test; a name key (F2) is on the hash alone."""
+        from eval.gen.analyst.split import side_of
+
+        k = str(key)
+        if k in self.forced_test:
+            return "test"
+        if not k.isdigit():
+            return side_of(k)
+        stamp = (len(self.forced_test), len(self.book.values))
+        if self._dev_stamp != stamp:
+            by_div: dict[str, list[str]] = defaultdict(list)
+            for cik in self.book.ciks():
+                if str(cik) not in self.forced_test:
+                    by_div[self.division(cik)].append(str(cik))
+            self._dev = set()
+            for keys in by_div.values():
+                keys.sort(key=lambda x: stable_int("side", SEED, x))
+                self._dev |= set(keys[: round(0.3 * len(keys))])
+            self._dev_stamp = stamp
+        return "dev" if k in self._dev else "test"
 
     def name(self, cik: int) -> str:
         c = self.book.companies.get(cik)

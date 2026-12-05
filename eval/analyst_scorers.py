@@ -12,9 +12,16 @@ One entry point, ``score_row(row, answer, judge_label)``, pure and deterministic
 - A single gold value is read from the primary claim (as ``numeric_correct`` does); several gold
   values (A2, B1) need distinct numeric claims, matched greedily in gold order.
 - C (variants): a claim matches a variant AND, when more than one variant is listed, the answer
-  says which (one of the variant's keywords appears in the answer text).
-- B2 (trend): direction, peak year and number of increases are read from the answer text.
-- D2 (rank): the full order. D1/D3 (choice): the chosen company AND the value.
+  picks it: none of the OTHER variants' distinguishing words appear, one of its own appears (a
+  variant with none is picked by not naming the other), and no second variant's value is given
+  (a hedge picks neither). The question's formula wording is dropped from the text searched.
+- B2 (trend): direction, peak year and number of increases are read from the answer text with
+  word-boundary patterns; a percentage or dollar figure is never a count or a year; the peak year
+  is the one right after "peak"/"highest" (or "2023 was the peak").
+- D2 (rank): every company must be named; the order is the position of each one's first mention
+  (prose, then claim texts). D1/D3 (choice): the winner is read from comparatives and superlatives
+  ("A had less than B" makes B the winner), else from claimed values, else a single named company;
+  naming several companies with no direction is not correct. The chosen company AND the value.
 - F4: ``eval.metrics.premise_corrected`` on the label a judge gives against the generated
   correction sentence; E: the correctness judge against the gold points. No judge: unscored.
 """
@@ -129,8 +136,27 @@ def _numbers(g: NumbersGold, answer: Answer) -> AnalystScore:
     return AnalystScore(all(hits), {"matched": hits, "labels": [v.label for v in g.values]})
 
 
+def _strip_echo(text: str, g: VariantGold) -> str:
+    """The text with every variant's formula wording removed: parroting the question's formula
+    is not saying which variant the answer used."""
+    for v in g.variants:
+        f = normalize_question(v.formula)
+        if f:
+            text = text.replace(f, " ")
+    return text
+
+
+def _says_which(text: str, v: Any, others: Sequence[Any]) -> bool:
+    """The answer picks THIS variant: none of the other variants' distinguishing words appear
+    (a hedge that names both picks neither) and, when this variant has distinguishing words of
+    its own, one of them appears."""
+    if any(_has(text, k) for o in others for k in o.keywords):
+        return False
+    return not v.keywords or any(_has(text, k) for k in v.keywords)
+
+
 def _variants(g: VariantGold, answer: Answer) -> AnalystScore:
-    text = answer_text(answer)
+    text = _strip_echo(answer_text(answer), g)
     claims = numeric_claims(answer)
     primary = answer.primary_claim()
     if primary is not None and primary in claims:
@@ -138,56 +164,96 @@ def _variants(g: VariantGold, answer: Answer) -> AnalystScore:
     rows = []
     ok = False
     for v in g.variants:
+        others = [o for o in g.variants if o is not v]
         value_hit = any(claim_matches(c, v.number) for c in claims)
-        labelled = len(g.variants) == 1 or any(_has(text, k) for k in v.keywords)
+        labelled = len(g.variants) == 1 or _says_which(text, v, others)
         rows.append({"variant": v.label, "value_match": value_hit, "says_which": labelled})
         ok = ok or (value_hit and labelled)
     detail: dict[str, Any] = {"variants": rows}
+    if sum(r["value_match"] for r in rows) > 1:  # both values given: a hedge, whatever it says
+        ok = False
     if not ok and any(r["value_match"] for r in rows):
-        detail["reason"] = "variant_unlabelled"
+        detail["reason"] = "variant_unlabelled_or_hedged"
     return AnalystScore(ok, detail)
 
 
-_UP = ("increas", "grew", "grow", "rose", "rise", "upward", "climb", "higher", "expand")
-_DOWN = ("decreas", "declin", "fell", "fall", "drop", "downward", "shrank", "shrink", "lower")
-_MIXED = ("mixed", "fluctuat", "volatile", "uneven", "inconsistent", "up and down", "rose and fell")
-_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "zero": 0, "no": 0}
-_PEAK = r"(?:peak|highest|high point|maximum|largest|top)"
-_COUNT = r"(?:year[- ]over[- ]year |yearly |annual )?(?:increase|rise|gain|growth)s?"
+_UP = re.compile(r"\b(increas\w*|grew|grow\w*|rose|rise[sn]?|rising|upward|climb\w*|expand\w*)\b")
+_DOWN = re.compile(
+    r"\b(decreas\w*|declin\w*|fell|fall\w*|falling|drop\w*|downward|shr[iau]nk\w*)\b"
+)
+_NEGATED_DOWN = re.compile(
+    r"\b(?:no|never|not|without|nor)\s+(?:\w+\s+){0,2}"
+    r"(?:decreas\w*|declin\w*|fell|fall\w*|drop\w*)\b"
+)
+_NEGATED_UP = re.compile(
+    r"\b(?:no|never|not|without|nor)\s+(?:\w+\s+){0,2}(?:increas\w*|grew|grow\w*|rose|rise\w*)\b"
+)
+_MIXED = re.compile(
+    r"\b(mixed|fluctuat\w*|volatil\w*|uneven|inconsistent|up and down|ups and downs|"
+    r"rose and fell)\b"
+)
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "zero": 0, "none": 0}
+_NUM = rf"(\d{{1,2}}|{'|'.join(_NUMBER_WORDS)})"
+# a count is a bare small number: not a percentage, a dollar figure or part of a larger number
+_NOT_FIGURE_AFTER = (
+    r"(?!\s*(?:%|percent|per\s*cent|million|billion|thousand|bps|basis|x\b))(?![\d.,]\d)"
+)
+_NOT_FIGURE_BEFORE = r"(?<![$\d.,])"
+_INCREASE = r"(?:increase|rise|gain|uptick|up\s*year)s?"
+_COUNT_BEFORE = re.compile(
+    rf"{_NOT_FIGURE_BEFORE}\b{_NUM}\b{_NOT_FIGURE_AFTER}\s+"
+    rf"(?:(?:year[- ]over[- ]year|yearly|annual|consecutive|straight|separate|distinct)\s+)*"
+    rf"{_INCREASE}\b"
+)
+_COUNT_AFTER = re.compile(
+    rf"\b{_INCREASE}\b\W+(?:was|were|is|totall?ed|=|of|:)?\W*{_NOT_FIGURE_BEFORE}\b{_NUM}\b"
+    rf"{_NOT_FIGURE_AFTER}"
+)
+_COUNT_OF_YEARS = re.compile(
+    rf"\b(?:in|for)\s+{_NUM}\s+of\s+(?:the\s+)?(?:\d{{1,2}}|{'|'.join(_NUMBER_WORDS)})\s+"
+    r"(?:years|year[- ]over[- ]year)"
+)
+_YEAR = r"(?<![$\d.,])\b(20\d\d)\b(?![\d,.]\d)(?!\s*(?:%|percent|million|billion))"
+_PEAK_WORD = r"\b(?:peak\w*|highest|maximum|largest|high point)\b"
+_PEAK_AFTER = re.compile(rf"{_PEAK_WORD}(?:(?!\.\s)[^;\n]){{0,60}}?{_YEAR}")
+_PEAK_BEFORE = re.compile(
+    rf"{_YEAR}\s+(?:was|is|being|as|saw|marked)\s+(?:the\s+|its\s+)?(?:\w+\s+)?"
+    rf"(?:peak\w*|highest|maximum|largest)\b"
+)
 
 
 def _trend(g: TrendGold, answer: Answer) -> AnalystScore:
-    text = answer_text(answer)
-    up = any(w in text for w in _UP)
-    down = any(w in text for w in _DOWN)
-    mixed = any(w in text for w in _MIXED)
+    raw = " ".join([answer.answer_markdown, *answer.caveats, *(c.text for c in answer.claims)])
+    raw = " ".join(raw.lower().split())
+    up = bool(_UP.search(_NEGATED_UP.sub(" ", raw)))
+    down = bool(_DOWN.search(_NEGATED_DOWN.sub(" ", raw)))
+    mixed = bool(_MIXED.search(raw))
     if g.direction == "mixed":
         direction_ok = mixed or (up and down)
     elif g.direction == "increasing":
         direction_ok = up and not down and not mixed
     else:
         direction_ok = down and not up and not mixed
-    peak_years = {
-        int(y)
-        for m in re.finditer(rf"{_PEAK}\W+(?:\w+\W+){{0,8}}?(20\d\d)", text)
-        for y in [m.group(1)]
-    } | {
-        int(y)
-        for m in re.finditer(rf"(20\d\d)\W+(?:\w+\W+){{0,6}}?{_PEAK}", text)
-        for y in [m.group(1)]
+    # the peak year is the year right after "peak"/"highest" (or "2023 was the peak")
+    peak_years = {int(m.group(1)) for m in _PEAK_AFTER.finditer(raw)} | {
+        int(m.group(1)) for m in _PEAK_BEFORE.finditer(raw)
     }
     peak_ok = peak_years == {g.peak_year}
     counts: set[int] = set()
-    for m in re.finditer(
-        rf"\b(\d{{1,2}}|{'|'.join(_NUMBER_WORDS)})\b\s+(?:\w+\s+){{0,2}}?{_COUNT}", text
-    ):
-        tok = m.group(1)
-        counts.add(int(tok) if tok.isdigit() else _NUMBER_WORDS[tok])
-    for c in numeric_claims(answer):  # a bare count claim: "increases" with a whole-number value
-        if c.value is not None and c.value == c.value.to_integral_value() and c.value <= 5:
-            label = normalize_question(f"{c.text} {c.unit or ''}")
-            if re.search(rf"\b{_COUNT}", label) and "peak" not in label:
-                counts.add(int(c.value))
+    for rx in (_COUNT_BEFORE, _COUNT_AFTER, _COUNT_OF_YEARS):
+        for m in rx.finditer(raw):
+            tok = m.group(1)
+            counts.add(int(tok) if tok.isdigit() else _NUMBER_WORDS[tok])
+    for c in numeric_claims(answer):  # a bare count claim: whole number with a count label
+        label = " ".join(f"{c.text} {c.unit or ''}".lower().split())
+        if (
+            c.value is not None
+            and c.value == c.value.to_integral_value()
+            and 0 <= c.value <= 5
+            and (c.unit or "").lower() in ("", "count", "increases", "years", "number")
+            and re.search(rf"\b{_INCREASE}\b", label)
+        ):
+            counts.add(int(c.value))
     count_ok = counts == {g.n_increases}
     return AnalystScore(
         direction_ok and peak_ok and count_ok,
@@ -201,31 +267,26 @@ def _trend(g: TrendGold, answer: Answer) -> AnalystScore:
     )
 
 
+def _aliases(e: Any) -> list[str]:
+    return [a for a in (e.aliases or [normalize_question(e.name)]) if a]
+
+
+def _mention_re(e: Any) -> re.Pattern[str]:
+    alts = "|".join(re.escape(a) for a in sorted(_aliases(e), key=len, reverse=True))
+    return re.compile(rf"(?<![a-z0-9])(?:{alts})(?![a-z0-9])")
+
+
 def _order(answer: Answer, entities: Sequence[Any]) -> tuple[list[int] | None, str]:
-    """Entity indices in the order the answer presents them (claims first, then the prose)."""
-
-    def first_pos(text: str, e: Any) -> int | None:
-        hits = [
-            m.start()
-            for a in e.aliases or [normalize_question(e.name)]
-            for m in re.finditer(rf"(?<![a-z0-9]){re.escape(a)}(?![a-z0-9])", text)
-        ]
-        return min(hits) if hits else None
-
-    by_claim: list[int] = []
-    for c in answer.claims:
-        t = normalize_question(c.text)
-        for i, e in enumerate(entities):
-            if i not in by_claim and first_pos(t, e) is not None:
-                by_claim.append(i)
-                break
-    if len(by_claim) == len(entities):
-        return by_claim, "claims"
-    text = normalize_question(answer.answer_markdown) or answer_text(answer)
-    pos = [first_pos(text, e) for e in entities]
-    if any(p is None for p in pos):
-        return None, "missing_company"
-    return sorted(range(len(entities)), key=lambda i: pos[i] or 0), "prose"
+    """Entity indices in the order of their FIRST mention in the answer text (the prose, then the
+    claim texts). Every entity must be mentioned."""
+    text = normalize_question(" ".join([answer.answer_markdown, *(c.text for c in answer.claims)]))
+    pos: list[int] = []
+    for e in entities:
+        m = _mention_re(e).search(text)
+        if m is None:
+            return None, "missing_company"
+        pos.append(m.start())
+    return sorted(range(len(entities)), key=lambda i: pos[i]), "first_mention"
 
 
 def _rank(g: RankGold, answer: Answer) -> AnalystScore:
@@ -238,33 +299,97 @@ def _rank(g: RankGold, answer: Answer) -> AnalystScore:
 
 def _claim_value_for(answer: Answer, entity: Any) -> Decimal | None:
     for c in numeric_claims(answer):
-        t = normalize_question(c.text)
-        if any(_has(t, a) for a in entity.aliases or [normalize_question(entity.name)]):
+        if _mention_re(entity).search(normalize_question(c.text)):
             return c.value
     return None
 
 
+_POS_CMP = re.compile(
+    r"\b(more|higher|larger|greater|bigger|exceed\w*|above|ahead of|outpac\w*|surpass\w*|"
+    r"beat|beats|outperform\w*|"
+    r"outsold|topped)\b"
+)
+_NEG_CMP = re.compile(
+    r"\b(less|lower|smaller|fewer|trail\w*|behind|below|beneath|lagg\w*|lags|under)\b"
+)
+_SUP_HIGH = re.compile(r"\b(highest|largest|biggest|greatest|most)\b")
+_SUP_LOW = re.compile(r"\b(lowest|smallest|least|fewest)\b")
+_TIME_WORDS = re.compile(r"\b(than|prior|previous|last|earlier|year over year|yoy)\b")
+
+
+def _comparative_scores(text: str, named: Sequence[Any]) -> tuple[dict[int, int], dict[int, int]]:
+    """Per named entity: how often the answer says it is the larger (+) and the smaller (-)."""
+    larger: dict[int, int] = dict.fromkeys(range(len(named)), 0)
+    smaller: dict[int, int] = dict.fromkeys(range(len(named)), 0)
+    rx = [_mention_re(e) for e in named]
+    for sent in re.split(r"[.;!?\n]+", text.lower()):
+        sent = normalize_question(sent)
+        marks = sorted((m.start(), m.end(), i) for i, r in enumerate(rx) for m in r.finditer(sent))
+        for (_, e1, i), (s2, _, j) in zip(marks, marks[1:], strict=False):
+            if i == j:
+                continue
+            between = sent[e1:s2]
+            if _POS_CMP.search(between):
+                larger[i] += 1
+                smaller[j] += 1
+            elif _NEG_CMP.search(between):
+                smaller[i] += 1
+                larger[j] += 1
+        distinct = {i for _, _, i in marks}
+        for sup, table in ((_SUP_HIGH, larger), (_SUP_LOW, smaller)):
+            for m in sup.finditer(sent):
+                before = [mk for mk in marks if mk[1] <= m.start() and m.start() - mk[1] <= 60]
+                after = [mk for mk in marks if mk[0] >= m.end()]
+                pick = before[-1] if before else (after[0] if after else None)
+                if pick is not None:
+                    table[pick[2]] += 1
+        if len(distinct) == 1 and not _TIME_WORDS.search(sent):
+            (i,) = distinct
+            # a single-company clause: "Alpha was higher" (no "than ...", no other year)
+            if _POS_CMP.search(sent) and not _SUP_HIGH.search(sent):
+                larger[i] += 1
+            elif _NEG_CMP.search(sent) and not _SUP_LOW.search(sent):
+                smaller[i] += 1
+    return larger, smaller
+
+
+def _winner(g: ChoiceGold, answer: Answer, named: list[Any]) -> tuple[Any | None, str]:
+    text = " ".join([answer.answer_markdown, *(c.text for c in answer.claims)])
+    larger, smaller = _comparative_scores(text, named)
+    for i in range(len(named)):
+        if larger[i] and smaller[i]:
+            return None, "contradictory_comparison"
+    sign = 1 if g.extreme == "highest" else -1
+    score = {i: sign * (larger[i] - smaller[i]) for i in range(len(named))}
+    if any(larger[i] or smaller[i] for i in range(len(named))):
+        top = max(score.values())
+        leaders = [i for i, v in score.items() if v == top]
+        losers = [i for i, v in score.items() if v < 0]
+        if top > 0 and len(leaders) == 1:
+            return named[leaders[0]], "comparatives"
+        if len(losers) == len(named) - 1 and score[next(i for i in score if i not in losers)] >= 0:
+            return named[next(i for i in score if i not in losers)], "comparatives_by_elimination"
+        return None, "ambiguous_or_reversed_comparison"
+    attributed = {e.cik: _claim_value_for(answer, e) for e in named}
+    if len(named) >= 2 and all(v is not None for v in attributed.values()):
+        if len(set(attributed.values())) > 1:
+            pick = max if g.extreme == "highest" else min
+            winner = pick(named, key=lambda e: attributed[e.cik] or Decimal(0))
+            return winner, "claimed_values"
+    if len(named) == 1:
+        return named[0], "single_named"
+    return None, "ambiguous_direction"
+
+
 def _choice(g: ChoiceGold, answer: Answer) -> AnalystScore:
     text = answer_text(answer)
-    ents = [r.entity for r in g.candidates]
-    named = [
-        e for e in ents if any(_has(text, a) for a in (e.aliases or [normalize_question(e.name)]))
-    ]
+    named = [e for e in (r.entity for r in g.candidates) if _mention_re(e).search(text)]
     if not named:
         return AnalystScore(False, {"reason": "no_candidate_named"})
-    attributed = {e.cik: _claim_value_for(answer, e) for e in named}
-    method = "single_named"
-    if len(named) == 1:
-        winner = named[0]
-    elif all(v is not None for v in attributed.values()) and len(set(attributed.values())) > 1:
-        sign = 1 if g.extreme == "highest" else -1
-        winner = max(named, key=lambda e: sign * (attributed[e.cik] or Decimal(0)))
-        method = "claimed_values"
-    else:
-        pos = {e.cik: min(text.find(a) for a in e.aliases if a in text) for e in named}
-        winner = min(named, key=lambda e: pos[e.cik])
-        method = "first_named"
+    winner, method = _winner(g, answer, named)
     value_ok = match_numbers(answer, [g.answer])[0]
+    if winner is None:
+        return AnalystScore(False, {"winner_method": method, "value_ok": value_ok})
     chosen_ok = winner.cik == g.chosen.cik
     return AnalystScore(
         chosen_ok and value_ok,

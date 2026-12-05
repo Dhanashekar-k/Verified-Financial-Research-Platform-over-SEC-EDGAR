@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from eval.gen import promote_gold
-from eval.gen.analyst import checksums
+from eval.gen.analyst import checksums, review
 from eval.schemas import load_analyst_set
 from tests.unit.eval import analyst_stub as st
 from tests.unit.eval.analyst_run import PIN, REPO, run
@@ -49,6 +49,27 @@ def mark_numeric(d: Path, agree: int, disagree: int = 0) -> None:
     p.write_text("\n".join(out) + "\n")
 
 
+def rebind(d: Path) -> None:
+    """Rewrite the sheet's hash header after a test edited a bound draft file on purpose
+    (what regenerating the sheet would do)."""
+    p = d / "review_numeric.md"
+    lines = [x for x in p.read_text().splitlines() if not review.BOUND_RE.match(x)]
+    at = lines.index(next(x for x in lines if x.startswith("Bound to these drafts")))
+    new = [f"- sha256 {n} {h}" for n, h in sorted(review.compute_hashes(d).items())]
+    p.write_text("\n".join([*lines[: at + 1], *new, *lines[at + 1 :]]) + "\n")
+
+
+def edit_summary(d: Path, **kw) -> None:  # type: ignore[no-untyped-def]
+    s = json.loads((d / "summary.json").read_text())
+    for k, v in kw.items():
+        if k == "ids":
+            s["review_numeric"]["ids"] = v
+        else:
+            s[k] = v
+    (d / "summary.json").write_text(json.dumps(s, indent=2) + "\n")
+    rebind(d)
+
+
 def mark_text(d: Path, decisions: list[str]) -> None:
     p = d / "review_text.md"
     out, k = [], 0
@@ -76,7 +97,7 @@ def test_a_reviewed_draft_set_is_promoted_with_checksums_and_review_counts(
     assert checksums.verify(out) == []
     assert (out / "CHECKSUMS").read_text().count("\n") == 8  # 7 families + splits.json
     summary = json.loads((out / "summary.json").read_text())
-    assert summary["review_numeric"] == {
+    assert {k: v for k, v in summary["review_numeric"].items() if k != "ids"} == {
         "n": 30,
         "agree": 29,
         "disagree": 1,
@@ -198,6 +219,7 @@ def test_an_invalid_row_fails_validation_and_leaves_no_directory(drafts, tmp_pat
     rows = [json.loads(x) for x in f.read_text().splitlines()]
     rows[0]["surprise"] = 1  # extra fields are forbidden
     f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    rebind(drafts)
     with pytest.raises(ValueError):
         promote_gold.promote_analyst(tmp_path, drafts, "S", ON, root=REPO, git_lookup=git_ok)
     assert not (tmp_path / "analyst_v2").exists() and not (tmp_path / ".analyst_v2.tmp").exists()
@@ -231,3 +253,82 @@ def test_the_checksums_cli_verifies(drafts, tmp_path, capsys) -> None:
     assert checksums.main([str(out), "--verify"]) == 0
     (out / "splits.json").write_text("{}")
     assert checksums.main([str(out), "--verify"]) == 1
+
+
+# --- the gate: binding, sampled ids, second source ---
+
+
+def ready(drafts: Path) -> None:
+    mark_numeric(drafts, 30)
+    mark_text(drafts, ["accept"])
+
+
+def test_a_draft_changed_after_the_sheet_was_written_is_refused(drafts) -> None:
+    ready(drafts)
+    for name in ("family_b.jsonl", "summary.json", "splits.json"):
+        before = (drafts / name).read_text()
+        (drafts / name).write_text(before + " ")
+        with pytest.raises(ValueError, match="regenerate the sheet and recheck"):
+            prepare(drafts)
+        (drafts / name).write_text(before)
+    prepare(drafts)  # restored: fine again
+
+
+def test_the_sheet_header_binds_every_family_file_and_the_summary(master) -> None:
+    bound = review.parse_hashes((master / "review_numeric.md").read_text())
+    assert set(bound) == {f"family_{c}.jsonl" for c in "abcdefg"} | {"splits.json", "summary.json"}
+    assert bound == review.compute_hashes(master)
+
+
+def test_an_invented_id_marked_agree_is_refused(drafts) -> None:
+    ready(drafts)
+    sheet = drafts / "review_numeric.md"
+    t = sheet.read_text()
+    first = t.index("### 1. ") + len("### 1. ")
+    end = t.index(" ", first)
+    sheet.write_text(t[:first] + "av2-A1-999" + t[end:])
+    with pytest.raises(ValueError, match="not sampled"):
+        prepare(drafts)
+
+
+def test_fewer_than_30_sampled_rows_is_refused_even_if_all_agree(drafts) -> None:
+    ready(drafts)
+    ids = json.loads((drafts / "summary.json").read_text())["review_numeric"]["ids"]
+    edit_summary(drafts, ids=ids[:29])
+    with pytest.raises(ValueError, match="fewer than 30 rows were sampled"):
+        prepare(drafts)
+
+
+def test_a_sampled_id_must_be_a_numeric_row_of_the_drafts(drafts) -> None:
+    ready(drafts)
+    e_id = json.loads((drafts / "family_e.jsonl").read_text().splitlines()[0])["id"]
+    ids = json.loads((drafts / "summary.json").read_text())["review_numeric"]["ids"]
+    edit_summary(drafts, ids=[*ids[:-1], e_id])
+    sheet = drafts / "review_numeric.md"
+    sheet.write_text(sheet.read_text().replace(ids[-1], e_id))
+    with pytest.raises(ValueError, match="not numeric rows"):
+        prepare(drafts)
+
+
+def test_second_source_off_is_refused(drafts) -> None:
+    ready(drafts)
+    edit_summary(drafts, second_source_enabled=False)
+    with pytest.raises(ValueError, match="second-source check off"):
+        prepare(drafts)
+
+
+def test_unchecked_numeric_rows_are_counted_printed_and_recorded(drafts, tmp_path, capsys) -> None:
+    ready(drafts)
+    rows = [json.loads(x) for x in (drafts / "family_a.jsonl").read_text().splitlines()]
+    for r in rows[:3]:
+        r["second_source_check"] = "unchecked"
+    (drafts / "family_a.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    rebind(drafts)
+    plan = prepare(drafts)
+    assert plan["summary"]["second_source_unchecked_numeric"]["unchecked"] == 3  # a printed count
+    rc = promote_gold.main(
+        ["analyst_v2", "--verified-by", "S", "--drafts", str(drafts), "--sets-dir", str(tmp_path)]
+    )
+    assert rc == 0 and "3 of" in capsys.readouterr().out
+    promoted = json.loads((tmp_path / "analyst_v2/summary.json").read_text())
+    assert promoted["second_source_unchecked_numeric"]["unchecked"] == 3

@@ -329,7 +329,10 @@ class RatioDef:
 
 
 _AVG_KW = ("average", "avg", "mean of")
-_YE_KW = ("year-end", "year end", "ending", "period-end", "end of the year", "end-of-year")
+_YE_KW = (
+    "year-end", "year end", "ending assets", "ending balance", "ending equity",
+    "ending inventory", "ending receivables", "period-end", "end-of-year", "end of year",
+)  # fmt: skip
 
 _R = RatioDef
 RATIOS: dict[str, RatioDef] = {
@@ -362,7 +365,7 @@ RATIOS: dict[str, RatioDef] = {
             "(current_debt + long_term_debt) / stockholders_equity",
             "(current debt plus noncurrent long-term debt) divided by stockholders' equity",
             "(current debt + noncurrent long-term debt) / equity",
-            ("long-term debt", "current debt", "borrowings", "total debt", "interest-bearing"),
+            (),  # the default has no words of its own: it is picked by not naming the variant
             ("stockholders_equity",),
             VariantDef(
                 "total liabilities over equity",
@@ -377,7 +380,7 @@ RATIOS: dict[str, RatioDef] = {
             "(current_debt + long_term_debt) / total_assets",
             "(current debt plus noncurrent long-term debt) divided by total assets",
             "(current debt + noncurrent long-term debt) / total assets",
-            ("long-term debt", "current debt", "borrowings", "total debt", "interest-bearing"),
+            (),  # the default has no words of its own: it is picked by not naming the variant
             ("total_assets",),
         ),
         _R(

@@ -8,8 +8,10 @@ disagree). The sheets are plain markdown so they can be edited in any editor.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from eval.gen.analyst.core import Cand, stable_int
@@ -69,10 +71,43 @@ def pick_numeric_rows(
     return out
 
 
-def numeric_sheet(rows: list[tuple[AnalystRow, Cand]], source: FactSource) -> str:
+BOUND_RE = re.compile(r"^- sha256 (\S+) ([0-9a-f]{64})$", re.M)
+
+
+def bound_files(directory: Path) -> list[str]:
+    """The draft files a numeric sheet is bound to: every family file present, splits and the
+    summary."""
+    from eval.schemas import ANALYST_SET_FILES
+
+    names = [*ANALYST_SET_FILES.values(), "splits.json", "summary.json"]
+    return [n for n in names if (directory / n).is_file()]
+
+
+def compute_hashes(directory: Path) -> dict[str, str]:
+    return {
+        n: hashlib.sha256((directory / n).read_bytes()).hexdigest() for n in bound_files(directory)
+    }
+
+
+def hashes_header(hashes: dict[str, str]) -> list[str]:
+    return [
+        "Bound to these drafts (promotion recomputes them; regenerate the sheet if they differ):",
+        *[f"- sha256 {n} {h}" for n, h in sorted(hashes.items())],
+        "",
+    ]
+
+
+def parse_hashes(text: str) -> dict[str, str]:
+    return {m.group(1): m.group(2) for m in BOUND_RE.finditer(text)}
+
+
+def numeric_sheet(
+    rows: list[tuple[AnalystRow, Cand]], source: FactSource, hashes: dict[str, str]
+) -> str:
     lines = [
         "# analyst_v2 numeric spot check (30 rows)",
         "",
+        *hashes_header(hashes),
         "For each row open the filing and look at the statement line named below. Set the "
         "`Verdict:` line to `agree` if the line shows the SQL value (or the inputs that give it), "
         "else `disagree`. At least 28 of 30 must agree before promotion; disagreements go back "

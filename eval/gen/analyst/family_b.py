@@ -81,6 +81,10 @@ def b1_cand(ctx: Ctx, metric: str, cik: int, y1: int) -> Cand | None:
     v1, v0 = ctx.book.get(metric, cik, y1), ctx.book.get(metric, cik, y1 - 1)
     if v1 is None or v0 is None or v1.unit != "USD":
         return None
+    if v1.is_restated or v0.is_restated:
+        # year t-1 as filed (older 10-K) and year t as filed (newer 10-K) are not comparable
+        ctx.drops["b1_restated_input"] += 1
+        return None
     if denominator_ok(v0.value) is not None or v1.value == v0.value:
         return None
     tid, tpl = choose(B1_TEMPLATES, "B1", metric, cik, y1, ctx.seed)

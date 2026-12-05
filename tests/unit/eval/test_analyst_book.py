@@ -417,3 +417,52 @@ def test_fsds_pre_presentation_reads_the_statements_it_is_given(
     assert face == {
         "a1": frozenset({"Revenues", "Assets", "NetIncomeLoss"})
     }  # no EQ, no parenthetical
+
+
+def _restated_base():  # type: ignore[no-untyped-def]
+    """Fake companies; the stub restates the revenue of about one company-year in five."""
+    from eval.gen.analyst.ctx import Ctx
+
+    src = st.build(n=40)
+    book = bk.build_book(src)
+    return Ctx(book, src), book
+
+
+def test_b1_and_f4_skip_a_restated_input_and_log_it() -> None:
+    from eval.gen.analyst import family_b
+
+    ctx, book = _restated_base()
+    restated = [
+        k for k, v in book.values.items() if k[0] == "revenue" and k[3] == "FY" and v.is_restated
+    ]
+    assert restated
+    metric, cik, fy, _ = next(
+        k for k in restated if book.get("revenue", k[1], k[2] - 1) is not None
+    )
+    assert family_b.b1_cand(ctx, metric, cik, fy) is None  # restated current year
+    if book.get(metric, cik, fy + 1) is not None:
+        assert family_b.b1_cand(ctx, metric, cik, fy + 1) is None  # restated base year
+    assert ctx.drops["b1_restated_input"] >= 1
+    # every B1 and F4 candidate that is built rests on two as-filed, unrestated facts
+    pools = family_b.build(ctx)
+    assert pools["B1"]
+    for c in pools["B1"]:
+        assert not any(
+            book.get("revenue", c.ciks[0], y) is not None
+            and book.get("revenue", c.ciks[0], y).is_restated  # type: ignore[union-attr]
+            for y in c.fiscal_years
+            if c.metrics == ("revenue",)
+        )
+    f4 = family_f._f4(ctx)
+    assert f4
+    assert ctx.drops["f4_restated_input"] >= 1
+    for c in f4:
+        if c.metrics == ("revenue",):
+            assert not any(
+                book.get("revenue", c.cik, y).is_restated for y in (c.primary_fy, c.primary_fy - 1)
+            )  # type: ignore[union-attr, operator]
+
+
+def test_the_drops_reach_summary_json(tmp_path: Path) -> None:
+    res, _ = run(tmp_path, st.build(n=40), with_text=False)
+    assert res.summary["family_drops"]["b1_restated_input"] >= 1

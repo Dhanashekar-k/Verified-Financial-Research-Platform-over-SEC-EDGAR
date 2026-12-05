@@ -36,11 +36,21 @@ uv run python -m eval.gen.make_analyst_set --paraphrase batch --drafts batch \
 ```
 
 Flags: `--second-source off` skips companyfacts (every item `unchecked`, F1 impossible: for a dry
-look only). `--paraphrase off|batch|record|replay`, `--drafts off|batch|record|replay`
+look only; promotion refuses such drafts). `--paraphrase off|batch|record|replay`, `--drafts off|batch|record|replay`
 (`--drafts off` leaves family E out). `--pool-n 2000`, `--pool-paraphrase-share 0.4`.
-Cost: `NOT MEASURED` (Hard rule 1). The Sprint B budget is $2.50 for set paraphrases and text drafts
-(`08_fast_finish.md`); the caps above sum to $2.50 plus $0.4 for the pool, so the pool is the first to trim.
-Time: about 10 to 20 minutes, dominated by companyfacts (about 8 requests a second, one company at a time).
+Cost: `NOT MEASURED` (Hard rule 1). The Sprint B cap for set paraphrases plus text drafts is
+$2.50 in total (`docs/review/08_fast_finish.md`; the router labels, $1, are a separate line). The
+three caps above add up to 0.6 + 1.5 + 0.4 = $2.50, so with those flags the worst case equals that
+cap, and the pool paraphrases are counted inside it. Each cap is checked against a worst case
+(every call at max tokens), not against a measured spend.
+Time: `NOT MEASURED`. The dominant step is companyfacts, one company at a time through
+`sec_client`, at most 8 requests a second.
+
+Side effects outside `eval/sets/drafts/`: the LLM client in `record` or `batch` mode may write
+cassettes under `eval/cassettes/analyst_v2_*` (not gold, not drafts, and not covered by the output
+guard, which only confines the files this generator writes itself). `eval/gen/analyst_v2_prereg.json`
+is not protected by a hook; git history is the control, and the guard compares the design file with
+the pin and with `git log`, not the pin with anything.
 
 ## Outputs (`eval/sets/drafts/analyst_v2/` unless noted)
 
@@ -49,7 +59,7 @@ Time: about 10 to 20 minutes, dominated by companyfacts (about 8 requests a seco
 | `family_a.jsonl` ... `family_g.jsonl` | `AnalystRow` (A to F) and `AnalystConversation` (G) drafts |
 | `splits.json` | frozen, company-disjoint, stratified by subtype and SIC division, seed 13, dev 0.3; shape of `eval/sets/splits.json` with set names `analyst_a` ... `analyst_g` |
 | `summary.json` | the pin, every quota as ACHIEVED next to its target, drops by reason, second-source mismatches, phrasing and cost, the router pool |
-| `review_numeric.md` | 30 rows stratified over A to D: SQL value, filing URL, statement line, a `Verdict:` line (agree / disagree). At least 28 must agree |
+| `review_numeric.md` | 30 rows stratified over A to D: SQL value, filing URL, statement line, a `Verdict:` line (agree / disagree). At least 28 must agree. Its header carries the sha256 of every family file, `splits.json` and `summary.json`: change a draft and the sheet must be regenerated |
 | `review_text.md` | the 60 family E items: question, passage, gold points, a `Decision:` line (accept / edit / reject) |
 | `unmapped.txt` | person-written questions the matcher could not map (never guessed), with the reason |
 | `CHECKSUMS` | draft checksums of the family files and `splits.json` |
@@ -57,8 +67,10 @@ Time: about 10 to 20 minutes, dominated by companyfacts (about 8 requests a seco
 
 After review: `make promote-gold SET=analyst_v2 VERIFIED_BY=<name>`, then
 `python -m eval.gen.analyst.checksums --verify eval/sets/analyst_v2` (and `make check-gold` for
-the legacy files). Promotion refuses below 28 of 30 agree, with undecided text items, with a
-changed design file, or if `eval/sets/analyst_v2/` exists.
+the legacy files). Promotion refuses: below 28 of 30 agree; fewer than 30 rows sampled or an
+agree mark on an id that was not sampled; drafts changed after the sheet was written; the second-source check off; undecided
+text items; a changed design file; or an existing `eval/sets/analyst_v2/`. It prints (and records)
+how many A to D rows are `unchecked`.
 
 ## What the gold rests on
 
@@ -70,7 +82,18 @@ flow statement of its own filing (FSDS `pre`; an unknown filing fails), and SEC 
 agreement by accession, period and unit (a mismatch drops the item and is logged in `summary.json`;
 a filing companyfacts does not carry is `unchecked`, counted in the summary).
 
-## Assumptions to know about
+## Assumptions and known limits
+
+- F1 absence is checked against us-gaap tags only (the facts view and the us-gaap section of
+  companyfacts). A company's own extension tags for the same item are not seen, so a company that
+  reports inventory under a custom tag can still produce an F1 item. Known limit, not solved; it
+  is also in `summary.json` under `notes`.
+- The split is connected over every company an item names. Each company's side is fixed before any
+  item is picked (within each SIC division the 30% with the smallest seeded hash are dev; a company
+  with a person-written question is test), and multi-company items are only drawn inside one side.
+  `summary.json` `split.report` gives the achieved dev share overall, by subtype and by division.
+- B1 and F4 skip a pair whose year t-1 or year t is restated (the as-filed values come from two
+  different 10-Ks); the count is in `summary.json` `family_drops`.
 
 - The tag chains and the ratio table live in `metrics.py` (this generator's own, not the engine's
   catalog). Operating margin and net margin are added to the 14 pre-registered ratios (standard

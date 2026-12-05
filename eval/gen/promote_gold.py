@@ -94,18 +94,55 @@ def prepare_analyst(
         raise ValueError("analyst_v2 needs --verified-by (who reviewed the text rows)")
     summary = json.loads((drafts_dir / "summary.json").read_text())
 
+    sheet = (drafts_dir / "review_numeric.md").read_text()
+    if analyst_review.parse_hashes(sheet) != analyst_review.compute_hashes(drafts_dir):
+        raise ValueError(
+            "the drafts changed after the sheet was written; regenerate the sheet and recheck "
+            "(review_numeric.md is bound to the sha256 of every family file, splits.json and "
+            "summary.json)"
+        )
+    if summary.get("second_source_enabled") is not True:
+        raise ValueError(
+            "the drafts were generated with the second-source check off (or the summary does not "
+            "say); regenerate with --second-source companyfacts"
+        )
+    sampled = list(summary["review_numeric"].get("ids", []))
+    if len(sampled) < analyst_review.NUMERIC_ROWS or len(set(sampled)) != len(sampled):
+        raise ValueError(
+            f"fewer than {analyst_review.NUMERIC_ROWS} rows were sampled for the numeric check "
+            f"({len(set(sampled))} distinct); the check needs {analyst_review.NUMERIC_ROWS}"
+        )
+    numeric_rows: dict[str, dict[str, Any]] = {}
+    for name, fname in ANALYST_SET_FILES.items():
+        if name in ("analyst_a", "analyst_b", "analyst_c", "analyst_d"):
+            for line in (drafts_dir / fname).read_text().splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    numeric_rows[r["id"]] = r
     numeric = analyst_review.parse_numeric_sheet((drafts_dir / "review_numeric.md").read_text())
-    want_n = int(summary["review_numeric"]["n"])
+    marked = [v.id for v in numeric]
+    if len(set(marked)) != len(marked):
+        raise ValueError("review_numeric.md lists an id twice")
+    invented = sorted(set(marked) - set(sampled))
+    if invented:
+        raise ValueError(f"review_numeric.md marks ids that were not sampled: {invented[:3]}")
+    if set(sampled) - set(marked):
+        raise ValueError("review_numeric.md lacks some of the sampled rows")
+    missing = sorted(i for i in sampled if i not in numeric_rows)
+    if missing:
+        raise ValueError(
+            f"sampled ids that are not numeric rows (A to D) of the drafts: {missing[:3]}"
+        )
+    want_n = len(sampled)
     agree = sum(v.verdict == "agree" for v in numeric)
     disagree = sum(v.verdict == "disagree" for v in numeric)
-    if len(numeric) != want_n or len({v.id for v in numeric}) != want_n:
-        raise ValueError(f"review_numeric.md has {len(numeric)} rows, expected {want_n}")
     if agree < analyst_review.MIN_AGREE:
         raise ValueError(
             f"review_numeric.md: {agree} of {want_n} rows agree "
             f"({disagree} disagree, {want_n - agree - disagree} pending); at least "
             f"{analyst_review.MIN_AGREE} must agree. Send the disagreements back for a fix."
         )
+    unchecked = sum(r.get("second_source_check") == "unchecked" for r in numeric_rows.values())
 
     text_path = drafts_dir / "review_text.md"
     decisions = (
@@ -162,16 +199,23 @@ def prepare_analyst(
     files["splits.json"] = json.dumps(splits, indent=2, sort_keys=True) + "\n"
     summary["review_numeric"] = {
         "n": want_n,
+        "ids": sampled,
         "agree": agree,
         "disagree": disagree,
         "pending": want_n - agree - disagree,
         "required_agree": analyst_review.MIN_AGREE,
     }
+    summary["second_source_unchecked_numeric"] = {"unchecked": unchecked, "of": len(numeric_rows)}
     summary["review_text"] = {**counts, "verified_by": verified_by.strip()}
     summary["promoted_at"] = verified_on.isoformat()
     summary["n_rows"] = len(ids)
     files["summary.json"] = json.dumps(summary, indent=2, default=str) + "\n"
     return {"files": files, "summary": summary}
+
+
+def unchecked_note(directory: Path) -> str:
+    u = json.loads((directory / "summary.json").read_text())["second_source_unchecked_numeric"]
+    return f"{u['unchecked']} of {u['of']} (A to D)"
 
 
 def promote_analyst(
@@ -221,6 +265,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"refusing: {err}", file=sys.stderr)
             return 2
         print(
+            f"numeric rows with an unchecked second source: {unchecked_note(out)}\n"
             f"wrote {out}/ with CHECKSUMS. Verify with: "
             f"python -m eval.gen.analyst.checksums --verify {out}"
         )
