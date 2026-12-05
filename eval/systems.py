@@ -147,7 +147,7 @@ class EvalCfg:
     llm: AccountingLLM
     composer: str = "composer"
     ef_search: int = 800  # ADR-040 default; pinned and recorded in every results file
-    top_k: int = 8
+    top_k: int = 24  # chunks to the writer (ADR-053; 8 before)
     embedder: str | None = None
     corpus_version: int | None = None
     dsn: str | None = None

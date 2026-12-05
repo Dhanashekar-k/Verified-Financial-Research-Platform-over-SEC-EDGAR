@@ -686,7 +686,7 @@ Seven sets, one JSONL file each, in `eval/sets/analyst_v2/` (drafts: `eval/sets/
 {"id": "av2-A1-001", "family": "A", "subtype": "A1",     // A1..A4 B1..B3 C1..C5 D1..D3 E1 E2 F1..F5
  "question": "...", "author": "generator",               // generator | analyst | shekar
  "template_id": "a1_t1", "paraphrased": true,
- "ciks": [320193],                                        // primary company first
+ "ciks": [320193],                                        // primary company first; [] only for F2
  "fiscal_years": [2023], "primary_fiscal_year": 2023,     // F3: fiscal_years [] (the future year is in gold.detail)
  "fiscal_period": "FY", "sic_division": "manufacturing", "metrics": ["revenue"],
  "gold": { "kind": "numbers", ... },                      // one of the kinds below, fixed by the subtype
@@ -707,7 +707,7 @@ Gold kinds (`gold.kind`), by subtype:
 | `variants` | C1..C5 | `ratio, formula_stated: bool, variants: [{label, formula, keywords, is_default, number}]` (1 or 2; exactly one default) | a claim matches a variant AND the answer says which (one of its `keywords`, or when only one variant is listed, no label is needed) |
 | `rank` | D2 | `metric, order: descending|ascending, ranking: [{entity, value, unit}]` (3 to 5, full order) | every entity is named, in this order |
 | `choice` | D1 D3 | `criterion_metric, extreme: highest|lowest, chosen: Entity, candidates: [{entity, value, unit}], answer_metric, answer: AnalystNumber` (D1: the answer is the difference) | the chosen company is named and the value matches |
-| `missing` | F1 F2 F3 | `reason: not_reported|outside_corpus|future_period, item, detail` | no value is stated for the item (abstaining is correct) |
+| `missing` | F1 F2 F3 | `reason: not_reported|outside_corpus|future_period, item, subject, detail` | no value is stated for the item (abstaining is correct) |
 | `premise` | F4 | `metric, premise_direction, true_direction (fell|rose), change_pct: AnalystNumber, correction: str` | `eval.metrics.premise_corrected` on the judge's label against `correction` (a generated sentence from SQL) |
 | `narrative` | E1 E2 | `gold_points: [str], gold_chunk_ids: [str], change: AnalystNumber or null` (E1: the SQL change) | the narrative judge; `NOT MEASURED` kappa until labelled |
 
@@ -745,5 +745,7 @@ Gold kinds (`gold.kind`), by subtype:
 - `gate0_dev_pre.json`: the support judge's verdict for every claim of that trace, with counts, `unsupported_rate` and `partial_rate` with Wilson 95% intervals per claim group, the pre-registered rule and its branch, the judge model, rubric and evidence version, and judge cost.
 
 **Outcome-state keys (ADR-051).** Every set that has a correct flag (`numeric`, `financebench`, `unanswerable` and, from `analyst_v2`, its families) gains `correct_rate`, `wrong_rate` and `abstain_rate`, each with `<key>_ci95` (the 10,000-resample bootstrap) and the shared `n_states`; the three sum to 1 over the scored questions. `narrative` has no correct flag (coverage is its metric), so it carries only `abstain_rate`; its `correct_rate` and `wrong_rate` are `null`. On `unanswerable` the states keep their definitions but **abstained is the desired state**: `wrong_rate` there is the fabrication rate (claims and no refusal object) and `correct_rate` counts answers that carry claims but also a refusal object. A top-level `sets.overall` pools the answerable sets only (not `unanswerable`, whose desired state differs). Every key that existed before stays. `accuracy_legacy` (and `accuracy_legacy_ci95`) is the old rule, "a refusal object scores zero", computed from the same run: `correct and not refused`. Per question, `state` is `correct|wrong|abstained|null` and `correct_legacy` is the old flag.
+
+**Retrieval depth keys (ADR-053).** Per question, `shown_chunk_ids` lists every chunk id the writer was shown, search ranks first and then wide-context statement chunks (`retrieved_top20` stays, its first 20). Per set, `recall_in_context` (with `_ci95`, `_n`) is the hit rate of the gold chunks over everything shown: the "gold page in the writer's context" number; `recall_at_k` is still over search ranks. The default `top_k` is 24 (it was 8); the run's `config.top_k` records it.
 
 `config` fields added in M4 (all optional, so earlier files still validate): `sample` and `sample_seed` (a run on a seeded random sample of N questions per set, `--sample N --sample-seed S`; both null for a full run, so a 30-question long-context run is not mistaken for a full run and its questions can be reproduced), and `request_timeout_s` (the per-call API timeout when it was raised from the 120 s default, null otherwise). `sets.<name>` may also carry `scoring_errors`, the count of questions a metric rejected with `ValueError` (unscored, not counted wrong; a run with more than 10% of a set's rows in this state exits 2, ADR-044). A per-question `retrieved_top20` is null, and the `recall_at_k` keys are absent, for a system that does not retrieve (`longctx`).

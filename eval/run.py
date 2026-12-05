@@ -206,6 +206,10 @@ def _recall(outcome: Outcome, gold: list[str]) -> None:
         outcome.scores[f"recall_at_{k}"] = _unimplemented(
             metrics.recall_at_k, outcome.retrieved, gold, k
         )
+    if outcome.retrieved:  # the gold page anywhere in what the writer saw
+        outcome.scores["recall_in_context"] = _unimplemented(
+            metrics.recall_at_k, outcome.retrieved, gold, len(outcome.retrieved)
+        )
 
 
 # --- aggregation ----------------------------------------------------------------------------
@@ -275,6 +279,9 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
                 res["judge_kappa_source"] = None if kappa is None else "eval/judges/kappa.json"
                 res.update(refusal_rate=rr, refusal_rate_ci95=rci)
         res.update(state_rates(rows, with_correct=name != "narrative"))
+        v, ci, n_scored = _with_ci([o.scores.get("recall_in_context") for o in rows])
+        if n_scored:
+            res.update(recall_in_context=v, recall_in_context_ci95=ci, recall_in_context_n=n_scored)
         for k in RECALL_KS:
             v, ci, n_scored = _with_ci([o.scores.get(f"recall_at_{k}") for o in rows])
             if n_scored:
@@ -525,6 +532,9 @@ def build_results(
             "input_tokens": sum(u.input_tokens for u in o.system_usage),
             "output_tokens": sum(u.output_tokens for u in o.system_usage),
             "retrieved_top20": None if o.retrieved is None else o.retrieved[:20],
+            # every id the writer was shown, search ranks first then wide-context statements, so
+            # recall at the depth actually used exists (ADR-053)
+            "shown_chunk_ids": None if o.retrieved is None else o.retrieved,
             "error": o.error,
             **{k: v for k, v in o.scores.items() if k != "correct"},
         }
@@ -652,7 +662,7 @@ def main(argv: list[str] | None = None) -> int:
         help="FinanceBench row id -> gold chunk ids (evidence pages) for recall@k",
     )
     ap.add_argument("--ef-search", type=int, default=800, help="HNSW ef_search, pinned (ADR-040)")
-    ap.add_argument("--top-k", type=int, default=8)
+    ap.add_argument("--top-k", type=int, default=24, help="chunks to the writer (24 since ADR-053)")
     ap.add_argument(
         "--verifier",
         default="off",

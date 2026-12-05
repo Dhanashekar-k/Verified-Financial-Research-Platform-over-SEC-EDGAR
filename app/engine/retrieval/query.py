@@ -3,21 +3,26 @@
     queries (company + topics, then the question) -> lexical top-50 + dense top-50 per query
     -> RRF (+ a soft section bonus) -> cross-encoder rerank of the first 30 -> top 8
 
-Filters are ``cik in plan companies`` and ``fiscal_year in plan periods`` (the filing's fiscal
-year). A ``section_hints`` match adds an RRF bonus and is never a filter: a wrong planner guess
-must not kill recall (M05 section 7). If the filters leave nothing, the year filter is dropped once
-(the company filter never is: an answer about the wrong company is worse than none) and the result
-says so. Every component can be switched off through ``RetrievalConfig``; that is what the ablation
-runs.
+The company is a hard filter: an answer about the wrong company is worse than none. The fiscal year
+is a bonus (ADR-053), the same way ``section_hints`` are: a chunk from a filing whose fiscal year
+is the plan's year or the one after it (its comparative figures) gets an RRF bonus, and a question
+about FY2023 can still see the FY2022 filing. ``year_mode="hard"`` restores the old filter (and its
+one-time relaxation when nothing matches) for the ablation. A ``section_hints`` match adds an RRF
+bonus and is never a filter: a wrong planner guess must not kill recall (M05 section 7).
+
+Wide context (ADR-053): when the plan names exactly one company and one or two fiscal years, the
+writer is also given that filing's primary statements (found by heading), after the top ``top_k``
+chunks, up to a token cap. ``wide_context=False`` is the ablation. Every component can be switched
+off through ``RetrievalConfig``; that is what the ablations run.
 """
 
 from __future__ import annotations
 
 import re
 import time
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 import psycopg
 
@@ -41,6 +46,21 @@ class QueryEmbedder(Protocol):
     def embed_queries(self, texts: Sequence[str]) -> Sequence[Sequence[float]]: ...
 
 
+# A year-matching chunk is worth about 15 rank steps near the top of an RRF list (one step there is
+# about 1 / (k + 1)^2). A starting point, tuned on dev by the ablation, never on test.
+DEFAULT_YEAR_BONUS = 0.004
+YEAR_OFFSETS = (0, 1)  # the filing's fiscal year is the plan's year, or the next (its comparatives)
+WIDE_TOKEN_CAP = 60_000  # keeps the writer's prompt under Haiku's long-prompt tier
+WIDE_MAX_YEARS = 2
+FOLLOWING_CHUNKS = (
+    3  # a statement is a table the chunker may have split: take what follows a heading
+)
+STATEMENT_HEADING = (
+    r"(consolidated\s+)?(balance\s+sheets?|statements?\s+of\s+(operations|income|earnings|"
+    r"comprehensive\s+(income|loss)|cash\s+flows?|financial\s+position))"
+)
+
+
 @dataclass(frozen=True)
 class RetrievalConfig:
     lexical: bool = True
@@ -51,9 +71,13 @@ class RetrievalConfig:
     second_query: bool = True  # also run the question itself next to "company + topics"
     per_list: int = 50
     rerank_cap: int = RERANK_CAP
-    top_k: int = 8
+    top_k: int = 24  # was 8 (ADR-053); the old value is the ablation
     ef_search: int = 800  # ADR-040
     section_bonus: float = DEFAULT_SECTION_BONUS
+    year_mode: Literal["boost", "hard"] = "boost"
+    year_bonus: float = DEFAULT_YEAR_BONUS
+    wide_context: bool = True
+    wide_token_cap: int = WIDE_TOKEN_CAP
 
     def __post_init__(self) -> None:
         if not (self.lexical or self.dense):
@@ -67,6 +91,7 @@ class RankedChunk:
     score: float
     section: str | None
     text: str
+    via: Literal["search", "statement"] = "search"  # statements are wide context, not ranked
 
 
 @dataclass
@@ -75,8 +100,13 @@ class RetrievalResult:
     queries: list[str]
     filters: dict[str, list[int]]
     relaxed_year_filter: bool = False
+    wide: bool = False  # the primary statements of one filing were added
     n_candidates: int = 0
     timings_ms: dict[str, float] = field(default_factory=dict)
+
+    @property
+    def shown_tokens(self) -> int:
+        return sum(approx_tokens(c.text) for c in self.chunks)
 
     @property
     def chunk_ids(self) -> list[str]:
@@ -111,6 +141,101 @@ def plan_filters(plan: QueryPlan) -> dict[str, list[int]]:
     return {"ciks": ciks, "fiscal_years": years}
 
 
+def approx_tokens(text: str) -> int:
+    """The chars/4 rule the long-context system uses; good enough for a cap."""
+    return max(1, len(text) // 4)
+
+
+def year_boosts(
+    chunk_years: dict[str, int | None],
+    plan_years: Sequence[int],
+    bonus: float,
+    offsets: Sequence[int] = YEAR_OFFSETS,
+) -> dict[str, float]:
+    """``{chunk_id: bonus}`` for each chunk whose filing fiscal year is a plan year plus an offset.
+    A soft preference, like the section bonus: chunks of other years stay, a little lower."""
+    wanted = {y + o for y in plan_years for o in offsets}
+    return {c: bonus for c, y in chunk_years.items() if y is not None and y in wanted}
+
+
+def wide_applies(plan: QueryPlan) -> bool:
+    """Exactly one resolved company and one or two fiscal years: a filing can be named."""
+    ciks = {c.cik for c in plan.companies if c.cik is not None}
+    years = {p.fiscal_year for p in plan.periods}
+    return (
+        len(ciks) == 1
+        and None not in {c.cik for c in plan.companies}
+        and (1 <= len(years) <= WIDE_MAX_YEARS)
+    )
+
+
+@dataclass(frozen=True)
+class FilingChunk:
+    """What picking statements needs of a chunk of the plan's filing (no text yet)."""
+
+    chunk_id: str
+    order: tuple[object, ...]  # reading order within the filing
+    is_heading: bool  # the heading regex matches its title or the start of its text
+    is_table: bool
+    n_tokens: int
+
+
+def pick_statement_chunks(
+    filing: Sequence[FilingChunk], exclude: Collection[str], budget: int
+) -> list[str]:
+    """The chunks that carry the primary statements, in reading order, within ``budget`` tokens:
+    each heading chunk, then the table chunks that follow it (up to ``FOLLOWING_CHUNKS``). Chunks
+    already shown (``exclude``) are skipped, not re-sent."""
+    ordered = sorted(filing, key=lambda c: c.order)
+    picked: list[str] = []
+    seen = set(exclude)
+    spent = 0
+
+    def take(chunk: FilingChunk) -> bool:
+        nonlocal spent
+        if chunk.chunk_id in seen:
+            return True
+        if spent + chunk.n_tokens > budget:
+            return False
+        seen.add(chunk.chunk_id)
+        picked.append(chunk.chunk_id)
+        spent += chunk.n_tokens
+        return True
+
+    for i, chunk in enumerate(ordered):
+        if not chunk.is_heading:
+            continue
+        if not take(chunk):
+            break
+        for follower in ordered[i + 1 : i + 1 + FOLLOWING_CHUNKS]:
+            if follower.is_heading or not follower.is_table:
+                break
+            if not take(follower):
+                return picked
+    return picked
+
+
+def _filing_chunks(
+    conn: psycopg.Connection[Any], cik: int, years: Sequence[int]
+) -> list[FilingChunk]:
+    rows = conn.execute(
+        "SELECT chunk_id, accession, page, section, chunk_index, is_table, n_tokens, "
+        "(coalesce(section_title, '') || ' ' || left(text, 300)) ~* %s AS heading "
+        "FROM chunks WHERE cik = %s AND fiscal_year = ANY(%s) AND form LIKE '10-K%%'",
+        [STATEMENT_HEADING, cik, list(years)],
+    ).fetchall()
+    return [
+        FilingChunk(
+            chunk_id=r[0],
+            order=(r[1] or "", r[2] or 0, r[3] or "", r[4] or 0, r[0]),
+            is_heading=bool(r[7]),
+            is_table=bool(r[5]),
+            n_tokens=int(r[6] or 0) or 1,
+        )
+        for r in rows
+    ]
+
+
 def _timed(timings: dict[str, float], key: str, since: float) -> None:
     timings[key] = timings.get(key, 0.0) + (time.perf_counter() - since) * 1000
 
@@ -131,6 +256,9 @@ def retrieve(
     timings: dict[str, float] = {}
     queries = build_queries(plan, question, cfg)
     filters = plan_filters(plan) if cfg.filters else {"ciks": [], "fiscal_years": []}
+    plan_years = list(filters["fiscal_years"])
+    if cfg.year_mode == "boost":  # the year is a bonus below, never a filter (ADR-053)
+        filters = {"ciks": filters["ciks"], "fiscal_years": []}
 
     vectors: list[Sequence[float]] = []
     if cfg.dense:
@@ -163,7 +291,7 @@ def retrieve(
 
     rank_lists = run_lists(filters)
     relaxed = False
-    if not any(rank_lists) and filters["fiscal_years"]:
+    if cfg.year_mode == "hard" and not any(rank_lists) and filters["fiscal_years"]:
         relaxed = True
         filters = {"ciks": filters["ciks"], "fiscal_years": []}
         rank_lists = run_lists(filters)
@@ -175,11 +303,15 @@ def retrieve(
     sections: dict[str, str | None] = {}
     meta: dict[str, tuple[str | None, str]] = {}
 
+    years: dict[str, int | None] = {}
+
     def fetch_sections(ids: Sequence[str]) -> None:
         rows = conn.execute(
-            "SELECT chunk_id, section FROM chunks WHERE chunk_id = ANY(%s)", [list(ids)]
+            "SELECT chunk_id, section, fiscal_year FROM chunks WHERE chunk_id = ANY(%s)",
+            [list(ids)],
         ).fetchall()
         sections.update({r[0]: r[1] for r in rows})
+        years.update({r[0]: r[2] for r in rows})
 
     def fetch(ids: Sequence[str]) -> None:
         missing = [i for i in ids if i not in meta]
@@ -191,9 +323,13 @@ def retrieve(
         meta.update({r[0]: (r[1], r[2]) for r in rows})
 
     boosts: dict[str, float] = {}
-    if hints and candidates:
-        fetch_sections(candidates)  # section only: the text of ~200 candidates is not needed yet
+    want_year = cfg.year_mode == "boost" and bool(plan_years)
+    if (hints or want_year) and candidates:
+        fetch_sections(candidates)  # section, year only: the text of ~200 candidates is not needed
         boosts = {c: cfg.section_bonus for c in candidates if sections.get(c) in hints}
+        if want_year:
+            for cid, bonus in year_boosts(years, plan_years, cfg.year_bonus).items():
+                boosts[cid] = boosts.get(cid, 0.0) + bonus
     fused = rrf_boosted(rank_lists, boosts)
     head = [cid for cid, _ in fused[: max(cfg.rerank_cap, cfg.top_k)]]
     fetch(head)
@@ -219,11 +355,30 @@ def retrieve(
         RankedChunk(cid, i, score, meta[cid][0], meta[cid][1])
         for i, (cid, score) in enumerate(ranked, start=1)
     ]
+    wide = False
+    if cfg.wide_context and cfg.filters and wide_applies(plan):
+        t = time.perf_counter()
+        (cik,) = {c.cik for c in plan.companies if c.cik is not None}
+        budget = cfg.wide_token_cap - sum(approx_tokens(c.text) for c in chunks)
+        statement_ids = pick_statement_chunks(
+            _filing_chunks(conn, cik, sorted({p.fiscal_year for p in plan.periods})),
+            {c.chunk_id for c in chunks},
+            budget,
+        )
+        if statement_ids:
+            fetch(statement_ids)
+            chunks += [
+                RankedChunk(cid, len(chunks) + i, 0.0, meta[cid][0], meta[cid][1], "statement")
+                for i, cid in enumerate((x for x in statement_ids if x in meta), start=1)
+            ]
+            wide = True
+        _timed(timings, "wide_context", t)
     return RetrievalResult(
         chunks=chunks,
         queries=queries,
         filters=filters,
         relaxed_year_filter=relaxed,
+        wide=wide,
         n_candidates=len(candidates),
         timings_ms={k: round(v, 3) for k, v in timings.items()},
     )

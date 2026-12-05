@@ -87,7 +87,7 @@ def _system(**kw: Any) -> tuple[BaselineSystem, FakeEmbedder, Retrieval]:
 def test_pipeline_returns_composer_answer_and_records_retrieval() -> None:
     register_stub(Answer, lambda **_: _answer())
     system, emb, ret = _system()
-    cfg = EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub)))
+    cfg = EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub)), top_k=8)
     sink, token = retrieval_sink()
     try:
         ans = system.answer("What was 3M's FY2018 capex?", cfg)
@@ -123,7 +123,7 @@ def test_composer_request_shape_static_system_then_passages_and_question() -> No
     sdk = _SDK()
     client = LLMClient(mode=LLMMode.live, sdk_client=sdk, sleep=lambda s: None)
     system, _, _ = _system()
-    cfg = EvalCfg(llm=AccountingLLM(client))
+    cfg = EvalCfg(llm=AccountingLLM(client), top_k=8)
     system.answer("What was 3M's FY2018 capex?", cfg)
     req = sdk.calls[0]
     assert req["model"] == "claude-sonnet-5-5"
@@ -143,7 +143,7 @@ def test_composer_role_follows_cfg_registry() -> None:
     register_stub(Answer, lambda **_: _answer())
     client = LLMClient(mode=LLMMode.stub, registry={"composer": "claude-haiku-5-5"})
     system, _, _ = _system()
-    cfg = EvalCfg(llm=AccountingLLM(client))
+    cfg = EvalCfg(llm=AccountingLLM(client), top_k=8)
     system.answer("q", cfg)
     assert cfg.llm.ledger[0].model == "claude-haiku-5-5"
 
@@ -162,14 +162,14 @@ def test_missing_passage_fails_loudly() -> None:
         embedder=FakeEmbedder(), retrieve=Retrieval(), fetch_passages=lambda ids: {}
     )
     with pytest.raises(LookupError, match="missing from the chunks view"):
-        system.answer("q", EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub))))
+        system.answer("q", EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub)), top_k=8))
 
 
 def test_default_retrieval_needs_a_dsn() -> None:
     register_stub(Answer, lambda **_: _answer())
     system = BaselineSystem(embedder=FakeEmbedder())
     with pytest.raises(RuntimeError, match="serving DSN"):
-        system.answer("q", EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub))))
+        system.answer("q", EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub)), top_k=8))
 
 
 def test_import_loads_no_model_and_names_the_pinned_embedder() -> None:
@@ -205,7 +205,7 @@ def test_strict_variant_adds_the_no_arithmetic_rule() -> None:
         fetch_passages=fetch,
         strict_no_arithmetic=True,
     )
-    system.answer("q", EvalCfg(llm=AccountingLLM(client)))
+    system.answer("q", EvalCfg(llm=AccountingLLM(client), top_k=8))
     sent = sdk.calls[0]["system"][0]["text"]
     assert sent.startswith(COMPOSER_SYSTEM) and "do not compute" in sent
 
@@ -218,7 +218,7 @@ def test_empty_retrieval_refuses_without_calling_the_llm() -> None:
             return []
 
     sdk = _SDK()
-    cfg = EvalCfg(llm=AccountingLLM(C(mode=LLMMode.live, sdk_client=sdk)))
+    cfg = EvalCfg(llm=AccountingLLM(C(mode=LLMMode.live, sdk_client=sdk)), top_k=8)
     system = BaselineSystem(embedder=FakeEmbedder(), retrieve=Nothing(), fetch_passages=fetch)
     ans = system.answer("q", cfg)
     assert ans.refusal is not None and sdk.calls == [] and cfg.llm.ledger == []
@@ -243,7 +243,7 @@ def test_invented_fact_ids_are_rejected() -> None:
     register_stub(Answer, lambda **_: bad)
     system, _, _ = _system()
     with pytest.raises(BaselineOutputError, match="c1"):
-        system.answer("q", EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub))))
+        system.answer("q", EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub)), top_k=8))
 
 
 def test_real_embedder_path_checks_the_pinned_sha(tmp_path: Any) -> None:
