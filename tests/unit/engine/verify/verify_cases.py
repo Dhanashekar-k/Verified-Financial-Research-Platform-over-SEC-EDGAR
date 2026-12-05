@@ -144,6 +144,8 @@ def result(
     compare_cik: int | None = None,
     rank: int | None = None,
     notes: Sequence[Note] = (),
+    periods: Sequence[PeriodRef] = (),
+    metric_b: str | None = None,
 ) -> NumericResult:
     expr = expr if expr is not None else f"f:{fact_ids[0]}"
     if kind is None:
@@ -162,6 +164,8 @@ def result(
         compare_cik=compare_cik,
         rank=rank,
         notes=list(notes),
+        periods=list(periods),
+        metric_b=metric_b,
     )
 
 

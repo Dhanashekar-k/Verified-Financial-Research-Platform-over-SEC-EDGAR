@@ -79,7 +79,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
 
-from app.engine.answer import CalcProvenance, Claim, ExprProvenance
+from app.engine.answer import MAX_EXPONENT, CalcProvenance, Claim, ExprProvenance
 from app.engine.compose.calc import CalcError, evaluate_calc, input_value
 from app.engine.compose.composer import growth_base
 from app.engine.entities.resolve_company import name_variants, normalize_name, normalize_ticker
@@ -176,6 +176,12 @@ def _evaluate(expr: str, facts: Mapping[int, FactRow]) -> Decimal:
                 return left * right
             if isinstance(node.op, ast.Div):
                 return left / right
+            if isinstance(node.op, ast.Pow):  # a compiled CAGR: (end / start) ** (1 / years) - 1
+                if abs(right) > MAX_EXPONENT:
+                    raise ValueError(f"expr {expr!r}: exponent beyond +-{MAX_EXPONENT}")
+                if left < 0 and right != right.to_integral_value():
+                    raise ArithmeticError("a root of a negative number")
+                return left**right
         raise ValueError(f"expr {expr!r} is not arithmetic over facts")
 
     return value(ast.parse(source, mode="eval").body)
@@ -244,6 +250,34 @@ def _result_companies(match: _Match) -> set[int]:
     return {r.cik} if r.compare_cik is None else {r.cik, r.compare_cik}
 
 
+def _uses_average_balance(result: NumericResult, ctx: VerifyContext) -> bool:
+    """The metric (or the second metric of a ratio) is, or is computed from, a mean of a balance
+    over this and the prior year end (``average_of``, ADR-054): inventory turnover, return on
+    assets. Its expression cites the prior year's balance."""
+    for name in (result.metric, result.metric_b):
+        if name is None or name not in ctx.catalog:
+            continue
+        for related in {name} | dependencies(name, ctx.catalog):
+            if ctx.catalog[related].average_of is not None:
+                return True
+    return False
+
+
+def _wanted_periods(
+    result: NumericResult, ctx: VerifyContext
+) -> tuple[set[tuple[int, str]], set[tuple[int, str]]]:
+    """``(own, prior)``: the fiscal periods the cited facts must cover, exactly. ``own`` is the
+    result's period, a growth's base and every period an average, change or CAGR is over
+    (``result.periods``). ``prior`` is, for a metric built on an average balance, the same period
+    one fiscal year earlier for each of those; only a balance (``qtrs == 0``) may be of it."""
+    own: set[tuple[int, str]] = {(result.fiscal_year, result.fiscal_period)}
+    if result.operation == "growth":
+        own.add(_base_period(result, ctx))
+    own |= {(p.fiscal_year, p.fiscal_period) for p in result.periods}
+    prior = {(year - 1, period) for year, period in own} - own
+    return own, prior if _uses_average_balance(result, ctx) else set()
+
+
 def _fact_problems(match: _Match, facts: Sequence[FactRow], ctx: VerifyContext) -> list[str]:
     result = match.result
     problems: list[str] = []
@@ -260,10 +294,13 @@ def _fact_problems(match: _Match, facts: Sequence[FactRow], ctx: VerifyContext) 
         elif not any(fact.uom in _UOMS.get(u, frozenset()) for u in units):
             problems.append("a cited fact's unit does not fit the metric")
     periods = {(f.fiscal_year, f.fiscal_period) for f in facts}
-    wanted: set[tuple[int, str]] = {(result.fiscal_year, result.fiscal_period)}
-    if result.operation == "growth":
-        wanted.add(_base_period(result, ctx))
-    if periods != wanted:
+    own, prior = _wanted_periods(result, ctx)
+    flow_in_prior = any(
+        (f.fiscal_year, f.fiscal_period) in prior and (f.fiscal_year, f.fiscal_period) not in own
+        and f.qtrs != 0
+        for f in facts
+    )  # fmt: skip
+    if periods != own | prior or flow_in_prior:
         problems.append("the cited facts are not of the periods the result is for")
     return problems
 
