@@ -1,6 +1,7 @@
-"""``verify/policy.py``: keep or drop, sufficiency (D5), refusals (ADR-041; ADR-049 decisions
-H0, H, I and J, which replace D6's "keep a clean composer reason") and status. Written before
-the implementation."""
+"""``verify/policy.py`` after ADR-057: keep or drop one claim at a time, a caveat for each failed
+check, a composer's refusal stays one (ADR-049 H0 and H), and a refusal only when nothing
+survives. The sufficiency policy (D5, decisions I and J) is gone: the tests that pinned it are
+replaced by tests that a dropped claim never turns an answer into a refusal."""
 
 from __future__ import annotations
 
@@ -221,7 +222,7 @@ def test_decide_is_keep_exactly_when_nothing_failed(states: tuple[str, ...]) -> 
 
 
 def test_everything_kept_is_verified() -> None:
-    """Nothing dropped and sufficient: ``verified``, no refusal, all claims."""
+    """Nothing dropped: ``verified``, no refusal, all claims."""
     claims = trend_claims()
     decision = run(claims, trend_ctx())
     assert_answered(decision, "verified")
@@ -261,217 +262,85 @@ def test_verdicts_are_aligned_by_position_not_by_claim_id() -> None:
 # --- sufficiency: value, ratio, trend, rank -----------------------------------------------------
 
 
-def test_value_slot_dropped_refuses() -> None:
-    """The one requested figure is gone, so the answer is a refusal."""
-    decision = run([value_claim()], value_ctx(), drop={0})
+# --- a dropped claim is a caveat, never a refusal (ADR-057) --------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("build", "drop"),
+    [
+        (lambda: (trend_claims(), trend_ctx()), {2}),  # a trend slot gone
+        (lambda: (trend_claims(), trend_ctx()), {0}),  # the primary claim gone
+        (lambda: (rank_claims(), rank_ctx()), {1}),  # a universe rank row gone
+        (lambda: (compare_claims(primary=2), vc.compare_context()), {2}),  # the difference
+        (lambda: ([value_claim(), *narrative_claims()], hybrid_ctx()), {1, 2}),  # no text left
+        (lambda: ([*narrative_claims(), value_claim()], narrative_ctx()), {0, 1}),
+        (lambda: ([value_claim()], value_ctx(not_found=[not_found()])), set()),  # not_found
+        (lambda: ([narrative_claims()[0]], vc.context([], vc.plan(), text_only=False)), set()),
+    ],
+    ids=["slot", "primary", "rank_row", "difference", "hybrid_no_text", "narrative_no_text",
+         "not_found", "numeric_no_results"],
+)  # fmt: skip
+def test_what_the_question_needed_is_no_longer_the_verifiers_to_judge(build, drop) -> None:
+    """The old policy refused for each of these. The verifier now keeps what passed and says what
+    it removed; whether that is enough is for the reader."""
+    claims, ctx = build()
+    survivors = [c for i, c in enumerate(claims) if i not in drop]
+    decision = run(claims, ctx, drop=drop)
+    assert decision.kept == survivors
+    if survivors:
+        assert_answered(decision, "partially_verified" if drop else "verified")
+    else:
+        assert_refused(decision)
+    assert bool(decision.caveats) is bool(drop)
+
+
+def test_each_failed_check_adds_a_caveat_that_names_it_and_never_the_claim() -> None:
+    claims = [value_claim(), *narrative_claims()]
+    results = [
+        decide(claims[0], CheckOutcome(checks=Checks(provenance_exec="fail")), CFG),
+        decide(claims[1], CheckOutcome(checks=Checks(quote_substring="fail")), CFG),
+        decide(claims[2], CheckOutcome(checks=Checks(quote_substring="fail")), CFG),
+    ]
+    caveats = policy.drop_caveats(results)
+    assert caveats == [
+        "One statement was removed from this answer (its figure could not be recomputed from "
+        "the facts it cites).",
+        "2 statements were removed from this answer (their quotes were not found in the "
+        "passages they cite).",
+    ]
+    decision = apply(Answer(answer_markdown="", claims=claims), results, vc.context([]), CFG)
+    assert decision.caveats == caveats
+    assert not any(c.text in caveat for c in claims for caveat in caveats)
+
+
+@pytest.mark.parametrize("check", DETERMINISTIC_CHECKS)
+def test_every_check_has_a_caveat_of_its_own(check: str) -> None:
+    claim = value_claim()
+    outcome = CheckOutcome(checks=Checks(**{check: "fail"}))
+    (caveat,) = policy.drop_caveats([decide(claim, outcome, CFG)])
+    assert caveat.startswith("One statement was removed") and caveat.endswith(").")
+    assert policy.UNKNOWN_CAVEAT[0] not in caveat
+
+
+def test_nothing_dropped_adds_no_caveat() -> None:
+    assert run(trend_claims(), trend_ctx()).caveats == []
+
+
+def test_every_claim_dropped_is_refused_with_the_template_and_the_caveats() -> None:
+    """Nothing survives, so there is nothing to show: the one place the verifier refuses."""
+    claim = vc.text_claim("An unsupported statement.", "a quote of words")
+    decision = run([claim], vc.context([]), drop={0})
     refusal = assert_refused(decision)
-    assert decision.kept == []
-    assert len(refusal.missing) >= 1
+    assert refusal.reason == policy.NOTHING_REASON and refusal.found == []
+    assert decision.caveats and claim.text not in refusal.model_dump_json()
 
 
-def test_ratio_slot_met_and_unmet() -> None:
-    """A ratio result is a slot like a value."""
-    case = vc.margin_case()
-    claim = vc.edit(case.claim, primary=True)
-    assert_answered(run([claim], case.ctx), "verified")
-    assert_refused(run([claim], case.ctx, drop={0}))
-
-
-def test_trend_needs_every_period() -> None:
-    """A trend missing a year is not an answer, even with the primary claim kept. ``missing``
-    has one entry per unmet slot, naming its period."""
-    refusal = assert_refused(run(trend_claims(), trend_ctx(), drop={1, 2}))
-    assert len(refusal.missing) == 2
-    for year in ("2022", "2021"):
-        assert sum(year in entry for entry in refusal.missing) == 1, refusal.missing
-
-
-def test_slot_without_any_claim_is_unmet() -> None:
-    """Sufficiency is read from ``ctx.results``: a figure the composer simply left out is as
-    missing as a dropped one."""
-    refusal = assert_refused(run(trend_claims()[:2], trend_ctx()))
-    assert len(refusal.missing) == 1 and "2021" in refusal.missing[0]
-
-
-def test_universe_rank_with_every_row_kept_is_verified() -> None:
-    """A rank with ``plan.companies == []`` is answered when each result row is claimed."""
-    assert rank_ctx().plan.companies == []
-    assert_answered(run(rank_claims(), rank_ctx()), "verified")
-
-
-@pytest.mark.parametrize("position", [1, 2])
-def test_universe_rank_with_a_dropped_row_refuses(position: int) -> None:
-    """An empty company list must not make sufficiency pass by itself."""
-    refusal = assert_refused(run(rank_claims(), rank_ctx(), drop={position}))
-    assert len(refusal.missing) == 1
-
-
-def test_universe_rank_with_an_unclaimed_row_refuses() -> None:
-    """The same for a ranked row the composer never claimed."""
-    assert_refused(run(rank_claims()[:2], rank_ctx()))
-
-
-def test_slot_is_matched_on_fact_ids_as_a_set() -> None:
-    """The slot key is (expr, set(fact_ids)), so id order does not matter."""
-    case = vc.margin_case()
-    provenance = case.claim.provenance.model_dump()
-    provenance["fact_ids"] = list(reversed(provenance["fact_ids"]))
-    claim = vc.edit(case.claim, provenance=provenance)
-    assert_answered(run([claim], case.ctx), "verified")
-
-
-def test_duplicate_claim_for_a_slot_may_replace_a_dropped_one() -> None:
-    """The slot needs one kept claim; a dropped non-primary duplicate does not unmeet it."""
-    claims = [value_claim(), vc.edit(value_claim(primary=False), id="c2", text="Another wording.")]
-    assert_answered(run(claims, value_ctx(), drop={1}), "partially_verified")
-
-
-def test_restated_latest_value_does_not_meet_the_slot() -> None:
-    """The latest restated value is extra context; the requested slot is the compiled
-    (as-originally-reported) result."""
-    latest = vc.restated_latest_case().claim
-    ctx = vc.context([vc.restated_result()])
-    original = vc.numeric_claim(
-        "Apple's FY2023 revenue was originally reported as $383.3 billion.", vc.restated_result()
-    )
-    assert_answered(run([original, latest], ctx), "verified")
-    assert_refused(run([latest], ctx))
-
-
-# --- sufficiency: not_found, unsupported, growth, compare ---------------------------------------
-
-
-def test_not_found_means_a_requested_figure_is_unmet() -> None:
-    """Even with every compiled result claimed, a NotFound entry refuses and is listed as
-    missing; the surviving claim is reported as found."""
+def test_a_refusal_names_what_the_compiler_could_not_find_from_typed_fields() -> None:
+    claim = value_claim()
     ctx = value_ctx(not_found=[not_found(2022)])
-    decision = run([value_claim()], ctx)
-    refusal = assert_refused(decision)
-    assert decision.kept == [value_claim()]
-    assert len(refusal.missing) == 1 and "2022" in refusal.missing[0]
-
-
-def test_unsupported_numeric_part_refuses() -> None:
-    """``ctx.unsupported`` says the numeric part could not be compiled: never verified."""
-    ctx = narrative_ctx(unsupported="no catalog metric for this measure")
-    refusal = assert_refused(run(narrative_claims(), ctx))
-    assert refusal.missing
-
-
-def test_growth_needs_only_the_growth_claim() -> None:
-    """No separate claim for the base year is required."""
-    case = vc.growth_case()
-    assert_answered(run([vc.edit(case.claim, primary=True)], case.ctx), "verified")
-
-
-def test_growth_claim_dropped_refuses_even_with_a_value_kept() -> None:
-    """An input value does not answer a growth question."""
-    case = vc.growth_case()
-    value = vc.expr_claim(
-        "Apple's FY2023 revenue was $633.0 million.", f"f:{vc.REV23}", [vc.REV23], "633000000"
-    )
-    claims = [case.claim, vc.edit(value, id="c2", primary=True)]
-    assert_refused(run(claims, case.ctx, drop={0}))
-
-
-def test_compare_is_met_by_the_difference_alone() -> None:
-    """The difference answers a comparison."""
-    claim = compare_claims(primary=2)[2]
-    assert_answered(run([claim], vc.compare_context()), "verified")
-
-
-def test_compare_is_met_by_both_values_without_the_difference() -> None:
-    """Both values also answer it, even when the non-primary difference claim is dropped."""
-    decision = run(compare_claims(primary=0), vc.compare_context(), drop={2})
-    assert_answered(decision, "partially_verified")
-
-
-def test_compare_with_one_value_only_refuses() -> None:
-    """One side of a comparison is not a comparison."""
-    claims = compare_claims(primary=0)
-    assert_refused(run(claims, vc.compare_context(), drop={1, 2}))
-
-
-def test_compare_of_three_needs_all_three_values() -> None:
-    """With no difference result, every value result is needed."""
-    results = [*vc.compare_results()[:2], vc.result("307394000000", [801], cik=vc.ALPHABET)]
-    ctx = vc.context(
-        results, vc.plan(ciks=[vc.APPLE, vc.MICROSOFT, vc.ALPHABET], operation="compare")
-    )
-    third = vc.numeric_claim(
-        "Alphabet's FY2023 revenue was $307.4 billion.", results[2], claim_id="c3"
-    )
-    claims = [*compare_claims(primary=0)[:2], third]
-    assert_answered(run(claims, ctx), "verified")
-    assert_refused(run(claims, ctx, drop={2}))
-
-
-# --- sufficiency: the primary claim -------------------------------------------------------------
-
-
-def test_dropped_primary_claim_refuses_even_if_slots_are_met() -> None:
-    """Scoring reads the primary claim and must not fall back to another one."""
-    decision = run(compare_claims(primary=2), vc.compare_context(), drop={2})
-    assert_refused(decision)
-
-
-def test_dropped_implicit_primary_claim_refuses() -> None:
-    """With nothing marked, ``Answer.primary_claim()`` is the first numeric claim; dropping it
-    refuses too."""
-    apple, msft, diff = compare_claims()
-    claims = [diff, apple, msft]
-    assert Answer(answer_markdown="x", claims=claims).primary_claim() == diff
-    assert_refused(run(claims, vc.compare_context(), drop={0}))
-
-
-def test_dropped_primary_text_claim_refuses_despite_another_kept_one() -> None:
-    """The primary rule applies to a marked text claim as well."""
-    assert_refused(run(narrative_claims(primary=0), narrative_ctx(), drop={0}))
-
-
-# --- sufficiency: text --------------------------------------------------------------------------
-
-
-def test_narrative_needs_one_kept_text_claim() -> None:
-    """One supported passage is enough (there is no per-topic field to check more)."""
-    assert_answered(run(narrative_claims(), narrative_ctx(), drop={1}), "partially_verified")
-
-
-def test_narrative_with_no_kept_text_claim_refuses() -> None:
-    """Nothing supported: a refusal with one unmet need and an empty ``found``."""
-    decision = run(narrative_claims(), narrative_ctx(), drop={0, 1})
-    refusal = assert_refused(decision)
-    assert decision.kept == [] and refusal.found == []
-    assert len(refusal.missing) == 1
-
-
-def test_hybrid_needs_both_the_number_and_a_text_claim() -> None:
-    """A hybrid answer is refused when either half is gone."""
-    claims = [value_claim(), narrative_claims()[0]]
-    assert_answered(run(claims, hybrid_ctx()), "verified")
-    assert_refused(run(claims, hybrid_ctx(), drop={1}))
-    assert_refused(run(claims, hybrid_ctx(), drop={0}))
-
-
-def test_hybrid_without_any_text_claim_refuses() -> None:
-    """Text is wanted even if the composer wrote none."""
-    assert_refused(run([value_claim()], hybrid_ctx()))
-
-
-def test_text_only_numeric_plan_needs_a_kept_text_claim() -> None:
-    """ADR-048: a numeric plan answered from text is sufficient only with a supported text
-    claim."""
-    ctx = vc.context([], vc.plan(metrics=[]), text_only=True)
-    assert_answered(run(narrative_claims(), ctx), "verified")
-    assert_refused(run(narrative_claims(), ctx, drop={0, 1}))
-
-
-def test_plain_numeric_plan_wants_no_text_claim() -> None:
-    """Text is not demanded of a numeric question."""
-    assert_answered(run([value_claim()], value_ctx()), "verified")
-
-
-# --- no claim, no answer ------------------------------------------------------------------------
+    refusal = assert_refused(run([claim], ctx, refusal=Refusal(reason="x")))
+    assert refusal.missing and "2022" in " | ".join(refusal.missing)
+    assert refusal.reason == policy.PARTIAL_REASON
 
 
 @pytest.mark.parametrize(
@@ -485,12 +354,6 @@ def test_answer_with_no_claims_and_no_composer_refusal_is_refused(ctx_factory) -
     decision = run([], ctx_factory())
     assert_refused(decision)
     assert decision.kept == []
-
-
-def test_every_claim_dropped_is_refused_even_with_no_slots() -> None:
-    """No slots plus no survivors is still not an answer."""
-    claim = vc.text_claim("An unsupported statement.", "a quote of words")
-    assert_refused(run([claim], vc.context([]), drop={0}))
 
 
 # --- composer refusals (H0: none of the composer's words survive) -------------------------------
@@ -584,7 +447,7 @@ def test_dropped_claim_text_appears_nowhere_in_a_verifier_refusal() -> None:
     """The refusal is built from kept claims and templates only."""
     kept = value_claim()
     bad = vc.text_claim("Zebra demand collapsed by 91%.", "a quote of words", claim_id="t9")
-    decision = run([kept, bad], hybrid_ctx(), drop={1})
+    decision = run([kept, bad], hybrid_ctx(), drop={1}, refusal=Refusal(reason="x"))
     refusal = assert_refused(decision)
     dumped = refusal.model_dump_json()
     assert bad.text not in dumped
@@ -606,12 +469,7 @@ def test_found_lists_each_kept_claim_text_in_order() -> None:
     """``found`` is exactly the surviving claims' texts, text and numeric, in composer
     order."""
     claims = [narrative_claims()[0], value_claim(), narrative_claims()[1]]
-    ctx = vc.context(
-        [vc.result("383285000000", [vc.REV23])],
-        vc.plan(intent="hybrid"),
-        not_found=[not_found()],
-    )
-    decision = run(claims, ctx, drop={2})
+    decision = run(claims, hybrid_ctx(), drop={2}, refusal=Refusal(reason="x"))
     assert assert_refused(decision).found == [NARRATIVE_A, value_claim().text]
     assert decision.kept == claims[:2]
 
@@ -619,58 +477,33 @@ def test_found_lists_each_kept_claim_text_in_order() -> None:
 # --- invariant ----------------------------------------------------------------------------------
 
 
-@given(
-    st.sets(st.integers(0, 2)),
-    st.booleans(),
-    st.booleans(),
-)
+@given(st.sets(st.integers(0, 2)), st.booleans(), st.booleans())
 def test_status_kept_and_refusal_stay_consistent(
     drop: set[int], composer_refused: bool, primary: bool
 ) -> None:
     """For any pattern of drops over a trend: survivors are the kept verdicts in order; the
-    answer is verified only with nothing dropped and no composer refusal; any dropped slot
-    refuses; a refusal's ``found`` is the survivors' texts."""
+    answer is refused only when the composer refused or nothing survived; it is verified only
+    with nothing dropped; every drop adds a caveat."""
     claims = trend_claims(primary=primary)
     refusal = Refusal(reason="The filings do not say why.") if composer_refused else None
     decision = run(claims, trend_ctx(), drop=drop, refusal=refusal)
     assert decision.kept == [c for i, c in enumerate(claims) if i not in drop]
-    if drop or composer_refused:
+    if composer_refused or len(drop) == 3:
         assert_refused(decision)
     else:
-        assert_answered(decision, "verified")
+        assert_answered(decision, "partially_verified" if drop else "verified")
+    assert bool(decision.caveats) is bool(drop)
 
 
-# --- decision I: a numeric question with nothing computed ----------------------------------------
-
-
-def test_numeric_plan_with_no_results_is_refused_despite_a_kept_text_claim() -> None:
-    """Decision I: no compiled result, no NotFound, not a text-only fallback: nothing answers
-    the numeric question, so a surviving passage does not make it verified."""
-    claim = vc.text_claim("A supported aside.", "a quote of words")
-    ctx = vc.context([], vc.plan(), text_only=False)
-    decision = run([claim], ctx)
-    refusal = assert_refused(decision)
-    assert decision.kept == [claim] and refusal.missing
-
-
-# --- decisions H and J ----------------------------------------------------------------------------
+# --- decision H ------------------------------------------------------------
 
 
 def test_a_dropped_claim_with_the_same_text_as_a_kept_one_leaves_found_intact() -> None:
     """Decision H: "no dropped text" means no text that only a dropped claim has."""
     kept = value_claim()
     twin = vc.expr_claim(kept.text, "f:999", [999], "383285000000", claim_id="c2")
-    decision = run([kept, twin], value_ctx(not_found=[not_found()]), drop={1})
+    decision = run([kept, twin], value_ctx(), drop={1}, refusal=Refusal(reason="x"))
     assert assert_refused(decision).found == [kept.text]
-
-
-def test_a_refusal_for_the_primary_claim_alone_names_its_metric_and_period() -> None:
-    """Decision J: every slot is met (both values), but the dropped primary was the
-    difference."""
-    decision = run(compare_claims(primary=2), vc.compare_context(), drop={2})
-    refusal = assert_refused(decision)
-    entries = " | ".join(refusal.missing).lower()
-    assert refusal.missing and "revenue" in entries and "2023" in entries
 
 
 # --- the real policy through the pipeline (H0 and the pipeline's contract) ------------------------
@@ -724,12 +557,12 @@ def test_through_the_pipeline_no_composer_wording_reaches_the_answer() -> None:
     ("build", "drop", "composer_refused", "status"),
     [
         (lambda: (trend_claims(), trend_ctx()), set(), False, "answered"),
-        (lambda: (trend_claims(), trend_ctx()), {2}, False, "refused"),
+        (lambda: (trend_claims(), trend_ctx()), {2}, False, "answered"),
         (lambda: (trend_claims(), trend_ctx()), set(), True, "refused"),
         (lambda: (narrative_claims(), narrative_ctx()), {0, 1}, False, "refused"),
         (lambda: ([value_claim()], value_ctx(not_found=[not_found()])), set(), False,
-         "refused"),
-        (lambda: (compare_claims(primary=2), vc.compare_context()), {2}, False, "refused"),
+         "answered"),
+        (lambda: (compare_claims(primary=2), vc.compare_context()), {2}, False, "answered"),
         (lambda: (rank_claims(), rank_ctx()), set(), False, "answered"),
     ],
     ids=["verified", "slot_dropped", "composer_refusal", "no_text_left", "not_found",

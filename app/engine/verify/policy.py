@@ -1,51 +1,40 @@
-"""Keep, drop and refuse (M06 3.4, ADR-049 D5-D7 and its spec decisions H0, H, I and J).
+"""Keep, drop and say so (M06 3.4, reshaped in ADR-057; ADR-049 H0, H and J still hold).
 **Shekar-owned.**
+
+The sufficiency policy is gone. It turned dropped claims into refusals (a dropped primary claim,
+an unmet slot, a missing text claim), and on the dev ablation it cost correct answers
+(``eval/results/verifier/ablation_dev.json``: 72 to 69 numeric, four answerable questions newly
+refused). What is left is two assertions, made one claim at a time, and what a failed one costs:
+that claim.
 
 decide
   One claim's ``CheckOutcome`` -> ``VerifierResult``. No failed check: ``supported`` / ``keep``.
   Any failed check: ``unsupported`` / ``drop``, with the outcome's checks and reason carried
   over. ``partial``, ``error`` and ``rewrite`` are never produced (no entailment stage).
 
-apply: which claims survive
-  ``kept`` = the answer's claims whose result is ``keep``, **unchanged and in composer order**.
-  Results are matched to claims by position, never by id (the composer may repeat one).
-
-apply: sufficiency (D5). Refuse when what survives does not answer the question.
-  A *numeric slot* comes from ``ctx.results``; a slot is met when a kept claim's
-  ``(expr, set(fact_ids))`` equals that result's. A kept claim over a restated note's latest
-  value does not meet a slot.
-  - ``ctx.not_found`` not empty, or ``ctx.unsupported`` set: a requested figure is unmet.
-  - value, ratio, trend, rank: every result is a slot.
-  - growth: the growth result only; no separate claim for the base year is needed.
-  - compare: the ``difference`` result, **or** every ``value`` result.
-  - **I:** a numeric or hybrid plan with no results and no text-only fallback is unmet.
-  - The answer's primary claim (``answer.primary_claim()``) was dropped: refuse. Scoring must
-    not fall back to another claim. **J:** ``missing`` then names its metric and period.
-  - Text is wanted when the intent is ``narrative`` or ``hybrid``, or ``ctx.text_only``: at
-    least **one** kept text claim. (``Claim`` has no topic field, so M06's "one per narrative
-    topic" cannot be checked: a recorded departure.)
-  A rank over the whole universe has ``plan.companies == []``: its slots still come from
-  ``ctx.results``, so an empty company list never makes sufficiency pass by itself.
-
-apply: refusals (ADR-041 shape; **H0** replaces D6)
-  - A refusal the **composer** set stays a refusal even when every claim passes.
-  - **None of the composer's words are used.** ``reason`` is one of two templates, ``missing``
-    is built from the plan's and compiler's typed slots (metric, company, period) and fixed
-    phrases, and ``found`` is exactly the ``text`` of each kept claim. So no text that only a
-    dropped claim has can appear (H). No free text from ``ctx`` is copied.
-
-apply: status
-  ``refused`` when there is a refusal; else ``verified`` when nothing was dropped; else
-  ``partially_verified``. Without a refusal at least one claim is kept: an answer whose every
-  claim was dropped, or that had none, is refused.
+apply
+  ``kept`` = the answer's claims whose result is ``keep``, **unchanged and in composer order**
+  (results are matched to claims by position, never by id). Each dropped claim adds to
+  ``caveats``: one sentence per first failed check naming the check and how many claims it
+  removed, never a word of a dropped claim's text (H).
+  - A refusal the **composer** set stays a refusal even when every claim passes. None of the
+    composer's words are used (H0): ``reason`` is one of two templates, ``missing`` is built from
+    the compiler's typed slots (a metric, company and period that were not found) and
+    ``found`` is exactly the ``text`` of each kept claim.
+  - With no composer refusal, a claim dropped is a caveat and the answer stands. Only when
+    **nothing** survives is there a refusal (the same templates): an answer with no claim has
+    nothing to show, and the verifier does not decide whether what survives is enough.
+  - status: ``refused`` when there is a refusal; else ``verified`` when nothing was dropped; else
+    ``partially_verified``.
 """
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Sequence
 
-from app.engine.answer import Answer, Claim, ExprProvenance, Refusal
-from app.engine.plan.schema import NotFound, NumericResult
+from app.engine.answer import Answer, Claim, Refusal
+from app.engine.plan.schema import NotFound
 from app.engine.verify.models import (
     CheckOutcome,
     PolicyDecision,
@@ -63,9 +52,30 @@ PARTIAL_REASON = (
 )
 NOTHING_REASON = "No statement answering this question could be verified in the filings searched."
 
-_NEEDS_TEXT = "a supported passage from the filings that answers the question"
 _NEEDS_FIGURE = "a computed figure for the numeric part of the question"
 _NEEDS_ANSWER = "a complete, verified answer to the question"
+
+# What each check asserts, written for a reader: (one claim, several claims). A caveat names the
+# check, never the claim.
+CHECK_CAVEATS = {
+    "provenance_exec": (
+        "its figure could not be recomputed from the facts it cites",
+        "their figures could not be recomputed from the facts they cite",
+    ),
+    "quote_substring": (
+        "its quote was not found in the passage it cites",
+        "their quotes were not found in the passages they cite",
+    ),
+    "metadata_match": (
+        "its company, period, unit or wording did not match what it cites",
+        "their company, period, unit or wording did not match what they cite",
+    ),
+    "number_in_text": (
+        "the number it states was not the figure it cites",
+        "the numbers they state were not the figures they cite",
+    ),
+}
+UNKNOWN_CAVEAT = ("it failed a verification check", "they failed a verification check")
 
 
 def decide(claim: Claim, outcome: CheckOutcome, cfg: VerifyConfig) -> VerifierResult:
@@ -80,7 +90,25 @@ def decide(claim: Claim, outcome: CheckOutcome, cfg: VerifyConfig) -> VerifierRe
     )
 
 
-# --- naming a slot, from typed fields only --------------------------------------------------------
+def drop_caveats(results: Sequence[VerifierResult]) -> list[str]:
+    """One caveat per first failed check, with how many claims it removed. No claim text."""
+    first = Counter(
+        (r.checks.failed() or [""])[0] for r in results if r.action == "drop"
+    )  # a drop with no failed check cannot happen after ``decide``
+    out = []
+    for check, n in first.items():
+        one, many = CHECK_CAVEATS.get(check, UNKNOWN_CAVEAT)
+        what = "One statement was" if n == 1 else f"{n} statements were"
+        out.append(f"{what} removed from this answer ({one if n == 1 else many}).")
+    return out
+
+
+def _missing(ctx: VerifyContext) -> list[str]:
+    """What a refusal says is missing, from typed fields only (no free text from ``ctx``)."""
+    entries = [_describe_not_found(ctx, n) for n in ctx.not_found]
+    if ctx.unsupported:
+        entries.append(_NEEDS_FIGURE)
+    return list(dict.fromkeys(entries)) or [_NEEDS_ANSWER]
 
 
 def _metric(ctx: VerifyContext, name: str) -> str:
@@ -97,97 +125,9 @@ def _period(fiscal_year: int, fiscal_period: str) -> str:
     return f"FY{fiscal_year}" if fiscal_period == "FY" else f"{fiscal_period} FY{fiscal_year}"
 
 
-def _describe(ctx: VerifyContext, r: NumericResult) -> str:
-    what = _metric(ctx, r.metric)
-    who = _company(ctx, r.cik)
-    if r.operation == "growth":
-        what += " growth"
-    elif r.compare_cik is not None:
-        what += " difference"
-        who += f" minus {_company(ctx, r.compare_cik)}"
-    return f"{what}, {who}, {_period(r.fiscal_year, r.fiscal_period)}"
-
-
 def _describe_not_found(ctx: VerifyContext, n: NotFound) -> str:
     period = _period(n.fiscal_year, n.fiscal_period)
     return f"{_metric(ctx, n.metric)}, {_company(ctx, n.cik)}, {period}"
-
-
-# --- sufficiency ---------------------------------------------------------------------------------
-
-_Slot = tuple[str, frozenset[int]]
-
-
-def _slot(r: NumericResult) -> _Slot:
-    return r.expr, frozenset(r.fact_ids)
-
-
-def _unmet_results(ctx: VerifyContext, kept: Sequence[Claim]) -> list[str]:
-    """One entry per compiled figure the question asks for that no kept claim states."""
-    met = {
-        (c.provenance.expr, frozenset(c.provenance.fact_ids))
-        for c in kept
-        if isinstance(c.provenance, ExprProvenance)
-    }
-
-    def unmet(results: Sequence[NumericResult]) -> list[str]:
-        return [_describe(ctx, r) for r in results if _slot(r) not in met]
-
-    results = ctx.results
-    if ctx.plan.operation == "growth":
-        growth = [r for r in results if r.operation == "growth"]
-        if results and not growth and not ctx.not_found and not ctx.unsupported:
-            return ["the growth rate the question asks for"]
-        return unmet(growth)
-    if ctx.plan.operation == "compare":
-        differences = [r for r in results if r.operation == "difference"]
-        values = [r for r in results if r.operation == "value"]
-        if (differences and not unmet(differences)) or (values and not unmet(values)):
-            return []
-    return unmet(results)
-
-
-def _primary_entry(ctx: VerifyContext, primary: Claim) -> str:
-    """What the dropped main claim was about, without a word of its text (decision J)."""
-    provenance = primary.provenance
-    if isinstance(provenance, ExprProvenance):
-        cited = (provenance.expr, frozenset(provenance.fact_ids))
-        for r in ctx.results:
-            restated = {(f"f:{n.latest_fact_id}", frozenset([n.latest_fact_id])) for n in r.notes}
-            if cited == _slot(r) or cited in restated:
-                return _describe(ctx, r)
-    if primary.kind == "text":
-        return "a supported statement for the main point of the question"
-    metrics = ", ".join(_metric(ctx, m) for m in ctx.plan.metrics) or "the figure asked for"
-    periods = ", ".join(_period(p.fiscal_year, p.fiscal_period) for p in ctx.plan.periods)
-    return f"a verified figure for {metrics}" + (f", {periods}" if periods else "")
-
-
-def _unmet(
-    answer: Answer, results: Sequence[VerifierResult], ctx: VerifyContext, kept: Sequence[Claim]
-) -> list[str]:
-    """Everything the question needs that the surviving claims do not give."""
-    entries = _unmet_results(ctx, kept)
-    entries += [_describe_not_found(ctx, n) for n in ctx.not_found]
-    if ctx.unsupported:
-        entries.append(_NEEDS_FIGURE)
-    asks_numbers = ctx.plan.intent in ("numeric", "hybrid")
-    if asks_numbers and not (ctx.results or ctx.not_found or ctx.unsupported or ctx.text_only):
-        entries.append(_NEEDS_FIGURE)
-    wants_text = ctx.plan.intent in ("narrative", "hybrid") or ctx.text_only
-    if wants_text and not any(c.kind == "text" for c in kept):
-        entries.append(_NEEDS_TEXT)
-
-    primary = answer.primary_claim()
-    if primary is not None:
-        # By identity: two claims may be equal, or share an id.
-        position = next(i for i, c in enumerate(answer.claims) if c is primary)
-        if results[position].action == "drop":
-            covered = primary.kind == "text" and _NEEDS_TEXT in entries
-            entry = _primary_entry(ctx, primary)
-            if not covered and entry not in entries:
-                entries.append(entry)
-    return list(dict.fromkeys(entries))
 
 
 def apply(
@@ -198,15 +138,15 @@ def apply(
 ) -> PolicyDecision:
     """``results`` has one entry per ``answer.claims``, in the same order."""
     kept = [c for c, r in zip(answer.claims, results, strict=True) if r.action == "keep"]
-    missing = _unmet(answer, results, ctx, kept)
-    if not missing and answer.refusal is None and kept:
+    caveats = drop_caveats(results)
+    if kept and answer.refusal is None:
         status: VerificationStatus = (
             "verified" if len(kept) == len(answer.claims) else "partially_verified"
         )
-        return PolicyDecision(kept=kept, status=status)
+        return PolicyDecision(kept=kept, status=status, caveats=caveats)
     refusal = Refusal(
         reason=PARTIAL_REASON if kept else NOTHING_REASON,
         found=[c.text for c in kept],
-        missing=missing or [_NEEDS_ANSWER],
+        missing=_missing(ctx),
     )
-    return PolicyDecision(kept=kept, refusal=refusal, status="refused")
+    return PolicyDecision(kept=kept, refusal=refusal, status="refused", caveats=caveats)

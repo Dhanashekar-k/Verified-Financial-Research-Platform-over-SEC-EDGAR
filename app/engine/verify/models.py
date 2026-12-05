@@ -27,7 +27,7 @@ VerificationStatus = Literal["verified", "partially_verified", "refused"]
 
 # The order in which a dropped claim is attributed to "the check that failed first".
 DETERMINISTIC_CHECKS = ("provenance_exec", "quote_substring", "metadata_match", "number_in_text")
-POLICY_DROP = "policy"
+POLICY_DROP = "policy"  # kept for old reports; the policy no longer drops a claim itself
 
 
 class Checks(BaseModel):
@@ -146,6 +146,9 @@ class PolicyDecision(BaseModel):
     kept: list[Claim] = []
     refusal: Refusal | None = None
     status: VerificationStatus
+    # One sentence per failed check naming it, never a dropped claim's text (ADR-057): the
+    # pipeline adds them to ``Answer.caveats``.
+    caveats: list[str] = []
 
 
 class VerificationReport(BaseModel):

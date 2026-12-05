@@ -1,8 +1,9 @@
 """Verify one composed answer: check every claim, apply the policy, rebuild the text.
 
-No LLM anywhere (ADR-049). A numeric claim goes to ``numeric.py``, a text claim to ``quotes.py``;
-``policy.py`` decides what survives and whether that answers the question; ``render.py`` writes
-the answer from the survivors.
+No LLM anywhere (ADR-049). A numeric or calc claim goes to ``numeric.py`` (check 1: re-execute it
+and compare with the stated value), a text claim to ``quotes.py`` (check 2: the quote is in its
+chunk); ``policy.py`` keeps what passed and words one caveat per failed check; ``render.py`` writes
+the answer from the survivors. A failed check drops that claim and nothing else (ADR-057).
 
 A composer's own prose never reaches the user (H0): the policy is handed the answer without the
 composer's ``answer_markdown`` or refusal wording, so it cannot copy them into a refusal. It does
@@ -40,8 +41,10 @@ from app.engine.verify.render import render
 CORE_MODULES: tuple[ModuleType, ...] = (numbers, numeric, quotes, policy)
 # A claim is kept only when each check that applies to it says "pass" (05 4.4). "Nothing failed"
 # is not enough: a check that returned early would leave everything "n/a" and publish the claim.
+# A numeric claim and a calc claim take the same three; a text claim two (the number-in-quote rule
+# was removed in ADR-057).
 NUMERIC_CHECKS = ("provenance_exec", "metadata_match", "number_in_text")
-TEXT_CHECKS = ("quote_substring", "metadata_match", "number_in_text")
+TEXT_CHECKS = ("quote_substring", "metadata_match")
 
 CheckFn = Callable[[Claim, Evidence, VerifyContext, VerifyConfig], CheckOutcome]
 DecideFn = Callable[[Claim, CheckOutcome, VerifyConfig], VerifierResult]
@@ -122,6 +125,9 @@ def _enforce(answer: Answer, results: Sequence[VerifierResult], decision: Policy
         )
     if (refusal is not None) != (decision.status == "refused"):
         raise VerifierContractError(f"status {decision.status!r} does not match the refusal")
+    lost = [c.text for c, r in zip(answer.claims, results, strict=True) if r.action == "drop"]
+    if any(text and text in caveat for text in lost for caveat in decision.caveats):
+        raise VerifierContractError("a caveat repeats the text of a dropped claim (H)")
     dropped = len(answer.claims) - len(decision.kept)
     if refusal is None and (decision.status == "verified") != (dropped == 0):
         raise VerifierContractError(f"status {decision.status!r} with {dropped} claims dropped")
@@ -151,6 +157,9 @@ def verify_answer(
         dropped_by_check=dict(first_failed),
     )
     verified = Answer(
-        answer_markdown=render(decision, ctx), claims=decision.kept, refusal=decision.refusal
+        answer_markdown=render(decision, ctx),
+        claims=decision.kept,
+        refusal=decision.refusal,
+        caveats=[*answer.caveats, *decision.caveats],
     )
     return verified, report

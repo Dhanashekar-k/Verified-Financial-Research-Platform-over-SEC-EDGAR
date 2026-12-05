@@ -1,6 +1,12 @@
 """Deterministic check of a numeric claim (M06 3.2, ADR-049 D1-D3 and its spec decisions).
 **Shekar-owned.**
 
+Check 1 of the reshaped verifier (ADR-057): **re-execute the claim's expression and compare it with
+the value it states.** A ``calc`` claim (ADR-052) is re-run by ``compose.calc.evaluate_calc`` over
+the live facts and the shown passages (inputs, declared scales, ``**``) and compared with
+``value`` and ``display``; its ``metadata_match`` holds every input to the allowed companies and
+its ``number_in_text`` the text to the recomputed figure. An ``expr`` claim is checked as below.
+
 ``check_numeric`` is called for every claim of kind ``numeric`` or ``numeric_derived``. No LLM
 sees such a claim. It returns ``CheckOutcome(checks, reason)``: each of the three checks it
 decides is ``pass`` or ``fail`` (``n/a`` when an earlier failure makes it undecidable);
@@ -69,7 +75,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
 
-from app.engine.answer import Claim, ExprProvenance
+from app.engine.answer import CalcProvenance, Claim, ExprProvenance
+from app.engine.compose.calc import CalcError, evaluate_calc
 from app.engine.compose.composer import growth_base
 from app.engine.entities.resolve_company import name_variants, normalize_name, normalize_ticker
 from app.engine.plan.catalog import dependencies
@@ -533,6 +540,69 @@ def _text_check(
     return problems, direction
 
 
+# --- calc claims (ADR-057) -----------------------------------------------------------------------
+
+_CALC_UNITS = frozenset({"USD", "ratio", "shares", "USD/shares"})
+
+
+def _check_calc(
+    claim: Claim, provenance: CalcProvenance, evidence: Evidence, ctx: VerifyContext,
+    cfg: VerifyConfig,
+) -> CheckOutcome:  # fmt: skip
+    """Check 1 for a calc claim: re-run the calculator over the **live** facts and the passages the
+    composer was shown (each input, its declared scale, ``**``), then compare with the stated value
+    and display. No compiled result exists for a calc, so ``metadata_match`` holds the inputs to
+    the allowed companies; ``number_in_text`` holds the text to the recomputed figure."""
+
+    def failed(reason: str) -> CheckOutcome:
+        return CheckOutcome(checks=Checks(provenance_exec="fail"), reason=reason)
+
+    if claim.unit not in _CALC_UNITS:
+        return failed("a calc claim needs a unit of USD, ratio, shares or USD/shares")
+    fact_ids = [i.fact_id for i in provenance.inputs if i.fact_id is not None]
+    for fact_id in fact_ids:
+        fact = evidence.facts.get(fact_id)
+        if fact is None:
+            return failed("a cited fact is not on record")
+        if problem := _derivation_problem(fact, evidence.facts):
+            return failed(problem)
+    values = {i: evidence.facts[i].value for i in fact_ids}
+    passages = {cid: chunk.text for cid, chunk in evidence.chunks.items()}
+    try:
+        v = evaluate_calc(provenance, values, passages)
+    except CalcError as err:
+        return failed(f"the calculation cannot be re-run: {err}")
+    value_problem = _value_problem(claim, v, cfg)
+
+    metadata: list[str] = []
+    if ctx.allowed_ciks:
+        owners: list[int | None] = [evidence.facts[i].cik for i in fact_ids]
+        owners += [
+            c.cik
+            for i in provenance.inputs
+            if i.chunk_id and (c := evidence.chunks.get(i.chunk_id))
+        ]
+        if any(cik not in ctx.allowed_ciks for cik in owners):
+            metadata.append("a calculation input belongs to another company")
+
+    found = parse_numbers(claim.text)
+    target = _Target(v, _HINTS[claim.unit], ratio=claim.unit == "ratio")
+    stated = any(
+        _states(n, wording(claim.text, found, k), target)
+        for k, n in enumerate(found)
+        if n.kind == "value"
+    )
+    checks = Checks(
+        provenance_exec="fail" if value_problem else "pass",
+        metadata_match="fail" if metadata else "pass",
+        number_in_text="pass" if stated else "fail",
+    )
+    reasons = [*([value_problem] if value_problem else []), *metadata]
+    if not stated:
+        reasons.append("no number in the text states the figure")
+    return CheckOutcome(checks=checks, reason="; ".join(dict.fromkeys(reasons)))
+
+
 def check_numeric(
     claim: Claim, evidence: Evidence, ctx: VerifyContext, cfg: VerifyConfig
 ) -> CheckOutcome:
@@ -542,6 +612,8 @@ def check_numeric(
         return CheckOutcome(checks=Checks(provenance_exec="fail"), reason=reason)
 
     provenance = claim.provenance
+    if isinstance(provenance, CalcProvenance):
+        return _check_calc(claim, provenance, evidence, ctx, cfg)
     if not isinstance(provenance, ExprProvenance):
         return failed_provenance("a numeric claim must cite facts")
     match = _compiled(provenance, ctx.results)

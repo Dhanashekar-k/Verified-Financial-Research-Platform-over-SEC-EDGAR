@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Collection, Sequence
 from typing import Any
 
-from app.engine.answer import Answer, ChunkProvenance, ExprProvenance
+from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.engine.plan.schema import NumericResult
 from app.engine.verify.models import ChunkRow, Evidence, FactRow
 
@@ -33,6 +33,12 @@ def wanted_ids(answer: Answer, results: Sequence[NumericResult]) -> tuple[set[in
             facts.update(p.fact_ids)
         elif isinstance(p, ChunkProvenance):
             chunks.add(p.chunk_id)
+        elif isinstance(p, CalcProvenance):  # a calc's inputs: reported facts and quoted passages
+            for item in p.inputs:
+                if item.fact_id is not None:
+                    facts.add(item.fact_id)
+                if item.chunk_id is not None:
+                    chunks.add(item.chunk_id)
     return facts, chunks
 
 
