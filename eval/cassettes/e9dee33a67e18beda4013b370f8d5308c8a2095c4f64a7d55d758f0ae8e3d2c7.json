@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'move in fiscal 2022' as the change in noncurrent long-term debt from fiscal 2021 to fiscal 2022.",
+      "Read 'noncurrent long-term debt' as the catalog metric long_term_debt."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "GEMCORP COMMODITIES ALTERNATIVE PRODUCTS FUND"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [
+      "drivers of change in noncurrent long-term debt",
+      "management discussion of borrowings"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "e9dee33a67e18beda4013b370f8d5308c8a2095c4f64a7d55d758f0ae8e3d2c7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170745",
+    "input_tokens": 84,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 545
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'by what percentage' as a growth rate of interest expense between the two fiscal years."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "UTA ACQUISITION CORP"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "interest_expense"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "370e7ae80d4c5da08a158555acc178115707a1c8bd388d97af0326c511bef74c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000064595",
+    "input_tokens": 51,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 127
+  }
+}

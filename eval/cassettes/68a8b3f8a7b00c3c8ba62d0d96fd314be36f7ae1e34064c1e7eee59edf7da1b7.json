@@ -1,0 +1,46 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'balance sheet' as the main balance sheet line items from the catalog."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Fidelity"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets",
+      "total_liabilities",
+      "stockholders_equity",
+      "current_assets",
+      "current_liabilities",
+      "cash",
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2026
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "68a8b3f8a7b00c3c8ba62d0d96fd314be36f7ae1e34064c1e7eee59edf7da1b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000212745",
+    "input_tokens": 29,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 724
+  }
+}

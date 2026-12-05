@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'revenue' as total revenue (sales).",
+      "Stripe is privately held and may not have SEC filings; the lookup may find none."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Stripe"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3ebb834a173b515db414f111a2b082e409d74ba3e3d7a3185ed62ebad8217ce5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000145345",
+    "input_tokens": 21,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 456
+  }
+}

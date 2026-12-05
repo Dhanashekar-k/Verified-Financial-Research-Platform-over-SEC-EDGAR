@@ -1,0 +1,46 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rise' as year-over-year percentage growth in stockholders' equity.",
+      "Read 'annual report' as the fiscal 2023 10-K."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "CAPITAL SOUTHWEST CORP"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [
+      "drivers of change in stockholders' equity"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "2937cf47cca0805ab66176cd3596778a3f17ea22e9a5263c43957b13411c6a11",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000149145",
+    "input_tokens": 52,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 465
+  }
+}

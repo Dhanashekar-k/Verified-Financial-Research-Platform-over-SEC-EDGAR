@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the reasons given for the change' as the explanation of interest expense movement in the MD&A, so the 2020 figure is the value and the change is quoted from the filing."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "KUSHCO HOLDINGS, INC."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "interest_expense"
+    ],
+    "narrative_topics": [
+      "reasons for change in interest expense"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "30f76c92437bd36b42c8106282b93c5d89624395aaa8562d57082169bcfe0015",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000131795",
+    "input_tokens": 40,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 398
+  }
+}

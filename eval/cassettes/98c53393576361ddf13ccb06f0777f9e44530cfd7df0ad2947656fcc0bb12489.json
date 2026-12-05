@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the FY2022 inventory change as the change from fiscal 2021 to fiscal 2022.",
+      "Read 'inventory' as inventory, net."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "RAYTHEON CO/"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [
+      "reasons for change in inventory",
+      "management explanation of inventory change"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "98c53393576361ddf13ccb06f0777f9e44530cfd7df0ad2947656fcc0bb12489",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000162195",
+    "input_tokens": 43,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 519
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rise or fall in 2023' as the change in income tax expense from 2022 to 2023.",
+      "Read 'formerly IAWS Group PLC' as the same company, so the mention is ARYZTA AG."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "ARYZTA AG"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "income_tax"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "be74fd7cb4819c8d99edade50896ad7ac94357bb8eafe33aa9cbcd7c86683cbd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000142895",
+    "input_tokens": 47,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 441
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "TELUS INTERNATIONAL (CDA) INC."
+      },
+      {
+        "cik": null,
+        "mention": "Shawbrook Group plc/ADR"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "48bc78f9bc68e51ef00e9c7e25bc18d513428c14a090d2d2929b4165bdd86725",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000070645",
+    "input_tokens": 62,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 149
+  }
+}

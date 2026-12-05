@@ -41,9 +41,15 @@ CHARS_PER_TOKEN = 3.5
 def estimate(questions: Sequence[PoolQuestion], system: str) -> dict[str, Any]:
     """Tokens and USD (batch price) the job would use for ``questions``, by a chars-per-token
     guess. Printed before a paid run; the real cost is whatever the ledger says afterwards."""
-    in_tokens = sum(int((len(system) + len(q.question)) / CHARS_PER_TOKEN) for q in questions)
+    per_request = [int((len(system) + len(q.question)) / CHARS_PER_TOKEN) for q in questions]
+    in_tokens = sum(per_request)
     out_tokens = EST_OUTPUT_TOKENS * len(questions)
-    usd = cost_usd(PLANNER_MODEL, in_tokens, 0, 0, out_tokens, batch=True)
+    # priced one request at a time: the long-prompt tier of a model applies to a request, and a
+    # plan request is a few thousand tokens, not the job's total
+    usd = sum(
+        (cost_usd(PLANNER_MODEL, n, 0, 0, EST_OUTPUT_TOKENS, batch=True) for n in per_request),
+        Decimal(0),
+    )
     return {
         "n": len(questions),
         "input_tokens": in_tokens,

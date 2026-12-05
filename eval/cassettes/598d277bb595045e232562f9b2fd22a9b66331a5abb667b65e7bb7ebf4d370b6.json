@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Clearway Energy, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "cagr",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "598d277bb595045e232562f9b2fd22a9b66331a5abb667b65e7bb7ebf4d370b6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000065445",
+    "input_tokens": 48,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 131
+  }
+}

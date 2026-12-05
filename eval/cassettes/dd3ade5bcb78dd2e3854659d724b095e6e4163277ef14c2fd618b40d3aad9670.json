@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total stockholders' equity' as stockholders' equity.",
+      "Read 'went up or down in 2024' as the year-over-year change in fiscal 2024."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "BioLineRx Ltd."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "dd3ade5bcb78dd2e3854659d724b095e6e4163277ef14c2fd618b40d3aad9670",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000131595",
+    "input_tokens": 36,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 398
+  }
+}

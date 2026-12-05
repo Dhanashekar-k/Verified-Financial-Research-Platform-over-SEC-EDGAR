@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'change in accounts receivable' as the change in accounts receivable, net between fiscal 2020 and fiscal 2021.",
+      "Management's explanation is taken from the MD&A and financial statement notes."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Kimbell Royalty Partners, LP"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "receivables"
+    ],
+    "narrative_topics": [
+      "drivers of change in accounts receivable",
+      "management explanation of receivables change"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "4c789e8f7c911c4f47e5b1dc5668f310a8b062dd31bd78d856468eee5fcd50a5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000178895",
+    "input_tokens": 52,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 584
+  }
+}

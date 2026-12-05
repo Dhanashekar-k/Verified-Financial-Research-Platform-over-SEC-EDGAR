@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total stockholders' equity' as stockholders' equity.",
+      "Foreign currency exposure is taken from the market risk discussion, with MD&A as a fallback."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Canary XRP ETF"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [
+      "foreign currency exposure"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": [
+      "7A"
+    ]
+  },
+  "request_key": "4abebccebb586e50ab20d1275b86f0f055e7b6429af44df2be3a1b8bde36ade5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000135095",
+    "input_tokens": 46,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 410
+  }
+}

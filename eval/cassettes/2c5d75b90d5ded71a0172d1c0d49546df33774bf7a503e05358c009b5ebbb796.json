@@ -1,0 +1,46 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'balance sheet' as the main balance sheet line items: total assets, total liabilities, stockholders' equity, cash, current assets, current liabilities and long-term debt."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Databricks"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets",
+      "total_liabilities",
+      "stockholders_equity",
+      "cash",
+      "current_assets",
+      "current_liabilities",
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "2c5d75b90d5ded71a0172d1c0d49546df33774bf7a503e05358c009b5ebbb796",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000153195",
+    "input_tokens": 28,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 486
+  }
+}

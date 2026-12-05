@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'noncurrent long-term debt' as the long_term_debt metric."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "American Eagle Gold Corp."
+      },
+      {
+        "cik": null,
+        "mention": "MercadoLibre Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "1a82cf72cea0403aa4b6888a2fc311661cc8205f5be415d976b8b43ca5496140",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000064995",
+    "input_tokens": 54,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 128
+  }
+}

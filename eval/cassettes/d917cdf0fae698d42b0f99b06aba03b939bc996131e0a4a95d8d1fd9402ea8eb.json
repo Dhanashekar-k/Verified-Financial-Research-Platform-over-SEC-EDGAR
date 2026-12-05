@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Only marginally. Guidance for 2023 calls for adjusted EPS growth of 4.0% at the midpoint [5], versus 3.6% growth in 2022 [1], a difference of about 0.4 points. On an adjusted operational basis, the 2023 midpoint is 3.5% [5], slightly below 2022's 3.6% [1]. The change is too small to call a clear acceleration.",
+    "caveats": [
+      "The guidance midpoints are company estimates; the passages give ranges and midpoints, not a growth forecast beyond 2023."
+    ],
+    "claims": [
+      {
+        "display": "3.6%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1",
+          "quote": "adjusted EPS of $10.15 increasing by 3.6%",
+          "type": "chunk"
+        },
+        "text": "Johnson & Johnson's full-year 2022 adjusted EPS increased 3.6% versus 2021.",
+        "unit": "percent",
+        "value": "3.6"
+      },
+      {
+        "display": "4.0%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5",
+          "quote": "3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "Johnson & Johnson's January 2023 guidance for adjusted EPS (diluted) growth in 2023 has a midpoint of 4.0% versus the prior year.",
+        "unit": "percent",
+        "value": "4"
+      },
+      {
+        "display": "0.4 percentage points",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5",
+          "quote": "3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "The 2023 adjusted EPS guidance midpoint growth of 4.0% is about 0.4 percentage points above 2022 adjusted EPS growth of 3.6%.",
+        "unit": "percent",
+        "value": "0.4"
+      },
+      {
+        "display": "3.5%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5",
+          "quote": "2.5% \u2013 4.5% / 3.5%",
+          "type": "chunk"
+        },
+        "text": "Johnson & Johnson's January 2023 guidance for adjusted operational EPS growth in 2023 has a midpoint of 3.5%.",
+        "unit": "percent",
+        "value": "3.5"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5",
+          "quote": "3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "The expected change in adjusted EPS growth from 2022 to 2023 is marginal rather than a clear acceleration.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d917cdf0fae698d42b0f99b06aba03b939bc996131e0a4a95d8d1fd9402ea8eb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002172285",
+    "input_tokens": 31219,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2376
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "gold_chunk_ids": [
+      "0001193125-20-186469#1A#0013",
+      "0001193125-20-186469#1A#0014"
+    ],
+    "gold_points": [
+      "Depends on stable, liquid capital and credit markets; volatility could impair liquidity or raise borrowing costs",
+      "COVID-19 increased capital market volatility; preferred liquidity sources may be unavailable on acceptable terms",
+      "Derivative counterparties and banking partners could be impaired by financial market disruption",
+      "IBORs may cease after 2021, requiring amended agreements and possibly raising interest expense"
+    ],
+    "note": "Second chunk is needed for the final consequence of IBOR discontinuation (higher interest expense, reduced cash flow); first chunk covers the rest.",
+    "question": "In General Mills' fiscal 2020 10-K, how does the company describe the risks to its liquidity and borrowing costs from capital and credit market disruption, including the effects of COVID-19 and the possible discontinuation of IBORs?",
+    "usable": true,
+    "uses_second_chunk": true
+  },
+  "request_key": "10e15b5950e880cecf9a05947b97e2da78a16b64028a746309317ed975c8a9c2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 779,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00303795",
+    "input_tokens": 1284,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 343
+  }
+}

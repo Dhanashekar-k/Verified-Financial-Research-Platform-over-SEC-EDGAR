@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'up or down' as the change in stockholders' equity from 2019 to 2020."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Cerus"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3faa0c46c4c0e61c00e71e596725670210caac7f048a71e7bf7b8c1cda2ebe9a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000058095",
+    "input_tokens": 26,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 106
+  }
+}

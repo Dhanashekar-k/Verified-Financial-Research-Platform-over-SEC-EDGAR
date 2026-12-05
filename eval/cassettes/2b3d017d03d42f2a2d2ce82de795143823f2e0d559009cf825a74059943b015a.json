@@ -1,0 +1,95 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Using book value as a rough proxy, each common shareholder would get about $82.31 per share. Common stockholders' equity of $249,151 million [3] divided by 3,027,128,112 shares outstanding at March 31, 2021 [1] gives $82.31 per share [3]. This is only an approximation. Preferred stockholders have a claim ahead of common shareholders, with an aggregate liquidation value of $31.9 billion [17]. Total liabilities of $3,408,622 million [81] would have to be settled first, and actual liquidation proceeds from the assets would likely differ from book value, so the true per-share amount could be far lower.",
+    "caveats": [
+      "Book value is an accounting measure, not a liquidation value; actual asset sale proceeds would differ.",
+      "Creditor claims, including deposits and long-term debt, rank ahead of shareholders and are not netted here beyond the balance sheet totals.",
+      "The per-share figure uses shares outstanding at March 31, 2021 and ignores any dilution from employee awards."
+    ],
+    "claims": [
+      {
+        "display": "$82.31 per common share",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p3",
+          "quote": "Book value per share",
+          "type": "chunk"
+        },
+        "text": "Book value per common share at March 31, 2021 was $82.31, so a book-value liquidation would give each common shareholder about $82.31.",
+        "unit": "USD/shares",
+        "value": "82.31"
+      },
+      {
+        "display": "$249,151 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p3",
+          "quote": "Common stockholders\u2019 equity",
+          "type": "chunk"
+        },
+        "text": "Common stockholders' equity was $249,151 million at March 31, 2021.",
+        "unit": "USD millions",
+        "value": "249151"
+      },
+      {
+        "display": "3,027,128,112 shares",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p1",
+          "quote": "Number of shares of common stock outstanding as of March 31, 2021: 3,027,128,112",
+          "type": "chunk"
+        },
+        "text": "JPMorgan Chase had 3,027,128,112 shares of common stock outstanding as of March 31, 2021.",
+        "unit": "shares",
+        "value": "3027128112"
+      },
+      {
+        "display": "$31.9 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p147",
+          "quote": "The aggregate liquidation value was $31.9 billion at March 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "The aggregate liquidation value of the preferred stock was $31.9 billion at March 31, 2021, and preferred holders would be paid before common shareholders.",
+        "unit": "USD billions",
+        "value": "31.9"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p81",
+          "quote": "Total liabilities(b)",
+          "type": "chunk"
+        },
+        "text": "Total liabilities of about $3.4 trillion would have to be paid before any residual goes to shareholders, so the per-share amount in a real liquidation would likely be well below book value.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2b3d017d03d42f2a2d2ce82de795143823f2e0d559009cf825a74059943b015a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3467,
+    "cost_usd": "0.0690869375",
+    "input_tokens": 259254,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2552
+  }
+}

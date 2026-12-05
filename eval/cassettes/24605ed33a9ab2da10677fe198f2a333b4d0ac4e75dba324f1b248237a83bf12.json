@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the prior year' as fiscal 2024.",
+      "Read 'noncurrent long-term debt' as the long_term_debt metric."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Avenue Therapeutics"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [
+      "reasons for change in noncurrent long-term debt"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "24605ed33a9ab2da10677fe198f2a333b4d0ac4e75dba324f1b248237a83bf12",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000130445",
+    "input_tokens": 53,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 390
+  }
+}

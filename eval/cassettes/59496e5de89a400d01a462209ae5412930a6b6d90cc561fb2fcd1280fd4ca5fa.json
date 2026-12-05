@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'balance sheet' as total assets, total liabilities, stockholders' equity, cash, current assets and current liabilities."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Fidelity"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets",
+      "total_liabilities",
+      "stockholders_equity",
+      "cash",
+      "current_assets",
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "59496e5de89a400d01a462209ae5412930a6b6d90cc561fb2fcd1280fd4ca5fa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000168495",
+    "input_tokens": 29,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 547
+  }
+}

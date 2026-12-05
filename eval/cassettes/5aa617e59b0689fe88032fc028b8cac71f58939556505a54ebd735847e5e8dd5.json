@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total stockholders' equity' as stockholders' equity.",
+      "Read 'the prior year' as fiscal 2024."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "SILVERCORP METALS INC"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [
+      "drivers of change in stockholders' equity"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "5aa617e59b0689fe88032fc028b8cac71f58939556505a54ebd735847e5e8dd5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000158145",
+    "input_tokens": 52,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 501
+  }
+}

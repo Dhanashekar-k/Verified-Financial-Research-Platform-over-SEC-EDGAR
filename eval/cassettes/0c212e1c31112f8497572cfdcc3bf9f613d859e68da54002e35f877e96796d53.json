@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current liabilities' as current liabilities.",
+      "Read the change in one fiscal year as year-over-year growth against the prior year."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "HAWTHORN BANCSHARES, INC."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [
+      "reasons for change in current liabilities"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "0c212e1c31112f8497572cfdcc3bf9f613d859e68da54002e35f877e96796d53",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000201495",
+    "input_tokens": 54,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 674
+  }
+}

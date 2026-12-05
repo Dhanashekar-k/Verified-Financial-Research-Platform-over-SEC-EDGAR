@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read '2025' as fiscal year 2025 (FY).",
+      "Read the outlook request as the company's stated outlook in its fiscal 2025 annual filing."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "North West Co Inc./ADR"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [
+      "outlook for next year"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "df1f27ad9dd808eb70898261b9b7fd59a86327f521f062f9df71e6cef82194a1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000132295",
+    "input_tokens": 45,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 399
+  }
+}

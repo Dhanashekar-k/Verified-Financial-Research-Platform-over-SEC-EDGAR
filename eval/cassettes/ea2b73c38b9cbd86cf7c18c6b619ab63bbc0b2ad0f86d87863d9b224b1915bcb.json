@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Stewards, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Interactive Strength, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "ea2b73c38b9cbd86cf7c18c6b619ab63bbc0b2ad0f86d87863d9b224b1915bcb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000066295",
+    "input_tokens": 50,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 134
+  }
+}

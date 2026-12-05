@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'dividends paid on common stock' as dividends paid.",
+      "Read 'next year' as the outlook the company states in its FY2024 filing."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PARSEC CAPITAL ACQUISITIONS CORP."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "dividends_paid"
+    ],
+    "narrative_topics": [
+      "company outlook for next year"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "e235c20c4e362a69ae864b8650e94697b73c5ba96c03b743e069a3fe7dd22fb2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000133895",
+    "input_tokens": 62,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 402
+  }
+}

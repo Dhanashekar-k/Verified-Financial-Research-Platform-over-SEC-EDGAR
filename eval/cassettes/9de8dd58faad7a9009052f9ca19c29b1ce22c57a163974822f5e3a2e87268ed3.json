@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "INNSUITES HOSPITALITY TRUST"
+      },
+      {
+        "cik": null,
+        "mention": "Hawkeye Digital, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "9de8dd58faad7a9009052f9ca19c29b1ce22c57a163974822f5e3a2e87268ed3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000069745",
+    "input_tokens": 59,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 146
+  }
+}

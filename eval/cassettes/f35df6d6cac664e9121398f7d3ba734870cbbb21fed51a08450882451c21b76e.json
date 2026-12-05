@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'change' as percentage growth in total liabilities between the two fiscal years."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "People's Insurance Co (Group) of China Limited/ADR"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "f35df6d6cac664e9121398f7d3ba734870cbbb21fed51a08450882451c21b76e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000066545",
+    "input_tokens": 60,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 133
+  }
+}

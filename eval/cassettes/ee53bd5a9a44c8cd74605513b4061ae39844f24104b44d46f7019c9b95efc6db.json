@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rise in 2020' as growth in net income from fiscal 2019 to fiscal 2020."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "GEMCORP COMMODITIES ALTERNATIVE PRODUCTS FUND"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [
+      "drivers of net income change"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2019
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "ee53bd5a9a44c8cd74605513b4061ae39844f24104b44d46f7019c9b95efc6db",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000124595",
+    "input_tokens": 61,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 365
+  }
+}

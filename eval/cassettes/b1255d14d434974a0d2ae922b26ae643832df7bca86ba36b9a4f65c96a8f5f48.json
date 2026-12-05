@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rise in 2020' as the percentage growth in dividends paid from 2019 to 2020.",
+      "Read 'dividends paid on common stock' as the dividends paid metric."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "M3-Brigade Acquisition VI Corp."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "dividends_paid"
+    ],
+    "narrative_topics": [
+      "reasons for change in dividends paid on common stock"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2019
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "b1255d14d434974a0d2ae922b26ae643832df7bca86ba36b9a4f65c96a8f5f48",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000149045",
+    "input_tokens": 55,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 464
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'came out on top' as ranking the companies from highest to lowest operating income for fiscal 2020."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "APEX 11 Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Blue Star Foods Corp."
+      },
+      {
+        "cik": null,
+        "mention": "Lightstone Value Plus REIT I, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "ca15ec73730649097b4d1d7af074594ae1b564b75e50a32dca33ecf1ecfa89d8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000099545",
+    "input_tokens": 100,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 257
+  }
+}

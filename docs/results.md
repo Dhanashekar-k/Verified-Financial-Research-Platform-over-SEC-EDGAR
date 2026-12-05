@@ -39,18 +39,18 @@ uncalibrated and labelled as such.
 | `2026-11-25T05-48-47Z_baseline-0.2.0_sonnet` | test | financebench | 105 | 105 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.1% | [10.5, 24.8] | - |
 | `2026-11-25T05-48-47Z_baseline-0.2.0_sonnet` | test | financebench | 105 | 105 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 21.0% | [13.3, 28.6] | - |
 | `2026-11-25T05-48-47Z_baseline-0.2.0_sonnet` | test | financebench | 105 | 105 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 21.0% | [13.3, 28.6] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 98.6% | [95.8, 100.0] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 26.7% | [13.3, 40.0] | kappa NOT MEASURED |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 26.7% | [13.3, 40.0] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.8% | [6.7, 28.9] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 22.2% | [11.1, 35.6] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 26.7% | [13.3, 40.0] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | gold-point coverage | 73.3% | [56.7, 86.7] | uncalibrated |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | contradiction rate | 0.0% | [0.0, 0.0] | uncalibrated |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 53.3% | [26.7, 80.0] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 60.0% | [33.3, 86.7] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 93.3% | [80.0, 100.0] | - |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | unanswerable | 15 | 15 | 0 sys / 0 judge | refusal rate | 93.3% | [80.0, 100.0] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 98.6% | [95.8, 100.0] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 44.4% | [31.1, 60.0] | kappa NOT MEASURED |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 26.7% | [13.3, 40.0] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.8% | [6.7, 28.9] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 22.2% | [11.1, 35.6] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 26.7% | [13.3, 40.0] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | gold-point coverage | 73.3% | [56.7, 86.7] | uncalibrated |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | contradiction rate | 0.0% | [0.0, 0.0] | uncalibrated |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 53.3% | [26.7, 80.0] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 60.0% | [33.3, 86.7] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 93.3% | [80.0, 100.0] | - |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | unanswerable | 15 | 15 | 0 sys / 0 judge | refusal rate | 93.3% | [80.0, 100.0] | - |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 100.0% | [100.0, 100.0] | - |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 11.1% | [2.2, 20.0] | kappa 0.65 (answered rows only) |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 86.7% | [75.6, 95.6] | - |
@@ -75,37 +75,37 @@ uncalibrated and labelled as such.
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | test | narrative | 35 | 35 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 65.7% | [48.6, 80.0] | - |
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | test | narrative | 35 | 35 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 65.7% | [48.6, 80.0] | - |
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | test | unanswerable | 35 | 35 | 0 sys / 0 judge | refusal rate | 100.0% | [100.0, 100.0] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 2.8% | [0.0, 6.9] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 3 sys / 0 judge | accuracy | 24.4% | [13.3, 37.8] | kappa NOT MEASURED |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 3 sys / 0 judge | refusal rate | 57.8% | [42.2, 71.1] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | financebench | 45 | 42 | 3 sys / 0 judge | recall@5 (eval/metrics.py) | 11.9% | [2.4, 21.4] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | financebench | 45 | 42 | 3 sys / 0 judge | recall@10 (eval/metrics.py) | 16.7% | [7.1, 28.6] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | financebench | 45 | 42 | 3 sys / 0 judge | recall@20 (eval/metrics.py) | 16.7% | [7.1, 28.6] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | narrative | 15 | 15 | 3 sys / 0 judge | gold-point coverage | 31.7% | [11.7, 53.3] | uncalibrated |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | narrative | 15 | 12 | 3 sys / 0 judge | contradiction rate | 0.0% | [0.0, 0.0] | uncalibrated |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | narrative | 15 | 12 | 3 sys / 0 judge | recall@5 (eval/metrics.py) | 25.0% | [0.0, 50.0] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | narrative | 15 | 12 | 3 sys / 0 judge | recall@10 (eval/metrics.py) | 41.7% | [16.7, 66.7] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | narrative | 15 | 12 | 3 sys / 0 judge | recall@20 (eval/metrics.py) | 50.0% | [25.0, 75.0] | - |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | dev | unanswerable | 15 | 15 | 0 sys / 0 judge | refusal rate | 100.0% | [100.0, 100.0] | - |
-| `2026-12-05T18-43-46Z_longctx-0.1.0_haiku` | dev | financebench | 45 | 45 | 11 sys / 0 judge | accuracy | 64.4% | [51.1, 77.8] | kappa NOT MEASURED |
-| `2026-12-05T18-43-46Z_longctx-0.1.0_haiku` | dev | financebench | 45 | 45 | 11 sys / 0 judge | refusal rate | 4.4% | [0.0, 11.1] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 93.1% | [86.1, 98.6] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 33.3% | [20.0, 46.7] | kappa NOT MEASURED |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 35.6% | [22.2, 51.1] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.8% | [6.7, 28.9] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 22.2% | [11.1, 35.6] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 26.7% | [13.3, 40.0] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | gold-point coverage | 78.3% | [63.3, 91.7] | uncalibrated |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | contradiction rate | 6.7% | [0.0, 20.0] | uncalibrated |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 53.3% | [26.7, 80.0] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 60.0% | [33.3, 86.7] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 93.3% | [80.0, 100.0] | - |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | dev | unanswerable | 15 | 15 | 0 sys / 0 judge | refusal rate | 93.3% | [80.0, 100.0] | - |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 22.2% | [11.1, 35.6] | kappa NOT MEASURED |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 22.2% | [11.1, 35.6] | - |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.8% | [6.7, 28.9] | - |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 22.2% | [11.1, 35.6] | - |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 26.7% | [13.3, 40.0] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 2.8% | [0.0, 6.9] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 28.9% | [15.6, 42.2] | kappa NOT MEASURED |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 57.8% | [42.2, 71.1] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 15.6% | [4.4, 26.7] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 20.0% | [8.9, 33.3] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 20.0% | [8.9, 33.3] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | gold-point coverage | 43.3% | [23.3, 63.3] | uncalibrated |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | contradiction rate | 0.0% | [0.0, 0.0] | uncalibrated |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 26.7% | [6.7, 46.7] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 40.0% | [13.3, 66.7] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 53.3% | [26.7, 80.0] | - |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | dev | unanswerable | 15 | 15 | 0 sys / 0 judge | refusal rate | 100.0% | [100.0, 100.0] | - |
+| `2026-12-05T21-22-12Z_longctx-0.1.0_haiku` | dev | financebench | 45 | 45 | 7 sys / 0 judge | accuracy | 66.7% | [53.3, 80.0] | kappa NOT MEASURED |
+| `2026-12-05T21-22-12Z_longctx-0.1.0_haiku` | dev | financebench | 45 | 45 | 7 sys / 0 judge | refusal rate | 4.4% | [0.0, 11.1] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | numeric | 72 | 72 | 0 sys / 0 judge | accuracy | 98.6% | [95.8, 100.0] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 33.3% | [20.0, 46.7] | kappa NOT MEASURED |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 35.6% | [22.2, 51.1] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.8% | [6.7, 28.9] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 22.2% | [11.1, 35.6] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 26.7% | [13.3, 40.0] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | gold-point coverage | 78.3% | [63.3, 91.7] | uncalibrated |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | contradiction rate | 6.7% | [0.0, 20.0] | uncalibrated |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 53.3% | [26.7, 80.0] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 60.0% | [33.3, 86.7] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | narrative | 15 | 15 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 93.3% | [80.0, 100.0] | - |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | dev | unanswerable | 15 | 15 | 0 sys / 0 judge | refusal rate | 93.3% | [80.0, 100.0] | - |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | accuracy | 40.0% | [26.7, 53.3] | kappa NOT MEASURED |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | refusal rate | 22.2% | [11.1, 35.6] | - |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@5 (eval/metrics.py) | 17.8% | [6.7, 28.9] | - |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@10 (eval/metrics.py) | 22.2% | [11.1, 35.6] | - |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | dev | financebench | 45 | 45 | 0 sys / 0 judge | recall@20 (eval/metrics.py) | 26.7% | [13.3, 40.0] | - |
 
 ### Judge calibration (FinanceBench correctness judge vs human labels)
 
@@ -125,13 +125,13 @@ uncalibrated and labelled as such.
 | `2026-11-25T05-46-32Z_baseline-0.2.0_sonnet` | batch | claude-sonnet-5-5 | 100 | 0.0009 | 0.00001 | NOT MEASURED | NOT MEASURED | 800 |
 | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | replay | claude-sonnet-5-5 | 117 | 0.0000 | 0.00000 | NOT MEASURED | NOT MEASURED | 800 |
 | `2026-11-25T05-48-47Z_baseline-0.2.0_sonnet` | replay | claude-sonnet-5-5 | 273 | 0.0000 | 0.00000 | NOT MEASURED | NOT MEASURED | 800 |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | batch | claude-haiku-5-5 | 147 | 0.1723 | 0.00117 | NOT MEASURED | NOT MEASURED | 800 |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | batch | claude-haiku-5-5 | 147 | 0.0110 | 0.00008 | NOT MEASURED | NOT MEASURED | 800 |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | batch | claude-sonnet-5-5 | 147 | 0.6951 | 0.00473 | NOT MEASURED | NOT MEASURED | 800 |
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | batch | claude-haiku-5-5 | 343 | 0.1988 | 0.00058 | NOT MEASURED | NOT MEASURED | 800 |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | batch | claude-haiku-5-5 | 147 | 0.1443 | 0.00098 | NOT MEASURED | NOT MEASURED | 800 |
-| `2026-12-05T18-43-46Z_longctx-0.1.0_haiku` | batch | claude-haiku-5-5 | 45 | 1.4858 | 0.03302 | NOT MEASURED | NOT MEASURED | 800 |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | batch | claude-haiku-5-5 | 147 | 0.0392 | 0.00027 | NOT MEASURED | NOT MEASURED | 800 |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | batch | claude-haiku-5-5 | 45 | 0.0428 | 0.00095 | NOT MEASURED | NOT MEASURED | 800 |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | batch | claude-haiku-5-5 | 147 | 0.0161 | 0.00011 | NOT MEASURED | NOT MEASURED | 800 |
+| `2026-12-05T21-22-12Z_longctx-0.1.0_haiku` | batch | claude-haiku-5-5 | 45 | 0.1749 | 0.00389 | NOT MEASURED | NOT MEASURED | 800 |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | batch | claude-haiku-5-5 | 147 | 0.0059 | 0.00004 | NOT MEASURED | NOT MEASURED | 800 |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | batch | claude-haiku-5-5 | 45 | 0.0030 | 0.00007 | NOT MEASURED | NOT MEASURED | 800 |
 
 ### False refusal on answerable sets
 
@@ -141,13 +141,13 @@ uncalibrated and labelled as such.
 | `2026-11-25T05-46-32Z_baseline-0.2.0_sonnet` | 52.0% |
 | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | 83.8% |
 | `2026-11-25T05-48-47Z_baseline-0.2.0_sonnet` | 83.5% |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | 9.1% |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | 9.1% |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | 32.6% |
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | 33.4% |
-| `2026-12-05T18-28-09Z_b0-0.2.0_haiku` | 73.5% |
-| `2026-12-05T18-43-46Z_longctx-0.1.0_haiku` | 4.4% |
-| `2026-12-05T18-55-48Z_engine-0.7.0_haiku_verifier` | 15.2% |
-| `2026-12-05T19-00-57Z_engine_nowide-0.7.0_haiku` | 22.2% |
+| `2026-12-05T21-24-31Z_b0-0.2.0_haiku` | 73.5% |
+| `2026-12-05T21-22-12Z_longctx-0.1.0_haiku` | 4.4% |
+| `2026-12-05T21-38-41Z_engine-0.7.0_haiku_verifier` | 12.1% |
+| `2026-12-05T21-36-54Z_engine_nowide-0.7.0_haiku` | 22.2% |
 
 Source: `eval/results/<run_id>.json`. Claims / unsupported-claim rate: NOT MEASURED until the support judge has chunk text to read (M6).
 
@@ -155,8 +155,8 @@ Source: `eval/results/<run_id>.json`. Claims / unsupported-claim rate: NOT MEASU
 
 | engine run | baseline run | split | set | paired n | engine | baseline | difference | 95% CI | p | reading |
 |---|---|---|---|---:|---:|---:|---:|---|---:|---|
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | dev | numeric | 72 | 98.6% | 2.8% | +95.8 pp | [90.3, 100.0] | 0.0002 | engine higher |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | dev | financebench | 45 | 26.7% | 24.4% | +2.2 pp | [-11.1, 15.6] | 0.8845 | no difference shown |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | dev | numeric | 72 | 98.6% | 2.8% | +95.8 pp | [90.3, 100.0] | 0.0002 | engine higher |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | dev | financebench | 45 | 44.4% | 24.4% | +20.0 pp | [6.7, 33.3] | 0.0028 | engine higher |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | dev | numeric | 72 | 100.0% | 2.8% | +97.2 pp | [93.1, 100.0] | 0.0002 | engine higher |
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | `2026-11-25T05-47-32Z_baseline-0.2.0_sonnet` | dev | financebench | 45 | 11.1% | 24.4% | -13.3 pp | [-28.9, 0.0] | 0.0954 | no difference shown |
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | `2026-11-25T05-48-47Z_baseline-0.2.0_sonnet` | test | numeric | 168 | 96.4% | 5.4% | +91.1 pp | [86.3, 95.2] | 0.0002 | engine higher |
@@ -169,7 +169,7 @@ The difference is engine minus baseline on the questions both runs scored; the C
 | run | split | composer | numeric accuracy | FinanceBench accuracy | narrative coverage | system $ / question (no judge) | p95 ms |
 |---|---|---|---:|---:|---:|---:|---:|
 | `2026-11-26T00-51-47Z_engine-0.6.1_sonnet` | dev | claude-sonnet-5-5 | 100.0% | 11.1% | 61.7% | 0.00457 | 15350 (dev live sample, n=32) |
-| `2026-12-05T18-47-46Z_engine-0.7.0_haiku` | dev | claude-haiku-5-5 | 98.6% | 26.7% | 73.3% | 0.00089 | NOT MEASURED |
+| `2026-12-05T21-24-42Z_engine-0.7.0_haiku` | dev | claude-haiku-5-5 | 98.6% | 44.4% | 73.3% | 0.00000 | NOT MEASURED |
 | `2026-11-26T01-30-25Z_engine-0.6.1_haiku` | test | claude-haiku-5-5 | 96.4% | 17.1% | 40.7% | 0.00042 | 14100 (dev live sample, n=32) |
 
 Latency sample `2026-11-26T00-56-19Z_engine-0.6.1_sonnet` (engine, claude-sonnet-5-5, dev split, sets numeric, financebench, narrative, unanswerable, n=32 answered, refusals included): p50 5905 ms, p95 15350 ms. Live calls from a laptop that runs the whole engine (embedding and reranking included) against the box's database, so it includes the laptop-to-box network delay and is not a server-side number.

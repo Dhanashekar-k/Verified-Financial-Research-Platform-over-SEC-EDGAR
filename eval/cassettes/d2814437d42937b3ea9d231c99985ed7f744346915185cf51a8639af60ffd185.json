@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'balance sheet' as the balance sheet line items in the metric catalog."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Databricks"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cash",
+      "current_assets",
+      "ppe_net",
+      "total_assets",
+      "current_liabilities",
+      "long_term_debt",
+      "total_liabilities",
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d2814437d42937b3ea9d231c99985ed7f744346915185cf51a8639af60ffd185",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000136195",
+    "input_tokens": 28,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 418
+  }
+}

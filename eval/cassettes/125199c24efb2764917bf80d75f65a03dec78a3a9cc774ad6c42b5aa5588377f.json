@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the last three fiscal years ending 2020' as fiscal 2018, 2019 and 2020."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PDC ENERGY, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "eps_diluted"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "trend",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2018
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2019
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "125199c24efb2764917bf80d75f65a03dec78a3a9cc774ad6c42b5aa5588377f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000110945",
+    "input_tokens": 48,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 313
+  }
+}

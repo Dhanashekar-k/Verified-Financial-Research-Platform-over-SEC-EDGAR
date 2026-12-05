@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rise in 2022' as growth in inventory from fiscal 2021 to fiscal 2022.",
+      "Read 'annual report' as the fiscal 2022 10-K."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "CNL HEALTHCARE PROPERTIES, INC."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [
+      "reasons for change in inventory"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "432d05bfabec778e4c5075aeb7c8e1e167c5a2050721e9e3831031a6df3b4883",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000163445",
+    "input_tokens": 53,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 522
+  }
+}

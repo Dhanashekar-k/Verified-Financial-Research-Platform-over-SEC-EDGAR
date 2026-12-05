@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'increase or decrease in inventory' as the year-over-year percentage change in inventory for fiscal 2023.",
+      "ECB Bancorp is a bank and may not report an inventory line; if none is filed, the answer will say so."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "ECB Bancorp, Inc. /MD/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "2dc8f15e365cd72a1a103690ee8a39d2d9a90f811911635f6b8adccafa0d3889",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000172245",
+    "input_tokens": 49,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 558
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Partly. J&J's full-year 2023 adjusted EPS growth guidance midpoint was raised during the year: 4.0% in January 2023 [12], 5.0% in April and 6.0% in July [5]. Q2 2023 adjusted EPS rose 8.1% [2]. The passages show expected growth rising within 2023, but they do not give FY2022 adjusted EPS growth, so I cannot confirm that growth is faster than the prior year.",
+    "caveats": [
+      "Acceleration relative to FY2022 cannot be confirmed from the passages, which give no FY2022 adjusted EPS growth rate. The guidance midpoint rose from 4.0% to 6.0% within 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p5#0001",
+          "quote": "Change vs. Prior Year / Mid-point | 5.5% \u2013 6.5% / 6.0% | 4.5% \u2013 5.5% / 5.0%",
+          "type": "chunk"
+        },
+        "text": "J&J's 2023 adjusted EPS growth guidance midpoint was raised during the year, so expected growth rose within FY2023. The passages do not give FY2022 adjusted EPS growth, so acceleration versus the prior year cannot be confirmed.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "6.0%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p5#0001",
+          "quote": "Change vs. Prior Year / Mid-point | 5.5% \u2013 6.5% / 6.0% | 4.5% \u2013 5.5% / 5.0%",
+          "type": "chunk"
+        },
+        "text": "The July 2023 guidance for full-year 2023 adjusted EPS growth midpoint is 6.0%.",
+        "unit": "percent",
+        "value": "6"
+      },
+      {
+        "display": "4.0%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5#0000",
+          "quote": "Change vs. Prior Year / Mid-point | 3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "The January 2023 guidance for full-year 2023 adjusted EPS growth midpoint is 4.0%.",
+        "unit": "percent",
+        "value": "4"
+      },
+      {
+        "display": "8.1%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "adjusted EPS of $2.80 increasing by 8.1%*",
+          "type": "chunk"
+        },
+        "text": "Second-quarter 2023 adjusted EPS increased 8.1% to $2.80.",
+        "unit": "percent",
+        "value": "8.1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "154473a227ccc1e32bb7c6f2432369633ae9608fe0cab239ab980a493f07f896",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001595785",
+    "input_tokens": 14824,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3349
+  }
+}

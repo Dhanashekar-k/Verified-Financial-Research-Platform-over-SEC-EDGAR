@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'change in fiscal year 2021' as the difference in total assets from fiscal 2020 to fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Celcuity Inc."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [
+      "reasons for change in total assets",
+      "management discussion of total assets"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "007f40c5c7f5ca61345de41adf026bd6539eedc6ef87d23040dd8868b73a3e20",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000142395",
+    "input_tokens": 42,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 440
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'increase in net income' as year-over-year growth from fiscal 2023 to fiscal 2024.",
+      "Read 'net income' as net income, the bottom line."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Korea Fund Inc."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [
+      "explanation of change in net income"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "090cb4284892e3f0cf18e61c5b39f7ba0c540228d0d7a3ea4df300b1af5488c3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000139795",
+    "input_tokens": 50,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 428
+  }
+}

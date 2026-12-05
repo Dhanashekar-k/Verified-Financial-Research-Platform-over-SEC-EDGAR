@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'diluted earnings per share' as diluted EPS, and the change as the year-over-year movement from fiscal 2022 to fiscal 2023 explained in the filing text."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "NOVELIS INC."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "eps_diluted"
+    ],
+    "narrative_topics": [
+      "reasons for change in diluted earnings per share"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "e6a2f187227ce1c791881b24719a2055fa5e9d8055bad24fff43f6a34005cc1b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000140845",
+    "input_tokens": 36,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 435
+  }
+}

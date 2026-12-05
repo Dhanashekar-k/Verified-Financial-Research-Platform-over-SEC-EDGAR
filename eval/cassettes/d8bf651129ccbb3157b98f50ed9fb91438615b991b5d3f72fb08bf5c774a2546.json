@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the change in fiscal 2025 as the year-over-year difference from fiscal 2024 to fiscal 2025.",
+      "Read 'total current liabilities' as current liabilities."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "LUNA INNOVATIONS INC"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [
+      "reasons for change in total current liabilities",
+      "management explanation of current liabilities"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "d8bf651129ccbb3157b98f50ed9fb91438615b991b5d3f72fb08bf5c774a2546",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000171495",
+    "input_tokens": 49,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 555
+  }
+}

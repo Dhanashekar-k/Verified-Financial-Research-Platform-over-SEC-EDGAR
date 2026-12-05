@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rank by inventory' as ranking the companies by inventory, net, highest first."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Horizon Space Acq II"
+      },
+      {
+        "cik": null,
+        "mention": "THC Therapeutics"
+      },
+      {
+        "cik": null,
+        "mention": "BankFinancial"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "aafd0c2ce3eed5c4d2049db4b4bb9bdbacaa2e4ae13af7493e0b741d54af08ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000107745",
+    "input_tokens": 39,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 302
+  }
+}

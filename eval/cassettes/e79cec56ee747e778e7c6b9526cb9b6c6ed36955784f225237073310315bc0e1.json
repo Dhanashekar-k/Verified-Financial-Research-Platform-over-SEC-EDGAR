@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'rise in 2024' as the percentage growth in net income from 2023 to 2024.",
+      "Read 'net income' as the net income reported for the fund."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "NUVEEN CALIFORNIA AMT-FREE QUALITY MUNICIPAL INCOME FUND"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [
+      "drivers of net income change"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "e79cec56ee747e778e7c6b9526cb9b6c6ed36955784f225237073310315bc0e1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166545",
+    "input_tokens": 70,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 531
+  }
+}

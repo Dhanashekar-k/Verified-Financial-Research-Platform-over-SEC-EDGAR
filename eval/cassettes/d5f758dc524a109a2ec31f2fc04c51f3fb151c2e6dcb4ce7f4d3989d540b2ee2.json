@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin fell about 0.9 percentage points in fiscal 2022, from roughly 68.2% to 67.2% (gross profit of $63,854 million on $94,943 million of sales, versus $63,920 million on $93,775 million in 2021) [47]. The company attributes the higher cost of products sold as a percent of sales to one-time COVID-19 vaccine manufacturing exit costs, currency impacts in the Pharmaceutical segment, and commodity inflation in the MedTech and Consumer Health segments. Supply chain benefits in Consumer Health partially offset these [34]. Gross margin is a useful metric here because the company reports cost of products sold as a percent of sales and explains its movement.",
+    "caveats": [
+      "The filing gives qualitative drivers of cost of products sold but does not quantify each driver's effect on gross margin.",
+      "Gross margin figures are derived from the consolidated statement of earnings, not reported directly by the company."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p34",
+          "quote": "Cost of products sold increased as a percent to sales driven by:",
+          "type": "chunk"
+        },
+        "text": "Cost of products sold rose as a percent of sales in fiscal 2022, driven by one-time COVID-19 vaccine manufacturing exit costs, Pharmaceutical currency impacts, and commodity inflation in MedTech and Consumer Health, partially offset by Consumer Health supply chain benefits.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "67.2%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Gross profit",
+          "type": "chunk"
+        },
+        "text": "Gross margin for fiscal 2022 was about 67.2% (gross profit $63,854 million divided by sales $94,943 million).",
+        "unit": "percent",
+        "value": "67.2"
+      },
+      {
+        "display": "68.2%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Gross profit",
+          "type": "chunk"
+        },
+        "text": "Gross margin for fiscal 2021 was about 68.2% (gross profit $63,920 million divided by sales $93,775 million), so the 2022 margin declined about 0.9 percentage points.",
+        "unit": "percent",
+        "value": "68.2"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d5f758dc524a109a2ec31f2fc04c51f3fb151c2e6dcb4ce7f4d3989d540b2ee2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.051795425",
+    "input_tokens": 197535,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1860
+  }
+}

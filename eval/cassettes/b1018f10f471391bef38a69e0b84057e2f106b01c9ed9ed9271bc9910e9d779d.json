@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'AR' as accounts receivable, net.",
+      "Only FY2023 was named, so the plan reports the FY2023 balance and the explanation for its movement."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "NightFood Holdings"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "receivables"
+    ],
+    "narrative_topics": [
+      "change in accounts receivable",
+      "management discussion of receivables"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "b1018f10f471391bef38a69e0b84057e2f106b01c9ed9ed9271bc9910e9d779d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000162245",
+    "input_tokens": 34,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 521
+  }
+}

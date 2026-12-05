@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'earnings per share' as diluted EPS."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "MIAMI BREEZE CAR CARE INC"
+      },
+      {
+        "cik": null,
+        "mention": "TORM plc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "eps_diluted"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "bfdfc3f9bd0c4e67be2611e1fd1ffa6ddb7afff402cf0a59415f01de0502c41c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000063395",
+    "input_tokens": 52,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 122
+  }
+}

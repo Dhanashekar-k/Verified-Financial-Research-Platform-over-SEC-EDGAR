@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the change in fiscal 2021 as the change from fiscal 2020 to fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Tantalus Systems Holding Inc."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [
+      "reasons for change in stockholders' equity",
+      "management discussion of equity changes"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "9360ed7fb0dec2342aafe4e004c237522dc786d24cd6d8986b31ec380fa8e981",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000132945",
+    "input_tokens": 53,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 400
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt).",
+      "Read 'changed in fiscal year 2024' as the change from fiscal 2023 to fiscal 2024."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Nova Minerals Corp"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [
+      "reasons for change in current portion of debt",
+      "management explanation of debt changes"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "9ca654f492416afab5dc5d449eacb48be528d93b9d128e1bf3c4bbe6284d3eb0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000134495",
+    "input_tokens": 49,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 407
+  }
+}

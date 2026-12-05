@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total stockholders' equity' as stockholders' equity.",
+      "Read the change as year over year, comparing fiscal 2025 with fiscal 2024."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Navan, Inc."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [
+      "drivers of change in stockholders' equity",
+      "management explanation of equity movement"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "5ff6289f93b8c064b73a5bcd89b6bbfc12e19e1315134ee42e0611c36bd7a796",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000181345",
+    "input_tokens": 46,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 595
+  }
+}

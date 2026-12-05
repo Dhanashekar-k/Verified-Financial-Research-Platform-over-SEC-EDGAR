@@ -1,0 +1,30 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "gold_chunk_ids": [
+      "0000749251-21-000010#7#0012",
+      "0000749251-21-000010#7#0013"
+    ],
+    "gold_points": [
+      "Lease liabilities are discounted using incremental borrowing rate at lease commencement, based on lease term",
+      "Lease term includes extension or termination options when reasonably certain to be exercised",
+      "Research subscription revenues are deferred and recognized ratably over the contract term",
+      "Conferences revenue is recognized upon completion of the conference; consulting fixed fee recognized as obligations are satisfied"
+    ],
+    "note": "Question spans lease policy (chunk 0012, continuing into 0013) and revenue recognition policy (chunk 0013), so both chunks are needed.",
+    "question": "In Gartner's fiscal 2020 10-K, how does the company describe its critical accounting policies for lease accounting and for recognizing revenue from its research, conferences, and consulting segments?",
+    "usable": true,
+    "uses_second_chunk": true
+  },
+  "request_key": "99fc2dddda26b2f23d563f4c6e2236e4929a4a51ed71b2f2c391976f855637ba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 779,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00298895",
+    "input_tokens": 1360,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 318
+  }
+}

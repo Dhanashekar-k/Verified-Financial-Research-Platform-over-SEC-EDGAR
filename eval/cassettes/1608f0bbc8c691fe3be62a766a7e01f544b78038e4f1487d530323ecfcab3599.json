@@ -1,0 +1,95 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon's FY2022 quick ratio is about 0.54x, computed as (cash and cash equivalents of $2,605M + net accounts receivable of $24,506M) / total current liabilities of $50,171M [4]. A ratio below 1.0 is thin on a narrow basis, but the quick ratio is only a partial test for Verizon. Management states that operating cash flow and external financing sources are sufficient to meet operating and investing needs over the next 12 months and beyond [5], and operating cash flow was $37,141M in 2022 [6]. On balance, the filing supports a reasonably adequate liquidity profile, though the quick ratio alone does not prove it.",
+    "caveats": [
+      "The quick ratio here is (cash and cash equivalents + net accounts receivable) / total current liabilities. Verizon's balance sheet shows no separate marketable securities line, and prepaid expenses and inventories are excluded as non-quick assets.",
+      "Current liabilities include $9,963M of debt maturing within one year, so a low quick ratio partly reflects scheduled debt repayments that the company funds through operations and financing.",
+      "Quick ratio is a narrow measure; the cash flow and liquidity statements in the filing are the more direct evidence of liquidity."
+    ],
+    "claims": [
+      {
+        "display": "0.54x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p56",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Verizon's FY2022 quick ratio is approximately 0.54x, computed as (cash and cash equivalents + net accounts receivable) / total current liabilities.",
+        "unit": "ratio",
+        "value": "0.54"
+      },
+      {
+        "display": "$50,171 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p56",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at December 31, 2022 were $50,171 million.",
+        "unit": "USD millions",
+        "value": "50171"
+      },
+      {
+        "display": "$2.6 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p37",
+          "quote": "Our cash and cash equivalents balance is $2.6 billion as of December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents at December 31, 2022 were $2.6 billion.",
+        "unit": "USD billions",
+        "value": "2.6"
+      },
+      {
+        "display": "$37,141 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p42",
+          "quote": "Net cash provided by operating activities",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities in 2022 was $37,141 million.",
+        "unit": "USD millions",
+        "value": "37141"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p37",
+          "quote": "are sufficient to meet ongoing operating and investing requirements over the next 12 months and beyond",
+          "type": "chunk"
+        },
+        "text": "Management states that its sources of funds, primarily operations and external financing as needed, are sufficient to meet ongoing operating and investing requirements over the next 12 months and beyond.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1608f0bbc8c691fe3be62a766a7e01f544b78038e4f1487d530323ecfcab3599",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.047605175",
+    "input_tokens": 175989,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2817
+  }
+}

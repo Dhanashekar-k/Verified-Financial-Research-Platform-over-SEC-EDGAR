@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the change' as the reasons for the year-over-year change in interest expense, taken from the filing text."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "NOBLE ROMANS INC"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "interest_expense"
+    ],
+    "narrative_topics": [
+      "reasons for change in interest expense"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": [
+      "7"
+    ]
+  },
+  "request_key": "affdeaed5f8eed82e81d654c39969e9f24a7cdc466e9d0fff264a3d7542c01eb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000113795",
+    "input_tokens": 35,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 327
+  }
+}

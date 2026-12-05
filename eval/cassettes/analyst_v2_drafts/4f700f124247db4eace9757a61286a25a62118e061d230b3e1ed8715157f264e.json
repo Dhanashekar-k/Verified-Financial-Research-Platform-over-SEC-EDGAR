@@ -1,0 +1,30 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "gold_chunk_ids": [
+      "0000021344-22-000009#3#0004",
+      "0000021344-22-000009#3#0005"
+    ],
+    "gold_points": [
+      "IRS Notice sought about $3.3 billion additional tax for 2007-2009, reallocating over $9 billion of income",
+      "Notice retroactively rejected the methodology agreed in the 1996 Closing Agreement, without prior notice",
+      "IRS designated the matter for litigation, foreclosing settlement or other alternative resolution",
+      "Company filed a Tax Court petition in December 2015"
+    ],
+    "note": "The first chunk covers the Notice and transfer pricing background; the second covers the Closing Agreement, litigation designation and Tax Court filing, so both are needed.",
+    "question": "In Coca-Cola's fiscal 2021 10-K, how does the Company explain its dispute with the IRS over the 2015 Notice of Deficiency, and why did it end up litigating in Tax Court instead of resolving it with the IRS?",
+    "usable": true,
+    "uses_second_chunk": true
+  },
+  "request_key": "4f700f124247db4eace9757a61286a25a62118e061d230b3e1ed8715157f264e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 779,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00313395",
+    "input_tokens": 1390,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 341
+  }
+}

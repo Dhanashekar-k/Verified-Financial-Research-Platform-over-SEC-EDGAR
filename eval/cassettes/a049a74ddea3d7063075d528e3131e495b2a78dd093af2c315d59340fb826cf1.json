@@ -1,0 +1,46 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total stockholders' equity' as stockholders' equity.",
+      "Compare fiscal 2023 with the prior year-end to test whether equity rose."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "GSR III ACQUISITION CORP."
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [
+      "drivers of change in stockholders' equity"
+    ],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "a049a74ddea3d7063075d528e3131e495b2a78dd093af2c315d59340fb826cf1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000141345",
+    "input_tokens": 51,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 434
+  }
+}
