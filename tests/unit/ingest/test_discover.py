@@ -197,6 +197,36 @@ def test_probe_before_the_index_exists_records_nothing(
     assert not storage.exists("ingest/first_seen/2026-12-03.json")
 
 
+def test_first_seen_says_whether_the_probe_saw_the_index_appear(
+    world: World, storage: S3Storage, sec: SecClient
+) -> None:
+    import json
+
+    world.no_index(D)
+    run_probe(D, storage=storage, client=sec, now=NOW)  # a 404 first
+    world.router.get(idx_url(D)).respond(200, content=index_text([]))
+    run_probe(D, storage=storage, client=sec, now=datetime(2026, 12, 4, 14, tzinfo=UTC))
+    seen = json.loads(storage.get("ingest/first_seen/2026-12-03.json"))
+    assert seen["source"] == "probe" and seen["earlier_404_seen"] is True
+
+    # a day that was already there when the probe first looked is only an upper bound
+    other = date(2026, 12, 2)
+    world.router.get(idx_url(other)).respond(200, content=index_text([]))
+    run_probe(other, storage=storage, client=sec, now=NOW)
+    assert json.loads(storage.get("ingest/first_seen/2026-12-02.json"))["earlier_404_seen"] is False
+
+
+def test_discover_does_not_write_first_seen(
+    cfg: IngestConfig, storage: S3Storage, sqs: Any, sec: SecClient, world: World
+) -> None:
+    tracked(storage, [1])
+    world.router.get(idx_url(D)).respond(200, content=index_text([]))
+
+    run({"date": "2026-12-03"}, cfg=cfg, storage=storage, sqs=sqs, sec=sec)
+
+    assert not storage.exists("ingest/first_seen/2026-12-03.json")
+
+
 def test_two_running_executions_refuse_to_start(
     cfg: IngestConfig, storage: S3Storage, sqs: Any, sec: SecClient
 ) -> None:

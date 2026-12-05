@@ -134,4 +134,5 @@ def companyfacts(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         client=_sec(),
         sqs=boto3.client("sqs"),
         serving_loads_url=_cfg().serving_loads_queue_url,
+        gave_up_after_days=_cfg().gave_up_after_days,
     )

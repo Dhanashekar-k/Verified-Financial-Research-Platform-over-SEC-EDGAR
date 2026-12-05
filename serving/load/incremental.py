@@ -167,9 +167,13 @@ class IncrementalLoader:
         ).fetchone()
         applied = sorted(set(cur[0] if cur else []) | {msg.kind})
         searchable_at = cur[1] if cur else None
-        if searchable_at is None and set(msg.expected_kinds) <= set(applied):
+        # a facts delta says whether companyfacts had the accession; a rerun that finds it clears
+        # the flag (a chunks delta leaves it alone)
+        facts_missing = msg.facts_missing if msg.kind == "facts" else bool(cur[2] if cur else False)
+        # an accession whose numbers are missing is not searchable yet: the freshness clock keeps
+        # running until a later delta brings them (T10 must not count an empty facts delta)
+        if searchable_at is None and not facts_missing and set(msg.expected_kinds) <= set(applied):
             searchable_at = now
-        facts_missing = bool((cur[2] if cur else False) or msg.facts_missing)
         status = "searchable" if searchable_at else "merged"
         conn.execute(
             "INSERT INTO ingest_log (accession, cik, form, day, accepted_at, processed_at, "
@@ -217,13 +221,16 @@ class IncrementalLoader:
         """Copy the searchable time into the S3 record (the freshness report reads S3)."""
         from pipelines.ingest.ingest_log import update_record
 
-        update_record(
-            self._storage,
-            record,
-            status=record.status,
-            searchable_at=record.searchable_at,
-            facts_missing=record.facts_missing,
-        )
+        try:
+            update_record(
+                self._storage,
+                record,
+                status=record.status,
+                searchable_at=record.searchable_at,
+                facts_missing=record.facts_missing,
+            )
+        except Exception:  # noqa: BLE001 - the database commit is done; Postgres is the record
+            log.exception("could not mirror the log record of %s to S3", record.accession)
 
 
 def run_forever(  # pragma: no cover - the polling loop is exercised on the box

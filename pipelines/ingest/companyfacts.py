@@ -276,6 +276,7 @@ def run_companyfacts(
     serving_loads_url: str,
     fetch_doc: Callable[[SecClient, int], bytes] | None = None,
     now: datetime | None = None,
+    gave_up_after_days: int = 3,
 ) -> dict[str, Any]:
     now = now or utcnow()
     manifest = storage.get_model(manifest_key(day), DayManifest)
@@ -355,7 +356,8 @@ def run_companyfacts(
             n_failed=len(failed),
             n_skipped=len(manifest.skipped),
             complete=not manifest.skipped
-            or (now.date() - day).days >= 3,  # skipped filings may still appear: look again
+            # skipped filings may still appear: look again until the day is old enough
+            or (now.date() - day).days >= gave_up_after_days,
         ),
     )
     return {

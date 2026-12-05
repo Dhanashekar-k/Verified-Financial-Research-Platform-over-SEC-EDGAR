@@ -41,7 +41,7 @@ run "with_an_image_tag_the_six_functions_and_the_mapping_are_planned" {
   }
 }
 
-run "two_workers_at_four_a_second_plus_the_probe_is_too_much" {
+run "the_old_budget_of_two_workers_at_four_plus_a_phase_is_too_much" {
   command = plan
   variables {
     sec_requests = {
@@ -54,14 +54,14 @@ run "two_workers_at_four_a_second_plus_the_probe_is_too_much" {
   expect_failures = [var.sec_requests]
 }
 
-run "two_workers_at_three_and_a_half_a_second_fit" {
+run "exactly_eight_in_total_fits" {
   command = plan
   variables {
     sec_requests = {
       workers_concurrency = 2
-      workers_rate        = 3.5
+      workers_rate        = 1.75
       phase_rate          = 4
-      probe_rate          = 1
+      probe_rate          = 0.5
     }
   }
 }
@@ -72,32 +72,32 @@ run "a_worker_over_four_a_second_is_refused" {
     sec_requests = {
       workers_concurrency = 1
       workers_rate        = 5
-      phase_rate          = 4
+      phase_rate          = 1
       probe_rate          = 0.5
     }
   }
   expect_failures = [var.sec_requests]
 }
 
-run "four_workers_at_two_plus_the_probe_exceed_eight" {
+run "four_workers_at_two_plus_a_phase_exceed_eight" {
   command = plan
   variables {
     sec_requests = {
       workers_concurrency = 4
       workers_rate        = 2
-      phase_rate          = 4
+      phase_rate          = 1
       probe_rate          = 0.5
     }
   }
   expect_failures = [var.sec_requests]
 }
 
-run "the_phase_functions_alone_may_not_exceed_the_budget" {
+run "the_phase_function_alone_may_not_exceed_the_budget" {
   command = plan
   variables {
     sec_requests = {
       workers_concurrency = 1
-      workers_rate        = 3
+      workers_rate        = 1
       phase_rate          = 8
       probe_rate          = 0.5
     }

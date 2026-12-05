@@ -306,8 +306,10 @@ locals {
   extra_statements = {
     discover = concat(local.glue_read, [
       { Sid = "TrackedCiks", Effect = "Allow", Action = ["s3:GetObject"], Resource = ["${local.bucket_arn}/${var.tracked_ciks_key}"] },
-      { Sid = "ReadDone", Effect = "Allow", Action = ["s3:GetObject"], Resource = ["${local.bucket_arn}/ingest/done/*", "${local.bucket_arn}/ingest/first_seen/*"] },
-      { Sid = "WriteManifest", Effect = "Allow", Action = ["s3:PutObject"], Resource = ["${local.bucket_arn}/ingest/manifests/*", "${local.bucket_arn}/ingest/done/*", "${local.bucket_arn}/ingest/first_seen/*"] },
+      { Sid = "ReadDone", Effect = "Allow", Action = ["s3:GetObject"], Resource = ["${local.bucket_arn}/ingest/done/*"] },
+      { Sid = "WriteManifest", Effect = "Allow", Action = ["s3:PutObject"], Resource = ["${local.bucket_arn}/ingest/manifests/*", "${local.bucket_arn}/ingest/done/*"] },
+      # a rerun clears the failure marker of an accession it re-enqueues
+      { Sid = "ClearFailureMarkers", Effect = "Allow", Action = ["s3:DeleteObject"], Resource = ["${local.bucket_arn}/ingest/staging/*"] },
       { Sid = "LogRecords", Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject"], Resource = local.s3_ingest_log },
       { Sid = "FillQueue", Effect = "Allow", Action = ["sqs:SendMessage"], Resource = [aws_sqs_queue.filings.arn] },
       { Sid = "SingleExecutionGuard", Effect = "Allow", Action = ["states:ListExecutions"], Resource = [local.sm_arn] },
@@ -547,6 +549,15 @@ resource "aws_iam_role_policy" "box_loader" {
         Effect   = "Allow"
         Action   = ["s3:GetObject", "s3:PutObject"]
         Resource = local.s3_ingest_log
+      },
+      {
+        # Without s3:ListBucket on the bucket itself a missing key answers 403, not 404: the first
+        # mirror write of an accession would fail after the database commit. The serving_db policy
+        # lists only exports/ and artifacts/.
+        Sid      = "ListForMissingKeys"
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket"]
+        Resource = [local.bucket_arn]
       },
     ]
   })

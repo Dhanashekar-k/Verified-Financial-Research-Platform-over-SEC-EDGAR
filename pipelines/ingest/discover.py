@@ -33,6 +33,7 @@ from pipelines.common.ingest_models import (
     done_key,
     first_seen_key,
     manifest_key,
+    staging_prefix,
     utcnow,
 )
 from pipelines.fetch.list_filings import ARCHIVE_URL, SUBMISSIONS_URL
@@ -41,6 +42,7 @@ from pipelines.ingest.config import IngestConfig
 from pipelines.ingest.ingest_log import new_record, update_record
 from pipelines.ingest.lake import Lake
 from pipelines.ingest.master_index import IndexRow, fetch_index, index_url
+from pipelines.ingest.staging import FAILED
 from pipelines.ingest.storage import Storage
 
 log = logging.getLogger(__name__)
@@ -158,13 +160,27 @@ def build_entries(
     return entries, skipped
 
 
+def _first_404_key(day: date) -> str:
+    return first_seen_key(day).removesuffix(".json") + ".404"
+
+
 def record_first_seen(storage: Storage, day: date, now: datetime) -> bool:
-    """Write `first_seen/{day}.json` once, the first time the index answered 200 (gate in M10 7)."""
+    """Write `first_seen/{day}.json` once, the first time the PROBE saw the index answer 200 (the
+    gate in M10 section 4, step 7). `earlier_404_seen` says whether the probe had seen a 404 for
+    that day before: only then is `first_200_at` close to the publication time; without it the
+    index was already there when the probe first looked and the time is only an upper bound."""
     key = first_seen_key(day)
     if storage.exists(key):
         return False
     storage.put_json(
-        key, {"day": day.isoformat(), "first_200_at": now.isoformat(), "index_url": index_url(day)}
+        key,
+        {
+            "day": day.isoformat(),
+            "first_200_at": now.isoformat(),
+            "index_url": index_url(day),
+            "source": "probe",
+            "earlier_404_seen": storage.exists(_first_404_key(day)),
+        },
     )
     return True
 
@@ -204,8 +220,6 @@ def discover_day(
                 DoneMarker(day=day, completed_at=now, n_filings=0, index_status="absent"),
             )
         return {"day": day.isoformat(), "n_filings": 0, "index": "absent", "done": final}
-    record_first_seen(storage, day, now)
-
     wanted = [r for r in rows if r.form in FILING_FORMS and r.cik in tracked]
     wanted = list({r.accession: r for r in wanted}.values())
     entries, skipped = build_entries(wanted, client, lake)
@@ -215,6 +229,8 @@ def discover_day(
     storage.put_model(manifest_key(day), manifest)
     for entry in entries:
         update_record(storage, new_record(entry, day))
+        # a rerun re-sends the message: the failure of the earlier run must not count as the answer
+        storage.delete(f"{staging_prefix(day, entry.accession)}{FAILED}")
     _send(sqs, cfg.filings_queue_url, [FilingMessage(day=day, entry=e) for e in entries])
 
     if not entries:  # nothing to wait for: the day is finished here
@@ -272,6 +288,10 @@ def run_probe(
     except SecRequestError as exc:
         return {"day": day.isoformat(), "seen": False, "error": str(exc)}
     if rows is None:
+        if not storage.exists(_first_404_key(day)):
+            storage.put_json(
+                _first_404_key(day), {"day": day.isoformat(), "first_404_at": now.isoformat()}
+            )
         return {"day": day.isoformat(), "seen": False}
     record_first_seen(storage, day, now)
     return {"day": day.isoformat(), "seen": True, "new": True}

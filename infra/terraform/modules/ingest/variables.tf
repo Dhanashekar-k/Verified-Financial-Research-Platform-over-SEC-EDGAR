@@ -50,12 +50,14 @@ variable "sec_requests" {
   description = <<-EOT
     SEC request budget (Hard rule 9: at most 8 requests a second in TOTAL). Every function builds its
     own SecClient at its own rate; concurrency x rate is the most it can send.
-      workers  process_filing: reserved concurrency x requests per second each (the spec: 2 x at most 4)
-      phase    discover and companyfacts: one at a time, and only while the workers are idle, because
-               they are consecutive states of one execution (discover refuses to start beside another
-               execution); the worst case is the larger of the two groups, not their sum
-      probe    the hourly "has the index appeared" check, which can overlap either group
-    The validation below is the arithmetic: workers + probe <= 8 and phase + probe <= 8.
+      workers  process_filing: reserved concurrency x requests per second each
+      phase    discover or companyfacts: never both at once (discover finishes before the first
+               companyfacts of an execution starts), but EITHER can overlap the workers: discover
+               enqueues every open day's filings before it reads the next day's submissions, and a
+               day's companyfacts runs while later days' filings are still being processed
+      probe    the hourly "has the index appeared" check, which can overlap anything
+    The worst case is therefore workers + phase + probe, and the validation below requires it to be
+    at most 8.
   EOT
   type = object({
     workers_concurrency = number
@@ -65,8 +67,8 @@ variable "sec_requests" {
   })
   default = {
     workers_concurrency = 2
-    workers_rate        = 3.5
-    phase_rate          = 4
+    workers_rate        = 2
+    phase_rate          = 3
     probe_rate          = 0.5
   }
 
@@ -77,10 +79,10 @@ variable "sec_requests" {
 
   validation {
     condition = (
-      var.sec_requests.workers_concurrency * var.sec_requests.workers_rate + var.sec_requests.probe_rate <= 8 &&
-      1 * var.sec_requests.phase_rate + var.sec_requests.probe_rate <= 8
+      var.sec_requests.workers_concurrency * var.sec_requests.workers_rate +
+      var.sec_requests.phase_rate + var.sec_requests.probe_rate <= 8
     )
-    error_message = "Total SEC request rate would exceed 8 per second (workers + probe, or discover/companyfacts + probe)."
+    error_message = "Total SEC request rate would exceed 8 per second (workers + discover/companyfacts + probe)."
   }
 }
 

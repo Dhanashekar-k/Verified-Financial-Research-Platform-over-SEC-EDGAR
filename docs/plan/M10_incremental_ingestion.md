@@ -38,10 +38,11 @@ discover(event)       read master.D.idx (404 = no filings, see below) -> forms {
                       CIKs -> submissions API: primary document, acceptance time, fiscal year end -> ingest/manifests/D.json
                       -> one SQS message per filing. Days = the target day (the day before scheduled_time) plus every
                       day of the 3-day lookback without a complete done marker. Refuses to start beside a RUNNING execution.
-SQS filings -> process_filing   batch 1, max concurrency 2, reserved concurrency 2, 3.5 req/s each. download -> raw/ (gz) -> parse
+SQS filings -> process_filing   batch 1, max concurrency 2, reserved concurrency 2, 2 req/s each. download -> raw/ (gz) -> parse
                       -> chunk -> embed (10-K/10-K/A only) -> staging Parquet, then _META.json last. Idempotent by accession
                       and sha256. A failure on the third receive writes _FAILED.json; SQS then dead-letters it.
-drain(day)            drained = queue empty AND (staged + failed) == manifest, where failed = _FAILED.json or in the DLQ (peeked).
+drain(day)            drained = manifest older than 150 s AND queue empty AND (staged + failed) == manifest, where failed =
+                      _FAILED.json or in the DLQ (peeked repeatedly). A rerun of the day clears the old _FAILED.json first.
 merge(day)            the single writer: PyIceberg delete-then-append per table in one transaction each, order filings,
                       chunks, chunk_embeddings; a chunks delta export + one serving-loads message per 10-K; ingest_log "merged".
 companyfacts(day)     per CIK that filed: companyfacts JSON -> fiscal_ref (derive_fiscal, select_versions_ref) over the whole
@@ -56,7 +57,7 @@ Why this shape: SQS gives per-filing retries and a DLQ. Reserved concurrency plu
 
 ### SEC rate arithmetic
 
-Every function builds its own `SecClient`. The module variable `sec_requests` holds: `process_filing` 2 x 3.5 = 7.0, `probe` 0.5, `discover` and `companyfacts` 4.0 each but never at the same time as the workers (consecutive states of one execution, and `discover` refuses to start beside another execution). Validation: `workers_concurrency x workers_rate + probe <= 8` and `phase + probe <= 8`. The specified "2 x 4" would be exactly 8 with nothing left for the probe, so the workers run at 3.5 (ADR-080). Tested by `terraform test` (section 7).
+Every function builds its own `SecClient`; the worst case is the sum of what can run at the same time. The module variable `sec_requests` holds: `process_filing` 2 x 2.0 = 4.0, one phase function (`discover` or `companyfacts`, never both at once) 3.0, `probe` 0.5: 7.5 in total, and the validation requires `workers_concurrency x workers_rate + phase_rate + probe_rate <= 8`. The phase functions do overlap the workers (`discover` enqueues every open day before it reads the next day's submissions; a day's `companyfacts` runs while later days are still queued), which is why they are in the sum. The specified "2 x 4" would be 11.5 with them (ADR-080). Tested by `terraform test` (section 5).
 
 ### Day boundaries and 404s
 
@@ -79,7 +80,7 @@ Prerequisites: `aws login --profile edgarqa`, then export credentials (`eval "$(
 7. **After a few days of the probe:** read `s3://<lake-bucket>/ingest/first_seen/*.json`, choose `schedule_expression` from it, set `ingest_schedule_state = "ENABLED"`.
 8. **Report:** `make freshness-report SOURCE=s3://<lake-bucket>` (writes `eval/results/ingest/<date>_freshness.json`; with no data it writes `NOT MEASURED`).
 
-A poisoned filing: read the message in the DLQ and `ingest/staging/{day}/{accession}/_FAILED.json`, fix the cause, redrive from the DLQ or rerun the day with `{"date": "<day>"}` (a rerun is safe).
+A poisoned filing: read the message in the DLQ and `ingest/staging/{day}/{accession}/_FAILED.json`, fix the cause, then rerun the day with `{"date": "<day>"}` (a rerun is safe and clears the failure marker). Redriving the DLQ alone stages the accession but does not merge it: rerun the day afterwards.
 
 ## 5. Tests (all local; no real AWS or SEC)
 
@@ -91,8 +92,9 @@ A poisoned filing: read the message in the DLQ and `ingest/staging/{day}/{access
 
 ## 6. Pitfalls (kept from the plan, with what was done)
 
-- SEC rate across Lambdas: per-function budget and validation above. Hard rule 9 holds only while nobody raises `sec_requests` past the validation.
-- Index timing, weekends, holidays: the 404 rules in section 3.
+- SEC rate across Lambdas: per-function budget and validation above. Hard rule 9 holds only while nobody raises `sec_requests` past the validation. The workers are slower at 2 req/s; the effect on a day's lag is NOT MEASURED.
+- Index timing, weekends, holidays: the 404 rules in section 3. `first_seen` is written by the probe only and says whether the probe saw a 404 first (`earlier_404_seen`); without it the time is only an upper bound.
+- A killed Lambda (timeout, out of memory) writes no failure marker; if the DLQ peek misses it the day does not drain and the execution times out after 4 hours (alarm mail). The first run on the smoke namespace should check the memory and time of `merge` and `companyfacts`; the delete on `chunk_embeddings` on a rerun is the heaviest step and is NOT MEASURED.
 - Iceberg commit conflicts: only `merge` and `companyfacts` write, and `discover` refuses to overlap executions.
 - Upserts into the live HNSW table: fine at this volume by reasoning, **NOT MEASURED** under load (ADR-083).
 - `facts_missing`: companyfacts may not hold a new accession yet; the day is still marked done and the accession is flagged (ADR-082).

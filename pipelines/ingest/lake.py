@@ -237,10 +237,10 @@ class Lake:
         flt: BooleanExpression | None = None
         if existing:
             old_ids = self.chunk_ids_of(existing, [*existing.values(), *new_years])
+            # No fiscal_year prune: the filings row may already carry the NEW year when an earlier
+            # run crashed between the filings and chunks commits, so the old chunks can sit in
+            # another partition. This is the rerun path only (an accession already in the lake).
             flt = And(EqualTo("doc_source", DOC_SOURCE_HTML), _in("accession", existing))
-            old_years = set(existing.values())
-            if None not in old_years:  # prune to the partitions the old rows live in
-                flt = And(flt, _in("fiscal_year", old_years))
         self.replace(self.table("chunks"), flt, rows)
         return old_ids
 
@@ -261,5 +261,9 @@ class Lake:
         if not ids:
             self.replace(self.table("facts"), None, rows)
             return
-        flt: BooleanExpression = And(_in("fact_id", ids), _in("fiscal_year", set(fiscal_years)))
+        # Years are pruned to the new rows' fiscal years +-1: a fact the batch build labelled with a
+        # neighbouring year (the label offset can differ, ADR-082) sits in the neighbouring
+        # partition. A wider mismatch would leave a duplicate; parity is NOT MEASURED.
+        years = {y + d for y in fiscal_years for d in (-1, 0, 1)}
+        flt: BooleanExpression = And(_in("fact_id", ids), _in("fiscal_year", years))
         self.replace(self.table("facts"), flt, rows)

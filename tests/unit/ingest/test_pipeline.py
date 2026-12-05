@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,7 @@ from tests.unit.ingest.conftest import REGION, World, run_worker
 
 Embed = Callable[[list[str]], Any]
 NOW = datetime(2026, 12, 10, 13, 0, tzinfo=UTC)
+LATER = NOW + timedelta(hours=1)  # past the drain's settle time
 DAYS = [date(2026, 12, 1), date(2026, 12, 2), date(2026, 12, 3)]
 
 TENK = Filing(1, "0000000001-26-000001", "10-K", DAYS[0], date(2025, 12, 31))
@@ -112,7 +113,7 @@ def process(env: Env, event: dict[str, Any], embed: Embed) -> list[dict[str, Any
         run_worker(env.sqs, env.cfg, env.storage, env.sec, embed)
         status = check_drain(
             day, storage=env.storage, sqs=env.sqs, queue_url=env.cfg.filings_queue_url,
-            dlq_url=env.cfg.filings_dlq_url,
+            dlq_url=env.cfg.filings_dlq_url, now=LATER,
         )  # fmt: skip
         assert status["drained"], status
         run_merge(day, storage=env.storage, lake=env.lake, sqs=env.sqs,
@@ -277,7 +278,7 @@ def test_the_drain_counts_a_dlq_message_even_when_the_worker_died_before_its_mar
 
     status = check_drain(
         DAYS[2], storage=env.storage, sqs=env.sqs, queue_url=env.cfg.filings_queue_url,
-        dlq_url=env.cfg.filings_dlq_url,
+        dlq_url=env.cfg.filings_dlq_url, now=LATER,
     )  # fmt: skip
 
     assert status["drained"] and status["staged"] == 1 and status["failed"] == 1
@@ -293,7 +294,7 @@ def test_the_drain_waits_while_a_message_is_still_queued(
 
     status = check_drain(
         DAYS[0], storage=env.storage, sqs=env.sqs, queue_url=env.cfg.filings_queue_url,
-        dlq_url=env.cfg.filings_dlq_url,
+        dlq_url=env.cfg.filings_dlq_url, now=LATER,
     )  # fmt: skip
 
     assert not status["drained"] and not status["queue_empty"]
@@ -319,3 +320,25 @@ def test_the_facts_include_a_derived_q4_and_a_delta_is_sent_per_accession(
     assert set(by_kind) == {"chunks", "facts"}
     assert by_kind["facts"].expected_kinds == ["chunks", "facts"]
     assert by_kind["chunks"].n_upserts > 0 and by_kind["facts"].n_upserts == 3  # FY rev, Q4, assets
+
+
+def test_a_rerun_clears_the_old_failure_so_it_does_not_count_as_the_answer(
+    world: World, sec: SecClient, tmp_path: Path, embed: Embed
+) -> None:
+    build_world(world)
+    env = make_env("rerun", tmp_path, sec)
+    process(env, {"date": DAYS[2].isoformat()}, embed)
+    assert env.storage.exists(f"{staging_prefix(DAYS[2], POISON.accession)}{FAILED}")
+    world.router.get(POISON.url).respond(200, content=tenk_html("Delta"))  # the cause is fixed
+    world.companyfacts(4, [
+        fact("Revenues", "2025-12-31", 70, POISON.accession, 2025, "FY", "10-K", "2026-12-03", "2025-01-01"),
+    ])  # fmt: skip
+
+    out = run_discover({"date": DAYS[2].isoformat()}, cfg=env.cfg, storage=env.storage,
+                       sqs=env.sqs, client=env.sec, lake=env.lake, now=NOW)  # fmt: skip
+
+    assert not env.storage.exists(f"{staging_prefix(DAYS[2], POISON.accession)}{FAILED}")
+    # the manifest is minutes old: the drain does not trust the queue counts yet
+    young = check_drain(DAYS[2], storage=env.storage, sqs=env.sqs, queue_url=env.cfg.filings_queue_url,
+                        dlq_url=env.cfg.filings_dlq_url, now=NOW + timedelta(seconds=30))  # fmt: skip
+    assert out["days"] and not young["drained"]

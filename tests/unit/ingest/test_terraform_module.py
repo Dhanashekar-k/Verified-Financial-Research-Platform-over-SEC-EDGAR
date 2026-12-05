@@ -58,11 +58,14 @@ def test_the_default_sec_rates_stay_within_eight_requests_a_second() -> None:
     assert block
     values = {k: float(v) for k, v in re.findall(r"(\w+)\s*=\s*([\d.]+)", block.group(1))}
 
-    workers = values["workers_concurrency"] * values["workers_rate"] + values["probe_rate"]
-    phase = values["phase_rate"] + values["probe_rate"]
+    worst = (
+        values["workers_concurrency"] * values["workers_rate"]
+        + values["phase_rate"]
+        + values["probe_rate"]
+    )  # workers, one phase function (discover or companyfacts) and the probe at the same time
 
     assert values["workers_concurrency"] == 2 and values["workers_rate"] <= 4
-    assert workers <= 8 and phase <= 8
+    assert worst <= 8
 
 
 def test_lambdas_are_outside_a_vpc_and_the_queues_have_the_specified_redrive() -> None:

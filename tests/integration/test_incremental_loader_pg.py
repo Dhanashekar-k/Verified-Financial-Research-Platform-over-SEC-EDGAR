@@ -299,3 +299,43 @@ def test_a_message_whose_delta_files_are_missing_is_an_error_not_a_silent_skip(
 
     with pytest.raises(LoaderError):
         loader(dsn, storage).apply(msg)
+
+
+def test_an_empty_facts_delta_does_not_make_a_filing_searchable_until_a_rerun_brings_numbers(
+    dsn: str, storage: S3Storage
+) -> None:
+    t1, t2 = datetime(2026, 12, 4, 9, tzinfo=UTC), datetime(2026, 12, 6, 9, tzinfo=UTC)
+    empty = facts_msg(storage, ACC_Q, [], [], form="10-Q").model_copy(
+        update={"facts_missing": True}
+    )
+
+    loader(dsn, storage, t1).apply(empty)
+    row = q(
+        dsn,
+        "SELECT status, searchable_at, facts_missing FROM ingest_log WHERE accession = %s",
+        (ACC_Q,),
+    )[0]
+    assert row == ("merged", None, True)
+
+    loader(dsn, storage, t2).apply(
+        facts_msg(storage, ACC_Q, [fact_row(500, ACC_Q)], [], form="10-Q")
+    )
+    row = q(
+        dsn,
+        "SELECT status, searchable_at, facts_missing FROM ingest_log WHERE accession = %s",
+        (ACC_Q,),
+    )[0]
+    assert row == ("searchable", t2, False)  # the lag includes the wait for the numbers
+
+
+def test_a_failing_s3_mirror_does_not_fail_the_applied_delta(
+    dsn: str, storage: S3Storage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def boom(*args: Any, **kwargs: Any) -> None:
+        raise PermissionError("AccessDenied")
+
+    monkeypatch.setattr("pipelines.ingest.ingest_log.update_record", boom)
+
+    loader(dsn, storage).apply(facts_msg(storage, ACC_K, [fact_row(100, ACC_K)], []))
+
+    assert q(dsn, "SELECT count(*) FROM facts_v1")[0][0] == 1
