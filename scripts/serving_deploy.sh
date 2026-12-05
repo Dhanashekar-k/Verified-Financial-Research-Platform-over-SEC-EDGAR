@@ -19,7 +19,8 @@ mkdir -p dist
 bundle="dist/serving-${sha}.tgz"
 tar --exclude='__pycache__' --exclude='*.pyc' -czf "$bundle" \
   serving app/__init__.py app/engine/__init__.py app/engine/retrieval \
-  pipelines/__init__.py pipelines/common
+  pipelines/__init__.py pipelines/common \
+  pipelines/ingest/__init__.py pipelines/ingest/storage.py  # the incremental loader's storage facade (M10)
 echo "bundle $bundle ($(du -h "$bundle" | cut -f1)), version ${sha}${dirty}"
 if [ "${YES:-}" != "1" ]; then
   echo "dry run; add YES=1 to upload to s3://${bucket}/artifacts/serving/serving.tgz"; exit 0

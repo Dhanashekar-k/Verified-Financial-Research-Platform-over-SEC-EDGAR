@@ -71,3 +71,40 @@ def test_lambdas_are_outside_a_vpc_and_the_queues_have_the_specified_redrive() -
     assert re.search(r"batch_size\s*=\s*1\b", MAIN)
     assert "retention_in_days = var.log_retention_days" in MAIN
     assert re.search(r"log_retention_days\".*?default\s*=\s*7", VARIABLES, re.S)
+
+
+# -- the image the module's functions run --------------------------------------------------------
+
+REPO = MODULE.parents[3]
+DOCKERFILE = (REPO / "infra" / "ingest" / "Dockerfile").read_text()
+
+
+def test_the_image_is_arm64_pinned_by_digest_and_holds_the_model() -> None:
+    assert re.search(
+        r"^FROM public\.ecr\.aws/lambda/python:3\.12-arm64@sha256:[0-9a-f]{64}$", DOCKERFILE, re.M
+    )
+    assert "COPY model/ /opt/model/" in DOCKERFILE
+    assert 'architectures = ["arm64"]' in MAIN
+    assert "EDGARQA_INGEST_EMBED_MODEL_DIR=/opt/model" in DOCKERFILE
+
+
+def test_every_pin_in_requirements_ingest_equals_the_installed_lock_version() -> None:
+    from importlib import metadata
+
+    path = REPO / "infra" / "ingest" / "requirements-ingest.txt"
+    lines = [ln for ln in path.read_text().splitlines() if ln and not ln.startswith("#")]
+
+    assert {"pyiceberg", "pyiceberg-core", "fastembed", "selectolax", "httpx"} <= {
+        ln.split("==")[0] for ln in lines
+    }
+    for line in lines:
+        name, version = line.split("==")
+        assert metadata.version(name) == version, f"{name} drifted; rerun make_requirements.py"
+
+
+def test_the_image_script_pushes_only_with_yes_and_never_a_dirty_tree() -> None:
+    script = (REPO / "scripts" / "ingest_image.sh").read_text()
+
+    assert script.index('"${YES:-}" != "1"') < script.index("docker push")  # dry run exits first
+    assert "refusing to push a dirty tree" in script
+    assert "--provenance=false" in script

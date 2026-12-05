@@ -1,0 +1,27 @@
+[Unit]
+Description=edgarqa incremental loader (M10): serving-loads queue -> live versioned tables
+After=network-online.target docker.service
+Wants=network-online.target
+# the loader needs the database, which runs in the container started by setup_postgres.sh
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/edgarqa/code
+# env.sh (written by setup_postgres.sh) exports EDGARQA_PG_DSN; ingest.env (written by
+# setup_incremental_loader.sh) holds the lake bucket and the queue URL. Both are root-only.
+ExecStart=/bin/bash -c 'set -a; . /opt/edgarqa/env.sh; . /opt/edgarqa/ingest.env; exec /opt/edgarqa/venv/bin/python -m serving.load.incremental'
+Environment=PYTHONPATH=/opt/edgarqa/code
+Environment=AWS_REGION=us-east-2
+Restart=always
+RestartSec=10
+# an unreachable database or queue is retried by systemd; the loader itself never exits on a
+# bad message (it leaves it for SQS to redeliver and finally dead-letter)
+User=root
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
