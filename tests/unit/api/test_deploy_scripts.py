@@ -160,3 +160,11 @@ def test_ssm_run_succeeds_only_on_success(box, tmp_path: Path, status: str, code
         env=env, capture_output=True, text=True, timeout=60,
     )  # fmt: skip
     assert result.returncode == code and f"SSM status: {status}" in result.stdout
+
+
+def test_redeploying_the_live_release_keeps_the_rollback_target(box) -> None:  # type: ignore[no-untyped-def]
+    root: Path = box["root"]
+    run_deploy(box, "one")
+    run_deploy(box, "two")
+    assert run_deploy(box, "two").returncode == 0  # a tuning reload of the same release
+    assert (root / "previous").read_text().strip() == "one"

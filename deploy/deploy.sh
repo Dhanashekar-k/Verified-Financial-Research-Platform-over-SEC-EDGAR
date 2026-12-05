@@ -135,7 +135,8 @@ docker pull "${REGISTRY}/${REPO}:${SHA}" >/dev/null
 
 start_container "$SHA"
 if healthy; then
-  [ -z "$PREVIOUS" ] || echo "$PREVIOUS" > "$ROOT/previous"
+  # Re-deploying the release that is already live must not make it its own rollback target.
+  if [ -n "$PREVIOUS" ] && [ "$PREVIOUS" != "$SHA" ]; then echo "$PREVIOUS" > "$ROOT/previous"; fi
   echo "$SHA" > "$ROOT/current"
   prune_images "$SHA" "$PREVIOUS"
   echo "deployed $SHA (previous: ${PREVIOUS:-none})"
