@@ -55,6 +55,7 @@ from app.engine.plan.schema import (
     QueryPlan,
     UnsupportedPlan,
 )
+from app.engine.previous import PreviousTurn
 from app.engine.retrieval.query import RetrievalConfig, RetrievalResult, retrieve
 from app.engine.retrieval.rerank import CrossEncoderReranker, Reranker
 from app.engine.telemetry import record_usage, stage
@@ -303,10 +304,20 @@ class EngineSystem:
 
     # --- the system ----------------------------------------------------------------------
 
-    def answer(self, question: str, cfg: Any) -> Answer:
-        return asyncio.run(self.aanswer(question, cfg))
+    def answer(self, question: str, cfg: Any, previous: PreviousTurn | None = None) -> Answer:
+        """Answer one question. ``previous`` (ADR-057) is the turn before, for a follow-up: the
+        planner is shown it and fills what the question leaves out. The engine keeps no
+        conversation state; the caller keeps ``plan_for(question)`` and passes it back."""
+        return asyncio.run(self.aanswer(question, cfg, previous))
 
-    async def aanswer(self, question: str, cfg: Any) -> Answer:
+    def plan_for(self, question: str) -> QueryPlan | None:
+        """The plan built for ``question`` here: what a follow-up's ``previous`` carries."""
+        diag = self.diagnostics.get(question)
+        return diag.plan if diag is not None else None
+
+    async def aanswer(
+        self, question: str, cfg: Any, previous: PreviousTurn | None = None
+    ) -> Answer:
         from eval.systems import (
             record_compiled_facts,
             record_retrieval,
@@ -322,7 +333,7 @@ class EngineSystem:
             if self._system is None:
                 self._system = build_system_prompt()
             t0 = time.perf_counter()
-            plan, usage = plan_question(question, cfg.llm, system=self._system)
+            plan, usage = plan_question(question, cfg.llm, system=self._system, previous=previous)
             record_usage(span, usage)
             plan = attach_ciks(plan, self._company_index(cfg.dsn))
             diag.timings_ms["plan"] = (time.perf_counter() - t0) * 1000

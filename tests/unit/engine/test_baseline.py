@@ -259,3 +259,25 @@ def test_harness_registry_builds_the_baseline() -> None:
     from eval.systems import SYSTEMS
 
     assert isinstance(SYSTEMS["baseline"](), BaselineSystem)
+
+
+def test_b0_prepends_the_earlier_question_and_answer_to_the_query_and_the_prompt() -> None:
+    """The naive multi-turn treatment (ADR-057)."""
+    from app.engine.previous import PreviousTurn
+
+    register_stub(Answer, lambda **_: _answer())
+    system, emb, _ = _system()
+    cfg = EvalCfg(llm=AccountingLLM(LLMClient(mode=LLMMode.stub)), top_k=8)
+    previous = PreviousTurn(question="3M capex FY2018?", answer="It was $1,577 million.")
+    system.answer("And the year before?", cfg, previous=previous)
+    assert emb.calls == [["3M capex FY2018? It was $1,577 million. And the year before?"]]
+    from app.engine.baseline import build_messages
+
+    (message,) = build_messages("And the year before?", [], previous)
+    assert (
+        "Earlier in this conversation:\nQuestion: 3M capex FY2018?\nAnswer: It was $1,577"
+        in (message["content"])
+    )
+    assert message["content"].endswith("Question: And the year before?")
+    (alone,) = build_messages("Q?", [], None)
+    assert "Earlier in this conversation" not in alone["content"]

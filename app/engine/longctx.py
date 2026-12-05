@@ -43,6 +43,7 @@ class LongContextSystem:
     name = "longctx"
     version = VERSION
     retrieves = False  # no retrieval: recall@k is not defined for this system
+    multi_turn = False  # holds no conversation (ADR-057): the harness marks family G not applicable
 
     def __init__(
         self,
@@ -78,7 +79,9 @@ class LongContextSystem:
                     )
         return passages
 
-    def answer(self, question: str, cfg: Any) -> Answer:
+    def answer(self, question: str, cfg: Any, previous: Any = None) -> Answer:
+        if previous is not None:
+            raise NotApplicable("a follow-up turn: this system holds no conversation")
         doc_name = self._doc_of.get(question)
         if doc_name is None:
             raise LookupError("question is not in the FinanceBench set (no source document)")
@@ -190,7 +193,11 @@ class FilingContextSystem:
             for r in rows
         ]
 
-    def answer(self, question: str, cfg: Any) -> Answer:
+    multi_turn = False  # one filing's Items cannot follow a conversation (ADR-057): not applicable
+
+    def answer(self, question: str, cfg: Any, previous: Any = None) -> Answer:
+        if previous is not None:
+            raise NotApplicable("a follow-up turn: B1 reads one filing for one question")
         filings = self._filings_of(question)
         if filings is None:
             raise LookupError("question is not in the analyst_v2 set (no gold filing)")

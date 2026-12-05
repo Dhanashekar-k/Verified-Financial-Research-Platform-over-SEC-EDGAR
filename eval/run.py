@@ -33,10 +33,11 @@ from pydantic import BaseModel
 
 from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.engine.longctx import NotApplicable
+from app.engine.previous import PreviousTurn
 from app.llm.client import BatchGaveUp, BatchPending, LLMClient, LLMResponseError
 from app.llm.types import LLMMode, Usage
 from eval import metrics
-from eval.analyst_scorers import score_row
+from eval.analyst_scorers import score_gold, score_row
 from eval.judges.narrative import InvalidJudgeOutput
 from eval.schemas import (
     ANALYST_DIR,
@@ -44,6 +45,7 @@ from eval.schemas import (
     SET_FILES,
     AnalystConversation,
     AnalystRow,
+    AnalystTurnRow,
     ClaimsResult,
     CostSummary,
     FinanceBenchRow,
@@ -55,6 +57,7 @@ from eval.schemas import (
     RunConfig,
     SetResult,
     UnanswerableRow,
+    conversation_turns,
     load_analyst_family,
     load_set,
 )
@@ -95,11 +98,13 @@ RECORDED_BASELINE_TOP_K = 8  # eval/results/*baseline-0.2.0*: `--system baseline
 RECALL_KS = (5, 10, 20)
 MAX_BATCH_ROUNDS = 6
 ANSWERABLE = ("numeric", "financebench", "narrative")
-# analyst_v2 (ADR-055). Family G (multi-turn) needs a conversation runner; it is not in this
-# harness, and F is judged on abstaining (F1) or correcting (F4), so it is not "answerable".
+# analyst_v2 (ADR-055). Family G (multi-turn) is run turn by turn (ADR-057) and reported on its
+# own; F is judged on abstaining (F1) or correcting (F4), so it is not "answerable".
 ABSTAIN_RIGHT = ("F1", "F2", "F3")  # analyst_v2 subtypes where stating no value is correct
 ANALYST_RUNNABLE = tuple(f"analyst_{f.lower()}" for f in ANALYST_FAMILIES if f != "G")
 ANALYST_ANSWERABLE = tuple(n for n in ANALYST_RUNNABLE if n != "analyst_f")
+ANALYST_CONVERSATIONS = ("analyst_g",)  # run turn by turn, never pooled with A to E
+ANALYST_ALL = ANALYST_RUNNABLE + ANALYST_CONVERSATIONS
 
 
 def is_answerable(set_name: str) -> bool:
@@ -237,7 +242,7 @@ def _score(
         else:
             s["correct"] = None
         _recall(outcome, gold_chunks.get(row.id, []))
-    elif isinstance(row, AnalystRow):
+    elif isinstance(row, AnalystRow | AnalystTurnRow):
         _score_analyst(outcome, row, ans, judge)
     elif isinstance(row, NarrativeRow):
         if judge is not None:
@@ -259,7 +264,7 @@ def _score(
 
 
 def _score_analyst(
-    outcome: Outcome, row: AnalystRow, ans: Answer, judge: AccountingLLM | None
+    outcome: Outcome, row: AnalystRow | AnalystTurnRow, ans: Answer, judge: AccountingLLM | None
 ) -> None:
     """analyst_v2 rows (ADR-055): code scores numbers, ranks and abstentions; the correctness
     judge sees F4 (against the generated correction) and E (against the gold points) only."""
@@ -275,7 +280,10 @@ def _score_analyst(
         return verdict.label
 
     try:
-        result = score_row(row, ans, label if judge is not None else None)
+        if isinstance(row, AnalystTurnRow):  # each turn against its own gold (ADR-057)
+            result = score_gold(row.gold, row.question, ans, label if judge is not None else None)
+        else:
+            result = score_row(row, ans, label if judge is not None else None)
     finally:  # a billed judge failure still costs money
         if judge is not None:
             outcome.judge_usage += judge.ledger[mark:]
@@ -337,6 +345,33 @@ def state_rates(rows: Sequence[Outcome], *, with_correct: bool = True) -> dict[s
     )
 
 
+def conversation_summary(rows: Sequence[Outcome]) -> dict[str, Any]:
+    """Family G by conversation (ADR-057): a conversation is correct when every one of its turns
+    is, wrong when any is, unscored when a turn has no verdict or was not applicable."""
+    by_conv: dict[str, list[Outcome]] = {}
+    for o in rows:
+        by_conv.setdefault(o.row.conversation_id, []).append(o)  # type: ignore[attr-defined]
+    flags: list[bool] = []
+    for turns in by_conv.values():
+        got = [t.scores.get("correct") for t in turns]
+        if (
+            "not_applicable" in {k for t in turns for k in t.scores}
+            or len(got) != turns[0].row.n_turns
+        ):  # type: ignore[attr-defined]
+            continue
+        if False in got:
+            flags.append(False)
+        elif None not in got:
+            flags.append(True)
+    rate, ci, n_scored = _with_ci(flags)
+    return {
+        "n": len(by_conv),
+        "n_scored": n_scored,
+        "conversation_correct_rate": rate,
+        "conversation_correct_rate_ci95": ci,
+    }
+
+
 def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
     by_set: dict[str, list[Outcome]] = {}
     for o in outcomes:
@@ -372,7 +407,7 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
                 res.update(
                     {f"recall_at_{k}": v, f"recall_at_{k}_ci95": ci, f"recall_at_{k}_n": n_scored}
                 )
-        if name in ANALYST_RUNNABLE:  # every subtype is reported on its own (05: no hiding)
+        if name in ANALYST_ALL:  # every subtype is reported on its own (05: no hiding)
             res["by_subtype"] = {
                 sub: {
                     "n": len(group),
@@ -386,6 +421,9 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
                 for sub in sorted({o.row.subtype for o in rows})  # type: ignore[attr-defined]
                 for group in [[o for o in rows if o.row.subtype == sub]]  # type: ignore[attr-defined]
             }
+        if name in ANALYST_CONVERSATIONS:
+            res["turn_correct_rate"] = res.get("accuracy")
+            res["conversations"] = conversation_summary(rows)
         res["not_applicable"] = sum("not_applicable" in o.scores for o in rows)
         res["errors"] = sum(o.error is not None for o in rows)
         res["judge_errors"] = sum("judge_error" in o.scores for o in rows)
@@ -502,9 +540,7 @@ def _load_rows(
     analyst = json.loads(a_splits_path.read_text()) if a_splits_path.exists() else None
     out: list[tuple[str, BaseModel, str | None]] = []
     for name in set_names:
-        if name == "analyst_g":
-            raise SystemExit("analyst_g (multi-turn) needs a conversation runner; not built yet")
-        is_analyst = name in ANALYST_RUNNABLE
+        is_analyst = name in ANALYST_ALL
         splits = analyst if is_analyst else legacy
         keep = ids_for(split, name, splits)
         rows: list[Any] = (
@@ -513,13 +549,14 @@ def _load_rows(
         if splits and name in splits["sets"]:
             check_coverage(name, {r.id for r in rows}, splits)
         for row in rows:
-            if isinstance(row, AnalystConversation):
-                continue
             if keep is None or row.id in keep:
                 which = None
                 if splits and name in splits["sets"]:
                     which = "dev" if row.id in set(splits["sets"][name]["dev"]) else "test"
-                out.append((name, row, which))
+                if isinstance(row, AnalystConversation):  # one item per turn, in order (ADR-057)
+                    out.extend((name, turn, which) for turn in conversation_turns(row))
+                else:
+                    out.append((name, row, which))
     return out
 
 
@@ -534,6 +571,17 @@ def sample_items(
         chosen = set(random.Random(f"{seed}|{name}").sample(positions, min(n, len(positions))))
         out += [items[k] for k in sorted(chosen)]
     return out
+
+
+def previous_turn(system: Any, before: Outcome) -> PreviousTurn:
+    """What a follow-up is given of the turn before it (ADR-057): its question, the plan the
+    system built for it (the engine keeps it; ``plan_for``) and its answer's text. A turn that
+    failed leaves the plan and answer out, so the follow-up is still asked."""
+    question = before.row.question  # type: ignore[attr-defined]
+    plan_for = getattr(system, "plan_for", None)
+    plan = plan_for(question) if callable(plan_for) else None
+    text = before.answer.answer_markdown if before.answer is not None else None
+    return PreviousTurn(question=question, plan=plan, answer=text)
 
 
 def run_questions(
@@ -562,6 +610,18 @@ def run_questions(
         for qid in todo:
             o = outcomes[qid]
             if o.answer is None and o.error is None and "not_applicable" not in o.scores:
+                previous = None
+                if isinstance(o.row, AnalystTurnRow):
+                    if getattr(system, "multi_turn", True) is False:
+                        o.scores["not_applicable"] = "a system that holds no conversation"
+                    elif o.row.previous_id is not None:
+                        before = outcomes[o.row.previous_id]
+                        if before.answer is None and before.error is None:
+                            pending.append(qid)  # turn k-1 is still waiting on a batch
+                            continue
+                        previous = previous_turn(system, before)
+                if "not_applicable" in o.scores:
+                    continue
                 sink, token = retrieval_sink()
                 route_sink, route_token = route_sink_set()
                 compiled, compiled_token = compiled_facts_sink()
@@ -569,7 +629,10 @@ def run_questions(
                 mark = len(cfg.llm.ledger)
                 start = time.monotonic()
                 try:
-                    o.answer = system.answer(o.row.question, cfg)  # type: ignore[attr-defined]
+                    if previous is None:
+                        o.answer = system.answer(o.row.question, cfg)  # type: ignore[attr-defined]
+                    else:
+                        o.answer = system.answer(o.row.question, cfg, previous=previous)
                     o.latency_ms = int((time.monotonic() - start) * 1000)
                     o.retrieved = list(sink) if getattr(system, "retrieves", True) else None
                     o.compiled_facts = set(compiled)
@@ -856,7 +919,7 @@ def main(argv: list[str] | None = None) -> int:
         print("NOTE: test split. Iterate on dev; run test only at milestones (rules/eval.md).")
     set_names = [s.strip() for s in args.sets.split(",") if s.strip()]
     if "analyst" in set_names:  # every runnable analyst_v2 family
-        set_names = [n for s in set_names for n in (ANALYST_RUNNABLE if s == "analyst" else (s,))]
+        set_names = [n for s in set_names for n in (ANALYST_ALL if s == "analyst" else (s,))]
     composer = COMPOSERS[args.composer or default_composer(args.system)]
     timeout = {} if args.request_timeout is None else {"request_timeout_s": args.request_timeout}
     client = LLMClient(

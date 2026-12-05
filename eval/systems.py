@@ -21,6 +21,7 @@ from typing import Any, Protocol
 from pydantic import BaseModel
 
 from app.engine.answer import Answer, Refusal
+from app.engine.previous import PreviousTurn
 from app.llm.client import LLMClient, LLMResponseError
 from app.llm.types import Usage
 
@@ -156,9 +157,15 @@ class EvalCfg:
 
 
 class System(Protocol):
+    """``previous`` (ADR-057) is the turn before, for family G; the harness passes it only to a
+    follow-up, so a system that takes no conversation may leave it out of its signature (and then
+    says ``multi_turn = False``)."""
+
     name: str
 
-    def answer(self, question: str, cfg: EvalCfg) -> Answer: ...
+    def answer(
+        self, question: str, cfg: EvalCfg, previous: PreviousTurn | None = None
+    ) -> Answer: ...
 
 
 class StubSystem:
@@ -166,7 +173,7 @@ class StubSystem:
 
     name = "stub"
 
-    def answer(self, question: str, cfg: EvalCfg) -> Answer:
+    def answer(self, question: str, cfg: EvalCfg, previous: PreviousTurn | None = None) -> Answer:
         return Answer(
             answer_markdown="(stub system)",
             claims=[],

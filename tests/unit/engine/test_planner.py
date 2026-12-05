@@ -278,3 +278,32 @@ def test_the_canonical_wordings_in_the_prompt_are_ones_periods_py_understands() 
 
 def test_period_text_survives_the_structured_output_transform() -> None:
     assert "period_text" in QueryPlan.model_json_schema()["properties"]
+
+
+# --- follow-up questions (ADR-057) ---------------------------------------------------------------
+
+
+def test_a_follow_up_is_planned_with_the_earlier_question_and_plan() -> None:
+    from app.engine.previous import FOLLOW_UP_NOTE, PreviousTurn
+
+    before = QueryPlan(intent="numeric", metrics=["revenue"], operation="value")
+    llm = FakeLLM(QueryPlan(intent="numeric", metrics=["net_income"], operation="value"))
+    plan_question(
+        "And for net income?",
+        llm,
+        previous=PreviousTurn(question="Apple revenue FY2023?", plan=before),
+    )
+    (call,) = llm.calls
+    assert call["system"] == build_system_prompt() + FOLLOW_UP_NOTE
+    (message,) = call["messages"]
+    assert message["content"].startswith("PREVIOUS QUESTION: Apple revenue FY2023?\nPREVIOUS PLAN")
+    assert message["content"].endswith("\nQUESTION: And for net income?")
+
+
+def test_without_a_previous_turn_the_call_is_exactly_what_it_was() -> None:
+    """The cassette key hashes the system prompt and the messages, so a question asked on its own
+    must not move (ADR-057)."""
+    llm = FakeLLM(QueryPlan(intent="narrative"))
+    plan_question("What are the risks?", llm, previous=None)
+    assert llm.calls[0]["system"] == build_system_prompt()
+    assert llm.calls[0]["messages"] == [{"role": "user", "content": "What are the risks?"}]

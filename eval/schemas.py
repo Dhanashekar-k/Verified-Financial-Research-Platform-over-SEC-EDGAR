@@ -371,6 +371,45 @@ class AnalystConversation(BaseModel):
     turns: list[AnalystTurn] = Field(min_length=2, max_length=3)
 
 
+class AnalystTurnRow(BaseModel):
+    """One turn of a family G conversation as the harness runs it (ADR-057): a question with its
+    own gold, and the id of the turn it follows. The harness asks turn k with the question and
+    plan of turn k-1 as ``previous``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str  # "<conversation id>#t<k>"
+    conversation_id: str
+    turn: int  # 1-based
+    n_turns: int
+    family: Literal["G"] = "G"
+    subtype: Literal["B3", "D2", "D3", "A1"]
+    question: str
+    gold: AnalystGold
+    previous_id: str | None = None
+    source_subtype: Literal["B3", "D2", "D3"]
+
+
+def conversation_turns(conversation: AnalystConversation) -> list[AnalystTurnRow]:
+    """The conversation's turns in order, each pointing at the one before it."""
+    rows: list[AnalystTurnRow] = []
+    for k, t in enumerate(conversation.turns, start=1):
+        rows.append(
+            AnalystTurnRow(
+                id=f"{conversation.id}#t{k}",
+                conversation_id=conversation.id,
+                turn=k,
+                n_turns=len(conversation.turns),
+                subtype=t.subtype,
+                question=t.question,
+                gold=t.gold,
+                previous_id=rows[-1].id if rows else None,
+                source_subtype=conversation.source_subtype,
+            )
+        )
+    return rows
+
+
 AnalystItem = AnalystRow | AnalystConversation
 
 

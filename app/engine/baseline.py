@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
 from app.engine.answer import Answer, Refusal
+from app.engine.previous import PreviousTurn
 from app.engine.retrieval.types import ChunkHit
 
 if TYPE_CHECKING:
@@ -129,12 +130,25 @@ def format_passages(passages: list[Passage]) -> str:
     return "\n\n".join(blocks)
 
 
-def build_messages(question: str, passages: list[Passage]) -> list[dict[str, Any]]:
-    """Passages then the question, in one user turn after the cached static system prompt."""
+def earlier_turn(previous: PreviousTurn | None) -> str:
+    """The naive multi-turn treatment (ADR-057): the earlier question and answer as plain text,
+    ``""`` for a first turn."""
+    if previous is None:
+        return ""
+    answer = f"\nAnswer: {previous.answer}" if previous.answer else ""
+    return f"Earlier in this conversation:\nQuestion: {previous.question}{answer}\n\n"
+
+
+def build_messages(
+    question: str, passages: list[Passage], previous: PreviousTurn | None = None
+) -> list[dict[str, Any]]:
+    """Passages then the question, in one user turn after the cached static system prompt. A
+    follow-up has the earlier question and answer ahead of the question."""
     return [
         {
             "role": "user",
-            "content": f"Passages:\n\n{format_passages(passages)}\n\nQuestion: {question}",
+            "content": f"Passages:\n\n{format_passages(passages)}\n\n"
+            f"{earlier_turn(previous)}Question: {question}",
         }
     ]
 
@@ -226,11 +240,15 @@ class BaselineSystem:
 
     # --- the system --------------------------------------------------------------------
 
-    def answer(self, question: str, cfg: EvalCfg) -> Answer:
+    def answer(self, question: str, cfg: EvalCfg, previous: PreviousTurn | None = None) -> Answer:
         from eval.systems import record_retrieval, record_route
 
         record_route("dense")
-        vector = [float(x) for x in self._get_embedder().embed_queries([question])[0]]
+        # a follow-up is searched with the earlier question and answer in front (ADR-057)
+        query = question
+        if previous is not None:
+            query = " ".join(p for p in (previous.question, previous.answer, question) if p)
+        vector = [float(x) for x in self._get_embedder().embed_queries([query])[0]]
         retrieve = self._retrieve or self._default_retrieve(cfg.dsn)
         hits = retrieve(vector, cfg.top_k, cfg.ef_search)
         ids = [h.chunk_id for h in sorted(hits, key=lambda h: h.rank)]
@@ -248,7 +266,7 @@ class BaselineSystem:
         answer, _ = cfg.llm.structured(
             cfg.composer,
             self._system_prompt,
-            build_messages(question, passages),
+            build_messages(question, passages, previous),
             Answer,
             max_tokens=MAX_ANSWER_TOKENS,
         )

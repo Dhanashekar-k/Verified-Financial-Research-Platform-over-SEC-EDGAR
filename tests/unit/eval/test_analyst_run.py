@@ -46,9 +46,10 @@ def test_the_families_load_from_the_drafts_with_their_own_dev_and_test_splits(
     assert {n for n, _, _ in both} == set(NAMES)
 
 
-def test_the_multi_turn_family_is_refused_not_silently_skipped(sets_dir: Path) -> None:
-    with pytest.raises(SystemExit, match="conversation runner"):
-        run._load_rows(["analyst_g"], "dev", sets_dir, sets_dir / "nope.json")
+def test_the_multi_turn_family_loads_one_item_per_turn(sets_dir: Path) -> None:
+    """Family G is run turn by turn (ADR-057; tests/unit/eval/test_analyst_g_run.py)."""
+    rows = run._load_rows(["analyst_g"], "dev", sets_dir, sets_dir / "nope.json")
+    assert rows and all(r.id.count("#t") == 1 for _, r, _ in rows)
 
 
 def test_an_abstaining_system_gets_abstained_everywhere_and_correct_only_on_missing_facts(
@@ -81,6 +82,9 @@ def test_an_abstaining_system_gets_abstained_everywhere_and_correct_only_on_miss
     assert by_sub["F1"]["accuracy"] == 1.0 and by_sub["F4"]["accuracy"] == 0.0
     assert {"F1", "F4"} <= set(by_sub) and by_sub["F1"]["n"] > 0
     assert not any(o.error or "scoring_error" in o.scores for o in outcomes)
+    # the method that read each verdict is kept per row (results file: per_question[i].detail)
+    scored = [o for o in outcomes if "detail" in o.scores]
+    assert scored and all(o.scores["detail"]["method"] for o in scored)
 
 
 def test_a_promoted_set_that_no_longer_matches_its_checksums_is_not_read(tmp_path: Path) -> None:

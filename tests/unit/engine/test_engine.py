@@ -255,6 +255,32 @@ def test_numeric_question_compiles_composes_and_grounds() -> None:
     assert diag.composed and diag.violations == [] and diag.plan is plan or diag.plan == plan
 
 
+def test_a_follow_up_is_planned_with_the_turn_before_it_and_the_plan_is_kept_for_the_next() -> None:
+    """ADR-057: the engine holds no conversation; the caller passes ``previous`` and takes
+    ``plan_for`` back."""
+    from app.engine.previous import FOLLOW_UP_NOTE, PreviousTurn
+
+    first = numeric_plan(periods=[PeriodRef(fiscal_year=2024)])
+    llm = ScriptedLLM(first, numeric_answer())
+    spy = Spy(CompileOutcome(results=[result()]))
+    eng = engine(spy)
+    question = "How much net income did Apple report for FY2024?"
+    eng.answer(question, cfg(llm))
+    assert llm.calls[0]["system"] == build_system_prompt(), "a first turn is planned as before"
+    kept = eng.plan_for(question)
+    assert kept is not None and kept.metrics == ["net_income"]
+    assert eng.plan_for("never asked") is None
+
+    follow = ScriptedLLM(numeric_plan(periods=[PeriodRef(fiscal_year=2024)]), numeric_answer())
+    eng.answer(
+        "And the same for the year before?",
+        cfg(follow),
+        previous=PreviousTurn(question=question, plan=kept),
+    )
+    assert follow.calls[0]["system"] == build_system_prompt() + FOLLOW_UP_NOTE
+    assert follow.calls[0]["messages"][0]["content"].startswith(f"PREVIOUS QUESTION: {question}")
+
+
 def test_a_composer_that_computes_its_own_number_is_flagged_not_hidden() -> None:
     """The M05 pitfall: a 'helpful' ratio. With the verifier off it is reported, not dropped."""
     bad = Answer(

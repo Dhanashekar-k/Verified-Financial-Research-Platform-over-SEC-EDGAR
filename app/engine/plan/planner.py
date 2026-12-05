@@ -23,6 +23,7 @@ from pydantic import BaseModel
 from app.engine.entities.resolve_company import CompanyIndex, clarification_for, resolve_company
 from app.engine.plan.catalog import CATALOG_PATH, MetricDef, load_catalog
 from app.engine.plan.schema import CompanyRef, QueryPlan
+from app.engine.previous import FOLLOW_UP_NOTE, PreviousTurn, follow_up_message
 from app.llm.types import Usage
 
 PLANNER_ROLE = "planner"
@@ -148,13 +149,26 @@ def build_system_prompt(
     )
 
 
-def plan_question(question: str, llm: LLM, *, system: str | None = None) -> tuple[QueryPlan, Usage]:
+def plan_question(
+    question: str,
+    llm: LLM,
+    *,
+    system: str | None = None,
+    previous: PreviousTurn | None = None,
+) -> tuple[QueryPlan, Usage]:
     """One Haiku call. ``system`` defaults to ``build_system_prompt()``; pass it to avoid
-    rebuilding the prompt per question."""
+    rebuilding the prompt per question. With ``previous`` (ADR-057) the follow-up note is appended
+    to the system prompt and the earlier question and plan lead the user message; without it the
+    call is exactly what it was."""
+    prompt = system if system is not None else build_system_prompt()
+    content = question
+    if previous is not None:
+        prompt += FOLLOW_UP_NOTE
+        content = follow_up_message(previous, question)
     plan, usage = llm.structured(
         PLANNER_ROLE,
-        system if system is not None else build_system_prompt(),
-        [{"role": "user", "content": question}],
+        prompt,
+        [{"role": "user", "content": content}],
         QueryPlan,
         max_tokens=MAX_PLAN_TOKENS,
     )
