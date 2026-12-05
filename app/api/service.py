@@ -61,7 +61,7 @@ class AskService:
         stub_engine: AnswerEngine | None = None,
     ) -> None:
         self.s, self.db, self.engine, self.evidence = settings, db, engine, evidence
-        self.cache = AnswerCache(db, settings.cache_ttl_days)
+        self.cache = AnswerCache(db, settings.cache_ttl_days, max(2, settings.pool_max // 3))
         self.collector, self.corpus_version = collector, corpus_version
         self._stub: AnswerEngine = stub_engine or StubEngine(settings.stub_delay_ms)
 

@@ -169,12 +169,29 @@ tf-plan: ## terraform plan
 	terraform -chdir=$(TF_DIR) plan -out=tfplan
 tf-apply: ## terraform apply (the saved plan)
 	terraform -chdir=$(TF_DIR) apply tfplan
-deploy: ## Tag-based deploy happens in GitHub Actions; this is a manual fallback (M9)
-	@echo "TODO(M9): implement"
-stop-serving: ## Stop the EC2 serving box (M9)
-	@echo "TODO(M9): implement"
-destroy-compute: ## Destroy serving/ingest/cdn modules, keep lake/budgets/IAM (M9)
-	@echo "TODO(M9): implement"
+# `deploy` is also a directory (deploy/), so the targets that share a name with a path are phony.
+.PHONY: deploy rollback start-serving stop-serving destroy-compute
+BOX_ID = $$(aws ec2 describe-instances --profile edgarqa --filters "Name=tag:Name,Values=edgarqa-serving-box" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[0].Instances[0].InstanceId' --output text)
+start-serving: ## Start the stopped serving box (spends money while it runs); YES=1 does it, else a dry run (M9)
+	@id=$(BOX_ID); test "$$id" != "None" -a -n "$$id" || { echo "no serving box found (serving_db_enabled = true and applied?)"; exit 1; }; \
+	if [ "$(YES)" != "1" ]; then echo "dry run: would start $$id (billed per second while running; the Elastic IP is billed always); add YES=1"; exit 0; fi; \
+	aws ec2 start-instances --profile edgarqa --instance-ids $$id --query 'StartingInstances[0].CurrentState.Name' --output text
+stop-serving: ## Stop the serving box (the API goes down; the disk and the Elastic IP keep billing); YES=1 does it (M9)
+	@id=$(BOX_ID); test "$$id" != "None" -a -n "$$id" || { echo "no serving box found"; exit 1; }; \
+	if [ "$(YES)" != "1" ]; then echo "dry run: would stop $$id; add YES=1"; exit 0; fi; \
+	aws ec2 stop-instances --profile edgarqa --instance-ids $$id --query 'StoppingInstances[0].CurrentState.Name' --output text
+deploy: ## Release by tag: make deploy TAG=v0.1.0 YES=1 pushes the tag; GitHub Actions builds and deploys it (M9)
+	@test -n "$(TAG)" || { echo "usage: make deploy TAG=v0.1.0 [YES=1]"; exit 2; }
+	@echo "$(TAG)" | grep -Eq '^v[0-9]+' || { echo "the tag must start with v and a number"; exit 2; }
+	@test -z "$$(git status --porcelain --untracked-files=no)" || { echo "uncommitted changes: commit first"; exit 2; }
+	@if [ "$(YES)" != "1" ]; then echo "dry run: would tag $$(git rev-parse --short HEAD) as $(TAG) and push it (starts .github/workflows/deploy.yml); add YES=1"; exit 0; fi; \
+	git tag $(TAG) && git push origin $(TAG)
+rollback: ## Roll the box back to the previous release over SSM; YES=1 does it (M9, docs/runbook.md)
+	@id=$(BOX_ID); if [ "$(YES)" != "1" ]; then echo "dry run: would run deploy.sh --rollback on $$id; add YES=1"; exit 0; fi; \
+	scripts/ssm_run.sh $$id 'bash /opt/edgarqa/releases/$$(cat /opt/edgarqa/current)/deploy/deploy.sh --rollback' 600
+destroy-compute: ## Take down the CDN, the box and its Elastic IP; keeps the lake, budgets, IAM, ECR, secrets. Back up first (docs/runbook.md). CONFIRM=yes
+	@[ "$(CONFIRM)" = "yes" ] || { echo "Refusing: pass CONFIRM=yes. First run the backup (docs/runbook.md, Teardown): the box's disk holds tenants, keys, usage_log and feedback."; exit 1; }
+	terraform -chdir=$(TF_DIR) destroy -target=module.cdn -target='module.serving_db.aws_eip.box[0]' -target='module.serving_db.aws_instance.box[0]'
 destroy-all: ## Destroy everything except the lake bucket (needs CONFIRM=yes)
 	@[ "$(CONFIRM)" = "yes" ] || (echo "Refusing: pass CONFIRM=yes" && exit 1)
 	@echo "TODO(M12): implement"

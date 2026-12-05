@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly backup of the API's user tables
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

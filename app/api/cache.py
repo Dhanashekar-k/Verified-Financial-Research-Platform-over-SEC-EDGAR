@@ -20,11 +20,13 @@ import hashlib
 import json
 import re
 import struct
+import threading
 import time
 from collections.abc import Callable
 from typing import Any, Literal
 
 from app.api.db import Database
+from app.api.errors import ApiError
 
 Role = Literal["hit", "follower", "leader"]
 _TRAILING = re.compile(r"[\s.?!,;:]+$")
@@ -68,8 +70,13 @@ def _lock_id(key: str) -> int:
 
 
 class AnswerCache:
-    def __init__(self, db: Database, ttl_days: int = 7) -> None:
+    def __init__(self, db: Database, ttl_days: int = 7, max_leaders: int = 16) -> None:
         self._db, self._ttl_days = db, ttl_days
+        # A leader holds one pooled connection (its advisory lock) for the whole engine call, so
+        # the number of concurrent leaders is capped well below the pool: the rest of the pool
+        # stays free for the guards and the cache reads, and a burst of distinct questions queues
+        # here instead of exhausting the pool.
+        self._leaders = threading.BoundedSemaphore(max_leaders)
 
     def get(self, key: str) -> dict[str, Any] | None:
         with self._db.conn() as c:
@@ -111,16 +118,21 @@ class AnswerCache:
             hit = self.get(key)
             if hit is not None:
                 return hit, ("follower" if waited else "hit")
-            with self._db.conn() as c:
-                got = c.execute("SELECT pg_try_advisory_lock(%s)", (lock,)).fetchone()
-                if got is not None and got[0]:
-                    try:
-                        hit = self.get(key)  # a leader may have finished between the two looks
-                        if hit is not None:
-                            return hit, ("follower" if waited else "hit")
-                        return compute(), "leader"
-                    finally:
-                        c.execute("SELECT pg_advisory_unlock(%s)", (lock,))
+            if not self._leaders.acquire(timeout=max(0.0, deadline - clock())):
+                raise ApiError(503, "busy", "The service is busy; please retry.")
+            try:
+                with self._db.conn() as c:
+                    got = c.execute("SELECT pg_try_advisory_lock(%s)", (lock,)).fetchone()
+                    if got is not None and got[0]:
+                        try:
+                            hit = self.get(key)  # a leader may have finished between the looks
+                            if hit is not None:
+                                return hit, ("follower" if waited else "hit")
+                            return compute(), "leader"
+                        finally:
+                            c.execute("SELECT pg_advisory_unlock(%s)", (lock,))
+            finally:
+                self._leaders.release()
             if clock() >= deadline:
                 return compute(), "leader"
             waited = True
