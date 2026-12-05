@@ -318,6 +318,7 @@ def generate(
         split_items, preassigned={k: ctx.side(k) for it in split_items for k in it.keys}
     )
     numeric_rows = review.pick_numeric_rows(row_cands, SEED)
+    f1_rows = review.pick_f1_rows(row_cands, SEED)  # 5 missing-fact rows, checked by hand too
     summary = {
         "design": pin,
         "seed": SEED,
@@ -365,8 +366,10 @@ def generate(
         "second_source_enabled": companyfacts is not None,
         "family_drops": dict(ctx.drops),
         "notes": [
-            "F1 absence is checked against us-gaap tags only: a company's own extension tags "
-            "(custom taxonomy) for the same item are not seen. Known limit, not solved.",
+            "F1 absence is checked against the us-gaap probe tags AND the labels of the filing's "
+            "face-statement lines (any tag, extension tags included): a candidate whose filing "
+            "has a line labelled like the item is dropped. Five F1 rows go to the numeric review "
+            "sheet for a hand check; they are not part of the 30-row A-D agree count.",
         ],
         "review_numeric": {
             "n": len(numeric_rows),
@@ -374,6 +377,7 @@ def generate(
             "agree": None,
             "required_agree": review.MIN_AGREE,
         },
+        "review_f1": {"n": len(f1_rows), "ids": [r.id for r, _ in f1_rows]},
         "review_text": {"n": len(draft_rows)},
         "router_pool": {"path": pool_out.relative_to(drafts_root.resolve()).as_posix()},
     }
@@ -435,7 +439,7 @@ def generate(
     # the sheet is written last of the bound files and carries their hashes
     safe_write_text(
         out_dir / "review_numeric.md",
-        review.numeric_sheet(numeric_rows, source, review.compute_hashes(out_dir)),
+        review.numeric_sheet(numeric_rows, source, review.compute_hashes(out_dir), f1_rows=f1_rows),
         drafts_root=drafts_root,
     )
     if draft_rows:

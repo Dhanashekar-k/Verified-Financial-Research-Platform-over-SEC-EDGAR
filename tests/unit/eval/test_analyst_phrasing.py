@@ -244,5 +244,5 @@ def test_the_readme_states_what_is_not_measured_and_the_cap_arithmetic() -> None
     assert "Time: `NOT MEASURED`" in text and "10 to 20 minutes" not in text
     assert "0.6 + 1.5 + 0.4 = $2.50" in text and "plus $0.4" not in text
     assert "cassettes under `eval/cassettes/analyst_v2_" in text
-    assert "not protected by a hook" in text
+    assert "protected by the edit hook" in text and "not protected by a hook" not in text
     assert "extension tags" in text  # the F1 limit

@@ -49,8 +49,9 @@ Time: `NOT MEASURED`. The dominant step is companyfacts, one company at a time t
 Side effects outside `eval/sets/drafts/`: the LLM client in `record` or `batch` mode may write
 cassettes under `eval/cassettes/analyst_v2_*` (not gold, not drafts, and not covered by the output
 guard, which only confines the files this generator writes itself). `eval/gen/analyst_v2_prereg.json`
-is not protected by a hook; git history is the control, and the guard compares the design file with
-the pin and with `git log`, not the pin with anything.
+and the promoted `eval/sets/analyst_v2/` are protected by the edit hook (`.claude/hooks/protect-paths.sh`,
+2026-12-05; drafts stay writable); git history is the control for the pin, and the guard compares the
+design file with the pin and with `git log`, not the pin with anything.
 
 ## Outputs (`eval/sets/drafts/analyst_v2/` unless noted)
 
@@ -84,10 +85,12 @@ a filing companyfacts does not carry is `unchecked`, counted in the summary).
 
 ## Assumptions and known limits
 
-- F1 absence is checked against us-gaap tags only (the facts view and the us-gaap section of
-  companyfacts). A company's own extension tags for the same item are not seen, so a company that
-  reports inventory under a custom tag can still produce an F1 item. Known limit, not solved; it
-  is also in `summary.json` under `notes`.
+- F1 absence is checked against the us-gaap probe tags (the facts view and the us-gaap section of
+  companyfacts) and against the labels of the filing's face-statement lines under any tag: a
+  candidate whose filing has a balance-sheet, income-statement or cash-flow line labelled like the
+  item (a company's own extension tags included) is dropped. Five F1 rows are added to
+  `review_numeric.md` for a hand check against the filing; they sit outside the 30-row A to D
+  count. A filing whose statement lines are unknown drops the candidate (fail closed).
 - The split is connected over every company an item names. Each company's side is fixed before any
   item is picked (within each SIC division the 30% with the smallest seeded hash are dev; a company
   with a person-written question is test), and multi-company items are only drawn inside one side.

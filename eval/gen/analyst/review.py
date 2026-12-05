@@ -3,7 +3,10 @@
 ``review_text.md``: every family E item (60): question, cited passage, gold points, and a
 decision line (accept, edit or reject). ``review_numeric.md``: 30 rows stratified across A to D:
 the SQL value, the filing URL, the statement line to check and a verdict line (agree or
-disagree). The sheets are plain markdown so they can be edited in any editor.
+disagree), then a separate section of 5 F1 rows (missing fact: the claim to check is that the
+face statements carry no line for the item under any label). The F1 section uses ``F1-n``
+headings, so ``parse_numeric_sheet`` (the A to D check promotion counts) does not read it;
+``parse_f1_sheet`` does. The sheets are plain markdown so they can be edited in any editor.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ from eval.gen.analyst.source import FactSource
 from eval.schemas import AnalystRow
 
 NUMERIC_ROWS = 30
+F1_ROWS = 5
 NUMERIC_SUBTYPES = ("A1", "A2", "A3", "A4", "B1", "B2", "B3", "C1", "C2", "C3", "C4", "C5")
 NUMERIC_SUBTYPES += ("D1", "D2", "D3")
 MIN_AGREE = 28
@@ -71,6 +75,22 @@ def pick_numeric_rows(
     return out
 
 
+def pick_f1_rows(rows: list[tuple[AnalystRow, Cand]], seed: int) -> list[tuple[AnalystRow, Cand]]:
+    """Five generator F1 rows in seeded order, spread over distinct items first (inventory, R&D,
+    cost of revenue, gross profit) so the check does not look at one concept five times."""
+    f1 = [(r, c) for r, c in rows if r.subtype == "F1" and r.author == "generator"]
+    f1.sort(key=lambda rc: stable_int("f1n", rc[0].id, seed))
+    out: list[tuple[AnalystRow, Cand]] = []
+    for distinct in (True, False):
+        for r, c in f1:
+            item = c.metrics[0]
+            if (r, c) in out or (distinct and any(o[1].metrics[0] == item for o in out)):
+                continue
+            if len(out) < F1_ROWS:
+                out.append((r, c))
+    return out
+
+
 BOUND_RE = re.compile(r"^- sha256 (\S+) ([0-9a-f]{64})$", re.M)
 
 
@@ -102,7 +122,10 @@ def parse_hashes(text: str) -> dict[str, str]:
 
 
 def numeric_sheet(
-    rows: list[tuple[AnalystRow, Cand]], source: FactSource, hashes: dict[str, str]
+    rows: list[tuple[AnalystRow, Cand]],
+    source: FactSource,
+    hashes: dict[str, str],
+    f1_rows: list[tuple[AnalystRow, Cand]] | None = None,
 ) -> str:
     lines = [
         "# analyst_v2 numeric spot check (30 rows)",
@@ -125,7 +148,55 @@ def numeric_sheet(
                 f"{source.filing_url(f.cik, f.accession)}"
             )
         lines += ["- Verdict: pending", ""]
+    if f1_rows:
+        lines += f1_section(f1_rows, source)
     return "\n".join(lines) + "\n"
+
+
+def f1_section(f1_rows: list[tuple[AnalystRow, Cand]], source: FactSource) -> list[str]:
+    """The F1 rows of the numeric sheet: the gold says the item is not reported, so what is
+    checked is that no face-statement line carries it, under any label or tag."""
+    lines = [
+        f"## F1 missing-fact check ({len(f1_rows)} rows)",
+        "",
+        "The gold for these rows is that the filing does not report the item. Open the filing and "
+        "read the balance sheet, the income statement and the cash flow statement. Set the "
+        "`Verdict:` line to `agree` if no line on any of them is the item (under any label, "
+        "including a line that uses the company's own tag), else `disagree`. Every F1 row should "
+        "agree; a disagreement means the generator's absence rule has a hole and goes back for a "
+        "fix.",
+        "",
+    ]
+    for i, (row, cand) in enumerate(f1_rows, start=1):
+        item = METRICS[cand.metrics[0]].label
+        urls = ", ".join(source.filing_url(cand.cik, a) for a in cand.extra.get("accessions", []))
+        lines += [
+            f"### F1-{i}. {row.id} (F1)",
+            f"- Question: {row.question}",
+            f"- Gold: not reported ({row.gold.detail})",
+            f"- Filing: fiscal year {cand.primary_fy}, {urls or 'URL not on record'}",
+            f'- Statement line to look for: "{item}" or a line worded like '
+            f"{', '.join(repr(t) for t in cand.extra.get('label_terms', [])[:6])}",
+            "- Verdict: pending",
+            "",
+        ]
+    return lines
+
+
+def parse_f1_sheet(text: str) -> list[NumericVerdict]:
+    """The verdicts of the F1 section (``### F1-n. <id>`` headings)."""
+    out: list[NumericVerdict] = []
+    cur: str | None = None
+    for line in text.splitlines():
+        if m := re.match(r"^### F1-\d+\. (\S+)", line):
+            cur = m.group(1)
+        elif cur and (m := re.match(r"^- Verdict:\s*(\w+)", line)):
+            v = m.group(1).lower()
+            if v not in VERDICTS:
+                raise ValueError(f"{cur}: verdict {v!r} is not one of {VERDICTS}")
+            out.append(NumericVerdict(cur, v))
+            cur = None
+    return out
 
 
 @dataclass(frozen=True)

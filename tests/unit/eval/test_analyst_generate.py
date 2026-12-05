@@ -285,6 +285,10 @@ def test_summary_records_the_pin_and_every_quota(world) -> None:
     assert len(rn["ids"]) == len(set(rn["ids"])) == 30
     assert s["second_source_enabled"] is True
     assert any("extension tags" in n for n in s["notes"])  # the F1 limit is stated
+    f1 = s["review_f1"]  # five missing-fact rows are checked by hand, outside the 30
+    assert f1["n"] == len(f1["ids"]) <= 5 and not set(f1["ids"]) & set(rn["ids"])
+    sheet = (world[2] / "analyst_v2/review_numeric.md").read_text()
+    assert ("F1 missing-fact check" in sheet) == bool(f1["n"])
     on_disk = json.loads((world[2] / "analyst_v2/summary.json").read_text())
     assert on_disk["quotas"]["metrics"]["distinct"] == s["quotas"]["metrics"]["distinct"]
 

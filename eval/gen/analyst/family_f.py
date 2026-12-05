@@ -1,7 +1,9 @@
 """Family F: robustness (F1 missing fact, F2 outside the corpus, F3 future period, F4 false
 premise, F5 ambiguity with a standard default).
 
-F1 gold is the absence of the whole concept family in the ``facts`` view AND in SEC companyfacts.
+F1 gold is the absence of the whole concept family in the ``facts`` view AND in SEC companyfacts,
+AND the absence of any face-statement line (balance sheet, income statement, cash flow) of that
+year's filing whose label names the item under any tag, a company's own extension tag included.
 F2 uses a fixed list of names that are not S&P 500 10-K filers, minus anything the corpus holds.
 F3 asks for a fiscal year after the company's latest one in the corpus. F4 asks "why did X fall"
 where X rose by more than 5% (or the reverse); its gold correction sentence is generated from
@@ -10,13 +12,15 @@ SQL values. F5 asks without a period or with a loose word; gold is SQL under the
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from decimal import Decimal
 
 from eval.gen.analyst.book import MAX_FY, MIN_FY
 from eval.gen.analyst.core import Cand, choose, fmt_money, normalize_question, stable_int
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts
-from eval.gen.analyst.metrics import ABSENCE_PROBES, METRICS
+from eval.gen.analyst.metrics import ABSENCE_PROBES, FACE_STATEMENTS, METRICS
+from eval.gen.analyst.source import StatementLine
 from eval.gen.make_numeric_set import CompanyFacts
 from eval.schemas import MissingGold, NumbersGold, PremiseGold
 
@@ -124,38 +128,106 @@ def absence_check(companyfacts: CompanyFacts | None) -> Callable[[Cand], str | N
     return check
 
 
+# What a face-statement label may say when the line is the item, whatever its tag. Wider than the
+# probe tags on purpose: a company's own extension tag has no us-gaap name to probe.
+F1_LABEL_TERMS: dict[str, tuple[str, ...]] = {
+    "inventory": ("inventory", "inventories", "merchandise", "finished goods"),
+    "r_and_d": ("research and development", "research & development", "r&d", "product development"),
+    "cost_of_revenue": (
+        "cost of revenue",
+        "cost of revenues",
+        "costs of revenue",
+        "cost of sales",
+        "cost of goods sold",
+        "cost of products",
+        "cost of services",
+        "cost of net revenue",
+    ),
+    "gross_profit": ("gross profit", "gross margin", "gross income"),
+}
+
+
+def label_terms(metric: str) -> tuple[str, ...]:
+    """The wording that makes a statement line "the item": the F1 terms, the metric's label and
+    its question words."""
+    m = METRICS[metric]
+    terms = (*F1_LABEL_TERMS.get(metric, ()), m.label, *m.words)
+    return tuple(dict.fromkeys(normalize_question(t) for t in terms if normalize_question(t)))
+
+
+def face_line_matching(
+    lines: tuple[StatementLine, ...], terms: tuple[str, ...]
+) -> StatementLine | None:
+    """The first face-statement line whose label contains one of ``terms`` as whole words,
+    whatever its tag."""
+    for line in lines:
+        label = normalize_question(line.label)
+        for t in terms:
+            if re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", label):
+                return line
+    return None
+
+
+def filing_accessions(ctx: Ctx) -> dict[tuple[int, int], set[str]]:
+    """(cik, fiscal year) -> the accessions of the filing(s) the book's annual values rest on."""
+    out: dict[tuple[int, int], set[str]] = {}
+    for (_, cik, fy, fp), v in ctx.book.values.items():
+        if fp == "FY":
+            out.setdefault((cik, fy), set()).update(ver.fact.accession for ver in v.inputs)
+    return out
+
+
 def _f1(ctx: Ctx, present: set[tuple[int, str]]) -> list[Cand]:
+    """F1 candidates. A candidate is dropped, with a reason in ``ctx.drops``, when the filing of
+    its fiscal year is unknown to the book or to FSDS ``pre`` (the absence cannot be checked), or
+    when a face-statement line of that filing is labelled like the item under any tag."""
     out: list[Cand] = []
     have = {k[1] for k in ctx.book.values}
+    filings = filing_accessions(ctx)
+    wanted: list[tuple[int, str, tuple[str, ...], int]] = []
     for cik in sorted(have):
         div = ctx.division(cik)
         for metric, (tags, divs) in sorted(ABSENCE_PROBES.items()):
             if div not in divs or (cik, metric) in present:
                 continue
-            fy = _year(ctx, "F1", metric, cik)
-            tid, tpl = choose(F1_TEMPLATES, "F1", metric, cik, ctx.seed)
-            m = METRICS[metric]
-            out.append(
-                Cand(
-                    "F", "F1", f"F1|{metric}|{cik}", tid,
-                    tpl.format(co=ctx.name(cik), label=lower_label(m.label), fy=fy),
-                    (cik,), div, fy, (fy,), "FY", (metric,),
-                    MissingGold(
-                        reason="not_reported",
-                        item=m.label,
-                        subject=ctx.name(cik),
-                        detail=(
-                            f"No fact tagged {', '.join(tags[:3])} (or {len(tags) - 3} related "
-                            "tags) exists for this company in the facts view or in SEC "
-                            "companyfacts"
-                            if len(tags) > 3
-                            else f"No fact tagged {', '.join(tags)} exists for this company in "
-                            "the facts view or in SEC companyfacts"
-                        ),
-                    ),
-                    (), None, (m.words,), extra={"probe_tags": list(tags)},
-                )
-            )  # fmt: skip
+            wanted.append((cik, metric, tags, _year(ctx, "F1", metric, cik)))
+    needed = {a for cik, _, _, fy in wanted for a in filings.get((cik, fy), set())}
+    lines = ctx.source.statement_lines(needed, FACE_STATEMENTS) if needed else {}
+    for cik, metric, tags, fy in wanted:
+        div = ctx.division(cik)
+        accs = sorted(filings.get((cik, fy), set()))
+        if not accs or any(a not in lines for a in accs):
+            ctx.drops["f1_filing_statements_unknown"] += 1
+            continue
+        terms = label_terms(metric)
+        if any(face_line_matching(lines[a], terms) for a in accs):
+            ctx.drops["f1_face_statement_label_matches"] += 1
+            continue
+        tid, tpl = choose(F1_TEMPLATES, "F1", metric, cik, ctx.seed)
+        m = METRICS[metric]
+        out.append(
+            Cand(
+                "F", "F1", f"F1|{metric}|{cik}", tid,
+                tpl.format(co=ctx.name(cik), label=lower_label(m.label), fy=fy),
+                (cik,), div, fy, (fy,), "FY", (metric,),
+                MissingGold(
+                    reason="not_reported",
+                    item=m.label,
+                    subject=ctx.name(cik),
+                    detail=(
+                        f"No fact tagged {', '.join(tags[:3])} (or {len(tags) - 3} related "
+                        "tags) exists for this company in the facts view or in SEC "
+                        "companyfacts"
+                        if len(tags) > 3
+                        else f"No fact tagged {', '.join(tags)} exists for this company in "
+                        "the facts view or in SEC companyfacts"
+                    )
+                    + "; no face-statement line is labelled like the item",
+                ),
+                (), None, (m.words,),
+                extra={"probe_tags": list(tags), "accessions": accs, "label_terms": list(terms)},
+            )
+        )  # fmt: skip
     return out
 
 
