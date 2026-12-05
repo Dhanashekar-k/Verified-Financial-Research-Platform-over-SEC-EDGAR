@@ -1,0 +1,126 @@
+{
+  "Comment": "M10 daily ingestion: discover, then for each day with work: wait for the workers, merge, refresh companyfacts. A task error fails the execution; EventBridge mails it (ADR-080).",
+  "TimeoutSeconds": 14400,
+  "StartAt": "Discover",
+  "States": {
+    "Discover": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${discover_arn}",
+        "Payload.$": "$"
+      },
+      "ResultSelector": {
+        "days.$": "$.Payload.days"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 10,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "AnyDays"
+    },
+    "AnyDays": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.days[0]",
+          "IsPresent": true,
+          "Next": "EachDay"
+        }
+      ],
+      "Default": "NothingToDo"
+    },
+    "NothingToDo": {
+      "Type": "Succeed"
+    },
+    "EachDay": {
+      "Type": "Map",
+      "ItemsPath": "$.days",
+      "MaxConcurrency": 1,
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "CheckDrain",
+        "States": {
+          "CheckDrain": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Parameters": {
+              "FunctionName": "${drain_arn}",
+              "Payload": { "day.$": "$.day" }
+            },
+            "ResultSelector": {
+              "drained.$": "$.Payload.drained"
+            },
+            "ResultPath": "$.drain",
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 10,
+                "MaxAttempts": 3,
+                "BackoffRate": 2
+              }
+            ],
+            "Next": "Drained"
+          },
+          "Drained": {
+            "Type": "Choice",
+            "Choices": [
+              {
+                "Variable": "$.drain.drained",
+                "BooleanEquals": true,
+                "Next": "Merge"
+              }
+            ],
+            "Default": "WaitForWorkers"
+          },
+          "WaitForWorkers": {
+            "Type": "Wait",
+            "Seconds": 60,
+            "Next": "CheckDrain"
+          },
+          "Merge": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Parameters": {
+              "FunctionName": "${merge_arn}",
+              "Payload": { "day.$": "$.day" }
+            },
+            "ResultPath": null,
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 10,
+                "MaxAttempts": 3,
+                "BackoffRate": 2
+              }
+            ],
+            "Next": "CompanyFacts"
+          },
+          "CompanyFacts": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Parameters": {
+              "FunctionName": "${companyfacts_arn}",
+              "Payload": { "day.$": "$.day" }
+            },
+            "ResultPath": null,
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 10,
+                "MaxAttempts": 3,
+                "BackoffRate": 2
+              }
+            ],
+            "End": true
+          }
+        }
+      },
+      "End": true
+    }
+  }
+}

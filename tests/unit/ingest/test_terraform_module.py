@@ -1,0 +1,73 @@
+"""Static checks on `infra/terraform/modules/ingest` that need no terraform binary: the handlers the
+module names exist, the state machine template is valid ASL JSON that only uses defined states and
+placeholders, and the default SEC rates respect Hard rule 9. (The variable validation itself is
+exercised by `terraform test`, see tests/rates.tftest.hcl in the module.)"""
+
+from __future__ import annotations
+
+import importlib
+import json
+import re
+from pathlib import Path
+
+MODULE = Path(__file__).resolve().parents[3] / "infra" / "terraform" / "modules" / "ingest"
+MAIN = (MODULE / "main.tf").read_text()
+VARIABLES = (MODULE / "variables.tf").read_text()
+
+
+def test_every_handler_named_in_the_module_is_a_function_of_the_handlers_module() -> None:
+    handlers = importlib.import_module("pipelines.ingest.handlers")
+    named = re.findall(r'handler = "([\w.]+)"', MAIN)
+
+    assert len(named) == 6
+    for dotted in named:
+        module, _, func = dotted.rpartition(".")
+        assert module == "pipelines.ingest.handlers"
+        assert callable(getattr(handlers, func)), dotted
+
+
+def test_the_state_machine_template_is_valid_asl_with_every_target_defined() -> None:
+    text = (MODULE / "state_machine.asl.json.tftpl").read_text()
+    placeholders = set(re.findall(r"\$\{(\w+)\}", text))
+    assert placeholders == {"discover_arn", "drain_arn", "merge_arn", "companyfacts_arn"}
+    machine = json.loads(re.sub(r"\$\{(\w+)\}", r"arn:\1", text))
+
+    def check(states: dict[str, dict[str, object]], start: str) -> None:
+        assert start in states
+        for name, state in states.items():
+            nexts = [state.get("Next"), state.get("Default")]
+            nexts += [c["Next"] for c in state.get("Choices", [])]  # type: ignore[attr-defined]
+            for target in filter(None, nexts):
+                assert target in states, f"{name} -> {target}"
+            if state["Type"] not in ("Choice", "Succeed", "Fail"):
+                assert state.get("Next") or state.get("End"), name
+            if state["Type"] == "Map":
+                inner = state["ItemProcessor"]  # type: ignore[index]
+                check(inner["States"], inner["StartAt"])  # type: ignore[index]
+
+    check(machine["States"], machine["StartAt"])
+    assert machine["TimeoutSeconds"] > 0  # a stuck drain loop fails instead of waiting forever
+    each = machine["States"]["EachDay"]
+    assert each["MaxConcurrency"] == 1  # days are processed one after the other
+    loop = each["ItemProcessor"]["States"]
+    assert loop["WaitForWorkers"]["Next"] == "CheckDrain"  # Wait -> Choice -> Wait loop
+
+
+def test_the_default_sec_rates_stay_within_eight_requests_a_second() -> None:
+    block = re.search(r"default = \{\s*(.*?)\}", VARIABLES, re.S)
+    assert block
+    values = {k: float(v) for k, v in re.findall(r"(\w+)\s*=\s*([\d.]+)", block.group(1))}
+
+    workers = values["workers_concurrency"] * values["workers_rate"] + values["probe_rate"]
+    phase = values["phase_rate"] + values["probe_rate"]
+
+    assert values["workers_concurrency"] == 2 and values["workers_rate"] <= 4
+    assert workers <= 8 and phase <= 8
+
+
+def test_lambdas_are_outside_a_vpc_and_the_queues_have_the_specified_redrive() -> None:
+    assert "vpc_config" not in MAIN
+    assert "maxReceiveCount     = 3" in MAIN
+    assert re.search(r"batch_size\s*=\s*1\b", MAIN)
+    assert "retention_in_days = var.log_retention_days" in MAIN
+    assert re.search(r"log_retention_days\".*?default\s*=\s*7", VARIABLES, re.S)

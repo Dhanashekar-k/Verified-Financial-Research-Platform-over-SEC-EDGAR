@@ -7,6 +7,11 @@ output "role_arn" {
   value = var.enabled ? aws_iam_role.box[0].arn : null
 }
 
+output "role_name" {
+  description = "The box's instance role name (null when disabled): the ingest module attaches the incremental loader's read policy to it."
+  value       = var.enabled ? aws_iam_role.box[0].name : null
+}
+
 output "public_dns" {
   description = "The Elastic IP's public DNS name: the CloudFront origin (null when disabled)."
   value       = var.enabled ? aws_eip.box[0].public_dns : null

@@ -41,3 +41,13 @@ output "github_deploy_role_arn" {
   description = "Set as the repository variable AWS_DEPLOY_ROLE_ARN for the deploy workflow."
   value       = one(module.github_oidc[*].role_arn)
 }
+
+output "ingest_repository_url" {
+  description = "Where `make ingest-image` pushes the ingestion Lambda image."
+  value       = module.ingest.repository_url
+}
+
+output "ingest_serving_loads_queue_url" {
+  description = "EDGARQA_SERVING_LOADS_QUEUE_URL for the box's incremental loader."
+  value       = module.ingest.serving_loads_queue_url
+}

@@ -3,3 +3,8 @@ account_id  = "123456789012"                       # 12-digit AWS account ID
 region      = "us-east-2"
 alert_email = "you@example.com"                    # receives budget alerts
 github_repo = "your-github-user/edgar-verified-qa" # owner/name
+
+# M10 ingestion (optional; without a tag only the repository, queues, topic and IAM are created)
+# ingest_sec_user_agent = "Your Name your.name@example.org"
+# ingest_image_tag      = "<git sha pushed by make ingest-image>"
+# ingest_schedule_state = "DISABLED"

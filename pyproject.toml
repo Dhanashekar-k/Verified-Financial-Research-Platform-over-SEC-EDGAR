@@ -80,6 +80,10 @@ select = ["E", "F", "I", "UP", "B", "W"]
 # Interface-spec docstring tables in a stub Shekar will rewrite (edits to it are hook-blocked).
 # Remove this line once the module is implemented.
 "pipelines/spark/fiscal.py" = ["E501"]
+# Data-table style test rows (one fact or filing per line).
+"tests/unit/ingest/*" = ["E501"]
+"tests/integration/test_xxhash_spark.py" = ["E501"]
+"tests/integration/test_incremental_loader_pg.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
