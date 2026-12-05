@@ -78,8 +78,31 @@ ERROR_TYPES = (
     "altered_quote",
     "calc_scale",
     "calc_arithmetic",
+    "wrong_number_in_text",
+    "direction_word",
+    "calc_text_number",
+    "text_number_invented",
 )
 CONTROL = "correct"
+# The check each type is meant to be caught by. A fact swap is also caught by the compiler-built
+# expression rule (provenance_exec); ``caught_by_intended`` says how many were caught by this one.
+INTENDED = {
+    "wrong_year": "metadata_match",
+    "scale_off_1000": "provenance_exec",
+    "wrong_company": "metadata_match",
+    "swapped_metric": "metadata_match",
+    "bad_arithmetic": "provenance_exec",
+    "altered_quote": "quote_substring",
+    "calc_scale": "provenance_exec",
+    "calc_arithmetic": "provenance_exec",
+    "wrong_number_in_text": "number_in_text",
+    "direction_word": "metadata_match",
+    "calc_text_number": "number_in_text",
+    "text_number_invented": "number_in_text",
+}
+# Documented limit (ADR-057): a text claim's own numbers are no longer checked, so this type is
+# expected to be MISSED; it is in the set so the limit is measured, not assumed.
+KNOWN_LIMIT = ("text_number_invented",)
 Category = Literal[
     "wrong_year",
     "scale_off_1000",
@@ -89,6 +112,10 @@ Category = Literal[
     "altered_quote",
     "calc_scale",
     "calc_arithmetic",
+    "wrong_number_in_text",
+    "direction_word",
+    "calc_text_number",
+    "text_number_invented",
     "correct",
 ]
 
@@ -522,6 +549,64 @@ def mutate_calc_arithmetic(claim: Claim, *_: Any) -> list[Mutation]:
     return out
 
 
+_SWAPS = (
+    ("increased", "decreased"), ("decreased", "increased"), ("rose", "fell"), ("fell", "rose"),
+    ("grew", "declined"), ("declined", "grew"), ("higher", "lower"), ("lower", "higher"),
+    ("up", "down"), ("down", "up"),
+)  # fmt: skip
+
+
+def mutate_number_in_text(claim: Claim, *_: Any) -> list[Mutation]:
+    """The text writes a different number; the value, display and provenance are right."""
+    if claim.value is None or not claim.display or claim.display not in claim.text:
+        return []
+    new = _shown(claim.value * Decimal("1.1"), claim.unit)
+    if new is None or new == claim.display:
+        return []
+    return [
+        (
+            "text_number_plus_10_percent",
+            _edit(claim, text=claim.text.replace(claim.display, new)),
+            f"the text writes {new}; value, display and provenance say {claim.display}",
+        )
+    ]
+
+
+def mutate_direction(claim: Claim, *_: Any) -> list[Mutation]:
+    for old, new in _SWAPS:
+        m = re.search(rf"\b{old}\b", claim.text)
+        if m:
+            text = claim.text[: m.start()] + new + claim.text[m.end() :]
+            return [
+                ("direction_word_reversed", _edit(claim, text=text), f"{old!r} written as {new!r}")
+            ]
+    return []
+
+
+def mutate_calc_text(claim: Claim, *_: Any) -> list[Mutation]:
+    if not isinstance(claim.provenance, CalcProvenance):
+        return []
+    return [
+        (
+            "invented_comparison_figure",
+            _edit(claim, text=claim.text.rstrip() + " That is up from 9.99x a year earlier."),
+            "the text adds a figure no input or result states",
+        )
+    ]
+
+
+def mutate_text_number(claim: Claim, *_: Any) -> list[Mutation]:
+    if not isinstance(claim.provenance, ChunkProvenance):
+        return []
+    return [
+        (
+            "invented_percent",
+            _edit(claim, text=claim.text.rstrip().rstrip(".") + ", an increase of 40%."),
+            "the claim adds a percentage its quote does not state (the removed rule)",
+        )
+    ]
+
+
 # --- building -------------------------------------------------------------------------------------
 
 MUTATORS: dict[str, Callable[..., list[Mutation]]] = {
@@ -533,6 +618,10 @@ MUTATORS: dict[str, Callable[..., list[Mutation]]] = {
     "altered_quote": mutate_quote,
     "calc_scale": mutate_calc_scale,
     "calc_arithmetic": mutate_calc_arithmetic,
+    "wrong_number_in_text": mutate_number_in_text,
+    "direction_word": mutate_direction,
+    "calc_text_number": mutate_calc_text,
+    "text_number_invented": mutate_text_number,
 }
 APPLIES_TO: dict[str, tuple[str, ...]] = {
     "wrong_year": ("expr",),
@@ -543,6 +632,10 @@ APPLIES_TO: dict[str, tuple[str, ...]] = {
     "altered_quote": ("chunk",),
     "calc_scale": ("calc",),
     "calc_arithmetic": ("calc",),
+    "wrong_number_in_text": ("expr",),
+    "direction_word": ("expr",),
+    "calc_text_number": ("calc",),
+    "text_number_invented": ("chunk",),
 }
 
 
@@ -578,7 +671,7 @@ def _same_value(row: InjectedRow, trace: Trace) -> bool:
     p, q = row.base.provenance, row.claim.provenance
     if not (isinstance(p, CalcProvenance) and isinstance(q, CalcProvenance)):
         return False
-    if row.claim.value is None:
+    if p == q or row.claim.value is None:  # a text-only change cannot be an equivalent mutant
         return False
     facts = {i: trace.facts[i].value for i in (x.fact_id for x in p.inputs) if i in trace.facts}
     passages = {
@@ -640,7 +733,7 @@ def build(
                 if by_variant[variant] and len(picked) < PER_CATEGORY:
                     picked.append(by_variant[variant].pop(0))
         rows.extend(picked)
-    controls = list(keepable)
+    controls = list(bases)  # every base, kept or not: a dropped control is a false flag
     rng.shuffle(controls)
     rows.extend(
         b.model_copy(update={"category": CONTROL, "variant": f"unchanged_{b.base.provenance.type}"})
@@ -669,8 +762,8 @@ def score(
         before = verify_claim(row.base, evidence, ctx, cfg, verifier)
         after = verify_claim(row.claim, evidence, ctx, cfg, verifier)
         base_kept, new_kept = before.action != "drop", after.action != "drop"
-        if row.expected == "keep":
-            outcome = "vacuous" if not base_kept else ("kept" if new_kept else "dropped")
+        if row.expected == "keep":  # a control is the base itself: dropped means a false flag
+            outcome = "kept" if new_kept else "dropped"
         else:
             outcome = "vacuous" if not base_kept else ("missed" if new_kept else "caught")
         scored.append(
@@ -706,6 +799,11 @@ def score(
             "caught_by": dict(
                 Counter(s["failed_check"] for s in subset if s["outcome"] == "caught")
             ),
+            "intended_check": INTENDED[category],
+            "caught_by_intended": sum(
+                s["outcome"] == "caught" and s["failed_check"] == INTENDED[category] for s in subset
+            ),
+            "known_limit": category in KNOWN_LIMIT,
             "by_variant": {
                 v: {
                     "n": sum(s["variant"] == v for s in subset),
@@ -714,11 +812,18 @@ def score(
                 for v in sorted({s["variant"] for s in subset})
             },
         }
-    controls = [s for s in scored if s["category"] == CONTROL and s["outcome"] != "vacuous"]
+    controls = [s for s in scored if s["category"] == CONTROL]
     flagged = tally(controls, "dropped")
-    errors = [s for s in scored if s["category"] in ERROR_TYPES and s["outcome"] != "vacuous"]
+    errors = [
+        s
+        for s in scored
+        if s["category"] in ERROR_TYPES
+        and s["category"] not in KNOWN_LIMIT
+        and s["outcome"] != "vacuous"
+    ]
     return {
         "per_error_type": per_type,
+        "all_errors_note": "every error type except the documented limit (text_number_invented)",
         "all_errors": {
             "n": len(errors),
             "caught": tally(errors, "caught"),
@@ -817,8 +922,10 @@ def main(argv: list[str] | None = None) -> int:
         rows = load_rows(args.rows)
         report = {
             "kind": "verifier_injected_dev",
-            "status": "DRAFT: mechanical rows, not hand-written, not gold; 20 spot-checked by hand "
-            "is pending (adversarial_review.md)",
+            "status": "DRAFT: mechanical rows, not hand-written, not gold; mutations of known "
+            "shapes by the author of the checks, so an upper bound on unseen errors; controls are "
+            "all dev bases, kept or not, and a dropped control is a false flag; the 20-row hand "
+            "check is pending (adversarial_review.md)",
             "git_sha": _git_sha(),
             "rows_file": str(args.rows),
             "rows_sha256": hashlib.sha256(args.rows.read_bytes()).hexdigest(),

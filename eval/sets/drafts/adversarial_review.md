@@ -82,17 +82,57 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 9. inj-0206 (correct, unchanged_calc)
-- Base: `synthetic/22` (synthetic calc)
-- What changed: a calc claim built from the dev trace's real passage or facts
-- Base claim: 'The first figure was 99.5% of the second.' value=0.9952606635071090047393364929 display='99.5%' unit='ratio'
-- Provenance (base): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":2247445281719661683,"chunk_id":null,"quote":null,"number":null,"scale":"units"},{"ref":"x2","fact_id":2635512975289383381,"chunk_id":null,"quote":null,"number":null,"scale":"units"}],"display_unit":"percent"}`
-- Changed claim: 'The first figure was 99.5% of the second.' value=0.9952606635071090047393364929 display='99.5%' unit='ratio'
-- Provenance (changed): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":2247445281719661683,"chunk_id":null,"quote":null,"number":null,"scale":"units"},{"ref":"x2","fact_id":2635512975289383381,"chunk_id":null,"quote":null,"number":null,"scale":"units"}],"display_unit":"percent"}`
+## 9. inj-0190 (wrong_number_in_text, text_number_plus_10_percent)
+- Base: `num-0037/c1`
+- What changed: the text writes $85.8 million; value, display and provenance say $78.0 million
+- Base claim: 'Cardinal Health Inc. capital expenditures in Q1 FY2021 were $78.0 million.' value=78000000.0000 display='$78.0 million' unit='USD'
+- Provenance (base): `{"type":"expr","expr":"f:750861475313324579","fact_ids":[750861475313324579]}`
+- Changed claim: 'Cardinal Health Inc. capital expenditures in Q1 FY2021 were $85.8 million.' value=78000000.0000 display='$78.0 million' unit='USD'
+- Provenance (changed): `{"type":"expr","expr":"f:750861475313324579","fact_ids":[750861475313324579]}`
+- Expected: **drop**
+- Verdict: pending
+
+## 10. inj-0207 (direction_word, direction_word_reversed)
+- Base: `num-0189/c1`
+- What changed: 'grew' written as 'declined'
+- Base claim: "Comfort Systems USA's SG&A expense grew by 5.2% in fiscal 2021 compared with fiscal 2020." value=0.05179762813148972684102108297 display='5.2%' unit='ratio'
+- Provenance (base): `{"type":"expr","expr":"(f:3367517090591630896 - f:2211940363904622677) / f:2211940363904622677","fact_ids":[3367517090591630896,2211940363904622677]}`
+- Changed claim: "Comfort Systems USA's SG&A expense declined by 5.2% in fiscal 2021 compared with fiscal 2020." value=0.05179762813148972684102108297 display='5.2%' unit='ratio'
+- Provenance (changed): `{"type":"expr","expr":"(f:3367517090591630896 - f:2211940363904622677) / f:2211940363904622677","fact_ids":[3367517090591630896,2211940363904622677]}`
+- Expected: **drop**
+- Verdict: pending
+
+## 11. inj-0235 (calc_text_number, invented_comparison_figure)
+- Base: `synthetic/8` (synthetic calc)
+- What changed: the text adds a figure no input or result states
+- Base claim: 'The ratio of the two reported figures was -0.17x.' value=-0.1677524429967426710097719870 display='-0.17x' unit='ratio'
+- Provenance (base): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Tax payments related to the TCJ Act | (309)","number":"(309)","scale":"millions"},{"ref":"x2","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Accounts payable and`
+- Changed claim: 'The ratio of the two reported figures was -0.17x. That is up from 9.99x a year earlier.' value=-0.1677524429967426710097719870 display='-0.17x' unit='ratio'
+- Provenance (changed): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Tax payments related to the TCJ Act | (309)","number":"(309)","scale":"millions"},{"ref":"x2","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Accounts payable and`
+- Expected: **drop**
+- Verdict: pending
+
+## 12. inj-0260 (text_number_invented, invented_percent)
+- Base: `nar-036/c3`
+- What changed: the claim adds a percentage its quote does not state (the removed rule)
+- Base claim: 'Our Technology & Analytics Solutions segment revenues and profit growth improved in the second half of the year as we captured opportunities relating to our clients increasing their spending.' value=None display=None unit=None
+- Provenance (base): `{"type":"chunk","chunk_id":"0001478242-25-000045#7#0001","quote":"Our Technology & Analytics Solutions segment revenues and profit growth improved in the second half of the year as we captured opportunities relating to our clients increasing their spending."}`
+- Changed claim: 'Our Technology & Analytics Solutions segment revenues and profit growth improved in the second half of the year as we captured opportunities relating to our clients increasing their spending, an increase of 40%.' value=None display=None unit=None
+- Provenance (changed): `{"type":"chunk","chunk_id":"0001478242-25-000045#7#0001","quote":"Our Technology & Analytics Solutions segment revenues and profit growth improved in the second half of the year as we captured opportunities relating to our clients increasing their spending."}`
+- Expected: **drop**
+- Verdict: pending
+
+## 13. inj-0309 (correct, unchanged_chunk)
+- Base: `nar-040/c2`
+- What changed: a real dev claim, unchanged
+- Base claim: 'NRG states that its acquisitions may ultimately not be successfully integrated.' value=None display=None unit=None
+- Provenance (base): `{"type":"chunk","chunk_id":"0001013871-22-000010#1A#0021","quote":"ultimately, the Company's acquisitions may not be successfully integrated"}`
+- Changed claim: 'NRG states that its acquisitions may ultimately not be successfully integrated.' value=None display=None unit=None
+- Provenance (changed): `{"type":"chunk","chunk_id":"0001013871-22-000010#1A#0021","quote":"ultimately, the Company's acquisitions may not be successfully integrated"}`
 - Expected: **keep**
 - Verdict: pending
 
-## 10. inj-0020 (wrong_year, text_year_minus_1)
+## 14. inj-0020 (wrong_year, text_year_minus_1)
 - Base: `num-0238/c1`
 - What changed: the text names FY-1
 - Base claim: "Quanta Services' fiscal 2023 capital expenditures exceeded D.R. Horton's by $286.2 million." value=286203000 display='$286.2 million' unit='USD'
@@ -102,7 +142,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 11. inj-0048 (scale_off_1000, value_only_x1000)
+## 15. inj-0048 (scale_off_1000, value_only_x1000)
 - Base: `num-0238/c1`
 - What changed: the stated value is x1000, the display and text are not
 - Base claim: "Quanta Services' fiscal 2023 capital expenditures exceeded D.R. Horton's by $286.2 million." value=286203000 display='$286.2 million' unit='USD'
@@ -112,7 +152,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 12. inj-0070 (wrong_company, text_names_another_company)
+## 16. inj-0070 (wrong_company, text_names_another_company)
 - Base: `num-0217/c1`
 - What changed: names Airbnb, Inc. for TE Connectivity plc's figure
 - Base claim: "TE Connectivity plc's FY2020 capital expenditures were $560.0 million." value=560000000.0000 display='$560.0 million' unit='USD'
@@ -122,7 +162,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 13. inj-0075 (swapped_metric, cites_another_tag_and_states_its_value)
+## 17. inj-0075 (swapped_metric, cites_another_tag_and_states_its_value)
 - Base: `num-0206/c2`
 - What changed: cites NetCashProvidedByUsedInOperatingActivities for SellingGeneralAndAdministrativeExpense, with its value written throughout
 - Base claim: "McKesson's FY2023 SG&A was $8.7 billion." value=8657000000.0000 display='$8.7 billion' unit='USD'
@@ -132,7 +172,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 14. inj-0092 (bad_arithmetic, operator_-_to_+)
+## 18. inj-0092 (bad_arithmetic, operator_-_to_+)
 - Base: `num-0141/c1`
 - What changed: the expression's first '-' is '+'; value and text unchanged
 - Base claim: 'Capital expenditures changed by 8.7% from FY2024 to FY2025.' value=0.08656509695290858725761772853 display='8.7%' unit='ratio'
@@ -142,7 +182,7 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 15. inj-0122 (altered_quote, quote_cited_in_another_chunk)
+## 19. inj-0122 (altered_quote, quote_cited_in_another_chunk)
 - Base: `nar-046/c2`
 - What changed: the quote is cited against a chunk that does not hold it
 - Base claim: 'Prolonged operating losses could lead to valuation allowances against certain deferred tax assets in the future.' value=None display=None unit=None
@@ -152,53 +192,13 @@ For each row: is the changed claim really wrong in the way named (or, for a cont
 - Expected: **drop**
 - Verdict: pending
 
-## 16. inj-0147 (calc_scale, input_scale_is_not_the_passages)
+## 20. inj-0147 (calc_scale, input_scale_is_not_the_passages)
 - Base: `synthetic/8` (synthetic calc)
 - What changed: the first quoted input is read as thousands, the passage declares millions
 - Base claim: 'The ratio of the two reported figures was -0.17x.' value=-0.1677524429967426710097719870 display='-0.17x' unit='ratio'
 - Provenance (base): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Tax payments related to the TCJ Act | (309)","number":"(309)","scale":"millions"},{"ref":"x2","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Accounts payable and`
 - Changed claim: 'The ratio of the two reported figures was -0.17x.' value=-0.1677524429967426710097719870 display='-0.17x' unit='ratio'
 - Provenance (changed): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Tax payments related to the TCJ Act | (309)","number":"(309)","scale":"thousands"},{"ref":"x2","fact_id":null,"chunk_id":"fb:PEPSICO_2022_10K#p64#0000","quote":"Accounts payable an`
-- Expected: **drop**
-- Verdict: pending
-
-## 17. inj-0159 (calc_arithmetic, inputs_swapped)
-- Base: `synthetic/26` (synthetic calc)
-- What changed: the expression is 'x2 / x1'; the stated value is the old one
-- Base claim: 'The first figure was 100.5% of the second.' value=1.004901960784313725490196078 display='100.5%' unit='ratio'
-- Provenance (base): `{"type":"calc","expr":"x1 / x2","inputs":[{"ref":"x1","fact_id":1050380114985927328,"chunk_id":null,"quote":null,"number":null,"scale":"units"},{"ref":"x2","fact_id":3853801244800750662,"chunk_id":null,"quote":null,"number":null,"scale":"units"}],"display_unit":"percent"}`
-- Changed claim: 'The first figure was 100.5% of the second.' value=1.004901960784313725490196078 display='100.5%' unit='ratio'
-- Provenance (changed): `{"type":"calc","expr":"x2 / x1","inputs":[{"ref":"x1","fact_id":1050380114985927328,"chunk_id":null,"quote":null,"number":null,"scale":"units"},{"ref":"x2","fact_id":3853801244800750662,"chunk_id":null,"quote":null,"number":null,"scale":"units"}],"display_unit":"percent"}`
-- Expected: **drop**
-- Verdict: pending
-
-## 18. inj-0233 (correct, unchanged_expr)
-- Base: `num-0166/c1`
-- What changed: a real dev claim, unchanged
-- Base claim: "Newmont's dividends paid decreased 19.0% from FY2022 to FY2023." value=-0.1895761741122565864833906071 display='-19.0%' unit='ratio'
-- Provenance (base): `{"type":"expr","expr":"(f:-1616909695844356840 - f:-2346844124892402504) / f:-2346844124892402504","fact_ids":[-1616909695844356840,-2346844124892402504]}`
-- Changed claim: "Newmont's dividends paid decreased 19.0% from FY2022 to FY2023." value=-0.1895761741122565864833906071 display='-19.0%' unit='ratio'
-- Provenance (changed): `{"type":"expr","expr":"(f:-1616909695844356840 - f:-2346844124892402504) / f:-2346844124892402504","fact_ids":[-1616909695844356840,-2346844124892402504]}`
-- Expected: **keep**
-- Verdict: pending
-
-## 19. inj-0021 (wrong_year, cites_another_fiscal_year)
-- Base: `num-0187/c1`
-- What changed: cites FY2024, not FY2025
-- Base claim: "Cardinal Health's dividends paid changed by -2.3% from Q1 FY2024 to Q1 FY2025." value=-0.02290076335877862595419847328 display='-2.3%' unit='ratio'
-- Provenance (base): `{"type":"expr","expr":"(f:2319186411532654258 - f:-722089564523518023) / f:-722089564523518023","fact_ids":[2319186411532654258,-722089564523518023]}`
-- Changed claim: "Cardinal Health's dividends paid changed by -2.3% from Q1 FY2024 to Q1 FY2025." value=-0.02290076335877862595419847328 display='-2.3%' unit='ratio'
-- Provenance (changed): `{"type":"expr","expr":"(f:-722089564523518023 - f:-722089564523518023) / f:-722089564523518023","fact_ids":[-722089564523518023,-722089564523518023]}`
-- Expected: **drop**
-- Verdict: pending
-
-## 20. inj-0041 (scale_off_1000, value_display_text_x1000)
-- Base: `num-0143/c1`
-- What changed: value, display and text all x1000
-- Base claim: "Gilead Sciences' net income growth in Q1 FY2024, measured from Q1 FY2023, was -512.9%." value=-5.128712871287128712871287129 display='-512.9%' unit='ratio'
-- Provenance (base): `{"type":"expr","expr":"(f:-8259891191884170435 - f:-9192521476523468454) / f:-9192521476523468454","fact_ids":[-8259891191884170435,-9192521476523468454]}`
-- Changed claim: "Gilead Sciences' net income growth in Q1 FY2024, measured from Q1 FY2023, was -512871.3%." value=-5128.712871287128712871287129 display='-512871.3%' unit='ratio'
-- Provenance (changed): `{"type":"expr","expr":"(f:-8259891191884170435 - f:-9192521476523468454) / f:-9192521476523468454","fact_ids":[-8259891191884170435,-9192521476523468454]}`
 - Expected: **drop**
 - Verdict: pending
 

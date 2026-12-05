@@ -93,7 +93,8 @@ def test_a_verifier_that_drops_everything_scores_nothing_either() -> None:
     trace, reference, rows = world()
     report = inj.score(rows, trace, reference, drop_all())
     assert report["all_errors"]["caught"] == 0 and report["all_errors"]["n"] == 0
-    assert report["controls"]["n"] == 0
+    # a dropped control is a false flag, kept or not: dropping everything is flagged, not hidden
+    assert report["controls"]["false_flag_rate"] == 1.0
 
 
 def test_the_reshaped_verifier_on_the_dev_rows() -> None:
@@ -101,16 +102,42 @@ def test_the_reshaped_verifier_on_the_dev_rows() -> None:
     trace, reference, rows = world()
     report = inj.score(rows, trace, reference)
     for category, stats in report["per_error_type"].items():
-        assert stats["catch_rate"] >= 0.9, (category, stats)
+        if category in inj.KNOWN_LIMIT:  # measured, not assumed: the verifier cannot see these
+            assert stats["catch_rate"] == 0.0, (category, stats)
+        else:
+            assert stats["catch_rate"] >= 0.9, (category, stats)
     assert report["controls"]["false_flag_rate"] <= 0.05
     assert all(s["outcome"] != "vacuous" for s in report["rows"])
+
+
+def test_controls_are_every_dev_base_not_only_the_ones_the_verifier_keeps() -> None:
+    trace, reference, rows = world()
+    bases = inj.real_bases(trace) + inj.calc_bases(
+        trace, reference, __import__("random").Random(13)
+    )
+    controls = [r for r in rows if r.category == inj.CONTROL]
+    assert len(controls) == inj.CONTROLS and len(bases) > len(controls)
+
+
+def test_the_text_gaps_are_in_the_set_and_the_known_limit_is_a_miss() -> None:
+    trace, reference, rows = world()
+    for category in ("wrong_number_in_text", "direction_word", "calc_text_number"):
+        assert any(r.category == category for r in rows), category
+    report = inj.score(rows, trace, reference)
+    limit = report["per_error_type"]["text_number_invented"]
+    assert limit["n"] > 0 and limit["caught"] == 0 and limit["known_limit"] is True
+    assert report["all_errors"]["n"] == sum(
+        t["n"] - t["vacuous"]
+        for k, t in report["per_error_type"].items()
+        if k not in inj.KNOWN_LIMIT
+    )
 
 
 def test_the_review_sheet_has_twenty_rows_across_the_types() -> None:
     _, _, rows = world()
     sheet = inj.review_sheet(rows)
     assert sheet.count("\n## ") == inj.REVIEW_ROWS
-    assert all(f"({c}," in sheet for c in (*inj.ERROR_TYPES[:6], inj.CONTROL))
+    assert all(f"({c}," in sheet for c in (*inj.ERROR_TYPES[:4], inj.CONTROL))
 
 
 @pytest.mark.parametrize("variant", ["value_display_text_x1000", "value_only_x1000"])
