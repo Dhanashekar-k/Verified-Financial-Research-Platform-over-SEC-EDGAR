@@ -35,7 +35,13 @@ from app.engine.answer import Answer, Refusal
 from app.engine.baseline import DEFAULT_MODEL_DIR, MODEL_DIR_ENV
 from app.engine.compose.calc import provided_fact_values, resolve_calcs
 from app.engine.compose.composer import citable_fact_ids, compose
-from app.engine.compose.grounding import Violation, check_grounding, check_markdown
+from app.engine.compose.grounding import (
+    Violation,
+    allowed_numbers,
+    check_grounding,
+    check_markdown,
+    numbers_in,
+)
 from app.engine.entities.resolve_company import CompanyIndex, load_aliases
 from app.engine.plan.catalog import load_catalog
 from app.engine.plan.compiler import compile_plan
@@ -122,7 +128,24 @@ def load_tracked_ciks(path: Path = TRACKED_CIKS_PATH) -> list[int]:
         return sorted({int(r["cik"]) for r in csv.DictReader(fh)})
 
 
+# The compiler refused these on principle (a base that is zero, negative or near zero makes the
+# figure meaningless), so the text path does not get to answer them either (ADR-052).
+PRINCIPLED_ABSTENTIONS = frozenset(
+    {
+        "growth_base_nonpositive",
+        "nonpositive_denominator",
+        "near_zero_denominator",
+        "division_by_zero",
+    }
+)
 TEXT_FALLBACK_CAVEAT = "Read from the filing text, not from XBRL financial data."
+
+
+def screen_caveats(caveats: Sequence[str], allowed: Collection[str]) -> list[str]:
+    """Caveats that state no number code did not produce: one with a figure outside ``allowed``
+    (the periods, the results, the claims) is dropped. A caveat is prose about limits, not a way
+    to say a number the checks never saw."""
+    return [c for c in caveats if numbers_in(c) <= set(allowed)]
 
 
 def add_caveats(answer: Answer, caveats: Sequence[str]) -> Answer:
@@ -327,7 +350,11 @@ class EngineSystem:
             return refusal_answer(decision.clarification, missing=["a fiscal period to answer for"])
         plan, diag.assumed_period = decision.plan, decision.note
         diag.plan = plan
-        diag.caveats = [*plan.assumptions, *([decision.caveat] if decision.caveat else [])]
+        said = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
+        diag.caveats = [
+            *screen_caveats(plan.assumptions, said),
+            *([decision.caveat] if decision.caveat else []),
+        ]
 
         async def numbers() -> CompileOutcome | None:
             if not want_numbers:
@@ -367,7 +394,12 @@ class EngineSystem:
                 )
 
         outcome, retrieved = await asyncio.gather(numbers(), passages())
-        if outcome is not None and not outcome.results and retrieved is None:
+        if (
+            outcome is not None
+            and not outcome.results
+            and retrieved is None
+            and not any(n.reason in PRINCIPLED_ABSTENTIONS for n in outcome.not_found)
+        ):
             # The compiler abstained (unsupported plan, or every number not found): read the
             # filing text with the calculator instead, and say so (ADR-052).
             retrieved = await passages(force=True)
@@ -417,6 +449,12 @@ class EngineSystem:
         answer, diag.calc_problems = resolve_calcs(
             answer, provided_fact_values(diag.results), by_id, enabled=self.use_calc
         )
+        shown = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
+        for r in diag.results:
+            shown |= allowed_numbers(r)
+        for c in answer.claims:
+            shown |= numbers_in(c.text) | numbers_in(c.display or "")
+        answer = answer.model_copy(update={"caveats": screen_caveats(answer.caveats, shown)})
         if asks_numbers and not diag.results and chunks:
             diag.caveats.append(TEXT_FALLBACK_CAVEAT)
         answer = add_caveats(answer, diag.caveats)

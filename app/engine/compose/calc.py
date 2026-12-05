@@ -77,10 +77,16 @@ def declared_scales(text: str) -> tuple[set[str], bool]:
     return found, exempts
 
 
+def _whole(number: str) -> re.Pattern[str]:
+    """``number`` as a whole printed number: not inside a longer one ("5" in "15" or "12.5"), and
+    not with its sign cut off ("412" in "(412)" or "-412": the sign is part of the number)."""
+    return re.compile(r"(?<![\d.,(\-\u2212])" + re.escape(number) + r"(?![\d]|[,.]\d)")
+
+
 def _inline_scale(quote: str, number: str) -> str | None:
     """The scale a number carries itself: "1.5 billion", "$12 million" (a word right after it) or
     "12.5%" / "12.5 percent"."""
-    for m in re.finditer(re.escape(number), quote):
+    for m in _whole(number).finditer(quote):
         after = quote[m.end() :].lstrip()
         word = re.match(r"(thousand|million|billion)s?\b", after, re.IGNORECASE)
         if word:
@@ -108,12 +114,24 @@ def _parse_number(number: str) -> Decimal:
 
 def _present(quote: str, number: str) -> bool:
     """``number`` appears in ``quote`` as a whole number (not inside a longer one)."""
-    pattern = r"(?<![\d.,])" + re.escape(number) + r"(?![\d]|[,.]\d)"
-    return re.search(pattern, quote) is not None
+    return _whole(number).search(quote) is not None
+
+
+# Words that say a cell is a per-share amount, a count of shares or a ratio: plain units, even in a
+# table whose header says "in millions, except per share data".
+_PLAIN_UNITS = re.compile(r"per[\s-]share|\beps\b|earnings per|\bshares\b|\bratio\b", re.IGNORECASE)
 
 
 def check_scale(chunk: str, quote: str, number: str, scale: str) -> None:
-    """Raises ``CalcError`` unless ``scale`` is what the passage declares for ``number``."""
+    """Raises ``CalcError`` unless ``scale`` is what the passage declares for ``number``.
+
+    A number that carries its own scale ("$1.5 billion", "12.5%") must be given that scale. Else
+    the passage must declare it ("in millions"). "Units" is accepted only with evidence that the
+    cell is in plain units: the passage declares nothing and the quote says per share, shares, EPS
+    or a ratio (or it is a dollar figure in running prose, not a table cell); or the declaration
+    has an "except per share" clause and the quote says per share. A bare number in a passage that
+    declares nothing might be in thousands or millions (the header is often in another chunk), so
+    it is refused."""
     inline = _inline_scale(quote, number)
     if inline is not None:
         if scale != inline:
@@ -124,13 +142,23 @@ def check_scale(chunk: str, quote: str, number: str, scale: str) -> None:
     scales, exempts = declared_scales(chunk)
     if len(scales) > 1:
         raise CalcError(f"the passage declares more than one scale ({sorted(scales)})")
+    plain = bool(_PLAIN_UNITS.search(quote))
     if scale == "units":
-        if scales and not exempts:
-            raise CalcError(f"the passage declares {sorted(scales)[0]}; {number!r} is not in units")
-        return
+        if not scales:
+            dollars = re.search(r"\$\s?" + _whole(number).pattern, quote) and "|" not in chunk
+            if plain or dollars:
+                return
+            raise CalcError(
+                f"the passage declares no scale, so {number!r} could be in thousands or millions"
+            )
+        if exempts and plain:
+            return
+        raise CalcError(f"the passage declares {sorted(scales)[0]}; {number!r} is not in units")
     if scale not in scales:
         shown = sorted(scales)[0] if scales else "no scale"
         raise CalcError(f"the passage declares {shown}, not {scale}")
+    if exempts and plain:
+        raise CalcError(f"{number!r} is a per-share amount, which the declared scale excepts")
 
 
 # --- evaluation -----------------------------------------------------------------------------------
@@ -158,15 +186,18 @@ def input_value(
     return _parse_number(number) * SCALE_FACTORS[item.scale]
 
 
-def _walk(node: ast.expr, env: Mapping[str, Decimal]) -> Decimal:
+def _walk(
+    node: ast.expr, env: Mapping[str, Decimal], source: str, positive_divisors: bool
+) -> Decimal:
     if isinstance(node, ast.Name):
         return env[node.id]
-    if isinstance(node, ast.Constant):
-        return Decimal(str(node.value))
+    if isinstance(node, ast.Constant):  # the printed digits, not a float's rounding of them
+        return Decimal(ast.get_source_segment(source, node) or str(node.value))
     if isinstance(node, ast.UnaryOp):
-        return -_walk(node.operand, env)
+        return -_walk(node.operand, env, source, positive_divisors)
     assert isinstance(node, ast.BinOp)
-    a, b = _walk(node.left, env), _walk(node.right, env)
+    a = _walk(node.left, env, source, positive_divisors)
+    b = _walk(node.right, env, source, positive_divisors)
     if isinstance(node.op, ast.Add):
         return a + b
     if isinstance(node.op, ast.Sub):
@@ -174,6 +205,8 @@ def _walk(node: ast.expr, env: Mapping[str, Decimal]) -> Decimal:
     if isinstance(node.op, ast.Mult):
         return a * b
     if isinstance(node.op, ast.Div):
+        if positive_divisors and b <= 0:  # the compiler's rule: no ratio over a non-positive base
+            raise ArithmeticError("a divisor that is zero or negative")
         return a / b
     assert isinstance(node.op, ast.Pow)
     if abs(b) > MAX_EXPONENT:
@@ -183,12 +216,17 @@ def _walk(node: ast.expr, env: Mapping[str, Decimal]) -> Decimal:
     return a**b
 
 
-def evaluate_arithmetic(expr: str, env: Mapping[str, Decimal]) -> Decimal:
+def evaluate_arithmetic(
+    expr: str, env: Mapping[str, Decimal], *, positive_divisors: bool = False
+) -> Decimal:
     """``expr`` in ``Decimal`` over named values; the grammar was checked by the model that holds
-    it. Raises ``ArithmeticError`` (division by zero, a bad power) on a value that has no result."""
-    tree = ast.parse(expr.strip(), mode="eval")
+    it. Raises ``ArithmeticError`` (division by zero, a bad power) on a value that has no result;
+    with ``positive_divisors`` also on a division by a negative number (a calc, as the compiler's
+    ratios and growth rates do)."""
+    source = expr.strip()
+    tree = ast.parse(source, mode="eval")
     with localcontext(Context(prec=PRECISION)):
-        return _walk(tree.body, env)
+        return _walk(tree.body, env, source, positive_divisors)
 
 
 def evaluate_calc(
@@ -196,7 +234,7 @@ def evaluate_calc(
 ) -> Decimal:
     env = {i.ref: input_value(i, fact_values, passages) for i in prov.inputs}
     try:
-        result = evaluate_arithmetic(prov.expr, env)
+        result = evaluate_arithmetic(prov.expr, env, positive_divisors=True)
     except (ArithmeticError, InvalidOperation) as err:
         raise CalcError(f"the expression has no result ({err})") from err
     if not result.is_finite():

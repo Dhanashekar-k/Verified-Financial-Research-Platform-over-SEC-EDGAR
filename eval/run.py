@@ -84,6 +84,8 @@ def default_composer(system: str) -> str:
     return SYSTEM_DEFAULT_COMPOSER.get(system, "sonnet")
 
 
+DEFAULT_TOP_K = 24
+RECORDED_BASELINE_TOP_K = 8  # eval/results/*baseline-0.2.0*: `--system baseline` reproduces them
 RECALL_KS = (5, 10, 20)
 MAX_BATCH_ROUNDS = 6
 ANSWERABLE = ("numeric", "financebench", "narrative")
@@ -141,10 +143,14 @@ def _finish_states(outcome: Outcome) -> None:  # noqa: C901
     if ans is None and not outcome.error:
         return  # a batch round still pending
     unanswerable = isinstance(outcome.row, UnanswerableRow)
-    s["state"] = metrics.outcome_state(ans, s.get("correct"), unanswerable=unanswerable)
+    if isinstance(outcome.row, NarrativeRow):  # no correct flag: it either made a claim or not
+        s["state"] = "abstained" if ans is None or metrics.abstained(ans) else "answered"
+    else:
+        s["state"] = metrics.outcome_state(ans, s.get("correct"), unanswerable=unanswerable)
     correct = s.get("correct")
-    if unanswerable:
-        s["correct_legacy"] = correct
+    if unanswerable:  # the old rule: only a refusal object counts as declining
+        refused = s.get("refused")
+        s["correct_legacy"] = None if refused is None else bool(refused)
     elif correct is not None:
         s["correct_legacy"] = bool(correct) and not s.get("refused")
 
@@ -674,7 +680,12 @@ def main(argv: list[str] | None = None) -> int:
         help="FinanceBench row id -> gold chunk ids (evidence pages) for recall@k",
     )
     ap.add_argument("--ef-search", type=int, default=800, help="HNSW ef_search, pinned (ADR-040)")
-    ap.add_argument("--top-k", type=int, default=24, help="chunks to the writer (24 since ADR-053)")
+    ap.add_argument(
+        "--top-k",
+        type=int,
+        default=None,
+        help="chunks to the writer: 24 (ADR-053), except 8 for the recorded `baseline` system",
+    )
     ap.add_argument(
         "--verifier",
         default="off",
@@ -718,6 +729,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--kappa-file", type=Path, default=Path("eval/judges/kappa.json"))
     ap.add_argument("--cassettes", type=Path, default=Path("eval/cassettes"))
     args = ap.parse_args(argv)
+    if args.top_k is None:  # the recorded baseline keeps the k its results were made with
+        args.top_k = RECORDED_BASELINE_TOP_K if args.system == "baseline" else DEFAULT_TOP_K
     if args.sample is not None and args.sample < 1:
         ap.error("--sample must be at least 1")
     if args.request_timeout is not None and args.request_timeout <= 0:

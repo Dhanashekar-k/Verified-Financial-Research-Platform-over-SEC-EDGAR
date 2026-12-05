@@ -526,18 +526,19 @@ class _Run:
                 )
             )
         derived_in = [
-            (r.metric, p)
+            (r.metric, self._when(r, value, p))
             for value, p in parts
             for r in value.rows
-            if r.derived and r.period_end in value.ends()
+            if r.derived
         ]
         if derived_in:
             named = " and ".join(dict.fromkeys(self._label(m) for m, _ in derived_in))
+            when = " and ".join(dict.fromkeys(w for _, w in derived_in))
             notes.append(
                 Note(
                     code="q4_derived",
                     text=(
-                        f"{named} for {_labels(p for _, p in derived_in)}: no fourth quarter "
+                        f"{named} for {when}: no fourth quarter "
                         f"was reported; it is the full year minus the first nine months.{whose}"
                     ),
                 )
@@ -545,7 +546,7 @@ class _Run:
         seen: set[int] = set()
         for value, period in parts:
             for row in value.rows:
-                if not row.is_restated or row.fact_id in seen or row.period_end not in value.ends():
+                if not row.is_restated or row.fact_id in seen:
                     continue
                 seen.add(row.fact_id)
                 latest = self.latest_version(row)
@@ -555,14 +556,22 @@ class _Run:
                     Note(
                         code="restated",
                         text=(
-                            f"{self._label(row.metric)} for {_period_label(period)} was later "
-                            f"restated; the figure used is as originally filed.{whose}"
+                            f"{self._label(row.metric)} for {self._when(row, value, period)} was "
+                            f"later restated; the figure used is as originally filed.{whose}"
                         ),
                         latest_fact_id=latest[0],
                         latest_value=latest[1],
                     )
                 )
         return notes
+
+    @staticmethod
+    def _when(row: _Row, value: _Value, period: PeriodRef) -> str:
+        """The period a fact is for: the result's, or for an average's prior year end, the year
+        before it."""
+        if row.period_end in value.ends():
+            return _period_label(period)
+        return f"the year before {_period_label(period)}"
 
     def _label(self, name: str) -> str:
         return self.catalog[name].label or name.replace("_", " ")
@@ -940,8 +949,6 @@ def _check_plan(
         pair = len(metrics) == 2 and any(catalog[m].unit != "ratio" for m in metrics)
         if not pair and any(catalog[m].unit != "ratio" for m in metrics):
             raise UnsupportedPlan("'ratio' takes two metrics (numerator first) or ratio metrics")
-        if len(metrics) > 2 and pair:
-            raise UnsupportedPlan("'ratio' takes exactly two metrics")
     if op in ("average", "cagr", "change"):
         if len(periods) < 2:
             raise UnsupportedPlan(f"'{op}' needs two or more periods")

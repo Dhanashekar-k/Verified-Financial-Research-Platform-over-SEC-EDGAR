@@ -991,3 +991,48 @@ def test_the_nocalc_arm_has_no_calc_in_the_prompt_and_drops_calc_claims() -> Non
     ans = eng.answer("q", cfg(llm))
     assert "calc" not in llm.calls[1]["system"].lower().replace("calculat", "")
     assert ans.claims == [] and ans.refusal is not None
+
+
+# --- review fixes: principled abstentions, caveat screening --------------------------------------
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "growth_base_nonpositive",
+        "nonpositive_denominator",
+        "near_zero_denominator",
+        "division_by_zero",
+    ],
+)
+def test_a_principled_abstention_is_not_answered_from_the_text(reason: str) -> None:
+    """A zero, negative or tiny base makes a figure meaningless: text may not compute it."""
+    nf = NotFound(
+        metric="net_income",
+        cik=APPLE,
+        fiscal_year=2024,
+        fiscal_period="FY",
+        reason=reason,  # type: ignore[arg-type]
+    )
+    c = chunk()
+    llm = ScriptedLLM(numeric_plan(periods=[PeriodRef(fiscal_year=2024)]), text_answer(c))
+    spy = Spy(CompileOutcome(not_found=[nf]), retrieved(c))
+    ans = engine(spy).answer("q", cfg(llm))
+    assert ans.refusal is not None and not spy.retrieve_calls
+    assert reason in ans.refusal.missing[0]
+
+
+def test_a_caveat_that_states_a_number_nothing_checked_is_dropped() -> None:
+    answer = numeric_answer().model_copy(
+        update={"caveats": ["Restated up 12% to $5.1B.", "Figures are as originally filed."]}
+    )
+    plan = numeric_plan(
+        periods=[PeriodRef(fiscal_year=2024)],
+        assumptions=["Read 'earnings' as net income.", "Assumed a 40% tax rate."],
+    )
+    ans = engine(Spy(CompileOutcome(results=[result()]))).answer(
+        "q", cfg(ScriptedLLM(plan, answer))
+    )
+    assert "Figures are as originally filed." in ans.caveats
+    assert "Read 'earnings' as net income." in ans.caveats
+    assert not any("12%" in c or "5.1B" in c or "40%" in c for c in ans.caveats)

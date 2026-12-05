@@ -90,8 +90,11 @@ def rescored_rows(doc: dict[str, Any], verdicts: dict[str, str]) -> list[dict[st
         old = r.get("correct")
         new, state = old, None
         if r["id"] in verdicts:
-            new = verdicts[r["id"]] == "correct"
-            state = "correct" if new else "wrong"  # it has claims: judged on content
+            label = verdicts[r["id"]]
+            new = label == "correct"
+            # it has claims, so it is judged on content; a judge that finds it states nothing
+            # relevant ("refused") leaves it what it was: an abstention
+            state = "correct" if new else "abstained" if label == "refused" else "wrong"
         elif r.get("error") or not has_claims(r):
             state = "abstained"
         elif new is not None:

@@ -62,6 +62,14 @@ def test_the_defaults_are_the_new_behaviour_and_the_old_one_is_a_flag() -> None:
         (plan([2023], [1, 2]), False),  # two companies
         (plan([2023], [None]), False),  # an unresolved company
         (plan([2023], []), False),
+        (
+            QueryPlan(
+                intent="narrative",
+                companies=[CompanyRef(mention="X", cik=1)],
+                periods=[PeriodRef(fiscal_year=2023, fiscal_period="Q2")],
+            ),
+            False,
+        ),  # a quarter: not a 10-K
     ],
 )
 def test_wide_context_needs_one_company_and_one_or_two_years(p: QueryPlan, expected: bool) -> None:

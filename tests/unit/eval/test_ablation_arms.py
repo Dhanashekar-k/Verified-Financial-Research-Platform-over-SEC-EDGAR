@@ -79,3 +79,7 @@ def test_the_year_filter_flag_overrides_the_engines_retrieval_config() -> None:
     with pytest.raises(AssertionError):
         asyncio.run(engine(spy2).aanswer("q", cfg2))
     assert spy2.retrieve_calls[0][2].year_mode == "boost"
+
+
+def test_top_k_defaults_to_24_except_for_the_recorded_baseline() -> None:
+    assert run.DEFAULT_TOP_K == 24 and run.RECORDED_BASELINE_TOP_K == 8

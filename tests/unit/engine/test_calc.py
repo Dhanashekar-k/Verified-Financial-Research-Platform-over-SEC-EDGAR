@@ -38,6 +38,7 @@ TABLE = (
     "Total current assets 1,577 1,402\nTotal current liabilities 800 790"
 )
 THOUSANDS = "(Dollars in thousands) Net sales 5,000 4,000"
+EXCEPT = "(in millions, except per share data) Revenue 1,577 EPS 2.31"
 TWO_SCALES = "Segment A (in millions) 5 ... Segment B (in thousands) 7"
 PROSE = "Revenue was $1.5 billion, up 12.5% from the prior year."
 
@@ -80,7 +81,9 @@ def test_declared_scales(text: str, scales: set[str], exempts: bool) -> None:
     [
         (TABLE, "Total current assets 1,577", "1,577", "millions"),
         (THOUSANDS, "Net sales 5,000", "5,000", "thousands"),
-        (TABLE, "Total current assets 1,577", "1,577", "units"),  # "except" leaves cells in units
+        (EXCEPT, "EPS 2.31", "2.31", "units"),  # "except per share" leaves per-share cells in units
+        (EXCEPT, "Revenue 1,577", "1,577", "millions"),
+        ("capex of $1,577 in the year", "capex of $1,577", "1,577", "units"),  # prose, not a table
         (PROSE, "$1.5 billion", "1.5", "billions"),  # the number carries its own scale
         (PROSE, "up 12.5% from", "12.5", "percent"),
         ("Total 12 shares", "Total 12 shares", "12", "units"),  # nothing declared
@@ -110,6 +113,28 @@ def test_a_scale_the_passage_declares_is_accepted(
         (PROSE, "up 12.5% from", "12.5", "units", "its own scale"),
         ("Net sales 5,000", "Net sales 5,000", "5,000", "percent", "not followed by %"),
         ("Net sales 5,000", "Net sales 5,000", "5,000", "millions", "no scale"),
+        # a table "in millions" read as units: the exception covers per-share cells only
+        (EXCEPT, "Revenue 1,577", "1,577", "units", "not in units"),
+        (EXCEPT, "EPS 2.31", "2.31", "millions", "per-share amount"),
+        # no declaration in this chunk (the header may be in the previous one): a bare cell could
+        # be in thousands or millions, so it is not taken as units
+        (
+            "Total current assets | 1,577 | 1,402",
+            "Total current assets | 1,577",
+            "1,577",
+            "units",
+            "no scale",
+        ),
+        ("capex of $1,577 | 1,402", "capex of $1,577", "1,577", "units", "no scale"),
+        # the scale a number carries is its own: neighbours do not lend theirs
+        (
+            "Revenue 5 and 15 million shares",
+            "Revenue 5 and 15 million shares",
+            "5",
+            "millions",
+            "no scale",
+        ),
+        ("Margin 12.5% and units 5", "Margin 12.5% and units 5", "5", "percent", "not followed by"),
     ],
 )
 def test_a_scale_the_passage_does_not_declare_is_refused(
@@ -197,6 +222,36 @@ def test_evaluation_is_exact_decimal_arithmetic(expr: str, expected: Decimal) ->
 def test_a_value_with_no_result_raises(expr: str) -> None:
     with pytest.raises(ArithmeticError):
         evaluate_arithmetic(expr, {"x1": D(4)})
+
+
+def test_the_sign_is_part_of_the_number() -> None:
+    """A loss must not become a gain: "412" is not "(412)" or "-412"."""
+    chunk = "Net loss (412) and delta -3 (in millions)"
+    for printed, number in (("Net loss (412)", "412"), ("delta -3", "3")):
+        with pytest.raises(CalcError, match="not in the quote"):
+            values(quoted("x1", "c#1", printed, number, "millions"), chunk)
+    assert values(quoted("x1", "c#1", "Net loss (412)", "(412)", "millions"), chunk) == D(
+        -412_000_000
+    )
+
+
+def test_a_calc_never_divides_by_a_non_positive_number() -> None:
+    """The compiler refuses ratios and growth over a zero or negative base; so does a calc."""
+    prov = CalcProvenance(
+        type="calc",
+        expr="x1 / x2",
+        inputs=[CalcInput(ref="x1", fact_id=7), CalcInput(ref="x2", fact_id=8)],
+    )
+    with pytest.raises(CalcError, match="no result"):
+        evaluate_calc(prov, {7: D(20), 8: D(-50)}, {})
+    assert evaluate_calc(prov, {7: D(20), 8: D(50)}, {}) == D("0.4")
+    assert evaluate_arithmetic("x1 / x2", {"x1": D(1), "x2": D(-2)}) == D(
+        "-0.5"
+    )  # the evaluator alone
+
+
+def test_a_decimal_literal_keeps_every_digit() -> None:
+    assert evaluate_arithmetic("0.1234567890123456789 + 0", {}) == D("0.1234567890123456789")
 
 
 @pytest.mark.parametrize(

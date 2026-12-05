@@ -159,13 +159,15 @@ def year_boosts(
 
 
 def wide_applies(plan: QueryPlan) -> bool:
-    """Exactly one resolved company and one or two fiscal years: a filing can be named."""
+    """One resolved company and one or two fiscal years, all annual: a 10-K can be named."""
     ciks = {c.cik for c in plan.companies if c.cik is not None}
     years = {p.fiscal_year for p in plan.periods}
+    annual = all(p.fiscal_period == "FY" for p in plan.periods)  # the statements are a 10-K's
     return (
         len(ciks) == 1
         and None not in {c.cik for c in plan.companies}
         and (1 <= len(years) <= WIDE_MAX_YEARS)
+        and annual
     )
 
 

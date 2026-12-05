@@ -175,6 +175,13 @@ def test_unanswerable_scoring_and_legacy_agree_with_the_old_flag() -> None:
     assert fabricated.scores["correct"] is False and fabricated.scores["state"] == "wrong"
 
 
+def test_the_legacy_flag_on_unanswerable_is_only_a_refusal_object() -> None:
+    """No claim, no refusal object: abstained (new rule), not a refusal (old rule)."""
+    o = scored(UN, answer())
+    assert o.scores["state"] == "abstained" and o.scores["correct"] is True
+    assert o.scores["correct_legacy"] is False
+
+
 def test_a_system_error_is_abstained_and_not_correct() -> None:
     o = scored(numeric_row(), None, error="RuntimeError: boom")
     assert o.scores["state"] == "abstained" and o.scores["correct"] is False
@@ -216,7 +223,14 @@ def test_aggregate_reports_three_states_beside_every_old_key() -> None:
     )
     nar.answer = answer(refusal=True)
     nar.scores = {"coverage": 0.0, "state": "abstained"}
-    sets = run.aggregate([*outcomes, fb, nar], None)
+    nar2 = run.Outcome(
+        row=NarrativeRow.model_construct(id="nar-2"), set_name="narrative", split=None
+    )
+    nar2.answer = answer(claims=[claim(kind="text", value=None)])
+    nar2.scores = {"coverage": 1.0}
+    run._finish_states(nar2)
+    assert nar2.scores["state"] == "answered"
+    sets = run.aggregate([*outcomes, fb, nar, nar2], None)
 
     n = sets["numeric"]
     assert (n.correct_rate, n.wrong_rate, n.abstain_rate) == (0.5, 0.25, 0.25)  # type: ignore[union-attr]
@@ -225,7 +239,7 @@ def test_aggregate_reports_three_states_beside_every_old_key() -> None:
     assert n.n_states == 4  # type: ignore[union-attr]
     assert sets["financebench"].accuracy == 1.0 and sets["financebench"].accuracy_legacy == 0.0  # type: ignore[union-attr]
     nr = sets["narrative"]
-    assert nr.correct_rate is None and nr.wrong_rate is None and nr.abstain_rate == 1.0  # type: ignore[union-attr]
+    assert nr.correct_rate is None and nr.wrong_rate is None and nr.abstain_rate == 0.5  # type: ignore[union-attr]
     assert sets["overall"].n == 5  # type: ignore[union-attr]  # narrative is not pooled
     assert "answerable_false_refusal" in sets and "claims" in sets
 
@@ -316,6 +330,8 @@ def test_rejudge_rescoring_keeps_other_rows_and_marks_states() -> None:
     assert rows["b"]["old_correct"] is False and rows["b"]["new_correct"] is True
     assert rows["b"]["state"] == "correct"
     assert rows["c"]["state"] == "correct" and rows["f"]["state"] == "wrong"
+    refused_label = {r["id"]: r for r in rejudge.rescored_rows(doc, {"b": "refused"})}
+    assert refused_label["b"]["state"] == "abstained" and refused_label["b"]["new_correct"] is False
     assert rows["g"]["state"] == "abstained"
     s = rejudge.summarize(list(rows.values()))
     assert s["accuracy_old"] == 0.2 and s["accuracy_new"] == 0.4

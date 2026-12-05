@@ -560,3 +560,41 @@ def test_negative_equity_abstains_on_debt_to_equity() -> None:
     }
     out, _ = shipped(by_tag, "debt_to_equity")
     assert out.results == [] and out.not_found[0].reason == "nonpositive_denominator"
+
+
+def test_a_restated_prior_year_end_in_an_average_is_noted_with_its_own_period() -> None:
+    conn = TagConn(
+        {
+            (CIK, "NetIncomeLoss", 2023): 60 * M,
+            (CIK, "Assets", 2022): 400 * M,
+            (CIK, "Assets", 2023): 800 * M,
+        }
+    )
+    conn.rows = [
+        (*r[:9], True, None) if r[3] == "Assets" and r[6].year == 2022 else r for r in conn.rows
+    ]
+    calls = {"n": 0}
+    original = conn.execute
+
+    def execute(sql: str, params: Any = None) -> Any:
+        if "is_latest" in sql:  # the restated version of the 2022 balance
+            calls["n"] += 1
+            conn._result = [(99, D(390 * M))]
+            return conn
+        return original(sql, params)
+
+    conn.execute = execute  # type: ignore[method-assign]
+    out = compile_plan(
+        QueryPlan(
+            intent="numeric",
+            companies=[CompanyRef(mention="X", cik=CIK)],
+            periods=fy(2023),
+            metrics=["roa"],
+            operation="value",
+        ),
+        conn,  # type: ignore[arg-type]
+        verified=set(),
+    )
+    (r,) = out.results
+    restated = [n for n in r.notes if n.code == "restated"]
+    assert restated and "the year before FY2023" in restated[0].text and calls["n"] >= 1
