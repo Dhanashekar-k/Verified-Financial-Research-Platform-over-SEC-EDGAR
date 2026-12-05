@@ -35,6 +35,8 @@ test: ## Unit + property tests (no live services); JAVA_HOME is set for Spark-ba
 	$(PY) pytest tests/unit tests/property -m "not live" -q
 test-integration: ## Integration tests (local Spark/Iceberg, Testcontainers); needs a JDK 17, fails without one
 	$(PY) pytest tests/integration -m "not live" -q
+test-api: ## API integration tests against a real Postgres (Testcontainers; needs Docker) (M8)
+	$(PY) pytest tests/api -m "not live" -q
 lint: ## Lint + type check
 	$(PY) ruff check --no-cache . && $(PY) ruff format --no-cache --check . && $(PY) mypy app/engine app/llm
 fmt: ## Format

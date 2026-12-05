@@ -1,0 +1,1654 @@
+{
+ "components": {
+  "schemas": {
+   "AskRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "options": {
+      "$ref": "#/components/schemas/Options",
+      "default": {
+       "composer": "auto",
+       "include_plan": true,
+       "max_citations": 8
+      }
+     },
+     "previous": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PreviousIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "AskRequest",
+    "type": "object"
+   },
+   "AskResponse": {
+    "properties": {
+     "answer_markdown": {
+      "title": "Answer Markdown",
+      "type": "string"
+     },
+     "cached": {
+      "default": false,
+      "title": "Cached",
+      "type": "boolean"
+     },
+     "caveats": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Caveats",
+      "type": "array"
+     },
+     "citations": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+     },
+     "claims": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ClaimOut"
+      },
+      "title": "Claims",
+      "type": "array"
+     },
+     "corpus_version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Corpus Version"
+     },
+     "engine_version": {
+      "default": "",
+      "title": "Engine Version",
+      "type": "string"
+     },
+     "latency_ms": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "default": {},
+      "title": "Latency Ms",
+      "type": "object"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/QueryPlan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "refusal": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Refusal"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "request_id": {
+      "title": "Request Id",
+      "type": "string"
+     },
+     "route": {
+      "$ref": "#/components/schemas/Route"
+     },
+     "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+     },
+     "usage": {
+      "$ref": "#/components/schemas/UsageOut",
+      "default": {
+       "cost_usd": 0.0,
+       "input_tokens": 0,
+       "llm_calls": 0,
+       "output_tokens": 0
+      }
+     },
+     "verification": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/VerificationOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "request_id",
+     "trace_id",
+     "route",
+     "answer_markdown"
+    ],
+    "title": "AskResponse",
+    "type": "object"
+   },
+   "CalcInput": {
+    "description": "One input of a calc claim: a reported fact (``fact_id``), or a number the writer read in a\npassage (``chunk_id`` + ``quote`` + ``number`` + the ``scale`` the passage declares). The\nwriter names inputs; code finds their values and applies the scale (ADR-052).",
+    "properties": {
+     "chunk_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chunk Id"
+     },
+     "fact_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fact Id"
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     },
+     "quote": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quote"
+     },
+     "ref": {
+      "title": "Ref",
+      "type": "string"
+     },
+     "scale": {
+      "default": "units",
+      "enum": [
+       "units",
+       "thousands",
+       "millions",
+       "billions",
+       "percent"
+      ],
+      "title": "Scale",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ref"
+    ],
+    "title": "CalcInput",
+    "type": "object"
+   },
+   "CalcProvenance": {
+    "description": "A number computed by code from named inputs (ADR-052). ``expr`` is arithmetic over the\ninput names; the writer never states the result: code evaluates it with Decimal.",
+    "properties": {
+     "display_unit": {
+      "anyOf": [
+       {
+        "enum": [
+         "percent",
+         "multiple",
+         "days",
+         "usd",
+         "shares",
+         "usd_per_share"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Display Unit"
+     },
+     "expr": {
+      "title": "Expr",
+      "type": "string"
+     },
+     "inputs": {
+      "items": {
+       "$ref": "#/components/schemas/CalcInput"
+      },
+      "title": "Inputs",
+      "type": "array"
+     },
+     "type": {
+      "const": "calc",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "expr",
+     "inputs"
+    ],
+    "title": "CalcProvenance",
+    "type": "object"
+   },
+   "Checks": {
+    "additionalProperties": false,
+    "description": "The \u00a74.4 ``checks`` object. ``entailment`` stays ``n/a``: there is no entailment stage.",
+    "properties": {
+     "entailment": {
+      "default": "n/a",
+      "enum": [
+       "supported",
+       "partial",
+       "not_supported",
+       "error",
+       "n/a"
+      ],
+      "title": "Entailment",
+      "type": "string"
+     },
+     "metadata_match": {
+      "default": "n/a",
+      "enum": [
+       "pass",
+       "fail",
+       "n/a"
+      ],
+      "title": "Metadata Match",
+      "type": "string"
+     },
+     "number_in_text": {
+      "default": "n/a",
+      "enum": [
+       "pass",
+       "fail",
+       "n/a"
+      ],
+      "title": "Number In Text",
+      "type": "string"
+     },
+     "provenance_exec": {
+      "default": "n/a",
+      "enum": [
+       "pass",
+       "fail",
+       "n/a"
+      ],
+      "title": "Provenance Exec",
+      "type": "string"
+     },
+     "quote_substring": {
+      "default": "n/a",
+      "enum": [
+       "pass",
+       "fail",
+       "n/a"
+      ],
+      "title": "Quote Substring",
+      "type": "string"
+     }
+    },
+    "title": "Checks",
+    "type": "object"
+   },
+   "ChunkOut": {
+    "properties": {
+     "chunk_id": {
+      "title": "Chunk Id",
+      "type": "string"
+     },
+     "cik": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cik"
+     },
+     "company": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company"
+     },
+     "fiscal_year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fiscal Year"
+     },
+     "form": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Form"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section"
+     },
+     "section_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section Title"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "chunk_id",
+     "text"
+    ],
+    "title": "ChunkOut",
+    "type": "object"
+   },
+   "ChunkProvenance": {
+    "properties": {
+     "chunk_id": {
+      "title": "Chunk Id",
+      "type": "string"
+     },
+     "quote": {
+      "title": "Quote",
+      "type": "string"
+     },
+     "type": {
+      "const": "chunk",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "chunk_id",
+     "quote"
+    ],
+    "title": "ChunkProvenance",
+    "type": "object"
+   },
+   "Citation": {
+    "properties": {
+     "chunk_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chunk Id"
+     },
+     "fact_ids": {
+      "default": [],
+      "items": {
+       "type": "integer"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+     },
+     "kind": {
+      "enum": [
+       "fact",
+       "chunk"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "quote": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quote"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     }
+    },
+    "required": [
+     "n",
+     "kind",
+     "label"
+    ],
+    "title": "Citation",
+    "type": "object"
+   },
+   "ClaimOut": {
+    "properties": {
+     "display": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Display"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "numeric",
+       "numeric_derived",
+       "text"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "primary": {
+      "default": false,
+      "title": "Primary",
+      "type": "boolean"
+     },
+     "provenance": {
+      "discriminator": {
+       "mapping": {
+        "calc": "#/components/schemas/CalcProvenance",
+        "chunk": "#/components/schemas/ChunkProvenance",
+        "expr": "#/components/schemas/ExprProvenance"
+       },
+       "propertyName": "type"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/ExprProvenance"
+       },
+       {
+        "$ref": "#/components/schemas/ChunkProvenance"
+       },
+       {
+        "$ref": "#/components/schemas/CalcProvenance"
+       }
+      ],
+      "title": "Provenance"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "verification": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ClaimVerification"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "text",
+     "provenance"
+    ],
+    "title": "ClaimOut",
+    "type": "object"
+   },
+   "ClaimVerification": {
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "checks": {
+      "$ref": "#/components/schemas/Checks"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "action",
+     "checks"
+    ],
+    "title": "ClaimVerification",
+    "type": "object"
+   },
+   "CompanyRef": {
+    "additionalProperties": false,
+    "properties": {
+     "cik": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cik"
+     },
+     "mention": {
+      "title": "Mention",
+      "type": "string"
+     }
+    },
+    "required": [
+     "mention"
+    ],
+    "title": "CompanyRef",
+    "type": "object"
+   },
+   "ExprProvenance": {
+    "properties": {
+     "expr": {
+      "title": "Expr",
+      "type": "string"
+     },
+     "fact_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+     },
+     "type": {
+      "const": "expr",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "expr",
+     "fact_ids"
+    ],
+    "title": "ExprProvenance",
+    "type": "object"
+   },
+   "FactOut": {
+    "properties": {
+     "accession": {
+      "title": "Accession",
+      "type": "string"
+     },
+     "cik": {
+      "title": "Cik",
+      "type": "integer"
+     },
+     "company": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company"
+     },
+     "fact_id": {
+      "title": "Fact Id",
+      "type": "integer"
+     },
+     "filed": {
+      "title": "Filed",
+      "type": "string"
+     },
+     "fiscal_period": {
+      "title": "Fiscal Period",
+      "type": "string"
+     },
+     "fiscal_year": {
+      "title": "Fiscal Year",
+      "type": "integer"
+     },
+     "form": {
+      "title": "Form",
+      "type": "string"
+     },
+     "period_end": {
+      "title": "Period End",
+      "type": "string"
+     },
+     "period_start": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Period Start"
+     },
+     "source_url": {
+      "title": "Source Url",
+      "type": "string"
+     },
+     "tag": {
+      "title": "Tag",
+      "type": "string"
+     },
+     "uom": {
+      "title": "Uom",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fact_id",
+     "cik",
+     "tag",
+     "uom",
+     "value",
+     "fiscal_year",
+     "fiscal_period",
+     "period_end",
+     "form",
+     "filed",
+     "accession",
+     "source_url"
+    ],
+    "title": "FactOut",
+    "type": "object"
+   },
+   "FeedbackRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "comment": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comment"
+     },
+     "rating": {
+      "enum": [
+       -1,
+       1
+      ],
+      "title": "Rating",
+      "type": "integer"
+     },
+     "request_id": {
+      "maxLength": 64,
+      "title": "Request Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "request_id",
+     "rating"
+    ],
+    "title": "FeedbackRequest",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "HealthOut": {
+    "properties": {
+     "corpus_version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Corpus Version"
+     },
+     "engine": {
+      "title": "Engine",
+      "type": "string"
+     },
+     "postgres": {
+      "title": "Postgres",
+      "type": "boolean"
+     },
+     "router": {
+      "default": "not_deployed",
+      "title": "Router",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "degraded"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "version": {
+      "default": "",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "postgres",
+     "engine"
+    ],
+    "title": "HealthOut",
+    "type": "object"
+   },
+   "Options": {
+    "additionalProperties": false,
+    "properties": {
+     "composer": {
+      "default": "auto",
+      "enum": [
+       "auto",
+       "haiku",
+       "sonnet"
+      ],
+      "title": "Composer",
+      "type": "string"
+     },
+     "include_plan": {
+      "default": true,
+      "title": "Include Plan",
+      "type": "boolean"
+     },
+     "max_citations": {
+      "default": 8,
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "title": "Max Citations",
+      "type": "integer"
+     }
+    },
+    "title": "Options",
+    "type": "object"
+   },
+   "PeriodRef": {
+    "additionalProperties": false,
+    "properties": {
+     "fiscal_period": {
+      "default": "FY",
+      "enum": [
+       "FY",
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4"
+      ],
+      "title": "Fiscal Period",
+      "type": "string"
+     },
+     "fiscal_year": {
+      "title": "Fiscal Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "fiscal_year"
+    ],
+    "title": "PeriodRef",
+    "type": "object"
+   },
+   "PreviousIn": {
+    "additionalProperties": false,
+    "description": "The turn before, sent back by the caller (the API and the engine keep no conversation).",
+    "properties": {
+     "answer": {
+      "anyOf": [
+       {
+        "maxLength": 4000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/QueryPlan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "question": {
+      "maxLength": 500,
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "PreviousIn",
+    "type": "object"
+   },
+   "QueryPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "assumptions": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "companies": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/CompanyRef"
+      },
+      "title": "Companies",
+      "type": "array"
+     },
+     "intent": {
+      "enum": [
+       "numeric",
+       "narrative",
+       "hybrid",
+       "out_of_scope"
+      ],
+      "title": "Intent",
+      "type": "string"
+     },
+     "metrics": {
+      "default": [],
+      "items": {
+       "enum": [
+        "revenue",
+        "revenue_including_assessed_tax",
+        "bank_revenue_net_of_interest_expense",
+        "cost_of_revenue",
+        "gross_profit",
+        "operating_income",
+        "net_income",
+        "eps_basic",
+        "eps_diluted",
+        "r_and_d",
+        "sga",
+        "interest_expense",
+        "income_tax",
+        "total_assets",
+        "total_liabilities",
+        "stockholders_equity",
+        "cash",
+        "long_term_debt",
+        "shares_outstanding",
+        "operating_cash_flow",
+        "capex",
+        "dividends_paid",
+        "gross_margin",
+        "operating_margin",
+        "net_margin",
+        "current_assets",
+        "current_liabilities",
+        "inventory",
+        "receivables",
+        "payables",
+        "ppe_net",
+        "current_debt",
+        "total_debt",
+        "working_capital",
+        "depreciation_amortization",
+        "pretax_income",
+        "free_cash_flow",
+        "average_total_assets",
+        "average_stockholders_equity",
+        "average_inventory",
+        "average_receivables",
+        "current_ratio",
+        "quick_ratio",
+        "debt_to_equity",
+        "debt_to_assets",
+        "interest_coverage",
+        "roa",
+        "roe",
+        "asset_turnover",
+        "inventory_turnover",
+        "days_sales_outstanding",
+        "capex_intensity",
+        "payout_ratio",
+        "effective_tax_rate"
+       ],
+       "type": "string"
+      },
+      "title": "Metrics",
+      "type": "array"
+     },
+     "narrative_topics": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Narrative Topics",
+      "type": "array"
+     },
+     "needs_clarification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Needs Clarification"
+     },
+     "operation": {
+      "anyOf": [
+       {
+        "enum": [
+         "value",
+         "growth",
+         "ratio",
+         "compare",
+         "rank",
+         "trend",
+         "average",
+         "cagr",
+         "change"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Operation"
+     },
+     "period_text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Period Text"
+     },
+     "periods": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/PeriodRef"
+      },
+      "title": "Periods",
+      "type": "array"
+     },
+     "section_hints": {
+      "default": [],
+      "items": {
+       "enum": [
+        "1",
+        "1A",
+        "1C",
+        "7",
+        "7A",
+        "8",
+        "PART1-2",
+        "PART2-1A"
+       ],
+       "type": "string"
+      },
+      "title": "Section Hints",
+      "type": "array"
+     }
+    },
+    "required": [
+     "intent"
+    ],
+    "title": "QueryPlan",
+    "type": "object"
+   },
+   "RedeemRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "invite_code": {
+      "maxLength": 64,
+      "title": "Invite Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "invite_code"
+    ],
+    "title": "RedeemRequest",
+    "type": "object"
+   },
+   "RedeemResponse": {
+    "properties": {
+     "api_key": {
+      "title": "Api Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "api_key"
+    ],
+    "title": "RedeemResponse",
+    "type": "object"
+   },
+   "Refusal": {
+    "description": "ADR-041. ``found``: what the filings support (for a verifier refusal, the text of each\nsurviving verified claim; the claims stay in ``Answer.claims``). ``missing``: what was\nneeded.",
+    "properties": {
+     "found": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Found",
+      "type": "array"
+     },
+     "missing": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "Refusal",
+    "type": "object"
+   },
+   "Route": {
+    "properties": {
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "source"
+    ],
+    "title": "Route",
+    "type": "object"
+   },
+   "UsageOut": {
+    "properties": {
+     "cost_usd": {
+      "default": 0.0,
+      "title": "Cost Usd",
+      "type": "number"
+     },
+     "input_tokens": {
+      "default": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+     },
+     "llm_calls": {
+      "default": 0,
+      "title": "Llm Calls",
+      "type": "integer"
+     },
+     "output_tokens": {
+      "default": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+     }
+    },
+    "title": "UsageOut",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "VerificationOut": {
+    "properties": {
+     "claims_dropped": {
+      "title": "Claims Dropped",
+      "type": "integer"
+     },
+     "claims_total": {
+      "title": "Claims Total",
+      "type": "integer"
+     },
+     "claims_verified": {
+      "title": "Claims Verified",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "claims_total",
+     "claims_verified",
+     "claims_dropped"
+    ],
+    "title": "VerificationOut",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "edgar-verified-qa",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/ask": {
+   "post": {
+    "operationId": "ask_v1_ask_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-stub-llm",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Stub-Llm"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Admin-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AskResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ask"
+   }
+  },
+  "/v1/chunks/{chunk_id}": {
+   "get": {
+    "operationId": "get_chunk_v1_chunks__chunk_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "chunk_id",
+      "required": true,
+      "schema": {
+       "title": "Chunk Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChunkOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Chunk"
+   }
+  },
+  "/v1/facts/{fact_id}": {
+   "get": {
+    "operationId": "get_fact_v1_facts__fact_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fact_id",
+      "required": true,
+      "schema": {
+       "title": "Fact Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FactOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Fact"
+   }
+  },
+  "/v1/feedback": {
+   "post": {
+    "operationId": "feedback_v1_feedback_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FeedbackRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Feedback"
+   }
+  },
+  "/v1/health": {
+   "get": {
+    "operationId": "health_v1_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/v1/keys/redeem": {
+   "post": {
+    "operationId": "redeem_v1_keys_redeem_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RedeemRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RedeemResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Redeem"
+   }
+  }
+ }
+}
