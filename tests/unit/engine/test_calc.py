@@ -224,6 +224,15 @@ def test_a_value_with_no_result_raises(expr: str) -> None:
         evaluate_arithmetic(expr, {"x1": D(4)})
 
 
+def test_plain_unit_evidence_must_sit_next_to_the_number() -> None:
+    """A row with a sales figure and a share count is two numbers in two units: 'shares' beside
+    15,744 says nothing about 383,285 (a millions figure read as units is off by 10^6)."""
+    row = "Net sales | $ 383,285 | " + "x " * 30 + "| weighted-average shares | 15,744"
+    with pytest.raises(CalcError, match="no scale"):
+        check_scale(row, row, "383,285", "units")
+    check_scale(row, row, "15,744", "units")
+
+
 def test_the_sign_is_part_of_the_number() -> None:
     """A loss must not become a gain: "412" is not "(412)" or "-412"."""
     chunk = "Net loss (412) and delta -3 (in millions)"

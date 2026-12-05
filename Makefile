@@ -39,8 +39,9 @@ lint: ## Lint + type check
 	$(PY) ruff check --no-cache . && $(PY) ruff format --no-cache --check . && $(PY) mypy app/engine app/llm
 fmt: ## Format
 	$(PY) ruff format . && $(PY) ruff check --fix .
-check-gold: ## Verify gold eval files match eval/sets/CHECKSUMS (M4; runs in CI)
+check-gold: ## Verify gold eval files match eval/sets/CHECKSUMS, and the promoted analyst_v2 set its own (M4; runs in CI)
 	$(PY) python -m eval.check_gold
+	@if [ -d eval/sets/analyst_v2 ]; then $(PY) python -m eval.gen.analyst.checksums --verify eval/sets/analyst_v2; fi
 label-sections: ## YOU run this: pick section starts from candidates; resumes where you left off (M2)
 	$(PY) python -m eval.label_sections
 

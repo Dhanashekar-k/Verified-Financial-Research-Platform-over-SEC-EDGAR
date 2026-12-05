@@ -97,6 +97,7 @@ MAX_BATCH_ROUNDS = 6
 ANSWERABLE = ("numeric", "financebench", "narrative")
 # analyst_v2 (ADR-055). Family G (multi-turn) needs a conversation runner; it is not in this
 # harness, and F is judged on abstaining (F1) or correcting (F4), so it is not "answerable".
+ABSTAIN_RIGHT = ("F1", "F2", "F3")  # analyst_v2 subtypes where stating no value is correct
 ANALYST_RUNNABLE = tuple(f"analyst_{f.lower()}" for f in ANALYST_FAMILIES if f != "G")
 ANALYST_ANSWERABLE = tuple(n for n in ANALYST_RUNNABLE if n != "analyst_f")
 
@@ -106,9 +107,22 @@ def is_answerable(set_name: str) -> bool:
 
 
 def analyst_dir(sets_dir: Path) -> Path:
-    """The promoted ``analyst_v2`` set, else its drafts (Sprint B runs on drafts)."""
+    """The promoted ``analyst_v2`` set, else its drafts (Sprint B runs on drafts). A promoted set
+    is read only if it still matches its CHECKSUMS: gold is never edited to change a score."""
     promoted = sets_dir / ANALYST_DIR
-    return promoted if promoted.exists() else sets_dir / "drafts" / ANALYST_DIR
+    if not promoted.exists():
+        return sets_dir / "drafts" / ANALYST_DIR
+    from eval.gen.analyst.checksums import verify
+
+    if problems := verify(promoted):
+        raise SystemExit("analyst_v2 does not match its CHECKSUMS: " + "; ".join(problems))
+    return promoted
+
+
+def analyst_source(sets_dir: Path) -> str:
+    """``promoted`` or ``drafts``: recorded in the results, so a run on unreviewed drafts cannot
+    be mistaken for one on promoted gold."""
+    return "promoted" if (sets_dir / ANALYST_DIR).exists() else "drafts"
 
 
 @dataclass
@@ -162,9 +176,19 @@ def _finish_states(outcome: Outcome) -> None:  # noqa: C901
         return  # unscored: no state, excluded from every rate
     if ans is None and not outcome.error:
         return  # a batch round still pending
-    unanswerable = isinstance(outcome.row, UnanswerableRow)
+    unanswerable = isinstance(outcome.row, UnanswerableRow) or (
+        isinstance(outcome.row, AnalystRow) and outcome.row.subtype in ABSTAIN_RIGHT
+    )
     if isinstance(outcome.row, NarrativeRow):  # no correct flag: it either made a claim or not
         s["state"] = "abstained" if ans is None or metrics.abstained(ans) else "answered"
+    elif isinstance(outcome.row, AnalystRow) and outcome.row.subtype in ABSTAIN_RIGHT:
+        # a missing fact, a company outside the corpus, a future period: not stating a value IS
+        # the right answer, so (as on `unanswerable`) abstained is the desired state, and a
+        # claim that states one is wrong
+        stated = s.get("correct") is False
+        s["state"] = "wrong" if stated and ans is not None and ans.claims else "abstained"
+        if s.get("correct") is None and ans is not None and ans.claims:
+            s["state"] = None
     else:
         s["state"] = metrics.outcome_state(ans, s.get("correct"), unanswerable=unanswerable)
     correct = s.get("correct")
@@ -348,6 +372,20 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
                 res.update(
                     {f"recall_at_{k}": v, f"recall_at_{k}_ci95": ci, f"recall_at_{k}_n": n_scored}
                 )
+        if name in ANALYST_RUNNABLE:  # every subtype is reported on its own (05: no hiding)
+            res["by_subtype"] = {
+                sub: {
+                    "n": len(group),
+                    "accuracy": _with_ci([o.scores.get("correct") for o in group])[0],
+                    **{
+                        k: v
+                        for k, v in state_rates(group).items()
+                        if not k.endswith("_ci95") or k == "correct_rate_ci95"
+                    },
+                }
+                for sub in sorted({o.row.subtype for o in rows})  # type: ignore[attr-defined]
+                for group in [[o for o in rows if o.row.subtype == sub]]  # type: ignore[attr-defined]
+            }
         res["not_applicable"] = sum("not_applicable" in o.scores for o in rows)
         res["errors"] = sum(o.error is not None for o in rows)
         res["judge_errors"] = sum("judge_error" in o.scores for o in rows)
@@ -356,9 +394,16 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
     answerable = [o for o in outcomes if is_answerable(o.set_name)]
     fr, _, _ = _with_ci([o.scores.get("refused") for o in answerable])
     sets["answerable_false_refusal"] = fr
-    pooled = [o for o in answerable if o.set_name != "narrative"]
-    if pooled:  # every set with a correct flag, unanswerable excluded (its desired state differs)
-        sets["overall"] = SetResult.model_validate({"n": len(pooled), **state_rates(pooled)})
+    # Pooled rates, each over comparable questions only: the legacy sets that have a correct flag
+    # (unanswerable excluded, its desired state differs), and analyst_v2 families A to E.
+    legacy = [o for o in answerable if o.set_name in ("numeric", "financebench")]
+    if legacy:
+        sets["overall"] = SetResult.model_validate({"n": len(legacy), **state_rates(legacy)})
+    pooled = [o for o in answerable if o.set_name in ANALYST_ANSWERABLE]
+    if pooled:
+        sets["overall_analyst"] = SetResult.model_validate(
+            {"n": len(pooled), **state_rates(pooled)}
+        )
     # n is the number of claims asked about; the unsupported-claim rates need the support judge
     # with chunk text (M6) and stay NOT MEASURED.
     n_claims = sum(len(o.answer.claims) for o in outcomes if o.answer is not None)
@@ -867,6 +912,9 @@ def main(argv: list[str] | None = None) -> int:
         sample_seed=None if args.sample is None else args.sample_seed,
         request_timeout_s=args.request_timeout,
         year_mode="hard" if args.year_filter else "boost",
+        analyst_set=analyst_source(args.sets_dir)
+        if any(n in ANALYST_RUNNABLE for n in set_names)
+        else None,
         latency_note=None
         if args.mode in ("live", "record")
         else f"{args.mode} mode: latency is not a system measurement",

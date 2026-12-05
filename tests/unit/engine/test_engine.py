@@ -1036,3 +1036,20 @@ def test_a_caveat_that_states_a_number_nothing_checked_is_dropped() -> None:
     assert "Figures are as originally filed." in ans.caveats
     assert "Read 'earnings' as net income." in ans.caveats
     assert not any("12%" in c or "5.1B" in c or "40%" in c for c in ans.caveats)
+
+
+def test_a_caveat_in_the_compilers_own_words_survives_the_screen() -> None:
+    answer = numeric_answer().model_copy(
+        update={
+            "caveats": [
+                "Net income for the year before fiscal 2024 (FY2023) was later restated.",
+                "Net income was later restated to $9.9 billion.",
+            ]
+        }
+    )
+    plan = numeric_plan(periods=[PeriodRef(fiscal_year=2024)])
+    ans = engine(Spy(CompileOutcome(results=[result()]))).answer(
+        "q", cfg(ScriptedLLM(plan, answer))
+    )
+    assert any("FY2023" in c for c in ans.caveats)
+    assert not any("9.9" in c for c in ans.caveats)

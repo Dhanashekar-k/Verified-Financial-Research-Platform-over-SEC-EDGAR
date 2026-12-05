@@ -351,6 +351,7 @@ class EngineSystem:
         plan, diag.assumed_period = decision.plan, decision.note
         diag.plan = plan
         said = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
+        said |= numbers_in(question)
         diag.caveats = [
             *screen_caveats(plan.assumptions, said),
             *([decision.caveat] if decision.caveat else []),
@@ -450,8 +451,14 @@ class EngineSystem:
             answer, provided_fact_values(diag.results), by_id, enabled=self.use_calc
         )
         shown = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
+        shown |= {str(p.fiscal_year - 1) for p in plan.periods}  # "the year before"
         for r in diag.results:
             shown |= allowed_numbers(r)
+            for n in r.notes:  # the compiler's own wording of a restatement or a derived Q4
+                shown |= numbers_in(n.text)
+            if len(r.periods) > 1:  # "over 3 years"
+                shown.add(str(r.periods[-1].fiscal_year - r.periods[0].fiscal_year))
+                shown.add(str(len(r.periods)))
         for c in answer.claims:
             shown |= numbers_in(c.text) | numbers_in(c.display or "")
         answer = answer.model_copy(update={"caveats": screen_caveats(answer.caveats, shown)})

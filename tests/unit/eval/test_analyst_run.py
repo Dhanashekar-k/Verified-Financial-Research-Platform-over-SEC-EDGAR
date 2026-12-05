@@ -70,7 +70,25 @@ def test_an_abstaining_system_gets_abstained_everywhere_and_correct_only_on_miss
     )
     f4 = [o for o in f if o.row.subtype == "F4"]  # type: ignore[attr-defined]
     assert f4 and all(not o.scores["correct"] for o in f4), "a refusal is not a correction"
-    assert "overall" in sets and sets["overall"].n == sum(  # type: ignore[union-attr]
+    assert "overall" not in sets, "legacy and analyst questions are not pooled together"
+    assert sets["overall_analyst"].n == sum(  # type: ignore[union-attr]
         len([o for o in outcomes if o.set_name == n]) for n in run.ANALYST_ANSWERABLE
     )
+    # F1 to F3: abstaining is the desired state and is also what scores correct
+    f123 = [o for o in f if o.row.subtype in run.ABSTAIN_RIGHT]  # type: ignore[attr-defined]
+    assert f123 and all(o.scores["state"] == "abstained" for o in f123)
+    by_sub = sets["analyst_f"].by_subtype  # type: ignore[union-attr]
+    assert by_sub["F1"]["accuracy"] == 1.0 and by_sub["F4"]["accuracy"] == 0.0
+    assert {"F1", "F4"} <= set(by_sub) and by_sub["F1"]["n"] > 0
     assert not any(o.error or "scoring_error" in o.scores for o in outcomes)
+
+
+def test_a_promoted_set_that_no_longer_matches_its_checksums_is_not_read(tmp_path: Path) -> None:
+    promoted = tmp_path / "analyst_v2"
+    promoted.mkdir()
+    (promoted / "family_a.jsonl").write_text("{}\n")
+    (promoted / "CHECKSUMS").write_text("0" * 64 + "  family_a.jsonl\n")
+    with pytest.raises(SystemExit, match="CHECKSUMS"):
+        run.analyst_dir(tmp_path)
+    assert run.analyst_source(tmp_path) == "promoted"
+    assert run.analyst_source(tmp_path / "elsewhere") == "drafts"

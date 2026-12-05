@@ -122,6 +122,18 @@ def _present(quote: str, number: str) -> bool:
 _PLAIN_UNITS = re.compile(r"per[\s-]share|\beps\b|earnings per|\bshares\b|\bratio\b", re.IGNORECASE)
 
 
+NEAR = 40  # characters either side of the number: the same cell or row, not the whole quote
+
+
+def _plain_near(quote: str, number: str) -> bool:
+    """Per-share, share-count or ratio wording close to ``number`` (not merely in the quote: a
+    row "Net sales 383,285 ... weighted-average shares 15,744" is two numbers in two units)."""
+    return any(
+        _PLAIN_UNITS.search(quote[max(0, m.start() - NEAR) : m.end() + NEAR])
+        for m in _whole(number).finditer(quote)
+    )
+
+
 def check_scale(chunk: str, quote: str, number: str, scale: str) -> None:
     """Raises ``CalcError`` unless ``scale`` is what the passage declares for ``number``.
 
@@ -142,7 +154,7 @@ def check_scale(chunk: str, quote: str, number: str, scale: str) -> None:
     scales, exempts = declared_scales(chunk)
     if len(scales) > 1:
         raise CalcError(f"the passage declares more than one scale ({sorted(scales)})")
-    plain = bool(_PLAIN_UNITS.search(quote))
+    plain = _plain_near(quote, number)
     if scale == "units":
         if not scales:
             dollars = re.search(r"\$\s?" + _whole(number).pattern, quote) and "|" not in chunk
