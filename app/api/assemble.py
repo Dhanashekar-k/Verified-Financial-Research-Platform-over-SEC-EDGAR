@@ -18,6 +18,7 @@ from app.api.schemas import (
     VerificationOut,
 )
 from app.engine.answer import CalcProvenance, ChunkProvenance, Claim, ExprProvenance
+from app.engine.compose.fill import fill_placeholders
 
 
 def _period(f: FactInfo) -> str:
@@ -99,7 +100,7 @@ def build_response(
     include_plan: bool,
     total_ms: float,
 ) -> AskResponse:
-    answer = run.answer
+    answer, _ = fill_placeholders(run.answer)  # the engine already did; no `{cN}` reaches a user
     fact_ids = {i for c in answer.claims for i in _fact_ids(c)}
     chunk_ids = {cid for c in answer.claims for cid, _ in _chunk_refs(c)}
     facts, chunks = evidence.facts(fact_ids), evidence.chunks(chunk_ids)

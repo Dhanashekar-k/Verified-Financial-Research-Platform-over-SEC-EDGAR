@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from app.engine.answer import Answer
-from app.engine.baseline import COMPOSER_SYSTEM, MAX_ANSWER_TOKENS, Passage, build_messages
+from app.engine.baseline import COMPOSER_SYSTEM, Passage, answer_token_cap, build_messages
 
 VERSION = "0.1.0"
 MAX_EST_TOKENS = 200_000  # an assumption, not the model's measured window
@@ -96,7 +96,7 @@ class LongContextSystem:
             COMPOSER_SYSTEM,
             build_messages(question, passages),
             Answer,
-            max_tokens=MAX_ANSWER_TOKENS,
+            max_tokens=answer_token_cap(cfg, question),
         )
         result: Answer = answer
         invented = [c.id for c in result.claims if c.provenance.type in ("expr", "calc")]
@@ -214,7 +214,7 @@ class FilingContextSystem:
             COMPOSER_SYSTEM,
             build_messages(question, passages),
             Answer,
-            max_tokens=MAX_ANSWER_TOKENS,
+            max_tokens=answer_token_cap(cfg, question),
         )
         result: Answer = answer
         invented = [c.id for c in result.claims if c.provenance.type in ("expr", "calc")]

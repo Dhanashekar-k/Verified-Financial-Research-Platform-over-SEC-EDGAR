@@ -12,6 +12,17 @@ schema has no reviewer field, so ``--verified-by`` is not recorded for it; your 
 the review).
 Claude does not run this: it writes gold (CLAUDE.md rule 2).
 
+``adversarial_claims`` (the injected-error set, ADR-057 and ADR-076) is promoted as one file:
+
+    make promote-gold SET=adversarial_claims VERIFIED_BY=<your name>
+
+It refuses unless every one of the 20 rows of ``eval/sets/drafts/adversarial_review.md`` is decided
+(``agree`` or ``disagree``), at least 18 agree, the sheet is the one the draft rows produce (a
+sheet from an older build is refused), every row validates as an ``InjectedRow`` and
+``eval/sets/adversarial_claims.jsonl`` does not exist. It copies the draft byte for byte, adds its
+own line to ``eval/sets/CHECKSUMS`` (after checking the other entries still match) and writes
+``eval/sets/adversarial_claims.summary.json`` with the review counts.
+
 ``analyst_v2`` (ADR-055) is promoted as a directory, ``eval/sets/analyst_v2/``:
 
     make promote-gold SET=analyst_v2 VERIFIED_BY=<your name>
@@ -26,7 +37,9 @@ has at least 28 ``agree`` verdicts among its 30 rows, every ``review_text.md`` i
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 from collections.abc import Sequence
 from datetime import date
@@ -39,6 +52,13 @@ from eval.gen.analyst.guards import GitLastCommit, GuardError, check_prereg, git
 from eval.schemas import ANALYST_SET_FILES, ROW_MODELS, AnalystConversation, AnalystRow
 
 EXPECTED_N = {"narrative": 50, "unanswerable": 50}
+ADVERSARIAL_NAME = "adversarial_claims"
+ADVERSARIAL_ROWS = Path("eval/sets/drafts/adversarial_claims.jsonl")
+ADVERSARIAL_REVIEW = Path("eval/sets/drafts/adversarial_review.md")
+ADVERSARIAL_MIN_AGREE = 18  # of the 20 sheet rows (about the 28 of 30 the numeric check asks)
+ADVERSARIAL_SHEET_N = 20
+_SHEET_ITEM = re.compile(r"^## \d+\. (inj-\d+) ", re.MULTILINE)
+_SHEET_VERDICT = re.compile(r"^- Verdict: *(\S+)", re.MULTILINE)
 DRAFTS = {
     "narrative": Path("eval/sets/drafts/narrative_selected.jsonl"),
     "unanswerable": Path("eval/sets/drafts/unanswerable.jsonl"),
@@ -249,13 +269,144 @@ def promote_analyst(
     return target
 
 
+_SHEET_FIXED = (
+    "## ",
+    "- Base:",
+    "- What changed:",
+    "- Base claim:",
+    "- Changed claim:",
+    "- Provenance",
+    "- Expected:",
+)
+
+
+def _sheet_content(sheet: str) -> list[str]:
+    """What the reviewer was shown, without the verdict lines and any note they added."""
+    return [ln.rstrip() for ln in sheet.splitlines() if ln.startswith(_SHEET_FIXED)]
+
+
+def prepare_adversarial(rows_path: Path, review_path: Path) -> dict[str, Any]:
+    """The checked plan to promote the injected-error set: the rows' bytes, the review counts."""
+    from eval.verifier_inject import InjectedRow, review_sheet
+
+    raw = rows_path.read_bytes()
+    rows = [InjectedRow.model_validate_json(ln) for ln in raw.decode().splitlines() if ln.strip()]
+    if not rows:
+        raise ValueError(f"{rows_path} has no rows")
+    sheet = review_path.read_text(encoding="utf-8")
+    ids = _SHEET_ITEM.findall(sheet)
+    verdicts = [v.lower() for v in _SHEET_VERDICT.findall(sheet)]
+    if len(ids) != ADVERSARIAL_SHEET_N or len(verdicts) != len(ids):
+        raise ValueError(
+            f"{review_path}: {len(ids)} rows and {len(verdicts)} verdicts, expected "
+            f"{ADVERSARIAL_SHEET_N} of each"
+        )
+    if _sheet_content(sheet) != _sheet_content(review_sheet(rows)):
+        raise ValueError(
+            f"{review_path} is not the sheet of {rows_path} (a row, its change or its expected "
+            "outcome differs): rebuild both with `python -m eval.verifier_inject` and review again"
+        )
+    bad = [v for v in verdicts if v not in ("agree", "disagree")]
+    if bad:
+        raise ValueError(f"{len(bad)} sheet rows are still undecided (agree or disagree)")
+    agree = verdicts.count("agree")
+    if agree < ADVERSARIAL_MIN_AGREE:
+        disagreed = [i for i, v in zip(ids, verdicts, strict=True) if v == "disagree"]
+        raise ValueError(
+            f"{agree} of {len(ids)} agree, at least {ADVERSARIAL_MIN_AGREE} are needed; "
+            f"disagreements: {', '.join(disagreed)}"
+        )
+    return {
+        "raw": raw,
+        "summary": {
+            "set": ADVERSARIAL_NAME,
+            "n_rows": len(rows),
+            "rows_sha256": hashlib.sha256(raw).hexdigest(),
+            "review": {
+                "n": len(ids),
+                "agree": agree,
+                "disagree": len(ids) - agree,
+                "ids": ids,
+                "required_agree": ADVERSARIAL_MIN_AGREE,
+            },
+        },
+    }
+
+
+def promote_adversarial(
+    sets_dir: Path,
+    rows_path: Path,
+    review_path: Path,
+    verified_by: str | None,
+    verified_on: date,
+) -> Path:
+    """Write ``<sets_dir>/adversarial_claims.jsonl`` (never over one), its summary, and its line of
+    ``<sets_dir>/CHECKSUMS`` (the other lines must still match first)."""
+    from eval.check_gold import _digest, _read_checksums
+
+    if not verified_by or not verified_by.strip():
+        raise ValueError("--verified-by is required: running this says you reviewed the sheet")
+    target = sets_dir / f"{ADVERSARIAL_NAME}.jsonl"
+    if target.exists():
+        raise ValueError(f"{target} already exists (gold is never overwritten)")
+    checksums = sets_dir / "CHECKSUMS"
+    root = sets_dir.parent.parent  # CHECKSUMS names paths from the repo root
+    if not checksums.is_file() and any(sets_dir.glob("*.jsonl")):
+        raise ValueError(f"{checksums} is missing but gold files exist; restore it first")
+    entries = _read_checksums(checksums) if checksums.is_file() else {}
+    for name, digest in entries.items():
+        if not (root / name).is_file() or _digest(root / name) != digest:
+            raise ValueError(f"{name} no longer matches CHECKSUMS; fix that before promoting")
+    plan = prepare_adversarial(rows_path, review_path)
+    tmp = target.with_suffix(".jsonl.tmp")  # never leave a truncated gold file behind
+    tmp.write_bytes(plan["raw"])
+    rel = target.relative_to(root).as_posix()
+    entries[rel] = hashlib.sha256(plan["raw"]).hexdigest()
+    new_sums = checksums.with_suffix(".tmp")
+    try:
+        new_sums.write_text(
+            "".join(f"{entries[n]}  {n}\n" for n in sorted(entries)), encoding="utf-8"
+        )
+        tmp.replace(target)
+        new_sums.replace(checksums)  # the gold file and its line land together or not at all
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        new_sums.unlink(missing_ok=True)
+        if not checksums.is_file() or rel not in _read_checksums(checksums):
+            target.unlink(missing_ok=True)
+        raise
+    summary = {
+        **plan["summary"],
+        "verified_by": verified_by.strip(),
+        "promoted_at": verified_on.isoformat(),
+    }
+    (sets_dir / f"{ADVERSARIAL_NAME}.summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+    return target
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("set", choices=[*sorted(DRAFTS), ANALYST_NAME])
+    ap.add_argument("set", choices=[*sorted(DRAFTS), ANALYST_NAME, ADVERSARIAL_NAME])
     ap.add_argument("--verified-by", default=None)
     ap.add_argument("--drafts", type=Path, default=None)
     ap.add_argument("--sets-dir", type=Path, default=Path("eval/sets"))
     args = ap.parse_args(argv)
+    if args.set == ADVERSARIAL_NAME:
+        try:
+            out = promote_adversarial(
+                args.sets_dir,
+                args.drafts or ADVERSARIAL_ROWS,
+                ADVERSARIAL_REVIEW,
+                args.verified_by,
+                date.today(),
+            )
+        except (ValueError, OSError) as err:
+            print(f"refusing: {err}", file=sys.stderr)
+            return 2
+        print(f"wrote {out} and its CHECKSUMS line. Next: make check-gold")
+        return 0
     if args.set == ANALYST_NAME:
         try:
             out = promote_analyst(

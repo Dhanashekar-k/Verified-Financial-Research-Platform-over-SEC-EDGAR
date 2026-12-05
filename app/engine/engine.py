@@ -35,6 +35,7 @@ from app.engine.answer import Answer, Refusal
 from app.engine.baseline import DEFAULT_MODEL_DIR, MODEL_DIR_ENV
 from app.engine.compose.calc import provided_fact_values, resolve_calcs
 from app.engine.compose.composer import citable_fact_ids, compose
+from app.engine.compose.fill import fill_placeholders
 from app.engine.compose.grounding import (
     Violation,
     allowed_numbers,
@@ -117,6 +118,7 @@ class Diagnostics:
     text_only_fallback: bool = False  # no catalog metric, or the SQL path is off: filing text
     compiler_fallback: bool = False  # the compiler gave no number: answered from filing text
     calc_problems: list[str] = field(default_factory=list)  # calc claims that were removed
+    fill_problems: list[str] = field(default_factory=list)  # {cN} that could not be filled
     caveats: list[str] = field(default_factory=list)  # what code added to the answer's caveats
     retrieval: RetrievalResult | None = None
     violations: list[Violation] = field(default_factory=list)
@@ -370,6 +372,17 @@ class EngineSystem:
     async def aanswer(
         self, question: str, cfg: Any, previous: PreviousTurn | None = None
     ) -> Answer:
+        """``_aanswer`` plus the last guard: no ``{cN}`` placeholder leaves the engine, whatever
+        path produced the answer and whether the verifier ran."""
+        answer = await self._aanswer(question, cfg, previous)
+        answer, problems = fill_placeholders(answer)
+        if problems and (diag := self.diagnostics.get(question)) is not None:
+            diag.fill_problems.extend(problems)
+        return answer
+
+    async def _aanswer(
+        self, question: str, cfg: Any, previous: PreviousTurn | None = None
+    ) -> Answer:
         from app.engine.factory import (
             record_compiled_facts,
             record_retrieval,
@@ -538,6 +551,16 @@ class EngineSystem:
         answer, diag.calc_problems = resolve_calcs(
             answer, provided_fact_values(diag.results), by_id, enabled=self.use_calc
         )
+        # every other claim kind, as calcs; a display the grounding check found different from the
+        # compiler's own result is never put into the text (the claim is removed instead)
+        unsafe = {
+            v.claim_id
+            for v in check_grounding(
+                answer, diag.results, by_id, {p.fiscal_year for p in plan.periods}
+            )
+            if v.rule in ("value_changed", "display_changed", "not_a_provided_result")
+        }
+        answer, diag.fill_problems = fill_placeholders(answer, unsafe)
         shown = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
         shown |= {str(p.fiscal_year - 1) for p in plan.periods}  # "the year before"
         for r in diag.results:

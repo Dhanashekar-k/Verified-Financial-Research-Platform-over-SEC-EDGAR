@@ -52,6 +52,15 @@ MODEL_DIR_ENV = "EDGARQA_EMBED_MODEL_DIR"
 DEFAULT_MODEL_DIR = Path("data/models/bge-small-en-v1.5")
 MAX_ANSWER_TOKENS = 2048
 
+
+def answer_token_cap(cfg: Any, question: str) -> int:
+    """The output-token cap for one question: ``MAX_ANSWER_TOKENS``, or the higher one the harness
+    set for a question whose first try stopped at the cap (``--retry-failed``). Every other
+    question keeps its old request, so its cassette still replays."""
+    overrides = getattr(cfg, "extra", None) or {}
+    return int(overrides.get("answer_token_overrides", {}).get(question, MAX_ANSWER_TOKENS))
+
+
 COMPOSER_SYSTEM = """You answer questions about SEC filings (10-K, 10-Q) using ONLY the numbered
 passages provided with each question. You are a baseline system: answer as well as the
 passages allow and never use outside knowledge.
@@ -268,7 +277,7 @@ class BaselineSystem:
             self._system_prompt,
             build_messages(question, passages, previous),
             Answer,
-            max_tokens=MAX_ANSWER_TOKENS,
+            max_tokens=answer_token_cap(cfg, question),
         )
         result: Answer = answer
         invented = [c.id for c in result.claims if c.provenance.type in ("expr", "calc")]

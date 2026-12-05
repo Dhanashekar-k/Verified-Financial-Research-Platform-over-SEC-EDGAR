@@ -896,6 +896,19 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="the old behaviour: the fiscal year is a hard filter, not a bonus (ADR-053 ablation)",
     )
+    ap.add_argument(
+        "--retry-failed",
+        type=Path,
+        default=None,
+        help="a results file: its questions that ended in BatchGaveUp get --max-answer-tokens "
+        "(B0 and B1 only); every other question keeps its request and replays from its cassette",
+    )
+    ap.add_argument(
+        "--max-answer-tokens",
+        type=int,
+        default=8192,
+        help="the output-token cap for the --retry-failed questions (default: the engine's 8192)",
+    )
     ap.add_argument("--corpus-version", type=int, default=None)
     ap.add_argument(
         "--dsn",
@@ -1071,6 +1084,14 @@ def main(argv: list[str] | None = None) -> int:
 def extra_from_args(args: argparse.Namespace) -> dict[str, Any]:
     """Per-run switches a system reads from ``cfg.extra``: the old year filter and the router."""
     extra: dict[str, Any] = {"year_mode": "hard"} if args.year_filter else {}
+    retry = getattr(args, "retry_failed", None)
+    if retry is not None:
+        failed = {
+            q["question"]: int(args.max_answer_tokens)
+            for q in json.loads(retry.read_text())["per_question"]
+            if str(q.get("error") or "").startswith("BatchGaveUp")
+        }
+        extra["answer_token_overrides"] = failed
     router = getattr(args, "router", "planner")
     if router != "planner":
         extra["router"] = router
