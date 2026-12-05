@@ -186,10 +186,57 @@ def _longctx() -> System:
     return LongContextSystem()
 
 
+def b0() -> System:
+    """B0, naive RAG (04_reframe.md): the baseline run with the engine's writer (the composer
+    default for this name is Haiku, ``eval.run``) and the engine's k (``EvalCfg.top_k``, 24): the
+    question embedded, top k by cosine over all chunks, no filter, no reranker, arithmetic
+    allowed."""
+    from app.engine.baseline import BaselineSystem
+
+    system = BaselineSystem()
+    system.name = "b0"
+    return system
+
+
+def b1() -> System:
+    """B1, long context, for ``analyst_v2``: the gold filing's Items 7, 7A and 8."""
+    from app.engine.longctx import FilingContextSystem
+    from eval.analyst_filings import filings_of
+
+    return FilingContextSystem(filings_of=filings_of)
+
+
 def _engine() -> System:
     from app.engine.engine import EngineSystem
 
     return EngineSystem()
+
+
+# The ablation arms (ADR-053): the engine with exactly one part switched off. Each is its own
+# system name, so a results file says which arm it is and ``eval.report`` keeps the runs apart.
+ENGINE_ARMS: dict[str, dict[str, bool]] = {
+    "engine_nosql": {"use_sql": False},  # numeric plans go to the text path (calculator still on)
+    "engine_nocalc": {"use_calc": False},  # no calc claims, no calc option in the prompt
+    "engine_nowide": {"wide_context": False},  # top-k chunks only; no filing statements
+}
+
+
+def engine_arm(name: str) -> System:
+    from app.engine.engine import EngineSystem
+    from app.engine.retrieval.query import RetrievalConfig
+
+    flags = ENGINE_ARMS[name]
+    system = EngineSystem(
+        use_sql=flags.get("use_sql", True),
+        use_calc=flags.get("use_calc", True),
+        retrieval_cfg=RetrievalConfig(wide_context=flags.get("wide_context", True)),
+    )
+    system.name = name
+    return system
+
+
+def _arm(name: str) -> Callable[[], System]:
+    return lambda: engine_arm(name)
 
 
 SYSTEMS: dict[str, Callable[[], System]] = {
@@ -197,4 +244,7 @@ SYSTEMS: dict[str, Callable[[], System]] = {
     "baseline": _baseline,
     "longctx": _longctx,
     "engine": _engine,
+    "b0": b0,
+    "b1": b1,
+    **{name: _arm(name) for name in ENGINE_ARMS},
 }

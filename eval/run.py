@@ -32,6 +32,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
+from app.engine.longctx import NotApplicable
 from app.llm.client import BatchGaveUp, BatchPending, LLMClient, LLMResponseError
 from app.llm.types import LLMMode, Usage
 from eval import metrics
@@ -70,7 +71,13 @@ from eval.systems import (
 COMPOSERS = {"sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
 # The engine's default writer was picked from the dev Pareto (ADR-012). Other systems stay on
 # sonnet, which their recorded runs and cassettes used.
-SYSTEM_DEFAULT_COMPOSER = {"engine": "haiku"}
+SYSTEM_DEFAULT_COMPOSER = {
+    "engine": "haiku",
+    **dict.fromkeys(("engine_nosql", "engine_nocalc", "engine_nowide"), "haiku"),
+    # B0 and B1 use the engine's writer so the comparison changes one thing (04_reframe.md)
+    "b0": "haiku",
+    "b1": "haiku",
+}
 
 
 def default_composer(system: str) -> str:
@@ -125,7 +132,7 @@ def score(
         _finish_states(outcome)
 
 
-def _finish_states(outcome: Outcome) -> None:
+def _finish_states(outcome: Outcome) -> None:  # noqa: C901
     """ADR-051: the three-state outcome, and the pre-ADR-051 flag (a refusal object scores zero)
     computed from the same run so both can be reported side by side."""
     ans, s = outcome.answer, outcome.scores
@@ -288,6 +295,7 @@ def aggregate(outcomes: list[Outcome], kappa: float | None) -> dict[str, Any]:
                 res.update(
                     {f"recall_at_{k}": v, f"recall_at_{k}_ci95": ci, f"recall_at_{k}_n": n_scored}
                 )
+        res["not_applicable"] = sum("not_applicable" in o.scores for o in rows)
         res["errors"] = sum(o.error is not None for o in rows)
         res["judge_errors"] = sum("judge_error" in o.scores for o in rows)
         res["scoring_errors"] = sum("scoring_error" in o.scores for o in rows)
@@ -445,7 +453,7 @@ def run_questions(
         pending = []
         for qid in todo:
             o = outcomes[qid]
-            if o.answer is None and o.error is None:
+            if o.answer is None and o.error is None and "not_applicable" not in o.scores:
                 sink, token = retrieval_sink()
                 route_sink, route_token = route_sink_set()
                 compiled, compiled_token = compiled_facts_sink()
@@ -460,6 +468,10 @@ def run_questions(
                     o.verification = dict(verified)
                 except BatchPending:
                     pending.append(qid)
+                except NotApplicable as err:
+                    # not a failure: the system cannot be asked this (B1 over many filings), so
+                    # the question is left out of its rates and counted as not applicable
+                    o.scores["not_applicable"] = str(err)
                 except Exception as err:  # noqa: BLE001
                     # Any system failure (LLM, DB, lookup) is recorded on the question and
                     # counted against the system, not allowed to abort the whole run.
@@ -669,6 +681,11 @@ def main(argv: list[str] | None = None) -> int:
         choices=["on", "off"],
         help="the deterministic claim verifier (engine only, ADR-049); default off",
     )
+    ap.add_argument(
+        "--year-filter",
+        action="store_true",
+        help="the old behaviour: the fiscal year is a hard filter, not a bonus (ADR-053 ablation)",
+    )
     ap.add_argument("--corpus-version", type=int, default=None)
     ap.add_argument(
         "--dsn",
@@ -707,8 +724,8 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--request-timeout must be positive")
 
     if args.verifier == "on":
-        if args.system != "engine":
-            ap.error("--verifier on applies to --system engine only")
+        if not args.system.startswith("engine"):
+            ap.error("--verifier on applies to the engine systems only")
         # Per-question errors are recorded, not raised: a stubbed core must stop the run here,
         # before the first model call.
         from app.engine.verify.pipeline import VerifierNotImplemented, require_implemented
@@ -740,6 +757,7 @@ def main(argv: list[str] | None = None) -> int:
         corpus_version=args.corpus_version,
         dsn=args.dsn,
         verifier=args.verifier,
+        extra=extra_from_args(args),
     )
     system = SYSTEMS[args.system]()
     gold_chunks: dict[str, list[str]] = {}
@@ -768,7 +786,7 @@ def main(argv: list[str] | None = None) -> int:
         embedder=getattr(system, "embedder_name", None),
         ef_search=args.ef_search,
         top_k=args.top_k,
-        verifier=args.verifier if args.system == "engine" else None,
+        verifier=args.verifier if args.system.startswith("engine") else None,
         judge=None if args.no_judge else client.resolve("judge"),
         judge_rubrics=_rubric_versions(),
         batches=batch_info["batches"],
@@ -776,6 +794,7 @@ def main(argv: list[str] | None = None) -> int:
         sample=args.sample,
         sample_seed=None if args.sample is None else args.sample_seed,
         request_timeout_s=args.request_timeout,
+        year_mode="hard" if args.year_filter else "boost",
         latency_note=None
         if args.mode in ("live", "record")
         else f"{args.mode} mode: latency is not a system measurement",
@@ -812,7 +831,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     # The gate is the engine's contract (DoD M5). The baselines' claims carry a model-written
     # quote and are not held to it: one blank quote must not abort a paid baseline run.
-    gaps = provenance_breaches(outcomes, strict=True) if args.system == "engine" else {}
+    gaps = provenance_breaches(outcomes, strict=True) if args.system.startswith("engine") else {}
     if gaps:  # the file is written first; a claim without provenance breaks the contract
         for qid, why in list(gaps.items())[:10]:
             print(f"FAIL: {qid} breaks the provenance contract: {why}")
@@ -823,6 +842,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL: {bad}/{n} {name} questions hit a scoring error (> 10%); see per_question")
         return 2
     return 0
+
+
+def extra_from_args(args: argparse.Namespace) -> dict[str, Any]:
+    """Per-run switches a system reads from ``cfg.extra``: today only the old year filter."""
+    return {"year_mode": "hard"} if args.year_filter else {}
 
 
 def _rubric_versions() -> dict[str, str]:

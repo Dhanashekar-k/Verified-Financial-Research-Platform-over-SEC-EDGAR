@@ -355,7 +355,12 @@ class EngineSystem:
                     question,
                     embedder=self._get_embedder() if self.retrieval_cfg.dense else None,
                     reranker=self._get_reranker() if self.retrieval_cfg.rerank else None,
-                    cfg=replace(self.retrieval_cfg, top_k=cfg.top_k, ef_search=cfg.ef_search),
+                    cfg=replace(
+                        self.retrieval_cfg,
+                        top_k=cfg.top_k,
+                        ef_search=cfg.ef_search,
+                        year_mode=cfg.extra.get("year_mode", self.retrieval_cfg.year_mode),
+                    ),
                 )
 
         outcome, retrieved = await asyncio.gather(numbers(), passages())
