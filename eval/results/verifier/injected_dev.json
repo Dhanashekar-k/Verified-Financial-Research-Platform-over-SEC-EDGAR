@@ -1,9 +1,9 @@
 {
   "kind": "verifier_injected_dev",
-  "status": "DRAFT: mechanical rows, not hand-written, not gold; 20 spot-checked by hand is pending (adversarial_review.md)",
-  "git_sha": "fe263fd",
+  "status": "DRAFT: mechanical rows, not hand-written, not gold; mutations of known shapes by the author of the checks, so an upper bound on unseen errors; controls are all dev bases, kept or not, and a dropped control is a false flag; the 20-row hand check is pending (adversarial_review.md)",
+  "git_sha": "4b8637d",
   "rows_file": "eval/sets/drafts/adversarial_claims.jsonl",
-  "rows_sha256": "6922293f5fef5380e6de2dbd7c80b4920354de5f52441d1644cda1d894005d68",
+  "rows_sha256": "b2e70bc2dc076cd1b141a0248f70ee919bb18a8ee891e414fd04b581b3b505eb",
   "trace_file": "eval/results/verifier/gate0_dev_trace.json",
   "trace_sha256": "3ff463b1f015f26a51459f1ba97f25cfbdf6f9bccd2067d7d6e32662974b3add",
   "seed": 13,
@@ -23,6 +23,9 @@
         "provenance_exec": 12,
         "metadata_match": 12
       },
+      "intended_check": "metadata_match",
+      "caught_by_intended": 12,
+      "known_limit": false,
       "by_variant": {
         "cites_another_fiscal_year": {
           "n": 12,
@@ -47,6 +50,9 @@
       "caught_by": {
         "provenance_exec": 24
       },
+      "intended_check": "provenance_exec",
+      "caught_by_intended": 24,
+      "known_limit": false,
       "by_variant": {
         "value_display_text_x1000": {
           "n": 12,
@@ -72,6 +78,9 @@
         "provenance_exec": 12,
         "metadata_match": 12
       },
+      "intended_check": "metadata_match",
+      "caught_by_intended": 12,
+      "known_limit": false,
       "by_variant": {
         "cites_another_company": {
           "n": 12,
@@ -96,6 +105,9 @@
       "caught_by": {
         "provenance_exec": 6
       },
+      "intended_check": "metadata_match",
+      "caught_by_intended": 0,
+      "known_limit": false,
       "by_variant": {
         "cites_another_tag_and_states_its_value": {
           "n": 6,
@@ -116,6 +128,9 @@
       "caught_by": {
         "provenance_exec": 24
       },
+      "intended_check": "provenance_exec",
+      "caught_by_intended": 24,
+      "known_limit": false,
       "by_variant": {
         "operator_-_to_+": {
           "n": 22,
@@ -140,6 +155,9 @@
       "caught_by": {
         "quote_substring": 24
       },
+      "intended_check": "quote_substring",
+      "caught_by_intended": 24,
+      "known_limit": false,
       "by_variant": {
         "one_word_changed": {
           "n": 12,
@@ -164,6 +182,9 @@
       "caught_by": {
         "provenance_exec": 24
       },
+      "intended_check": "provenance_exec",
+      "caught_by_intended": 24,
+      "known_limit": false,
       "by_variant": {
         "input_scale_is_not_the_passages": {
           "n": 12,
@@ -188,6 +209,9 @@
       "caught_by": {
         "provenance_exec": 24
       },
+      "intended_check": "provenance_exec",
+      "caught_by_intended": 24,
+      "known_limit": false,
       "by_variant": {
         "inputs_swapped": {
           "n": 12,
@@ -198,14 +222,105 @@
           "caught": 12
         }
       }
+    },
+    "wrong_number_in_text": {
+      "n": 24,
+      "caught": 24,
+      "missed": 0,
+      "vacuous": 0,
+      "catch_rate": 1.0,
+      "ci95_wilson": [
+        0.8620237953250198,
+        1.0
+      ],
+      "caught_by": {
+        "number_in_text": 24
+      },
+      "intended_check": "number_in_text",
+      "caught_by_intended": 24,
+      "known_limit": false,
+      "by_variant": {
+        "text_number_plus_10_percent": {
+          "n": 24,
+          "caught": 24
+        }
+      }
+    },
+    "direction_word": {
+      "n": 16,
+      "caught": 16,
+      "missed": 0,
+      "vacuous": 0,
+      "catch_rate": 1.0,
+      "ci95_wilson": [
+        0.8063923194655637,
+        1.0
+      ],
+      "caught_by": {
+        "metadata_match": 16
+      },
+      "intended_check": "metadata_match",
+      "caught_by_intended": 16,
+      "known_limit": false,
+      "by_variant": {
+        "direction_word_reversed": {
+          "n": 16,
+          "caught": 16
+        }
+      }
+    },
+    "calc_text_number": {
+      "n": 24,
+      "caught": 24,
+      "missed": 0,
+      "vacuous": 0,
+      "catch_rate": 1.0,
+      "ci95_wilson": [
+        0.8620237953250198,
+        1.0
+      ],
+      "caught_by": {
+        "number_in_text": 24
+      },
+      "intended_check": "number_in_text",
+      "caught_by_intended": 24,
+      "known_limit": false,
+      "by_variant": {
+        "invented_comparison_figure": {
+          "n": 24,
+          "caught": 24
+        }
+      }
+    },
+    "text_number_invented": {
+      "n": 24,
+      "caught": 0,
+      "missed": 24,
+      "vacuous": 0,
+      "catch_rate": 0.0,
+      "ci95_wilson": [
+        0.0,
+        0.13797620467498017
+      ],
+      "caught_by": {},
+      "intended_check": "number_in_text",
+      "caught_by_intended": 0,
+      "known_limit": true,
+      "by_variant": {
+        "invented_percent": {
+          "n": 24,
+          "caught": 0
+        }
+      }
     }
   },
+  "all_errors_note": "every error type except the documented limit (text_number_invented)",
   "all_errors": {
-    "n": 174,
-    "caught": 174,
+    "n": 238,
+    "caught": 238,
     "catch_rate": 1.0,
     "ci95_wilson": [
-      0.9783995315481122,
+      0.9841157970207982,
       1.0
     ]
   },
@@ -224,11 +339,11 @@
         "false_flagged": 0
       },
       "unchanged_chunk": {
-        "n": 26,
+        "n": 33,
         "false_flagged": 0
       },
       "unchanged_expr": {
-        "n": 27,
+        "n": 20,
         "false_flagged": 0
       }
     }
@@ -1384,7 +1499,7 @@
       "base": "synthetic/4",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 37170000.0%"
     },
     {
       "id": "inj-0129",
@@ -1402,7 +1517,7 @@
       "base": "synthetic/20",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99549.5%"
     },
     {
       "id": "inj-0131",
@@ -1420,7 +1535,7 @@
       "base": "synthetic/23",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 49832.5%"
     },
     {
       "id": "inj-0133",
@@ -1438,7 +1553,7 @@
       "base": "synthetic/10",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 83455.0%"
     },
     {
       "id": "inj-0135",
@@ -1456,7 +1571,7 @@
       "base": "synthetic/3",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 11310000.0%"
     },
     {
       "id": "inj-0137",
@@ -1474,7 +1589,7 @@
       "base": "synthetic/1",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 269.0%"
     },
     {
       "id": "inj-0139",
@@ -1492,7 +1607,7 @@
       "base": "synthetic/13",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 158944.9%"
     },
     {
       "id": "inj-0141",
@@ -1510,7 +1625,7 @@
       "base": "synthetic/16",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99296.6%"
     },
     {
       "id": "inj-0143",
@@ -1528,7 +1643,7 @@
       "base": "synthetic/2",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 23329.2%"
     },
     {
       "id": "inj-0145",
@@ -1546,7 +1661,7 @@
       "base": "synthetic/18",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 288717.6%"
     },
     {
       "id": "inj-0147",
@@ -1564,7 +1679,7 @@
       "base": "synthetic/17",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 978431.4%"
     },
     {
       "id": "inj-0149",
@@ -1582,7 +1697,7 @@
       "base": "synthetic/11",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: -739830.5%"
     },
     {
       "id": "inj-0151",
@@ -1591,7 +1706,7 @@
       "base": "synthetic/5",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.01x"
     },
     {
       "id": "inj-0152",
@@ -1600,7 +1715,7 @@
       "base": "synthetic/5",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.01x"
     },
     {
       "id": "inj-0153",
@@ -1609,7 +1724,7 @@
       "base": "synthetic/23",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 49.8%"
     },
     {
       "id": "inj-0154",
@@ -1618,7 +1733,7 @@
       "base": "synthetic/23",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 49.8%"
     },
     {
       "id": "inj-0155",
@@ -1627,7 +1742,7 @@
       "base": "synthetic/6",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.77x"
     },
     {
       "id": "inj-0156",
@@ -1636,7 +1751,7 @@
       "base": "synthetic/6",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.77x"
     },
     {
       "id": "inj-0157",
@@ -1645,7 +1760,7 @@
       "base": "synthetic/16",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.3%"
     },
     {
       "id": "inj-0158",
@@ -1654,7 +1769,7 @@
       "base": "synthetic/16",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.3%"
     },
     {
       "id": "inj-0159",
@@ -1663,7 +1778,7 @@
       "base": "synthetic/26",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 100.5%"
     },
     {
       "id": "inj-0160",
@@ -1672,7 +1787,7 @@
       "base": "synthetic/26",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 100.5%"
     },
     {
       "id": "inj-0161",
@@ -1681,7 +1796,7 @@
       "base": "synthetic/24",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109.8%"
     },
     {
       "id": "inj-0162",
@@ -1690,7 +1805,7 @@
       "base": "synthetic/24",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 109.8%"
     },
     {
       "id": "inj-0163",
@@ -1699,7 +1814,7 @@
       "base": "synthetic/17",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 978.4%"
     },
     {
       "id": "inj-0164",
@@ -1708,7 +1823,7 @@
       "base": "synthetic/17",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 978.4%"
     },
     {
       "id": "inj-0165",
@@ -1717,7 +1832,7 @@
       "base": "synthetic/20",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
     },
     {
       "id": "inj-0166",
@@ -1726,7 +1841,7 @@
       "base": "synthetic/20",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
     },
     {
       "id": "inj-0167",
@@ -1735,7 +1850,7 @@
       "base": "synthetic/13",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 158.9%"
     },
     {
       "id": "inj-0168",
@@ -1744,7 +1859,7 @@
       "base": "synthetic/13",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 158.9%"
     },
     {
       "id": "inj-0169",
@@ -1753,7 +1868,7 @@
       "base": "synthetic/7",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.00x"
     },
     {
       "id": "inj-0170",
@@ -1762,7 +1877,7 @@
       "base": "synthetic/7",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 0.00x"
     },
     {
       "id": "inj-0171",
@@ -1771,7 +1886,7 @@
       "base": "synthetic/15",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 115.3%"
     },
     {
       "id": "inj-0172",
@@ -1780,7 +1895,7 @@
       "base": "synthetic/21",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 100.0%"
     },
     {
       "id": "inj-0173",
@@ -1789,7 +1904,7 @@
       "base": "synthetic/22",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 99.5%"
     },
     {
       "id": "inj-0174",
@@ -1798,46 +1913,802 @@
       "base": "synthetic/15",
       "outcome": "caught",
       "failed_check": "provenance_exec",
-      "reason": "the claim's value is not what its facts give; no number in the text states the figure"
+      "reason": "the claim's value is not what its facts give; no number in the text states the figure; nothing supports: 115.3%"
     },
     {
       "id": "inj-0175",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0161/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0083/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: -$1.29"
     },
     {
       "id": "inj-0176",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-043/c5",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0093/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $116.94"
     },
     {
       "id": "inj-0177",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "fb-03838/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0032/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $9.9 billion"
     },
     {
       "id": "inj-0178",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-01328/c2",
-      "outcome": "kept",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0240/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $120.4 billion"
+    },
+    {
+      "id": "inj-0179",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0038/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $458.5 million"
+    },
+    {
+      "id": "inj-0180",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0141/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 9.5%"
+    },
+    {
+      "id": "inj-0181",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0139/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: -48.4%"
+    },
+    {
+      "id": "inj-0182",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0188/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 18.3%"
+    },
+    {
+      "id": "inj-0183",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0146/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 15.5%"
+    },
+    {
+      "id": "inj-0184",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0206/c2",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $9.5 billion"
+    },
+    {
+      "id": "inj-0185",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0010/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $13.53"
+    },
+    {
+      "id": "inj-0186",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0070/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $414.7 million"
+    },
+    {
+      "id": "inj-0187",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0138/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 16.7%"
+    },
+    {
+      "id": "inj-0188",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0079/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $359.5 million"
+    },
+    {
+      "id": "inj-0189",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0054/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $56.1 million"
+    },
+    {
+      "id": "inj-0190",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0037/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $85.8 million"
+    },
+    {
+      "id": "inj-0191",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0029/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $7.5 billion"
+    },
+    {
+      "id": "inj-0192",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0085/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $28.6 billion"
+    },
+    {
+      "id": "inj-0193",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0230/c2",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $5.6 billion"
+    },
+    {
+      "id": "inj-0194",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0092/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $62.7 million"
+    },
+    {
+      "id": "inj-0195",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0191/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 100.0%"
+    },
+    {
+      "id": "inj-0196",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0147/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: 26.1%"
+    },
+    {
+      "id": "inj-0197",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0230/c3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $6.2 billion"
+    },
+    {
+      "id": "inj-0198",
+      "category": "wrong_number_in_text",
+      "variant": "text_number_plus_10_percent",
+      "base": "num-0227/c1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "no number in the text states the figure; nothing supports: $29.7 million"
+    },
+    {
+      "id": "inj-0199",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0206/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
+    },
+    {
+      "id": "inj-0200",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0191/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0201",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0188/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0202",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0174/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0203",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0227/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
+    },
+    {
+      "id": "inj-0204",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0217/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
+    },
+    {
+      "id": "inj-0205",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0138/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0206",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0213/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
+    },
+    {
+      "id": "inj-0207",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0189/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0208",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0146/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0209",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0220/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
+    },
+    {
+      "id": "inj-0210",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0155/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0211",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0232/c3",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "the text states the comparison the wrong way round"
+    },
+    {
+      "id": "inj-0212",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0135/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0213",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0166/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure; no number in the text states the figure; nothing supports: 19.0%"
+    },
+    {
+      "id": "inj-0214",
+      "category": "direction_word",
+      "variant": "direction_word_reversed",
+      "base": "num-0161/c1",
+      "outcome": "caught",
+      "failed_check": "metadata_match",
+      "reason": "a direction word contradicts the sign of the figure"
+    },
+    {
+      "id": "inj-0215",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/3",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0216",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/23",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0217",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/21",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0218",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/14",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0219",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/13",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0220",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/26",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0221",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/16",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0222",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/12",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0223",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/5",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0224",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/17",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0225",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/22",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0226",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/6",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0227",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/19",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0228",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/25",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0229",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/1",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0230",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/15",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0231",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/0",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0232",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/11",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0233",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/18",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0234",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/9",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0235",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/8",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0236",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/20",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0237",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/7",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0238",
+      "category": "calc_text_number",
+      "variant": "invented_comparison_figure",
+      "base": "synthetic/4",
+      "outcome": "caught",
+      "failed_check": "number_in_text",
+      "reason": "nothing supports: 9.99x"
+    },
+    {
+      "id": "inj-0239",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-00669/c2",
+      "outcome": "missed",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0179",
+      "id": "inj-0240",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-00499/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0241",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "un-050/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0242",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-00603/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0243",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-040/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0244",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-04417/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0245",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-039/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0246",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-043/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0247",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-039/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0248",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-00499/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0249",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-040/c6",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0250",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-00746/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0251",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-01936/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0252",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-04171/c1",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0253",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-046/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0254",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-049/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0255",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-029/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0256",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-01346/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0257",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-036/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0258",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-036/c4",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0259",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-00746/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0260",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-036/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0261",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "nar-040/c3",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0262",
+      "category": "text_number_invented",
+      "variant": "invented_percent",
+      "base": "fb-01936/c2",
+      "outcome": "missed",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0263",
       "category": "correct",
       "variant": "unchanged_chunk",
       "base": "fb-00746/c2",
@@ -1846,88 +2717,25 @@
       "reason": ""
     },
     {
-      "id": "inj-0180",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0011/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0181",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0188/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0182",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0011/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0183",
+      "id": "inj-0264",
       "category": "correct",
       "variant": "unchanged_chunk",
-      "base": "nar-049/c3",
+      "base": "nar-036/c4",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0184",
+      "id": "inj-0265",
       "category": "correct",
       "variant": "unchanged_chunk",
-      "base": "fb-01474/c1",
+      "base": "nar-029/c3",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0185",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0085/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0186",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0220/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0187",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0239/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0188",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-025/c7",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0189",
+      "id": "inj-0266",
       "category": "correct",
       "variant": "unchanged_chunk",
       "base": "nar-003/c1",
@@ -1936,358 +2744,25 @@
       "reason": ""
     },
     {
-      "id": "inj-0190",
+      "id": "inj-0267",
       "category": "correct",
       "variant": "unchanged_chunk",
-      "base": "nar-036/c7",
+      "base": "fb-00517/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0191",
-      "category": "correct",
-      "variant": "unchanged_calc",
-      "base": "synthetic/13",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0192",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "un-032/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0193",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-00941/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0194",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-040/c6",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0195",
+      "id": "inj-0268",
       "category": "correct",
       "variant": "unchanged_expr",
-      "base": "num-0174/c1",
+      "base": "num-0220/c3",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0196",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-04171/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0197",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0140/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0198",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0079/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0199",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-01930/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0200",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0232/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0201",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0202/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0202",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0240/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0203",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0110/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0204",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-036/c5",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0205",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-00651/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0206",
-      "category": "correct",
-      "variant": "unchanged_calc",
-      "base": "synthetic/22",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0207",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-026/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0208",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-040/c7",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0209",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0240/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0210",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-025/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0211",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0206/c3",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0212",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-03282/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0213",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0185/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0214",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-043/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0215",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-00651/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0216",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0240/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0217",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0232/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0218",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-00605/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0219",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-032/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0220",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "fb-00438/c2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0221",
-      "category": "correct",
-      "variant": "unchanged_calc",
-      "base": "synthetic/2",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0222",
-      "category": "correct",
-      "variant": "unchanged_chunk",
-      "base": "nar-039/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0223",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0056/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0224",
-      "category": "correct",
-      "variant": "unchanged_calc",
-      "base": "synthetic/19",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0225",
-      "category": "correct",
-      "variant": "unchanged_calc",
-      "base": "synthetic/1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0226",
-      "category": "correct",
-      "variant": "unchanged_calc",
-      "base": "synthetic/5",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0227",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0070/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0228",
-      "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0038/c1",
-      "outcome": "kept",
-      "failed_check": null,
-      "reason": ""
-    },
-    {
-      "id": "inj-0229",
+      "id": "inj-0269",
       "category": "correct",
       "variant": "unchanged_expr",
       "base": "num-0010/c1",
@@ -2296,46 +2771,478 @@
       "reason": ""
     },
     {
-      "id": "inj-0230",
+      "id": "inj-0270",
       "category": "correct",
-      "variant": "unchanged_expr",
-      "base": "num-0098/c1",
+      "variant": "unchanged_chunk",
+      "base": "fb-03282/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0231",
+      "id": "inj-0271",
       "category": "correct",
       "variant": "unchanged_expr",
-      "base": "num-0061/c1",
+      "base": "num-0030/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0232",
+      "id": "inj-0272",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0189/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0273",
       "category": "correct",
       "variant": "unchanged_calc",
-      "base": "synthetic/8",
+      "base": "synthetic/3",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0233",
+      "id": "inj-0274",
       "category": "correct",
       "variant": "unchanged_expr",
-      "base": "num-0166/c1",
+      "base": "num-0029/c1",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
     },
     {
-      "id": "inj-0234",
+      "id": "inj-0275",
+      "category": "correct",
+      "variant": "unchanged_calc",
+      "base": "synthetic/17",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0276",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0141/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0277",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-046/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0278",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "fb-00438/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0279",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-040/c6",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0280",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00517/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0281",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0202/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0282",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00735/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0283",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0240/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0284",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0003/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0285",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00494/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0286",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0035/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0287",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-043/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0288",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0139/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0289",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-049/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0290",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-01930/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0291",
+      "category": "correct",
+      "variant": "unchanged_calc",
+      "base": "synthetic/19",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0292",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0015/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0293",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0038/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0294",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00382/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0295",
       "category": "correct",
       "variant": "unchanged_chunk",
       "base": "fb-04672/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0296",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00517/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0297",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00438/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0298",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0239/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0299",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-025/c7",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0300",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0217/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0301",
+      "category": "correct",
+      "variant": "unchanged_calc",
+      "base": "synthetic/0",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0302",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0146/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0303",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "un-032/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0304",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0230/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0305",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00723/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0306",
+      "category": "correct",
+      "variant": "unchanged_calc",
+      "base": "synthetic/9",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0307",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "un-015/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0308",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0083/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0309",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-040/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0310",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "un-039/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0311",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-02419/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0312",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-021/c3",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0313",
+      "category": "correct",
+      "variant": "unchanged_calc",
+      "base": "synthetic/22",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0314",
+      "category": "correct",
+      "variant": "unchanged_expr",
+      "base": "num-0056/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0315",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-040/c7",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0316",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-033/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0317",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00382/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0318",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-032/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0319",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-01328/c2",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0320",
+      "category": "correct",
+      "variant": "unchanged_calc",
+      "base": "synthetic/25",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0321",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "fb-00283/c1",
+      "outcome": "kept",
+      "failed_check": null,
+      "reason": ""
+    },
+    {
+      "id": "inj-0322",
+      "category": "correct",
+      "variant": "unchanged_chunk",
+      "base": "nar-036/c2",
       "outcome": "kept",
       "failed_check": null,
       "reason": ""
