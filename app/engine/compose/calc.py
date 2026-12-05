@@ -32,6 +32,7 @@ from app.engine.answer import (
     Refusal,
 )
 from app.engine.compose.format import format_value
+from app.engine.plan.catalog import DEFAULT_DISPLAY
 
 SCALE_FACTORS: dict[str, Decimal] = {
     "units": Decimal(1),
@@ -241,6 +242,60 @@ def evaluate_arithmetic(
         return _walk(tree.body, env, source, positive_divisors)
 
 
+# --- unit scale (ADR-076) -----------------------------------------------------------------------
+
+# The unit fixes the scale of a calc's value: a ``ratio`` is a fraction (0.028) and a USD or share
+# amount is in base units. Code writes the result for a reader (``format_value`` multiplies a
+# fraction by 100 for a percentage and picks "million" or "billion" for an amount). A writer's
+# expression that already carries that conversion, ``(x1/x2)*100`` or ``x1/1000000``, is scaled
+# twice: dev fb-02608 read 2.8% as 281.4%, fb-04784 0.2 points as 18.4%, fb-04417 $5.2 billion
+# as "$5,174".
+_RESCALE: dict[str, frozenset[Decimal]] = {
+    "percent": frozenset({Decimal(100)}),
+    "usd": frozenset(Decimal(10) ** k for k in (3, 6, 9, 12)),
+    "shares": frozenset(Decimal(10) ** k for k in (3, 6, 9, 12)),
+}
+
+
+def strip_rescale(expr: str, shown_as: str) -> str:
+    """``expr`` without a top-level factor that only converts the scale ``shown_as`` already
+    applies: ``* 100`` / ``100 *`` / ``/ 100`` for a percentage, a power of ten from a thousand to a
+    trillion for an amount of dollars or shares. Only the outermost operation is looked at, and
+    only a constant that is exactly such a power; an inner constant is the writer's own arithmetic
+    and stays (it is not guessed at). Returns ``expr`` unchanged when there is nothing to strip."""
+    factors = _RESCALE.get(shown_as)
+    if factors is None:
+        return expr
+    source = expr.strip()
+    while True:
+        node = ast.parse(source, mode="eval").body
+        if not (isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult | ast.Div)):
+            return source
+
+        def factor(n: ast.expr) -> bool:
+            return (
+                isinstance(n, ast.Constant)
+                and isinstance(n.value, int | float)
+                and Decimal(str(n.value)) in factors
+            )
+
+        keep: ast.expr | None = None
+        if factor(node.right):
+            keep = node.left
+        elif isinstance(node.op, ast.Mult) and factor(node.left):
+            keep = node.right
+        if keep is None:
+            return source
+        source = ast.get_source_segment(source, keep) or source
+
+
+def shown_as_of(unit: str | None, display_unit: str | None) -> str:
+    """The display unit a calc claim is written in: its own, else the default of its unit."""
+    if display_unit is not None:
+        return display_unit
+    return DEFAULT_DISPLAY.get(unit or "", "")
+
+
 def evaluate_calc(
     prov: CalcProvenance, fact_values: Mapping[int, Decimal], passages: Mapping[str, str]
 ) -> Decimal:
@@ -278,12 +333,17 @@ def calc_display(claim: Claim, value: Decimal) -> str:
 
 def _calc_claim(
     claim: Claim, fact_values: Mapping[int, Decimal], passages: Mapping[str, str]
-) -> Decimal:
+) -> tuple[Decimal, CalcProvenance]:
+    """The value and the provenance it was computed from: the writer's, with a scale conversion
+    the display unit already applies taken out of the expression (``strip_rescale``)."""
     prov = claim.provenance
     assert isinstance(prov, CalcProvenance)
     if claim.unit not in _UNITS:
         raise CalcError(f"{claim.id}: unit must be one of {', '.join(_UNITS)}")
-    return evaluate_calc(prov, fact_values, passages)
+    expr = strip_rescale(prov.expr, shown_as_of(claim.unit, prov.display_unit))
+    if expr != prov.expr.strip():
+        prov = prov.model_copy(update={"expr": expr})
+    return evaluate_calc(prov, fact_values, passages), prov
 
 
 def resolve_calcs(
@@ -313,7 +373,7 @@ def resolve_calcs(
         try:
             if not enabled:
                 raise CalcError(f"{claim.id}: calculator disabled")
-            value = _calc_claim(claim, fact_values, passages)
+            value, used = _calc_claim(claim, fact_values, passages)
             display = calc_display(claim, value)
         except CalcError as err:
             problems.append(str(err))
@@ -321,6 +381,7 @@ def resolve_calcs(
             continue
         fresh: dict[str, Any] = {
             "value": value,
+            "provenance": used,
             "display": display,
             "text": claim.text.replace(_PLACEHOLDER % claim.id, display),
         }
@@ -373,4 +434,5 @@ __all__ = [
     "evaluate_calc",
     "provided_fact_values",
     "resolve_calcs",
+    "strip_rescale",
 ]
