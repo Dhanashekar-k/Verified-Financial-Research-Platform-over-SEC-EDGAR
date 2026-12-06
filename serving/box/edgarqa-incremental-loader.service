@@ -20,7 +20,9 @@ RestartSec=10
 User=root
 NoNewPrivileges=true
 ProtectSystem=full
-ProtectHome=true
+# read-only, not true: the venv's python is a symlink into /root/.local/share/uv, and
+# ProtectHome=true hides /root, so the service died with 127 on every start (2026-12-06)
+ProtectHome=read-only
 PrivateTmp=true
 
 [Install]
