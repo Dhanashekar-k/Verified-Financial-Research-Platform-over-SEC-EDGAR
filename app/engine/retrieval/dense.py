@@ -25,6 +25,7 @@ def dense_search(
     fiscal_year: int | None = None,
     ciks: Sequence[int] | None = None,
     fiscal_years: Sequence[int] | None = None,
+    doc_sources: Sequence[str] | None = None,
     max_scan_tuples: int | None = None,
 ) -> list[ChunkHit]:
     """Top `limit` chunks by cosine distance to `query_vector`, best first (score = 1 - distance).
@@ -48,6 +49,9 @@ def dense_search(
     if fiscal_years is not None:
         where.append("fiscal_year = ANY(%s)")
         params.append(list(fiscal_years))
+    if doc_sources is not None:
+        where.append("doc_source = ANY(%s)")
+        params.append(list(doc_sources))
     params += [vector_literal(query_vector), limit]
     clause = f"WHERE {' AND '.join(where)} " if where else ""
     sql = (

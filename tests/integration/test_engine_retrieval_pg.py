@@ -17,7 +17,12 @@ import pytest
 
 from app.engine.plan.schema import CompanyRef, PeriodRef, QueryPlan
 from app.engine.retrieval import dense_search, lexical_search
-from app.engine.retrieval.query import DEFAULT_SECTION_BONUS, RetrievalConfig, retrieve
+from app.engine.retrieval.query import (
+    DEFAULT_SECTION_BONUS,
+    RetrievalConfig,
+    or_query,
+    retrieve,
+)
 from tests.integration.test_retrieval_pg import IMAGE, SMALL_TEXTS, Dataset, _build
 
 
@@ -114,6 +119,7 @@ def test_filters_restrict_results_to_the_planned_company_and_year(
         "dividend policy covenant",
         embedder=FakeEmbedder(ds, 5),
         reranker=KeywordReranker("dividend"),
+        cfg=RetrievalConfig(year_mode="hard", scoped=False),  # the filter ablation (ADR-053)
     )
     assert res.chunks and res.filters == {"ciks": [1001], "fiscal_years": [2021]}
     for c in res.chunks:
@@ -138,9 +144,13 @@ def test_an_empty_year_filter_is_relaxed_once_but_the_company_never_is(
     conn: psycopg.Connection[Any], ds: Dataset
 ) -> None:
     p = plan(companies=[CompanyRef(mention="Co", cik=1001)], periods=[PeriodRef(fiscal_year=1999)])
+    hard = RetrievalConfig(
+        year_mode="hard", scoped=False
+    )  # the relaxation belongs to the filter ablation
     res = retrieve(
-        conn, p, "dividend covenant", embedder=FakeEmbedder(ds, 5), reranker=KeywordReranker("x")
-    )
+        conn, p, "dividend covenant", embedder=FakeEmbedder(ds, 5), reranker=KeywordReranker("x"),
+        cfg=hard,
+    )  # fmt: skip
     assert res.relaxed_year_filter and res.filters == {"ciks": [1001], "fiscal_years": []}
     assert res.chunks and {ds.ciks[ds.index_of(c)] for c in res.chunk_ids} == {1001}
     none = retrieve(
@@ -152,6 +162,7 @@ def test_an_empty_year_filter_is_relaxed_once_but_the_company_never_is(
         "dividend covenant",
         embedder=FakeEmbedder(ds, 5),
         reranker=KeywordReranker("x"),
+        cfg=hard,
     )
     assert none.chunks == [] and none.n_candidates == 0, "never fall back to another company"
 
@@ -248,3 +259,74 @@ def test_timings_and_candidate_counts_are_reported(
     assert {"embed", "lexical", "dense", "fuse_fetch", "rerank"} <= set(res.timings_ms)
     assert all(v >= 0 for v in res.timings_ms.values()) and res.n_candidates > 0
     assert np.isfinite(sum(res.timings_ms.values()))
+
+
+# --- the scoped lists (ADR-091) ----------------------------------------------------------------
+
+
+def test_the_source_filter_keeps_one_source(conn: psycopg.Connection[Any], ds: Dataset) -> None:
+    target = ds.ids[40]
+    sql = "UPDATE chunks_v1 SET doc_source = %s WHERE chunk_id = %s"
+    with psycopg.connect(ds.dsn, autocommit=True) as admin:
+        admin.execute(sql, ["financebench_pdf", target])
+    try:
+        pdf = ["financebench_pdf"]
+        words = or_query(ds.texts[ds.index_of(target)])
+        lex = lexical_search(conn, words, limit=60, doc_sources=pdf)
+        assert [h.chunk_id for h in lex] == [target]
+        dense = dense_search(conn, ds.vectors[0], limit=60, doc_sources=pdf)
+        assert [h.chunk_id for h in dense] == [target]
+        html = lexical_search(conn, words, limit=60, doc_sources=["edgar_html"])
+        assert html and target not in {h.chunk_id for h in html}
+        assert lexical_search(conn, words, doc_sources=[]) == []
+    finally:
+        with psycopg.connect(ds.dsn, autocommit=True) as admin:  # leave the shared data as found
+            admin.execute(sql, ["edgar_html", target])
+
+
+def test_scoped_lists_add_the_companys_filings_for_the_period_to_the_fusion(
+    conn: psycopg.Connection[Any], ds: Dataset
+) -> None:
+    p = plan(companies=[CompanyRef(mention="Co", cik=1001)], periods=[PeriodRef(fiscal_year=2021)])
+    q = "dividend covenant"
+    small = {"per_list": 3, "rerank": False, "top_k": 60, "rerank_cap": 60}
+    emb = FakeEmbedder(ds, 5)
+    off = retrieve(
+        conn, p, q, embedder=emb, reranker=None, cfg=RetrievalConfig(scoped=False, **small)
+    )
+    on = retrieve(
+        conn, p, q, embedder=emb, reranker=None, cfg=RetrievalConfig(scoped=True, **small)
+    )
+    expected: set[str] = set()
+    for src in ("edgar_html", "financebench_pdf"):
+        kw: dict[str, Any] = {"ciks": [1001], "fiscal_years": [2021, 2022], "doc_sources": [src]}
+        expected |= {h.chunk_id for h in lexical_search(conn, or_query(q), limit=3, **kw)}
+        expected |= {h.chunk_id for h in dense_search(conn, emb.vec, limit=3, **kw)}
+    assert expected and expected <= set(on.chunk_ids)
+    assert on.n_candidates >= off.n_candidates and "lexical_scoped" in on.timings_ms
+    assert "lexical_scoped" not in off.timings_ms
+
+
+def test_a_plan_without_company_or_period_is_retrieved_exactly_as_before(
+    conn: psycopg.Connection[Any], ds: Dataset
+) -> None:
+    plans = (
+        plan(),
+        plan(companies=[CompanyRef(mention="Co", cik=1001)]),
+        plan(periods=[PeriodRef(fiscal_year=2021)]),
+    )
+    for p in plans:
+        out = []
+        for scoped in (True, False):
+            cfg = RetrievalConfig(scoped=scoped, rerank=False)
+            out.append(
+                retrieve(
+                    conn,
+                    p,
+                    "dividend covenant",
+                    embedder=FakeEmbedder(ds, 5),
+                    reranker=None,
+                    cfg=cfg,
+                )
+            )
+        assert out[0].chunk_ids == out[1].chunk_ids and out[0].n_candidates == out[1].n_candidates

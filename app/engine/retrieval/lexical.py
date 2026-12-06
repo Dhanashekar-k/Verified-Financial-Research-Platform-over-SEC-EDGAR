@@ -22,12 +22,14 @@ def lexical_search(
     fiscal_year: int | None = None,
     ciks: Sequence[int] | None = None,
     fiscal_years: Sequence[int] | None = None,
+    doc_sources: Sequence[str] | None = None,
 ) -> list[ChunkHit]:
     """Top `limit` chunks matching `websearch_to_tsquery('english', question)`, best first.
 
     The filters are optional; they are applied in SQL, so `limit` rows come back whenever that
     many chunks match. `ciks` / `fiscal_years` are "any of" filters (an empty sequence matches
-    nothing); they combine with `cik` / `fiscal_year` by AND.
+    nothing); they combine with `cik` / `fiscal_year` by AND. `doc_sources` keeps chunks of
+    those sources (`edgar_html`, `financebench_pdf`); an empty sequence matches nothing.
     """
     where = ["tsv @@ q"]
     params: list[Any] = [question]
@@ -43,6 +45,9 @@ def lexical_search(
     if fiscal_years is not None:
         where.append("fiscal_year = ANY(%s)")
         params.append(list(fiscal_years))
+    if doc_sources is not None:
+        where.append("doc_source = ANY(%s)")
+        params.append(list(doc_sources))
     params.append(limit)
     sql = (
         "SELECT chunk_id, ts_rank_cd(tsv, q) AS score "

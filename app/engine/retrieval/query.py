@@ -10,6 +10,11 @@ about FY2023 can still see the FY2022 filing. ``year_mode="hard"`` restores the 
 one-time relaxation when nothing matches) for the ablation. A ``section_hints`` match adds an RRF
 bonus and is never a filter: a wrong planner guess must not kill recall (M05 section 7).
 
+Scoped lists (ADR-091): when the plan names a company and a fiscal period, each query also gets a
+lexical and a dense list restricted to that company, to the plan's years and the years the year
+bonus prefers, one pair per source (EDGAR filings, FinanceBench PDFs), fused in the same RRF with
+the global lists. ``scoped=False`` is the ablation.
+
 Wide context (ADR-053): when the plan names exactly one company and one or two fiscal years, the
 writer is also given that filing's primary statements (found by heading), after the top ``top_k``
 chunks, up to a token cap. ``wide_context=False`` is the ablation. Every component can be switched
@@ -55,6 +60,11 @@ FORWARD_YEAR_OFFSETS = (-1, 0, 1)
 _FORWARD = re.compile(
     r"(?i)\b(?:guidance|forecast\w*|outlook|expect\w*|plans?\s+to|planned\s+to)\b"
 )
+SCOPE_SOURCES = ("edgar_html", "financebench_pdf")  # the corpus's two filing sources (ADR-091)
+SCOPE_MAX_SCAN_TUPLES = (
+    200_000  # an iterative HNSW scan stops at 20,000 rows by default; a company's
+)
+# filings for two years are a few hundred rows among a million, so the stop would end the list early
 WIDE_TOKEN_CAP = 60_000  # keeps the writer's prompt under Haiku's long-prompt tier
 WIDE_MAX_YEARS = 2
 FOLLOWING_CHUNKS = (
@@ -81,6 +91,7 @@ class RetrievalConfig:
     section_bonus: float = DEFAULT_SECTION_BONUS
     year_mode: Literal["boost", "hard"] = "boost"
     year_bonus: float = DEFAULT_YEAR_BONUS
+    scoped: bool = True  # ADR-091
     wide_context: bool = True
     wide_token_cap: int = WIDE_TOKEN_CAP
 
@@ -144,6 +155,17 @@ def plan_filters(plan: QueryPlan) -> dict[str, list[int]]:
     ciks = sorted({c.cik for c in plan.companies if c.cik is not None})
     years = sorted({p.fiscal_year for p in plan.periods})
     return {"ciks": ciks, "fiscal_years": years}
+
+
+def scope_applies(plan: QueryPlan) -> bool:
+    """The plan resolved at least one company and names at least one fiscal period."""
+    return any(c.cik is not None for c in plan.companies) and bool(plan.periods)
+
+
+def scope_years(plan_years: Sequence[int], question: str) -> list[int]:
+    """The scoped lists' filing years: the plan's, and the ones the year bonus prefers."""
+    offsets = year_offsets_for(question)
+    return sorted({y + o for y in plan_years for o in offsets})
 
 
 def approx_tokens(text: str) -> int:
@@ -302,12 +324,46 @@ def retrieve(
                 lists.append([h.chunk_id for h in dhits])
         return lists
 
+    def run_scoped_lists() -> list[list[str]]:
+        """ADR-091: per query and source, the company's filings for the plan's years."""
+        scope: dict[str, Any] = {
+            "ciks": filters["ciks"],
+            "fiscal_years": scope_years(plan_years, question),
+        }
+        lists: list[list[str]] = []
+        for i, q in enumerate(queries):
+            for source in SCOPE_SOURCES:
+                if cfg.lexical:
+                    t0 = time.perf_counter()
+                    hits = lexical_search(
+                        conn, or_query(q), limit=cfg.per_list, doc_sources=[source], **scope
+                    )
+                    _timed(timings, "lexical_scoped", t0)
+                    lists.append([h.chunk_id for h in hits])
+                if cfg.dense:
+                    t0 = time.perf_counter()
+                    dhits = dense_search(
+                        conn,
+                        vectors[i],
+                        limit=cfg.per_list,
+                        ef_search=cfg.ef_search,
+                        doc_sources=[source],
+                        max_scan_tuples=SCOPE_MAX_SCAN_TUPLES,
+                        **scope,
+                    )
+                    _timed(timings, "dense_scoped", t0)
+                    lists.append([h.chunk_id for h in dhits])
+        return lists
+
     rank_lists = run_lists(filters)
     relaxed = False
     if cfg.year_mode == "hard" and not any(rank_lists) and filters["fiscal_years"]:
         relaxed = True
         filters = {"ciks": filters["ciks"], "fiscal_years": []}
         rank_lists = run_lists(filters)
+
+    if cfg.scoped and cfg.filters and scope_applies(plan):
+        rank_lists += run_scoped_lists()
 
     candidates = list(dict.fromkeys(cid for lst in rank_lists for cid in lst))
     hints = set(plan.section_hints) if cfg.section_boost else set()

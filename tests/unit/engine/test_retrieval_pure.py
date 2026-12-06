@@ -15,6 +15,8 @@ from app.engine.retrieval.query import (
     build_queries,
     or_query,
     plan_filters,
+    scope_applies,
+    scope_years,
 )
 from app.engine.retrieval.rerank import RERANK_CAP, Candidate, rerank
 
@@ -158,3 +160,28 @@ def test_a_missing_reranker_model_raises_and_never_downloads(tmp_path: Path) -> 
         CrossEncoderReranker(cache_dir=tmp_path).score("q", ["passage"])
     assert list(tmp_path.iterdir()) == [], "nothing was written"
     assert CrossEncoderReranker(cache_dir=tmp_path).score("q", []) == []
+
+
+# --- the scoped lists (ADR-091) ----------------------------------------------------------------
+
+
+def test_the_scope_needs_a_resolved_company_and_a_fiscal_period() -> None:
+    co = [CompanyRef(mention="Co", cik=1)]
+    pe = [PeriodRef(fiscal_year=2022)]
+    assert scope_applies(QueryPlan(intent="narrative", companies=co, periods=pe))
+    assert not scope_applies(QueryPlan(intent="narrative", companies=co))
+    assert not scope_applies(QueryPlan(intent="narrative", periods=pe))
+    unresolved = [CompanyRef(mention="Co", cik=None)]
+    assert not scope_applies(QueryPlan(intent="narrative", companies=unresolved, periods=pe))
+
+
+def test_the_scope_is_the_plans_years_and_the_years_the_year_bonus_prefers() -> None:
+    assert scope_years([2022], "what drove revenue") == [2022, 2023]
+    assert scope_years([2021, 2022], "what drove revenue") == [2021, 2022, 2023]
+    assert scope_years([2022], "what is the guidance for next year") == [2021, 2022, 2023]
+    assert scope_years([], "anything") == []
+
+
+def test_the_scope_can_be_switched_off_for_the_ablation() -> None:
+    assert RetrievalConfig().scoped is True
+    assert RetrievalConfig(scoped=False).scoped is False

@@ -197,7 +197,12 @@ TABLE = {
 def test_the_year_is_a_bonus_not_a_filter(monkeypatch: pytest.MonkeyPatch) -> None:
     ranked = ["old", "cur", "nxt"]  # the wrong year is first in the list
     boosted, seen = run(TABLE, ranked, plan([2023]), monkeypatch, wide_context=False)
-    assert all("fiscal_years" not in kw for kw in seen), "no year filter reaches the search"
+    global_calls = [
+        kw for kw in seen if "doc_sources" not in kw
+    ]  # the scoped lists (ADR-091) filter
+    assert global_calls and all("fiscal_years" not in kw for kw in global_calls), (
+        "no year filter reaches the global search"
+    )
     assert [c.chunk_id for c in boosted.chunks] == ["cur", "nxt", "old"]
     assert not boosted.relaxed_year_filter and not boosted.wide
 
