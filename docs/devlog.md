@@ -287,3 +287,10 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **Unaudited rows:** ADR-092 now applied to A, B, F and G through the exposure script: 8 rows changed (A4-003, B1-007, B1-017, F4-011, G-009, G-014, G-020, G-030); E1-011 and E1-034 are listed for the text review, not edited. `review_numeric.md` keeps every verdict; only its header hashes changed.
 - **Judgment call:** A, B, F, G rows are touched only when they cite a stale fact (not by rebuilding all of them): a first attempt that looked every pick up by uid replaced G-015, G-024 and F3-002 for no reason (peer sets reshuffle; the corpus had grown), so it was dropped.
 - **Next:** Shekar applies `ingest_image_tag`, confirms the Monday 06:00Z run; the serving-loads queue (15 messages) and the 0 embeddings on 12-01 and 12-02 are not diagnosed.
+
+## 2026-12-06 (ingestion verified end to end)
+
+- All six Lambdas run `5956030a4474`. The serving-loads queue held its 15 messages because the incremental loader was never installed on the box; installing it found two bugs (`ProtectHome=true` hid the venv's python; the bundle lacked `ingest_log.py`), both fixed with tests (f06a0db, 8d4e98a). Queue now 0, DLQ 0, 13 of 13 filings `searchable`.
+- One ask through CloudFront about the Hormel 10-K filed 12-03 (ingested by the manual run): narrative route, every citation a chunk of the new accession, $0.0778, 20.3 s. Smoke key revoked.
+- 0 embeddings on 12-01 and 12-02: those days had only 10-Qs; ADR-037 embeds 10-Ks only. Not a bug.
+- Slip: my first invite parse picked the tenant name instead of the code, leaving one unused invite; it was expired. Next: nothing open on ingestion except the Monday 06:00Z scheduled run (not yet observed).

@@ -1,0 +1,137 @@
+{
+  "made_on": "2026-12-06 (UTC), read from AWS, the box and the serving DB; values below are copied from those reads",
+  "step1_lambda_image": {
+    "image_tag": "5956030a4474",
+    "functions": {
+      "discover": "edgarqa-ingest:5956030a4474, state Active, last update Successful",
+      "process_filing": "edgarqa-ingest:5956030a4474, state Active, last update Successful",
+      "drain": "edgarqa-ingest:5956030a4474, state Active, last update Successful",
+      "merge": "edgarqa-ingest:5956030a4474, state Active, last update Successful",
+      "companyfacts": "edgarqa-ingest:5956030a4474, state Active, last update Successful",
+      "probe": "edgarqa-ingest:5956030a4474, state Active, last update Successful"
+    }
+  },
+  "step2_serving_loads_queue": {
+    "before": {
+      "visible": 15,
+      "in_flight": 0,
+      "dlq": 0
+    },
+    "cause": [
+      "The incremental loader was never installed on the box (runbook M10 step 5 not run): no unit, no ingest.env, bundle a0f4d6ac9ab1 of 2026-11-22 without serving/load/incremental.py.",
+      "First install: the unit's ProtectHome=true hides /root, where the venv's python symlink points; service exited 127 on every start. Fixed: ProtectHome=read-only (commit f06a0db, test tests/unit/test_box_units.py).",
+      "Second: the bundle lacked pipelines/ingest/ingest_log.py, so each message was applied and then failed on the S3 log mirror and returned to the queue. Fixed in scripts/serving_deploy.sh (commit 8d4e98a, test tests/unit/test_serving_bundle.py, which fails on the old script)."
+    ],
+    "bundle_on_box": "8d4e98a8fed6",
+    "loader_started_utc": "15:45:09",
+    "drained_utc": "15:49:39",
+    "after": {
+      "visible": 0,
+      "in_flight": 0,
+      "dlq": 0
+    },
+    "ingest_log": {
+      "rows": 13,
+      "status_searchable": 13,
+      "expected_kinds_facts_only": 11,
+      "expected_kinds_chunks_and_facts": 2
+    },
+    "corpus_state_minor": 18
+  },
+  "step3_end_to_end": {
+    "filing": {
+      "accession": "0000048465-26-000071",
+      "company": "Hormel Foods (cik 48465)",
+      "form": "10-K",
+      "filed_day": "2026-12-03",
+      "period_end_of_latest_facts": "2026-10-25"
+    },
+    "serving_db": {
+      "chunks": 337,
+      "chunks_with_embedding": 337,
+      "chunk_fiscal_year": 2026,
+      "top_sections": {
+        "8": 184,
+        "7": 73,
+        "1A": 32,
+        "15": 11,
+        "1": 11
+      },
+      "facts": 350,
+      "facts_period_end_range": [
+        "2024-10-27",
+        "2026-10-25"
+      ]
+    },
+    "also_checked": {
+      "accession": "0000047217-26-000057",
+      "company": "HP Inc (cik 47217)",
+      "form": "10-K",
+      "chunks": 353,
+      "chunks_with_embedding": 353,
+      "facts": 356
+    },
+    "ask": {
+      "via": "https://d32m8s2vnowo3s.cloudfront.net/v1/ask",
+      "question": "What does Hormel Foods say in its fiscal 2026 annual report about commodity price risk?",
+      "http": 200,
+      "seconds": 20.3,
+      "route": "narrative",
+      "refused": null,
+      "cached": false,
+      "llm_calls": 2,
+      "input_tokens": 32003,
+      "output_tokens": 2382,
+      "cost_usd": 0.077827575,
+      "claims": 6,
+      "cited_chunk_ids_all_in_the_new_accession": [
+        "0000048465-26-000071#7A#0000",
+        "0000048465-26-000071#1#0003",
+        "0000048465-26-000071#7#0007"
+      ],
+      "key": "one-day one-use invite, redeemed through CloudFront, key revoked afterwards; an earlier invite of the same run was never redeemed (parse slip) and was expired"
+    }
+  },
+  "step4_zero_embeddings": {
+    "verdict": "by design (ADR-037): only 10-K and 10-K/A chunks are embedded and served; a 10-Q's chunks are parsed and kept in the lake without vectors. No bug, nothing changed.",
+    "by_day": [
+      {
+        "day": "2026-12-01",
+        "filings": {
+          "10-Q": 3,
+          "10-K": 0
+        },
+        "lake_chunks": 491,
+        "embeddings": 0
+      },
+      {
+        "day": "2026-12-02",
+        "filings": {
+          "10-Q": 3,
+          "10-K": 0
+        },
+        "lake_chunks": 405,
+        "embeddings": 0
+      },
+      {
+        "day": "2026-12-03",
+        "filings": {
+          "10-Q": 4,
+          "10-K": 1
+        },
+        "lake_chunks": 896,
+        "embeddings": 343
+      },
+      {
+        "day": "2026-12-04",
+        "filings": {
+          "10-Q": 1,
+          "10-K": 1
+        },
+        "lake_chunks": 540,
+        "embeddings": 361
+      }
+    ],
+    "source": "ingest_log rows (form per accession and day) and the merge step outputs in ingest_manual_execution.json"
+  }
+}
