@@ -248,3 +248,6 @@ __marimo__/
 # JVM crash dumps written to the working directory
 hs_err_pid*.log
 replay_pid*.log
+
+# Terraform lock files: only envs/dev keeps one (the modules are initialised only for terraform test)
+infra/terraform/modules/**/.terraform.lock.hcl
