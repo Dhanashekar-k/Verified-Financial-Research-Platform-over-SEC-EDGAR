@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, on company guidance. Adjusted EPS grew 3.6% in 2022 [1]. In January 2023 the company guided to 2023 adjusted EPS growth of 3.0% \u2013 5.0%, midpoint 4.0% [2]. In August 2023 it raised the expectation to 12.5% growth at the mid-point [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The August 2023 12.5% figure follows the Kenvue separation and reflects a reduced share count, so it is not like-for-like with the January 2023 guidance",
+      "The passages do not restate the 2022 base used for the August 2023 growth figure"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0000",
+          "quote": "and adjusted EPS of $10.15 increasing by 3.6%",
+          "type": "chunk"
+        },
+        "text": "Full-year 2022 adjusted EPS increased by 3.6%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5#0000",
+          "quote": "3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "January 2023 guidance for 2023 adjusted EPS growth was 3.0% \u2013 5.0%, midpoint 4.0%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p4#0000",
+          "quote": "12.5% at the mid-point",
+          "type": "chunk"
+        },
+        "text": "In August 2023 the 2023 adjusted reported EPS growth expectation was raised to 12.5% at the mid-point.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7eccb5ca28f6b114e8e47c065987ca203852c533aeea2d0179b2e5be0dc2f50c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002191980",
+    "input_tokens": 23758,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3929
+  }
+}

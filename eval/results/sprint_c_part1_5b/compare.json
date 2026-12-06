@@ -1,0 +1,239 @@
+{
+ "n": 45,
+ "seed": 13,
+ "resamples": 10000,
+ "table": {
+  "B0 naive RAG": {
+   "n": 45,
+   "correct": 13,
+   "wrong": 6,
+   "abstained": 26,
+   "answered": 19,
+   "coverage": 0.422,
+   "precision": 0.684,
+   "gold_page_in_context": null,
+   "reached_retrieval": null,
+   "file": "2026-12-05T21-24-31Z_b0-0.2.0_haiku.json",
+   "coverage_ci95": [
+    0.289,
+    0.578
+   ],
+   "precision_ci95": [
+    0.471,
+    0.889
+   ]
+  },
+  "B1 long context": {
+   "n": 45,
+   "correct": 30,
+   "wrong": 6,
+   "abstained": 9,
+   "answered": 36,
+   "coverage": 0.8,
+   "precision": 0.833,
+   "gold_page_in_context": null,
+   "reached_retrieval": null,
+   "file": "2026-12-05T21-22-12Z_longctx-0.1.0_haiku.json",
+   "coverage_ci95": [
+    0.689,
+    0.911
+   ],
+   "precision_ci95": [
+    0.703,
+    0.944
+   ]
+  },
+  "engine, part 1": {
+   "n": 45,
+   "correct": 22,
+   "wrong": 11,
+   "abstained": 12,
+   "answered": 33,
+   "coverage": 0.733,
+   "precision": 0.667,
+   "gold_page_in_context": 17,
+   "reached_retrieval": 32,
+   "file": "2026-12-05T23-20-19Z_engine-0.7.0_haiku.json",
+   "coverage_ci95": [
+    0.6,
+    0.867
+   ],
+   "precision_ci95": [
+    0.5,
+    0.821
+   ]
+  },
+  "engine, part 1.5": {
+   "n": 45,
+   "correct": 16,
+   "wrong": 8,
+   "abstained": 21,
+   "answered": 24,
+   "coverage": 0.533,
+   "precision": 0.667,
+   "gold_page_in_context": 16,
+   "reached_retrieval": 32,
+   "file": "2026-12-06T01-05-34Z_engine-0.7.0_haiku.json",
+   "coverage_ci95": [
+    0.378,
+    0.667
+   ],
+   "precision_ci95": [
+    0.474,
+    0.85
+   ]
+  },
+  "engine, part 1.5b": {
+   "n": 45,
+   "correct": 24,
+   "wrong": 13,
+   "abstained": 8,
+   "answered": 37,
+   "coverage": 0.822,
+   "precision": 0.649,
+   "gold_page_in_context": 19,
+   "reached_retrieval": 32,
+   "file": "2026-12-06T03-17-59Z_engine-0.7.0_haiku.json",
+   "coverage_ci95": [
+    0.711,
+    0.933
+   ],
+   "precision_ci95": [
+    0.487,
+    0.8
+   ]
+  },
+  "engine+verifier, part 1": {
+   "n": 45,
+   "correct": 21,
+   "wrong": 12,
+   "abstained": 12,
+   "answered": 33,
+   "coverage": 0.733,
+   "precision": 0.636,
+   "gold_page_in_context": 17,
+   "reached_retrieval": 32,
+   "file": "2026-12-05T23-26-42Z_engine-0.7.0_haiku_verifier.json",
+   "coverage_ci95": [
+    0.6,
+    0.867
+   ],
+   "precision_ci95": [
+    0.469,
+    0.794
+   ]
+  },
+  "engine+verifier, part 1.5": {
+   "n": 45,
+   "correct": 16,
+   "wrong": 8,
+   "abstained": 21,
+   "answered": 24,
+   "coverage": 0.533,
+   "precision": 0.667,
+   "gold_page_in_context": 16,
+   "reached_retrieval": 32,
+   "file": "2026-12-06T02-21-53Z_engine-0.7.0_haiku_verifier.json",
+   "coverage_ci95": [
+    0.378,
+    0.667
+   ],
+   "precision_ci95": [
+    0.471,
+    0.85
+   ]
+  },
+  "engine+verifier, part 1.5b": {
+   "n": 45,
+   "correct": 23,
+   "wrong": 14,
+   "abstained": 8,
+   "answered": 37,
+   "coverage": 0.822,
+   "precision": 0.622,
+   "gold_page_in_context": 19,
+   "reached_retrieval": 32,
+   "file": "2026-12-06T03-22-30Z_engine-0.7.0_haiku_verifier.json",
+   "coverage_ci95": [
+    0.711,
+    0.933
+   ],
+   "precision_ci95": [
+    0.462,
+    0.775
+   ]
+  }
+ },
+ "paired": {
+  "engine, part 1.5b minus B0 naive RAG, correct": {
+   "diff": 0.2444,
+   "ci95": [
+    0.0889,
+    0.4
+   ]
+  },
+  "engine, part 1.5b minus B0 naive RAG, wrong": {
+   "diff": 0.1556,
+   "ci95": [
+    0.0222,
+    0.2889
+   ]
+  },
+  "engine+verifier, part 1.5b minus B0 naive RAG, correct": {
+   "diff": 0.2222,
+   "ci95": [
+    0.0889,
+    0.3556
+   ]
+  },
+  "engine+verifier, part 1.5b minus B0 naive RAG, wrong": {
+   "diff": 0.1778,
+   "ci95": [
+    0.0444,
+    0.3111
+   ]
+  },
+  "engine, part 1.5b minus engine, part 1.5, correct": {
+   "diff": 0.1778,
+   "ci95": [
+    0.0667,
+    0.2889
+   ]
+  },
+  "engine, part 1.5b minus engine, part 1.5, wrong": {
+   "diff": 0.1111,
+   "ci95": [
+    0.0,
+    0.2222
+   ]
+  },
+  "engine, part 1.5b minus engine, part 1, correct": {
+   "diff": 0.0444,
+   "ci95": [
+    -0.0889,
+    0.1778
+   ]
+  },
+  "engine, part 1.5b minus engine, part 1, wrong": {
+   "diff": 0.0444,
+   "ci95": [
+    -0.0444,
+    0.1333
+   ]
+  },
+  "engine+verifier, part 1.5b minus engine+verifier, part 1.5, correct": {
+   "diff": 0.1556,
+   "ci95": [
+    0.0667,
+    0.2667
+   ]
+  },
+  "engine+verifier, part 1.5b minus engine+verifier, part 1.5, wrong": {
+   "diff": 0.1333,
+   "ci95": [
+    0.0222,
+    0.2444
+   ]
+  }
+ }
+}

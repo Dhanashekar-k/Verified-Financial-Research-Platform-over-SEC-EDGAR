@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2021 capital spending was {c1} USD billions [1], taken from the Capital spending line of the consolidated statement of cash flows, where it appears as an outflow.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no PaymentsToAcquirePropertyPlantAndEquipment fact was available.",
+      "The figure is gross capital spending as reported in the statement of cash flows, before sales of property, plant and equipment of 166 million.",
+      "The amount is stated in millions in the filing and converted to billions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000",
+          "inputs": [
+            {
+              "chunk_id": "0000077476-22-000010#7#0079",
+              "fact_id": null,
+              "number": "4,625",
+              "quote": "Capital spending | (4,625)",
+              "ref": "x1",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2021 capital spending, from the statement of cash flows, in USD billions: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca3f24fcc1aeac6f23e6e7150cda5cca62ae11df5d1db7e916a3ee43f2b70b7a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002013280",
+    "input_tokens": 28469,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2272
+  }
+}

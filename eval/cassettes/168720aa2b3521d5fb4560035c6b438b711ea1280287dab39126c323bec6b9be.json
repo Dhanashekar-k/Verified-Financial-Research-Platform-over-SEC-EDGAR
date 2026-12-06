@@ -1,0 +1,153 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Sales of products were {c1} of total revenues in 2022 [1]. By reportable segment, Commercial Airplanes was {c2} [2], Defense, Space & Security was {c3} [3], and Global Services was {c4} [4]. The segments are a proxy for product and service categories, since the filing does not split revenue by product line.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No XBRL-computed revenue shares were provided; shares are calculated from 2022 revenue amounts in the filing.",
+      "Segment revenues are used as a proxy for product and service categories; Global Services segment revenue includes intersegment revenue."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "55,893",
+              "quote": "Sales of products | $55,893 | $51,386",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | 66,608 | 62,286",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Sales of products as a share of 2022 total revenues: {c1}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "25,867",
+              "quote": "Commercial Airplanes | $25,867 | $19,493",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Commercial Airplanes segment revenue as a share of 2022 total revenues: {c2}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "23,162",
+              "quote": "Defense, Space & Security | 23,162 | 26,540",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Defense, Space & Security segment revenue as a share of 2022 total revenues: {c3}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "17,611",
+              "quote": "Global Services | 17,611 | 16,328",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Global Services segment revenue as a share of 2022 total revenues: {c4}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "168720aa2b3521d5fb4560035c6b438b711ea1280287dab39126c323bec6b9be",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002251830",
+    "input_tokens": 26675,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3585
+  }
+}

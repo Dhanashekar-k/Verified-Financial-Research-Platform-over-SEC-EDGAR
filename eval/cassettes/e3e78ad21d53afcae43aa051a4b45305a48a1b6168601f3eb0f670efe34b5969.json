@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "On a comparable constant currency basis, Amcor Group net sales for fiscal 2023 were in line with fiscal 2022 [1]. This excludes FX, pass-through of raw material costs and items affecting comparability. The passages give no group-level dollar amounts for those exclusions, so no group real growth figure is computed. For the Flexibles segment alone, the 10-K gives the excluded items in dollars and a remaining increase of $98 million, or 1% [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Group-level dollar amounts for FX, pass-through and one-off items are not stated in the passages, so no group real growth percentage is calculated",
+      "The reported group growth of 1% includes FX and pass-through effects and is not the real change requested",
+      "The $98 million and 1% figures in claim 2 are for the Flexibles segment only, not the group"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p2#0001",
+          "quote": "Net sales on a comparable constant currency basis were in line with the prior year",
+          "type": "chunk"
+        },
+        "text": "Amcor Group net sales on a comparable constant currency basis were in line with the prior year in fiscal 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p32#0001",
+          "quote": "Excluding the pass-through of higher raw material costs of $516 million, negative currency impacts of $404 million, and the negative impact of disposed and ceased operations of $207 million, the remaining variation in net sales for the fiscal year 2023 was an increase of $98 million, or 1%",
+          "type": "chunk"
+        },
+        "text": "In the Flexibles segment, after excluding pass-through of raw material costs ($516 million), negative currency impacts ($404 million) and disposed and ceased operations ($207 million), net sales rose by $98 million, or 1%, in fiscal 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e3e78ad21d53afcae43aa051a4b45305a48a1b6168601f3eb0f670efe34b5969",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003456830",
+    "input_tokens": 55435,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2653
+  }
+}

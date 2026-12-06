@@ -1,0 +1,65 @@
+{
+ "query": "select doc_source, coalesce(nullif(form,''),'(empty)') as form, count(*), count(distinct cik), min(fiscal_year), max(fiscal_year) from chunks group by 1,2 order by 1,2",
+ "columns": [
+  "doc_source",
+  "form",
+  "chunks",
+  "companies",
+  "min_fiscal_year",
+  "max_fiscal_year"
+ ],
+ "rows": [
+  [
+   "edgar_html",
+   "10-K",
+   1043239,
+   492,
+   2019,
+   2026
+  ],
+  [
+   "edgar_html",
+   "10-K/A",
+   8616,
+   53,
+   2019,
+   2026
+  ],
+  [
+   "financebench_pdf",
+   "10-K",
+   26271,
+   31,
+   2015,
+   2023
+  ],
+  [
+   "financebench_pdf",
+   "10-Q",
+   2513,
+   6,
+   2021,
+   2024
+  ],
+  [
+   "financebench_pdf",
+   "8-K",
+   567,
+   4,
+   2022,
+   2023
+  ],
+  [
+   "financebench_pdf",
+   "(empty)",
+   255,
+   5,
+   2022,
+   2023
+  ]
+ ],
+ "financebench_pdf_chunks": 29606,
+ "edgar_html_chunks": 1051855,
+ "read_at_utc": "2026-12-06T03:56:43Z",
+ "note": "read-only query on the serving DB, part 1.5b"
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2022 dividend payout ratio is {c1} (total cash dividends paid divided by net income attributable to shareowners of The Coca-Cola Company) [1].",
+    "caveats": [
+      "No XBRL fact for dividends paid was available; the dividends figure is read from the filing text (cash flow statement financing line 'Dividends'), not from XBRL.",
+      "The dividends passage does not itself carry the '(In millions)' header; the millions scale is taken from the cash flow statement heading in the same filing.",
+      "Ratio is rounded to two decimal places as requested."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": null,
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000021344-23-000011#8#0010",
+              "fact_id": null,
+              "number": "7,616",
+              "quote": "Dividends | (7,616) | (7,252) | (7,047)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:COCACOLA_2022_10K#p63#0000",
+              "fact_id": null,
+              "number": "9,542",
+              "quote": "Net Income Attributable to Shareowners of The Coca-Cola Company | $ | 9,542",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 dividend payout ratio: {c1} = total dividends paid ($7,616 million) / net income attributable to shareowners ($9,542 million)",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b0821b939a6d907453ea064ab4a954056aa9056d6a92fe219a970d2f1425b7b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002991730",
+    "input_tokens": 38618,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4156
+  }
+}

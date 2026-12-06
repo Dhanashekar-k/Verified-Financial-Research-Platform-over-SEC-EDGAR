@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walmart's FY2018 operating margin was {c1} [1].",
+    "caveats": [
+      "FY2019 consolidated operating income and total revenues are not in the provided material, so the FY2018 to FY2019 change in operating margin could not be computed.",
+      "The FY2019 segment figures in the passages (Walmart U.S., Walmart International) are not consolidated totals and cannot substitute for them.",
+      "The XBRL FY2019 revenue candidates conflict, so no FY2019 margin was computed from XBRL.",
+      "Only the FY2018 margin is stated, computed from the FY2018 consolidated statement of income in the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "fb:WALMART_2018_10K#p57#0000",
+              "fact_id": null,
+              "number": "20,437",
+              "quote": "Operating income | 20,437 | 22,764 | 24,105",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:WALMART_2018_10K#p57#0000",
+              "fact_id": null,
+              "number": "500,343",
+              "quote": "Total revenues | 500,343 | 485,873 | 482,130",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Walmart's FY2018 operating margin is {c1} percent of total revenues.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "31a243c2101c01c2fa14a7250bf7cc6ffadc8b167347b4a2f900c6571dfb9f38",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001525680",
+    "input_tokens": 19347,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2146
+  }
+}

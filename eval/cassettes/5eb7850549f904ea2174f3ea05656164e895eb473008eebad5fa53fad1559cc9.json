@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix's total current liabilities at December 31, 2017 were $ {c1} million [1]. The balance sheet reports this figure in thousands, and it was converted to millions.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "balance sheet figure reported in thousands and converted to millions"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000",
+          "inputs": [
+            {
+              "chunk_id": "fb:NETFLIX_2017_10K#p45#0000",
+              "fact_id": null,
+              "number": "5,466,312",
+              "quote": "Total current liabilities | 5,466,312",
+              "ref": "x1",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total current liabilities at December 31, 2017 were {c1} million USD.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5eb7850549f904ea2174f3ea05656164e895eb473008eebad5fa53fad1559cc9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001130330",
+    "input_tokens": 15895,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1255
+  }
+}

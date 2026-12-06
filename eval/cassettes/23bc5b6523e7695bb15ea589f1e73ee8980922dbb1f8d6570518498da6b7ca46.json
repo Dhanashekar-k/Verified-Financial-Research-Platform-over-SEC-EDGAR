@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Book equity was 14,000 million at March 31, 2021 [1]. The material does not give JPMorgan Chase's shares outstanding, so the amount per shareholder cannot be computed.",
+    "caveats": [
+      "Shares outstanding were not found in the material, so no per-share amount can be calculated.",
+      "Book equity is an accounting figure, not a liquidation value; liquidation proceeds would differ from it and a bankruptcy would first pay creditors and preferred stock holders.",
+      "The equity figure is read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p31#0000",
+          "quote": "Equity | 14,000 | 10,500 | 33",
+          "type": "chunk"
+        },
+        "text": "Equity was 14,000 (in millions) at March 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "23bc5b6523e7695bb15ea589f1e73ee8980922dbb1f8d6570518498da6b7ca46",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001192880",
+    "input_tokens": 13346,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2015
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Express does not report an operating income line, so operating margin is not a meaningful metric for it. The closest measure in the filing text is pretax margin (pretax income divided by total revenues net of interest expense). On that measure the margin was {c2} in 2022, down from {c3} in 2021, so the profile did not improve [2][3]. The filing attributes the lower 2022 result to credit reserve builds and Amex Ventures net losses [4].",
+    "caveats": [
+      "Operating margin was not computed: no OperatingIncomeLoss or revenue XBRL fact was found for FY2021 or FY2022.",
+      "Pretax margin is used as a proxy because the filing reports no operating income line.",
+      "Pretax margin figures are read from the filing text, not from XBRL.",
+      "Revenue is total revenues net of interest expense, not gross revenue."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0011",
+          "quote": "Pretax income | 9,585 | 10,689 | 4,296",
+          "type": "chunk"
+        },
+        "text": "American Express's consolidated income statement reports pretax income and has no operating income line.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000004962-23-000006#8#0011",
+              "fact_id": null,
+              "number": "9,585",
+              "quote": "Pretax income | 9,585 | 10,689 | 4,296",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000004962-23-000006#8#0010",
+              "fact_id": null,
+              "number": "52,862",
+              "quote": "Total revenues net of interest expense | 52,862 | 42,380 | 36,087",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Pretax margin in 2022 was {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000004962-23-000006#8#0011",
+              "fact_id": null,
+              "number": "10,689",
+              "quote": "Pretax income | 9,585 | 10,689 | 4,296",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000004962-23-000006#8#0010",
+              "fact_id": null,
+              "number": "42,380",
+              "quote": "Total revenues net of interest expense | 52,862 | 42,380 | 36,087",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Pretax margin in 2021 was {c3}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#7#0006",
+          "quote": "The reduction in net income reflected credit reserve builds and net losses in our Amex Ventures strategic investment portfolio in the current year",
+          "type": "chunk"
+        },
+        "text": "Credit reserve builds and Amex Ventures net losses reduced net income in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b6180e84648af53054de740e3d213f7748c0595666abde40a0e0e1eb713cea91",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003487580",
+    "input_tokens": 46930,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4477
+  }
+}

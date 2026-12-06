@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages describe no planned spin-off of any business segment as of Q2 2023. The only spin-off they mention is Pfizer's Upjohn Business, which was completed in November 2020 to form Viatris [1]. The filing still expects about {c2} of costs in connection with separating Upjohn [2]. Business Innovation, which includes PC1 and Pfizer Ignite, is an operating segment established in the first quarter of 2023, not a business that is being spun off [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not describe any planned spin-off of a business segment as of Q2 2023; the Upjohn spin-off was completed in 2020.",
+      "The passages do not state the exact nature or timing of the remaining Upjohn separation work beyond the cost estimate."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p37#0001",
+          "quote": "in November 2020, we and Mylan completed the transaction to spin-off our Upjohn Business and combine it with Mylan to form Viatris",
+          "type": "chunk"
+        },
+        "text": "Pfizer completed the spin-off of its Upjohn Business in November 2020, combining it with Mylan to form Viatris.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41#0000",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn",
+          "type": "chunk"
+        },
+        "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p37#0001",
+          "quote": "Business Innovation, an operating segment established in the first quarter of 2023 that includes PC1, our contract development and manufacturing organization",
+          "type": "chunk"
+        },
+        "text": "Business Innovation is an operating segment established in the first quarter of 2023 that includes PC1, a contract development and manufacturing organization.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "549e05f2947f59ba071ca4e55aa747c0cb1053f91a7b70ee0b333ba8dfe09e35",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001412530",
+    "input_tokens": 15664,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2430
+  }
+}

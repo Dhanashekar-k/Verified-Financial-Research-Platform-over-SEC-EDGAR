@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ulta Beauty has no debt securities registered to trade on a national securities exchange in the material provided. The cover page of its 10-K lists only common stock, par value $0.01 per share (symbol ULTA), on The NASDAQ Global Select Market [1]. It also reports no securities registered under Section 12(g) of the Act [2].",
+    "caveats": [
+      "The cover page is for the fiscal year ended January 28, 2023; the material does not include the cover page for the fiscal year ended February 3, 2024, so the listing for that year is not confirmed.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023_10K#p1#0000",
+          "quote": "Common stock, par value $0.01 per share | ULTA | The NASDAQ Global Select Market",
+          "type": "chunk"
+        },
+        "text": "The only security listed under Section 12(b) of the Act is common stock, par value $0.01 per share, with trading symbol ULTA, on The NASDAQ Global Select Market; no debt securities are listed.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023_10K#p1#0000",
+          "quote": "Securities registered pursuant to Section 12(g) of the Act: None",
+          "type": "chunk"
+        },
+        "text": "No securities are registered under Section 12(g) of the Act.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4e7d4f9de08feb01a4e651ca8ade847a4e3aa4ab09a593dcba4e07f94f742339",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001813930",
+    "input_tokens": 27012,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1766
+  }
+}

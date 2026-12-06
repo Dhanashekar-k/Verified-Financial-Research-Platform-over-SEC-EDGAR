@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 Consolidated Statements of Operations show no restructuring cost line, so restructuring costs are zero for FY2022 [1].",
+    "caveats": [
+      "Read from the filing statement line items, not from XBRL.",
+      "No restructuring line appears in the income statement, so the amount is taken as zero."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AES_2022_10K#p132#0000",
+          "quote": "Other non-operating expense | (175) | \u2014 | (202)",
+          "type": "chunk"
+        },
+        "text": "The FY2022 Consolidated Statements of Operations list no restructuring cost line; the line items run from Regulated revenue through Other non-operating expense.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cfbda76e83228813de035e5f465e392ed762d6bb05debd8c682026363141106b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002596030",
+    "input_tokens": 42989,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1699
+  }
+}

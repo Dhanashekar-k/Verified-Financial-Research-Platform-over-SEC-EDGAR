@@ -1,0 +1,75 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin changed by {c1} from FY2021 to FY2022 [1]. This uses gross profit and revenue as originally filed; both figures for both years were later restated, and the material gives no restated gross margin [1]. The material does not explain what drove the change. It describes a Global Supply Chain program expected to produce annual pre-tax cost savings, substantially delivered by the end of 2022 [2], and a general policy of maintaining profit margins through cost reduction, productivity and periodic price increases [3]. Neither passage links these items to the FY2022 change in gross margin. The material also does not assess whether gross margin is a useful metric for this company.",
+    "caveats": [
+      "The gross margin change is a numeric result computed from XBRL facts; gross profit and revenue for FY2021 and FY2022 were later restated, the figures used are as originally filed, and no restated gross margin is given.",
+      "The filing passages do not explain the drivers of the FY2022 change in cost of products sold or gross margin.",
+      "The Global Supply Chain savings passage does not state how the savings affect cost of products sold.",
+      "The margin strategy passage is from the FY2021 Form 10-K, not the FY2022 filing.",
+      "The passages do not assess whether gross margin is a useful metric for this company.",
+      "Read from the filing text, not from XBRL, for the supply chain and margin strategy statements."
+    ],
+    "claims": [
+      {
+        "display": "-0.9 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4263930307550363979 / f:3634032647140568781) - (f:-853237021436913197 / f:-7460595696868202210)",
+          "fact_ids": [
+            -4263930307550363979,
+            3634032647140568781,
+            -853237021436913197,
+            -7460595696868202210
+          ],
+          "type": "expr"
+        },
+        "text": "Gross margin changed by {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.0090806659555935051159643856"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-22-000022#8#0208",
+          "quote": "In total, the Company expects the Global Supply Chain actions to generate approximately $0.6 billion to $0.8 billion in annual pre-tax cost savings that will be substantially delivered by the end of 2022.",
+          "type": "chunk"
+        },
+        "text": "The Company expected Global Supply Chain actions to generate approximately $0.6 billion to $0.8 billion in annual pre-tax cost savings, substantially delivered by the end of 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-22-000022#7#0055",
+          "quote": "In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+          "type": "chunk"
+        },
+        "text": "The Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1145f509dab319c0e17e8297346f022525039f4dd7e8595547facf62c285fd7f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003144880",
+    "input_tokens": 39356,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4621
+  }
+}
