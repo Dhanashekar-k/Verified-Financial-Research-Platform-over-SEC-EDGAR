@@ -271,3 +271,11 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **Smoke:** ratio, trend, reranker text ask, labelled text fallback, refusal and both click-through endpoints all worked; five asks cost $0.1227. Ten invite codes printed, none sent.
 - **Ingestion first run (06:00:14Z) failed in 3 s:** `reference/tracked_ciks.csv` was never uploaded (runbook step skipped). Separately the probe Lambda gets 403 from SEC while the same client from the laptop gets 200; cause NOT MEASURED. Not fixed: upload is a mutating call, the 403 needs a decision (NAT is off the list).
 - **Next:** upload the CSV, decide the SEC egress, confirm the SNS mail; part 2b decides scope, verifier, tau. Box left on.
+
+## 2026-12-06 (generator fix from the numeric review, ADR-092)
+
+- **Root cause:** cross-company comparisons took whichever line carried a tag (Coca-Cola's current maturities without its loans and notes payable; Gallagher's clean-coal cost line as "cost of revenue"). New rule: only a company's total counts (`eval/gen/analyst/totals.py`, `audit.py`, `rebuild.py`); current debt is defined in the family D questions.
+- **Result:** 24 of 230 C and D rows change (C 8, D 16), the rest and every other family are byte-identical; sheet rows 14, 15, 28, 29 back to pending, 26 verdicts kept. Details in `docs/review/13_totals_audit.md`.
+- **Judgment calls (logged, not proven):** the 5% cost screen, the second-cost-line rule and the label words. Widening them stopped when the replacements for row 28 were totals (Equinix).
+- **Not done:** A, B, E, F, G are not audited (10 rows rest on a refused or corrected fact); the engine catalog has the same narrow definitions (report only).
+- **Next:** Shekar re-reviews the four pending rows, decides on the unaudited families and on the catalog.

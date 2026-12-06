@@ -21,6 +21,7 @@ from eval.gen.analyst.core import Cand, stable_int
 from eval.gen.analyst.family_e import TextDraft
 from eval.gen.analyst.metrics import METRICS, STATEMENT_NAME
 from eval.gen.analyst.source import FactSource
+from eval.gen.analyst.totals import CURRENT_DEBT_PARTS
 from eval.schemas import AnalystRow
 
 NUMERIC_ROWS = 30
@@ -137,11 +138,19 @@ def numeric_sheet(
         "for a generator fix, they are not edited away.",
         "",
     ]
+    # a current-debt total can be several balance-sheet lines: show each with the filer's own label
+    debt_accs = {f.accession for _, c in rows for f in c.facts if f.tag in CURRENT_DEBT_PARTS}
+    filer_lines = source.statement_lines(debt_accs, ("BS",)) if debt_accs else {}
     for i, (row, cand) in enumerate(rows, start=1):
         lines += [f"### {i}. {row.id} ({row.subtype})", f"- Question: {row.question}"]
         lines.append(f"- SQL value: {describe_gold(row.gold)}")
         for f in cand.facts:
             metric, stmt, label = TAG_INFO.get(f.tag, (f.tag, "?", f.tag))
+            if f.tag in CURRENT_DEBT_PARTS:
+                stmt = "BS"
+                label = next(
+                    (ln.label for ln in filer_lines.get(f.accession, ()) if ln.tag == f.tag), label
+                )
             lines.append(
                 f'- Statement line: {STATEMENT_NAME.get(stmt, stmt)}, "{label}" ({f.tag}), '
                 f"period ending {f.period_end}, filed {f.filed}, value {f.value}, "

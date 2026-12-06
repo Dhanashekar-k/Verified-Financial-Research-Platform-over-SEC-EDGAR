@@ -50,7 +50,29 @@ D3_TEMPLATES = [
     ),
 ]
 DIR_TEXT = {"descending": "highest to lowest", "ascending": "lowest to highest"}
+# A cross-company question names the concept the same way for every company (ADR-092). Current debt
+# is the company's total on its balance sheet, so the question says what the total is made of.
+LABELS = {"current_debt": "total current debt"}
+DEFINITIONS = {
+    "current_debt": (
+        "Total current debt means the current portion of long-term debt plus short-term "
+        "borrowings, commercial paper and notes or loans payable, as each company's balance "
+        "sheet shows them."
+    )
+}
 BASE_USD = [m for m, d in METRICS.items() if d.unit == "USD"]
+
+
+def dlabel(metric: str, define: bool = True) -> str:
+    """The noun phrase a cross-company question uses for ``metric``. ``define=False`` is the
+    pre-ADR-092 wording, which family G (not audited) still builds its turns with."""
+    return (LABELS.get(metric) if define else None) or lower_label(METRICS[metric].label)
+
+
+def with_definitions(question: str, *metrics: str, define: bool = True) -> str:
+    """``question`` followed by the definition of each defined concept it asks about."""
+    extra = [DEFINITIONS[m] for m in dict.fromkeys(metrics) if m in DEFINITIONS and define]
+    return " ".join([question, *extra])
 
 
 def names_phrase(names: list[str]) -> str:
@@ -83,9 +105,10 @@ def pair_cand(ctx: Ctx, a: Value, b: Value) -> Cand | None:
     q = tpl.format(
         a=ctx.name(first.cik),
         b=ctx.name(second.cik),
-        label=lower_label(m.label),
+        label=dlabel(a.metric),
         when=when(a.metric, a.fiscal_year, cik=a.cik),
     )
+    q = with_definitions(q, a.metric)
     return Cand(
         "D",
         "D1",
@@ -116,7 +139,9 @@ def pair_cand(ctx: Ctx, a: Value, b: Value) -> Cand | None:
     )
 
 
-def rank_cand(ctx: Ctx, values: list[Value], order: str, salt: object = "D2") -> Cand | None:
+def rank_cand(
+    ctx: Ctx, values: list[Value], order: str, salt: object = "D2", define: bool = True
+) -> Cand | None:
     if not 3 <= len(values) <= 5 or not separated(values):
         return None
     v0 = values[0]
@@ -126,10 +151,11 @@ def rank_cand(ctx: Ctx, values: list[Value], order: str, salt: object = "D2") ->
     tid, tpl = choose(D2_TEMPLATES, "D2", v0.metric, v0.fiscal_year, v0.cik, order, ctx.seed)
     q = tpl.format(
         names=names_phrase([ctx.name(v.cik) for v in shown]),
-        label=lower_label(m.label),
+        label=dlabel(v0.metric, define),
         when=when(v0.metric, v0.fiscal_year, cik=v0.cik),
         dir_text=DIR_TEXT[order],
     )
+    q = with_definitions(q, v0.metric, define=define)
     return Cand(
         "D",
         "D2",
@@ -157,7 +183,9 @@ def rank_cand(ctx: Ctx, values: list[Value], order: str, salt: object = "D2") ->
     )
 
 
-def choice_cand(ctx: Ctx, values: list[Value], answer: Value, extreme: str) -> Cand | None:
+def choice_cand(
+    ctx: Ctx, values: list[Value], answer: Value, extreme: str, define: bool = True
+) -> Cand | None:
     """``values``: the peers' criterion metric; ``answer``: the chosen peer's second metric."""
     if not 3 <= len(values) <= 4 or not separated(values):
         return None
@@ -178,11 +206,12 @@ def choice_cand(ctx: Ctx, values: list[Value], answer: Value, extreme: str) -> C
     q = tpl.format(
         names=names_phrase([ctx.name(v.cik) for v in shown]),
         ext=extreme,
-        label1=lower_label(m1.label),
-        label2=lower_label(m2.label),
+        label1=dlabel(v0.metric, define),
+        label2=dlabel(answer.metric, define),
         when1=when(v0.metric, v0.fiscal_year, cik=v0.cik),
         when2=when(answer.metric, v0.fiscal_year, cik=v0.cik),
     )
+    q = with_definitions(q, v0.metric, answer.metric, define=define)
     return Cand(
         "D",
         "D3",

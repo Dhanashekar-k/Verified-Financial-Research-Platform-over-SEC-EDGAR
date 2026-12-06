@@ -146,14 +146,16 @@ def build(ctx: Ctx, used: Collection[str] = ()) -> dict[str, list[Cand]]:
             order = (
                 "descending" if stable_int("GD2o", metric, fy, chunk[0].cik) % 3 else "ascending"
             )
-            first = family_d.rank_cand(ctx, chunk, order, salt="GD2")
+            first = family_d.rank_cand(ctx, chunk, order, salt="GD2", define=False)
             if first is None or first.uid in used:
                 continue
             for m2 in SECOND_METRICS:
                 vals2 = [book.get(m2, v.cik, fy) for v in chunk]
                 if m2 == metric or any(v is None for v in vals2):
                     continue
-                second = family_d.rank_cand(ctx, [v for v in vals2 if v is not None], order, "GD2")
+                second = family_d.rank_cand(
+                    ctx, [v for v in vals2 if v is not None], order, "GD2", define=False
+                )
                 if second is None:
                     continue
                 t2, tpl2 = choose(D2_FOLLOW, "GD2a", metric, fy, chunk[0].cik, ctx.seed)
@@ -195,7 +197,7 @@ def build(ctx: Ctx, used: Collection[str] = ()) -> dict[str, list[Cand]]:
                 continue
             ans, third = book.get(avail[0], chosen.cik, fy), avail[1]
             assert ans is not None
-            first = family_d.choice_cand(ctx, chunk, ans, extreme)
+            first = family_d.choice_cand(ctx, chunk, ans, extreme, define=False)
             if first is None or first.uid in used:
                 continue
             g3 = _single(ctx, third, chosen.cik, fy)

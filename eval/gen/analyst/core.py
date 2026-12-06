@@ -308,15 +308,33 @@ class Selector:
         others.remove(cand.question)
         return any(jaccard(cand.question, q) > JACCARD_MAX for q in others)
 
-    def replace(self, old: Picked, cands: Sequence[Cand]) -> Picked | None:
+    def replace(
+        self,
+        old: Picked,
+        cands: Sequence[Cand],
+        *,
+        first: Cand | None = None,
+        same_side: Callable[[Cand], bool] | None = None,
+        reason: str = "year_naming",
+    ) -> Picked | None:
         """Swap a picked item for the next admissible candidate, preferring its own stratum.
 
-        Used for a peer set that names companies with different year conventions (ADR-087): the
-        draw runs as before and only those slots change, so every other row keeps its id and
-        content. ``None``: nothing admissible; the slot is dropped."""
+        Used for a peer set that names companies with different year conventions (ADR-087) and
+        for a pick whose values change under the total-for-the-concept rule (ADR-092): the draw
+        runs as before and only those slots change, so every other row keeps its id and content.
+        ``first`` is tried before anything else (the corrected version of the same item);
+        ``same_side`` prefers a candidate on the old item's split side. ``None``: nothing
+        admissible; the slot is dropped."""
         self.release(old.cand)
         ordered = stratified_pick(cands, len(cands), self.seed, set())  # type: ignore[arg-type]
-        ordered.sort(key=lambda c: c.stratum != old.cand.stratum)  # type: ignore[attr-defined]
+        ordered.sort(
+            key=lambda c: (
+                same_side is not None and not same_side(cast(Cand, c)),
+                c.stratum != old.cand.stratum,  # type: ignore[attr-defined]
+            )
+        )
+        if first is not None:
+            ordered = [first, *[c for c in ordered if c is not first]]
         for relaxed in (False, True):
             for c in ordered:
                 c = cast(Cand, c)
@@ -333,9 +351,9 @@ class Selector:
                     continue
                 self.taken.add(key)
                 self.reserve(c)
-                self.drops["year_naming_replaced"] += 1
+                self.drops[f"{reason}_replaced"] += 1
                 return Picked(c, status)
-        self.drops["year_naming_dropped"] += 1
+        self.drops[f"{reason}_dropped"] += 1
         return None
 
     def pick(

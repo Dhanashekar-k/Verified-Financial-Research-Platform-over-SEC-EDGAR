@@ -43,6 +43,12 @@ class Ctx:
     _dev: set[str] = field(default_factory=set)
     _dev_stamp: tuple[int, int] | None = None
     drops: Counter[str] = field(default_factory=Counter)  # candidates a family refused, by reason
+    sides_from: Ctx | None = None  # take every split side from this context (see ``with_book``)
+
+    def with_book(self, book: ValueBook) -> Ctx:
+        """A context over another book that keeps this one's split sides, so a company stays on the
+        side it was drawn on even when the new book has fewer companies (ADR-092)."""
+        return Ctx(book, self.source, self.seed, sides_from=self)
 
     def side(self, key: int | str) -> str:
         """The split side of a company (key: CIK or ``name:...``), fixed before any pick.
@@ -50,6 +56,8 @@ class Ctx:
         Inside each SIC division the 30% of companies with the smallest seeded hash are dev (so the
         division stratification holds at the company level); a company held in test (a written
         question) is test; a name key (F2) is on the hash alone."""
+        if self.sides_from is not None:
+            return self.sides_from.side(key)
         from eval.gen.analyst.split import side_of
 
         k = str(key)

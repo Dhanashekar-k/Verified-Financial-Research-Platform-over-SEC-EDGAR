@@ -41,6 +41,7 @@ from eval.gen.analyst import (
     split,
     written,
 )
+from eval.gen.analyst.audit import audit_book
 from eval.gen.analyst.book import build_book
 from eval.gen.analyst.checksums import compute as compute_checksums
 from eval.gen.analyst.core import (
@@ -77,6 +78,7 @@ from eval.gen.analyst.pool import (
     pool_drift_check,
     pool_jsonl,
 )
+from eval.gen.analyst.rebuild import rebuild
 from eval.gen.analyst.source import FactSource, TextSource
 from eval.gen.draft_narrative import DRAFT_MODEL
 from eval.gen.make_numeric_set import CompanyFacts
@@ -137,6 +139,7 @@ def generate(
     estimate_only: bool = False,
     git_lookup: GitLastCommit = git_last_commit,
     forbidden: set[str] | None = None,
+    audit: bool = False,
 ) -> Result:
     """Run the whole generator; every guard runs before any data is read or file is written."""
     pin = check_prereg(root=root, git_lookup=git_lookup)  # guard 1
@@ -251,6 +254,26 @@ def generate(
         picked[subtype] = kept
     notes["year_naming_replaced"] = replaced
 
+    # -- the total-for-the-concept rule (ADR-092): the draw above ran on the book as it was; only
+    # the C and D picks whose content differs under the audited book are fixed or replaced, same
+    # id and position. The paraphrase set below is still ranked over the pre-audit uids, so no
+    # other row gains or loses a paraphrase.
+    pre_audit_uids = sorted(
+        p.cand.uid
+        for s, ps in picked.items()
+        if s not in ("G", "E1", "E2")
+        for p in ps
+        if p.cand.author == "generator"
+    )
+    if audit:
+        audited, audit_log = audit_book(book, source)
+        ctx_a = ctx.with_book(audited)
+        fresh = {fam.__name__: build_paired(fam.build, ctx_a) for fam in (family_c, family_d)}
+        notes["audit"] = {
+            "book": audit_log.count(),
+            "slots": _apply_audit(picked, fresh, sel, ctx, ctx_a),
+        }
+
     # -- phrasing: the share to paraphrase, with the drift check
     names = {c: x.name for c, x in book.companies.items()}
     tickers = {c: x.ticker for c, x in book.companies.items()}
@@ -259,9 +282,15 @@ def generate(
     n_single = len(singles) + len(picked["E1"]) + len(picked["E2"])
     target_para = round(PARAPHRASE_SHARE * n_single)
     ids = {p.cand.uid: p for p in eligible}
-    chosen = choose_for_paraphrase(
-        sorted(ids), min(1.0, target_para / len(eligible)) if eligible else 0.0, SEED
-    )
+    chosen = [
+        u
+        for u in choose_for_paraphrase(
+            pre_audit_uids if audit else sorted(ids),
+            min(1.0, target_para / len(eligible)) if eligible else 0.0,
+            SEED,
+        )
+        if u in ids
+    ]
     para: dict[str, str] = {}
     drift: dict[str, str] = {}
     para_cost = Decimal(0)
@@ -490,6 +519,60 @@ def _pick_sided(
     if len(got) < n:
         got += sel.pick(list(cands), n - len(got), counter_key=subtype, extra_check=extra_check)
     return got
+
+
+def _same_content(a: Cand, b: Cand) -> bool:
+    return (
+        a.question == b.question
+        and a.ciks == b.ciks
+        and a.fiscal_years == b.fiscal_years
+        and a.metrics == b.metrics
+        and sorted(a.fact_ids) == sorted(b.fact_ids)
+        and a.gold.model_dump(mode="json") == b.gold.model_dump(mode="json")
+    )
+
+
+def _apply_audit(
+    picked: dict[str, list[Picked]],
+    fresh: dict[str, dict[str, list[Cand]]],
+    sel: Selector,
+    ctx: Ctx,
+    ctx_a: Ctx,
+) -> dict[str, dict[str, str]]:
+    """For every C and D pick: rebuild it from the audited book (same companies, same year). Equal:
+    keep it. Different: correct it in place, same id. Not buildable (an input is gone, peers no
+    longer separated): replace it from the audited pools, same split side and stratum first.
+    Returns old uid -> what happened, for the picks that changed."""
+    out: dict[str, dict[str, str]] = {}
+    for fam in (family_c, family_d):
+        pools = fresh[fam.__name__]
+        for subtype in sorted({s for _, s, _ in fam.PLAN}):
+            pool = [c for k, s, _ in fam.PLAN if s == subtype for c in pools[k]]
+            kept: list[Picked] = []
+            for pk in picked[subtype]:
+                new = rebuild(pk.cand, ctx_a)
+                if new is not None and _same_content(new, pk.cand):
+                    kept.append(pk)
+                    continue
+                side = ctx.side(pk.cand.company_key)
+                got = sel.replace(
+                    pk,
+                    pool,
+                    first=new,
+                    same_side=lambda c, side=side: ctx.side(c.company_key) == side,
+                    reason="total_rule",
+                )
+                if got is None:
+                    out[pk.cand.uid] = {"action": "dropped"}
+                    continue
+                kept.append(got)
+                out[pk.cand.uid] = {
+                    "action": ("corrected_in_place" if got.cand.uid == pk.cand.uid else "replaced"),
+                    "new_uid": got.cand.uid,
+                    "same_side": str(ctx.side(got.cand.company_key) == side),
+                }
+            picked[subtype] = kept
+    return out
 
 
 def _subtype_pool(
