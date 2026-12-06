@@ -59,6 +59,9 @@ kappa: ## Cohen's kappa of the judge vs YOUR labels in eval/judges/calibration.j
 	@test -n "$(RESULTS)" || { echo "usage: make kappa RESULTS=eval/results/<run>.json"; exit 2; }
 	$(PY) python -m eval.judges.calibrate kappa --results $(RESULTS) --all --report eval/judges/drafts/calibration_disagreements.md
 
+calibration-relabel: ## Read the 'New label' lines of eval/judges/drafts/calibration_v3_relabel.md and write a DRAFT eval/judges/drafts/calibration_labeled.v3_relabel.jsonl; prints the promote (cp) and kappa commands, YOU run them (never writes calibration.jsonl)
+	$(PY) python -m eval.judges.relabel_apply
+
 judge-recal-v3: ## Sprint B: run correctness rubric v3 on calibration.jsonl, kappa vs your existing labels, list items to relabel (drafts only). MODE=replay|batch|live (default replay, $0); ESTIMATE=1 counts only
 	$(PY) python -m eval.judges.calibrate_v3 --mode $(or $(MODE),replay) $(if $(ESTIMATE),--estimate,)
 
