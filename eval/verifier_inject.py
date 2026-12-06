@@ -25,13 +25,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 from collections import Counter
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -45,6 +47,7 @@ from app.engine.answer import (
 )
 from app.engine.compose.calc import CalcError, declared_scales, evaluate_calc, resolve_calcs
 from app.engine.compose.format import format_value
+from app.engine.plan.fiscal_labels import own_label
 from app.engine.plan.schema import CompanyRef, PeriodRef, QueryPlan
 from app.engine.verify.models import ChunkRow, Evidence, FactRow, VerifyConfig, VerifyContext
 from app.engine.verify.pipeline import DEFAULT_VERIFIER, Verifier, verify_claim
@@ -980,9 +983,104 @@ def score(
 # --- the review sheet -----------------------------------------------------------------------------
 
 
-def review_sheet(rows: Sequence[InjectedRow]) -> str:
+@dataclass(frozen=True)
+class FactInfo:
+    """What a reviewer needs to see about a cited fact id."""
+
+    company: str
+    ticker: str | None
+    tag: str
+    fiscal_year: int  # the project's key
+    own_year: int  # the company's own label (ADR-087)
+    fiscal_period: str
+    period_end: str
+    value: str
+    accession: str | None = None
+
+
+@dataclass(frozen=True)
+class ChunkInfo:
+    company: str
+    section: str | None
+    fiscal_year: int | None
+    text: str
+
+
+class Lookup(Protocol):
+    """Read access to the facts and chunks a sheet row cites (the serving database)."""
+
+    def fact(self, fact_id: int) -> FactInfo | None: ...
+
+    def chunk(self, chunk_id: str) -> ChunkInfo | None: ...
+
+
+def provenance_refs(*claims: Claim) -> tuple[list[int], list[tuple[str, str]]]:
+    """The fact ids and the (chunk id, quote) pairs a set of claims cite, in order, once each."""
+    facts: list[int] = []
+    chunks: list[tuple[str, str]] = []
+    for claim in claims:
+        prov = claim.provenance
+        if isinstance(prov, ExprProvenance):
+            facts += prov.fact_ids
+        elif isinstance(prov, ChunkProvenance):
+            chunks.append((prov.chunk_id, prov.quote))
+        else:
+            for item in prov.inputs:
+                if item.fact_id is not None:
+                    facts.append(item.fact_id)
+                if item.chunk_id is not None:
+                    chunks.append((item.chunk_id, item.quote or ""))
+    return list(dict.fromkeys(facts)), list(dict.fromkeys(chunks))
+
+
+PASSAGE_CHARS = 2500
+
+
+def _passage(text: str, quote: str) -> str:
+    """The passage, cut around the quote when it is long."""
+    flat = " ".join(text.split())
+    if len(flat) <= PASSAGE_CHARS:
+        return flat
+    at = max(flat.find(" ".join(quote.split())), 0)
+    start = max(0, min(at - PASSAGE_CHARS // 4, len(flat) - PASSAGE_CHARS))
+    return ("..." if start else "") + flat[start : start + PASSAGE_CHARS] + "..."
+
+
+def evidence_lines(r: InjectedRow, lookup: Lookup | None) -> list[str]:
+    """Every fact the base or the changed claim cites, with company, tag, the company's own fiscal
+    period and value; every quoted passage in full (cut around the quote when long)."""
+    if lookup is None:
+        return []
+    facts, chunks = provenance_refs(r.base, r.claim)
+    out: list[str] = []
+    for fid in facts:
+        info = lookup.fact(fid)
+        if info is None:
+            out.append(f"- Fact `f:{fid}`: NOT FOUND in the serving database")
+            continue
+        who = f"{info.company} ({info.ticker})" if info.ticker else info.company
+        period = "FY" if info.fiscal_period == "FY" else info.fiscal_period
+        out.append(
+            f"- Fact `f:{fid}`: {who}, {info.tag}, {period} {info.own_year} by the company's own "
+            f"label (key {info.fiscal_year}), period end {info.period_end}, value {info.value}"
+        )
+    for chunk_id, quote in chunks:
+        info = lookup.chunk(chunk_id)
+        if info is None:
+            out.append(f"- Passage `{chunk_id}`: NOT FOUND in the serving database")
+            continue
+        out.append(
+            f"- Passage `{chunk_id}` ({info.company}, section {info.section}, "
+            f"fiscal year key {info.fiscal_year}); quote: {quote!r}"
+        )
+        out.append(f"  > {_passage(info.text, quote)}")
+    return out
+
+
+def review_sheet(rows: Sequence[InjectedRow], lookup: Lookup | None = None) -> str:
     """Twenty rows, spread over the error types and controls (seeded), for a hand check that the
-    mutation is what it says and the expected outcome is right."""
+    mutation is what it says and the expected outcome is right. With a ``lookup`` every cited
+    fact shows its company, tag, fiscal period and value, and every quote its passage."""
     rng = random.Random(SEED + 1)
     groups = {
         (c, scope): [r for r in rows if r.category == c and r.scope == scope]
@@ -1015,11 +1113,49 @@ def review_sheet(rows: Sequence[InjectedRow]) -> str:
             f"- Changed claim: {r.claim.text!r} value={r.claim.value} "
             f"display={r.claim.display!r} unit={r.claim.unit!r}",
             f"- Provenance (changed): `{r.claim.provenance.model_dump_json()[:300]}`",
+            *evidence_lines(r, lookup),
             f"- Expected: **{r.expected}**",
             "- Verdict: pending",
             "",
         ]
     return "\n".join(lines)
+
+
+class _DbLookup:
+    def __init__(self, dsn: str) -> None:
+        import psycopg
+
+        self.conn = psycopg.connect(dsn, autocommit=True)
+        self.conn.read_only = True
+
+    def fact(self, fact_id: int) -> FactInfo | None:
+        row = self.conn.execute(
+            "SELECT c.name, c.ticker, f.tag, f.fiscal_year, f.fiscal_period, f.period_end, "
+            "f.value, f.accession, f.cik FROM facts f JOIN companies c ON c.cik = f.cik "
+            "WHERE f.fact_id = %s LIMIT 1",
+            [fact_id],
+        ).fetchone()
+        if row is None:
+            return None
+        name, ticker, tag, year, period, end, value, acc, cik = row
+        return FactInfo(
+            name, ticker, tag, int(year), own_label(int(cik), int(year)), period, str(end),
+            str(value), acc,
+        )  # fmt: skip
+
+    def chunk(self, chunk_id: str) -> ChunkInfo | None:
+        row = self.conn.execute(
+            "SELECT coalesce(c.name, 'CIK ' || k.cik::text), k.section, k.fiscal_year, k.text "
+            "FROM chunks k LEFT JOIN companies c ON c.cik = k.cik WHERE k.chunk_id = %s LIMIT 1",
+            [chunk_id],
+        ).fetchone()
+        return None if row is None else ChunkInfo(row[0], row[1], row[2], row[3])
+
+
+def db_lookup(dsn: str | None) -> Lookup:
+    if not dsn:
+        raise SystemExit("--sheet needs the serving database: set EDGARQA_SERVING_DSN or --dsn")
+    return _DbLookup(dsn)
 
 
 def load_rows(path: Path) -> list[InjectedRow]:
@@ -1036,7 +1172,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=OUT_PATH)
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument(
+        "--sheet",
+        action="store_true",
+        help="rewrite only the review sheet from the rows file as it is (the rows are frozen "
+        "while under review), with each cited fact and passage looked up in the serving database",
+    )
+    ap.add_argument("--dsn", default=os.environ.get("EDGARQA_SERVING_DSN"))
     args = ap.parse_args(argv)
+    if args.sheet:
+        rows = load_rows(args.rows)
+        args.review.write_text(review_sheet(rows, db_lookup(args.dsn)) + "\n")
+        print(f"wrote {args.review} from {len(rows)} frozen rows ({args.rows})")
+        return 0
     do_build = args.build or not args.score
     do_score = args.score or not args.build
     trace, reference = load_trace(args.trace), load_reference()

@@ -269,3 +269,54 @@ def test_year_and_metric_swaps_are_built_when_an_answer_has_such_sibling_results
     assert [v for v, *_ in metric] == ["cites_sibling_result_metric"]
     assert company == []  # no sibling differs by company alone
     assert year[0][1].value == mine.value * 2 and metric[0][1].value == mine.value * 3
+
+
+class FakeLookup:
+    """Every fact and chunk exists; the text says what was asked for."""
+
+    def fact(self, fact_id: int) -> inj.FactInfo | None:
+        return inj.FactInfo(
+            "Salesforce, Inc.", "CRM", "Revenues", 2021, 2022, "FY", "2022-01-31", "26492000000",
+            "0001108524-22-000013",
+        )  # fmt: skip
+
+    def chunk(self, chunk_id: str) -> inj.ChunkInfo | None:
+        return inj.ChunkInfo("Corning Inc", "7", 2022, f"PASSAGE TEXT OF {chunk_id} " + "x " * 40)
+
+
+def test_the_sheet_shows_every_cited_fact_and_passage_without_changing_the_rows() -> None:
+    _, _, rows = world()
+    plain, rich = inj.review_sheet(rows), inj.review_sheet(rows, FakeLookup())
+    heads = [ln for ln in plain.splitlines() if ln.startswith("## ")]
+    assert heads == [ln for ln in rich.splitlines() if ln.startswith("## ")]  # same 20, same order
+    assert rich.count("- Verdict: pending") == plain.count("- Verdict: pending") == 20
+    assert "Salesforce, Inc. (CRM), Revenues, FY 2022 by the company's own label (key 2021)" in rich
+    assert "period end 2022-01-31, value 26492000000" in rich
+    assert "PASSAGE TEXT OF" in rich  # every quote row shows its passage
+    n_quote_rows = sum(1 for ln in plain.splitlines() if '"type":"chunk"' in ln)
+    assert rich.count("- Passage `") >= n_quote_rows // 2 > 0
+
+
+def test_every_fact_id_in_a_base_or_changed_provenance_is_listed() -> None:
+    _, _, rows = world()
+    swapped = next(r for r in rows if r.category == "wrong_company")
+    facts, _ = inj.provenance_refs(swapped.base, swapped.claim)
+    assert len(facts) == 2  # the base's fact and the other company's fact
+    sheet = inj.review_sheet([swapped], FakeLookup())
+    assert all(f"`f:{fid}`" in sheet for fid in facts)
+
+
+def test_a_missing_fact_is_said_not_skipped() -> None:
+    class Missing(FakeLookup):
+        def fact(self, fact_id: int) -> inj.FactInfo | None:
+            return None
+
+    _, _, rows = world()
+    sheet = inj.review_sheet([r for r in rows if r.category == "scale_off_1000"][:1], Missing())
+    assert "NOT FOUND in the serving database" in sheet
+
+
+def test_a_long_passage_is_cut_around_its_quote() -> None:
+    text = "a " * 4000 + "THE QUOTE HERE " + "b " * 4000
+    cut = inj._passage(text, "THE QUOTE HERE")
+    assert "THE QUOTE HERE" in cut and len(cut) < 2600
