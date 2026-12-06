@@ -1,0 +1,37 @@
+{
+ "workflow_run": 47612385075,
+ "input": "intentional_bad_deploy=true",
+ "ref": "v0.1.0",
+ "image_tag": "6b5b78287a47-bad",
+ "previous_release_restored": "6b5b78287a47",
+ "run_created_utc": "2026-12-06T05:17:57Z",
+ "run_updated_utc": "2026-12-06T05:19:55Z",
+ "workflow_seconds": 118,
+ "log_evidence": [
+  "intentional bad deploy: refusing to start",
+  "release 6b5b78287a47-bad failed its health check",
+  "rolled back to 6b5b78287a47",
+  "The bad deploy failed its health check and rolled back, as intended."
+ ],
+ "box_after": {
+  "current": "6b5b78287a47",
+  "container": "edgarqa-api:6b5b78287a47 running",
+  "health": "status ok, engine real, version 0.1.0"
+ },
+ "health_probes_through_cloudfront": {
+  "interval_s": 2,
+  "probes": 150,
+  "codes": {
+   "200": 122,
+   "504": 28
+  },
+  "first_failing_probe_s_after_dispatch": 45,
+  "last_failing_probe_s_after_dispatch": 104,
+  "outage_seconds_about": 62
+ },
+ "first_good_deploy": {
+  "workflow_run": 47610308327,
+  "first_attempt": "failed at Assume the deploy role (OIDC), 2m28s: trust policy did not match the immutable subject claim",
+  "rerun_after_apply_3": "success, 3m0s (GitHub's figure), including the public URL check"
+ }
+}

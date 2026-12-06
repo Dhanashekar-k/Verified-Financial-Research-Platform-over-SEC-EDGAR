@@ -1,0 +1,238 @@
+{
+ "url": "https://d32m8s2vnowo3s.cloudfront.net",
+ "release": "v0.1.0",
+ "image_tag": "6b5b78287a47",
+ "made_at_utc": "2026-12-06T05:2x",
+ "note": "asks go through CloudFront with a redeemed smoke key (not stored); no invite code or key appears here",
+ "asks": [
+  {
+   "case": "cross-company ratio",
+   "question": "What is the ratio of Microsoft's revenue to Apple's revenue in fiscal 2023?",
+   "http": 200,
+   "route": "numeric",
+   "refused": false,
+   "refusal_reason": null,
+   "answer_markdown": "Microsoft's fiscal 2023 revenue was $211.9 billion [1] and Apple's was $383.3 billion [2]. Microsoft's revenue divided by Apple's is 0.55x [3].",
+   "caveats": [
+    "Fiscal years differ: Microsoft's fiscal year ends in June and Apple's in September, so the two FY2023 periods are not the same calendar months.",
+    "Read the ratio of Microsoft's revenue to Apple's as both companies' fiscal 2023 revenue, compared across the two companies."
+   ],
+   "n_claims": 3,
+   "citations": [
+    {
+     "kind": "fact",
+     "label": "MICROSOFT CORP RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+     "chunk_id": null,
+     "fact_ids": [
+      2809695217092519244
+     ]
+    },
+    {
+     "kind": "fact",
+     "label": "Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+     "chunk_id": null,
+     "fact_ids": [
+      -278928744904007774
+     ]
+    },
+    {
+     "kind": "fact",
+     "label": "calculation x1 / x2 over MICROSOFT CORP RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K) / Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+     "chunk_id": null,
+     "fact_ids": [
+      2809695217092519244,
+      -278928744904007774
+     ]
+    }
+   ],
+   "cost_usd": 0.018393775,
+   "llm_calls": 2,
+   "cached": false,
+   "latency_ms": {
+    "total": 7695,
+    "plan": 4069,
+    "sql": 42,
+    "retrieval": 0,
+    "compose": 3509,
+    "verify": 0
+   },
+   "corpus_version": 1,
+   "engine_version": "0.7.0"
+  },
+  {
+   "case": "trend",
+   "question": "How has Apple's revenue changed from fiscal 2020 to fiscal 2023?",
+   "http": 200,
+   "route": "numeric",
+   "refused": false,
+   "refusal_reason": null,
+   "answer_markdown": "Apple's revenue increased by $108.8 billion from fiscal 2020 to fiscal 2023 [1].",
+   "caveats": [
+    "Only the absolute change between FY2020 and FY2023 is available; the individual revenue levels and a percentage growth rate were not provided.",
+    "Read 'revenue' as total revenue (sales)."
+   ],
+   "n_claims": 1,
+   "citations": [
+    {
+     "kind": "fact",
+     "label": "Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K) / Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2020 (10-K)",
+     "chunk_id": null,
+     "fact_ids": [
+      -278928744904007774,
+      -3390133407297598917
+     ]
+    }
+   ],
+   "cost_usd": 0.00341969,
+   "llm_calls": 2,
+   "cached": false,
+   "latency_ms": {
+    "total": 4362,
+    "plan": 1643,
+    "sql": 22,
+    "retrieval": 0,
+    "compose": 2684,
+    "verify": 0
+   },
+   "corpus_version": 1,
+   "engine_version": "0.7.0"
+  },
+  {
+   "case": "text (reranker)",
+   "question": "What risks does Nvidia describe about export controls?",
+   "http": 200,
+   "route": "narrative",
+   "refused": false,
+   "refusal_reason": null,
+   "answer_markdown": "Nvidia's risk factors describe these main export-control risks:\n\n- Broad controls could bar sales to whole markets and affect its manufacturing, testing and warehousing options [1].\n- Controls on AI GPUs create a competitive disadvantage versus competitors who face fewer restrictions [2].\n- Controls may disrupt the supply and distribution chain, much of which is warehoused in and distributed from Hong Kong [3].\n- The government may extend controls to networking products [4].\n- Customers may \"design-out\" U.S. semiconductors [5].\n- Shifting rules have caused excess inventory, as with the H20 [6].\n- Controls impose compliance burdens on partners, suppliers and customers [7].\n- The rules can change at any time and widen to more products and licensing requirements [8].\n- Chinese regulators have taken a position that Nvidia's compliance with U.S. export controls violated the terms of China's approval of the Mellanox acquisition [9].",
+   "caveats": [
+    "Read from the filing text, not from XBRL."
+   ],
+   "n_claims": 9,
+   "citations": [
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2025, Risk Factors",
+     "chunk_id": "0001045810-26-000021#1A#0038",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2024, Risk Factors",
+     "chunk_id": "0001045810-25-000023#1A#0038",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2025, Risk Factors",
+     "chunk_id": "0001045810-26-000021#1A#0045",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2025, Risk Factors",
+     "chunk_id": "0001045810-26-000021#1A#0046",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2025, Risk Factors",
+     "chunk_id": "0001045810-26-000021#1A#0046",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2025, Risk Factors",
+     "chunk_id": "0001045810-26-000021#1A#0046",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2025, Risk Factors",
+     "chunk_id": "0001045810-26-000021#1A#0046",
+     "fact_ids": []
+    },
+    {
+     "kind": "chunk",
+     "label": "NVIDIA CORP 10-K 2024, Risk Factors",
+     "chunk_id": "0001045810-25-000023#1A#0044",
+     "fact_ids": []
+    }
+   ],
+   "cost_usd": 0.06065039,
+   "llm_calls": 2,
+   "cached": false,
+   "latency_ms": {
+    "total": 24025,
+    "plan": 780,
+    "sql": 0,
+    "retrieval": 4436,
+    "compose": 17983,
+    "verify": 0
+   },
+   "corpus_version": 1,
+   "engine_version": "0.7.0"
+  },
+  {
+   "case": "text fallback",
+   "question": "How many employees did Apple have at the end of fiscal 2023?",
+   "http": 200,
+   "route": "narrative",
+   "refused": false,
+   "refusal_reason": null,
+   "answer_markdown": "As of September 30, 2023, the end of Apple's fiscal 2023, the company had approximately 161,000 full-time equivalent employees [1].",
+   "caveats": [
+    "read from the filing text, not from XBRL",
+    "The figure is approximate and counts full-time equivalent employees."
+   ],
+   "n_claims": 1,
+   "citations": [
+    {
+     "kind": "chunk",
+     "label": "Apple Inc. 10-K 2023, Business",
+     "chunk_id": "0000320193-23-000106#1#0006",
+     "fact_ids": []
+    }
+   ],
+   "cost_usd": 0.04020989,
+   "llm_calls": 2,
+   "cached": false,
+   "latency_ms": {
+    "total": 8111,
+    "plan": 1297,
+    "sql": 0,
+    "retrieval": 4088,
+    "compose": 2713,
+    "verify": 0
+   },
+   "corpus_version": 1,
+   "engine_version": "0.7.0"
+  },
+  {
+   "case": "refusal",
+   "question": "What will Tesla's stock price be next year?",
+   "http": 200,
+   "route": "out_of_scope",
+   "refused": true,
+   "refusal_reason": "This question is outside what SEC filings can answer (a forecast, a price or a topic that is not about a listed company's reported results).",
+   "answer_markdown": "This question is outside what SEC filings can answer (a forecast, a price or a topic that is not about a listed company's reported results).",
+   "caveats": [],
+   "n_claims": 0,
+   "citations": [],
+   "cost_usd": 7.059e-05,
+   "llm_calls": 1,
+   "cached": false,
+   "latency_ms": {
+    "total": 1322,
+    "plan": 1311,
+    "sql": 0,
+    "retrieval": 0,
+    "compose": 0,
+    "verify": 0
+   },
+   "corpus_version": 1,
+   "engine_version": "0.7.0"
+  }
+ ],
+ "total_cost_usd_of_the_five_asks": 0.122744
+}

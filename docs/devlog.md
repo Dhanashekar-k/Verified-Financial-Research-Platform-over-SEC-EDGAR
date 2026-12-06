@@ -263,3 +263,11 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **Review fixes:** promote refuses an edited or truncated sheet; `accept` needs the generated text; the log appends. Report statements that did not trace were corrected or sourced.
 - **Cost:** API $0.1089 (engine $0.0866, verifier arm $0.0223); box 03:01 to 03:58 UTC (about 0.95 hours), dollars NOT MEASURED, confirmed stopped.
 - **Next:** Shekar's reviews and the legacy decisions; part 2 decides between the engine and `engine_noscope` on held-out rows; the 13 rows that still miss need the in-scope rank (NOT MEASURED); tenant filter before uploads.
+
+## 2026-12-06 (Sprint C part 2a: ship it)
+
+- **Deploy:** `v0.1.0` (6b5b782) is live behind CloudFront (`d32m8s2vnowo3s.cloudfront.net`). First attempt failed at the OIDC assume: the repo uses GitHub's immutable subject claim. Fixed with an `oidc_subject_prefix` variable (only the prefix is trusted, not added to the by-name form), a mocked `terraform test`, apply 3 by Shekar, rerun passed.
+- **Bad deploy:** the intentional bad image failed its health check and rolled back; workflow 118 s, about 62 s of 504s through CloudFront (2 s probe grid). `eval/results/sprint_c_part2a/`.
+- **Smoke:** ratio, trend, reranker text ask, labelled text fallback, refusal and both click-through endpoints all worked; five asks cost $0.1227. Ten invite codes printed, none sent.
+- **Ingestion first run (06:00:14Z) failed in 3 s:** `reference/tracked_ciks.csv` was never uploaded (runbook step skipped). Separately the probe Lambda gets 403 from SEC while the same client from the laptop gets 200; cause NOT MEASURED. Not fixed: upload is a mutating call, the 403 needs a decision (NAT is off the list).
+- **Next:** upload the CSV, decide the SEC egress, confirm the SNS mail; part 2b decides scope, verifier, tau. Box left on.

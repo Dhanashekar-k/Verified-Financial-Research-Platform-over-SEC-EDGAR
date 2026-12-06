@@ -1,69 +1,80 @@
 {
-  "sessions": [
-    {
-      "sprint": "B",
-      "instance_id": "i-03c13a20998728a50",
-      "instance_type": "m7i-flex.large",
-      "region": "us-east-2",
-      "start_call_utc": "2026-12-05T17:59:49Z",
-      "stop_call_utc": "2026-12-05T19:55:58Z",
-      "dollars": "NOT MEASURED",
-      "confirmed_stopped_utc": "2026-12-05T19:56:50Z",
-      "note": "Sprint B steps 1-4 only (steps 5-8 of the prompt held: author_written.txt absent). Region must be us-east-2: the shell has AWS_REGION=us-east-1, which the SCP denies for EC2."
-    },
-    {
-      "sprint": "B part 2",
-      "instance_id": "i-03c13a20998728a50",
-      "instance_type": "m7i-flex.large",
-      "region": "us-east-2",
-      "start_call_utc": "2026-12-05T21:15:30Z",
-      "stop_call_utc": "2026-12-05T22:01:30Z",
-      "dollars": "NOT MEASURED",
-      "confirmed_stopped_utc": "2026-12-05T22:01:52Z",
-      "note": "Sprint B part 2: engine reruns after the placeholder fix, B0/B1 retries, analyst_v2 generator, router labels and training. Region us-east-2."
-    },
-    {
-      "sprint": "B part 2 (second start: trace refresh and injected-set rebuild)",
-      "instance_id": "i-03c13a20998728a50",
-      "instance_type": "m7i-flex.large",
-      "region": "us-east-2",
-      "start_call_utc": "2026-12-05T22:02:38Z",
-      "stop_call_utc": "2026-12-05T22:06:49Z",
-      "dollars": "NOT MEASURED",
-      "confirmed_stopped_utc": "2026-12-05T22:07:12Z"
-    },
-    {
-      "sprint": "C part 1",
-      "instance_id": "i-03c13a20998728a50",
-      "instance_type": "m7i-flex.large",
-      "region": "us-east-2",
-      "start_call_utc": "2026-12-05T22:33:24Z",
-      "stop_call_utc": "2026-12-05T23:40:21Z",
-      "dollars": "NOT MEASURED",
-      "confirmed_stopped_utc": "2026-12-05T23:40:44Z",
-      "note": "Sprint C part 1: diagnosis replays, trace recapture, engine and engine+verifier dev reruns. Region us-east-2."
-    },
-    {
-      "sprint": "C part 1.5",
-      "instance_id": "i-03c13a20998728a50",
-      "instance_type": "m7i-flex.large",
-      "region": "us-east-2",
-      "start_call_utc": "2026-12-06T00:21:28Z",
-      "stop_call_utc": "2026-12-06T02:47:21Z",
-      "dollars": "NOT MEASURED",
-      "confirmed_stopped_utc": "2026-12-06T02:47:46Z",
-      "note": "Sprint C part 1.5: analyst_v2 regeneration, review-sheet lookups, engine and engine+verifier dev reruns, ablation smoke runs, read-only terraform plan. About 2.43 hours between the start and stop calls. Region us-east-2."
-    },
-    {
-      "sprint": "C part 1.5b",
-      "instance_id": "i-03c13a20998728a50",
-      "instance_type": "m7i-flex.large",
-      "region": "us-east-2",
-      "start_call_utc": "2026-12-06T03:01:01Z",
-      "stop_call_utc": "2026-12-06T03:58:09Z",
-      "dollars": "NOT MEASURED",
-      "confirmed_stopped_utc": "2026-12-06T03:58:34Z",
-      "note": "Sprint C part 1.5b: retrieval gold-page audit (read only), the one engine rerun on FinanceBench dev and numeric dev, the verifier arm, legacy relabel sheet (cover dates from S3). About 0.95 hours between the start and stop calls."
-    }
-  ]
+ "sessions": [
+  {
+   "sprint": "B",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-05T17:59:49Z",
+   "stop_call_utc": "2026-12-05T19:55:58Z",
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": "2026-12-05T19:56:50Z",
+   "note": "Sprint B steps 1-4 only (steps 5-8 of the prompt held: author_written.txt absent). Region must be us-east-2: the shell has AWS_REGION=us-east-1, which the SCP denies for EC2."
+  },
+  {
+   "sprint": "B part 2",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-05T21:15:30Z",
+   "stop_call_utc": "2026-12-05T22:01:30Z",
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": "2026-12-05T22:01:52Z",
+   "note": "Sprint B part 2: engine reruns after the placeholder fix, B0/B1 retries, analyst_v2 generator, router labels and training. Region us-east-2."
+  },
+  {
+   "sprint": "B part 2 (second start: trace refresh and injected-set rebuild)",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-05T22:02:38Z",
+   "stop_call_utc": "2026-12-05T22:06:49Z",
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": "2026-12-05T22:07:12Z"
+  },
+  {
+   "sprint": "C part 1",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-05T22:33:24Z",
+   "stop_call_utc": "2026-12-05T23:40:21Z",
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": "2026-12-05T23:40:44Z",
+   "note": "Sprint C part 1: diagnosis replays, trace recapture, engine and engine+verifier dev reruns. Region us-east-2."
+  },
+  {
+   "sprint": "C part 1.5",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-06T00:21:28Z",
+   "stop_call_utc": "2026-12-06T02:47:21Z",
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": "2026-12-06T02:47:46Z",
+   "note": "Sprint C part 1.5: analyst_v2 regeneration, review-sheet lookups, engine and engine+verifier dev reruns, ablation smoke runs, read-only terraform plan. About 2.43 hours between the start and stop calls. Region us-east-2."
+  },
+  {
+   "sprint": "C part 1.5b",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-06T03:01:01Z",
+   "stop_call_utc": "2026-12-06T03:58:09Z",
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": "2026-12-06T03:58:34Z",
+   "note": "Sprint C part 1.5b: retrieval gold-page audit (read only), the one engine rerun on FinanceBench dev and numeric dev, the verifier arm, legacy relabel sheet (cover dates from S3). About 0.95 hours between the start and stop calls."
+  },
+  {
+   "sprint": "C part 2a",
+   "instance_id": "i-03c13a20998728a50",
+   "instance_type": "m7i-flex.large",
+   "region": "us-east-2",
+   "start_call_utc": "2026-12-06T04:26:45Z",
+   "stop_call_utc": null,
+   "dollars": "NOT MEASURED",
+   "confirmed_stopped_utc": null,
+   "note": "Sprint C part 2a: deploy v0.1.0, bad deploy and rollback, smoke tests, invite codes. Left RUNNING on purpose (asked). start time is EC2 LaunchTime."
+  }
+ ]
 }
