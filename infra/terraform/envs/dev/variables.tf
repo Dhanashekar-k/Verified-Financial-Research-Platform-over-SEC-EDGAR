@@ -53,6 +53,12 @@ variable "serving_db_enabled" {
   default     = false
 }
 
+variable "github_oidc_subject_prefix" {
+  description = "Start of the GitHub token subject when the repository uses the immutable subject claim: repo:<owner>@<owner id>/<name>@<repo id>. Empty: repo:<github_repo>."
+  type        = string
+  default     = ""
+}
+
 variable "github_oidc_enabled" {
   description = "Create the GitHub OIDC provider and the deploy role (M9). Off removes both."
   type        = bool

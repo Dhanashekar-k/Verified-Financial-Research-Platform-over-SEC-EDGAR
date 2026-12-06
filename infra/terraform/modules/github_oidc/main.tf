@@ -1,3 +1,11 @@
+locals {
+  # The token's subject starts with `repo:<owner>/<name>`, or, for a repository on GitHub's
+  # immutable subject claim, `repo:<owner>@<owner id>/<name>@<repo id>` (the ids survive a rename
+  # or a re-created repository, so a stranger cannot take the name over). With a prefix set, only
+  # the prefix is trusted: the by-name form is not added next to it.
+  sub_prefix = var.oidc_subject_prefix != "" ? var.oidc_subject_prefix : "repo:${var.github_repo}"
+}
+
 data "aws_iam_policy_document" "trust" {
   statement {
     effect  = "Allow"
@@ -21,8 +29,8 @@ data "aws_iam_policy_document" "trust" {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:${var.github_repo}:ref:refs/heads/main",
-        "repo:${var.github_repo}:ref:refs/tags/v*",
+        "${local.sub_prefix}:ref:refs/heads/main",
+        "${local.sub_prefix}:ref:refs/tags/v*",
       ]
     }
   }

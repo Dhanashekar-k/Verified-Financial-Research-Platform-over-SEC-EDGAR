@@ -14,13 +14,14 @@ module "cost_guardrails" {
 }
 
 module "github_oidc" {
-  count              = var.github_oidc_enabled ? 1 : 0
-  source             = "../../modules/github_oidc"
-  github_repo        = var.github_repo
-  account_id         = var.account_id
-  region             = var.region
-  ecr_repository_arn = module.app_registry.repository_arn
-  lake_bucket_arn    = module.lake.bucket_arn
+  count               = var.github_oidc_enabled ? 1 : 0
+  source              = "../../modules/github_oidc"
+  github_repo         = var.github_repo
+  oidc_subject_prefix = var.github_oidc_subject_prefix
+  account_id          = var.account_id
+  region              = var.region
+  ecr_repository_arn  = module.app_registry.repository_arn
+  lake_bucket_arn     = module.lake.bucket_arn
 }
 
 module "ecr" {
