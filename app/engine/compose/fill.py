@@ -21,6 +21,7 @@ from collections.abc import Collection, Iterable
 
 from app.engine.answer import Answer, Claim, Refusal
 from app.engine.compose.calc import NOT_COMPUTED, _renumber
+from app.engine.compose.place import FOLLOW, adjusted
 
 PLACEHOLDER = re.compile(r"\{(c\d+)\}")  # the writer's own ids; others are added per answer
 REMOVED_CAVEAT = "A statement in the draft answer could not be completed and was removed."
@@ -54,13 +55,19 @@ def fill_placeholders(answer: Answer, unsafe: Collection[str] = ()) -> tuple[Ans
     if not has_placeholder(answer):
         return answer, []
     pattern = _pattern(c.id for c in answer.claims)
+    follow_pattern = re.compile(pattern.pattern + FOLLOW)
     displays = {c.id: c.display for c in answer.claims if c.display and c.id not in unsafe}
 
     def unfillable(text: str) -> set[str]:
         return {m[1] for m in pattern.finditer(text) if m[1] not in displays}
 
     def fill(text: str) -> str:
-        return pattern.sub(lambda m: displays.get(m[1], m[0]), text)
+        return follow_pattern.sub(
+            lambda m: adjusted(displays[m[1]], m["follow"], m["word"])
+            if m[1] in displays
+            else m[0],
+            text,
+        )
 
     bad: set[str] = set()
     for text in _texts(answer):

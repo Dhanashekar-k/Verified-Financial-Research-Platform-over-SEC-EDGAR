@@ -75,7 +75,7 @@ def only(results: list) -> object:  # type: ignore[type-arg]
             (2022, 2023),
             {"net_income": {2022: 66_000_000, 2023: 121_000_000}, "revenue": REVENUE},
             D("0.04"),
-            "4.0%",  # a change in a margin is in points; written with the metric's own unit
+            "4.0 percentage points",  # a change in a margin is in points, not percent
         ),
         (
             "value",
@@ -117,6 +117,8 @@ FORMATS = [
     ("ratio", "percent", D("0.028"), "2.8%"),
     ("ratio", "percent", D("-0.0004"), "0.0%"),  # never "-0.0%"
     ("ratio", None, D("0.028"), "2.8%"),
+    ("ratio", "points", D("0.004"), "0.4 percentage points"),
+    ("ratio", "points", D("-0.0004"), "0.0 percentage points"),  # never "-0.0"
     ("ratio", "multiple", D("1.97125"), "1.97x"),
     ("ratio", "days", D("45.34"), "45.3 days"),
     ("shares", "shares", D(15_700_000_000), "15.7 billion shares"),

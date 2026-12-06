@@ -65,6 +65,8 @@ def format_value(value: Decimal, unit: str, display_unit: str | None = None) -> 
         days = value.quantize(_TENTH, rounding=ROUND_HALF_UP)
         return f"{abs(days) if not days else days:,} days"
     pct = (value * 100).quantize(_TENTH, rounding=ROUND_HALF_UP)
+    if shown == "points":  # a difference of two percentages is in points, not percent
+        return f"{abs(pct) if not pct else pct} percentage points"
     return f"{abs(pct) if not pct else pct}%"  # never "-0.0%"
 
 
@@ -74,7 +76,10 @@ def display_unit_of(r: NumericResult, catalog: Mapping[str, MetricDef] | None = 
     if r.unit != "ratio" or r.operation in ("growth", "cagr", "ratio"):
         return DEFAULT_DISPLAY[r.unit]
     metric = (catalog if catalog is not None else _catalog()).get(r.metric)
-    return metric.shown_as if metric is not None else DEFAULT_DISPLAY[r.unit]
+    shown = metric.shown_as if metric is not None else DEFAULT_DISPLAY[r.unit]
+    if shown == "percent" and r.operation in ("change", "difference"):
+        return "points"  # the change in a margin is 0.2 percentage points, not 0.2%
+    return shown
 
 
 def format_result(r: NumericResult, value: Decimal | None = None) -> str:

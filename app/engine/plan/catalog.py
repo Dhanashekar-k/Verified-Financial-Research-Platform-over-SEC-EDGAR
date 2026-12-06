@@ -27,7 +27,7 @@ VERIFIED_PATH = (
 SHA_LEN = 12
 
 # How a value is written for a reader (ADR-057). It never changes a value or its ``unit``.
-DisplayUnit = Literal["usd", "percent", "multiple", "days", "shares", "usd_per_share"]
+DisplayUnit = Literal["usd", "percent", "multiple", "days", "shares", "usd_per_share", "points"]
 DISPLAY_UNITS: tuple[str, ...] = get_args(DisplayUnit)
 DEFAULT_DISPLAY: dict[str, DisplayUnit] = {
     "USD": "usd",
@@ -39,7 +39,7 @@ FITS_UNIT: dict[str, frozenset[str]] = {
     "USD": frozenset({"usd"}),
     "shares": frozenset({"shares"}),
     "USD/shares": frozenset({"usd_per_share"}),
-    "ratio": frozenset({"percent", "multiple", "days"}),
+    "ratio": frozenset({"percent", "multiple", "days", "points"}),
 }
 
 

@@ -32,6 +32,7 @@ from app.engine.answer import (
     Refusal,
 )
 from app.engine.compose.format import format_value
+from app.engine.compose.place import put
 from app.engine.plan.catalog import DEFAULT_DISPLAY
 
 SCALE_FACTORS: dict[str, Decimal] = {
@@ -383,9 +384,9 @@ def resolve_calcs(
             "value": value,
             "provenance": used,
             "display": display,
-            "text": claim.text.replace(_PLACEHOLDER % claim.id, display),
+            "text": put(claim.text, claim.id, display),
         }
-        markdown = markdown.replace(_PLACEHOLDER % claim.id, display)
+        markdown = put(markdown, claim.id, display)
         claims.append(claim.model_copy(update=fresh))
         kept_positions.append(position)
     if problems:
