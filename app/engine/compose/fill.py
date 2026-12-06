@@ -63,9 +63,9 @@ def fill_placeholders(answer: Answer, unsafe: Collection[str] = ()) -> tuple[Ans
 
     def fill(text: str) -> str:
         return follow_pattern.sub(
-            lambda m: adjusted(displays[m[1]], m["follow"], m["word"])
-            if m[1] in displays
-            else m[0],
+            lambda m: (
+                adjusted(displays[m[1]], m["follow"], m["word"]) if m[1] in displays else m[0]
+            ),
             text,
         )
 
