@@ -51,21 +51,29 @@ def stale_values(
     return out
 
 
+def touches(
+    cited: set[int], stale: dict[int, tuple[str, str, frozenset[int]]]
+) -> list[tuple[str, str]]:
+    """The (metric, action) pairs through which ``cited`` rests on a refused or corrected value;
+    a corrected value is fixed once every one of its new input facts is cited."""
+    return sorted(
+        {
+            (metric, action)
+            for fid in cited
+            if fid in stale
+            for metric, action, needed in [stale[fid]]
+            if action == "removed" or not needed <= cited
+        }
+    )
+
+
 def exposed_rows(
     rows: list[dict[str, Any]], stale: dict[int, tuple[str, str, frozenset[int]]]
 ) -> list[dict[str, Any]]:
     hits = []
     for row in rows:
         cited = cited_fact_ids(row)
-        why = sorted(
-            {
-                (metric, action)
-                for fid in cited
-                if fid in stale
-                for metric, action, needed in [stale[fid]]
-                if action == "removed" or not needed <= cited
-            }
-        )
+        why = touches(cited, stale)
         if why:
             hits.append({"id": row["id"], "family": row["id"].split("-")[1][0], "why": why})
     return hits

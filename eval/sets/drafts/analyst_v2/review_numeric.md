@@ -1,15 +1,15 @@
 # analyst_v2 numeric spot check (30 rows)
 
 Bound to these drafts (promotion recomputes them; regenerate the sheet if they differ):
-- sha256 family_a.jsonl b903825eae968b4ae28ad34768ae17402996d1556f3835fd8f0bebcbe1c0ebee
-- sha256 family_b.jsonl a9f87af66692ff6454637088921665e6e5dfcfcf7253d67aaed5909059b29bd1
+- sha256 family_a.jsonl 005d3c9b761c141688a8f55514a0718e903365c60ee9384c80413b9dcd9bf12a
+- sha256 family_b.jsonl b422f1a0b70bbbf5da3a3c6c9063de5071a925e4b65f976bb3c3f192f71fa555
 - sha256 family_c.jsonl 64a136f675111e13b0786b452f12fe013f3e1c7c8633cf9ef2cc1278ff7c057c
 - sha256 family_d.jsonl 1338df0c8ee10610720e7eb48e1c8ee1b6afc1b775a6c3fdd5e30fa937278da4
 - sha256 family_e.jsonl 9f30c128e09b7c8d761c926e7929c28553e1f2372aee66cedddac82ff3c61078
-- sha256 family_f.jsonl 1906ac63be2102223145235398cb66af9f076f59cf0a10f82af22121d66d8884
-- sha256 family_g.jsonl 8096ce2f59d07aa160b348e21f010f526b6b9cab7dece47c03622461332cf431
+- sha256 family_f.jsonl 1fc07bb6536a5ce399d0b11ba21f7655cf9ac865846cbd312f0e9929cd5b4773
+- sha256 family_g.jsonl 19b3f6cbe6b609bf59b8758fdb778f434fcb11fd2ceb5bc03e3c11aa6fc63be5
 - sha256 splits.json f915c994e92783ae8085ebefac1baeec5dd5e2d617c9bb48d12110f542492eab
-- sha256 summary.json aeffbdd1b0821ee914b71a59133eb81942c09b15f0e7892c4313f7df0c951918
+- sha256 summary.json 9d55b981f141918df66dd0301fb45985b01619ec028cedb40c118d52081b93c3
 
 For each row open the filing and look at the statement line named below. Set the `Verdict:` line to `agree` if the line shows the SQL value (or the inputs that give it), else `disagree`. At least 28 of 30 must agree before promotion; disagreements go back for a generator fix, they are not edited away.
 

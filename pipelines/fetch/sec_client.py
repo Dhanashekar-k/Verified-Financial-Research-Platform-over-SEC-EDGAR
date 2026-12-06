@@ -146,7 +146,12 @@ _shared_lock = threading.Lock()
 def _error_body_head(response: httpx.Response) -> str:
     """The first bytes of an error response's body; empty if it cannot be read."""
     try:
-        return response.read()[:ERROR_BODY_BYTES].decode("latin-1")
+        head = b""
+        for chunk in response.iter_bytes():  # stop at the first bytes: an error page may be huge
+            head += chunk
+            if len(head) >= ERROR_BODY_BYTES:
+                break
+        return head[:ERROR_BODY_BYTES].decode("latin-1")
     except httpx.HTTPError:
         return ""
 

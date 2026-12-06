@@ -57,3 +57,19 @@ Rows of A, B, E, F and G were not audited. Ten of them cite a fact that is under
 - **Catalog metrics affected through formulas:** `total_debt` (= current_debt + long_term_debt), `debt_to_equity`, `debt_to_assets` (via total_debt), `gross_profit` (fallback = revenue - cost_of_revenue), `gross_margin` (via gross_profit), `inventory_turnover` (cost_of_revenue / average_inventory). `long_term_debt` and `dividends_paid` / `payout_ratio` are exposed to the second-debt-line and noncontrolling cases.
 - **Eval items:** analyst_v2 rows that use these metrics (counts above; the C and D rows are already corrected in the drafts, A, B, E, F, G are not). `eval/sets/numeric_auto.jsonl` (gold, read only): current_debt 0, cost_of_revenue 0, total_debt 0, gross_profit 0, inventory_turnover 0; long_term_debt 7 and dividends_paid 13 items (whether any of these 20 is a component NOT MEASURED). `eval/sets/financebench.jsonl`: 17 of 150 questions name a cost of revenue, gross, current-debt, total-debt, inventory-turnover or net-debt concept by keyword (ids start fb-00206, fb-00540, fb-00669); which of them the narrow definition would change is NOT MEASURED.
 - The decision to change the engine's catalog is Shekar's (the catalog is a Shekar-owned file and a contract change under hard rule 7).
+
+## Update 2026-12-06 (morning batch): the 10 old-book rows
+
+`eval/gen/analyst/exposure.py` (committed, tested, read-only) lists the draft rows that cite a fact under a refused value, or under a corrected value without citing all its parts. Run against the committed drafts it listed 10 rows: A 1, B 2, E 2, F 1, G 4 (`--dsn "$EDGARQA_SERVING_DSN"`; the earlier uncommitted script gave the same ids). ADR-092 is now applied to A, B, F and G:
+
+| id | what happened |
+|---|---|
+| av2-A4-003 | corrected in place: Apple's current debt is the sum of its commercial paper and term debt (21,110M, was 11,128M) |
+| av2-B1-007 | replaced (Gallagher's cost line is an activity line): now Extra Space Storage, cost of revenue 2021 to 2022 |
+| av2-B1-017 | replaced (it cited Cboe's FY2021 cost of revenue, which the rule refuses because a second cost line is printed beside it; Cboe's FY2022 and FY2023 values are kept): now NASDAQ gross profit 2022 to 2023 |
+| av2-F4-011 | replaced: now HealthPeak's cost of revenue, 2022; the new row has no paraphrase (cassette miss) |
+| av2-G-009, 014, 020, 030 | conversations replaced from the audited pool, same split side |
+
+All 8 keep id and position; second-source status of the new B and F rows is `match` (`family_b.jsonl`, `family_f.jsonl`); the G rows carry no second-source field. Every other row of A, B, C, D, E, F, G is byte-identical to before, `splits.json` and `review_text.md` too. The exposure script over the new drafts lists 0 rows in A, B, C, D, F, G. `phrasing.paraphrased` is 330 of a target of 419 (331 before). G conversations keep the old wording "current portion of debt" with no definition sentence.
+
+**Family E, not edited, for your text review:** `av2-E1-011` (Elevance Health, "what explains the movement in cost of revenue since fiscal year 2021", change +19.6%) and `av2-E1-034` (CVS Health, same question for 2022 to 2023, +10.3%). Both ask about a figure taken from a `CostOfGoodsAndServicesSold` line, and both companies print a separate health-care-cost line beside it (the main cost of an insurer), so +19.6% and +10.3% are the change of a component, not of the company's cost of revenue. Both are already `_usable: false` (no gold point drafted, "(no point drafted)"; the drafter found passages on pension assumptions and on dividends, not on cost of revenue). The fix on your side is to drop them or reword the question to the line they measure; the question wording should not say "cost of revenue".

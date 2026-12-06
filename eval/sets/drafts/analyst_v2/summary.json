@@ -100,8 +100,8 @@
       "share": {
         "2020": 0.0343,
         "2021": 0.2504,
-        "2022": 0.3413,
-        "2023": 0.3516,
+        "2022": 0.3396,
+        "2023": 0.3533,
         "2024": 0.0137,
         "2025": 0.0086
       },
@@ -156,8 +156,8 @@
       "met": false
     },
     "phrasing": {
-      "paraphrased": 0.5535,
-      "template": 0.4465,
+      "paraphrased": 0.5518,
+      "template": 0.4482,
       "person_written": 0.0,
       "by_author": {
         "generator": 598
@@ -211,8 +211,8 @@
         "wholesale": 0.357
       },
       "max_subtype_deviation": 0.133,
-      "components": 155,
-      "largest_component_items": 49
+      "components": 156,
+      "largest_component_items": 50
     },
     "sizes": {
       "analyst_a": {
@@ -264,7 +264,7 @@
     "company_cap": 137,
     "metric_cap_relaxed:G": 1,
     "year_naming_replaced": 14,
-    "total_rule_replaced": 21
+    "total_rule_replaced": 29
   },
   "second_source": {
     "match": 544,
@@ -281,7 +281,7 @@
   },
   "phrasing": {
     "paraphrase_target": 419,
-    "paraphrased": 331,
+    "paraphrased": 330,
     "drift_rejected": {
       "B2|cash|1035983|2023": "year_lost:2022",
       "B2|current_assets|1136893|2023": "year_lost:2022",
@@ -342,7 +342,6 @@
       "D3|inventory|dividends_paid|107263-1389170-1506307|2021|highest": "lost:highest",
       "B2|stockholders_equity|1065088|2023": "year_lost:2021",
       "B1|total_liabilities|916365|2022": "year_lost:2021",
-      "B1|cost_of_revenue|1374310|2022": "year_lost:2021",
       "F4|sga|1690820|2022": "lost:fall",
       "B2|sga|277135|2023": "year_lost:2022",
       "D2|capex|63908-719955-745732-1041061|2021|descending": "company_lost:63908",
@@ -510,6 +509,46 @@
         "D3|current_debt|operating_cash_flow|4127-72331-885725-1024478|2022|lowest": {
           "action": "corrected_in_place",
           "new_uid": "D3|current_debt|operating_cash_flow|4127-72331-885725-1024478|2022|lowest",
+          "same_side": "True"
+        },
+        "A4|current_debt|320193|2022|FY": {
+          "action": "corrected_in_place",
+          "new_uid": "A4|current_debt|320193|2022|FY",
+          "same_side": "True"
+        },
+        "B1|cost_of_revenue|354190|2022": {
+          "action": "replaced",
+          "new_uid": "B1|cost_of_revenue|1289490|2022",
+          "same_side": "True"
+        },
+        "B1|cost_of_revenue|1374310|2022": {
+          "action": "replaced",
+          "new_uid": "B1|gross_profit|1120193|2023",
+          "same_side": "True"
+        },
+        "F4|cost_of_revenue|1374310|2022": {
+          "action": "replaced",
+          "new_uid": "F4|cost_of_revenue|765880|2022",
+          "same_side": "True"
+        },
+        "G|D2|cost_of_revenue|731766-1051470-1101239-1289490|2022|descending": {
+          "action": "replaced",
+          "new_uid": "G|D2|sga|4977-731766-1051470|2022|descending",
+          "same_side": "True"
+        },
+        "G|D2|cost_of_revenue|106535-765880-906345-1034054|2022|ascending": {
+          "action": "replaced",
+          "new_uid": "G|D2|cost_of_revenue|766704-1120193-1138118-1374310|2022|ascending",
+          "same_side": "True"
+        },
+        "G|D3|current_debt|operating_income|9389-315189-320193|2022|lowest": {
+          "action": "replaced",
+          "new_uid": "G|D2|current_debt|91142-313616-723125|2022|descending",
+          "same_side": "True"
+        },
+        "G|D3|cost_of_revenue|operating_income|884887-1060391-1130310|2022|highest": {
+          "action": "replaced",
+          "new_uid": "G|D2|cost_of_revenue|731802-783325-874761-1060391|2022|descending",
           "same_side": "True"
         }
       }

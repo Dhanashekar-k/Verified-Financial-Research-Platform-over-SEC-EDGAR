@@ -178,8 +178,9 @@ def test_a_filing_with_no_face_lines_fails_closed(world) -> None:
 MODIFIED = {c.cik for c in st.companies() if c.cik % 5 == 0}
 # other companies whose only cost line is an activity component (Gallagher's case)
 MODIFIED_COST = {c.cik for c in st.companies() if c.cik % 7 == 0 and c.cik % 5 != 0}
-DEBT = {"current_debt", "debt_to_equity", "debt_to_assets"}
-COST = {"cost_of_revenue", "inventory_turnover"}
+DEBT = {"current_debt", "debt_to_equity", "debt_to_assets", "total_debt"}
+COST = {"cost_of_revenue", "inventory_turnover"}  # the stub reports gross profit, never derives it
+AUDITED_FAMILIES = "abcdfg"  # family E (text rows) is never audited
 
 
 def with_commercial_paper() -> InMemoryFactSource:
@@ -219,53 +220,58 @@ def two_runs(tmp_path_factory: pytest.TempPathFactory):
     return before, after, res
 
 
-def test_families_without_a_changed_pick_are_byte_identical(two_runs) -> None:
+def test_family_e_is_never_touched(two_runs) -> None:
     before, after, _ = two_runs
-    for fam in "abefg":
-        name = f"family_{fam}.jsonl"
-        assert (before / "analyst_v2" / name).read_bytes() == (
-            after / "analyst_v2" / name
-        ).read_bytes()
+    name = "family_e.jsonl"
+    assert (before / "analyst_v2" / name).read_bytes() == (after / "analyst_v2" / name).read_bytes()
 
 
-def test_ids_and_order_do_not_move_in_c_and_d(two_runs) -> None:
+def test_ids_and_order_do_not_move_in_any_audited_family(two_runs) -> None:
     before, after, _ = two_runs
-    for fam in "cd":
+    for fam in AUDITED_FAMILIES:
         assert [r["id"] for r in rows_of(before, fam)] == [r["id"] for r in rows_of(after, fam)]
 
 
+def metrics_of(row: dict) -> set[str]:
+    """A row's metrics; a conversation's are those of its turns."""
+    return set(row.get("metrics", [])) | {m for t in row.get("turns", []) for m in t["metrics"]}
+
+
 def uses_the_rule(row: dict) -> bool:
-    m, ciks = set(row["metrics"]), set(row["ciks"])
+    m, ciks = metrics_of(row), set(row["ciks"])
     return bool((m & DEBT and ciks & MODIFIED) or (m & COST and ciks & MODIFIED_COST))
 
 
 def test_only_rows_that_rest_on_a_modified_line_change(two_runs) -> None:
     before, after, _ = two_runs
-    changed = 0
-    for fam in "cd":
+    changed = {fam: 0 for fam in AUDITED_FAMILIES}
+    for fam in AUDITED_FAMILIES:
         for old, new in zip(rows_of(before, fam), rows_of(after, fam), strict=True):
             if old == new:
                 continue
-            changed += 1
+            changed[fam] += 1
             assert uses_the_rule(old), old["id"]
-    assert changed > 0
+    assert changed["c"] + changed["d"] > 0
 
 
 def test_no_row_keeps_a_company_whose_cost_line_is_a_component(two_runs) -> None:
     _, after, _ = two_runs
-    for fam in "cd":
+    for fam in AUDITED_FAMILIES:
         for r in rows_of(after, fam):
-            assert not (set(r["metrics"]) & COST and set(r["ciks"]) & MODIFIED_COST), r["id"]
+            assert not (metrics_of(r) & COST and set(r["ciks"]) & MODIFIED_COST), r["id"]
 
 
-def test_the_untouched_rows_of_a_reshuffled_pool_stay(two_runs) -> None:
-    """Dropping companies from the cost pool reshuffles its draws; the rows about cost that never
-    named a dropped company keep their content."""
+def test_a_row_that_never_named_a_modified_company_is_kept_even_if_its_pool_shuffled(
+    two_runs,
+) -> None:
+    """Dropping companies from a pool reshuffles the draws that follow. A row about the same metric
+    that never named a dropped company keeps its content, in D and in G."""
     before, after, _ = two_runs
     kept = [
         o
-        for o, n in zip(rows_of(before, "d"), rows_of(after, "d"), strict=True)
-        if "cost_of_revenue" in o["metrics"] and not set(o["ciks"]) & MODIFIED_COST and o == n
+        for fam in "dg"
+        for o, n in zip(rows_of(before, fam), rows_of(after, fam), strict=True)
+        if metrics_of(o) & (COST | DEBT) and not uses_the_rule(o) and o == n
     ]
     assert kept
 

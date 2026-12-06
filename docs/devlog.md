@@ -279,3 +279,11 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **Judgment calls (logged, not proven):** the 5% cost screen, the second-cost-line rule and the label words. Widening them stopped when the replacements for row 28 were totals (Equinix).
 - **Not done:** A, B, E, F, G are not audited (10 rows rest on a refused or corrected fact); the engine catalog has the same narrow definitions (report only).
 - **Next:** Shekar re-reviews the four pending rows, decides on the unaudited families and on the catalog.
+
+## 2026-12-06 (morning batch: ingestion 403 diagnosis, the 10 unaudited rows; ADR-093)
+
+- **Ingestion:** `tracked_ciks.csv` uploaded (15,774 bytes). The SEC 403 was not an egress block: all logged probe requests (22 at the time of reading, every one 403) were for a Saturday or a Sunday, and SEC answers a missing daily index with an S3 `AccessDenied` 403, not a 404. The box got 200 for Friday and the same 403 for Saturday. One manual execution (days 12-01 to 12-04) SUCCEEDED: 13 filings merged, 0 failed (`eval/results/sprint_c_part2b/ingest_manual_execution.json`).
+- **Fix:** `fetch_index` treats the S3 AccessDenied body as "no index" (ADR-093, tests first). The Lambdas run it only after Shekar applies the new image tag; I pushed the image and printed the plan, I did not apply.
+- **Unaudited rows:** ADR-092 now applied to A, B, F and G through the exposure script: 8 rows changed (A4-003, B1-007, B1-017, F4-011, G-009, G-014, G-020, G-030); E1-011 and E1-034 are listed for the text review, not edited. `review_numeric.md` keeps every verdict; only its header hashes changed.
+- **Judgment call:** A, B, F, G rows are touched only when they cite a stale fact (not by rebuilding all of them): a first attempt that looked every pick up by uid replaced G-015, G-024 and F3-002 for no reason (peer sets reshuffle; the corpus had grown), so it was dropped.
+- **Next:** Shekar applies `ingest_image_tag`, confirms the Monday 06:00Z run; the serving-loads queue (15 messages) and the 0 embeddings on 12-01 and 12-02 are not diagnosed.

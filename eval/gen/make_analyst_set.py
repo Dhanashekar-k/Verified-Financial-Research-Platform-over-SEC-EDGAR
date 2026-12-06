@@ -55,6 +55,7 @@ from eval.gen.analyst.core import (
     normalize_question,
 )
 from eval.gen.analyst.ctx import Ctx
+from eval.gen.analyst.exposure import stale_values, touches
 from eval.gen.analyst.guards import (
     DRAFTS_ROOT,
     GitLastCommit,
@@ -92,6 +93,13 @@ CASSETTES_DRAFTS = Path("eval/cassettes/analyst_v2_drafts")
 CASSETTES_PARAPHRASE = Path("eval/cassettes/analyst_v2_paraphrase")
 NUMERIC_TARGET = 505  # A to D plus F4 and F5 at their pre-registered counts, for the metric cap
 MAIN_FAMILIES = (family_a, family_b, family_c, family_d)
+# The subtypes ADR-092 audits, in the order they are processed: C and D first (their results do not
+# depend on the others), then A, B, F and G. Family E (text rows) is not audited.
+AUDIT_ORDER = (
+    *sorted({s for fam in (family_c, family_d) for _, s, _ in fam.PLAN}),
+    *sorted({s for fam in (family_a, family_b, family_f) for _, s, _ in fam.PLAN}),
+    "G",
+)
 
 
 def subtype_quota() -> dict[str, int]:
@@ -232,6 +240,7 @@ def generate(
         notes["family_e"] = "not generated: no text source"
 
     # -- family G: conversations from draws not used above
+    g_used = set(sel.uids)  # the audited run builds its conversations against the same set
     g_pools = build_paired(family_g.build, ctx, sel.uids)
     for pool_key, _, n in family_g.PLAN:
         picked["G"] += _pick_sided(
@@ -268,10 +277,22 @@ def generate(
     if audit:
         audited, audit_log = audit_book(book, source)
         ctx_a = ctx.with_book(audited)
-        fresh = {fam.__name__: build_paired(fam.build, ctx_a) for fam in (family_c, family_d)}
+        fresh = {
+            fam.__name__: build_paired(fam.build, ctx_a)
+            for fam in (family_c, family_d, family_a, family_b, family_f)
+        }
+        g_fresh = build_paired(family_g.build, ctx_a, g_used)
+        pools_a = {
+            subtype: [c for k, s, _ in fam.PLAN if s == subtype for c in fresh[fam.__name__][k]]
+            for fam in (family_c, family_d, family_a, family_b, family_f)
+            for subtype in {s for _, s, _ in fam.PLAN}
+        }
+        pools_a["G"] = [c for k, _, _ in family_g.PLAN for c in g_fresh[k]]
         notes["audit"] = {
             "book": audit_log.count(),
-            "slots": _apply_audit(picked, fresh, sel, ctx, ctx_a),
+            "slots": _apply_audit(
+                picked, pools_a, sel, ctx, ctx_a, stale_values(book, audited, audit_log)
+            ),
         }
 
     # -- phrasing: the share to paraphrase, with the drift check
@@ -522,6 +543,8 @@ def _pick_sided(
 
 
 def _same_content(a: Cand, b: Cand) -> bool:
+    if a.family == "G":  # a conversation: every turn's question, gold and facts
+        return a.question == b.question and a.extra.get("turns") == b.extra.get("turns")
     return (
         a.question == b.question
         and a.ciks == b.ciks
@@ -532,46 +555,71 @@ def _same_content(a: Cand, b: Cand) -> bool:
     )
 
 
+def _fresh_version(
+    old: Cand,
+    pool: list[Cand],
+    ctx_a: Ctx,
+    stale: dict[int, tuple[str, str, frozenset[int]]],
+) -> Cand | None:
+    """``old`` as the audited book gives it. C and D are rebuilt from their own companies (their
+    peer-set draws shuffle when a company leaves a pool). Every other family (A, B, F, G) is left
+    alone unless it cites a fact under a refused or corrected value (``exposure.touches``): then the
+    same uid is looked up in the audited pool, and a uid that no longer exists means ``None``
+    (replace). A pick whose own inputs are untouched is returned as it is."""
+    if old.family in ("C", "D"):
+        return rebuild(old, ctx_a)
+    if not touches(set(old.fact_ids), stale):
+        return old
+    same = sorted(
+        (c for c in pool if c.uid == old.uid), key=lambda c: c.template_id != old.template_id
+    )
+    return same[0] if same else None
+
+
 def _apply_audit(
     picked: dict[str, list[Picked]],
-    fresh: dict[str, dict[str, list[Cand]]],
+    pools_a: dict[str, list[Cand]],
     sel: Selector,
     ctx: Ctx,
     ctx_a: Ctx,
+    stale: dict[int, tuple[str, str, frozenset[int]]],
 ) -> dict[str, dict[str, str]]:
-    """For every C and D pick: rebuild it from the audited book (same companies, same year). Equal:
-    keep it. Different: correct it in place, same id. Not buildable (an input is gone, peers no
-    longer separated): replace it from the audited pools, same split side and stratum first.
-    Returns old uid -> what happened, for the picks that changed."""
+    """For every generator-drawn pick of the audited families, in ``AUDIT_ORDER``: the item as the
+    audited book gives it (same companies, same year). Equal: keep it. Different: correct it in
+    place, same id. Not buildable (an input is gone, peers no longer separated): replace it from the
+    audited pool, same split side and stratum first. Family E is not audited (text rows).
+    ``pools_a``: subtype -> every candidate of the audited book. Returns old uid -> what happened,
+    for the picks that changed."""
     out: dict[str, dict[str, str]] = {}
-    for fam in (family_c, family_d):
-        pools = fresh[fam.__name__]
-        for subtype in sorted({s for _, s, _ in fam.PLAN}):
-            pool = [c for k, s, _ in fam.PLAN if s == subtype for c in pools[k]]
-            kept: list[Picked] = []
-            for pk in picked[subtype]:
-                new = rebuild(pk.cand, ctx_a)
-                if new is not None and _same_content(new, pk.cand):
-                    kept.append(pk)
-                    continue
-                side = ctx.side(pk.cand.company_key)
-                got = sel.replace(
-                    pk,
-                    pool,
-                    first=new,
-                    same_side=lambda c, side=side: ctx.side(c.company_key) == side,
-                    reason="total_rule",
-                )
-                if got is None:
-                    out[pk.cand.uid] = {"action": "dropped"}
-                    continue
-                kept.append(got)
-                out[pk.cand.uid] = {
-                    "action": ("corrected_in_place" if got.cand.uid == pk.cand.uid else "replaced"),
-                    "new_uid": got.cand.uid,
-                    "same_side": str(ctx.side(got.cand.company_key) == side),
-                }
-            picked[subtype] = kept
+    for subtype in AUDIT_ORDER:
+        pool = pools_a[subtype]
+        kept: list[Picked] = []
+        for pk in picked[subtype]:
+            if pk.cand.author != "generator":
+                kept.append(pk)
+                continue
+            new = _fresh_version(pk.cand, pool, ctx_a, stale)
+            if new is not None and _same_content(new, pk.cand):
+                kept.append(pk)
+                continue
+            side = ctx.side(pk.cand.company_key)
+            got = sel.replace(
+                pk,
+                pool,
+                first=new,
+                same_side=lambda c, side=side: ctx.side(c.company_key) == side,
+                reason="total_rule",
+            )
+            if got is None:
+                out[pk.cand.uid] = {"action": "dropped"}
+                continue
+            kept.append(got)
+            out[pk.cand.uid] = {
+                "action": "corrected_in_place" if got.cand.uid == pk.cand.uid else "replaced",
+                "new_uid": got.cand.uid,
+                "same_side": str(ctx.side(got.cand.company_key) == side),
+            }
+        picked[subtype] = kept
     return out
 
 

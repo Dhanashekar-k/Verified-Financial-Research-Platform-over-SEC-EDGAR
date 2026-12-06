@@ -1,0 +1,377 @@
+{
+  "source": "Step Functions execution history of edgarqa-ingest-daily manual-diagnosis-20261206 and the probe Lambda's CloudWatch log, read 2026-12-06",
+  "execution": {
+    "name": "manual-diagnosis-20261206",
+    "status": "SUCCEEDED",
+    "input": {
+      "scheduled_time": "2026-12-05T06:00:00Z"
+    },
+    "started": "2026-12-06T02:41:52.967000-05:00",
+    "stopped": "2026-12-06T02:47:10.564000-05:00"
+  },
+  "discover_days": [
+    {
+      "day": "2026-12-01",
+      "n_filings": 3,
+      "n_skipped": 0,
+      "index": "ok",
+      "done": false
+    },
+    {
+      "day": "2026-12-02",
+      "n_filings": 3,
+      "n_skipped": 0,
+      "index": "ok",
+      "done": false
+    },
+    {
+      "day": "2026-12-03",
+      "n_filings": 5,
+      "n_skipped": 0,
+      "index": "ok",
+      "done": false
+    },
+    {
+      "day": "2026-12-04",
+      "n_filings": 2,
+      "n_skipped": 0,
+      "index": "ok",
+      "done": false
+    }
+  ],
+  "totals": {
+    "filings_expected": 13,
+    "filings_staged": 13,
+    "filings_failed": 0,
+    "filings_merged": 13,
+    "chunks": 2332,
+    "embeddings": 704,
+    "facts_upserted": 5168,
+    "facts_deleted": 4658
+  },
+  "steps": [
+    {
+      "event_id": 5,
+      "step": "discover",
+      "days": [
+        {
+          "day": "2026-12-01",
+          "n_filings": 3,
+          "n_skipped": 0,
+          "index": "ok",
+          "done": false
+        },
+        {
+          "day": "2026-12-02",
+          "n_filings": 3,
+          "n_skipped": 0,
+          "index": "ok",
+          "done": false
+        },
+        {
+          "day": "2026-12-03",
+          "n_filings": 5,
+          "n_skipped": 0,
+          "index": "ok",
+          "done": false
+        },
+        {
+          "day": "2026-12-04",
+          "n_filings": 2,
+          "n_skipped": 0,
+          "index": "ok",
+          "done": false
+        }
+      ]
+    },
+    {
+      "event_id": 15,
+      "step": "drain",
+      "day": "2026-12-01",
+      "drained": false,
+      "queue_empty": false,
+      "expected": 3,
+      "staged": 0,
+      "failed": 0
+    },
+    {
+      "event_id": 24,
+      "step": "drain",
+      "day": "2026-12-01",
+      "drained": false,
+      "queue_empty": false,
+      "expected": 3,
+      "staged": 3,
+      "failed": 0
+    },
+    {
+      "event_id": 33,
+      "step": "drain",
+      "day": "2026-12-01",
+      "drained": false,
+      "queue_empty": true,
+      "expected": 3,
+      "staged": 3,
+      "failed": 0
+    },
+    {
+      "event_id": 42,
+      "step": "drain",
+      "day": "2026-12-01",
+      "drained": true,
+      "queue_empty": true,
+      "expected": 3,
+      "staged": 3,
+      "failed": 0
+    },
+    {
+      "event_id": 49,
+      "step": "merge",
+      "day": "2026-12-01",
+      "merged": 3,
+      "filings_replaced": 0,
+      "chunks": 491,
+      "embeddings": 0,
+      "delta_messages": 0
+    },
+    {
+      "event_id": 54,
+      "step": "companyfacts",
+      "day": "2026-12-01",
+      "ciks": 3,
+      "facts_upserted": 1041,
+      "facts_deleted": 910,
+      "facts_missing": []
+    },
+    {
+      "event_id": 61,
+      "step": "drain",
+      "day": "2026-12-02",
+      "drained": true,
+      "queue_empty": true,
+      "expected": 3,
+      "staged": 3,
+      "failed": 0
+    },
+    {
+      "event_id": 68,
+      "step": "merge",
+      "day": "2026-12-02",
+      "merged": 3,
+      "filings_replaced": 0,
+      "chunks": 405,
+      "embeddings": 0,
+      "delta_messages": 0
+    },
+    {
+      "event_id": 73,
+      "step": "companyfacts",
+      "day": "2026-12-02",
+      "ciks": 3,
+      "facts_upserted": 1050,
+      "facts_deleted": 895,
+      "facts_missing": []
+    },
+    {
+      "event_id": 80,
+      "step": "drain",
+      "day": "2026-12-03",
+      "drained": true,
+      "queue_empty": true,
+      "expected": 5,
+      "staged": 5,
+      "failed": 0
+    },
+    {
+      "event_id": 87,
+      "step": "merge",
+      "day": "2026-12-03",
+      "merged": 5,
+      "filings_replaced": 0,
+      "chunks": 896,
+      "embeddings": 343,
+      "delta_messages": 1
+    },
+    {
+      "event_id": 92,
+      "step": "companyfacts",
+      "day": "2026-12-03",
+      "ciks": 5,
+      "facts_upserted": 2018,
+      "facts_deleted": 1833,
+      "facts_missing": []
+    },
+    {
+      "event_id": 99,
+      "step": "drain",
+      "day": "2026-12-04",
+      "drained": true,
+      "queue_empty": true,
+      "expected": 2,
+      "staged": 2,
+      "failed": 0
+    },
+    {
+      "event_id": 106,
+      "step": "merge",
+      "day": "2026-12-04",
+      "merged": 2,
+      "filings_replaced": 0,
+      "chunks": 540,
+      "embeddings": 361,
+      "delta_messages": 1
+    },
+    {
+      "event_id": 111,
+      "step": "companyfacts",
+      "day": "2026-12-04",
+      "ciks": 2,
+      "facts_upserted": 1059,
+      "facts_deleted": 1020,
+      "facts_missing": []
+    }
+  ],
+  "probe_lambda_requests_logged": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796532081263
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796532083374
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796535672466
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796535674996
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796539272722
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796539274861
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796542872288
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796542874650
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796546470191
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796546472381
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796550070109
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796550072378
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796553670991
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796553673218
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796557270078
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796557272283
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796560870929
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796560872612
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796564470440
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796564472367
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261206.idx",
+      "status": 403,
+      "logged_at_ms": 1796568071027
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261205.idx",
+      "status": 403,
+      "logged_at_ms": 1796568073430
+    }
+  ],
+  "box_fetch_2026-12-06": {
+    "egress_ip_is_the_boxs_elastic_ip": true,
+    "master.20261204.idx": {
+      "status": 200,
+      "bytes": 66679
+    },
+    "master.20261205.idx": {
+      "status": 403,
+      "bytes": 263,
+      "body_head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>..."
+    }
+  },
+  "other_measurements": {
+    "tracked_ciks_csv_uploaded": {
+      "s3_key": "reference/tracked_ciks.csv",
+      "bytes": 15774,
+      "read_by": "aws s3 ls after the upload, 2026-12-06"
+    },
+    "sqs_approximate_messages_after_the_execution": {
+      "edgarqa-ingest-filings": 0,
+      "edgarqa-ingest-filings-dlq": 0,
+      "edgarqa-ingest-serving-loads": 15,
+      "edgarqa-ingest-serving-loads-dlq": 0,
+      "read_by": "aws sqs get-queue-attributes, shortly after the execution stopped"
+    },
+    "audit_cboe_cost_of_revenue_cik_1374310": {
+      "2021": "removed:second_cost_line_on_face",
+      "2022": "kept",
+      "2023": "kept"
+    }
+  }
+}
