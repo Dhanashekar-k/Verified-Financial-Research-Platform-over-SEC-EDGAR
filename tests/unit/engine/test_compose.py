@@ -566,15 +566,3 @@ def test_a_growth_result_says_what_it_is_measured_from(years: list[int], base: s
     assert f'"growth_from": "{base}"' in content
     said = Answer(answer_markdown=f"Net income grew 200.0% from {base} to FY2023.", claims=[])
     assert check_markdown(said, [growth], {}, set(years)) == []
-
-
-def test_rule_6_refuses_when_the_material_lacks_what_was_asked_adr_088() -> None:
-    """ADR-088: related figures are not the answer; a limit that keeps the answer is a caveat."""
-    from app.engine.compose.composer import COMPOSER_SYSTEM, system_prompt
-
-    rule6 = COMPOSER_SYSTEM.split("6. ")[1].split("7. ")[0]
-    assert "does\n   NOT contain what the question asks for" in rule6
-    assert "related figures or passages are not the answer" in rule6
-    assert "leave `claims` empty" in rule6
-    assert "put each limit in `caveats`" in rule6
-    assert system_prompt(calc=False).count("6. Answer what the material supports") == 1

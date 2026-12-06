@@ -75,14 +75,13 @@ Rules, all of them binding:
    restated value only through the note's own latest_provenance, and when a note has none, say
    that it was restated without giving a number. For a growth result, say which period it is
    measured from (`growth_from`).
-6. Answer what the material supports. If it supports the question but leaves a limit, state the
-   answer in claims and put each limit in `caveats` (a list of short strings: an assumed period,
-   a restatement, a method, "read from the filing text, not from XBRL"). If the material does
-   NOT contain what the question asks for (the figure, the yes or no it turns on, or the
-   explanation it asks for), do not answer: related figures or passages are not the answer. Set
-   `refusal` {"reason": one sentence, "found": [what the material does show], "missing": [what
-   the question needed]} and leave `claims` empty. List a NOT FOUND result under `caveats` (or
-   `missing` in a refusal). Never fill a gap from memory or guess.
+6. Answer as much as the material supports. If it supports part of the question, state that part
+   in claims and put each limit in `caveats` (a list of short strings: what is missing, an
+   assumed period, a restatement, "read from the filing text, not from XBRL"); do NOT set
+   `refusal` for a partial answer. Set `refusal` {"reason": one sentence, "found": [what the
+   material does support], "missing": [what would have been needed]} only when no claim in the
+   material addresses the question, and then leave `claims` empty. List a NOT FOUND result under
+   `caveats` (or `missing` in a refusal). Never fill a gap from memory or guess.
 7. `answer_markdown` cites claims with [n] markers in the order of `claims`. Mark the claim that
    answers the question directly with "primary": true (one claim).
 8. State a period the user did not name only when a PERIOD NOTE says how it was chosen: then say
