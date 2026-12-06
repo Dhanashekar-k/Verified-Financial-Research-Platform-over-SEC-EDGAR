@@ -21,6 +21,7 @@ from decimal import Decimal
 
 from app.engine.answer import Answer, CalcProvenance, ChunkProvenance, ExprProvenance
 from app.engine.compose.format import format_result, format_value
+from app.engine.plan.fiscal_labels import own_label
 from app.engine.plan.schema import NumericResult
 
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -47,10 +48,13 @@ def allowed_numbers(r: NumericResult) -> set[str]:
     """Numbers a claim about ``r`` may say: its value, its display, its fiscal year and quarter."""
     out = numbers_in(format_result(r)) | numbers_in(str(r.value))
     out.add(str(r.fiscal_year))
+    out.add(str(own_label(r.cik, r.fiscal_year)))  # the company's own label (ADR-087)
     if r.operation == "growth":
         out.add(str(r.fiscal_year - 1))  # year over year; a named base year arrives via `years`
+        out.add(str(own_label(r.cik, r.fiscal_year - 1)))
     for period in r.periods:  # average, cagr, change: every year it spans
         out.add(str(period.fiscal_year))
+        out.add(str(own_label(r.cik, period.fiscal_year)))
     if r.operation == "cagr":
         out.add(str(len(r.periods) and r.periods[-1].fiscal_year - r.periods[0].fiscal_year))
     if r.fiscal_period != "FY":

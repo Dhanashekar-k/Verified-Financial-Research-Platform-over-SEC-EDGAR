@@ -16,6 +16,7 @@ import re
 from collections.abc import Callable
 from decimal import Decimal
 
+from app.engine.plan.fiscal_labels import own_label
 from eval.gen.analyst.book import MAX_FY, MIN_FY
 from eval.gen.analyst.core import Cand, choose, fmt_money, normalize_question, stable_int
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts
@@ -208,7 +209,7 @@ def _f1(ctx: Ctx, present: set[tuple[int, str]]) -> list[Cand]:
         out.append(
             Cand(
                 "F", "F1", f"F1|{metric}|{cik}", tid,
-                tpl.format(co=ctx.name(cik), label=lower_label(m.label), fy=fy),
+                tpl.format(co=ctx.name(cik), label=lower_label(m.label), fy=own_label(cik, fy)),
                 (cik,), div, fy, (fy,), "FY", (metric,),
                 MissingGold(
                     reason="not_reported",
@@ -226,6 +227,7 @@ def _f1(ctx: Ctx, present: set[tuple[int, str]]) -> list[Cand]:
                 ),
                 (), None, (m.words,),
                 extra={"probe_tags": list(tags), "accessions": accs, "label_terms": list(terms)},
+                label_years=(own_label(cik, fy),),
             )
         )  # fmt: skip
     return out
@@ -271,7 +273,7 @@ def _f3(ctx: Ctx) -> list[Cand]:
                 filed[c] = max(filed.get(c, ""), f.fact.filed.isoformat())
     for cik in sorted(latest):
         asked = choose(FUTURE_YEARS, "F3", cik, ctx.seed)
-        if latest[cik] >= asked:
+        if own_label(cik, latest[cik]) >= asked:  # a label against a label (ADR-087)
             continue
         for metric in ("revenue", "net_income", "total_assets"):
             tid, tpl = choose(F3_TEMPLATES, "F3", metric, cik, ctx.seed)
@@ -287,7 +289,8 @@ def _f3(ctx: Ctx) -> list[Cand]:
                         subject=ctx.name(cik),
                         detail=(
                             f"Fiscal year {asked} is after the company's latest fiscal year in "
-                            f"the corpus ({latest[cik]}); its latest filing is dated {filed[cik]}"
+                            f"the corpus ({own_label(cik, latest[cik])}); its latest filing is "
+                            f"dated {filed[cik]}"
                         ),
                     ),
                     (), None, (m.words,), extra={"asked_year": asked},
@@ -322,12 +325,13 @@ def _f4(ctx: Ctx) -> list[Cand]:
         correction = (
             f"{co}'s {m.label} did not {'fall' if prem == 'fell' else 'rise'}; it "
             f"{true_dir} {abs(change) * 100:.1f}% from {fmt_money(v0.value)} in fiscal year "
-            f"{fy - 1} to {fmt_money(v1.value)} in fiscal year {fy}."
+            f"{own_label(cik, fy - 1)} to {fmt_money(v1.value)} in fiscal year "
+            f"{own_label(cik, fy)}."
         )
         out.append(
             Cand(
                 "F", "F4", f"F4|{metric}|{cik}|{fy}", tid,
-                tpl.format(co=co, label=lower_label(m.label), fy=fy),
+                tpl.format(co=co, label=lower_label(m.label), fy=own_label(cik, fy)),
                 (cik,), ctx.division(cik), fy, (fy,), "FY", (metric,),
                 PremiseGold(
                     metric=metric,
@@ -337,6 +341,7 @@ def _f4(ctx: Ctx) -> list[Cand]:
                     correction=correction,
                 ),
                 value_facts(v1, v0), v1.period_end, (m.words, F4_WORDS[prem]),
+                label_years=(own_label(cik, fy),),
             )
         )  # fmt: skip
     return out
@@ -362,7 +367,7 @@ def _f5(ctx: Ctx) -> list[Cand]:
                 NumbersGold(
                     values=[ctx.number("value", v.value, v.unit)],
                     assumption=f"no period named: the most recent fiscal year in the corpus "
-                    f"for this company (fiscal year {fy})",
+                    f"for this company (fiscal year {own_label(cik, fy)})",
                 ),
                 value_facts(v), v.period_end, (m.words,), extra={"no_year": True},
             )
@@ -376,12 +381,13 @@ def _f5(ctx: Ctx) -> list[Cand]:
             out.append(
                 Cand(
                     "F", "F5", f"F5t|{metric}|{cik}|{fy}", tid,
-                    tpl.format(co=ctx.name(cik), word=word, fy=fy),
+                    tpl.format(co=ctx.name(cik), word=word, fy=own_label(cik, fy)),
                     (cik,), ctx.division(cik), fy, (fy,), "FY", (metric,),
                     NumbersGold(
                         values=[ctx.number("value", v.value, v.unit)], assumption=why
                     ),
                     value_facts(v), v.period_end, ((word.lower(), *m.words),),
+                    label_years=(own_label(cik, fy),),
                 )
             )  # fmt: skip
     return out

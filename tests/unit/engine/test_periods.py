@@ -693,3 +693,34 @@ def test_property_never_raises_on_period_like_noise(text: str) -> None:
 def test_property_resolution_is_a_pure_function(text: str | None) -> None:
     """Calling twice yields equal results for arbitrary input (no hidden state or cache bleed)."""
     assert resolve_period(text, LATEST_FY) == resolve_period(text, LATEST_FY)
+
+
+# --- a year label is the company's own, not the project's key (ADR-087) ---------------------------
+
+
+def filed_with_shift(year: int, shift: int) -> LatestFiled:
+    return LatestFiled(fiscal_year=year, latest=fy(year), label_shift=shift)
+
+
+def test_an_end_year_namer_label_is_one_more_than_the_project_key() -> None:
+    # Salesforce: the year ended 2022-01-31 is its fiscal 2022, stored as fiscal_year 2021
+    latest = filed_with_shift(2024, 1)
+    for text in ("FY2022", "fiscal year 2022", "in fiscal 2022", "2022"):
+        assert_resolved(resolve_period(text, latest), [fy(2021)])
+    assert_resolved(resolve_period("Q3 2022", latest), [q(2021, 3)])
+
+
+def test_a_start_year_namer_or_december_company_is_unshifted() -> None:
+    assert_resolved(resolve_period("fiscal 2021", filed_with_shift(2024, 0)), [fy(2021)])
+
+
+def test_relative_wording_is_in_keys_whatever_the_shift() -> None:
+    latest = filed_with_shift(2024, 1)  # "last year" is the latest filed key, not a label
+    assert_resolved(resolve_period("last year", latest), [fy(2024)])
+    assert_resolved(resolve_period(None, latest), [fy(2024)], assumed=True)
+
+
+def test_the_filed_range_check_is_done_on_the_key() -> None:
+    latest = filed_with_shift(2024, 1)  # FY2025 is filed as key 2024: label 2025 is in range
+    assert_resolved(resolve_period("FY2025", latest), [fy(2024)])
+    assert resolve_period("FY2026", latest).clarification is not None

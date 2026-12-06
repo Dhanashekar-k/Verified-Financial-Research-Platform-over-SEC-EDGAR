@@ -661,9 +661,22 @@ def test_january_fiscal_year_end_accepts_its_date_and_fiscal_year(text: str) -> 
         "In fiscal 2024, ended January 31, 2024, Walmart's revenue was $648.1 billion.",
     ],
 )
-def test_a_fiscal_year_must_equal_the_facts_fiscal_year(text: str) -> None:
-    """Decision C: "fiscal YYYY" / "FYYYYY" equals fact.fiscal_year exactly. The period_end of
-    this fiscal 2023 is 2024-01-31, which no longer licenses "fiscal 2024"."""
+def test_a_fiscal_year_may_be_the_companys_own_label(text: str) -> None:
+    """ADR-087 (supersedes Decision C for end-year namers): Walmart calls the year that ended
+    2024-01-31 "fiscal 2024" (the project's key is 2023), so both the key and the company's own
+    label are accepted for a "fiscal YYYY"."""
+    assert_passes(run(vc.january_fye_case(text)))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Walmart's fiscal 2025 revenue was $648.1 billion.",
+        "Walmart's FY2022 revenue was $648.1 billion.",
+        "In fiscal 2025, ended January 31, 2024, Walmart's revenue was $648.1 billion.",
+    ],
+)
+def test_a_fiscal_year_that_is_neither_key_nor_label_still_fails(text: str) -> None:
     outcome = run(vc.january_fye_case(text))
     assert_fails(outcome, "metadata_match", others_pass=("provenance_exec", "number_in_text"))
 

@@ -84,6 +84,7 @@ from app.engine.compose.calc import CalcError, evaluate_calc, input_value
 from app.engine.compose.composer import growth_base
 from app.engine.entities.resolve_company import name_variants, normalize_name, normalize_ticker
 from app.engine.plan.catalog import dependencies
+from app.engine.plan.fiscal_labels import label_years, own_label
 from app.engine.plan.schema import Note, NumericResult
 from app.engine.verify import numbers
 from app.engine.verify.models import (
@@ -342,10 +343,12 @@ _QUARTER_WORDS = re.compile(
 def _year_problems(
     text: str, match: _Match, facts: Sequence[FactRow], ctx: VerifyContext
 ) -> list[str]:
-    fiscal = {f.fiscal_year for f in facts}
+    # "fiscal YYYY" is a cited fact's key or the company's own label for it (ADR-087)
+    fiscal = {f.fiscal_year for f in facts} | {own_label(f.cik, f.fiscal_year) for f in facts}
     other = fiscal | {match.result.fiscal_year} | {f.period_end.year for f in facts}
     if match.result.operation == "growth":
-        other.add(_base_period(match.result, ctx)[0])
+        base_year = _base_period(match.result, ctx)[0]
+        other |= {base_year, own_label(match.result.cik, base_year)}
     problems = []
     for n in parse_numbers(text):
         if n.kind != "year":
@@ -720,11 +723,14 @@ def _calc_years(
 ) -> set[int]:
     """Years a calc's text may name: its fact inputs' fiscal years and period ends, the years of the
     passages it quotes and of the question's periods (and the year before each)."""
-    years: set[int] = {p.fiscal_year for p in ctx.plan.periods}
+    years: set[int] = label_years(
+        [c.cik for c in ctx.plan.companies if c.cik is not None],
+        {p.fiscal_year for p in ctx.plan.periods},
+    )
     for item in provenance.inputs:
         if item.fact_id is not None and item.fact_id in evidence.facts:
             fact = evidence.facts[item.fact_id]
-            years |= {fact.fiscal_year, fact.period_end.year}
+            years |= {fact.fiscal_year, own_label(fact.cik, fact.fiscal_year), fact.period_end.year}
         elif item.chunk_id in evidence.chunks:
             chunk = evidence.chunks[item.chunk_id]
             if chunk.fiscal_year is not None:

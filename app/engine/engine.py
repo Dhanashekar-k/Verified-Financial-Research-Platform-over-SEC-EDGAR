@@ -46,6 +46,7 @@ from app.engine.compose.grounding import (
 from app.engine.entities.resolve_company import CompanyIndex, load_aliases
 from app.engine.plan.catalog import load_catalog
 from app.engine.plan.compiler import compile_plan
+from app.engine.plan.fiscal_labels import label_shift, label_years, own_label
 from app.engine.plan.periods import ASK_NO_QUARTER, LatestFiled, resolve_period
 from app.engine.plan.planner import attach_ciks, build_system_prompt, plan_question
 from app.engine.plan.schema import (
@@ -177,10 +178,12 @@ def refusal_answer(reason: str, found: Sequence[str] = (), missing: Sequence[str
     )
 
 
-def period_label(period: PeriodRef) -> str:
+def period_label(period: PeriodRef, shift: int = 0) -> str:
+    """``shift`` is the company's own label minus the key (ADR-087): the label it would write."""
+    year = period.fiscal_year + shift
     if period.fiscal_period == "FY":
-        return f"FY{period.fiscal_year}"
-    return f"{period.fiscal_period} FY{period.fiscal_year}"
+        return f"FY{year}"
+    return f"{period.fiscal_period} FY{year}"
 
 
 @dataclass(frozen=True)
@@ -193,6 +196,22 @@ class PeriodDecision:
     caveat: str | None = None  # the period note as a plain sentence for the answer's caveats
 
 
+def _label_years(plan: QueryPlan) -> set[int]:
+    """The plan's years as the question may write them: keys and the companies' own labels."""
+    return label_years(
+        [c.cik for c in plan.companies if c.cik is not None], {p.fiscal_year for p in plan.periods}
+    )
+
+
+MIXED_NAMING_ASK = (
+    "These companies name their fiscal years differently (Walmart, Salesforce, Nvidia and Best "
+    "Buy by the calendar year the year ends in; Home Depot, Lowe's and Target by the year it "
+    "starts in), so one year label would mean different periods. Which period do you mean for "
+    "each company, for example 'the year ended January 31, 2022'?"
+)
+_NAMES_A_YEAR = re.compile(r"\b(?:19|20)[0-9]{2}\b")
+
+
 def years_named(text: str) -> set[int]:
     """The calendar-style years written in ``text``; two digits read as the planner reads them."""
     full = {int(y) for y in _FULL_YEAR.findall(text)}
@@ -202,7 +221,8 @@ def years_named(text: str) -> set[int]:
 
 def uncovered_years(question: str, plan: QueryPlan) -> list[int]:
     """Years the question names that nothing in the plan accounts for: its periods, the implied
-    base of a one-period growth rate, or a year inside ``period_text``."""
+    base of a one-period growth rate, or a year inside ``period_text``. The planner's periods are
+    the question's own year labels at this point (they become keys afterwards, ADR-087)."""
     covered = {p.fiscal_year for p in plan.periods}
     if plan.operation == "growth" and len(covered) == 1:
         covered |= {y - 1 for y in covered}
@@ -214,11 +234,8 @@ def describe_missing(not_found: Sequence[NotFound], names: Mapping[int, str]) ->
     out = []
     for n in not_found:
         who = names.get(n.cik, f"CIK {n.cik}")
-        when = (
-            f"FY{n.fiscal_year}"
-            if n.fiscal_period == "FY"
-            else f"{n.fiscal_period} FY{n.fiscal_year}"
-        )
+        year = own_label(n.cik, n.fiscal_year)
+        when = f"FY{year}" if n.fiscal_period == "FY" else f"{n.fiscal_period} FY{year}"
         out.append(f"{n.metric} for {who}, {when} ({n.reason})")
     return out
 
@@ -451,7 +468,8 @@ class EngineSystem:
             return refusal_answer(decision.clarification, missing=["a fiscal period to answer for"])
         plan, diag.assumed_period = decision.plan, decision.note
         diag.plan = plan
-        said = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
+        label_ys = _label_years(plan)
+        said = {str(y) for y in years_named(question)} | {str(y) for y in label_ys}
         said |= numbers_in(question)
         diag.caveats = [
             *screen_caveats(plan.assumptions, said),
@@ -555,14 +573,12 @@ class EngineSystem:
         # compiler's own result is never put into the text (the claim is removed instead)
         unsafe = {
             v.claim_id
-            for v in check_grounding(
-                answer, diag.results, by_id, {p.fiscal_year for p in plan.periods}
-            )
+            for v in check_grounding(answer, diag.results, by_id, label_ys)
             if v.rule in ("value_changed", "display_changed", "not_a_provided_result")
         }
         answer, diag.fill_problems = fill_placeholders(answer, unsafe)
-        shown = {str(y) for y in years_named(question)} | {str(p.fiscal_year) for p in plan.periods}
-        shown |= {str(p.fiscal_year - 1) for p in plan.periods}  # "the year before"
+        shown = {str(y) for y in years_named(question)} | {str(y) for y in label_ys}
+        shown |= {str(y - 1) for y in label_ys}  # "the year before"
         for r in diag.results:
             shown |= allowed_numbers(r)
             for n in r.notes:  # the compiler's own wording of a restatement or a derived Q4
@@ -576,7 +592,7 @@ class EngineSystem:
         if asks_numbers and not diag.results and chunks:
             diag.caveats.append(TEXT_FALLBACK_CAVEAT)
         answer = add_caveats(answer, diag.caveats)
-        years = {p.fiscal_year for p in plan.periods}
+        years = label_ys
         diag.violations = check_grounding(answer, diag.results, by_id, years) + check_markdown(
             answer, diag.results, by_id, years
         )
@@ -635,6 +651,12 @@ class EngineSystem:
         """05 4.1 / ADR-048. Named periods stand. Relative wording is resolved by ``periods.py``
         against what each company has filed; numbers are never computed for a guessed period."""
         wording = (plan.period_text or "").strip()
+        # A year in the question is the company's own label (ADR-087); the plan is localized to
+        # the project's keys below, so a label is only turned into a key per company.
+        shifts = {label_shift(c.cik) for c in plan.companies if c.cik is not None}
+        if len(shifts) > 1 and (plan.periods or _NAMES_A_YEAR.search(wording)) and want_numbers:
+            return PeriodDecision(plan, clarification=MIXED_NAMING_ASK)
+        shift = next(iter(shifts)) if len(shifts) == 1 else 0
         if want_numbers:  # whatever the plan did, never answer for fewer or other years
             dropped = uncovered_years(question, plan)
             if dropped:
@@ -647,6 +669,15 @@ class EngineSystem:
                         "periods to compute. Which fiscal periods do you mean?"
                     ),
                 )
+        if shift and plan.periods:  # the named labels, as the project's keys
+            plan = plan.model_copy(
+                update={
+                    "periods": [
+                        p.model_copy(update={"fiscal_year": p.fiscal_year - shift})
+                        for p in plan.periods
+                    ]
+                }
+            )
         if not wording and (plan.periods or not want_numbers):
             return PeriodDecision(plan)  # named periods, or a text search over all years
         anchors = self._anchors(plan, dsn)
@@ -679,19 +710,19 @@ class EngineSystem:
         span = min(spans, key=lambda ps: (ps[-1].fiscal_year, _PERIOD_ORDER[ps[-1].fiscal_period]))
         chosen = span[-1]
         found = [ps[-1] for ps in spans]
-        shown = ", ".join(period_label(p) for p in span)
+        shown = ", ".join(period_label(p, shift) for p in span)
         if plan.periods:
             # Beside named periods, wording is accepted only when it restates one of them
             # ("fiscal 2023"). "FY2023 and the year before" must not collapse into one year.
-            restates = chosen in plan.periods and str(chosen.fiscal_year) in wording
+            restates = chosen in plan.periods and str(chosen.fiscal_year + shift) in wording
             if restates or not want_numbers:
                 return PeriodDecision(plan)
-            named = ", ".join(period_label(p) for p in plan.periods)
+            named = ", ".join(period_label(p, shift) for p in plan.periods)
             return PeriodDecision(
                 plan,
                 clarification=(
-                    f"I read '{wording}' as {period_label(chosen)}, but the question also names "
-                    f"{named}. Which periods do you mean?"
+                    f"I read '{wording}' as {period_label(chosen, shift)}, but the question also "
+                    f"names {named}. Which periods do you mean?"
                 ),
             )
         differ = (
@@ -709,7 +740,7 @@ class EngineSystem:
         elif any(c.cik is not None for c in plan.companies):
             caveat = (
                 "No period was named; the latest fiscal year filed by every company asked about "
-                f"({period_label(chosen)}) was used."
+                f"({period_label(chosen, shift)}) was used."
             )
             note = (
                 "The question named no period; the latest fiscal year filed by every company "
@@ -718,11 +749,11 @@ class EngineSystem:
         else:
             caveat = (
                 "No period was named; the latest fiscal year most companies have filed "
-                f"({period_label(chosen)}) was used."
+                f"({period_label(chosen, shift)}) was used."
             )
             note = (
                 "The question named no period; the latest fiscal year most companies have filed "
-                f"({period_label(chosen)}) is used. Say so in the answer."
+                f"({period_label(chosen, shift)}) is used. Say so in the answer."
             )
         return PeriodDecision(plan.model_copy(update={"periods": list(span)}), note, caveat=caveat)
 
@@ -753,6 +784,7 @@ class EngineSystem:
                 LatestFiled(
                     fiscal_year=int(annual[0]),
                     latest=PeriodRef(fiscal_year=int(newest[0]), fiscal_period=newest[1]),
+                    label_shift=label_shift(cik),
                 )
             )
         return anchors

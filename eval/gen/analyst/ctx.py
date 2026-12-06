@@ -96,14 +96,14 @@ def value_facts(*values: Value) -> tuple:
     return tuple(dict.fromkeys(facts))
 
 
-def when(metric: str, fy: int, fp: str = "FY") -> str:
+def when(metric: str, fy: int, fp: str = "FY", cik: int | None = None) -> str:
     """ "in fiscal year 2023" for a flow, "at the end of fiscal year 2023" for a balance."""
     from eval.gen.analyst.core import per
     from eval.gen.analyst.metrics import METRICS
 
     if METRICS[metric].period_type == "instant":
-        return f"at {per(fy, fp, instant=True)}"
-    return f"in {per(fy, fp)}"
+        return f"at {per(fy, fp, instant=True, cik=cik)}"
+    return f"in {per(fy, fp, cik=cik)}"
 
 
 def lower_label(label: str) -> str:

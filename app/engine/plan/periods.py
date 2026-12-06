@@ -9,7 +9,9 @@ forms ask for clarification.
 
 The rule is a closed grammar: a phrase is either matched in full by one form below or it asks for
 clarification. Nothing is guessed from a partial match, and nothing is inferred from a calendar
-date, because the fiscal year of a date depends on the company's own year end.
+date, because the fiscal year of a date depends on the company's own year end. A year the user
+writes is the company's own label; ``LatestFiled.label_shift`` turns it into the project's key
+(ADR-087, ``fiscal_labels.py``).
 """
 
 from __future__ import annotations
@@ -30,6 +32,9 @@ class LatestFiled(BaseModel):
 
     fiscal_year: int  # latest fiscal year with an annual (FY) filing
     latest: PeriodRef  # the most recent filed period of any kind (FY, or Q1 to Q3)
+    # own label - project key for this company (ADR-087): a year written in the question is the
+    # company's own label, the filed periods above are project keys.
+    label_shift: int = 0
 
     @property
     def latest_quarter(self) -> PeriodRef | None:
@@ -181,14 +186,15 @@ def resolve_period(text: str | None, latest: LatestFiled) -> PeriodResolution:
             return _ask(ASK_NO_QUARTER)
         return _checked(quarter.fiscal_year, quarter.fiscal_period, upper)
 
+    shift = latest.label_shift
     if match := _FISCAL_YEAR.fullmatch(phrase):
-        return _checked(int(match["year"]), "FY", upper)
+        return _checked(int(match["year"]) - shift, "FY", upper)
     for pattern in _QUARTERS:
         if match := pattern.fullmatch(phrase):
             groups = match.groupdict()
             n = int(groups["n"]) if groups.get("n") else _ORDINALS[groups["ord"]]
             names: tuple[FiscalPeriodName, ...] = ("Q1", "Q2", "Q3", "Q4")
-            return _checked(int(groups["year"]), names[n - 1], upper)
+            return _checked(int(groups["year"]) - shift, names[n - 1], upper)
     return _ask(ASK_PERIOD)
 
 

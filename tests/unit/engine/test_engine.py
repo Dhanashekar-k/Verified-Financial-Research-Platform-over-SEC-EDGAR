@@ -8,6 +8,7 @@ the retrieval call and the database connection (never touched by the doubles).
 from __future__ import annotations
 
 import asyncio
+import json
 import threading
 from datetime import date
 from decimal import Decimal
@@ -1079,3 +1080,80 @@ def test_a_caveat_in_the_compilers_own_words_survives_the_screen() -> None:
     )
     assert any("FY2023" in c for c in ans.caveats)
     assert not any("9.9" in c for c in ans.caveats)
+
+
+# --- fiscal-year labels are the company's own (ADR-087) ------------------------------------------
+
+SALESFORCE, BEST_BUY, HOME_DEPOT, WALMART = 1108524, 764478, 354950, 104169
+
+
+@pytest.fixture
+def own_labels(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.engine.plan import fiscal_labels
+
+    table = tmp_path / "shift.json"
+    table.write_text(json.dumps({"shifts": {str(c): 1 for c in (SALESFORCE, BEST_BUY, WALMART)}}))
+    monkeypatch.setattr(fiscal_labels, "SHIFT_FILE", table)
+
+
+def _named_year(mention: str, year: int, question: str) -> tuple[Spy, Answer]:
+    plan = numeric_plan(
+        companies=[CompanyRef(mention=mention)], periods=[PeriodRef(fiscal_year=year)]
+    )
+    spy = Spy(CompileOutcome(results=[result()]))
+    ans = engine_with(spy, Conn).answer(question, cfg(ScriptedLLM(plan, numeric_answer())))
+    return spy, ans
+
+
+def test_salesforce_fiscal_2022_is_the_year_ended_2022_01_31_not_2021(own_labels: None) -> None:
+    """Salesforce calls the year that ended 2022-01-31 fiscal 2022; the project keys it 2021."""
+    spy, _ = _named_year("Salesforce", 2022, "What was Salesforce's revenue in fiscal 2022?")
+    assert compiled_periods(spy) == [(2021, "FY")]
+
+
+def test_best_buy_fy2019_is_the_project_key_2018_fb_04417(own_labels: None) -> None:
+    spy, _ = _named_year("Best Buy", 2019, "What was Best Buy's FY2019 cash from operations?")
+    assert compiled_periods(spy) == [(2018, "FY")]
+
+
+def test_home_depot_names_the_year_by_its_start_so_its_label_is_the_key(own_labels: None) -> None:
+    spy, _ = _named_year("Home Depot", 2021, "What was Home Depot's revenue in fiscal 2021?")
+    assert compiled_periods(spy) == [(2021, "FY")]
+
+
+def test_a_december_year_end_company_is_unchanged(own_labels: None) -> None:
+    spy, _ = _named_year("Apple", 2023, "What was Apple's revenue in FY2023?")
+    assert compiled_periods(spy) == [(2023, "FY")]
+
+
+def test_period_text_with_a_year_is_read_as_the_companys_label(own_labels: None) -> None:
+    plan = numeric_plan(
+        companies=[CompanyRef(mention="Salesforce")], period_text="fiscal year 2022"
+    )
+    spy = Spy(CompileOutcome(results=[result()]))
+    engine_with(spy, Conn).answer("q", cfg(ScriptedLLM(plan, numeric_answer())))
+    assert compiled_periods(spy) == [(2021, "FY")]
+
+
+def test_two_naming_conventions_in_one_question_ask_instead_of_guessing(own_labels: None) -> None:
+    plan = numeric_plan(
+        companies=[CompanyRef(mention="Walmart"), CompanyRef(mention="Home Depot")],
+        operation="compare",
+        periods=[PeriodRef(fiscal_year=2021)],
+    )
+    spy = Spy(CompileOutcome(results=[result()]))
+    ans = engine_with(spy, Conn).answer(
+        "Compare Walmart and Home Depot revenue in fiscal 2021.",
+        cfg(ScriptedLLM(plan, numeric_answer())),
+    )
+    assert ans.refusal is not None and "name" in ans.refusal.reason.lower()
+    assert not spy.compile_calls
+
+
+def test_the_composer_sees_the_companys_own_year_label(own_labels: None) -> None:
+    from app.engine.compose.composer import result_view
+
+    r = result().model_copy(update={"cik": SALESFORCE, "fiscal_year": 2021})
+    assert result_view(r, {SALESFORCE: "Salesforce"}, "r1")["period"] == "FY2022"
+    apple = result()
+    assert result_view(apple, {APPLE: "Apple"}, "r1")["period"] == "FY2024"

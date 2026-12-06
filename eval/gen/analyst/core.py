@@ -22,6 +22,7 @@ from typing import Any
 
 import yaml
 
+from app.engine.plan.fiscal_labels import own_label
 from eval.gen.make_numeric_set import CompanyFacts, period_phrase, second_source, stratified_pick
 from eval.gen.numeric_policy import Fact
 
@@ -55,9 +56,11 @@ def choose(options: Sequence[Any], *parts: object) -> Any:
     return options[stable_int(*parts) % len(options)]
 
 
-def per(fy: int, fp: str = "FY", instant: bool = False) -> str:
-    """ "fiscal year 2023" / "the end of fiscal year 2023" / "Q2 of fiscal year 2023"."""
-    p = period_phrase(fy, fp)
+def per(fy: int, fp: str = "FY", instant: bool = False, cik: int | None = None) -> str:
+    """ "fiscal year 2023" / "the end of fiscal year 2023" / "Q2 of fiscal year 2023".
+
+    ``fy`` is the project's key; the text carries the company's own label (ADR-087)."""
+    p = period_phrase(own_label(cik, fy), fp)
     return f"the end of {p}" if instant else p
 
 
@@ -96,6 +99,8 @@ class Cand:
     must_keep: tuple[tuple[str, ...], ...] = ()
     author: str = "generator"
     extra: dict[str, Any] = field(default_factory=dict)
+    # the years the question text writes (the companies' own labels); empty: same as fiscal_years
+    label_years: tuple[int, ...] = ()
 
     # --- the attributes stratified_pick reads
     @property

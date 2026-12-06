@@ -6,6 +6,7 @@ import random
 from collections import defaultdict
 from decimal import Decimal
 
+from app.engine.plan.fiscal_labels import label_shift, own_label
 from eval.gen.analyst.book import MAX_FY, MIN_FY
 from eval.gen.analyst.core import Cand, choose, stable_int
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts, when
@@ -84,7 +85,7 @@ def pair_cand(ctx: Ctx, a: Value, b: Value) -> Cand | None:
         a=ctx.name(first.cik),
         b=ctx.name(second.cik),
         label=lower_label(m.label),
-        when=when(a.metric, a.fiscal_year),
+        when=when(a.metric, a.fiscal_year, cik=a.cik),
     )
     return Cand(
         "D",
@@ -111,6 +112,7 @@ def pair_cand(ctx: Ctx, a: Value, b: Value) -> Cand | None:
         value_facts(hi, lo),
         a.period_end,
         (m.words, ("higher", "larger", "more", "greater", "bigger")),
+        label_years=(own_label(a.cik, a.fiscal_year),),
     )
 
 
@@ -125,7 +127,7 @@ def rank_cand(ctx: Ctx, values: list[Value], order: str, salt: object = "D2") ->
     q = tpl.format(
         names=names_phrase([ctx.name(v.cik) for v in shown]),
         label=lower_label(m.label),
-        when=when(v0.metric, v0.fiscal_year),
+        when=when(v0.metric, v0.fiscal_year, cik=v0.cik),
         dir_text=DIR_TEXT[order],
     )
     return Cand(
@@ -150,6 +152,7 @@ def rank_cand(ctx: Ctx, values: list[Value], order: str, salt: object = "D2") ->
         value_facts(*values),
         v0.period_end,
         (m.words,),
+        label_years=(own_label(v0.cik, v0.fiscal_year),),
     )
 
 
@@ -176,8 +179,8 @@ def choice_cand(ctx: Ctx, values: list[Value], answer: Value, extreme: str) -> C
         ext=extreme,
         label1=lower_label(m1.label),
         label2=lower_label(m2.label),
-        when1=when(v0.metric, v0.fiscal_year),
-        when2=when(answer.metric, v0.fiscal_year),
+        when1=when(v0.metric, v0.fiscal_year, cik=v0.cik),
+        when2=when(answer.metric, v0.fiscal_year, cik=v0.cik),
     )
     return Cand(
         "D",
@@ -204,16 +207,19 @@ def choice_cand(ctx: Ctx, values: list[Value], answer: Value, extreme: str) -> C
         value_facts(*values, answer),
         v0.period_end,
         (m1.words, m2.words, ("highest", "lowest", "largest", "smallest", "most", "least")),
+        label_years=(own_label(v0.cik, v0.fiscal_year),),
     )
 
 
-def groups(ctx: Ctx) -> dict[tuple[str, int, str, str], list[Value]]:
+def groups(ctx: Ctx) -> dict[tuple[str, int, str, str, int], list[Value]]:
     """FY base-USD values by (metric, fiscal year, SIC division, split side): the peer pools.
-    A peer set is drawn inside one pool, so every company of an item is on the same side."""
-    out: dict[tuple[str, int, str, str], list[Value]] = defaultdict(list)
+    A peer set is drawn inside one pool, so every company of an item is on the same side. The last
+    key element is the fiscal-year naming shift (ADR-087): one year label in a question must mean
+    the same period for every company it names, so peers never mix naming conventions."""
+    out: dict[tuple[str, int, str, str, int], list[Value]] = defaultdict(list)
     for (m, c, y, p), v in ctx.book.values.items():
         if p == "FY" and v.unit == "USD" and MIN_FY <= y <= MAX_FY:
-            out[(m, y, ctx.division(c), ctx.side(c))].append(v)
+            out[(m, y, ctx.division(c), ctx.side(c), label_shift(c))].append(v)
     return out
 
 
@@ -239,7 +245,7 @@ def peer_sets(
 
 def build(ctx: Ctx) -> dict[str, list[Cand]]:
     pools: dict[str, list[Cand]] = {"D1": [], "D2": [], "D3": []}
-    for (metric, fy, div, _side), pool in sorted(groups(ctx).items()):
+    for (metric, fy, div, _side, _shift), pool in sorted(groups(ctx).items()):
         if len(pool) < 2 or div == "unknown":
             continue
         for chunk in peer_sets(ctx, pool, (2,), "D1"):

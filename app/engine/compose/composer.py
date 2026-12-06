@@ -14,6 +14,7 @@ from typing import Any
 
 from app.engine.answer import Answer
 from app.engine.compose.format import format_result
+from app.engine.plan.fiscal_labels import own_label
 from app.engine.plan.planner import LLM
 from app.engine.plan.schema import NotFound, NumericResult, QueryPlan
 from app.engine.retrieval.query import RankedChunk
@@ -134,8 +135,10 @@ def citable_fact_ids(results: Sequence[NumericResult]) -> set[int]:
     return ids
 
 
-def _label(fiscal_year: int, fiscal_period: str) -> str:
-    return f"FY{fiscal_year}" if fiscal_period == "FY" else f"{fiscal_period} FY{fiscal_year}"
+def _label(fiscal_year: int, fiscal_period: str, cik: int | None = None) -> str:
+    """The period as the company names it (ADR-087): ``fiscal_year`` is the project's key."""
+    year = own_label(cik, fiscal_year)
+    return f"FY{year}" if fiscal_period == "FY" else f"{fiscal_period} FY{year}"
 
 
 def growth_base(r: NumericResult, plan: QueryPlan) -> str:
@@ -143,7 +146,7 @@ def growth_base(r: NumericResult, plan: QueryPlan) -> str:
     of two named periods, else the same period a year before."""
     years = sorted({p.fiscal_year for p in plan.periods})
     year = years[0] if len(years) == 2 else r.fiscal_year - 1
-    return _label(year, r.fiscal_period)
+    return _label(year, r.fiscal_period, r.cik)
 
 
 def result_view(
@@ -154,7 +157,7 @@ def result_view(
         "id": rid,
         "metric": r.metric,
         "company": names.get(r.cik, f"CIK {r.cik}"),
-        "period": _label(r.fiscal_year, r.fiscal_period),
+        "period": _label(r.fiscal_year, r.fiscal_period, r.cik),
         "operation": r.operation,
         "value": str(r.value),
         "unit": r.unit,
@@ -169,7 +172,7 @@ def result_view(
     if r.metric_b is not None:
         view["divided_by"] = r.metric_b
     if r.periods:
-        view["periods"] = [_label(p.fiscal_year, p.fiscal_period) for p in r.periods]
+        view["periods"] = [_label(p.fiscal_year, p.fiscal_period, r.cik) for p in r.periods]
     if r.rank is not None:
         view["rank"] = r.rank
     if r.notes:
@@ -231,9 +234,7 @@ def build_messages(
             {
                 "metric": n.metric,
                 "company": names.get(n.cik, f"CIK {n.cik}"),
-                "period": f"FY{n.fiscal_year}"
-                if n.fiscal_period == "FY"
-                else f"{n.fiscal_period} FY{n.fiscal_year}",
+                "period": _label(n.fiscal_year, n.fiscal_period, n.cik),
                 "reason": n.reason,
                 "detail": n.detail,
             }

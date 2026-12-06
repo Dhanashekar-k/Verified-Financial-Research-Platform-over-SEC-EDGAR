@@ -42,7 +42,7 @@ def drift_check_for(c: Cand, names: dict[int, str], tickers: dict[int, str | Non
             if YEAR_RE.search(text):
                 return "year_invented"
         else:
-            years = set(c.fiscal_years)
+            years = set(c.label_years or c.fiscal_years)
             if "asked_year" in c.extra:
                 years.add(c.extra["asked_year"])
             for y in sorted(years):

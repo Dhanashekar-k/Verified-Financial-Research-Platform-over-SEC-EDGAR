@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from app.engine.plan.fiscal_labels import own_label
 from eval.gen.analyst.book import MAX_FY, MIN_FY, ValueBook, restated_pair
 from eval.gen.analyst.core import Cand, choose, month_year
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts, when
@@ -73,8 +74,8 @@ def _cand(
     q = text.format(
         co=ctx.name(v.cik),
         label=lower_label(m.label),
-        when=when(v.metric, v.fiscal_year, v.fiscal_period),
-        fy=v.fiscal_year,
+        when=when(v.metric, v.fiscal_year, v.fiscal_period, v.cik),
+        fy=own_label(v.cik, v.fiscal_year),
         end=month_year(v.period_end),
     )
     nums = [ctx.number(lab, val, v.unit) for lab, val in values]  # type: ignore[arg-type]
@@ -94,6 +95,7 @@ def _cand(
         facts=value_facts(v),
         period_end=v.period_end,
         must_keep=(METRICS[v.metric].words,),
+        label_years=(own_label(v.cik, v.fiscal_year),),
     )
 
 
