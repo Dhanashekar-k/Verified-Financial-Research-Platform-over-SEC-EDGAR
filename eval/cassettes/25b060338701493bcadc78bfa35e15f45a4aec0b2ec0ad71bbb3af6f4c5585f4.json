@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Johnson & Johnson sold its inventory about {c1} times in FY2022 [1]. Turnover is meaningful for this company because it reports cost of products sold as its own line in the statement of earnings [2]. Both the cost of revenue and inventory figures were later restated; the figures used here are as originally filed, and the restated values are not given.",
+    "caveats": [
+      "Average inventory is the mean of the FY2021 and FY2022 year-end inventory balances.",
+      "Cost of revenue and inventory, net for FY2022 were later restated; the figures used are as originally filed and the restated values are not stated."
+    ],
+    "claims": [
+      {
+        "display": "2.72x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2508612241442366295 / ((f:4791400795546771 + f:-5439882817998097024) / 2)",
+          "fact_ids": [
+            2508612241442366295,
+            4791400795546771,
+            -5439882817998097024
+          ],
+          "type": "expr"
+        },
+        "text": "Johnson & Johnson's FY2022 inventory turnover was {c1}.",
+        "unit": "ratio",
+        "value": "2.718758198513336248360297333"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#8#0005",
+          "quote": "Cost of products sold",
+          "type": "chunk"
+        },
+        "text": "The company reports a Cost of products sold line in its Consolidated Statements of Earnings.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "25b060338701493bcadc78bfa35e15f45a4aec0b2ec0ad71bbb3af6f4c5585f4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002151770",
+    "input_tokens": 30511,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2417
+  }
+}

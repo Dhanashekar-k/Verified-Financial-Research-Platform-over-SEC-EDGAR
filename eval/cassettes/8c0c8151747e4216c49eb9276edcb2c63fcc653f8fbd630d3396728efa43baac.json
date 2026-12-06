@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Comfort Systems USA's selling, general and administrative expense grew by {c1} from fiscal 2020 to fiscal 2021 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "5.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3367517090591630896 - f:2211940363904622677) / f:2211940363904622677",
+          "fact_ids": [
+            3367517090591630896,
+            2211940363904622677
+          ],
+          "type": "expr"
+        },
+        "text": "Comfort Systems USA's SG&A expense grew by {c1} from FY2020 to FY2021.",
+        "unit": "ratio",
+        "value": "0.05179762813148972684102108297"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8c0c8151747e4216c49eb9276edcb2c63fcc653f8fbd630d3396728efa43baac",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000208070",
+    "input_tokens": 312,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 682
+  }
+}

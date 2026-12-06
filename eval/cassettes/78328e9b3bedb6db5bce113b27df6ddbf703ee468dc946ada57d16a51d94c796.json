@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TE Connectivity plc's FY2020 capital expenditures were {c1} [1], compared with {c2} [2] for W.W. Grainger, so TE's were {c3} higher [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$560.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7691147774743466733",
+          "fact_ids": [
+            7691147774743466733
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity plc capital expenditures, FY2020: {c1}",
+        "unit": "USD",
+        "value": "560000000.0000"
+      },
+      {
+        "display": "$197.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5336649706821863269",
+          "fact_ids": [
+            5336649706821863269
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. Grainger, Inc. capital expenditures, FY2020: {c2}",
+        "unit": "USD",
+        "value": "197000000.0000"
+      },
+      {
+        "display": "$363.0 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7691147774743466733 - f:5336649706821863269",
+          "fact_ids": [
+            7691147774743466733,
+            5336649706821863269
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity plc's FY2020 capital expenditures exceeded W.W. Grainger's by {c3}",
+        "unit": "USD",
+        "value": "363000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "78328e9b3bedb6db5bce113b27df6ddbf703ee468dc946ada57d16a51d94c796",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000383370",
+    "input_tokens": 638,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1318
+  }
+}

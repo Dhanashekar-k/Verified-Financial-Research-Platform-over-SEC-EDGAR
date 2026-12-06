@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Las Vegas Strip Resorts had the highest FY2022 Adjusted Property EBITDAR among MGM's reportable segments, at {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figure is Adjusted Property EBITDAR by reportable segment, the closest measure to EBITDAR contribution in the material; Las Vegas Strip Resorts is a segment, not a geographic region"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#8#0165",
+          "quote": "Las Vegas Strip Resorts | $3,142,308 | $1,738,211 | $232,188",
+          "type": "chunk"
+        },
+        "text": "Las Vegas Strip Resorts had the highest 2022 Adjusted Property EBITDAR of the reportable segments, at $3,142,308 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6441fde77632ded627caa1c312103c83f6690c6647bfac5696844f9e696f2416",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002021020",
+    "input_tokens": 31041,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1788
+  }
+}

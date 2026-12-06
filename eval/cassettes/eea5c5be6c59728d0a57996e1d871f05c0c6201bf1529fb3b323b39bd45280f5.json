@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 Consolidated Statements of Operations contain no restructuring costs line, so restructuring costs are not explicitly outlined for FY2022. Per your instruction, the answer is zero.",
+    "caveats": [
+      "Per the question's instruction, restructuring costs for FY2022 are treated as zero because they are not explicitly outlined in the income statement."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 Consolidated Statements of Operations list revenue, cost of sales, G&A, interest, impairments, goodwill impairment and other non-operating expense, but no restructuring costs line.",
+        "The only 'Restructuring costs' line in the passages is in the FY2025 Reconciliation of Adjusted PTC, which is not FY2022."
+      ],
+      "missing": [
+        "An explicit restructuring costs amount in the FY2022 income statement"
+      ],
+      "reason": "The FY2022 income statement has no restructuring costs line, so the explicit figure you asked for is not in the material; the only restructuring line found belongs to a different fiscal year."
+    }
+  },
+  "request_key": "eea5c5be6c59728d0a57996e1d871f05c0c6201bf1529fb3b323b39bd45280f5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002514220",
+    "input_tokens": 43280,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1313
+  }
+}

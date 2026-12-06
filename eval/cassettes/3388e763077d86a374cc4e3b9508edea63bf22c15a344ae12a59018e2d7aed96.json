@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2025, D.R. Horton's total liabilities were {c1} [1], compared with {c2} for PulteGroup [2]. Horton's liabilities were larger by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$10.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3218532896988046432",
+          "fact_ids": [
+            3218532896988046432
+          ],
+          "type": "expr"
+        },
+        "text": "D.R. Horton total liabilities at FY2025 end: {c1}.",
+        "unit": "USD",
+        "value": "10729000000.0000"
+      },
+      {
+        "display": "$5.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5171570860338939095",
+          "fact_ids": [
+            5171570860338939095
+          ],
+          "type": "expr"
+        },
+        "text": "PulteGroup total liabilities at FY2025 end: {c2}.",
+        "unit": "USD",
+        "value": "5062981000.0000"
+      },
+      {
+        "display": "$5.7 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3218532896988046432 - f:5171570860338939095",
+          "fact_ids": [
+            3218532896988046432,
+            5171570860338939095
+          ],
+          "type": "expr"
+        },
+        "text": "Difference in total liabilities, D.R. Horton minus PulteGroup, FY2025: {c3}.",
+        "unit": "USD",
+        "value": "5666019000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3388e763077d86a374cc4e3b9508edea63bf22c15a344ae12a59018e2d7aed96",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000340770",
+    "input_tokens": 666,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1142
+  }
+}

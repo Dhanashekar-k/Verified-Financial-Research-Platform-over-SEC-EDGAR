@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Excluding the pass-through of raw material costs, currency impacts and disposed and ceased operations, Amcor's underlying net sales increased by {c1} million in fiscal 2023 versus fiscal 2022 [1]. The 10-K describes this remaining variation as 0%, reflecting price/mix benefits of 3% and unfavorable volumes of (3%).",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Consolidated net sales from the FY2023 Form 10-K MD&A; the exclusions are the company's own adjustments (pass-through of raw material costs, currency, and disposed and ceased operations treated as one-off items)",
+      "Calculated as reported change of $150 million less pass-through of $776 million, plus currency impact of $426 million and disposed/ceased operations impact of $207 million"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2 + x3 + x4",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p32#0000",
+              "fact_id": null,
+              "number": "150",
+              "quote": "Net sales increased by $150 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p32#0000",
+              "fact_id": null,
+              "number": "776",
+              "quote": "Excluding the pass-through of raw material costs of $776 million",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p32#0000",
+              "fact_id": null,
+              "number": "426",
+              "quote": "negative currency impacts of $426 million",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p32#0000",
+              "fact_id": null,
+              "number": "207",
+              "quote": "the negative impact of disposed and ceased operations of $207 million",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Underlying net sales change, FY2023 vs FY2022, excluding pass-through, FX and disposed/ceased operations (USD millions): {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a3ee6942a5e92254615654e10b38efe8aa29035a3bb39644c17e465819b869de",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003478870",
+    "input_tokens": 54953,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2837
+  }
+}

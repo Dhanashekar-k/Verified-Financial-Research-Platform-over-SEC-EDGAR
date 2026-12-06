@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "S&P Global's dividends paid rose {c1} from fiscal 2021 to fiscal 2022 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "37.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2064869277168824697 - f:3576841052931443275) / f:3576841052931443275",
+          "fact_ids": [
+            2064869277168824697,
+            3576841052931443275
+          ],
+          "type": "expr"
+        },
+        "text": "S&P Global's dividends paid grew {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.3781965006729475100942126514"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6092a5d14c7a6d4bd50c72bc0a881c38889dd60302fc9146356bb1480caaa1b1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000197470",
+    "input_tokens": 300,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 642
+  }
+}

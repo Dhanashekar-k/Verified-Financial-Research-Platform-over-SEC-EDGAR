@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Jacobs Solutions Inc.'s FY2023 operating income, as originally filed, was {c1} [1], and Comfort Systems USA Inc.'s was {c2} [2]. Jacobs' figure exceeded Comfort's by {c3} [3]. Jacobs' FY2023 operating income was later restated to {c4} [4], so the comparison above uses the originally filed figure.",
+    "caveats": [
+      "Operating income for FY2023 was later restated for Jacobs; the difference uses the figures as originally filed.",
+      "The difference is computed from the two originally filed operating income figures."
+    ],
+    "claims": [
+      {
+        "display": "$1.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8882288579690922654",
+          "fact_ids": [
+            -8882288579690922654
+          ],
+          "type": "expr"
+        },
+        "text": "Jacobs Solutions Inc. operating income for FY2023, as originally reported: {c1}",
+        "unit": "USD",
+        "value": "1075237000.0000"
+      },
+      {
+        "display": "$418.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3398690385481802862",
+          "fact_ids": [
+            -3398690385481802862
+          ],
+          "type": "expr"
+        },
+        "text": "Comfort Systems USA Inc. operating income for FY2023: {c2}",
+        "unit": "USD",
+        "value": "418388000.0000"
+      },
+      {
+        "display": "$656.8 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8882288579690922654 - f:-3398690385481802862",
+          "fact_ids": [
+            -8882288579690922654,
+            -3398690385481802862
+          ],
+          "type": "expr"
+        },
+        "text": "Jacobs Solutions Inc. operating income exceeded that of Comfort Systems USA Inc. for FY2023 by {c3}",
+        "unit": "USD",
+        "value": "656849000.0000"
+      },
+      {
+        "display": "$676.5 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6241909525706399394",
+          "fact_ids": [
+            6241909525706399394
+          ],
+          "type": "expr"
+        },
+        "text": "Jacobs Solutions Inc. operating income for FY2023, as later restated: {c4}",
+        "unit": "USD",
+        "value": "676484000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7664dc2e8bc4ed8ba1ad8f91217600a15306536b7a40a2bfb81cf46cbe42a025",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000473170",
+    "input_tokens": 1024,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1600
+  }
+}

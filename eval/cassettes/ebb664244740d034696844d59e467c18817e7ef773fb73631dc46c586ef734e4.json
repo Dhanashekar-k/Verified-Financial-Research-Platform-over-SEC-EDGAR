@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EchoStar's operating cash flow grew {c1} from Q1 FY2020 to Q1 FY2021 [1].",
+    "caveats": [
+      "Growth is measured from Q1 FY2020, the base period for the Q1 FY2021 result."
+    ],
+    "claims": [
+      {
+        "display": "63.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2522981443572401078 - f:-6981185608547439301) / f:-6981185608547439301",
+          "fact_ids": [
+            -2522981443572401078,
+            -6981185608547439301
+          ],
+          "type": "expr"
+        },
+        "text": "EchoStar's operating cash flow grew {c1} from Q1 FY2020 to Q1 FY2021.",
+        "unit": "ratio",
+        "value": "0.6394838347710218107861701382"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ebb664244740d034696844d59e467c18817e7ef773fb73631dc46c586ef734e4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000228370",
+    "input_tokens": 308,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 764
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "run_id": "2026-12-06T00-51-50Z_engine_nowide-0.7.0_haiku",
+  "git_sha": "74186ab",
+  "corpus_version": 1,
+  "config": {
+    "system": "engine_nowide",
+    "system_version": "0.7.0",
+    "composer": "claude-haiku-5-5",
+    "mode": "live",
+    "split": "dev",
+    "sets": [
+      "financebench"
+    ],
+    "embedder": "Qdrant/bge-small-en-v1.5-onnx-Q/model_optimized.onnx (quantized) + BGE query instruction",
+    "ef_search": 800,
+    "top_k": 24,
+    "judge": "claude-sonnet-5-5",
+    "judge_rubrics": {
+      "correctness": "correctness-v3",
+      "narrative": "narrative-v1",
+      "support": "support-v1"
+    },
+    "batches": [],
+    "failed_usage_usd": "0",
+    "latency_note": null,
+    "sample": 3,
+    "sample_seed": 13,
+    "request_timeout_s": null,
+    "verifier": "off",
+    "router": "planner",
+    "year_mode": "boost",
+    "analyst_set": null
+  },
+  "sets": {
+    "financebench": {
+      "n": 3,
+      "accuracy": 0.3333333333333333,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n_scored": 3,
+      "accuracy_legacy": 0.3333333333333333,
+      "accuracy_legacy_ci95": [
+        0.0,
+        1.0
+      ],
+      "judge_kappa": null,
+      "judge_kappa_source": null,
+      "refusal_rate": 0.6666666666666666,
+      "refusal_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "n_states": 3,
+      "correct_rate": 0.3333333333333333,
+      "correct_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "wrong_rate": 0.0,
+      "wrong_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "abstain_rate": 0.6666666666666666,
+      "abstain_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "recall_in_context": 0.6666666666666666,
+      "recall_in_context_ci95": [
+        0.0,
+        1.0
+      ],
+      "recall_in_context_n": 3,
+      "recall_at_5": 0.6666666666666666,
+      "recall_at_5_ci95": [
+        0.0,
+        1.0
+      ],
+      "recall_at_5_n": 3,
+      "recall_at_10": 0.6666666666666666,
+      "recall_at_10_ci95": [
+        0.0,
+        1.0
+      ],
+      "recall_at_10_n": 3,
+      "recall_at_20": 0.6666666666666666,
+      "recall_at_20_ci95": [
+        0.0,
+        1.0
+      ],
+      "recall_at_20_n": 3,
+      "not_applicable": 0,
+      "errors": 0,
+      "judge_errors": 0,
+      "scoring_errors": 0
+    },
+    "answerable_false_refusal": 0.6666666666666666,
+    "overall": {
+      "n": 3,
+      "n_states": 3,
+      "correct_rate": 0.3333333333333333,
+      "correct_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "wrong_rate": 0.0,
+      "wrong_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "abstain_rate": 0.6666666666666666,
+      "abstain_rate_ci95": [
+        0.0,
+        1.0
+      ]
+    },
+    "claims": {
+      "n": 1,
+      "unsupported_rate_pre": null,
+      "unsupported_rate_post": null
+    }
+  },
+  "latency_ms": {
+    "p50": 10479.0,
+    "p95": 11308.8
+  },
+  "cost": {
+    "total_usd": 0.00814569,
+    "per_question_usd": 0.00271523
+  },
+  "per_question": [
+    {
+      "id": "fb-00746",
+      "set": "financebench",
+      "correct": false,
+      "route": "narrative",
+      "cost_usd": 0.00207973,
+      "latency_ms": 8153,
+      "trace_id": null,
+      "split": "dev",
+      "question": "Which debt securities are registered to trade on a national securities exchange under Ulta Beauty's name as of FY2023?",
+      "system_cost_usd": "0.00207973",
+      "judge_cost_usd": "0",
+      "input_tokens": 15252,
+      "output_tokens": 900,
+      "retrieved_top20": [
+        "fb:ULTABEAUTY_2023_10K#p1#0000",
+        "0001558370-25-003810#15#0006",
+        "0001558370-20-003272#15#0096",
+        "0001558370-24-003941#15#0006",
+        "0001558370-22-004330#15#0104",
+        "0001558370-25-003810#15#0003",
+        "0001558370-21-003523#15#0109",
+        "0001558370-22-004330#15#0100",
+        "0001558370-23-004581#15#0103",
+        "fb:ULTABEAUTY_2023_10K#p80#0000",
+        "fb:ULTABEAUTY_2023_10K#p83#0000",
+        "0001104659-26-035243#15#0003",
+        "0001558370-24-003941#15#0003",
+        "fb:ULTABEAUTY_2023_10K#p102#0000",
+        "fb:ULTABEAUTY_2023_10K#p103#0000",
+        "fb:ULTABEAUTY_2023Q4_EARNINGS#p4#0000",
+        "fb:ULTABEAUTY_2023_10K#p104#0000",
+        "fb:ULTABEAUTY_2023_10K#p105#0000",
+        "fb:ULTABEAUTY_2023_10K#p32#0001",
+        "0001558370-22-004330#1#0030"
+      ],
+      "shown_chunk_ids": [
+        "fb:ULTABEAUTY_2023_10K#p1#0000",
+        "0001558370-25-003810#15#0006",
+        "0001558370-20-003272#15#0096",
+        "0001558370-24-003941#15#0006",
+        "0001558370-22-004330#15#0104",
+        "0001558370-25-003810#15#0003",
+        "0001558370-21-003523#15#0109",
+        "0001558370-22-004330#15#0100",
+        "0001558370-23-004581#15#0103",
+        "fb:ULTABEAUTY_2023_10K#p80#0000",
+        "fb:ULTABEAUTY_2023_10K#p83#0000",
+        "0001104659-26-035243#15#0003",
+        "0001558370-24-003941#15#0003",
+        "fb:ULTABEAUTY_2023_10K#p102#0000",
+        "fb:ULTABEAUTY_2023_10K#p103#0000",
+        "fb:ULTABEAUTY_2023Q4_EARNINGS#p4#0000",
+        "fb:ULTABEAUTY_2023_10K#p104#0000",
+        "fb:ULTABEAUTY_2023_10K#p105#0000",
+        "fb:ULTABEAUTY_2023_10K#p32#0001",
+        "0001558370-22-004330#1#0030",
+        "0001104659-26-035243#1#0000",
+        "fb:ULTABEAUTY_2023_10K#p10#0001",
+        "0001558370-22-004330#1#0015",
+        "0001558370-25-003810#1#0012"
+      ],
+      "error": null,
+      "refused": true,
+      "judge_label": "refused",
+      "judge_reason": "abstained: The FY2023 Form 10-K cover page lists only common stock under Section 12(b) and no securities under Section 12(g), so no debt securities are shown as registered.",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "recall_in_context": 1.0,
+      "state": "abstained",
+      "correct_legacy": false,
+      "gold_answer": "There are none",
+      "answer_markdown": "The filing material does not identify any debt securities registered under Ulta Beauty's name.",
+      "n_claims": 0,
+      "caveats": [],
+      "refusal": {
+        "reason": "The FY2023 Form 10-K cover page lists only common stock under Section 12(b) and no securities under Section 12(g), so no debt securities are shown as registered.",
+        "found": [
+          "Securities registered pursuant to Section 12(b) of the Act: Common stock, par value $0.01 per share, trading symbol ULTA, listed on The NASDAQ Global Select Market.",
+          "Securities registered pursuant to Section 12(g) of the Act: None."
+        ],
+        "missing": [
+          "Any debt security listed under Section 12(b) on a national securities exchange in Ulta Beauty's name as of FY2023."
+        ]
+      }
+    },
+    {
+      "id": "fb-01936",
+      "set": "financebench",
+      "correct": false,
+      "route": "narrative",
+      "cost_usd": 0.00236003,
+      "latency_ms": 10479,
+      "trace_id": null,
+      "split": "dev",
+      "question": "What is the nature & purpose of AMCOR's restructuring liability as oF Q2 of FY2023 close?",
+      "system_cost_usd": "0.00236003",
+      "judge_cost_usd": "0",
+      "input_tokens": 14120,
+      "output_tokens": 1687,
+      "retrieved_top20": [
+        "0001748790-23-000030#8#0049",
+        "fb:AMCOR_2020_10K#p67#0000",
+        "0001748790-23-000030#8#0053",
+        "0001748790-23-000030#7#0032",
+        "0001748790-23-000030#8#0136",
+        "fb:AMCOR_2020_10K#p102#0001",
+        "fb:AMCOR_2020_10K#p137#0000",
+        "fb:AMCOR_2020_10K#p137#0001",
+        "fb:AMCOR_2023_10K#p141#0000",
+        "0001748790-22-000024#7#0035",
+        "0001748790-23-000030#7#0031",
+        "0001748790-21-000031#7#0038",
+        "fb:AMCOR_2023_10K#p147#0000",
+        "fb:AMCOR_2020_10K#p103#0000",
+        "0001748790-24-000022#7#0033",
+        "0001748790-24-000022#15#0006",
+        "0001748790-24-000022#15#0013",
+        "0001748790-25-000023#15#0005",
+        "fb:AMCOR_2023_10K#p37#0000",
+        "0001748790-23-000030#15#0003"
+      ],
+      "shown_chunk_ids": [
+        "0001748790-23-000030#8#0049",
+        "fb:AMCOR_2020_10K#p67#0000",
+        "0001748790-23-000030#8#0053",
+        "0001748790-23-000030#7#0032",
+        "0001748790-23-000030#8#0136",
+        "fb:AMCOR_2020_10K#p102#0001",
+        "fb:AMCOR_2020_10K#p137#0000",
+        "fb:AMCOR_2020_10K#p137#0001",
+        "fb:AMCOR_2023_10K#p141#0000",
+        "0001748790-22-000024#7#0035",
+        "0001748790-23-000030#7#0031",
+        "0001748790-21-000031#7#0038",
+        "fb:AMCOR_2023_10K#p147#0000",
+        "fb:AMCOR_2020_10K#p103#0000",
+        "0001748790-24-000022#7#0033",
+        "0001748790-24-000022#15#0006",
+        "0001748790-24-000022#15#0013",
+        "0001748790-25-000023#15#0005",
+        "fb:AMCOR_2023_10K#p37#0000",
+        "0001748790-23-000030#15#0003",
+        "fb:AMCOR_2023_10K#p114#0000",
+        "fb:AMCOR_2023Q2_10Q#p44#0000",
+        "fb:AMCOR_2023_10K#p152#0000",
+        "0001748790-20-000025#7#0039"
+      ],
+      "error": null,
+      "refused": true,
+      "judge_label": "refused",
+      "judge_reason": "abstained: The passages give restructuring charges for fiscal years ended June 30, 2023, 2022 and 2021, but no restructuring liability balance for Q2 of FY2023 (December 31, 2022) and no liability roll-forward for FY2023.",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_20": 0.0,
+      "recall_in_context": 0.0,
+      "state": "abstained",
+      "correct_legacy": false,
+      "gold_answer": "87% of the total restructuring liability is related Employee liabilities.",
+      "answer_markdown": "The material does not contain Amcor's restructuring liability as of Q2 of FY2023, so I cannot describe its nature and purpose for that date.",
+      "n_claims": 0,
+      "caveats": [],
+      "refusal": {
+        "reason": "The passages give restructuring charges for fiscal years ended June 30, 2023, 2022 and 2021, but no restructuring liability balance for Q2 of FY2023 (December 31, 2022) and no liability roll-forward for FY2023.",
+        "found": [
+          "Other Restructuring Plans charges were $17 million in fiscal 2023, $59 million in fiscal 2022 and $6 million in fiscal 2021.",
+          "Fiscal 2023 Other Restructuring Plans charges of $17 million comprised $3 million employee related, $5 million fixed asset related, $5 million other restructuring and $4 million restructuring related expenses.",
+          "Fiscal 2022 Other Restructuring Plans charges of $57 million were triggered by the Russia-Ukraine conflict to help mitigate the impact of disposed earnings from the Russian sale.",
+          "The restructuring plan liability analysis is referenced but its FY2023 balances are not shown; the only liability table present is from the 2020 10-K and covers balances at June 30, 2017 onward."
+        ],
+        "missing": [
+          "The restructuring liability balance as of Q2 of FY2023 (December 31, 2022).",
+          "The FY2023 restructuring liability roll-forward (opening balance, charges, cash paid, non-cash items).",
+          "A passage explaining the nature and purpose of the restructuring liability as of Q2 FY2023."
+        ]
+      }
+    },
+    {
+      "id": "fb-07507",
+      "set": "financebench",
+      "correct": true,
+      "route": "numeric",
+      "cost_usd": 0.00370593,
+      "latency_ms": 11401,
+      "trace_id": null,
+      "split": "dev",
+      "question": "What is Adobe's year-over-year change in unadjusted operating income from FY2015 to FY2016 (in units of percents and round to one decimal place)? Give a solution to the question by using the income statement.",
+      "system_cost_usd": "0.00269753",
+      "judge_cost_usd": "0.0010084",
+      "input_tokens": 15770,
+      "output_tokens": 2032,
+      "retrieved_top20": [
+        "fb:ADOBE_2016_10K#p65#0000",
+        "fb:ADOBE_2017_10K#p83#0000",
+        "fb:ADOBE_2017_10K#p61#0000",
+        "fb:ADOBE_2017_10K#p58#0000",
+        "fb:ADOBE_2016_10K#p62#0000",
+        "fb:ADOBE_2017_10K#p94#0000",
+        "fb:ADOBE_2022_10K#p54#0000",
+        "0000796343-21-000004#8#0020",
+        "fb:ADOBE_2017_10K#p59#0000",
+        "fb:ADOBE_2016_10K#p63#0000",
+        "fb:ADOBE_2022_10K#p39#0000",
+        "0000796343-26-000003#8#0016",
+        "fb:ADOBE_2022_10K#p55#0000",
+        "fb:ADOBE_2016_10K#p101#0000",
+        "fb:ADOBE_2015_10K#p70#0000",
+        "fb:ADOBE_2017_10K#p62#0001",
+        "0000796343-24-000006#8#0017",
+        "fb:ADOBE_2017_10K#p37#0001",
+        "fb:ADOBE_2015_10K#p29#0001",
+        "fb:ADOBE_2016_10K#p97#0000"
+      ],
+      "shown_chunk_ids": [
+        "fb:ADOBE_2016_10K#p65#0000",
+        "fb:ADOBE_2017_10K#p83#0000",
+        "fb:ADOBE_2017_10K#p61#0000",
+        "fb:ADOBE_2017_10K#p58#0000",
+        "fb:ADOBE_2016_10K#p62#0000",
+        "fb:ADOBE_2017_10K#p94#0000",
+        "fb:ADOBE_2022_10K#p54#0000",
+        "0000796343-21-000004#8#0020",
+        "fb:ADOBE_2017_10K#p59#0000",
+        "fb:ADOBE_2016_10K#p63#0000",
+        "fb:ADOBE_2022_10K#p39#0000",
+        "0000796343-26-000003#8#0016",
+        "fb:ADOBE_2022_10K#p55#0000",
+        "fb:ADOBE_2016_10K#p101#0000",
+        "fb:ADOBE_2015_10K#p70#0000",
+        "fb:ADOBE_2017_10K#p62#0001",
+        "0000796343-24-000006#8#0017",
+        "fb:ADOBE_2017_10K#p37#0001",
+        "fb:ADOBE_2015_10K#p29#0001",
+        "fb:ADOBE_2016_10K#p97#0000",
+        "fb:ADOBE_2017_10K#p3#0002",
+        "fb:ADOBE_2016_10K#p40#0001",
+        "fb:ADOBE_2017_10K#p39#0001",
+        "0000796343-23-000007#1A#0026"
+      ],
+      "error": null,
+      "refused": false,
+      "judge_label": "correct",
+      "judge_reason": "The answer states a 65.4% year-over-year increase in operating income from FY2015 to FY2016, which matches the gold answer.",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "recall_in_context": 1.0,
+      "state": "correct",
+      "correct_legacy": true,
+      "gold_answer": "65.4%",
+      "answer_markdown": "Adobe's unadjusted operating income rose 65.4% year over year, from FY2015 to FY2016 [1], measured as the change from FY2015 operating income. This is read from the filing text, not from XBRL.",
+      "n_claims": 1,
+      "caveats": [
+        "Read from the filing text, not from XBRL: no operating income fact was available for FY2016.",
+        "Read 'unadjusted operating income' as reported (GAAP) operating income from the income statement.",
+        "Read from the filing text, not from XBRL financial data."
+      ],
+      "refusal": null
+    }
+  ]
+}

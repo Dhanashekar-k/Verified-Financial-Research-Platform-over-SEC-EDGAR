@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Global Payments' SG&A expense for Q1 FY2025, as originally filed, was {c1} [1]. This figure was later restated, so the originally reported value is the one given here.",
+    "caveats": [
+      "SG&A expense for Q1 FY2025 was later restated; the figure shown is as originally filed, and the restated value is not stated here."
+    ],
+    "claims": [
+      {
+        "display": "$1.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8975953057143209454",
+          "fact_ids": [
+            -8975953057143209454
+          ],
+          "type": "expr"
+        },
+        "text": "Global Payments' SG&A expense for Q1 FY2025, as originally reported, was {c1}.",
+        "unit": "USD",
+        "value": "1024011000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4e39260bd822ebf732c04939710d58e3a944ecd4a6efc5463f22be7501031dcd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000220370",
+    "input_tokens": 413,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 711
+  }
+}

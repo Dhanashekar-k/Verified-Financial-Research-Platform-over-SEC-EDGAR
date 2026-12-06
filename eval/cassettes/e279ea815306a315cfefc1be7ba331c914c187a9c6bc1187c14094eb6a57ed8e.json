@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's year-end FY2019 inventories were {c1} [1]. The figure is shown in billions because that is how the computed result is displayed; I did not convert it to millions.",
+    "caveats": [
+      "Stated in billions as displayed in the numeric result; no USD millions conversion was computed."
+    ],
+    "claims": [
+      {
+        "display": "$5.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4554300659091380051",
+          "fact_ids": [
+            -4554300659091380051
+          ],
+          "type": "expr"
+        },
+        "text": "Best Buy's year-end FY2019 inventory was {c1}.",
+        "unit": "USD",
+        "value": "5409000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e279ea815306a315cfefc1be7ba331c914c187a9c6bc1187c14094eb6a57ed8e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000222320",
+    "input_tokens": 257,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 750
+  }
+}

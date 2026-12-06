@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NextEra Energy had {c1} in total liabilities at the end of fiscal 2022 [1], against {c2} for Kinder Morgan [2], so NextEra had {c3} more [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$109.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6858922358882386646",
+          "fact_ids": [
+            -6858922358882386646
+          ],
+          "type": "expr"
+        },
+        "text": "NextEra Energy total liabilities, FY2022: {c1}",
+        "unit": "USD",
+        "value": "109499000000.0000"
+      },
+      {
+        "display": "$38.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8062226269064983841",
+          "fact_ids": [
+            -8062226269064983841
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan total liabilities, FY2022: {c2}",
+        "unit": "USD",
+        "value": "37964000000.0000"
+      },
+      {
+        "display": "$71.5 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6858922358882386646 - f:-8062226269064983841",
+          "fact_ids": [
+            -6858922358882386646,
+            -8062226269064983841
+          ],
+          "type": "expr"
+        },
+        "text": "NextEra Energy's total liabilities exceeded Kinder Morgan's by {c3} at FY2022",
+        "unit": "USD",
+        "value": "71535000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e83439f40dcedb4699ecb982413ea2e521ba68b69015da4ae35756adb1561d89",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000485270",
+    "input_tokens": 686,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1716
+  }
+}

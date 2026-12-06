@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain the number of JPMorgan Chase common shares outstanding, so a per-shareholder liquidation amount cannot be computed. The figures available are balance-sheet totals, not a liquidation value per share.",
+    "caveats": [
+      "The question describes a hypothetical bankruptcy and liquidation; no liquidation value was reported in the material.",
+      "The shares-outstanding input was not available from XBRL (no_fact)."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Q1 2021 10-Q selected balance sheet data (period-end, in millions): total assets $213,088 and equity 14,000 at March 31, 2021.",
+        "The 2021 Form 10-K states that JPMorgan Chase was authorized to issue 9.0 billion shares of common stock, which is an authorization, not the number outstanding."
+      ],
+      "missing": [
+        "Common shares outstanding for JPMorgan Chase at March 31, 2021 (or a count of common shares outstanding as of a date in Q1 2021).",
+        "A liquidation value per share, which would also require the liquidation proceeds net of liabilities and preferred stock."
+      ],
+      "reason": "The material does not give the shares outstanding needed to divide liquidation proceeds per shareholder."
+    }
+  },
+  "request_key": "60a274d9ba00e0a464fc4ce203a9ea391e81094b75e3cb58f4ddb96a2cbfdddb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000942870",
+    "input_tokens": 13083,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1067
+  }
+}

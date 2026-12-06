@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health Inc's interest expense grew by {c1} from Q2 FY2025 to Q2 FY2026 [1].",
+    "caveats": [
+      "Growth is measured from Q2 FY2025 (growth_from)."
+    ],
+    "claims": [
+      {
+        "display": "151.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6158467336546791699 - f:7899296165624194726) / f:7899296165624194726",
+          "fact_ids": [
+            -6158467336546791699,
+            7899296165624194726
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in interest expense from Q2 FY2025 to Q2 FY2026 was {c1}.",
+        "unit": "ratio",
+        "value": "1.514285714285714285714285714"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "29baba09b0df0c6731341383f892111a64308ede4794bc4876fd218a1651b14f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000245620",
+    "input_tokens": 323,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 830
+  }
+}

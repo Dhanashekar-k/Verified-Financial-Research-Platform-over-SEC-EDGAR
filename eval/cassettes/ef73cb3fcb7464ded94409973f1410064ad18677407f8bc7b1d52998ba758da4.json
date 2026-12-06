@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's FY2022 capex intensity was {c1} of revenue [1], so capital spending was a small share of sales. The material has no industry or peer benchmark, so it does not by itself establish whether that is capital-intensive relative to peers. The FY2022 revenue figure was later restated; this uses the figure as originally filed, and no restated number is given.",
+    "caveats": [
+      "Revenue for FY2022 was restated after filing; the figure used is as originally filed, and the restated value is not given.",
+      "No industry or peer benchmark is in the material, so capital intensity is not judged against competitors."
+    ],
+    "claims": [
+      {
+        "display": "5.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8299207333108705771 / f:-8041413208395727654",
+          "fact_ids": [
+            8299207333108705771,
+            -8041413208395727654
+          ],
+          "type": "expr"
+        },
+        "text": "3M's FY2022 capex intensity was {c1} of revenue.",
+        "unit": "ratio",
+        "value": "0.05109702299219959683309474422"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ef73cb3fcb7464ded94409973f1410064ad18677407f8bc7b1d52998ba758da4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000357020",
+    "input_tokens": 316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1277
+  }
+}

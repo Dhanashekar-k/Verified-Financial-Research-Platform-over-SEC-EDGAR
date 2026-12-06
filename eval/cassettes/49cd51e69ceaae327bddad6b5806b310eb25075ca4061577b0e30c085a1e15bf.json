@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein Inc's interest expense grew by {c1} from Q1 of fiscal 2024 (the base period) to Q1 of fiscal 2025 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "16.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7763498359224337433 - f:-6142255075203810657) / f:-6142255075203810657",
+          "fact_ids": [
+            7763498359224337433,
+            -6142255075203810657
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in Henry Schein Inc interest expense from Q1 FY2024 to Q1 FY2025 is {c1}.",
+        "unit": "ratio",
+        "value": "0.1666666666666666666666666667"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "49cd51e69ceaae327bddad6b5806b310eb25075ca4061577b0e30c085a1e15bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000246420",
+    "input_tokens": 324,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 833
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Sales of products were {c1} of Boeing's 2022 total revenues [1]. By segment, Commercial Airplanes was {c2} [2], Defense, Space & Security was {c3} [3], and Global Services was {c4} [4]. Sales of services, at {c5} [5], is below 20%.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no NUMERIC RESULTS were provided.",
+      "The material gives product/service totals and segment revenues, not product-line revenue, so segments are used as the categories.",
+      "Percentages are computed by code from figures in the 2022 Form 10-K tables, in millions of dollars."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "55,893",
+              "quote": "Sales of products | $55,893 | $51,386 | $47,142",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | 66,608 | 62,286 | 58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Sales of products were {c1} of Boeing's 2022 total revenues.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "25,867",
+              "quote": "Commercial Airplanes | $25,867 | $19,493 | $16,162",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286 | $58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Commercial Airplanes segment revenue was {c2} of Boeing's 2022 total revenues.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "23,162",
+              "quote": "Defense, Space & Security | 23,162 | 26,540 | 26,257",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286 | $58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Defense, Space & Security segment revenue was {c3} of Boeing's 2022 total revenues.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "17,611",
+              "quote": "Global Services | 17,611 | 16,328 | 15,543",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | $66,608 | $62,286 | $58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Global Services segment revenue was {c4} of Boeing's 2022 total revenues.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "10,715",
+              "quote": "Sales of services | 10,715 | 10,900 | 11,016",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BOEING_2022_10K#p55#0000",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | 66,608 | 62,286 | 58,158",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Sales of services were {c5} of Boeing's 2022 total revenues.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f8a9a04d291b981e54c161c66710ac8e18b5c80f8836847530761f062be1a6fc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002635420",
+    "input_tokens": 27239,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5006
+  }
+}

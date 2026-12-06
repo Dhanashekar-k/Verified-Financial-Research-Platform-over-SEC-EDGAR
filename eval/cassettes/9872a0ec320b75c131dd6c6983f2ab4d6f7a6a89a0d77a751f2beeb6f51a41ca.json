@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer expects to incur about {c1} of further costs to separate Upjohn. This is the remainder of its roughly $700 million total estimate after the share incurred through December 31, 2022 [1].",
+    "caveats": [
+      "Remaining amount is derived from the approximately $700 million total estimate less the 85% incurred through December 31, 2022; read from the filing text, not from XBRL.",
+      "The $700 million total is an approximate estimate, and the filing notes that its program costs may be rounded."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1*(1-x2)",
+          "inputs": [
+            {
+              "chunk_id": "0000078003-23-000024#7#0002",
+              "fact_id": null,
+              "number": "700",
+              "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000078003-23-000024#7#0002",
+              "fact_id": null,
+              "number": "85",
+              "quote": "of which approximately 85% has been incurred since inception and through December 31, 2022",
+              "ref": "x2",
+              "scale": "percent"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Pfizer expects about {c1} in remaining Upjohn separation costs, the balance of its total estimate not yet incurred at December 31, 2022.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9872a0ec320b75c131dd6c6983f2ab4d6f7a6a89a0d77a751f2beeb6f51a41ca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001462670",
+    "input_tokens": 15249,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2713
+  }
+}

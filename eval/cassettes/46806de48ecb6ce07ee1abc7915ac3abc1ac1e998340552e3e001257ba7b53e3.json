@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2022 dividend payout ratio, total cash dividends paid divided by net income attributable to shareowners, is {c1} [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no dividends-paid XBRL fact was available.",
+      "Dividends are the total cash dividends paid line in the FY2022 consolidated statement of cash flows; net income is net income attributable to shareowners of The Coca-Cola Company from the FY2022 income statement.",
+      "Figures are in millions as declared by the statements; the result is rounded to two decimal places as requested."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0000021344-23-000011#8#0010",
+              "fact_id": null,
+              "number": "7,616",
+              "quote": "Dividends | (7,616)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000021344-23-000011#8#0002",
+              "fact_id": null,
+              "number": "9,542",
+              "quote": "Net Income Attributable to Shareowners of The Coca-Cola Company | $9,542",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 dividend payout ratio: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "46806de48ecb6ce07ee1abc7915ac3abc1ac1e998340552e3e001257ba7b53e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002910420",
+    "input_tokens": 41104,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3333
+  }
+}

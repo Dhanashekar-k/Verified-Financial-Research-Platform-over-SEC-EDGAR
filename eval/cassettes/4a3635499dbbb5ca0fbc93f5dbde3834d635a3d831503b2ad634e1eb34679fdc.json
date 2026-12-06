@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health's dividends paid changed by {c1} from Q1 FY2024 to Q1 FY2025 [1].",
+    "caveats": [
+      "Growth is measured from Q1 FY2024 (the base period)."
+    ],
+    "claims": [
+      {
+        "display": "-2.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2319186411532654258 - f:-722089564523518023) / f:-722089564523518023",
+          "fact_ids": [
+            2319186411532654258,
+            -722089564523518023
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health's dividends paid changed by {c1} from Q1 FY2024 to Q1 FY2025.",
+        "unit": "ratio",
+        "value": "-0.02290076335877862595419847328"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4a3635499dbbb5ca0fbc93f5dbde3834d635a3d831503b2ad634e1eb34679fdc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4394,
+    "cost_usd": "0.000508325",
+    "input_tokens": 309,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 873
+  }
+}

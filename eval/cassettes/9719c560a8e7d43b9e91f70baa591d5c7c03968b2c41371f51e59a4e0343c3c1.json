@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2021 capital spending was ${c1} billion, taken from the Capital spending line of the Consolidated Statement of Cash Flows [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "gross capital spending as shown in the cash flow statement, before sales of property, plant and equipment",
+      "fiscal year 2021 ended December 25, 2021"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000000",
+          "inputs": [
+            {
+              "chunk_id": "0000077476-22-000010#7#0079",
+              "fact_id": null,
+              "number": "4,625",
+              "quote": "Capital spending | (4,625) | (4,240) | (4,232)",
+              "ref": "x1",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "PepsiCo FY2021 capital spending in USD billions: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9719c560a8e7d43b9e91f70baa591d5c7c03968b2c41371f51e59a4e0343c3c1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001973670",
+    "input_tokens": 29414,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1924
+  }
+}

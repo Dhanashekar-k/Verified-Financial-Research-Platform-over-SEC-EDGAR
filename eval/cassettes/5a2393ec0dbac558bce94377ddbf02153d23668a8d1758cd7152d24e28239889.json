@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Huntington Ingalls Industries' interest expense grew by {c1} from FY2024 to FY2025 [1]. The growth is measured from FY2024.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "10.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-9037888847959760420 - f:4101016886636153379) / f:4101016886636153379",
+          "fact_ids": [
+            -9037888847959760420,
+            4101016886636153379
+          ],
+          "type": "expr"
+        },
+        "text": "Huntington Ingalls Industries' interest expense grew by {c1} from FY2024 to FY2025.",
+        "unit": "ratio",
+        "value": "0.1052631578947368421052631579"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5a2393ec0dbac558bce94377ddbf02153d23668a8d1758cd7152d24e28239889",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000219370",
+    "input_tokens": 323,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 725
+  }
+}

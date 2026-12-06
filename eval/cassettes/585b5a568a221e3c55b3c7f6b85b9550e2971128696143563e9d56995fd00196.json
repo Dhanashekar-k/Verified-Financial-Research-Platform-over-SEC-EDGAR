@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ADM's FY2025 interest expense was {c1} [1], compared with {c2} for Viatris [2]. ADM's was higher by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$612.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8779927225621875897",
+          "fact_ids": [
+            8779927225621875897
+          ],
+          "type": "expr"
+        },
+        "text": "Archer-Daniels-Midland FY2025 interest expense: {c1}",
+        "unit": "USD",
+        "value": "612000000.0000"
+      },
+      {
+        "display": "$471.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5015197209897332021",
+          "fact_ids": [
+            5015197209897332021
+          ],
+          "type": "expr"
+        },
+        "text": "Viatris FY2025 interest expense: {c2}",
+        "unit": "USD",
+        "value": "471300000.0000"
+      },
+      {
+        "display": "$140.7 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8779927225621875897 - f:5015197209897332021",
+          "fact_ids": [
+            8779927225621875897,
+            5015197209897332021
+          ],
+          "type": "expr"
+        },
+        "text": "ADM's FY2025 interest expense exceeded Viatris's by {c3}",
+        "unit": "USD",
+        "value": "140700000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "585b5a568a221e3c55b3c7f6b85b9550e2971128696143563e9d56995fd00196",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000308070",
+    "input_tokens": 622,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1020
+  }
+}

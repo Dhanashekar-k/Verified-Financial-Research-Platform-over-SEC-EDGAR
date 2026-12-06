@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Uber's net loss for fiscal 2010, so this question cannot be answered from it.",
+    "caveats": [
+      "No NetIncomeLoss fact was found for FY2010."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net loss attributable to Uber Technologies, Inc. is reported in the filings for fiscal years 2018 through 2024, including $(8,506) million for 2019 and $(6,768) million for 2020.",
+        "The XBRL lookup for FY2010 net income returned no NetIncomeLoss fact."
+      ],
+      "missing": [
+        "Uber's net loss for fiscal 2010, which would need a filing or XBRL fact covering fiscal 2010."
+      ],
+      "reason": "The provided filings and XBRL results cover Uber's fiscal years 2016 through 2024, and no figure for fiscal 2010 appears in them."
+    }
+  },
+  "request_key": "5ae60d43a0faeb26eaa78d865405009a1bfcc8aaee21aff147e333c611064197",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000772970",
+    "input_tokens": 11870,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 630
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain total Pfizer revenue by geographic region for Q2 2023, so the question cannot be answered.",
+    "caveats": [
+      "Product-level regional figures (Inlyta, Nurtec) are not total company revenue by region and were not used to infer the answer"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Inlyta, quarter ended July 2, 2023: U.S. revenues $168 million vs $162 million a year earlier; International revenues $94 million vs $112 million a year earlier, with a (12)% operational decline",
+        "Inlyta worldwide quarterly revenues $262 million vs $274 million a year earlier",
+        "Nurtec ODT/Vydura quarterly revenues $247 million, with no comparable prior-year revenue because Pfizer did not own the product in Q2 2022",
+        "Emerging markets revenues decreased 45% in the first six months of 2023 versus the first six months of 2022"
+      ],
+      "missing": [
+        "Pfizer total Q2 2023 revenues by geographic region (U.S., International, Emerging markets or other regions) and the same quarter of 2022",
+        "A year-over-year percentage change for each region's total Q2 2023 revenues"
+      ],
+      "reason": "The passages give Q2 2023 regional revenue only for individual products (Inlyta and Nurtec ODT/Vydura), not total Pfizer revenue by geographic region, and no XBRL result was provided."
+    }
+  },
+  "request_key": "4cbe7edbb7d8c3a99e5cb4ad1b27d3675cd183f812e6426eea2565116aa9c96c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001013470",
+    "input_tokens": 13235,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1319
+  }
+}

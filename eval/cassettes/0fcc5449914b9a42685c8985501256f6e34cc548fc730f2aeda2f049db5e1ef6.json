@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Willis Towers Watson's interest expense changed by {c1} from FY2024 to FY2025, measured from FY2024 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-1.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:5530568224688655961 - f:6415760821182281849) / f:6415760821182281849",
+          "fact_ids": [
+            5530568224688655961,
+            6415760821182281849
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense changed by {c1} from FY2024 to FY2025.",
+        "unit": "ratio",
+        "value": "-0.01140684410646387832699619772"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0fcc5449914b9a42685c8985501256f6e34cc548fc730f2aeda2f049db5e1ef6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000201720",
+    "input_tokens": 285,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 662
+  }
+}

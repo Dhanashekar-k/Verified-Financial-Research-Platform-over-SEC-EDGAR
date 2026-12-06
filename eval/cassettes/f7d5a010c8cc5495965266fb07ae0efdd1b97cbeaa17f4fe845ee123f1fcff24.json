@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy's diluted EPS for FY2021, as originally filed, was {c1} [1]. This figure was later restated to {c2} [2].",
+    "caveats": [
+      "The FY2021 diluted EPS was later restated; the primary figure is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$12.30 per share",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1050380114985927328",
+          "fact_ids": [
+            1050380114985927328
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy's diluted EPS for FY2021, as originally filed, was {c1}.",
+        "unit": "USD/shares",
+        "value": "12.3000"
+      },
+      {
+        "display": "$12.24 per share",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3853801244800750662",
+          "fact_ids": [
+            3853801244800750662
+          ],
+          "type": "expr"
+        },
+        "text": "The FY2021 diluted EPS was later restated to {c2}.",
+        "unit": "USD/shares",
+        "value": "12.2400"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f7d5a010c8cc5495965266fb07ae0efdd1b97cbeaa17f4fe845ee123f1fcff24",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4394,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000270320",
+    "input_tokens": 397,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 914
+  }
+}
