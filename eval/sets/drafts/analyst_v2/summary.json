@@ -78,7 +78,7 @@
     "n_single_turn": 598,
     "n_conversations": 30,
     "companies": {
-      "distinct": 275,
+      "distinct": 278,
       "max_items_for_one_company": 5,
       "met": true
     },
@@ -89,8 +89,8 @@
         "manufacturing": 0.1784,
         "mining": 0.0995,
         "retail": 0.1321,
-        "services": 0.175,
-        "transport_utilities": 0.1458,
+        "services": 0.1732,
+        "transport_utilities": 0.1475,
         "wholesale": 0.0703
       },
       "min_share": 0.0566,
@@ -99,9 +99,9 @@
     "fiscal_years": {
       "share": {
         "2020": 0.0343,
-        "2021": 0.2504,
+        "2021": 0.2487,
         "2022": 0.3431,
-        "2023": 0.3499,
+        "2023": 0.3516,
         "2024": 0.0137,
         "2025": 0.0086
       },
@@ -118,11 +118,11 @@
         ],
         [
           "capex",
-          34
+          33
         ],
         [
           "revenue",
-          30
+          29
         ]
       ],
       "met": true
@@ -156,8 +156,8 @@
       "met": false
     },
     "phrasing": {
-      "paraphrased": 0.5736,
-      "template": 0.4264,
+      "paraphrased": 0.5819,
+      "template": 0.4181,
       "person_written": 0.0,
       "by_author": {
         "generator": 598
@@ -173,23 +173,23 @@
     "seed": 13,
     "company_disjoint": true,
     "report": {
-      "overall_dev_share": 0.3041,
+      "overall_dev_share": 0.3105,
       "dev_share_by_subtype": {
         "A1": 0.3,
         "A2": 0.32,
         "A3": 0.267,
-        "A4": 0.32,
+        "A4": 0.36,
         "B1": 0.286,
-        "B2": 0.286,
+        "B2": 0.314,
         "B3": 0.167,
         "C1": 0.333,
         "C2": 0.333,
         "C3": 0.333,
         "C4": 0.333,
         "C5": 0.333,
-        "D1": 0.32,
+        "D1": 0.36,
         "D2": 0.311,
-        "D3": 0.3,
+        "D3": 0.35,
         "E1": 0.286,
         "E2": 0.32,
         "F1": 0.32,
@@ -197,7 +197,7 @@
         "F3": 0.267,
         "F4": 0.3,
         "F5": 0.32,
-        "G": 0.333
+        "G": 0.3
       },
       "dev_share_by_division": {
         "construction": 0.182,
@@ -205,31 +205,31 @@
         "manufacturing": 0.342,
         "mining": 0.323,
         "outside_corpus": 0.267,
-        "retail": 0.287,
-        "services": 0.284,
-        "transport_utilities": 0.308,
+        "retail": 0.3,
+        "services": 0.307,
+        "transport_utilities": 0.315,
         "wholesale": 0.357
       },
       "max_subtype_deviation": 0.133,
-      "components": 144,
-      "largest_component_items": 53
+      "components": 153,
+      "largest_component_items": 48
     },
     "sizes": {
       "analyst_a": {
-        "dev": 33,
-        "test": 77
+        "dev": 34,
+        "test": 76
       },
       "analyst_b": {
-        "dev": 23,
-        "test": 65
+        "dev": 24,
+        "test": 64
       },
       "analyst_c": {
         "dev": 40,
         "test": 80
       },
       "analyst_d": {
-        "dev": 34,
-        "test": 76
+        "dev": 37,
+        "test": 73
       },
       "analyst_e": {
         "dev": 18,
@@ -240,8 +240,8 @@
         "test": 77
       },
       "analyst_g": {
-        "dev": 10,
-        "test": 20
+        "dev": 9,
+        "test": 21
       }
     }
   },
@@ -262,7 +262,8 @@
   "selection_drops": {
     "near_duplicate": 188,
     "company_cap": 137,
-    "metric_cap_relaxed:G": 1
+    "metric_cap_relaxed:G": 1,
+    "year_naming_replaced": 14
   },
   "second_source": {
     "match": 544,
@@ -279,7 +280,7 @@
   },
   "phrasing": {
     "paraphrase_target": 419,
-    "paraphrased": 343,
+    "paraphrased": 348,
     "drift_rejected": {
       "B2|cash|1035983|2023": "year_lost:2022",
       "B2|current_assets|1136893|2023": "year_lost:2022",
@@ -287,37 +288,33 @@
       "F3|total_assets|63908": "company_lost:63908",
       "B2|cash|1300514|2023": "year_lost:2022",
       "B1|sga|277135|2023": "year_lost:2022",
+      "D2|operating_cash_flow|883241-1059556-1335258-1751008|2022|ascending": "company_lost:1059556",
       "B2|cost_of_revenue|97476|2022": "year_lost:2021",
       "F4|cost_of_revenue|1336920|2023": "lost:fall",
       "F2|Nestle|net_income": "company_lost",
-      "A4|total_liabilities|1660134|2022|FY": "year_lost:2022",
       "F2|Volkswagen|revenue": "company_lost",
       "B2|long_term_debt|728535|2023": "year_lost:2022",
       "B2|current_liabilities|815556|2023": "year_lost:2021",
       "B2|interest_expense|8818|2023": "year_lost:2021",
-      "D1|interest_expense|764478|63908|2023": "company_lost:63908",
       "B2|receivables|895126|2023": "year_lost:2022",
       "B2|gross_profit|106535|2023": "year_lost:2022",
-      "A4|interest_expense|1045810|2023|FY": "year_lost:2023",
       "B2|operating_cash_flow|277135|2023": "year_lost:2022",
+      "D1|operating_cash_flow|723531|1336920|2022": "year_lost:2022",
       "B2|r_and_d|1559720|2023": "year_lost:2021",
       "B3|interest_expense|1868275|2023": "lost:cagr",
-      "B2|r_and_d|1393052|2023": "year_lost:2022",
+      "B2|r_and_d|1393052|2023": "year_lost:2023",
       "A4|total_liabilities|56873|2022|FY": "year_lost:2022",
       "A3|capex|63908|2022|Q2": "company_lost:63908",
       "C4|asset_turnover|1286681|2023|False": "company_lost:1286681",
       "C4|inventory_turnover|797468|2023|True": "year_lost:2023",
       "F4|sga|1571949|2023": "lost:fall",
       "B2|capex|1868275|2022": "year_lost:2021",
-      "A4|current_assets|1108524|2021|FY": "year_lost:2021",
       "B2|inventory|875320|2023": "year_lost:2022",
       "B1|operating_cash_flow|1385157|2023": "year_lost:2022",
       "A2|operating_income|1559720|2021|FY": "lost:operating",
-      "A4|cash|1571996|2022|FY": "year_lost:2022",
       "B1|total_liabilities|1136893|2022": "lost:$",
       "B1|revenue|100885|2021": "year_lost:2020",
       "F4|operating_income|1058290|2023": "lost:rise",
-      "B2|interest_expense|1835632|2022": "year_lost:2021",
       "F4|cost_of_revenue|783325|2022": "lost:fall",
       "D3|operating_cash_flow|income_tax|789570-1057352-1059556-1335258|2021|lowest": "company_lost:1059556",
       "F1|inventory|1059556": "company_lost:1059556",
@@ -326,9 +323,7 @@
       "B2|revenue|860730|2023": "year_lost:2021",
       "F2|Bechtel|operating_income": "lost:operating",
       "B2|total_assets|1389170|2023": "year_lost:2022",
-      "D3|capex|gross_profit|60667-63908-764478-916365|2021|lowest": "company_lost:60667",
       "D3|current_liabilities|net_income|33213-797468-1396009-1539838|2022|highest": "lost:highest",
-      "A4|cash|1045810|2022|FY": "year_lost:2022",
       "B2|current_debt|1041061|2022": "year_lost:2021",
       "B2|current_debt|1041061|2023": "year_lost:2021",
       "F4|cost_of_revenue|1373715|2023": "lost:fall",
@@ -337,11 +332,10 @@
       "B2|dividends_paid|1841666|2023": "year_lost:2021",
       "B2|income_tax|352915|2023": "year_lost:2022",
       "B2|net_income|84839|2022": "year_lost:2021",
-      "A4|gross_profit|1835632|2022|FY": "year_lost:2022",
-      "A4|operating_cash_flow|1393052|2021|FY": "year_lost:2021",
       "B2|operating_cash_flow|1100682|2022": "year_lost:2021",
       "F4|sga|1690820|2023": "lost:rise",
       "B2|dividends_paid|1666700|2022": "year_lost:2021",
+      "D3|operating_cash_flow|revenue|1014473-1057352-1059556-1335258|2022|highest": "company_lost:1059556",
       "D3|inventory|dividends_paid|107263-1389170-1506307|2021|highest": "lost:highest",
       "B2|stockholders_equity|1065088|2023": "year_lost:2021",
       "B1|total_liabilities|916365|2022": "year_lost:2021",
@@ -356,27 +350,45 @@
       "D3|capex|current_liabilities|277135-1140859-1286681|2022|lowest": "company_lost:1286681",
       "C2|debt_to_equity|1156039|2023|True": "year_lost:2023",
       "B2|operating_cash_flow|1841666|2023": "year_lost:2021",
-      "F1|r_and_d|63908": "company_lost:63908"
+      "F1|r_and_d|63908": "company_lost:63908",
+      "A4|gross_profit|1397187|2022|FY": "year_lost:2022",
+      "B2|cash|798354|2022": "year_lost:2021"
     },
-    "paraphrase_cost_usd": "0.01551720"
+    "paraphrase_cost_usd": "0.00008170"
   },
   "text": {
     "model": "claude-sonnet-5-5",
     "drafted": 60,
     "errors": {},
     "dropped_without_draft": [],
-    "cost_usd": "0.13271740",
+    "cost_usd": "0",
     "drafts_estimate_usd": {
-      "typical": "0.1976060",
-      "worst": "0.3998060"
+      "typical": "0.395212",
+      "worst": "0.799612"
+    },
+    "year_naming_replaced": {
+      "A4|current_debt|1327811|2021|FY": "A4|gross_profit|1397187|2022|FY",
+      "B2|interest_expense|1835632|2022": "B2|cash|798354|2022",
+      "D1|revenue|1141391|1393052|2022": "D1|interest_expense|29534|89800|2023",
+      "D1|operating_cash_flow|1058290|1327811|2022": "D1|operating_cash_flow|723531|1336920|2022",
+      "D1|interest_expense|764478|63908|2023": "D1|interest_expense|909832|1018724|2023",
+      "D2|operating_cash_flow|883241-1014473-1057352-1535527-1585689|2022|descending": "D2|operating_cash_flow|1065088-1065280-1792789|2022|ascending",
+      "D2|operating_cash_flow|352915-769397-1136893-1442145-1447669|2022|ascending": "D2|operating_cash_flow|883241-1059556-1335258-1751008|2022|ascending",
+      "D2|operating_cash_flow|920148-1108524-1136893-1512673-1660134|2021|ascending": "D2|operating_cash_flow|352915-718877-813672-860730|2021|descending",
+      "D2|interest_expense|27419-764478-909832-1018724|2023|descending": "D2|interest_expense|27419-64803-354950-909832-916365|2023|ascending",
+      "D2|current_debt|33185-796343-860730-1327811-1408198|2021|descending": "D2|current_debt|749251-1174922-1373715-1478242-1512673|2021|descending",
+      "D3|revenue|total_liabilities|769397-1048286-1108524-1660134|2022|highest": "D3|revenue|inventory|33185-1609711-1652044|2022|highest",
+      "D3|operating_cash_flow|total_assets|789019-920148-1108524-1652044|2022|highest": "D3|operating_cash_flow|revenue|1014473-1057352-1059556-1335258|2022|highest",
+      "D3|capex|gross_profit|60667-63908-764478-916365|2021|lowest": "D3|stockholders_equity|cash|27904-878927-1043277-1513761|2021|highest",
+      "G|D3|long_term_debt|operating_income|40533-200406-1133421-1571996|2021|lowest": "G|D2|long_term_debt|46080-63754-66740-1521332|2021|descending"
     }
   },
   "second_source_enabled": true,
   "family_drops": {
-    "b1_restated_input": 1626,
-    "f1_filing_statements_unknown": 239,
-    "f1_face_statement_label_matches": 32,
-    "f4_restated_input": 497
+    "b1_restated_input": 3252,
+    "f1_filing_statements_unknown": 478,
+    "f1_face_statement_label_matches": 64,
+    "f4_restated_input": 994
   },
   "notes": [
     "F1 absence is checked against the us-gaap probe tags AND the labels of the filing's face-statement lines (any tag, extension tags included): a candidate whose filing has a line labelled like the item is dropped. Five F1 rows go to the numeric review sheet for a hand check; they are not part of the 30-row A-D agree count."
@@ -432,10 +444,10 @@
     "n": 60
   },
   "router_pool": {
-    "path": "router_pool.jsonl",
+    "path": "analyst_v2_fy_staging/router_pool.jsonl",
     "seed": 29,
     "rows": 2788,
-    "paraphrase_cost_usd": "0.02820735",
+    "paraphrase_cost_usd": "0",
     "by_source": {
       "template_numeric": 800,
       "template_narrative": 600,
