@@ -14,15 +14,16 @@ import hashlib
 import json
 import re
 from collections import Counter, OrderedDict
-from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Iterable, Iterator, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 
-from app.engine.plan.fiscal_labels import own_label
+from app.engine.plan.fiscal_labels import label_shift, own_label
 from eval.gen.make_numeric_set import CompanyFacts, period_phrase, second_source, stratified_pick
 from eval.gen.numeric_policy import Fact
 
@@ -56,11 +57,56 @@ def choose(options: Sequence[Any], *parts: object) -> Any:
     return options[stable_int(*parts) % len(options)]
 
 
+# How question text names a year. "own": the company's own label (ADR-087), what a reader of the
+# set sees. "key": the project's fiscal_year key, which is how the set was first drawn. Selection
+# (the duplicate and near-duplicate gates) runs on the "key" text so that adding the labels moves
+# no unaffected row; the picked rows carry the "own" text.
+_NAMING = {"mode": "own"}
+
+
+@contextmanager
+def naming(mode: str) -> Iterator[None]:
+    before = _NAMING["mode"]
+    _NAMING["mode"] = mode
+    try:
+        yield
+    finally:
+        _NAMING["mode"] = before
+
+
+def lab(cik: int | None, fy: int) -> int:
+    """The year a question writes for ``fy`` (a key) of company ``cik``."""
+    return own_label(cik, fy) if _NAMING["mode"] == "own" else fy
+
+
+def mixed_naming(ciks: Sequence[int]) -> bool:
+    """Whether one year label in a question would mean different periods for these companies."""
+    return _NAMING["mode"] == "own" and len({label_shift(c) for c in ciks}) > 1
+
+
+def build_paired(build: Callable[..., dict[str, list[Cand]]], *args: Any) -> dict[str, list[Cand]]:
+    """A family's pools with own-label text, each candidate remembering its old key-label text for
+    the duplicate gates (``gate_question``), so the label change cannot reorder the draw."""
+    with naming("key"):
+        base = build(*args)
+    own = build(*args)
+    out: dict[str, list[Cand]] = {}
+    for key, cands in own.items():
+        queue: dict[str, list[Cand]] = {}
+        for k in base.get(key, []):
+            queue.setdefault(k.uid, []).append(k)
+        out[key] = [
+            replace(c, gate_question=queue[c.uid].pop(0).question) if queue.get(c.uid) else c
+            for c in cands
+        ]
+    return out
+
+
 def per(fy: int, fp: str = "FY", instant: bool = False, cik: int | None = None) -> str:
     """ "fiscal year 2023" / "the end of fiscal year 2023" / "Q2 of fiscal year 2023".
 
     ``fy`` is the project's key; the text carries the company's own label (ADR-087)."""
-    p = period_phrase(own_label(cik, fy), fp)
+    p = period_phrase(lab(cik, fy), fp)
     return f"the end of {p}" if instant else p
 
 
@@ -101,6 +147,10 @@ class Cand:
     extra: dict[str, Any] = field(default_factory=dict)
     # the years the question text writes (the companies' own labels); empty: same as fiscal_years
     label_years: tuple[int, ...] = ()
+    # the question as the old (key-labelled) draw wrote it: what the duplicate gates compare
+    gate_question: str = ""
+    # one year label for companies that name years differently: not askable (ADR-087)
+    mixed_naming: bool = False
 
     # --- the attributes stratified_pick reads
     @property
@@ -200,6 +250,7 @@ class Selector:
     per_metric: Counter[str] = field(default_factory=Counter)
     questions: set[str] = field(default_factory=set)
     by_subtype: dict[str, list[str]] = field(default_factory=dict)
+    own_by_subtype: dict[str, list[str]] = field(default_factory=dict)  # the final (own-label) text
     taken: set[str] = field(default_factory=set)  # fact keys already used by a picked item
     uids: set[str] = field(default_factory=set)  # uids of every picked item
     drops: Counter[str] = field(default_factory=Counter)
@@ -210,8 +261,10 @@ class Selector:
         self.uids.add(cand.uid)
         self.per_metric[cand.metric] += 1
         if cand.question:  # an E2 question is written later, by the drafter
-            self.questions.add(normalize_question(cand.question))
-            self.by_subtype.setdefault(cand.subtype, []).append(cand.question)
+            q = cand.gate_question or cand.question
+            self.questions.add(normalize_question(q))
+            self.by_subtype.setdefault(cand.subtype, []).append(q)
+            self.own_by_subtype.setdefault(cand.subtype, []).append(cand.question)
 
     def _gate(self, c: Cand, *, relaxed: bool) -> str | None:
         if self.per_company[c.company_key] >= self.company_cap:
@@ -220,13 +273,69 @@ class Selector:
             return "metric_cap"
         if not c.question:
             return None
-        norm = normalize_question(c.question)
+        gate = c.gate_question or c.question
+        norm = normalize_question(gate)
         if norm in self.forbidden:
             return "equals_fewshot_or_legacy"
         if norm in self.questions:
             return "duplicate_question"
-        if any(jaccard(c.question, q) > JACCARD_MAX for q in self.by_subtype.get(c.subtype, [])):
+        if any(jaccard(gate, q) > JACCARD_MAX for q in self.by_subtype.get(c.subtype, [])):
             return "near_duplicate"
+        return None
+
+    def release(self, cand: Cand) -> None:
+        """Undo ``reserve`` and the fact key of a picked item (the opposite of picking it)."""
+        self.per_company[cand.company_key] -= 1
+        self.per_metric[cand.metric] -= 1
+        self.uids.discard(cand.uid)
+        self.taken.discard(
+            f"{cand.subtype}|{cand.metric}|{cand.cik}|{cand.fiscal_year}|{cand.fiscal_period}"
+        )
+        if cand.question:
+            q = cand.gate_question or cand.question
+            self.questions.discard(normalize_question(q))
+            if q in self.by_subtype.get(cand.subtype, []):
+                self.by_subtype[cand.subtype].remove(q)
+            if cand.question in self.own_by_subtype.get(cand.subtype, []):
+                self.own_by_subtype[cand.subtype].remove(cand.question)
+
+    def clashes(self, cand: Cand) -> bool:
+        """Whether a picked item's final (own-label) text is a near-duplicate of another picked
+        item's. The draw gates on the old text, so a year label can bring two texts together."""
+        if not cand.question or not cand.gate_question or cand.question == cand.gate_question:
+            return False
+        others = list(self.own_by_subtype.get(cand.subtype, []))
+        others.remove(cand.question)
+        return any(jaccard(cand.question, q) > JACCARD_MAX for q in others)
+
+    def replace(self, old: Picked, cands: Sequence[Cand]) -> Picked | None:
+        """Swap a picked item for the next admissible candidate, preferring its own stratum.
+
+        Used for a peer set that names companies with different year conventions (ADR-087): the
+        draw runs as before and only those slots change, so every other row keeps its id and
+        content. ``None``: nothing admissible; the slot is dropped."""
+        self.release(old.cand)
+        ordered = stratified_pick(cands, len(cands), self.seed, set())  # type: ignore[arg-type]
+        ordered.sort(key=lambda c: c.stratum != old.cand.stratum)  # type: ignore[attr-defined]
+        for relaxed in (False, True):
+            for c in ordered:
+                c = cast(Cand, c)
+                key = f"{c.subtype}|{c.metric}|{c.cik}|{c.fiscal_year}|{c.fiscal_period}"
+                if c.uid in self.uids or c.mixed_naming or key in self.taken:
+                    continue
+                if self._gate(c, relaxed=relaxed):
+                    continue
+                own = self.own_by_subtype.get(c.subtype, [])
+                if c.question and any(jaccard(c.question, q) > JACCARD_MAX for q in own):
+                    continue
+                status = self.checker.check(f"{c.uid}", c.facts)
+                if status == "mismatch":
+                    continue
+                self.taken.add(key)
+                self.reserve(c)
+                self.drops["year_naming_replaced"] += 1
+                return Picked(c, status)
+        self.drops["year_naming_dropped"] += 1
         return None
 
     def pick(

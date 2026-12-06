@@ -49,6 +49,7 @@ from eval.gen.analyst.core import (
     Picked,
     SecondSourceChecker,
     Selector,
+    build_paired,
     load_forbidden,
     normalize_question,
 )
@@ -179,7 +180,7 @@ def generate(
     # -- families A to D and F: pools in plan order, then a fill round for any shortfall
     pools: dict[str, dict[str, list[Cand]]] = {}
     for fam in (*MAIN_FAMILIES, family_f):
-        pools[fam.__name__] = fam.build(ctx)
+        pools[fam.__name__] = build_paired(fam.build, ctx)
     for fam in (*MAIN_FAMILIES, family_f):
         for pool_key, subtype, n in fam.PLAN:
             room = want[subtype] - len(picked[subtype])
@@ -228,11 +229,27 @@ def generate(
         notes["family_e"] = "not generated: no text source"
 
     # -- family G: conversations from draws not used above
-    g_pools = family_g.build(ctx, sel.uids)
+    g_pools = build_paired(family_g.build, ctx, sel.uids)
     for pool_key, _, n in family_g.PLAN:
         picked["G"] += _pick_sided(
             sel, ctx, g_pools[pool_key], min(n, want["G"] - len(picked["G"])), "G"
         )
+
+    # -- a peer set whose companies name years differently has no single year label (ADR-087):
+    # the draw above ran as it always did; only those slots change, same id and position
+    replaced: dict[str, str] = {}
+    for subtype, plist in picked.items():
+        kept: list[Picked] = []
+        for pk in plist:
+            if not (pk.cand.mixed_naming or sel.clashes(pk.cand)):
+                kept.append(pk)
+                continue
+            new = sel.replace(pk, _subtype_pool(subtype, pools, g_pools))
+            replaced[pk.cand.uid] = new.cand.uid if new else "DROPPED"
+            if new:
+                kept.append(new)
+        picked[subtype] = kept
+    notes["year_naming_replaced"] = replaced
 
     # -- phrasing: the share to paraphrase, with the drift check
     names = {c: x.name for c, x in book.companies.items()}
@@ -473,6 +490,21 @@ def _pick_sided(
     if len(got) < n:
         got += sel.pick(list(cands), n - len(got), counter_key=subtype, extra_check=extra_check)
     return got
+
+
+def _subtype_pool(
+    subtype: str, pools: dict[str, dict[str, list[Cand]]], g_pools: dict[str, list[Cand]]
+) -> list[Cand]:
+    """Every candidate that was in play for a subtype (for replacing a slot afterwards)."""
+    if subtype == "G":
+        return [c for k, _, _ in family_g.PLAN for c in g_pools[k]]
+    return [
+        c
+        for fam in (*MAIN_FAMILIES, family_f)
+        for k, s, _ in fam.PLAN
+        if s == subtype
+        for c in pools[fam.__name__][k]
+    ]
 
 
 def _used_questions(picked: dict[str, list[Picked]]) -> set[str]:

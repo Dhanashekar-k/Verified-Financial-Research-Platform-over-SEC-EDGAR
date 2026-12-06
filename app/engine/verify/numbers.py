@@ -16,7 +16,8 @@ Parsing
     (M06 3.1 says 2019-2030 near "FY"; the corpus has older filings, so that is too narrow.)
   - ``label``: digits that name something and assert no quantity: form names (``10-K``,
     ``8-K``), ``Item 7`` / ``Item 1A``, ``Section 12(b)``, ``401(k)``, a quarter (``Q2``), the
-    day **and the year** inside a date (``December 31, 2018``), a citation marker (``[1]``), a
+    day **and the year** inside a date (``December 31, 2018``), a hyphen-joined period length
+    (``2-year CAGR``), a citation marker (``[1]``), a
     product, index or company name (``the 787 program``, ``S&P 500``, ``3M``), an ordinal and
     ``52-week``.
 
@@ -155,6 +156,8 @@ _NAMED: tuple[re.Pattern[str], ...] = tuple(
         r"(?<![\w$.,])(?P<n>7[0-8]7)(?=[\s-]+(?:MAX|Dreamliner|programs?)\b)",
         r"(?<![\w$.,])(?P<n>\d+(?:st|nd|rd|th))\b",
         r"(?<![\w$.,])(?P<n>5[23])(?=-(?i:week))",
+        # the length of a period, hyphen-joined: "2-year CAGR", "10-year Treasury"
+        r"(?<![\w$.,])(?P<n>\d{1,2})(?=-(?i:year)s?\b)",
     )
 )
 _DIGITS = re.compile(r"\d+")

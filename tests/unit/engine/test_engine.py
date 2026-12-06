@@ -1146,7 +1146,12 @@ def test_two_naming_conventions_in_one_question_ask_instead_of_guessing(own_labe
         "Compare Walmart and Home Depot revenue in fiscal 2021.",
         cfg(ScriptedLLM(plan, numeric_answer())),
     )
-    assert ans.refusal is not None and "name" in ans.refusal.reason.lower()
+    assert ans.refusal is not None and "fiscal-year label" in ans.refusal.reason.lower()
+    # it names the companies of THIS question and which convention each uses, no others
+    reason = ans.refusal.reason
+    assert "for Walmart and Home Depot" in reason
+    assert "Walmart use the year it ends in" in reason
+    assert "Salesforce" not in reason and "Target" not in reason
     assert not spy.compile_calls
 
 

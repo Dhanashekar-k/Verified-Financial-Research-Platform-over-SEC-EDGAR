@@ -359,6 +359,27 @@ def test_ordinals_and_52_week_assert_no_quantity(text: str) -> None:
     assert kinds(text) == ["label"]
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Revenue's 2-year CAGR was 0.4%.",
+        "The 3-year average held.",
+        "It tracks the 10-year Treasury.",
+    ],
+)
+def test_a_hyphenated_period_length_asserts_no_quantity(text: str) -> None:
+    """Sprint C 1.5: "2-year CAGR" states how long the period is, not a figure to be checked
+    (the verifier dropped a correct CAGR claim for it); the rate beside it is still a value."""
+    found = parse_numbers(text)
+    assert found[0].kind == "label"
+    assert [n.kind for n in found[1:]] in ([], ["value"])
+
+
+@pytest.mark.parametrize("text", ["It grew $2 year over year.", "It fell 2 years ago."])
+def test_the_period_length_rule_needs_a_hyphen_and_no_currency(text: str) -> None:
+    assert [n.kind for n in parse_numbers(text)] == ["value"]
+
+
 # --- M: a unit word means it is not a year -------------------------------------------------------
 
 

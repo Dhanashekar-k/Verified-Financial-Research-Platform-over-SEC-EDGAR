@@ -10,9 +10,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from app.engine.plan.fiscal_labels import own_label
 from eval.gen.analyst.book import MAX_FY, MIN_FY
-from eval.gen.analyst.core import Cand, choose
+from eval.gen.analyst.core import Cand, choose, lab
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts
 from eval.gen.analyst.gold_numbers import accepts
 from eval.gen.analyst.metrics import METRICS, RATIO_GROUPS, RATIOS, RatioDef, ratio_inputs
@@ -112,8 +111,8 @@ def _cand(ctx: Ctx, r: RatioDef, cik: int, fy: int, stated: bool) -> Cand | None
         co=ctx.name(cik),
         label=lower_label(r.label),
         formula=r.formula_text,
-        fy=own_label(cik, fy),
-        when_fy=f"in fiscal year {own_label(cik, fy)}",
+        fy=lab(cik, fy),
+        when_fy=f"in fiscal year {lab(cik, fy)}",
     )
     return Cand(
         "C",
@@ -131,7 +130,7 @@ def _cand(ctx: Ctx, r: RatioDef, cik: int, fy: int, stated: bool) -> Cand | None
         value_facts(*used),
         used[0].period_end,
         ((r.label, *r.aliases),),
-        label_years=(own_label(cik, fy),),
+        label_years=(lab(cik, fy),),
     )
 
 

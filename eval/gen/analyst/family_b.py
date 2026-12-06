@@ -4,9 +4,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from app.engine.plan.fiscal_labels import own_label
 from eval.gen.analyst.book import MAX_FY, MIN_FY
-from eval.gen.analyst.core import Cand, choose, stable_int
+from eval.gen.analyst.core import Cand, choose, lab, stable_int
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts
 from eval.gen.analyst.metrics import METRICS
 from eval.gen.make_numeric_set import Value
@@ -69,7 +68,7 @@ def span(metric: str, y0: int, y1: int) -> str:
 
 
 def _fmt(tpl: str, ctx: Ctx, cik: int, metric: str, y0: int, y1: int) -> str:
-    sp = span(metric, own_label(cik, y0), own_label(cik, y1))
+    sp = span(metric, lab(cik, y0), lab(cik, y1))
     return tpl.format(
         co=ctx.name(cik),
         label=lower_label(METRICS[metric].label),
@@ -110,7 +109,7 @@ def b1_cand(ctx: Ctx, metric: str, cik: int, y1: int) -> Cand | None:
         value_facts(v1, v0),
         v1.period_end,
         (METRICS[metric].words, ("percent", "%", "percentage"), ("$", "dollar", "amount")),
-        label_years=(own_label(cik, y1 - 1), own_label(cik, y1)),
+        label_years=(lab(cik, y1 - 1), lab(cik, y1)),
     )
 
 
@@ -174,17 +173,15 @@ def _trend(ctx: Ctx, metric: str, cik: int, y1: int, steps: int, years: set[int]
             metric=metric,
             unit="USD",
             # the company's own year labels: the answer's text is scored against them (ADR-087)
-            series=[
-                TrendPoint(fiscal_year=own_label(cik, v.fiscal_year), value=v.value) for v in vals
-            ],
+            series=[TrendPoint(fiscal_year=lab(cik, v.fiscal_year), value=v.value) for v in vals],
             direction=direction,  # type: ignore[arg-type]
-            peak_year=own_label(cik, peaks[0].fiscal_year),
+            peak_year=lab(cik, peaks[0].fiscal_year),
             n_increases=ups,
         ),
         value_facts(*vals),
         vals[-1].period_end,
         (METRICS[metric].words, ("peak", "highest", "high"), ("increase", "rise", "grew", "up")),
-        label_years=tuple(own_label(cik, y) for y in range(y0, y1 + 1)),
+        label_years=tuple(lab(cik, y) for y in range(y0, y1 + 1)),
     )
 
 
@@ -213,5 +210,5 @@ def _cagr(ctx: Ctx, metric: str, cik: int, y1: int, n: int, years: set[int]) -> 
         value_facts(a, b),
         b.period_end,
         (METRICS[metric].words, ("cagr", "compound", "annual", "annualised", "annualized")),
-        label_years=(own_label(cik, y0), own_label(cik, y1)),
+        label_years=(lab(cik, y0), lab(cik, y1)),
     )

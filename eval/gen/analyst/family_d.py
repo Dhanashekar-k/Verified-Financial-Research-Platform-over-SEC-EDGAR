@@ -6,9 +6,8 @@ import random
 from collections import defaultdict
 from decimal import Decimal
 
-from app.engine.plan.fiscal_labels import label_shift, own_label
 from eval.gen.analyst.book import MAX_FY, MIN_FY
-from eval.gen.analyst.core import Cand, choose, stable_int
+from eval.gen.analyst.core import Cand, choose, lab, mixed_naming, stable_int
 from eval.gen.analyst.ctx import Ctx, lower_label, value_facts, when
 from eval.gen.analyst.metrics import METRICS
 from eval.gen.make_numeric_set import Value
@@ -112,7 +111,8 @@ def pair_cand(ctx: Ctx, a: Value, b: Value) -> Cand | None:
         value_facts(hi, lo),
         a.period_end,
         (m.words, ("higher", "larger", "more", "greater", "bigger")),
-        label_years=(own_label(a.cik, a.fiscal_year),),
+        label_years=(lab(a.cik, a.fiscal_year),),
+        mixed_naming=mixed_naming([a.cik, b.cik]),
     )
 
 
@@ -152,7 +152,8 @@ def rank_cand(ctx: Ctx, values: list[Value], order: str, salt: object = "D2") ->
         value_facts(*values),
         v0.period_end,
         (m.words,),
-        label_years=(own_label(v0.cik, v0.fiscal_year),),
+        label_years=(lab(v0.cik, v0.fiscal_year),),
+        mixed_naming=mixed_naming([v.cik for v in values]),
     )
 
 
@@ -207,19 +208,20 @@ def choice_cand(ctx: Ctx, values: list[Value], answer: Value, extreme: str) -> C
         value_facts(*values, answer),
         v0.period_end,
         (m1.words, m2.words, ("highest", "lowest", "largest", "smallest", "most", "least")),
-        label_years=(own_label(v0.cik, v0.fiscal_year),),
+        label_years=(lab(v0.cik, v0.fiscal_year),),
+        mixed_naming=mixed_naming([v.cik for v in values]),
     )
 
 
-def groups(ctx: Ctx) -> dict[tuple[str, int, str, str, int], list[Value]]:
+def groups(ctx: Ctx) -> dict[tuple[str, int, str, str], list[Value]]:
     """FY base-USD values by (metric, fiscal year, SIC division, split side): the peer pools.
-    A peer set is drawn inside one pool, so every company of an item is on the same side. The last
-    key element is the fiscal-year naming shift (ADR-087): one year label in a question must mean
-    the same period for every company it names, so peers never mix naming conventions."""
-    out: dict[tuple[str, int, str, str, int], list[Value]] = defaultdict(list)
+    A peer set is drawn inside one pool, so every company of an item is on the same side. Pools
+    do not split by fiscal-year naming (that would move every draw); a peer set that mixes
+    conventions is marked ``mixed_naming`` and is not picked (ADR-087)."""
+    out: dict[tuple[str, int, str, str], list[Value]] = defaultdict(list)
     for (m, c, y, p), v in ctx.book.values.items():
         if p == "FY" and v.unit == "USD" and MIN_FY <= y <= MAX_FY:
-            out[(m, y, ctx.division(c), ctx.side(c), label_shift(c))].append(v)
+            out[(m, y, ctx.division(c), ctx.side(c))].append(v)
     return out
 
 
@@ -245,7 +247,7 @@ def peer_sets(
 
 def build(ctx: Ctx) -> dict[str, list[Cand]]:
     pools: dict[str, list[Cand]] = {"D1": [], "D2": [], "D3": []}
-    for (metric, fy, div, _side, _shift), pool in sorted(groups(ctx).items()):
+    for (metric, fy, div, _side), pool in sorted(groups(ctx).items()):
         if len(pool) < 2 or div == "unknown":
             continue
         for chunk in peer_sets(ctx, pool, (2,), "D1"):

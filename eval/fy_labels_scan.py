@@ -43,8 +43,10 @@ def parse_dei_fiscal_year(raw_html: str) -> int | None:
 
 def parse_cover_date(raw_html: str) -> str | None:
     """The 'fiscal year ended' date on the cover, as written (tags stripped), or None."""
-    text = html.unescape(re.sub(r"<[^>]+>", " ", raw_html[:400_000])).replace("\xa0", " ")
-    m = COVER_RE.search(re.sub(r"\s+", " ", text))
+    # strip the tags of the whole document first: an inline-XBRL header can be several hundred
+    # thousand characters of markup before the cover's first word
+    text = html.unescape(re.sub(r"<[^>]+>", " ", raw_html)).replace("\xa0", " ")
+    m = COVER_RE.search(re.sub(r"\s+", " ", text)[:150_000])
     return re.sub(r"\s+,", ",", m.group(1)) if m else None
 
 

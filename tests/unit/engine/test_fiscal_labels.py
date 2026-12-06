@@ -79,3 +79,12 @@ def test_label_helpers_round_trip(tmp_path: Path) -> None:
     assert fiscal_key(SALESFORCE, 2022, table) == 2021
     assert label_shift(HOME_DEPOT, table) == 0
     assert fiscal_key(None, 2022, table) == 2022
+
+
+def test_the_cover_date_is_found_after_a_long_inline_xbrl_header() -> None:
+    from eval.fy_labels_scan import parse_cover_date
+
+    header = "<ix:header>" + "<ix:hidden>x</ix:hidden>" * 40_000 + "</ix:header>"
+    doc = header + "<p>For the fiscal year ended <b>October&#160;1, 2022</b> or</p>"
+    assert len(header) > 400_000
+    assert parse_cover_date(doc) == "October 1, 2022"

@@ -203,12 +203,19 @@ def _label_years(plan: QueryPlan) -> set[int]:
     )
 
 
-MIXED_NAMING_ASK = (
-    "These companies name their fiscal years differently (Walmart, Salesforce, Nvidia and Best "
-    "Buy by the calendar year the year ends in; Home Depot, Lowe's and Target by the year it "
-    "starts in), so one year label would mean different periods. Which period do you mean for "
-    "each company, for example 'the year ended January 31, 2022'?"
-)
+def mixed_naming_ask(plan: QueryPlan) -> str:
+    """Ask which period is meant when the companies in the question name years differently
+    (ADR-087): says which company does which, so the reader can answer with dates."""
+    ends = [c.mention for c in plan.companies if c.cik is not None and label_shift(c.cik)]
+    starts = [c.mention for c in plan.companies if c.cik is not None and not label_shift(c.cik)]
+    return (
+        f"A fiscal-year label does not mean the same period for {' and '.join(ends + starts)}: "
+        f"for a year that ends early in the calendar year, {' and '.join(ends)} use the year it "
+        "ends in, and the others may use the year it begins in. Which period do you mean for "
+        "each company, for example 'the year ended January 31, 2022'?"
+    )
+
+
 _NAMES_A_YEAR = re.compile(r"\b(?:19|20)[0-9]{2}\b")
 
 
@@ -655,7 +662,7 @@ class EngineSystem:
         # the project's keys below, so a label is only turned into a key per company.
         shifts = {label_shift(c.cik) for c in plan.companies if c.cik is not None}
         if len(shifts) > 1 and (plan.periods or _NAMES_A_YEAR.search(wording)) and want_numbers:
-            return PeriodDecision(plan, clarification=MIXED_NAMING_ASK)
+            return PeriodDecision(plan, clarification=mixed_naming_ask(plan))
         shift = next(iter(shifts)) if len(shifts) == 1 else 0
         if want_numbers:  # whatever the plan did, never answer for fewer or other years
             dropped = uncovered_years(question, plan)
