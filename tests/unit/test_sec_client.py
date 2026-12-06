@@ -585,6 +585,22 @@ def test_get_json_propagates_request_errors(fake: FakeTime, respx_mock: respx.Mo
     assert info.value.status_code == 404
 
 
+def test_a_permanent_error_keeps_the_first_300_bytes_of_its_body(
+    fake: FakeTime, respx_mock: respx.MockRouter
+):
+    """The daily index of a weekend is a 403 with an S3 error body; the caller must be able to tell
+    it from a block page (2026-12-06)."""
+    body = b"<Error><Code>AccessDenied</Code>" + b"x" * 500
+    respx_mock.get(URL).mock(return_value=httpx.Response(403, content=body))
+
+    with pytest.raises(SecRequestError) as info:
+        make_client(fake).get(URL)
+
+    assert info.value.status_code == 403
+    assert info.value.body_head.startswith("<Error><Code>AccessDenied</Code>")
+    assert len(info.value.body_head) == 300
+
+
 # --------------------------------------------------------------------------------------
 # 5. download
 # --------------------------------------------------------------------------------------

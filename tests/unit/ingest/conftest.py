@@ -125,6 +125,12 @@ def embed(model_dir: Path) -> Callable[[list[str]], Any]:
 # -- a world of SEC responses ------------------------------------------------------------------
 
 
+S3_ACCESS_DENIED = (
+    b'<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code>'
+    b"<Message>Access Denied</Message><RequestId>X</RequestId><HostId>Y</HostId></Error>"
+)
+
+
 class World:
     """Serves one daily index, submissions, documents and companyfacts through respx."""
 
@@ -148,6 +154,17 @@ class World:
 
     def no_index(self, day: date) -> None:
         self.router.get(idx_url(day)).respond(404)
+
+    def no_index_s3(self, day: date) -> None:
+        """What www.sec.gov actually answers for a day with no daily index (a weekend, a holiday): the
+        bucket behind it denies the missing key with a 403 and an S3 XML error (measured 2026-12-06)."""
+        self.router.get(idx_url(day)).respond(403, content=S3_ACCESS_DENIED)
+
+    def blocked(self, day: date) -> None:
+        """A real SEC block: a 403 with an HTML page, not the S3 missing-key error."""
+        self.router.get(idx_url(day)).respond(
+            403, content=b"<html><body>Request Rate Threshold Exceeded</body></html>"
+        )
 
     def companyfacts(self, cik: int, facts: list[dict[str, Any]]) -> None:
         from pipelines.ingest.companyfacts import COMPANYFACTS_URL

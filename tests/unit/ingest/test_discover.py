@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from pipelines.common.ingest_models import DayManifest, DoneMarker, done_key, manifest_key
-from pipelines.fetch.sec_client import SecClient
+from pipelines.fetch.sec_client import SecClient, SecRequestError
 from pipelines.ingest.config import IngestConfig
 from pipelines.ingest.discover import (
     ConcurrentExecutionError,
@@ -70,6 +70,36 @@ def test_a_404_index_is_none_not_an_error(world: World, sec: SecClient) -> None:
     world.no_index(D)
 
     assert fetch_index(sec, D) is None
+
+
+def test_an_s3_access_denied_index_is_absent_like_a_404(world: World, sec: SecClient) -> None:
+    """SEC answers 403 + an S3 AccessDenied XML for a day with no index (the probe Lambda saw this
+    on a Saturday and a Sunday and it was misread as SEC blocking AWS)."""
+    world.no_index_s3(D)
+
+    assert fetch_index(sec, D) is None
+
+
+def test_a_real_403_block_is_still_an_error(world: World, sec: SecClient) -> None:
+    world.blocked(D)
+
+    with pytest.raises(SecRequestError) as err:
+        fetch_index(sec, D)
+    assert err.value.status_code == 403
+
+
+def test_a_weekend_s3_403_closes_the_day_with_no_filings(
+    cfg: IngestConfig, storage: S3Storage, sqs: Any, sec: SecClient, world: World
+) -> None:
+    sunday = date(2026, 12, 6)
+    world.no_index_s3(sunday)
+    tracked(storage, [1])
+
+    out = run({"date": "2026-12-06"}, cfg=cfg, storage=storage, sqs=sqs, sec=sec)
+
+    marker = storage.get_model(done_key(sunday), DoneMarker)
+    assert marker is not None and marker.index_status == "absent"
+    assert out["days"] == []
 
 
 def test_the_manifest_holds_only_tracked_ciks_and_the_four_forms(

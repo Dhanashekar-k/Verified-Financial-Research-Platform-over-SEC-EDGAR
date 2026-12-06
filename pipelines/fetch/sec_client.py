@@ -39,6 +39,7 @@ DEFAULT_RATE = 8.0  # req/s; SEC's fair-access limit is 10, leave headroom
 MAX_RATE = 8.0  # CLAUDE.md rule 9: never configure above this
 DEFAULT_MAX_ATTEMPTS = 6
 MAX_REDIRECTS = 5
+ERROR_BODY_BYTES = 300
 _REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
 BACKOFF_BASE_S = 0.5  # cap before attempt k's retry is BACKOFF_BASE_S * 2**k ...
 BACKOFF_MAX_S = 30.0  # ... up to this ceiling
@@ -67,13 +68,23 @@ class SecRequestError(Exception):
     """A request failed for good: a non-retryable status, or retries were exhausted.
 
     ``status_code`` is the last HTTP status seen, or ``None`` if the last attempt failed
-    before a response (connection error, mid-body failure).
+    before a response (connection error, mid-body failure). ``body_head`` holds the first
+    ``ERROR_BODY_BYTES`` of a non-retryable error response, so a caller can tell SEC's S3
+    "AccessDenied" for a missing object from a real block.
     """
 
-    def __init__(self, url: str, status_code: int | None, attempts: int, message: str = "") -> None:
+    def __init__(
+        self,
+        url: str,
+        status_code: int | None,
+        attempts: int,
+        message: str = "",
+        body_head: str = "",
+    ) -> None:
         self.url = url
         self.status_code = status_code
         self.attempts = attempts
+        self.body_head = body_head  # the first bytes of a non-retryable error body (never headers)
         detail = f"HTTP {status_code}" if status_code is not None else "no response"
         text = f"GET {url} failed after {attempts} attempt(s): {detail}"
         super().__init__(f"{text} ({message})" if message else text)
@@ -130,6 +141,14 @@ class TokenBucket:
 
 _shared_bucket: TokenBucket | None = None
 _shared_lock = threading.Lock()
+
+
+def _error_body_head(response: httpx.Response) -> str:
+    """The first bytes of an error response's body; empty if it cannot be read."""
+    try:
+        return response.read()[:ERROR_BODY_BYTES].decode("latin-1")
+    except httpx.HTTPError:
+        return ""
 
 
 def _get_shared_bucket(rate: float) -> TokenBucket:
@@ -349,7 +368,9 @@ class SecClient:
                         current = self._redirect_target(url, current, response, attempt)
                         continue
                     if status not in _RETRYABLE_STATUSES and status < 500:
-                        raise SecRequestError(url, status, attempt + 1)  # will not improve
+                        raise SecRequestError(  # will not improve
+                            url, status, attempt + 1, body_head=_error_body_head(response)
+                        )
                     retry_after = _parse_retry_after(response.headers.get("Retry-After"))
                     if retry_after is not None and retry_after > MAX_RETRY_AFTER_S:
                         raise SecRequestError(
