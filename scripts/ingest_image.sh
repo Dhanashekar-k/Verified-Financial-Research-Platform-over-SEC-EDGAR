@@ -9,7 +9,7 @@
 # `ingest_image_tag` to the printed tag in envs/dev and apply (docs/plan/M10_incremental_ingestion.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PROFILE="${AWS_PROFILE:-edgarqa}"; REGION="${AWS_REGION:-us-east-2}"
+PROFILE="${AWS_PROFILE:-edgarqa}"; REGION="${AWS_REGION:-us-east-2}"  # PROFILE only seeds the export below
 sha="$(git rev-parse --short=12 HEAD)"; dirty=""
 [ -n "$(git status --porcelain --untracked-files=no)" ] && dirty="-dirty"
 tag="${sha}${dirty}"
@@ -41,10 +41,14 @@ if [ "${YES:-}" != "1" ]; then
   echo "dry run (nothing pushed); add YES=1 to push, then set ingest_image_tag = \"${tag}\""
   exit 0
 fi
-aws_() { aws --profile "$PROFILE" --region "$REGION" "$@"; }
-account="$(aws_ sts get-caller-identity --query Account --output text)"
+# The org SCP denies ecr:GetAuthorizationToken on the `--profile` path (found in Sprint C part 2a),
+# but the same role works with exported credentials: export them once, drop the profile, and call
+# `aws` plainly from here on (the same recipe as terraform and boto3, CLAUDE.md "Auth").
+eval "$(aws configure export-credentials --profile "$PROFILE" --format env)"
+unset AWS_PROFILE; export AWS_REGION="$REGION"
+account="$(aws sts get-caller-identity --query Account --output text)"
 repo="${account}.dkr.ecr.${REGION}.amazonaws.com/edgarqa-ingest"
-aws_ ecr get-login-password | docker login --username AWS --password-stdin "${account}.dkr.ecr.${REGION}.amazonaws.com"
+aws ecr get-login-password | docker login --username AWS --password-stdin "${account}.dkr.ecr.${REGION}.amazonaws.com"
 docker tag "$local_tag" "${repo}:${tag}"
 docker push "${repo}:${tag}"
 echo "pushed ${repo}:${tag}; set ingest_image_tag = \"${tag}\""
