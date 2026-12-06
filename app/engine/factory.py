@@ -184,6 +184,9 @@ ENGINE_ARMS: dict[str, dict[str, bool]] = {
     "engine_nosql": {"use_sql": False},  # numeric plans go to the text path (calculator still on)
     "engine_nocalc": {"use_calc": False},  # no calc claims, no calc option in the prompt
     "engine_nowide": {"wide_context": False},  # top-k chunks only; no filing statements
+    "engine_noscope": {
+        "scoped": False
+    },  # no scoped lists for the plan's company and period (ADR-091)
 }
 
 
@@ -199,7 +202,9 @@ def engine_system(name: str = "engine", **kwargs: Any) -> System:
     system = EngineSystem(
         use_sql=flags.get("use_sql", True),
         use_calc=flags.get("use_calc", True),
-        retrieval_cfg=RetrievalConfig(wide_context=flags.get("wide_context", True)),
+        retrieval_cfg=RetrievalConfig(
+            wide_context=flags.get("wide_context", True), scoped=flags.get("scoped", True)
+        ),
         **kwargs,
     )
     system.name = name

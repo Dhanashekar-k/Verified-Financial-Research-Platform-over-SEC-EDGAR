@@ -83,7 +83,7 @@ COMPOSERS = {"sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
 # sonnet, which their recorded runs and cassettes used.
 SYSTEM_DEFAULT_COMPOSER = {
     "engine": "haiku",
-    **dict.fromkeys(("engine_nosql", "engine_nocalc", "engine_nowide"), "haiku"),
+    **dict.fromkeys(("engine_nosql", "engine_nocalc", "engine_nowide", "engine_noscope"), "haiku"),
     # B0 and B1 use the engine's writer so the comparison changes one thing (04_reframe.md)
     "b0": "haiku",
     "b1": "haiku",

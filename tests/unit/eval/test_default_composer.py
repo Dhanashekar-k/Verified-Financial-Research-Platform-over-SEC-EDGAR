@@ -14,7 +14,7 @@ def test_the_engine_defaults_to_the_writer_adr_012_picked() -> None:
 
 # The engine, its ablation arms and the fair baselines share one writer, so a comparison changes
 # one thing (ADR-053, ADR-056). The recorded baseline and the long-context system keep Sonnet.
-HAIKU = {"engine", "engine_nosql", "engine_nocalc", "engine_nowide", "b0", "b1"}
+HAIKU = {"engine", "engine_nosql", "engine_nocalc", "engine_nowide", "engine_noscope", "b0", "b1"}
 
 
 @pytest.mark.parametrize("system", sorted(HAIKU))

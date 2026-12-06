@@ -13,7 +13,8 @@ bonus and is never a filter: a wrong planner guess must not kill recall (M05 sec
 Scoped lists (ADR-091): when the plan names a company and a fiscal period, each query also gets a
 lexical and a dense list restricted to that company, to the plan's years and the years the year
 bonus prefers, one pair per source (EDGAR filings, FinanceBench PDFs), fused in the same RRF with
-the global lists. ``scoped=False`` is the ablation.
+the global lists. ``scoped=False`` (the arm ``engine_noscope``) is the ablation. The hard year
+filter (``year_mode="hard"``) never gets scoped lists.
 
 Wide context (ADR-053): when the plan names exactly one company and one or two fiscal years, the
 writer is also given that filing's primary statements (found by heading), after the top ``top_k``
@@ -61,10 +62,9 @@ _FORWARD = re.compile(
     r"(?i)\b(?:guidance|forecast\w*|outlook|expect\w*|plans?\s+to|planned\s+to)\b"
 )
 SCOPE_SOURCES = ("edgar_html", "financebench_pdf")  # the corpus's two filing sources (ADR-091)
-SCOPE_MAX_SCAN_TUPLES = (
-    200_000  # an iterative HNSW scan stops at 20,000 rows by default; a company's
-)
-# filings for two years are a few hundred rows among a million, so the stop would end the list early
+# An iterative HNSW scan stops after 20,000 tuples by default; the scope (company, years, one
+# source) is a small share of the table, so that stop could end a scoped list early.
+SCOPE_MAX_SCAN_TUPLES = 200_000
 WIDE_TOKEN_CAP = 60_000  # keeps the writer's prompt under Haiku's long-prompt tier
 WIDE_MAX_YEARS = 2
 FOLLOWING_CHUNKS = (
@@ -362,7 +362,7 @@ def retrieve(
         filters = {"ciks": filters["ciks"], "fiscal_years": []}
         rank_lists = run_lists(filters)
 
-    if cfg.scoped and cfg.filters and scope_applies(plan):
+    if cfg.scoped and cfg.filters and cfg.year_mode == "boost" and scope_applies(plan):
         rank_lists += run_scoped_lists()
 
     candidates = list(dict.fromkeys(cid for lst in rank_lists for cid in lst))

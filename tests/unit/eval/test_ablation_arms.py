@@ -42,6 +42,13 @@ def test_an_arm_switches_off_exactly_one_part(
     assert (full.use_sql, full.use_calc, full.retrieval_cfg.wide_context) == (True, True, True)
 
 
+def test_the_noscope_arm_switches_off_only_the_scoped_lists() -> None:
+    arm, full = engine_arm("engine_noscope"), SYSTEMS["engine"]()
+    assert isinstance(arm, EngineSystem) and isinstance(full, EngineSystem)
+    assert arm.retrieval_cfg.scoped is False and full.retrieval_cfg.scoped is True
+    assert (arm.use_sql, arm.use_calc, arm.retrieval_cfg.wide_context) == (True, True, True)
+
+
 def test_the_year_filter_flag_reaches_retrieval_and_the_results_config() -> None:
     parser_args = argparse.Namespace(year_filter=True)
     assert run.extra_from_args(parser_args) == {"year_mode": "hard"}

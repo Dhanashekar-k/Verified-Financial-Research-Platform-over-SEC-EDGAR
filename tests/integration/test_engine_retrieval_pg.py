@@ -303,6 +303,8 @@ def test_scoped_lists_add_the_companys_filings_for_the_period_to_the_fusion(
         expected |= {h.chunk_id for h in lexical_search(conn, or_query(q), limit=3, **kw)}
         expected |= {h.chunk_id for h in dense_search(conn, emb.vec, limit=3, **kw)}
     assert expected and expected <= set(on.chunk_ids)
+    added = set(on.chunk_ids) - set(off.chunk_ids)
+    assert {ds.ciks[ds.index_of(c)] for c in added} <= {1001}, "scoped lists stay in the company"
     assert on.n_candidates >= off.n_candidates and "lexical_scoped" in on.timings_ms
     assert "lexical_scoped" not in off.timings_ms
 
@@ -330,3 +332,15 @@ def test_a_plan_without_company_or_period_is_retrieved_exactly_as_before(
                 )
             )
         assert out[0].chunk_ids == out[1].chunk_ids and out[0].n_candidates == out[1].n_candidates
+
+
+def test_the_hard_year_filter_gets_no_scoped_lists(
+    conn: psycopg.Connection[Any], ds: Dataset
+) -> None:
+    p = plan(companies=[CompanyRef(mention="Co", cik=1001)], periods=[PeriodRef(fiscal_year=2021)])
+    res = retrieve(
+        conn, p, "dividend covenant", embedder=FakeEmbedder(ds, 5), reranker=None,
+        cfg=RetrievalConfig(year_mode="hard", rerank=False),
+    )  # fmt: skip
+    assert "lexical_scoped" not in res.timings_ms
+    assert {ds.years[ds.index_of(c)] for c in res.chunk_ids} == {2021}

@@ -68,6 +68,9 @@ judge-recal-v3: ## Sprint B: run correctness rubric v3 on calibration.jsonl, kap
 promote-gold: ## YOU run this after reviewing a draft: make promote-gold SET=narrative VERIFIED_BY=<name> | SET=unanswerable (no reviewer field; VERIFIED_BY ignored) | SET=analyst_v2 VERIFIED_BY=<name> | SET=adversarial_claims VERIFIED_BY=<name> (M4)
 	@test -n "$(SET)" || { echo "usage: make promote-gold SET=narrative VERIFIED_BY=<name> | SET=unanswerable"; exit 2; }
 	$(PY) python -m eval.gen.promote_gold $(SET) $(if $(VERIFIED_BY),--verified-by "$(VERIFIED_BY)",)
+promote-legacy-relabel: ## YOU run this after setting every Decision in eval/sets/drafts/legacy_fy_relabel_review.md: rewrites only the question text of accepted/edited legacy items and re-checksums (ADR-087); refuses while any is pending
+	@test -n "$(VERIFIED_BY)" || { echo 'usage: make promote-legacy-relabel VERIFIED_BY=<name>'; exit 2; }
+	$(PY) python -m eval.gen.legacy_relabel promote --verified-by "$(VERIFIED_BY)"
 gold-checksums: ## YOU run this after curating gold files; writes eval/sets/CHECKSUMS (M4)
 	$(PY) python -m eval.check_gold --write
 
