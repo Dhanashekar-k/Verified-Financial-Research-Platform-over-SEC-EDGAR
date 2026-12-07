@@ -613,7 +613,7 @@ class EngineSystem:
         diag.caveats = [
             *screen_caveats(plan.assumptions, said),
             *([decision.caveat] if decision.caveat else []),
-            *(f"Read '{mention}' as {name}." for mention, name in names_used.values()),
+            *(f"Read '{m}' as {name.rstrip('.')}." for m, name in names_used.values()),
         ]
 
         options: dict[str, Any] = {}
