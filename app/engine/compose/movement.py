@@ -40,6 +40,12 @@ _OR = re.compile(
     rf"(?i)(?P<head>\b(?:{_FALLS}|down|(?:{_FALL_NOUNS}) of)(?:\s+by)?\s+\$?\d[\d,.]*"
     rf"(?:%|\s+(?:thousand|million|billion|trillion))?(?:\s*\[\d+\])*,?\s+or\s+){_SIZE}"
 )
+# "... fell by $2.8 billion (-2.8%)": the same movement in brackets, straight after a fall
+_BRACKET = re.compile(
+    rf"(?i)(?P<head>\b(?:{_FALLS}|down|(?:{_FALL_NOUNS}) of)(?:\s+by)?\s+\$?\d[\d,]*(?:\.\d+)?"
+    rf"(?:%|\s+(?:thousand|million|billion|trillion|percentage points))?"
+    rf"(?:\s*\[\d+\])*\s*\(){_SIZE}"
+)
 _QUOTED = re.compile(r'("[^"]*"|\u201c[^\u201d]*\u201d)')
 _LOSS = re.compile(r"(?i)\bloss(?:es)?\b")
 _SENTENCE = re.compile(r"((?<=[.!?;])\s+|\n)")
@@ -98,7 +104,8 @@ def fall_wording(text: str, sizes: frozenset[str]) -> str:
         part = _CHANGE_WAS.sub(
             only(lambda m: f"{m['head']} a fall of {m['size']}{m['rest']}"), part
         )
-        return _OR.sub(only(lambda m: f"{m['head']}{m['size']}"), part)
+        part = _OR.sub(only(lambda m: f"{m['head']}{m['size']}"), part)
+        return _BRACKET.sub(only(lambda m: f"{m['head']}{m['size']}"), part)
 
     if not sizes:
         return text

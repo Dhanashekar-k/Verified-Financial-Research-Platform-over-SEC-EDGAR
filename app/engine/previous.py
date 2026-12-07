@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
+from app.engine.plan.fiscal_labels import label_shift
 from app.engine.plan.schema import QueryPlan
 
 
@@ -24,6 +25,27 @@ class PreviousTurn(BaseModel):
     # The earlier answer's text. The engine does not read it (it follows the plan); the naive
     # baseline B0, which has no plan, prepends it to its query and prompt.
     answer: str | None = None
+
+
+def one_shift(plan: QueryPlan) -> int | None:
+    """The label shift every resolved company of the plan shares, else None."""
+    shifts = {label_shift(c.cik) for c in plan.companies if c.cik is not None}
+    return shifts.pop() if len(shifts) == 1 else None
+
+
+def in_own_labels(previous: PreviousTurn) -> PreviousTurn:
+    """The kept plan holds the project's year keys; the planner and the user speak the company's own
+    labels (ADR-087). Without this, "the year before" after a January year end starts from the
+    wrong year. For companies that name years differently the engine keeps labels, or no periods
+    at all, so those are shown as they are."""
+    plan = previous.plan
+    if plan is None:
+        return previous
+    shift = one_shift(plan)
+    if not shift:
+        return previous
+    periods = [p.model_copy(update={"fiscal_year": p.fiscal_year + shift}) for p in plan.periods]
+    return previous.model_copy(update={"plan": plan.model_copy(update={"periods": periods})})
 
 
 def follow_up_message(previous: PreviousTurn, question: str) -> str:

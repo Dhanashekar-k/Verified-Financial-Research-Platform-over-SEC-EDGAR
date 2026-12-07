@@ -241,7 +241,7 @@ def _tag_units(metric: str, tag: str, ctx: VerifyContext) -> set[str]:
 
 
 def _base_period(result: NumericResult, ctx: VerifyContext) -> tuple[int, str]:
-    label = growth_base(result, ctx.plan)  # "FY2021" or "Q2 FY2021"
+    label = growth_base(result, ctx.plan, ctx.label_shifts)  # "FY2021" or "Q2 FY2021"
     period, _, year = label.rpartition("FY")
     return int(year), period.strip() or "FY"
 
