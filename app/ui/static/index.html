@@ -63,7 +63,7 @@
           <button type="button" id="up" aria-label="Helpful" title="Helpful">&#128077;</button>
           <button type="button" id="down" aria-label="Not helpful" title="Not helpful">&#128078;</button>
           <input id="comment" maxlength="2000" placeholder="Optional comment" aria-label="Optional comment" hidden>
-          <button type="button" id="send-fb" hidden>Send</button>
+          <button type="button" id="send-fb" hidden>Save comment</button>
           <span id="fb-msg" class="muted small" role="status"></span>
         </div>
         <form id="follow-form" class="follow">
@@ -79,7 +79,7 @@
 
     <section id="about" hidden>
       <h2>About</h2>
-      <p>Questions are answered from SEC 10-K filings. Numbers come from the filed XBRL facts through a typed query plan that code turns into SQL; the language model does not write SQL and does not do arithmetic. Text answers quote the filing, and a quote is checked to be a real substring of the passage it cites. When the filings do not support an answer the service says what it found and what is missing instead of guessing.</p>
+      <p>Questions are answered from SEC 10-K filings. Numbers come from the figures companies file with the SEC, through a typed query plan that code turns into SQL; the language model does not write SQL and does not do arithmetic. Text answers quote the filing, and a quote is checked to be a real substring of the passage it cites. When the filings do not support an answer the service says what it found and what is missing instead of guessing.</p>
       <h3>Limits</h3>
       <ul>
         <li>S&amp;P 500 companies, annual filings, fiscal 2020 to 2025. Quarterly text is not searched.</li>
@@ -89,7 +89,7 @@
       <h3>Privacy</h3>
       <p>Your questions, the answers and your feedback are logged against your invite code to improve the system. Do not enter personal data.</p>
       <h3>Data sources</h3>
-      <p>SEC EDGAR filings and XBRL data. FinanceBench questions (CC BY-NC 4.0) were used for evaluation only.</p>
+      <p>SEC EDGAR filings and their structured financial data. FinanceBench questions (CC BY-NC 4.0) were used for evaluation only.</p>
       <button id="about-close" class="link" type="button">Back</button>
     </section>
   </main>

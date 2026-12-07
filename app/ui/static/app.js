@@ -233,21 +233,29 @@
   }
 
   // --- feedback ------------------------------------------------------------------------------
+  // A thumbs click saves at once. A comment updates the same record when it is sent or left.
+  async function saveFeedback() {
+    if (!current || !rating) return;
+    var asked = current.request_id;
+    var payload = { request_id: asked, rating: rating };
+    if ($("comment").value.trim()) payload.comment = $("comment").value.trim();
+    var ok = false;
+    try { ok = (await call("/v1/feedback", { method: "POST", body: JSON.stringify(payload) })).ok; } catch (e) { ok = false; }
+    if (current && current.request_id === asked) {
+      $("fb-msg").textContent = ok ? (payload.comment ? "Saved with your comment. Thank you." : "Saved. Thank you.") : "Feedback could not be saved.";
+    }
+  }
   function pick(v) {
     rating = v;
     $("up").classList.toggle("on", v === 1); $("down").classList.toggle("on", v === -1);
     show($("comment"), true); show($("send-fb"), true);
+    return saveFeedback();
   }
-  $("up").addEventListener("click", function () { pick(1); });
-  $("down").addEventListener("click", function () { pick(-1); });
-  $("send-fb").addEventListener("click", async function () {
-    if (!current || !rating) return;
-    var payload = { request_id: current.request_id, rating: rating };
-    if ($("comment").value.trim()) payload.comment = $("comment").value.trim();
-    var r = await call("/v1/feedback", { method: "POST", body: JSON.stringify(payload) });
-    $("fb-msg").textContent = r.ok ? "Thank you." : "Feedback could not be saved.";
-    if (r.ok) show($("send-fb"), false);
-  });
+  $("up").addEventListener("click", function () { return pick(1); });
+  $("down").addEventListener("click", function () { return pick(-1); });
+  $("send-fb").addEventListener("click", saveFeedback);
+  $("comment").addEventListener("change", saveFeedback);
+  $("comment").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); return saveFeedback(); } });
 
   // --- about ---------------------------------------------------------------------------------
   $("about-btn").addEventListener("click", function () { show($("about"), true); show($("app"), false); show($("gate"), false); });
