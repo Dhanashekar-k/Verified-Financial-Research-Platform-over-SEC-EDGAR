@@ -1,0 +1,24 @@
+{
+  "source": "docker logs edgarqa-api on the serving box, read over SSM on 2026-12-07 after T7; counts typed in from that output (the log itself is not kept). Access-log status of POST /v1/ask.",
+  "last_6h_status_counts": {
+    "200": 53628,
+    "429": 2,
+    "500": 242,
+    "503": 98
+  },
+  "http_500_cause": "every one of the 242 'unhandled error' tracebacks is FileNotFoundError: [Errno 2] No such file or directory: '/app/eval/gen/numeric_metrics_verified.txt' (8h window: 484 FileNotFoundError lines = 2 per traceback)",
+  "http_500_times_utc_4h_window": "all FileNotFoundError lines fall between 06:04Z and 06:12Z (38, 60, 58, 66, 57, 57, 50, 48, 50 lines per minute-of-hour bucket), i.e. the T8a runs; none outside that window in the 4h read",
+  "http_503": "98 in the 6h window, cause not looked at (a 503 is also the designed spend_cap_reached and busy answer, ADR-070, ADR-072)",
+  "t7_window_06_26_to_06_40Z": {
+    "200_by_minute": {
+      "06:27": 1,
+      "06:28": 4,
+      "06:29": 6,
+      "06:30": 5
+    },
+    "429": {
+      "06:30": 2
+    }
+  },
+  "k6_error_sum_T8a_from_T8a_json": "error_rate x requests over the 7 runs is about 413, against 242 + 98 = 340 5xx in the 6h log; the difference is not reconciled"
+}

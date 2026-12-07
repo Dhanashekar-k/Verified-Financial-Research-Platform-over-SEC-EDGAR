@@ -4,11 +4,11 @@ Draft for Shekar to rehearse and rewrite in your own voice. **Nothing here was r
 
 ## Before you start (not on camera)
 
-- **Use a fresh invite code and a fresh key, and make at most 5 asks.** The per-key limit is a burst of 5 and a refill of 20 an hour (`app/api/config.py`: `rate_capacity` 5, `rate_refill_per_hour` 20), taken *before* the cache lookup, so a cached ask still spends a token. The sixth ask inside a few minutes gets `429` with a wait time. The script uses 4 asks and leaves one spare.
+- **Make a handful of asks, no more than about 15 (the burst) in a row.** Since 2026-12-07 the box allows a burst of 15 and a refill of 60 an hour for every key (ADR-101, `/opt/edgarqa/api.override.env`; the code defaults are 5 and 20), taken *before* the cache lookup, so a cached ask still spends a token. A key that runs dry gets `429` with a wait time (in the T7 run it did after 18 answers in about 3 minutes, `load/results/box_log_counts_2026-12-07.json`). The script uses 4 asks.
 - **The box must be up** (`make status`), `/v1/health` must answer, and the daily spend cap (5.00 since 2026-12-07) must not be spent (`make llm-spend`). The dollar cost of this exact list of asks is NOT MEASURED; the smoke asks cost $0.0139 (numeric), $0.0540 (text) and $0.00007 (refusal) each (`smoke_2026-12-07.json`, one ask each).
 - **Open the Jaeger tunnel before you start** (runbook section 6, a Session Manager port-forward to 16686 on the box) so the last beat is one click.
 - **Rehearse each ask once the day before** and write down what you actually saw. If a question changes its answer, swap it; do not edit the script to match what you hoped for.
-- Avoid these ids when picking alternates: in the same recorded run 12 of 244 answers show a raw `{r1}` where a number should be (e.g. av2-D2-001 "Accenture plc at {r1}"), so a ranking question may print it. Count of `\{r\d+\}` in `per_question[].answer_markdown` of that file; also reported in `docs/review/15_track_l_and_e_prep.md`.
+- The `{r1}` leak (12 of 244 recorded answers showed it, e.g. av2-D2-001 "Accenture plc at {r1}") is fixed in v0.2.1 (ADR-100): the live smoke of av2-A1-002, av2-D2-001 and av2-C1-001 showed the figures filled (`eval/results/sprint_c_part2b/smoke_2026-12-07_v0.2.1.json`). The latencies in the recorded dev file are replay times; the live ones are in `docs/results.md` (T7).
 
 ## The five beats
 
@@ -41,7 +41,7 @@ Ask: **"What was Alexandria Real Estate Equities' cost of revenue in 2022?"** (a
 Recorded: it declines, and shows what it found (total revenues for 2022 of $33,052 thousand and total expenses of $277,647 thousand, "a total that is not broken out into cost of revenue") and what is missing (an explicit cost of revenue line). Say: "A refusal is an answer. It tells you which numbers it did find and which one it could not." If you want the out-of-scope kind as well: "Will Tesla's stock price go up next year?" (live smoke ask: refused, `out_of_scope`, $0.00007, 1,238 ms), but that is a fifth ask.
 
 ### 2:35 to 3:00. The cost and latency trace
-Open Jaeger (http://localhost:16686, service `edgarqa-api`), find the `api.ask` trace of the text ask. Show the child spans (`api.spend`, `api.engine`, the model calls) with `model`, `input_tokens`, `output_tokens`, `cost_usd`. Say: "Every stage is a span with its tokens and dollars; the 19 seconds are mostly the writer, not the database." *That last sentence is a guess until you read the real trace; replace it with what the spans show.* Per-stage p50 and p95 across many questions come from `make latency-report` (T7), which is NOT MEASURED until Track L's live sample runs.
+Open Jaeger (http://localhost:16686, service `edgarqa-api`), find the `api.ask` trace of the text ask. Show the child spans (`api.spend`, `api.engine`, the model calls) with `model`, `input_tokens`, `output_tokens`, `cost_usd`. Say: "Every stage is a span with its tokens and dollars; the 19 seconds are mostly the writer, not the database." *That last sentence is a guess until you read the real trace; replace it with what the spans show.* Per-stage p50 and p95 across the T7 sample are in `load/results/T7_server_side_2026-12-07.json`: across all 18 asks (numeric and narrative mixed) `engine.compose`, the writer call, was the largest single stage at p50 11.2 s, then `engine.retrieve` 3.8 s, `engine.plan` 1.1 s, `engine.compile` 21 ms; no narrative-only stage figure exists, and retrieval is not split into embedding, rerank and database time. A narrative ask took p50 21.7 s in total.
 
 ## If something goes wrong
 

@@ -119,8 +119,8 @@ The pre-registered rule for the engine against B0 on FinanceBench dev ("more cor
 
 | measurement | value |
 |---|---|
-| Load: cached path, numeric path, retrieval path (T8) | NOT MEASURED |
-| Latency of uncached live questions (T7) | NOT MEASURED |
+| Load, stubbed model calls, one box, through CloudFront (T8; `load/results/T8a.json`, `T8b.json`, `T8c.json`) | cached path: **200 requests/s** with p95 <= 100 ms (T8b); numeric path: NOT MEASURED, no rate met p99 < 150 ms (T8a; the errors include a packaging defect that is not yet fixed, v0.2.2 not approved, `docs/results.md`); retrieval path: NOT MEASURED, no rate met the error limit (T8c) |
+| Latency of uncached live questions (T7; `load/results/T7_server_side_2026-12-07.json`, `load/results/T7_live.json`) | 18 answers, p50 18.4 s, p95 25.8 s; numeric p50 3.0 s, narrative p50 21.7 s; $0.718 for the 18 (Haiku writer). 2 of the 20 asks got HTTP 429 and k6 counted 4 failures, so the sample is smaller than planned (`docs/results.md`) |
 | Freshness, filing accepted to searchable (T10) | NOT MEASURED |
 | Router: planner calls saved, live latency | NOT MEASURED (ADR-097) |
 

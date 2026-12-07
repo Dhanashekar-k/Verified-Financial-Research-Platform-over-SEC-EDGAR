@@ -304,3 +304,12 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **Shipped:** `main` fast-forwarded, tag `v0.2.0`, deploy run 47739864635 green, smoke through CloudFront (numeric, text, refusal, Hormel chunk click-through all 200), smoke key revoked, tester-11 to tester-20 created.
 - **Mistake:** a `longctx` run without `--composer haiku` cost $5.19; the results files total about $7.54 against the $5 allowance. Quarantined in `eval/results/superseded/`.
 - **Next:** family B contract change (Shekar), the 06:00Z ingestion check, Sprint U.
+
+## 2026-12-07 (Track L, `{rN}` hotfix, v0.2.1, load runs)
+
+- **Done:** spend cap 5.00 and rate limit 15/60 on the box (ADR-101); T1/T2/T2b from recorded Glue runs (ADR-099); README and demo drafts, fresh-clone test; `{rN}` hotfix (ADR-100, found after seeing dev results, scorer rule included, 15 arms replayed at $0, no question changed state); v0.2.1 tagged and deployed (run 47759755910), smoke through CloudFront incl. av2-A1-002; T8 and T7 parsed, `make latency-report` and `make usage-report` run, load key 5 revoked.
+- **Decisions:** kept the `eval/metrics.py` hunk (Shekar confirmed); bumped `API_VERSION` and refreshed the OpenAPI snapshot (it still said 0.1.0).
+- **Found:** the image lacks `eval/gen/numeric_metrics_verified.txt`, so the stub load hits 500s and a real fallback could too (not fixed; needs approval, v0.2.2). T8c unexplained. T7 got 18 answers because the new rate limit still ran dry.
+- **Mistake:** my `printenv` filter on the box printed the CloudFront origin-verify secret once.
+- **API dollars:** T7 $0.7181, smoke $0.0243, rescore $0; see `docs/review/15_track_l_and_e_prep.md`.
+- **Next:** decide on v0.2.2; Sprint U/D per `docs/review/08_fast_finish.md`.

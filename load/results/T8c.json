@@ -1,0 +1,109 @@
+{
+  "test": "T8c",
+  "generator": "CloudShell us-east-2",
+  "thresholds": {
+    "p99_ms": null,
+    "p95_ms": null,
+    "max_error_rate": 0.01
+  },
+  "runs": [
+    {
+      "file": "T8c_5.json",
+      "stub": true,
+      "target_rate": 5,
+      "achieved_rps": 1.7999496911861375,
+      "requests": 162,
+      "error_rate": 0.1419753086419753,
+      "dropped_iterations": 118,
+      "latency_ms": {
+        "p50": 33264.3318195,
+        "p95": 45556.08949125,
+        "p99": 47774.74851993,
+        "max": 48739.737945
+      },
+      "meets_thresholds": false
+    },
+    {
+      "file": "T8c_10.json",
+      "stub": true,
+      "target_rate": 10,
+      "achieved_rps": 1.5888593098718928,
+      "requests": 143,
+      "error_rate": 0.1888111888111888,
+      "dropped_iterations": 431,
+      "latency_ms": {
+        "p50": 42939.797662,
+        "p95": 59407.6852145,
+        "p99": 59995.95472586,
+        "max": 59997.141058
+      },
+      "meets_thresholds": false
+    },
+    {
+      "file": "T8c_20.json",
+      "stub": true,
+      "target_rate": 20,
+      "achieved_rps": 1.5777286452391874,
+      "requests": 142,
+      "error_rate": 0.352112676056338,
+      "dropped_iterations": 1025,
+      "latency_ms": {
+        "p50": 45240.755923,
+        "p95": 59996.38302065,
+        "p99": 59997.05401028,
+        "max": 60000.931098
+      },
+      "meets_thresholds": false
+    },
+    {
+      "file": "T8c_40.json",
+      "stub": true,
+      "target_rate": 40,
+      "achieved_rps": 1.8666417348870752,
+      "requests": 168,
+      "error_rate": 0.7916666666666666,
+      "dropped_iterations": 2227,
+      "latency_ms": {
+        "p50": 59995.293194,
+        "p95": 59997.18879165,
+        "p99": 60000.6612887,
+        "max": 60000.982578
+      },
+      "meets_thresholds": false
+    },
+    {
+      "file": "T8c_60.json",
+      "stub": true,
+      "target_rate": 60,
+      "achieved_rps": 2.8110650864794717,
+      "requests": 253,
+      "error_rate": 0.9723320158102767,
+      "dropped_iterations": 3342,
+      "latency_ms": {
+        "p50": 59995.905134,
+        "p95": 59998.3500852,
+        "p99": 60000.9263164,
+        "max": 60001.143026
+      },
+      "meets_thresholds": false
+    },
+    {
+      "file": "T8c_80.json",
+      "stub": true,
+      "target_rate": 80,
+      "achieved_rps": 4.741481172688482,
+      "requests": 320,
+      "error_rate": 1,
+      "dropped_iterations": 4481,
+      "latency_ms": {
+        "p50": 59996.001625,
+        "p95": 59996.96716545,
+        "p99": 59997.15318412,
+        "max": 59997.173225
+      },
+      "meets_thresholds": false
+    }
+  ],
+  "max_passing_rate": "NOT MEASURED",
+  "source": "k6 handleSummary files in load/results/raw"
+}

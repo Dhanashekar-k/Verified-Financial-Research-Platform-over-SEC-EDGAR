@@ -1,0 +1,29 @@
+{
+  "test": "T7_live",
+  "generator": "CloudShell us-east-2",
+  "thresholds": {
+    "p99_ms": null,
+    "p95_ms": null,
+    "max_error_rate": 0.01
+  },
+  "runs": [
+    {
+      "file": "T7_live.json",
+      "stub": false,
+      "target_rate": null,
+      "achieved_rps": 0.05991783374693493,
+      "requests": 20,
+      "error_rate": 0.2,
+      "dropped_iterations": 0,
+      "latency_ms": {
+        "p50": 16517.448872,
+        "p95": 59990.81461455,
+        "p99": 59998.90430611,
+        "max": 60000.926729
+      },
+      "meets_thresholds": false
+    }
+  ],
+  "max_passing_rate": "NOT MEASURED",
+  "source": "k6 handleSummary files in load/results/raw"
+}

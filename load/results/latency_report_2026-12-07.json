@@ -1,0 +1,94 @@
+{
+  "per_route": [
+    {
+      "route": "narrative",
+      "cached": false,
+      "n": 14,
+      "p50_ms": 19976,
+      "p95_ms": 27859
+    },
+    {
+      "route": "narrative",
+      "cached": true,
+      "n": 1,
+      "p50_ms": 6,
+      "p95_ms": 6
+    },
+    {
+      "route": "numeric",
+      "cached": false,
+      "n": 15,
+      "p50_ms": 3792,
+      "p95_ms": 19103
+    },
+    {
+      "route": "out_of_scope",
+      "cached": false,
+      "n": 2,
+      "p50_ms": 1283,
+      "p95_ms": 1320
+    }
+  ],
+  "per_stage_uncached": [
+    {
+      "stage": "api.build",
+      "n": 31,
+      "p50_ms": 2.6,
+      "p95_ms": 6.2
+    },
+    {
+      "stage": "api.cache",
+      "n": 31,
+      "p50_ms": 8111.9,
+      "p95_ms": 24127.0
+    },
+    {
+      "stage": "api.engine",
+      "n": 31,
+      "p50_ms": 4562.7,
+      "p95_ms": 23486.1
+    },
+    {
+      "stage": "api.rate_limit",
+      "n": 31,
+      "p50_ms": 3.8,
+      "p95_ms": 10.4
+    },
+    {
+      "stage": "api.spend",
+      "n": 31,
+      "p50_ms": 9.3,
+      "p95_ms": 50.6
+    },
+    {
+      "stage": "engine.compile",
+      "n": 15,
+      "p50_ms": 21.8,
+      "p95_ms": 79.7
+    },
+    {
+      "stage": "engine.compose",
+      "n": 27,
+      "p50_ms": 3509.0,
+      "p95_ms": 18107.0
+    },
+    {
+      "stage": "engine.plan",
+      "n": 31,
+      "p50_ms": 1326.6,
+      "p95_ms": 1943.3
+    },
+    {
+      "stage": "engine.retrieve",
+      "n": 16,
+      "p50_ms": 4055.5,
+      "p95_ms": 5635.9
+    },
+    {
+      "stage": "engine.verify",
+      "n": 27,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0
+    }
+  ]
+}
