@@ -255,3 +255,7 @@ replay_pid*.log
 
 # Terraform lock files: only envs/dev keeps one (the modules are initialised only for terraform test)
 infra/terraform/modules/**/.terraform.lock.hcl
+
+# Tester questions and their labels stay on this machine (never committed)
+eval/results/users/*_questions.jsonl
+eval/results/users/*_triage.jsonl
