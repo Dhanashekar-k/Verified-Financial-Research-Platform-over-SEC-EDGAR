@@ -1,8 +1,11 @@
 """Company mention -> CIK (M05 section 3.2): code resolves companies, the LLM never returns a CIK.
 
 Stages, first one that finds anything wins: exact ticker (an ALL-CAPS mention) -> exact
-normalized name -> alias -> guarded rapidfuzz over the tracked companies. More than one distinct
-CIK from a stage means the mention is ambiguous (``needs_clarification``); no match returns ``[]``.
+normalized name -> alias -> a short form (a ticker in any case, or the first words of a listed name)
+-> guarded rapidfuzz over the tracked companies. More than one distinct CIK from a stage means the
+mention is ambiguous (``needs_clarification``); no match returns ``[]``. When several short-form
+matches remain and only one of them has a ticker, that listed company is meant (ADR-109). A ticker
+or a lone word that is also an everyday word ("all", "first", "home") is never a short form.
 A wrong CIK is worse than a miss, so the fuzzy stage is strict. It accepts only (a) a typo: the same
 number of words as a company name, every word equal except one that is a single edit away (a
 transposition counts as one) and at least 6 letters long, so "Microsft" is Microsoft but "Cooper
@@ -45,8 +48,24 @@ _NOISE = frozenset(
 _TAIL_NOISE = frozenset("nv sa ag de new".split())
 _STOP = frozenset({"and", "the"})
 _TICKER_SHAPE = re.compile(r"[A-Za-z][A-Za-z0-9.\-]{0,9}")
+# Tickers on the list that are also everyday words: in lower or mixed case they are the word.
+_WORD_TICKERS = frozenset(
+    """all amp app are ball be cat coin coo cop cost dash de deck dis doc dow echo ed el fast fix
+    flex gen has hood hum ice it key lite low ma mar mas met mo ni now on peg reg so tech
+    well""".split()
+)
+# A lone word that starts a listed name but is not how anyone names that company.
+_GENERIC_FIRST = frozenset(
+    """advanced align applied arch arthur automatic best boston capital cardinal charles charter
+    church cincinnati comfort consolidated crown digital expand extra fair federal fifth first foot
+    franklin genuine global globe henry home host hunt illinois interactive invitation iron jack
+    live martin morgan northern norwegian parker philip price principal quest ralph raymond realty
+    regency republic royal simon smith snap southwest stanley state steel super take tractor union
+    universal waste west western""".split()
+)
+MIN_SHORT_WORD = 4
 
-MatchKind = Literal["ticker", "name", "alias", "fuzzy"]
+MatchKind = Literal["ticker", "name", "alias", "short", "fuzzy"]
 
 
 class CompanyRecord(BaseModel):
@@ -195,7 +214,11 @@ class CompanyIndex:
         for v in variants:
             if v in self._by_alias:
                 return self._sorted([self._match(c, "alias", 100.0) for c in self._by_alias[v]])
-        # 4. strict fuzzy: a one-word typo, or the start of one longer name
+        # 4. a short form: a ticker in any case, or the first word(s) of a listed name
+        short = self._short_form(bare, variants)
+        if short:
+            return self._sorted([self._match(c, "short", 100.0) for c in short])
+        # 5. strict fuzzy: a one-word typo, or the start of one longer name
         best: dict[int, float] = {}
         for v in variants:
             for name in self._names:
@@ -208,6 +231,25 @@ class CompanyIndex:
                 for cik in self._by_name[name]:
                     best[cik] = max(best.get(cik, 0.0), score)
         return self._sorted([self._match(c, "fuzzy", s) for c, s in best.items()])
+
+    def _short_form(self, bare: str, variants: Sequence[str]) -> set[int]:
+        found: set[int] = set()
+        lower = bare.casefold()
+        if _TICKER_SHAPE.fullmatch(bare) and len(bare) > 1 and lower not in _WORD_TICKERS:
+            found |= self._by_ticker.get(normalize_ticker(bare), set())
+        for v in variants:
+            words = v.split()
+            if len(words) == 1 and (len(v) < MIN_SHORT_WORD or v in _GENERIC_FIRST):
+                continue
+            for name, ciks in self._by_name.items():
+                name_words = name.split()
+                starts = len(name_words) > len(words) and name_words[: len(words)] == words
+                # "ExxonMobil" for "Exxon Mobil": the same letters, written as one word
+                glued = len(words) == 1 and len(name_words) > 1 and "".join(name_words) == v
+                if starts or glued:
+                    found |= ciks
+        listed = {c for c in found if self.records[c].ticker}
+        return listed if len(found) > 1 and len(listed) == 1 else found
 
     def suggest(self, mention: str, limit: int = 5) -> list[CompanyMatch]:
         """Unguarded fuzzy candidates, for the clarification question only (never a resolution)."""
