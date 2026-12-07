@@ -1,0 +1,69 @@
+{
+ "judge": "eval/judges/drafts/calibration_v3_judge.jsonl (rubric correctness-v3, claude-sonnet-5-5, calibration_v3_kappa.json)",
+ "target": 0.7,
+ "labels_at_453621c": {
+  "kappa": 0.6854700854700851,
+  "n": 46,
+  "agree": 42,
+  "labels_sha256": "494b5d39528147af24644d2bfd6d7c662f1792ec2bef691c0b34355bb5385bff",
+  "set_by": "Shekar (Nov 25, rubric v2 labels; a035a33)",
+  "clears_target": false
+ },
+ "labels_at_HEAD_f23f38c": {
+  "kappa": 0.7759740259740261,
+  "n": 46,
+  "agree": 43,
+  "labels_sha256": "99cd5c13571fb46b597c05d2ffcc1dd35cce8948f76d105e58ba5748df80ae97",
+  "set_by": "Shekar's labels with 1 change by Claude (fb-01328, correct to incorrect, rubric v3, blind of the judge output; eval/judges/drafts/calibration_v3_relabel.md)",
+  "clears_target": true
+ },
+ "labels_differing_453621c_to_HEAD": [
+  {
+   "id": "fb-01328",
+   "from": "correct",
+   "to": "incorrect",
+   "judge": "incorrect",
+   "changed_by": "Claude"
+  }
+ ],
+ "judge_disagrees_at_HEAD": [
+  {
+   "id": "fb-01107",
+   "label": "correct",
+   "judge": "incorrect"
+  },
+  {
+   "id": "fb-00215",
+   "label": "incorrect",
+   "judge": "correct"
+  },
+  {
+   "id": "fb-01028",
+   "label": "incorrect",
+   "judge": "refused"
+  }
+ ],
+ "judge_disagrees_at_453621c": [
+  {
+   "id": "fb-01107",
+   "label": "correct",
+   "judge": "incorrect"
+  },
+  {
+   "id": "fb-00215",
+   "label": "incorrect",
+   "judge": "correct"
+  },
+  {
+   "id": "fb-01328",
+   "label": "correct",
+   "judge": "incorrect"
+  },
+  {
+   "id": "fb-01028",
+   "label": "incorrect",
+   "judge": "refused"
+  }
+ ],
+ "note": "The rise from 0.685 to 0.776 comes from ONE label that Claude changed. Neither number is Shekar-labelled under rubric v3 for the 12 flagged items: Claude read all 12 (11 kept Shekar's Nov-25 label, 1 changed). Cite both."
+}

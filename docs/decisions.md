@@ -733,3 +733,23 @@ The corrected current-debt value is a derived value whose inputs are the part fa
 **How to revisit:** if SEC publishes weekend indexes, or changes the error body, `test_discover.py` (`test_an_s3_access_denied_index_is_absent_like_a_404`, `test_a_real_403_block_is_still_an_error`) shows what to adapt.
 
 **Update (2026-12-06, ingestion end to end):** the 15 messages on `serving-loads` and the 0 embeddings on 12-01 and 12-02, both listed above as not diagnosed, are explained. (1) The incremental loader had never been installed on the box (runbook M10 step 5 was not run); installing it hit two bugs, a systemd `ProtectHome=true` that hid the venv's interpreter under `/root` (exit 127 on every start) and a serving bundle without `pipelines/ingest/ingest_log.py` (each delta applied, then returned to the queue). Both are fixed with tests; the queue drained to 0 with an empty DLQ and all 13 filings are `searchable`. (2) 12-01 and 12-02 had only 10-Q filings, and ADR-037 embeds only 10-K chunks, so 0 embeddings is the design. Evidence: `eval/results/sprint_c_part2b/ingest_end_to_end.json`.
+
+## ADR-094: Who checked which gold, and what "verified" means here (2026-12-07)
+**Status:** accepted (Shekar's Sprint C part 2b prompt, item 2). Documentation only: no gold, engine or contract change. It is the recorded exception to the completeness bar in `CLAUDE.md` ("human-anchored gold").
+**Context:** Shekar promoted the gold in `f23f38c` (analyst_v2, adversarial claims, 14 legacy year labels, rubric-v3 judge labels). Part of the checking was done by Claude, at Shekar's request, and the per-row field `verified_by` exists only on family E (`eval/sets/analyst_v2/family_e.jsonl`, `summary.json` `verified_by`). Without a written record a table could read as "human-verified" when it is not.
+**Decision (the attribution, from the review sheets' "Checked by" lines and verdicts; counts re-read from the sheets on 2026-12-07):**
+
+| gold | rows | checked by | where |
+|---|---|---|---|
+| analyst_v2 numeric review sheet (A to D, F) | 35 | **Shekar 31**, **Claude 4** | `eval/sets/drafts/analyst_v2/review_numeric.md` (31 plain `agree`, 4 `agree checked by Claude`) |
+| injected-error set (`adversarial_claims`, 339 rows) | 20 reviewed | **Claude 20**, mechanical check against the cited facts | `eval/sets/drafts/adversarial_review.md`, `adversarial_claims.summary.json` (`verified_by`) |
+| legacy fiscal-year labels (dev 4, test 10) | 14 | **Claude 14**, against each 10-K's cover data | `legacy_fy_relabel_review.md`, `legacy_fy_relabel_applied.json` |
+| family E text (60 drafted items) | 60 | **Claude 60**: 35 rejected, 20 accepted, 5 edited; 25 kept (E1 0, E2 25) | `review_text.md` |
+| judge calibration, rubric v3 relabel (12 flagged of 46) | 12 | **Claude 12** (11 kept Shekar's Nov 25 label, 1 changed); the other 34 labels are Shekar's | `eval/judges/drafts/calibration_v3_relabel.md` |
+
+**Consequences (rules for every table, the README and the resume notes):**
+1. **Family E is LLM-drafted and Claude-reviewed. It is not human-verified.** The same holds for the injected-error set, the 14 legacy year labels and the 12 rubric-v3 relabels. Never write "human-verified" for any of them. Numeric rows are Shekar-verified for 31 of 35 sampled rows; the 428 numeric rows of A to D are otherwise machine-built from XBRL facts with a second source (424 `match`, 4 `unchecked`: av2-A1-017, av2-A3-013, av2-B1-028, av2-C3-023; family F has 55 numeric rows, all `match`, and 55 text-style rows `n/a`).
+2. **E1 has 0 items (generator failed):** 34 drafts were unusable (draft note `usable=False`) and 1 was rejected. No redraw; the family E result is E2 only, 25 items.
+3. **Judge kappa is always reported with both label sets** (`eval/results/sprint_c_part2b/judge_kappa_v3_two_label_sets.json`): the rubric-v3 judge against the labels as of `453621c` (before any Claude relabel) is **0.685** (n 46, 42 agree), below the 0.70 target; against the labels at HEAD (`f23f38c`) it is **0.776** (n 46, 43 agree). They differ in exactly one label, fb-01328, changed from `correct` to `incorrect` **by Claude**, blind of the judge output. The higher number must not be cited alone as clearing the target; Shekar did not label that item under rubric v3. The recorded `eval/judges/kappa.json` holds 0.776.
+4. `CLAUDE.md`'s completeness bar says AI drafting is fine for test-input sets and that verified gold stays human-authored and human-promoted. This ADR records where that was not fully true in practice; the promotion was Shekar's, the checking was not.
+**How to revisit:** if Shekar reviews any of these sheets himself, change the row's attribution here and in the sheet; do not rewrite history.
