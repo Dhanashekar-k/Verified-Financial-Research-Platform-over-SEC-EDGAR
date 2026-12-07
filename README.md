@@ -130,19 +130,24 @@ This matters for how far to trust the table. 31 of 35 sampled numeric rows were 
 
 ## How to reproduce
 
-You need `uv`, Python 3.12 (uv installs it), JDK 17 for the Spark tests, `make`, and Docker for the local stack. No AWS account, SEC access or API key is needed for steps 1 to 4: tests never call real services, and the eval cassettes are in the repo.
+You need `uv`, `make`, JDK 17 (Spark tests; the Makefile finds Homebrew's `openjdk@17` or a Debian JDK 17, or set `JAVA_HOME`), and Docker only for item 4 below. Python 3.12 is installed by uv. The commands in the block need no AWS account, no SEC access and no API key: the tests never call real services. They were run from a fresh clone on 2026-12-07 on a Mac, in separate pieces, not as one script (`docs/review/15_track_l_and_e_prep.md`).
 
 ```bash
-git clone <this repository> && cd edgar-verified-qa
-uv sync                    # project + dev group
-make lint                  # ruff, ruff format --check, mypy --strict on app/engine and app/llm
-make test                  # unit and property tests; nothing live
-make check-gold            # gold files match eval/sets/CHECKSUMS
+git clone https://github.com/Dhanashekar-k/Verified-Financial-Research-Platform-over-SEC-EDGAR.git edgar-verified-qa
+cd edgar-verified-qa
+uv sync --all-groups       # not plain `uv sync`: the tests import the spark, api and ml groups
+make fetch-model           # downloads the pinned bge-small ONNX model from Hugging Face (data/models); 48 tests need it
+make lint                  # ruff, ruff format --check, mypy --strict on app/engine and app/llm (7 s)
+make check-gold            # gold files match eval/sets/CHECKSUMS (under 1 s)
+make test                  # unit and property tests, nothing live (about 7.5 minutes)
+make report                # regenerates the auto tables of docs/results.md from eval/results/*.json, $0; it rewrites that file
 ```
 
-4. **Replay an evaluation at $0** from the recorded model calls: `make bench SYSTEM=baseline SPLIT=dev MODE=replay` (writes `eval/results/`; the `engine` system also needs the serving Postgres, below).
-5. **Run the API with the mock engine and the one-page UI**: `make up` (Postgres + pgvector, Redis, Jaeger; **port 5432 must be free**), then `make api-dev` and open http://localhost:8000. The mock engine has no filings and no model.
-6. **Rebuild the real corpus (spends AWS money; you run these, with your own account).** The lake is built by Glue jobs (`make glue-deploy YES=1`, then the jobs named in `docs/plan/M01_xbrl_lakehouse.md` to `M03_serving_and_embeddings.md`), exported with `make export VERSION=1` and loaded into the box's Postgres (`make remote-load`). The live engine needs `EDGARQA_ANTHROPIC_API_KEY`. Infrastructure is Terraform under `infra/terraform` (`make tf-plan`; read the plan before `make tf-apply`); deploys are by tag (`make deploy TAG=vX.Y.Z YES=1`). `docs/runbook.md` has the order, the rollback and the incident table.
+1. `make test` after only `uv sync` fails at collection (60 errors: no `psycopg`, `pyspark`, `fastapi`, `pyarrow`); after `uv sync --all-groups` and before `make fetch-model`, 48 embedding and ingestion tests error with "embedding model not found".
+2. **Re-running the evaluations is not a clone-and-go step.** `make bench ... MODE=replay` replays the recorded model calls (no API spend), but the retrieval still runs against the serving Postgres with the loaded corpus (`EDGARQA_SERVING_DSN`), which a fresh clone does not have. It is reproduced only after item 5. `make verify-adversarial` and `make verify-ablation` fail in a fresh clone (the first on an input-format error, the second because the saved trace is not the one the verdicts were given for); they are older targets that were not repaired.
+3. The recorded results are in `eval/results/` and `docs/milestones/`; the cassettes of the model calls are under `eval/cassettes/`.
+4. **The local stack and the mock-engine UI (not run in the fresh-clone test).** `make up` starts Postgres + pgvector, Redis and Jaeger; **host port 5432 must be free**, and on a machine that already runs a Postgres there it will not start. Then `make api-dev` and open http://localhost:8000. The mock engine has no filings and no model.
+5. **Rebuild the real corpus (spends AWS money; you run these, with your own account).** The lake is built by Glue jobs (`make glue-deploy YES=1`, then the jobs named in `docs/plan/M01_xbrl_lakehouse.md` to `M03_serving_and_embeddings.md`), exported with `make export VERSION=1` and loaded into the box's Postgres (`make remote-load`). The live engine needs `EDGARQA_ANTHROPIC_API_KEY`. Infrastructure is Terraform under `infra/terraform` (`make tf-plan`; read the plan before `make tf-apply`); deploys are by tag (`make deploy TAG=vX.Y.Z YES=1`). `docs/runbook.md` has the order, the rollback and the incident table.
 
 Repository map: `app/engine` (planner, compiler, retrieval, composer, verifier, router), `app/api` (FastAPI, limits, spend guard, cache), `app/llm` (the only model boundary), `pipelines` (fetch, parsing, Spark, ingestion Lambdas), `serving` (loader, schema, bench), `eval` (harness, gold sets, scorers, results), `ml/router`, `infra/terraform`, `load` (k6 scripts), `docs`.
 
