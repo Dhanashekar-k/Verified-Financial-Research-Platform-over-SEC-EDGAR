@@ -87,9 +87,7 @@ def test_a_placeholder_with_no_display_is_removed_with_its_claim_and_a_caveat() 
     filled, problems = fill_placeholders(answer)
     assert len(problems) == 1 and "{c2}" in problems[0]
     assert [c.id for c in filled.claims] == ["c1"]
-    assert (
-        filled.answer_markdown == "Services grew (not computed) . Net income was $97.0 billion [1]."
-    )
+    assert filled.answer_markdown == "Net income was $97.0 billion [1]."
     assert REMOVED_CAVEAT in filled.caveats
     assert not has_placeholder(filled)
 
@@ -109,8 +107,9 @@ def test_a_placeholder_for_a_claim_that_does_not_exist_is_not_shown() -> None:
     answer = Answer(answer_markdown="Net income was {c9} [1].", claims=[numeric()])
     filled, problems = fill_placeholders(answer)
     assert problems and not has_placeholder(filled)
-    assert "(not computed)" in filled.answer_markdown
+    assert filled.answer_markdown == "Net income was $97.0 billion. [1]", "the claims stand in"
     assert [c.id for c in filled.claims] == ["c1"], "no claim carried the missing id"
+    assert REMOVED_CAVEAT in filled.caveats
 
 
 def test_a_refusal_and_its_lists_never_show_a_brace() -> None:
@@ -215,7 +214,7 @@ def test_removing_a_middle_claim_renumbers_the_markers_after_it() -> None:
     )
     filled, _ = fill_placeholders(answer)
     assert [c.id for c in filled.claims] == ["c1", "c3"]
-    assert filled.answer_markdown == "A $1B [1]. B (not computed) . C $3B [2]."
+    assert filled.answer_markdown == "A $1B [1]. C $3B [2]."
     assert filled.caveats.count(REMOVED_CAVEAT) == 1
 
 

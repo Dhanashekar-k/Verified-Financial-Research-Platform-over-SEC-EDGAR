@@ -10,9 +10,10 @@ a calc claim's own (``calc.resolve_calcs``); this module does the same for every
 kind, with the claim's ``display``, in ``answer_markdown``, in every claim text and in the
 caveats. A placeholder that cannot be filled (the claim has no display, the display is one the
 grounding check found different from the compiler's result, or no claim has that id) is not
-shown: the claims that cite it are removed with their ``[n]`` markers, the markdown says
-"(not computed)" in its place, and a caveat says a statement was removed, exactly as for a calc.
-A removed claim's own figure is never shown either.
+shown: the claims that cite it are removed with their ``[n]`` markers, the sentence it stood in is
+dropped, and a caveat says a statement was removed. A removed claim's own figure is never shown
+either. The same holds for the "(not computed)" mark the calculator leaves where it removed a
+claim: its sentence is dropped and the caveat stays.
 
 It is idempotent and runs twice: after the calcs (so the verifier sees the figure in the text) and
 as the last step of the engine (so nothing the verifier's renderer wrote can leak one). The API's
@@ -34,6 +35,9 @@ REMOVED_CAVEAT = "A statement in the draft answer could not be completed and was
 # Any token of the shape the composer uses for an id: a letter run, digits, in braces. No such
 # token may be in a rendered answer (a scorer that reads claim values must treat one as wrong).
 STRAY = re.compile(r"\{[A-Za-z]+\d+\}")
+# What the reader never sees: such a token, or the calculator's "(not computed)" mark. The scorers'
+# rule (``has_stray``) is about tokens only and is not widened here.
+_UNFINISHED = re.compile(STRAY.pattern + "|" + re.escape(NOT_COMPUTED))
 
 
 def _pattern(ids: Iterable[str]) -> re.Pattern[str]:
@@ -76,15 +80,16 @@ def result_aliases(answer: Answer, results: Sequence[NumericResult]) -> dict[str
 
 
 _BOUNDARY = re.compile(r"(?<=[.!?;])(\s+)")
-_ABBREVIATION = re.compile(
-    r"\b(?:Inc|Corp|Co|Ltd|Plc|LLC|L\.P|N\.V|S\.A|U\.S|No|vs|St|Mr|Ms|Dr)\.$"
+_ABBREVIATION = re.compile(  # a lone capital is an initial: "A. O. Smith", "J. M. Smucker"
+    r"\b(?:Inc|Corp|Co|Ltd|Plc|LLC|L\.P|N\.V|S\.A|U\.S|No|vs|St|Mr|Ms|Dr|(?<![-&])[A-Z])\.$"
 )
 _CITE = re.compile(r"\[(\d+)\]")
 
 
-def _units(line: str) -> list[tuple[str, str]]:
+def sentences(line: str) -> list[tuple[str, str]]:
     """``(sentence, the whitespace after it)`` pairs of one line. A full stop after a company
-    suffix or ``U.S.`` does not end a sentence; a semicolon does (rankings are one long line)."""
+    suffix, an initial or ``U.S.`` does not end a sentence; a semicolon does (rankings are one long
+    line)."""
     pieces = _BOUNDARY.split(line)
     out: list[tuple[str, str]] = []
     i = 0
@@ -101,34 +106,43 @@ def _units(line: str) -> list[tuple[str, str]]:
 
 
 def _drop_sentences(text: str, removed: Collection[int] = ()) -> str:
-    """``text`` without the sentences that hold a stray token or cite a removed claim. The unit
-    is a sentence, and a line (a bullet, a table row) is its own unit; line breaks stay."""
+    """``text`` without the sentences that hold an unfinished mark or cite a removed claim. The
+    unit is a sentence, and a line (a bullet, a table row) is its own unit; line breaks stay."""
     lines: list[str] = []
     for line in text.split("\n"):
         kept = "".join(
             s + sep
-            for s, sep in _units(line)
-            if not STRAY.search(s) and not any(int(m) in removed for m in _CITE.findall(s))
+            for s, sep in sentences(line)
+            if not _UNFINISHED.search(s) and not any(int(m) in removed for m in _CITE.findall(s))
         ).rstrip()
         if kept or not line.strip():
             lines.append(kept)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
+def _unfinished(answer: Answer) -> bool:
+    """Whether a text holds a mark no reader may see: a stray token, or "(not computed)"."""
+    return any(_UNFINISHED.search(t) for t in _texts(answer))
+
+
 def _drop_stray(answer: Answer) -> tuple[Answer, list[str]]:
-    """The last guard: nothing with a stray token is shown. A claim whose text holds one is
-    removed with its ``[n]`` marker, a sentence, caveat or refusal line that holds one is dropped,
-    and a caveat says a statement was removed."""
-    if not has_stray(answer):
+    """The last guard: nothing with a stray token or "(not computed)" is shown. A claim whose text
+    holds one is removed with its ``[n]`` marker, a sentence, caveat or refusal line that holds one
+    is dropped, and a caveat says a statement was removed."""
+    if not _unfinished(answer):
         return answer, []
     problems = sorted(
-        {f"{m} has no claim to fill it" for t in _texts(answer) for m in STRAY.findall(t)}
+        {
+            f"{m} has no claim to fill it" if m != NOT_COMPUTED else f"{m} was left in the text"
+            for t in _texts(answer)
+            for m in _UNFINISHED.findall(t)
+        }
     )
     claims: list[Claim] = []
     positions: list[int] = []
     removed: set[int] = set()
     for position, claim in enumerate(answer.claims, start=1):
-        if STRAY.search(claim.text):
+        if _UNFINISHED.search(claim.text):
             removed.add(position)
         else:
             claims.append(claim)
@@ -136,7 +150,7 @@ def _drop_stray(answer: Answer) -> tuple[Answer, list[str]]:
     markdown = _drop_sentences(answer.answer_markdown, removed)
     if len(claims) != len(answer.claims):
         markdown = _renumber(markdown, positions)
-    caveats = [c for c in answer.caveats if not STRAY.search(c)]
+    caveats = [c for c in answer.caveats if not _UNFINISHED.search(c)]
     if REMOVED_CAVEAT not in caveats:
         caveats.append(REMOVED_CAVEAT)
     refusal = answer.refusal
@@ -145,11 +159,11 @@ def _drop_stray(answer: Answer) -> tuple[Answer, list[str]]:
             update={
                 "reason": _drop_sentences(refusal.reason)
                 or "The answer could not be completed from the material found.",
-                "found": [t for t in refusal.found if not STRAY.search(t)],
-                "missing": [t for t in refusal.missing if not STRAY.search(t)],
+                "found": [t for t in refusal.found if not _UNFINISHED.search(t)],
+                "missing": [t for t in refusal.missing if not _UNFINISHED.search(t)],
             }
         )
-    elif not claims and answer.claims:
+    elif not claims and (answer.claims or not markdown):
         refusal = Refusal(
             reason="The answer could not be completed from the material found.",
             missing=["a statement that can be shown with its figure"],
@@ -185,9 +199,10 @@ def fill_placeholders(
     ``(answer, problems)``; ``problems`` names each placeholder that could not be filled (empty
     when every one was). ``aliases`` maps a result id the writer used (``r1``) to the claim that
     copies that result (``result_aliases``); it is filled with that claim's display. What is still
-    a ``{letters digits}`` token at the end is dropped with its sentence (``_drop_stray``)."""
+    a ``{letters digits}`` token at the end, and any "(not computed)" the calculator or this
+    function left, is dropped with its sentence (``_drop_stray``)."""
     if not has_placeholder(answer):
-        return answer, []
+        return _drop_stray(answer)
     displays = {c.id: c.display for c in answer.claims if c.display and c.id not in unsafe}
     alias_of = {a: t for a, t in (aliases or {}).items() if t in displays}
     displays.update({a: displays[t] for a, t in alias_of.items()})
@@ -265,4 +280,6 @@ def fill_placeholders(
         }
     )
     filled, stray = _drop_stray(filled)
+    if not any(NOT_COMPUTED in t for t in _texts(answer)):
+        stray = [s for s in stray if NOT_COMPUTED not in s]  # the mark this function wrote itself
     return filled, sorted({*problems, *stray})
