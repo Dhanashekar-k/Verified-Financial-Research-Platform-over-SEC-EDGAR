@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The Q2 2023 10-Q passages do not describe any new spin-off planned as of that quarter. The only spin-off they describe is the completed 2020 spin-off of the Upjohn Business, which was combined with Mylan to form Viatris [1]. The filing says Pfizer expects to incur about $700 million of costs to separate Upjohn [2]. Biopharma is the only reportable segment [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not describe any new spin-off planned after the 2020 Upjohn transaction.",
+      "The passages do not explain the scope or timing of the Upjohn separation costs."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p37#0001",
+          "quote": "For example, in November 2020, we and Mylan completed the transaction to spin-off our Upjohn Business and combine it with Mylan to form Viatris.",
+          "type": "chunk"
+        },
+        "text": "In November 2020, Pfizer and Mylan completed the spin-off of the Upjohn Business and combined it with Mylan to form Viatris.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41#0000",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn",
+          "type": "chunk"
+        },
+        "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p13#0000",
+          "quote": "Biopharma is the only reportable segment.",
+          "type": "chunk"
+        },
+        "text": "Biopharma is the only reportable segment.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "12188b1f9292a28040c2664ed4eca13797b8445bc0aa930bb2dcef89d8bf3311",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001406235",
+    "input_tokens": 15664,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2417
+  }
+}

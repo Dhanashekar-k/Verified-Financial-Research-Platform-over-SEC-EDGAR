@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing does not report a line called \"cost of revenue.\" The closest item is rental operating expenses, which were $783.2 million in 2022 [1].",
+    "caveats": [
+      "The passages do not label any line as cost of revenue. The figure is rental operating expenses, which may not match how cost of revenue is defined elsewhere. Total revenues were $2,588,962 thousand in 2022."
+    ],
+    "claims": [
+      {
+        "display": "$783.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001035443-23-000099#7#0049",
+          "quote": "Total rental operating expenses for the year ended December 31, 2022 increased by $159.6 million, or 25.6%, to $783.2 million",
+          "type": "chunk"
+        },
+        "text": "Total rental operating expenses for 2022 were $783.2 million (USD thousands value 783,153), the closest equivalent to cost of revenue reported in the filing.",
+        "unit": "USD thousands",
+        "value": "783153"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c309b9c1966b45e3fcdc519025ba36830c2a9f56d64ad61a9fa5d577cbdf1ab8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004247535",
+    "input_tokens": 79569,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1007
+  }
+}

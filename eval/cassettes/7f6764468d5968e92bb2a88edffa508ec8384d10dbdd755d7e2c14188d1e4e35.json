@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Chipotle's working capital at December 31, 2023 was {c1} [1], calculated from total current assets less total current liabilities as reported in the FY2023 balance sheet.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Balance sheet figures are in thousands as declared in the statement header; the result is in thousands of USD"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001562762-24-000023#8#0004",
+              "fact_id": null,
+              "number": "1,620,713",
+              "quote": "Total current assets | 1,620,713",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001562762-24-000023#8#0004",
+              "fact_id": null,
+              "number": "1,030,625",
+              "quote": "Total current liabilities | 1,030,625",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Working capital at December 31, 2023 was {c1} thousand USD.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7f6764468d5968e92bb2a88edffa508ec8384d10dbdd755d7e2c14188d1e4e35",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001184130",
+    "input_tokens": 18471,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 955
+  }
+}

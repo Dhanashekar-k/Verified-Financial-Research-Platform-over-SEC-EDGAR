@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Brown-Forman's net income for fiscal 2026 was $715 million [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No NetIncomeLoss fact was available for fiscal 2026; the figure is from the Consolidated Statements of Comprehensive Income, stated in millions of dollars"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000014693-26-000024#8#0010",
+          "quote": "Net income | $1,024 | $869 | $715",
+          "type": "chunk"
+        },
+        "text": "Net income for fiscal 2026 was $715 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dec26072a9fd5ee840ded5f25539cc6aea0eb7600faf052cbd86ab401de6e38a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001344480",
+    "input_tokens": 20933,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1104
+  }
+}

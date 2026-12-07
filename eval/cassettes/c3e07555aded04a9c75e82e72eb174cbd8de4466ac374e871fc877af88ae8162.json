@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report NiSource's 2021 operating revenue or operating income, so its 2021 operating margin cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "NiSource recognized depreciation expense of $672.1 million for 2021 [7], which is an operating cost item but not sufficient to derive operating margin.",
+        "The passages include 2021 figures for amortization of software, cloud computing costs, goodwill, and 401(k) contribution expense [7][8], but no revenue or operating income figures."
+      ],
+      "missing": [
+        "NiSource's total operating revenues for fiscal year 2021",
+        "NiSource's operating income (or total operating expenses) for fiscal year 2021, from the consolidated statement of income"
+      ],
+      "reason": "The passages do not include total operating revenues or operating income for 2021, which are needed to compute an operating margin."
+    }
+  },
+  "request_key": "c3e07555aded04a9c75e82e72eb174cbd8de4466ac374e871fc877af88ae8162",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000564035",
+    "input_tokens": 8069,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 573
+  }
+}

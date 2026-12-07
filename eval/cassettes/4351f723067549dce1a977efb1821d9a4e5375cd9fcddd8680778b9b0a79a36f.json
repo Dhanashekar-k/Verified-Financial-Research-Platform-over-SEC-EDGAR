@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Travelers has no FY2023 inventory figure in the material provided.",
+    "caveats": [
+      "No InventoryNet fact exists for Travelers Companies, Inc. for FY2023."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 consolidated balance sheet in the filing has no inventory line item.",
+        "The passages cover the FY2023 balance sheet, debt, and equity but do not mention inventory."
+      ],
+      "missing": [
+        "An inventory balance for December 31, 2023 (an InventoryNet XBRL fact or a passage stating inventory)."
+      ],
+      "reason": "No claim in the material addresses Travelers' FY2023 inventory: the XBRL InventoryNet fact is absent and the passages contain no inventory figure."
+    }
+  },
+  "request_key": "4351f723067549dce1a977efb1821d9a4e5375cd9fcddd8680778b9b0a79a36f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001391830",
+    "input_tokens": 24210,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 638
+  }
+}

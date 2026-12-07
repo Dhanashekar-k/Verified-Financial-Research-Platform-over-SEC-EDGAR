@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EchoStar originally reported total liabilities of {c1} for fiscal 2022 [1]. That figure was later restated, and the most recent restated figure is {c2} [2].",
+    "caveats": [
+      "Total liabilities for FY2022 were restated; the latest restated figure is far above the originally filed figure, and the material gives no explanation of the restatement.",
+      "The original figure is as originally filed; the latest figure is taken from the restatement note in the numeric results."
+    ],
+    "claims": [
+      {
+        "display": "$2.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:979969385302199123",
+          "fact_ids": [
+            979969385302199123
+          ],
+          "type": "expr"
+        },
+        "text": "EchoStar's originally reported total liabilities for FY2022 were {c1}.",
+        "unit": "USD",
+        "value": "2599948000.0000"
+      },
+      {
+        "display": "$36.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6009718974896904360",
+          "fact_ids": [
+            -6009718974896904360
+          ],
+          "type": "expr"
+        },
+        "text": "EchoStar's most recent restated total liabilities for FY2022 are {c2}.",
+        "unit": "USD",
+        "value": "36698089000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a7c88387f2bdbea5a75bcc2cdee929257a214a417609a438c8bc92805bb4dd12",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001220730",
+    "input_tokens": 17038,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1388
+  }
+}

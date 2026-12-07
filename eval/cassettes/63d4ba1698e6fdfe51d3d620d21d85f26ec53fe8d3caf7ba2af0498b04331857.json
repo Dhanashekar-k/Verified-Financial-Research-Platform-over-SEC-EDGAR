@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Starbucks' fiscal 2023 capital expenditure intensity was about 6.5%. Additions to property, plant and equipment were $2,333.6 million [52] against total net revenues of $35,975.6 million [42], giving 2,333.6 / 35,975.6 \u2248 6.49%.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2,333.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000829224-23-000058#8#0011",
+          "quote": "Additions to property, plant and equipment | (2,333.6) | (1,841.3) | (1,470.0)",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2023 additions to property, plant and equipment (capital expenditures) were $2,333.6 million.",
+        "unit": "USD millions",
+        "value": "2333.6"
+      },
+      {
+        "display": "$35,975.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000829224-23-000058#8#0001",
+          "quote": "Total net revenues | 35,975.6 | 32,250.3 | 29,060.6",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2023 total net revenues were $35,975.6 million.",
+        "unit": "USD millions",
+        "value": "35975.6"
+      },
+      {
+        "display": "6.5%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000829224-23-000058#8#0011",
+          "quote": "Additions to property, plant and equipment | (2,333.6) | (1,841.3) | (1,470.0)",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2023 capital expenditure intensity (capital expenditures divided by total net revenues) was about 6.49%.",
+        "unit": "percent",
+        "value": "6.49"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "63d4ba1698e6fdfe51d3d620d21d85f26ec53fe8d3caf7ba2af0498b04331857",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004376935",
+    "input_tokens": 79457,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1547
+  }
+}

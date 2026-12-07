@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Insulet's current ratio at December 31, 2021 was about 5.82x: total current assets of $1,329.8 million [1] divided by total current liabilities of $228.8 million [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "5.82x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001145197-22-000012#8#0006",
+          "quote": "Total current assets | 1,329.8 | 1,248.7",
+          "type": "chunk"
+        },
+        "text": "Insulet's current ratio in fiscal 2021 was about 5.82 (current assets of $1,329.8 million divided by current liabilities of $228.8 million).",
+        "unit": "ratio",
+        "value": "5.82"
+      },
+      {
+        "display": "$1,329.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001145197-22-000012#8#0006",
+          "quote": "Total current assets | 1,329.8 | 1,248.7",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2021 were $1,329.8 million.",
+        "unit": "USD millions",
+        "value": "1329.8"
+      },
+      {
+        "display": "$228.8 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001145197-22-000012#8#0006",
+          "quote": "Total current liabilities | 228.8 | 207.8",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at December 31, 2021 were $228.8 million.",
+        "unit": "USD millions",
+        "value": "228.8"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d224ce94076ed8bdeea91f420e96180ce785db3816683870801ebd2fd0ec6943",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003139285",
+    "input_tokens": 56904,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1107
+  }
+}

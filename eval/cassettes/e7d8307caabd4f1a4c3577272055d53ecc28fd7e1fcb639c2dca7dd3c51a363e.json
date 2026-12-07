@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give the three-year average itself, and no computed figure is available. The filing text supplies the inputs for FY2016 to FY2018. Revenues were 32,376 million in fiscal 2016, 34,350 million in fiscal 2017 and 36,397 million in fiscal 2018 [1]. Cost of sales was 17,405 million in fiscal 2016, 19,038 million in fiscal 2017 and 20,441 million in fiscal 2018 [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The three-year average of cost of sales as a percent of revenue was not computed: no computed result is available and the passages do not state it",
+      "Figures are from the consolidated statement of income in the FY2018 10-K",
+      "FY2016 cost of revenue and revenue were not found in XBRL facts"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+          "quote": "Revenues | $ | 36,397 | $ | 34,350 | $ | 32,376",
+          "type": "chunk"
+        },
+        "text": "Revenues were 32,376 million in fiscal 2016, 34,350 million in fiscal 2017 and 36,397 million in fiscal 2018.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+          "quote": "Cost of sales | 20,441 | 19,038 | 17,405",
+          "type": "chunk"
+        },
+        "text": "Cost of sales was 17,405 million in fiscal 2016, 19,038 million in fiscal 2017 and 20,441 million in fiscal 2018.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e7d8307caabd4f1a4c3577272055d53ecc28fd7e1fcb639c2dca7dd3c51a363e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001498585",
+    "input_tokens": 15906,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2738
+  }
+}

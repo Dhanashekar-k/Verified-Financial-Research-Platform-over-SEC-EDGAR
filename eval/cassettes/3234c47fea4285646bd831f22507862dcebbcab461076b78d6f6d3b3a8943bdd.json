@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a reliable answer. One passage [15] reports shareholders' equity of $2.437 billion at December 31, 2021, but it does not name the company, so I cannot match it to any of the four companies. The Delta and Norwegian Cruise Line passages list statement titles or share-count tables without balance-sheet totals, and no passage gives cash and cash equivalents for any of the four companies at year-end 2021.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "An unnamed 10-K (FY2021) reports shareholders' equity of $2.437 billion at December 31, 2021, down from $3.611 billion, per passage [15].",
+        "Delta Air Lines' FY2021 Consolidated Statements of Stockholders' Equity appear in passage [4], but the passage contains no figures.",
+        "Norwegian Cruise Line's Exhibit 101 description in passage [16] lists the FY2021 balance sheet but gives no amounts."
+      ],
+      "missing": [
+        "The FY2021 consolidated balance sheet (total stockholders' or shareholders' equity) for each of Norwegian Cruise Line Holdings, Delta Air Lines, C.H. Robinson, and Old Dominion Freight Line, with the company named.",
+        "The December 31, 2021 cash and cash equivalents balance for the company with the highest equity."
+      ],
+      "reason": "The passages do not identify which company the FY2021 shareholders' equity figure belongs to, and they contain no FY2021 total stockholders' equity or cash and cash equivalents figures for Norwegian Cruise Line Holdings, Delta Air Lines, C.H. Robinson, or Old Dominion Freight Line."
+    }
+  },
+  "request_key": "3234c47fea4285646bd831f22507862dcebbcab461076b78d6f6d3b3a8943bdd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000771335",
+    "input_tokens": 8780,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1260
+  }
+}

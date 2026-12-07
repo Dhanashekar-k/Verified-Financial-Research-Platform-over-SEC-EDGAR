@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cash and cash equivalents were $3,207 at December 31, 2022 [1], compared with $4,496 at December 31, 2021 [2], as printed in the balance sheet. I could not compute the dollar change or the percentage change, because the passage that shows these balances does not declare its units, so I cannot scale the figures.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The dollar change and percentage change were not computed because the passage showing the balances does not declare its scale (units).",
+      "The 2021 balance is as shown in the 2022 Form 10-K comparative column."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001413329-23-000025#8#0006",
+          "quote": "Cash and cash equivalents | $3,207 | $4,496",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents were $3,207 at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001413329-23-000025#8#0006",
+          "quote": "Cash and cash equivalents | $3,207 | $4,496",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents were $4,496 at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c4eb3a7cc494fc07e1d44de7778e4ba303d96a1419d0bb4982962ffddec7c757",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002651430",
+    "input_tokens": 38602,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2798
+  }
+}

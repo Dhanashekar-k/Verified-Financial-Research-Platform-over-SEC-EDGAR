@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From the FY2021 consolidated statement of cash flows, PepsiCo's capital spending was reported as (4,625) in millions [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Amount is stated in millions as printed; it is not converted to USD billions",
+      "Gross capital spending line; sales of property, plant and equipment are a separate line and are not netted"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000077476-22-000010#7#0079",
+          "quote": "Capital spending | (4,625)",
+          "type": "chunk"
+        },
+        "text": "Capital spending for 2021 is reported as (4,625) in millions on the consolidated statement of cash flows.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "be23b3cb8ab8ffed732e684e0fc15140f004cb1153f675190dd24dacc09c21c3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001822985",
+    "input_tokens": 28469,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1523
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apple had more total current debt than HP at the end of fiscal 2022, but the passages do not give Apple's full figure, so the exact gap cannot be computed. Apple's commercial paper alone was {c1} at September 24, 2022 [1]. HP's notes payable and short-term borrowings were {c2} at October 31, 2022 [2]. Apple's commercial paper alone exceeds HP's total current debt by {c3}, which is a lower bound on the gap [3].",
+    "caveats": [
+      "Apple's current portion of long-term debt at September 24, 2022 is not in the passages, so Apple's total current debt and the exact gap are not known; the gap shown is a lower bound based on commercial paper alone.",
+      "HP's figure is the balance sheet line for notes payable and short-term borrowings, which is the only current debt line in the passages; HP's current portion of long-term debt is not shown separately.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000320193-22-000108#8#0061",
+          "quote": "the Company had $10.0 billion and $6.0 billion of Commercial Paper outstanding",
+          "type": "chunk"
+        },
+        "text": "Apple had $10.0 billion of commercial paper outstanding at September 24, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000047217-23-000100#8#0013",
+          "quote": "Notes payable and short-term borrowings | $230 | $218",
+          "type": "chunk"
+        },
+        "text": "HP's notes payable and short-term borrowings were $218 million at October 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000320193-22-000108#8#0061",
+              "fact_id": null,
+              "number": "10.0",
+              "quote": "the Company had $10.0 billion and $6.0 billion of Commercial Paper outstanding",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000047217-23-000100#8#0013",
+              "fact_id": null,
+              "number": "218",
+              "quote": "Notes payable and short-term borrowings | $230 | $218",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Apple's commercial paper alone exceeds HP's total current debt by {c3}, a lower bound on the gap between the two companies.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e811932db27046b03810ba80b46b93bebdb5158ac42f994af0315a8874db9186",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001551530",
+    "input_tokens": 14164,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3286
+  }
+}

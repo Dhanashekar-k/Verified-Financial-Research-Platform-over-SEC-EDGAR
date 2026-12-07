@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Arthur J. Gallagher & Co.'s total current liabilities at the end of fiscal year 2022 were $21.9 billion as originally reported [1]. This figure was later restated; the most recent restated figure is $21.3 billion [2].",
+    "caveats": [
+      "The FY2022 figure was restated after the original filing; the original as-filed value is stated first and the latest restated value second."
+    ],
+    "claims": [
+      {
+        "display": "$21.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1069361457547746818",
+          "fact_ids": [
+            1069361457547746818
+          ],
+          "type": "expr"
+        },
+        "text": "Total current liabilities at the end of FY2022, as originally reported, were $21.9 billion.",
+        "unit": "USD",
+        "value": "21888000000.0000"
+      },
+      {
+        "display": "$21.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3251211592641411444",
+          "fact_ids": [
+            3251211592641411444
+          ],
+          "type": "expr"
+        },
+        "text": "The most recently restated total current liabilities for FY2022 are $21.3 billion.",
+        "unit": "USD",
+        "value": "21338600000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bb64e0318c91ee0340774edd94233886deec9bc546249edfc815b413597482e5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000258935",
+    "input_tokens": 433,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 874
+  }
+}

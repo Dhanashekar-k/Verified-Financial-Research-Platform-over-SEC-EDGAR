@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'noncurrent long-term debt' as the long_term_debt metric."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Edwards Lifesciences Corp"
+      },
+      {
+        "cik": null,
+        "mention": "PPG Industries Inc"
+      },
+      {
+        "cik": null,
+        "mention": "Xylem Inc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "224e6785835593d59a10fdc27df55a065fd0fc81ff562317ed008760a452c687",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000070145",
+    "input_tokens": 77,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 144
+  }
+}

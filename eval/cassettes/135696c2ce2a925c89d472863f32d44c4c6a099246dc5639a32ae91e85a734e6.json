@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "JPMorgan Chase's period-end total assets were $213,088 million at March 31, 2021 [1], and its total equity was $14,000 million at that date [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The material gives no number of common shares outstanding, so the amount each shareholder could receive cannot be computed.",
+      "Total assets and equity are not the amount distributable in liquidation; liabilities, senior claims and preferred stock are not netted out in the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p31#0000",
+          "quote": "Total assets | $ 213,088 | $ 178,897 | 19 %",
+          "type": "chunk"
+        },
+        "text": "JPMorgan Chase's period-end total assets were $213,088 million at March 31, 2021.",
+        "unit": "USD millions",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p31#0000",
+          "quote": "Equity | 14,000 | 10,500 | 33",
+          "type": "chunk"
+        },
+        "text": "JPMorgan Chase's period-end equity was $14,000 million at March 31, 2021.",
+        "unit": "USD millions",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "135696c2ce2a925c89d472863f32d44c4c6a099246dc5639a32ae91e85a734e6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001235585",
+    "input_tokens": 13346,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2198
+  }
+}

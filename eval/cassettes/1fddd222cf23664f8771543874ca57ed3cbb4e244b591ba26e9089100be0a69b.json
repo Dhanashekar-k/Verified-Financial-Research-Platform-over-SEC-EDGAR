@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Keurig Dr Pepper's asset turnover for fiscal 2022 was {c1} [1], calculated as net sales divided by average total assets for 2022 and 2021.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Net sales and total assets are taken from the filing tables and text; the definition used is net sales divided by the average of the 2022 and 2021 year-end total assets.",
+      "Maple Parent Holdings Corp., a significant subsidiary, has a 53-week fiscal year for 2022, which KDP does not adjust for."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0001418135-24-000007#7#0032",
+              "fact_id": null,
+              "number": "8,083",
+              "quote": "Net sales increased 13.5% to $8,083 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001418135-23-000003#8#0012",
+              "fact_id": null,
+              "number": "51,837",
+              "quote": "Total assets | $51,837 | $50,598",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001418135-23-000003#8#0012",
+              "fact_id": null,
+              "number": "50,598",
+              "quote": "Total assets | $51,837 | $50,598",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Asset turnover for fiscal 2022 was {c1}, net sales divided by average total assets of 2022 and 2021.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1fddd222cf23664f8771543874ca57ed3cbb4e244b591ba26e9089100be0a69b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001780530",
+    "input_tokens": 24839,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2067
+  }
+}

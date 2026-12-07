@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2017 return on assets, using FY2017 consolidated net income over the average of FY2016 and FY2017 year-end total assets, is {c1} [1]. The figure was read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Net income used is FY2017 consolidated net income including noncontrolling interests; net income attributable to shareowners of The Coca-Cola Company would give a different ROA",
+      "Average total assets are the simple average of year-end FY2016 and FY2017 balance sheet totals"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/((x2+x3)/2)*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:COCACOLA_2017_10K#p74#0000",
+              "fact_id": null,
+              "number": "1,283",
+              "quote": "CONSOLIDATED NET INCOME | 1,283",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:COCACOLA_2017_10K#p76#0000",
+              "fact_id": null,
+              "number": "87,896",
+              "quote": "TOTAL ASSETS | $ | 87,896 | $ | 87,270",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:COCACOLA_2017_10K#p76#0000",
+              "fact_id": null,
+              "number": "87,270",
+              "quote": "TOTAL ASSETS | $ | 87,896 | $ | 87,270",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2017 return on assets is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98e4ed08e688eaf7cca2283686a7d7620854e1a754e9e77bd420550d647235c3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002100380",
+    "input_tokens": 30081,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2298
+  }
+}

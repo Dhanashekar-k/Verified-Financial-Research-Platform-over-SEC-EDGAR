@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "MGM China had the worst topline performance in FY2022. Its net revenues were $674 million, down 44% from $1.2 billion in the prior year [2][4]. Las Vegas Strip Resorts rose 77% and Regional Operations rose 12% [4].",
+    "caveats": [
+      "Management and other operations is not a region and is excluded from the comparison."
+    ],
+    "claims": [
+      {
+        "display": "$674 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p4",
+          "quote": "Net revenues of $674 million in the current year compared to $1.2 billion in the prior year, a decrease of 44%",
+          "type": "chunk"
+        },
+        "text": "MGM China net revenues were $674 million in FY2022, a decrease of 44% from $1.2 billion in the prior year.",
+        "unit": "USD millions",
+        "value": "674"
+      },
+      {
+        "display": "77%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p3",
+          "quote": "Net revenues of $8.4 billion in the current year compared to $4.7 billion in the prior year, an increase of 77%",
+          "type": "chunk"
+        },
+        "text": "Las Vegas Strip Resorts net revenues increased 77% in FY2022 to $8.4 billion.",
+        "unit": "percent",
+        "value": "77"
+      },
+      {
+        "display": "12%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p4",
+          "quote": "Net revenues of $3.8 billion in the current year compared to $3.4 billion in the prior year, an increase of 12%",
+          "type": "chunk"
+        },
+        "text": "Regional Operations net revenues increased 12% in FY2022 to $3.8 billion.",
+        "unit": "percent",
+        "value": "12"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d68de5c6af032863e3581b114842c4c2e20873f2849bbe9ac7115c1316318b01",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3467,
+    "cost_usd": "0.02851675",
+    "input_tokens": 20848,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 667
+  }
+}

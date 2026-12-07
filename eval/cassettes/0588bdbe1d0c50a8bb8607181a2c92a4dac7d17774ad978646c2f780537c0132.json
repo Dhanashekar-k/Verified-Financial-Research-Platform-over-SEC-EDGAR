@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM Resorts' revenue did not drop in fiscal 2022. Consolidated net revenues rose from $9.7 billion in 2021 to $13.1 billion in 2022, an increase of 36% [1]. The filing attributes the increase mainly to The Cosmopolitan being included in results and a full year of Aria revenue, partly offset by the disposition of The Mirage [2]. Revenue at MGM China decreased 44% compared with the prior year [3].",
+    "caveats": [
+      "The question's premise is incorrect: revenue increased in 2022, it did not drop.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#7#0012",
+          "quote": "Consolidated net revenues were $13.1 billion in 2022 compared to $9.7 billion in 2021, an increase of 36%.",
+          "type": "chunk"
+        },
+        "text": "Consolidated net revenues rose in 2022: they were $13.1 billion compared to $9.7 billion in 2021, an increase of 36%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#7#0012",
+          "quote": "The current year benefited from the inclusion of the net revenues of The Cosmopolitan and a full year of net revenues related to Aria, partially offset by the disposition of The Mirage.",
+          "type": "chunk"
+        },
+        "text": "The increase was attributed to the inclusion of The Cosmopolitan's net revenues and a full year of Aria net revenues, partially offset by the disposition of The Mirage.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#7#0012",
+          "quote": "As a result, net revenues at our Las Vegas Strip Resorts increased 77%, Regional Operations increased 12%, and MGM China decreased 44% compared to the prior year.",
+          "type": "chunk"
+        },
+        "text": "MGM China net revenues decreased 44% compared to the prior year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0588bdbe1d0c50a8bb8607181a2c92a4dac7d17774ad978646c2f780537c0132",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002092285",
+    "input_tokens": 29935,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2307
+  }
+}

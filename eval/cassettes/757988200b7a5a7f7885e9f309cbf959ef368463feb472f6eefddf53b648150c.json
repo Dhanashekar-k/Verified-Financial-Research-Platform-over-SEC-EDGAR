@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Philip Morris International's cash and cash equivalents decreased by $1.3 billion from the end of FY2021 to the end of FY2022 [1]. The percentage change is not in the material, so I cannot state it.",
+    "caveats": [
+      "The percentage change was not computed: no percentage result is in the numeric results.",
+      "The change is computed as FY2022 cash minus FY2021 cash from XBRL facts."
+    ],
+    "claims": [
+      {
+        "display": "-$1.3 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6015809019042639335 - f:4628525811941044434",
+          "fact_ids": [
+            -6015809019042639335,
+            4628525811941044434
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents changed by -$1.3 billion from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "-1289000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "757988200b7a5a7f7885e9f309cbf959ef368463feb472f6eefddf53b648150c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000193285",
+    "input_tokens": 325,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 633
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's free cash flow for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$555.8 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:181748027659609737 - f:-6396334463924179800",
+          "fact_ids": [
+            181748027659609737,
+            -6396334463924179800
+          ],
+          "type": "expr"
+        },
+        "text": "PulteGroup's free cash flow for fiscal year 2022 was {c1}.",
+        "unit": "USD",
+        "value": "555805000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b67a389d1aa097efdb431dddf1fb24b1aafcd21da0e4f6b1945cb613c56831b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000188080",
+    "input_tokens": 260,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 613
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza reported capital expenditures of $87,234 thousand in fiscal 2022, the year ended January 1, 2023 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Amount is stated in thousands in the consolidated statement of cash flows"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-003938#8#0019",
+          "quote": "Capital expenditures | (87,234) | (94,172) | (88,768)",
+          "type": "chunk"
+        },
+        "text": "Capital expenditures in fiscal 2022 were $87,234 thousand, shown as an outflow in the cash flow statement.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6f6ca9cf9fcddcbc6921a154da50799fae40601cfd3255b919e066f869e3f8d2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001546980",
+    "input_tokens": 25193,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1062
+  }
+}

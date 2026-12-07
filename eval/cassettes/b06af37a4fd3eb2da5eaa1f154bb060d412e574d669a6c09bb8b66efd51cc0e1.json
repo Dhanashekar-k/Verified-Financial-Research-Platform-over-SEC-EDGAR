@@ -1,0 +1,93 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Yes. The passages show 3M's dividend is stable and has been rising slowly. Quarterly dividends declared and paid were $1.50 per share in each of the first and second quarters of 2023, compared with $1.49 per share in each quarter of 2022. That is $3.00 for the first six months of 2023 versus $2.98 a year earlier [14]. The first-quarter 2023 dividend was a 1 percent increase and marked the 65th consecutive year of dividend increases. 3M has paid dividends since 1916 [73]. The second-quarter 2023 dividend was also $1.50 per share [62]. Dividends paid to shareholders were $1,655 million in the first six months of 2023, versus $1,700 million in the same period of 2022. The decline reflects a lower share count [6]. Debt covenants do not restrict the payment of dividends [19].",
+    "caveats": [
+      "The passages cover only the quarter ended June 30, 2023 and the prior-year periods. Longer-term history is limited to the statements that dividends have been paid since 1916 and increased for 65 consecutive years."
+    ],
+    "claims": [
+      {
+        "display": "$1.50 per share",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p14",
+          "quote": "Cash dividends declared and paid totaled $1.50 and $1.49 per share for the first and second quarters of 2023 and 2022, respectively",
+          "type": "chunk"
+        },
+        "text": "3M paid cash dividends of $1.50 per share in each of the first and second quarters of 2023, versus $1.49 in each quarter of 2022.",
+        "unit": "USD/shares",
+        "value": "1.5"
+      },
+      {
+        "display": "$3.00",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p14",
+          "quote": "or $3.00 and $2.98 per share for the first six months of 2023 and 2022, respectively",
+          "type": "chunk"
+        },
+        "text": "Dividends were $3.00 per share for the first six months of 2023 versus $2.98 in the first six months of 2022.",
+        "unit": "USD/shares",
+        "value": "3"
+      },
+      {
+        "display": "65th consecutive year",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p73",
+          "quote": "3M has paid dividends since 1916.",
+          "type": "chunk"
+        },
+        "text": "The first-quarter 2023 dividend of $1.50 per share was a 1 percent increase and marked the 65th consecutive year of dividend increases; 3M has paid dividends since 1916.",
+        "unit": "years",
+        "value": "65"
+      },
+      {
+        "display": "$1,655 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p6",
+          "quote": "Dividends paid to shareholders",
+          "type": "chunk"
+        },
+        "text": "Dividends paid to shareholders were $1,655 million in the first six months of 2023 versus $1,700 million in the same period of 2022.",
+        "unit": "USD millions",
+        "value": "1655"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p19",
+          "quote": "Debt covenants do not restrict the payment of dividends.",
+          "type": "chunk"
+        },
+        "text": "Debt covenants do not restrict the payment of dividends.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b06af37a4fd3eb2da5eaa1f154bb060d412e574d669a6c09bb8b66efd51cc0e1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.13249435",
+    "input_tokens": 126466,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1171
+  }
+}

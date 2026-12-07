@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Targa Resources Corp.'s consolidated total assets. The only total-assets figure is for the Obligated Group, a subset of subsidiaries that guarantee certain debt, shown in [45]. That figure is not the consolidated total.",
+    "caveats": [
+      "The Obligated Group figure excludes non-guarantor subsidiaries and is not Targa Resources Corp.'s consolidated total assets."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Summarized combined balance sheet of the Obligated Group shows total assets of $16,245.1 million as of December 31, 2023, and $15,840.7 million as of December 31, 2022 [45]."
+      ],
+      "missing": [
+        "The consolidated balance sheet of Targa Resources Corp. (Item 8 financial statements), which the passages reference but do not include."
+      ],
+      "reason": "The passages report total assets only for the Obligated Group (a subset of subsidiaries), not for Targa Resources Corp. on a consolidated basis."
+    }
+  },
+  "request_key": "b3becc49a617df3f827724d3c11b3b047405ab5ddaefc4bfdbe8763c9b65b170",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001741935",
+    "input_tokens": 30822,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 734
+  }
+}

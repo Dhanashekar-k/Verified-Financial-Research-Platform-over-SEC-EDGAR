@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the first question as the company with the highest total stockholders' equity at fiscal year-end 2021.",
+      "Read the second question as the cash and cash equivalents of that top-ranked company at fiscal year-end 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Norwegian Cruise Line Holdings Ltd."
+      },
+      {
+        "cik": null,
+        "mention": "Delta Air Lines, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "C. H. Robinson Worldwide, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Old Dominion Freight Line, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "stockholders_equity",
+      "cash"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "edc9e24d12b12cb6ac1428aa74d79e0a84a6cf1a9d488c392233e077b52702a0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000193245",
+    "input_tokens": 134,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 625
+  }
+}

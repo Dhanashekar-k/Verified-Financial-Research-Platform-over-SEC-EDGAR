@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Norwegian Cruise Line Holdings' cost of revenue compound annual growth rate from FY2020 to FY2023 was 47.8% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "47.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7787968077423746798 / f:2721704905951631540) ** (1 / 3) - 1",
+          "fact_ids": [
+            7787968077423746798,
+            2721704905951631540
+          ],
+          "type": "expr"
+        },
+        "text": "Compound annual growth rate of cost of revenue, FY2020 to FY2023, for Norwegian Cruise Line Holdings Ltd.: 47.8%.",
+        "unit": "ratio",
+        "value": "0.478203319864893809027475428"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b6cecd79d7bba103246b6f56bbe255a4b40b806dafd915d60d6207152de37bfb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000173585",
+    "input_tokens": 346,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 550
+  }
+}

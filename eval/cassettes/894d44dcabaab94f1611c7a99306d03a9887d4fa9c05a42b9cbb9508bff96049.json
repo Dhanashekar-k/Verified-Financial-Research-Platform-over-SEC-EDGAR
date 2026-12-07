@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities was mixed from FY2020 to FY2022. It rose from $546.6 million in FY2020 to $760.8 million in FY2021 [1][2], then fell to $619.6 million in FY2022 [3]. The peak was FY2021, and there was one year-over-year increase (FY2021 over FY2020).",
+    "caveats": [
+      "Fiscal years are as reported in the XBRL facts; the trend counts two year-over-year changes, of which one is an increase."
+    ],
+    "claims": [
+      {
+        "display": "$546.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3144453974223476284",
+          "fact_ids": [
+            3144453974223476284
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2020 was $546.6 million.",
+        "unit": "USD",
+        "value": "546575000.0000"
+      },
+      {
+        "display": "$760.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3983366782578594481",
+          "fact_ids": [
+            3983366782578594481
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2021 was $760.8 million, the peak of the three years.",
+        "unit": "USD",
+        "value": "760799000.0000"
+      },
+      {
+        "display": "$619.6 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9049528392567198597",
+          "fact_ids": [
+            9049528392567198597
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2022 was $619.6 million.",
+        "unit": "USD",
+        "value": "619640000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "894d44dcabaab94f1611c7a99306d03a9887d4fa9c05a42b9cbb9508bff96049",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000350485",
+    "input_tokens": 714,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1184
+  }
+}

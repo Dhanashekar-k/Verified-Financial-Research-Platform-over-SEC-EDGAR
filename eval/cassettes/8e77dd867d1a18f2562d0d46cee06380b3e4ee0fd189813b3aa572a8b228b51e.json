@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided filings do not report an inventory figure for Travelers in FY2023, so I cannot give one.",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 consolidated balance sheet lists total investments, cash, premiums receivable, reinsurance recoverables, deferred acquisition costs, goodwill, other intangible assets and other assets, with no inventory line item."
+      ],
+      "missing": [
+        "An FY2023 inventory balance; the XBRL data has no InventoryNet fact for this company."
+      ],
+      "reason": "No numeric result or passage in the material reports an inventory balance for The Travelers Companies, Inc. for FY2023."
+    }
+  },
+  "request_key": "8e77dd867d1a18f2562d0d46cee06380b3e4ee0fd189813b3aa572a8b228b51e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001440935",
+    "input_tokens": 24763,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 736
+  }
+}

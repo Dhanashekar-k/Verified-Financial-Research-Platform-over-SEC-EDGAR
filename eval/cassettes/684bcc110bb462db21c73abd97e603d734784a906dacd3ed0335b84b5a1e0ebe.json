@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coinbase's net income was $322.3 million in fiscal 2020 [6] and $0.1 billion in fiscal 2023 [1]. Over the three years from 2020 to 2023, that implies an annualised growth rate of about -32.3% (a decline). This is approximate: the 2023 figure is given only to one decimal place in billions, so the true rate could differ noticeably.",
+    "caveats": [
+      "The fiscal 2023 net income is only given as $0.1 billion, so the growth rate is an approximation and not a precise figure.",
+      "The calculation assumes a three-year compound period from fiscal 2020 to fiscal 2023."
+    ],
+    "claims": [
+      {
+        "display": "-32.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001679788-22-000031#7#0001",
+          "quote": "$322.3 million of net income",
+          "type": "chunk"
+        },
+        "text": "Coinbase's net income implied annualised growth rate from fiscal 2020 to fiscal 2023 is approximately -32.3% per year.",
+        "unit": "percent",
+        "value": "-32.3"
+      },
+      {
+        "display": "$0.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001679788-24-000022#7#0001",
+          "quote": "our net income was $0.1 billion",
+          "type": "chunk"
+        },
+        "text": "Coinbase's net income for the year ended December 31, 2023 was $0.1 billion.",
+        "unit": "USD billions",
+        "value": "0.1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "684bcc110bb462db21c73abd97e603d734784a906dacd3ed0335b84b5a1e0ebe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000862985",
+    "input_tokens": 9773,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1428
+  }
+}

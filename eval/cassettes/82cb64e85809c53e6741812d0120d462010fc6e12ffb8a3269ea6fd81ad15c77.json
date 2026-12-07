@@ -1,0 +1,52 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "If JPMorgan liquidated at book value, each common shareholder would get about **$82.31 per share**. This is the book value per share at March 31, 2021 [3]. It comes from common stockholders' equity of $249,151 million over 3,027.1 million common shares at period-end [3]. Preferred stock is excluded from this figure.\n\nIf intangibles such as goodwill were worth nothing in liquidation, the figure would be the tangible book value of about $66.56 per share [3].\n\nThese are accounting book values. Actual liquidation proceeds would depend on what the assets could really be sold for.",
+    "caveats": [
+      "Book value is an accounting measure, not actual liquidation proceeds, which depend on asset sale prices and the costs of liquidation.",
+      "Preferred stockholders and creditors would be paid before common shareholders, so the figure uses common stockholders' equity only."
+    ],
+    "claims": [
+      {
+        "display": "$82.31",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p3",
+          "quote": "Book value per share",
+          "type": "chunk"
+        },
+        "text": "JPMorgan's book value per share at March 31, 2021 was $82.31, the approximate per-share amount available to common shareholders in a book-value liquidation.",
+        "unit": "USD/shares",
+        "value": "82.31"
+      },
+      {
+        "display": "$66.56",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p3",
+          "quote": "Tangible book value per share (\u201cTBVPS\u201d)(b)",
+          "type": "chunk"
+        },
+        "text": "JPMorgan's tangible book value per share at March 31, 2021 was $66.56.",
+        "unit": "USD/shares",
+        "value": "66.56"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "82cb64e85809c53e6741812d0120d462010fc6e12ffb8a3269ea6fd81ad15c77",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.26480735",
+    "input_tokens": 259254,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1076
+  }
+}

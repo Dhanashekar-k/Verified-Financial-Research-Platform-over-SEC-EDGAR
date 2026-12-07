@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Starbucks' fiscal 2023 capital expenditures, so its capex intensity cannot be computed. They do give fiscal 2023 consolidated revenues of $36.0 billion [7]. The capex figures in [18], [19], [23] and [24] belong to other companies (different filer IDs), so they cannot be used.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Starbucks consolidated revenues increased 12% to $36.0 billion in fiscal 2023 compared to $32.3 billion in fiscal 2022 [7]."
+      ],
+      "missing": [
+        "Starbucks total capital expenditures for fiscal 2023 from its cash flow statement or MD&A liquidity section."
+      ],
+      "reason": "The passages contain no Starbucks fiscal 2023 total capital expenditure figure, so capex intensity (capex divided by revenue) cannot be calculated."
+    }
+  },
+  "request_key": "62975ca37805818936f511bee276d3f3d80f84f3d9fe4e7f2353d89237c4816d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000851735",
+    "input_tokens": 13158,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 706
+  }
+}

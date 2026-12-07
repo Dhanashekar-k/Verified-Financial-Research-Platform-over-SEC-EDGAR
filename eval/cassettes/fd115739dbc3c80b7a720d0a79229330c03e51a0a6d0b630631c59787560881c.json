@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing does not report a gross profit line for fiscal 2021. Its consolidated statement of operations reports total revenues for 2021 as shown in [1], and no cost-of-revenue total is given from which a gross profit could be taken.",
+    "caveats": [
+      "Gross profit is not reported in the filing; the figure given is total revenues, not gross profit.",
+      "The revenue figure was read from the filing text, not from XBRL.",
+      "XBRL revenue tags disagree (66,264 thousand versus 1,577,362 thousand), so the figure is taken from the statement of operations text."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-004274#8#0009",
+          "quote": "Total revenues | 1,577,362 | 1,356,212 | 1,308,454",
+          "type": "chunk"
+        },
+        "text": "Total revenues for the year ended December 31, 2021 were 1,577,362 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fd115739dbc3c80b7a720d0a79229330c03e51a0a6d0b630631c59787560881c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001411380",
+    "input_tokens": 21336,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1291
+  }
+}

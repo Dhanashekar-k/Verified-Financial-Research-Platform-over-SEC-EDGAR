@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's operating margin fell by 2.1 percentage points from FY2021 to FY2022, so it did not improve in FY2022 [1]. The material does not address whether operating margin is a useful metric for a company like Adobe, so that part of the question is not answered here.",
+    "caveats": [
+      "The material contains no passage on whether operating margin is a useful metric for Adobe, so this question is not answered.",
+      "Only the FY2021 to FY2022 change is available; no other years were computed."
+    ],
+    "claims": [
+      {
+        "display": "-2.1 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2678972348270745012 / f:-3968225930511295910) - (f:1433750162490499878 / f:3505856702271822205)",
+          "fact_ids": [
+            2678972348270745012,
+            -3968225930511295910,
+            1433750162490499878,
+            3505856702271822205
+          ],
+          "type": "expr"
+        },
+        "text": "Adobe's operating margin changed by -2.1 percentage points from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.0212049474451704290201698236"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c8ff41436b4872950d2eb727235ba6d4a7058d87a70001f4ffb5700c4854daa3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000280585",
+    "input_tokens": 356,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 976
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "On FY2022 figures, 3M's capex intensity was 5.1% of revenue [1]. This is the figure as originally filed; FY2022 revenue was later restated, and the restated value is not given here [1]. A single ratio does not by itself settle whether 3M is capital-intensive, since the material has no peer or industry comparison [1].",
+    "caveats": [
+      "FY2022 revenue was later restated; the figure used is as originally filed and no restated value is given.",
+      "Only one capital-intensity ratio is available; no peer or industry comparison is in the material."
+    ],
+    "claims": [
+      {
+        "display": "5.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8299207333108705771 / f:-8041413208395727654",
+          "fact_ids": [
+            8299207333108705771,
+            -8041413208395727654
+          ],
+          "type": "expr"
+        },
+        "text": "3M's capex intensity for FY2022 was 5.1% of revenue.",
+        "unit": "ratio",
+        "value": "0.05109702299219959683309474422"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "db23091fe9ce2dc4b6d25c0ebf966d3a80cdd82e34c2a98bba3db79f840aa545",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000296335",
+    "input_tokens": 316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1047
+  }
+}

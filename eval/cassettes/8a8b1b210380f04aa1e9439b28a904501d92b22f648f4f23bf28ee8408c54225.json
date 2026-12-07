@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza Inc's capital expenditures decreased 7.4% from fiscal 2021 to fiscal 2022 [1].",
+    "caveats": [
+      "The percentage change is measured from fiscal 2021 (growth_from FY2021).",
+      "The dollar change in capital expenditures is not in the numeric results, so it is not stated."
+    ],
+    "claims": [
+      {
+        "display": "-7.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3890837720957169431 - f:-2841288966070925890) / f:-2841288966070925890",
+          "fact_ids": [
+            3890837720957169431,
+            -2841288966070925890
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures changed by -7.4% from fiscal 2021 to fiscal 2022.",
+        "unit": "ratio",
+        "value": "-0.07367370343626555664103979952"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8a8b1b210380f04aa1e9439b28a904501d92b22f648f4f23bf28ee8408c54225",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000231385",
+    "input_tokens": 322,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 786
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's three-year average net profit margin for fiscal 2015 to 2017 was {c1} [1], computed as net earnings attributable to Best Buy Co., Inc. shareholders divided by revenue for each year and then averaged.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Net profit margin uses net earnings attributable to Best Buy Co., Inc. shareholders; using net earnings including noncontrolling interests gives the same figure at one decimal place",
+      "Fiscal 2015 net earnings include a $353 million discrete tax benefit from reorganizing European legal entities, which affects that year's margin"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2+x3/x4+x5/x6)/3*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+              "fact_id": null,
+              "number": "1,228",
+              "quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | $ | 1,228 | $ | 897 | $ | 1,233",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+              "fact_id": null,
+              "number": "39,403",
+              "quote": "Revenue | $ | 39,403 | $ | 39,528 | $ | 40,339",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+              "fact_id": null,
+              "number": "897",
+              "quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | $ | 1,228 | $ | 897 | $ | 1,233",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+              "fact_id": null,
+              "number": "39,528",
+              "quote": "Revenue | $ | 39,403 | $ | 39,528 | $ | 40,339",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+              "fact_id": null,
+              "number": "1,233",
+              "quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | $ | 1,228 | $ | 897 | $ | 1,233",
+              "ref": "x5",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+              "fact_id": null,
+              "number": "40,339",
+              "quote": "Revenue | $ | 39,403 | $ | 39,528 | $ | 40,339",
+              "ref": "x6",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Best Buy's three-year average net profit margin for fiscal 2015 to 2017 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6679de75d9673578febb02dc4636fb02809b94ede0d8411f5b20e99c16806b8f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001437380",
+    "input_tokens": 15706,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2521
+  }
+}

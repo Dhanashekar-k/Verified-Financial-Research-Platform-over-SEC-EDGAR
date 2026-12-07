@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report a line item called \"net sales.\" The closest figure is total revenues, which were $16.95 billion ($16,949.8 million) for 2021 [18]. Sales of commodities, a component of that total, were $15.60 billion ($15,602.5 million) [18].",
+    "caveats": [
+      "The filing excerpts do not define \"net sales\"; total revenues is used as the closest equivalent."
+    ],
+    "claims": [
+      {
+        "display": "$16.95 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001564590-22-006563#7#0017",
+          "quote": "Total revenues | 16,949.8 | 8,260.3 | 8,689.5 | 105%",
+          "type": "chunk"
+        },
+        "text": "Targa Resources Corp.'s total revenues for fiscal year 2021 were $16,949.8 million, the closest reported measure to net sales.",
+        "unit": "USD millions",
+        "value": "16949.8"
+      },
+      {
+        "display": "$15.60 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001564590-22-006563#7#0017",
+          "quote": "Sales of commodities | $15,602.5 | $7,171.0 | $8,431.5 | 118%",
+          "type": "chunk"
+        },
+        "text": "Sales of commodities for 2021 were $15,602.5 million.",
+        "unit": "USD millions",
+        "value": "15602.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d757945bf65d549e1218cd7f49feb64ac510cdffd94a0e8eff02e4bcc212554f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001839585",
+    "input_tokens": 31630,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 963
+  }
+}

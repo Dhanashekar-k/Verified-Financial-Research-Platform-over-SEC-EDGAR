@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't produce this ranking from the passages. They contain Zimmer Biomet's long-term debt for 2021 but no General Dynamics or Northrop Grumman figures. Zimmer Biomet's long-term debt at December 31, 2021 was $5,463.7 million [1].",
+    "caveats": [
+      "Zimmer Biomet's figure is total long-term debt as reported on its balance sheet, which may not match the noncurrent-only measure used for the other two companies."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Zimmer Biomet Holdings, Inc. long-term debt at December 31, 2021: 5,463.7 (USD millions), per passage [1]."
+      ],
+      "missing": [
+        "General Dynamics Corp long-term debt (noncurrent) at the end of fiscal year 2021",
+        "Northrop Grumman Corp /DE/ long-term debt (noncurrent) at the end of fiscal year 2021"
+      ],
+      "reason": "The passages give fiscal 2021 long-term debt only for Zimmer Biomet Holdings, Inc. They contain no balance sheet data for General Dynamics Corp or Northrop Grumman Corp /DE/, so the three companies cannot be ranked."
+    }
+  },
+  "request_key": "9eee02a7b90b134f72898886df7dd30971b0cbef9370f589d97176ca5e474edc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000680335",
+    "input_tokens": 9765,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 699
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Paychex's FY2022 net cash provided by operating activities was {c1} [1], compared with {c2} [2] for Leidos Holdings, Inc. Paychex was higher, by {c3} [3]. Both figures are as originally filed, and both were later restated.",
+    "caveats": [
+      "Figures are as originally filed; Paychex's FY2022 operating cash flow was later restated.",
+      "Leidos's FY2022 operating cash flow was later restated.",
+      "The difference is computed from the two as-filed figures."
+    ],
+    "claims": [
+      {
+        "display": "$1.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1627757324935630311",
+          "fact_ids": [
+            -1627757324935630311
+          ],
+          "type": "expr"
+        },
+        "text": "Paychex FY2022 net cash provided by operating activities: {c1}.",
+        "unit": "USD",
+        "value": "1505500000.0000"
+      },
+      {
+        "display": "$986.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8292305724025855790",
+          "fact_ids": [
+            -8292305724025855790
+          ],
+          "type": "expr"
+        },
+        "text": "Leidos Holdings, Inc. FY2022 net cash provided by operating activities: {c2}.",
+        "unit": "USD",
+        "value": "986000000.0000"
+      },
+      {
+        "display": "$519.5 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1627757324935630311 - f:-8292305724025855790",
+          "fact_ids": [
+            -1627757324935630311,
+            -8292305724025855790
+          ],
+          "type": "expr"
+        },
+        "text": "Paychex's FY2022 operating cash flow exceeded Leidos's by {c3}.",
+        "unit": "USD",
+        "value": "519500000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6f03d8400fa644e059d0805bb37bf18b720150fc39f6e2b11654548404e5fc36",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000467480",
+    "input_tokens": 1378,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1507
+  }
+}

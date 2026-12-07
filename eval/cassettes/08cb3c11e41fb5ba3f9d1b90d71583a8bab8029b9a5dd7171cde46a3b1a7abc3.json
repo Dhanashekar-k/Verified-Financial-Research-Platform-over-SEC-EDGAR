@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SG&A did not fall in fiscal 2022. In dollar terms it rose [1]. Only its share of sales declined, and the filing attributes that principally to leverage of fixed store operating costs on strong comparable store sales, partly offset by wage, benefit and fuel inflation and a paid time-off charge [2].",
+    "caveats": [
+      "The question's premise is incorrect: SG&A rose in dollars in fiscal 2022; only its ratio to sales fell.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000898173-23-000011#7#0018",
+          "quote": "Selling, general and administrative expenses (\u201cSG&A\u201d) for the year ended December 31, 2022, increased 8% to $4.43 billion (or 30.7% of sales) from $4.10 billion (or 30.8% of sales) for the same period in 2021.",
+          "type": "chunk"
+        },
+        "text": "SG&A increased 8% to $4.43 billion (30.7% of sales) in fiscal 2022 from $4.10 billion (30.8% of sales) in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000898173-23-000011#7#0018",
+          "quote": "The decrease in SG&A as a percentage of sales for the year ended December 31, 2022, was principally due to leverage of fixed store operating costs on strong comparable store sales, partially offset by inflationary pressures on wages, benefits and fuel costs, as compared to the same period one year ago, and the charge associated with our transition to an enhanced paid time-off program.",
+          "type": "chunk"
+        },
+        "text": "SG&A as a percentage of sales decreased in fiscal 2022, principally due to leverage of fixed store operating costs on strong comparable store sales, partially offset by inflationary pressures on wages, benefits and fuel costs and a charge for an enhanced paid time-off program.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "08cb3c11e41fb5ba3f9d1b90d71583a8bab8029b9a5dd7171cde46a3b1a7abc3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001873080",
+    "input_tokens": 22755,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2854
+  }
+}

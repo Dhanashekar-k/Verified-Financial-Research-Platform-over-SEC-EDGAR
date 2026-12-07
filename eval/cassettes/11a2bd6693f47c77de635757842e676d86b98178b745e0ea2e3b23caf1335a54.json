@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's 2022 inventory turnover was about 4.71x: cost of goods sold of $18,000 million [92] divided by average inventory of $3,823.5 million (($4,233 million + $3,414 million) / 2) [96].",
+    "caveats": [
+      "Average inventory uses only the two year-end balance sheet figures (2021 and 2022) available in the passages."
+    ],
+    "claims": [
+      {
+        "display": "$18,000 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000021344-23-000011#8#0002",
+          "quote": "Cost of goods sold | 18,000 | 15,357 | 13,433",
+          "type": "chunk"
+        },
+        "text": "Cost of goods sold for 2022 was $18,000 million.",
+        "unit": "USD millions",
+        "value": "18000"
+      },
+      {
+        "display": "$4,233 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000021344-23-000011#8#0006",
+          "quote": "Inventories | 4,233 | 3,414",
+          "type": "chunk"
+        },
+        "text": "Inventories at December 31, 2022 were $4,233 million.",
+        "unit": "USD millions",
+        "value": "4233"
+      },
+      {
+        "display": "$3,414 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000021344-23-000011#8#0006",
+          "quote": "Inventories | 4,233 | 3,414",
+          "type": "chunk"
+        },
+        "text": "Inventories at December 31, 2021 were $3,414 million.",
+        "unit": "USD millions",
+        "value": "3414"
+      },
+      {
+        "display": "4.71x",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000021344-23-000011#8#0002",
+          "quote": "Cost of goods sold | 18,000 | 15,357 | 13,433",
+          "type": "chunk"
+        },
+        "text": "Inventory turnover for 2022, calculated as cost of goods sold divided by the average of beginning and ending inventory, was about 4.71x.",
+        "unit": "ratio",
+        "value": "4.71"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "11a2bd6693f47c77de635757842e676d86b98178b745e0ea2e3b23caf1335a54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.039176925",
+    "input_tokens": 148421,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1588
+  }
+}

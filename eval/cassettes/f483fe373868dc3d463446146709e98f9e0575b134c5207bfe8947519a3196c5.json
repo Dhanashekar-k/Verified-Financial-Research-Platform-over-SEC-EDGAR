@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by 2022 net income, highest first: EOG [1], Schlumberger [2], then Halliburton [3]. Martin Marietta cannot be ranked because the passages give no net income figure for it.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question's prior companies are not identified in the material; the ranking covers the companies whose 2022 net income appears in the passages.",
+      "Martin Marietta: no net income figure appears in the passages, so it is not ranked.",
+      "Schlumberger's figure is net income (loss) before noncontrolling interests, as stated in the comprehensive income table.",
+      "Halliburton's figure is net income (loss) before noncontrolling interest; net income attributable to the company was $1,572 million in 2022.",
+      "The EOG and Schlumberger tables are read as in millions from the passage text; the EOG table header does not state the unit explicitly.",
+      "Ranking is in descending order (highest net income first)."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000821189-23-000015#16#0009",
+          "quote": "Net Income (Loss) | $7,759 | $4,664 | $(605)",
+          "type": "chunk"
+        },
+        "text": "EOG reported net income of $7,759 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001564590-23-000762#8#0003",
+          "quote": "Net income (loss) | $3,492 | $1,928 | $(10,486)",
+          "type": "chunk"
+        },
+        "text": "Schlumberger reported net income (loss) of $3,492 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000045012-23-000011#8#0008",
+          "quote": "Net income (loss) | $1,595 | $1,468 | $(2,942)",
+          "type": "chunk"
+        },
+        "text": "Halliburton reported net income (loss) of $1,595 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f483fe373868dc3d463446146709e98f9e0575b134c5207bfe8947519a3196c5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001560380",
+    "input_tokens": 12461,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3662
+  }
+}

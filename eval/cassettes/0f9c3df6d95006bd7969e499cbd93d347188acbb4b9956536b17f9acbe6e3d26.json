@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's net income did not drop in fiscal 2022. The filing text shows it rose. Net income was $2.6 billion in 2022 [1]. The statement of operations reports net income of $2,617,317 thousand for 2022 and $1,946,320 thousand for 2021 [2]. The filing attributes the stronger result partly to a 45% increase in homebuilding income before income taxes [3]. The passages do not explain a decline because there was none.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question assumes net income fell in fiscal 2022, but the passages show it increased from 2021 to 2022.",
+      "The passages do not give a reason for a decline in net income."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000822416-24-000010#7#0035",
+          "quote": "Net cash provided by operating activities in 2022 was primarily due to our net income of $2.6 billion",
+          "type": "chunk"
+        },
+        "text": "Net income was $2.6 billion in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#8#0005",
+          "quote": "Net income | $2,617,317 | $1,946,320 | $1,406,839",
+          "type": "chunk"
+        },
+        "text": "Net income in the statement of operations was $2,617,317 for 2022 and $1,946,320 for 2021, in thousands of dollars.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#7#0004",
+          "quote": "Homebuilding income before income taxes increased 45% in 2022",
+          "type": "chunk"
+        },
+        "text": "Homebuilding income before income taxes increased 45% in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0f9c3df6d95006bd7969e499cbd93d347188acbb4b9956536b17f9acbe6e3d26",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001575630",
+    "input_tokens": 16956,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2824
+  }
+}

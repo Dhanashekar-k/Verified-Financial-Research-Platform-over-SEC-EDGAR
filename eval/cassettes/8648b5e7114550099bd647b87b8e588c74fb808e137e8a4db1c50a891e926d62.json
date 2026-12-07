@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "GE's compound annual growth rate in current portion of debt from FY2020 to FY2023 was -35.7% [1], using the originally filed FY2023 figure, which was later restated; the restated value is not given here.",
+    "caveats": [
+      "Growth is measured from FY2020 to FY2023, a three-year span.",
+      "The FY2023 current debt figure was later restated; the figure used is as originally filed, and no restated number is given."
+    ],
+    "claims": [
+      {
+        "display": "-35.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-846660651021093830 / f:-5256061449517934274) ** (1 / 3) - 1",
+          "fact_ids": [
+            -846660651021093830,
+            -5256061449517934274
+          ],
+          "type": "expr"
+        },
+        "text": "GE's current portion of debt had a compound annual growth rate of -35.7% from FY2020 to FY2023.",
+        "unit": "ratio",
+        "value": "-0.3569897778892851946236902895"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8648b5e7114550099bd647b87b8e588c74fb808e137e8a4db1c50a891e926d62",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000293585",
+    "input_tokens": 396,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1020
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Pfizer expects to incur total costs of approximately $700 million to separate Upjohn, and about 90% of that has been incurred since inception through the second quarter of 2023 [40]. The remaining expected future cost is therefore roughly 10% of $700 million, or about $70 million. This is derived from the stated percentage and is not itself stated in the filing.",
+    "caveats": [
+      "The roughly $70 million remaining figure is derived from the approximate 90% incurred share and is not stated directly in the filing."
+    ],
+    "claims": [
+      {
+        "display": "$700 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn, of which approximately 90% has been incurred since inception",
+          "type": "chunk"
+        },
+        "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.",
+        "unit": "USD millions",
+        "value": "700"
+      },
+      {
+        "display": "$70 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "of which approximately 90% has been incurred since inception and through the second quarter of 2023",
+          "type": "chunk"
+        },
+        "text": "The remaining expected Upjohn separation cost is about 10% of $700 million, or approximately $70 million.",
+        "unit": "USD millions",
+        "value": "70"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e430a7a840759b56a34eb7bd307780a9965c9a4483569edccf079c5984acc4a6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.10927835",
+    "input_tokens": 106525,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 516
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fastenal's net income for fiscal 2021 was {c1} [1].",
+    "caveats": [
+      "Profit is taken as net income, as reported in XBRL."
+    ],
+    "claims": [
+      {
+        "display": "$925.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4197936688119302224",
+          "fact_ids": [
+            4197936688119302224
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal's net income for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "925000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d6928044d108a4d5f2acdf65d5b2a0ccfc42cdf2b70bf81ecc64de42589111bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000182830",
+    "input_tokens": 220,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 600
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Carrier's FY2021 quick ratio is approximately 1.42: (total current assets $11,407M minus inventories $1,970M) divided by total current liabilities $6,627M, which is $9,437M / $6,627M [64].",
+    "caveats": [
+      "The quick ratio is derived from balance sheet line items (total current assets, inventories, net, total current liabilities) as of December 31, 2021; the filing does not state this ratio directly."
+    ],
+    "claims": [
+      {
+        "display": "1.42",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001783180-22-000010#8#0011",
+          "quote": "Total current assets | 11,407 | 8,524",
+          "type": "chunk"
+        },
+        "text": "Carrier Global's FY2021 quick ratio, (current assets minus inventory) divided by current liabilities, is approximately 1.42.",
+        "unit": "ratio",
+        "value": "1.42"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "28cd2c0561b5ca479b18f70ac9428019bd0eab2612be1461503c8c7c6ee26a6b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004138985",
+    "input_tokens": 77698,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 947
+  }
+}

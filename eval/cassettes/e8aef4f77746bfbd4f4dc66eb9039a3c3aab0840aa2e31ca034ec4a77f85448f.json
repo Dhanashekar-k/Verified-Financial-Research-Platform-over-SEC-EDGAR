@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'cash and cash equivalents at end of fiscal 2022' as the cash metric for fiscal year 2022.",
+      "The catalog holds one value per period, so the restated figure may not be available; only the figure as reported in the FY2022 10-K can be returned directly."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Johnson & Johnson"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cash"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e8aef4f77746bfbd4f4dc66eb9039a3c3aab0840aa2e31ca034ec4a77f85448f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000163595",
+    "input_tokens": 66,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 520
+  }
+}

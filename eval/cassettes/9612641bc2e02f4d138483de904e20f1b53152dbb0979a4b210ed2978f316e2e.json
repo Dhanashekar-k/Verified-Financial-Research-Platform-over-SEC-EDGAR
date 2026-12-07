@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Crown Castle's SG&A did not drop in 2022. It rose to $750 million from $680 million in 2021, an increase of $70 million, or 10% [1]. The company attributed the increase primarily to business growth and to travel and facilities costs returning to pre-COVID-19 levels after its return to office in February 2022 [2].",
+    "caveats": [
+      "The filing reports SG&A on a consolidated basis; it does not break down the individual dollar contribution of each cost driver."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001051470-23-000041#7#0008",
+          "quote": "Selling, general and administrative expenses for 2022 were $750 million and increased by $70 million, or 10%, from $680 million during 2021.",
+          "type": "chunk"
+        },
+        "text": "Crown Castle's SG&A expense did not decline in 2022; it increased.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$750 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001051470-23-000041#7#0008",
+          "quote": "Selling, general and administrative expenses for 2022 were $750 million and increased by $70 million, or 10%, from $680 million during 2021.",
+          "type": "chunk"
+        },
+        "text": "SG&A expense for 2022 was $750 million.",
+        "unit": "USD millions",
+        "value": "750"
+      },
+      {
+        "display": "$680 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001051470-23-000041#7#0008",
+          "quote": "from $680 million during 2021.",
+          "type": "chunk"
+        },
+        "text": "SG&A expense for 2021 was $680 million.",
+        "unit": "USD millions",
+        "value": "680"
+      },
+      {
+        "display": "10%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001051470-23-000041#7#0008",
+          "quote": "Selling, general and administrative expenses for 2022 were $750 million and increased by $70 million, or 10%, from $680 million during 2021.",
+          "type": "chunk"
+        },
+        "text": "SG&A expense grew 10% from 2021 to 2022.",
+        "unit": "percent",
+        "value": "10"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001051470-23-000041#7#0009",
+          "quote": "The increase in selling, general and administrative expenses was primarily related to the growth in our business and certain costs, including travel and facilities, returning to their pre-COVID-19 pandemic levels following our return to office in February 2022.",
+          "type": "chunk"
+        },
+        "text": "The SG&A increase was primarily attributed to business growth and certain costs, including travel and facilities, returning to pre-COVID-19 levels after the February 2022 return to office.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9612641bc2e02f4d138483de904e20f1b53152dbb0979a4b210ed2978f316e2e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004820035",
+    "input_tokens": 87699,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1671
+  }
+}

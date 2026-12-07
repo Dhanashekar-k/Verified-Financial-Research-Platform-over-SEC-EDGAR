@@ -1,0 +1,63 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Operating activities brought in the most cash for Nike in FY2023: cash provided by operations was $5,841 million [62]. Investing activities provided a smaller inflow of $564 million, while financing activities were a net outflow of $7,447 million [62].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$5,841 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2023_10K#p62",
+          "quote": "Cash provided (used) by operations\n \n5,841  \n5,188  \n6,657",
+          "type": "chunk"
+        },
+        "text": "Nike's cash provided by operations in fiscal 2023 was $5,841 million, the largest of the three activity categories.",
+        "unit": "USD millions",
+        "value": "5841"
+      },
+      {
+        "display": "$564 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2023_10K#p62",
+          "quote": "Cash provided (used) by investing activities\n \n564  \n(1,524)  \n(3,800)",
+          "type": "chunk"
+        },
+        "text": "Nike's cash provided by investing activities in fiscal 2023 was $564 million.",
+        "unit": "USD millions",
+        "value": "564"
+      },
+      {
+        "display": "$(7,447) million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2023_10K#p62",
+          "quote": "Cash provided (used) by financing activities\n \n(7,447)  \n(4,836)  \n(1,459)",
+          "type": "chunk"
+        },
+        "text": "Nike's cash used by financing activities in fiscal 2023 was an outflow of $7,447 million.",
+        "unit": "USD millions",
+        "value": "-7447"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "39889f9750f404a86297c4f646f3571ef1b6b4827b23d9a550362fd7f55d72bc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3467,
+    "cost_usd": "0.14711075",
+    "input_tokens": 139772,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 601
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's net income did not drop in fiscal 2022. It rose {c1} from fiscal 2021 [1]. The filing attributes the gain mainly to the homebuilding segment, where income before taxes increased on higher selling prices and gross margin [2]. Financial Services income before taxes fell over the same period [3].",
+    "caveats": [
+      "The question assumes a drop, but the figures show an increase in net income for fiscal 2022 measured from fiscal 2021.",
+      "The explanation of the drivers is read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "34.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1045725127549345264 - f:3007492417401696939) / f:3007492417401696939",
+          "fact_ids": [
+            -1045725127549345264,
+            3007492417401696939
+          ],
+          "type": "expr"
+        },
+        "text": "Net income rose {c1} in fiscal 2022 compared with fiscal 2021.",
+        "unit": "ratio",
+        "value": "0.3447516338526038883636812035"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#7#0004",
+          "quote": "Homebuilding income before income taxes increased 45% in 2022, primarily as the result of a 17% higher average selling price combined with a 330 bps increase in gross margin",
+          "type": "chunk"
+        },
+        "text": "Homebuilding income before income taxes increased 45% in 2022, driven by a 17% higher average selling price and a 330 bps increase in gross margin.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#7#0004",
+          "quote": "Financial Services income before income taxes decreased 40% in 2022 compared with 2021 primarily as the result of a lower capture rate and revenue per loan due to increased competitiveness in the mortgage industry in 2022.",
+          "type": "chunk"
+        },
+        "text": "Financial Services income before income taxes decreased 40% in 2022 compared with 2021, primarily due to a lower capture rate and revenue per loan.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1f4d41cf4f6e35e6e1e66be928c1e3cf2b119420cd25b3c493397d41dc330b54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001458330",
+    "input_tokens": 16635,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2419
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text does not show a drop. General and administrative expenses rose in 2023 [1]. The increase primarily reflected higher employee and technology related expenses [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages report 'general and administrative expenses', not 'selling, general and administrative expense', and show an increase, not a decrease.",
+      "The passage does not state which segment or whether it is consolidated, and no consolidated figure for 2023 was found in the passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000086312-24-000012#7#0038",
+          "quote": "General and administrative expenses in 2023 were $1.42 billion, $55 million or 4% higher than in 2022.",
+          "type": "chunk"
+        },
+        "text": "General and administrative expenses in 2023 were $1.42 billion, $55 million or 4% higher than in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000086312-24-000012#7#0038",
+          "quote": "The increase primarily reflected higher employee and technology related expenses.",
+          "type": "chunk"
+        },
+        "text": "The increase primarily reflected higher employee and technology related expenses.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "56ee022f18d09a5ffbd8dd2ca44afe710459ec8a6d7450ed8ee3b8d74d031097",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001705880",
+    "input_tokens": 24701,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1796
+  }
+}

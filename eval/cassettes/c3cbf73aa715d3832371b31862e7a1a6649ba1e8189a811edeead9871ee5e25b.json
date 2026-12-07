@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'lowest inventory' as the smallest inventory, net, at the end of fiscal 2021.",
+      "Report the operating income of the company with the lowest inventory for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "FIRSTENERGY CORP"
+      },
+      {
+        "cik": null,
+        "mention": "Norwegian Cruise Line Holdings Ltd."
+      },
+      {
+        "cik": null,
+        "mention": "WILLIAMS COMPANIES, INC."
+      },
+      {
+        "cik": null,
+        "mention": "KINDER MORGAN, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory",
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "c3cbf73aa715d3832371b31862e7a1a6649ba1e8189a811edeead9871ee5e25b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000208695",
+    "input_tokens": 113,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 691
+  }
+}

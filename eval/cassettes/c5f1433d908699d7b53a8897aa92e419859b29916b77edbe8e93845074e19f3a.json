@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report a gross profit figure for Extra Space Storage Inc. for fiscal 2021.",
+    "caveats": [
+      "No gross profit figure was computed from XBRL facts; the question's measure could not be computed from XBRL, and the passages contain no reported gross profit."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The consolidated statements of operations for the years ended December 31, 2021, 2020 and 2019 report revenues by category, total revenues, expenses by category and total expenses."
+      ],
+      "missing": [
+        "A gross profit line, or the revenue and cost-of-revenue figures needed to define gross profit, as reported in the filing for fiscal 2021."
+      ],
+      "reason": "No passage reports a gross profit line for fiscal 2021; the consolidated statement of operations gives total revenues and total expenses without a gross profit subtotal."
+    }
+  },
+  "request_key": "c5f1433d908699d7b53a8897aa92e419859b29916b77edbe8e93845074e19f3a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001302680",
+    "input_tokens": 21187,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 886
+  }
+}

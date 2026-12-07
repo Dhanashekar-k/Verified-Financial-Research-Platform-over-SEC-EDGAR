@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Coca-Cola's inventory balances, so I cannot calculate inventory turnover for fiscal 2022. The passages do show Coca-Cola's 2022 cost of goods sold of $18,000 million [2], but the beginning and ending inventory figures needed for the average are missing.",
+    "caveats": [
+      "Coca-Cola reports cost of goods sold rather than cost of revenue; the question's formula was applied using cost of goods sold."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Coca-Cola cost of goods sold for the year ended December 31, 2022 was $18,000 million [2]."
+      ],
+      "missing": [
+        "Coca-Cola inventory balances at the end of fiscal 2021 and at the end of fiscal 2022 (balance sheet), needed to compute average inventory."
+      ],
+      "reason": "The passages give Coca-Cola's fiscal 2022 cost of goods sold but no inventory balances, so the average inventory denominator cannot be computed."
+    }
+  },
+  "request_key": "e1b2f6cc7a9dfe7e59e114d3ba15b0cadcc242f0bb9f95604922ef83763c5a26",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000791735",
+    "input_tokens": 12153,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 667
+  }
+}

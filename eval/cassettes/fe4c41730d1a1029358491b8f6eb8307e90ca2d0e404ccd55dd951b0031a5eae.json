@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar General's working capital at the fiscal 2023 year-end (February 2, 2024) was {c1} [1]. This is total current assets less total current liabilities from the consolidated balance sheet.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Working capital computed as total current assets minus total current liabilities; the filing does not state this figure directly",
+      "Balance sheet amounts are in thousands, as declared in the consolidated balance sheet heading"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001558370-24-003813#8#0004",
+              "fact_id": null,
+              "number": "8,010,724",
+              "quote": "Total current assets | 8,010,724",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001558370-24-003813#8#0004",
+              "fact_id": null,
+              "number": "6,725,701",
+              "quote": "Total current liabilities | 6,725,701",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Working capital at February 2, 2024 was {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fe4c41730d1a1029358491b8f6eb8307e90ca2d0e404ccd55dd951b0031a5eae",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001578580",
+    "input_tokens": 20500,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2127
+  }
+}

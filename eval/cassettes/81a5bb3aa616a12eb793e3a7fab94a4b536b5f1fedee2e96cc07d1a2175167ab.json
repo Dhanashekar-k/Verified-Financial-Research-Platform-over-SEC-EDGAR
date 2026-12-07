@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net income for the years covered by the filing passages is set out in [1] (2019 to 2021) and [2] (2022 to 2024). No figures were computed from XBRL for this question, so these are read from the filing text.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question's year range was not stated in the material, so figures are given for every year the passages report, 2019 to 2024.",
+      "The 2019 to 2021 figures come from the 2021 annual filing and the 2022 to 2024 figures from the 2024 annual filing; amounts are as printed in those tables."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001679788-22-000031#8#0011",
+          "quote": "Net income (loss) | $3,624,120 | $322,317 | $(30,387)",
+          "type": "chunk"
+        },
+        "text": "Net income (loss) was $3,624,120 in 2021, $322,317 in 2020 and $(30,387) in 2019.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001679788-25-000022#8#0013",
+          "quote": "Net income (loss) | $2,579,066 | $94,871 | $(2,624,949)",
+          "type": "chunk"
+        },
+        "text": "Net income (loss) was $2,579,066 in 2024, $94,871 in 2023 and $(2,624,949) in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "81a5bb3aa616a12eb793e3a7fab94a4b536b5f1fedee2e96cc07d1a2175167ab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.001863675",
+    "input_tokens": 19901,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2383
+  }
+}

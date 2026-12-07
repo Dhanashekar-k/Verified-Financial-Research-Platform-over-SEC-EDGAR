@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'capital expenditures' as capex (purchases of property and equipment), and give the dollar change alongside the percentage change."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Domino's Pizza Inc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "capex"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d4bad2b51daacbe421f75acc7b552205bffb10db79522e1d3483c37d49ceee67",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000163395",
+    "input_tokens": 67,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 519
+  }
+}

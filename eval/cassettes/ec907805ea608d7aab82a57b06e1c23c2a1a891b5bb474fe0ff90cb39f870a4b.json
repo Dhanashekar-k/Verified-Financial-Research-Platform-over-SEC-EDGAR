@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora's net profit margin for fiscal year 2023 (net income divided by revenue, both for the fiscal year ended September 30, 2023) was {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Net income used is total net income before noncontrolling interests, not net income attributable to Cencora, Inc.",
+      "Figures are for the fiscal year ended September 30, 2023, as named in the question"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001140859-23-000197#8#0020",
+              "fact_id": null,
+              "number": "1,732,576",
+              "quote": "Net income | $1,732,576",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001140859-23-000197#8#0010",
+              "fact_id": null,
+              "number": "262,173,411",
+              "quote": "Revenue | $262,173,411",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net profit margin for fiscal 2023 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ec907805ea608d7aab82a57b06e1c23c2a1a891b5bb474fe0ff90cb39f870a4b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001096180",
+    "input_tokens": 14772,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1343
+  }
+}

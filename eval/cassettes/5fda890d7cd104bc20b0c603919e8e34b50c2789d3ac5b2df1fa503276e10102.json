@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Veeva Systems' revenue grew 16.4% in fiscal 2023 from fiscal 2022 [1].",
+    "caveats": [
+      "The dollar change in revenue was not computed from the XBRL facts, so it is not stated.",
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "16.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2869250519476817230 - f:-3059328418411781479) / f:-3059328418411781479",
+          "fact_ids": [
+            -2869250519476817230,
+            -3059328418411781479
+          ],
+          "type": "expr"
+        },
+        "text": "Veeva Systems' revenue grew 16.4% in fiscal 2023 from fiscal 2022.",
+        "unit": "ratio",
+        "value": "0.1644082458340469975583228017"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5fda890d7cd104bc20b0c603919e8e34b50c2789d3ac5b2df1fa503276e10102",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000217185",
+    "input_tokens": 313,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 731
+  }
+}

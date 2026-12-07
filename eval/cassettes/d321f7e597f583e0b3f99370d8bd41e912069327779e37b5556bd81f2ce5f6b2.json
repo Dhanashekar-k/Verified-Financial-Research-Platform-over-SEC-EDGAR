@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ventas, Inc. reported a net loss per share for fiscal 2022 (year ended December 31, 2022). Basic net loss attributable to common stockholders per share was (0.12) [1]. The diluted figure in the statement of income is also (0.12) [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are from the Consolidated Statements of Income in the 2022 Form 10-K; the diluted figure comes from the table following the Diluted heading."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000740260-23-000070#8#0011",
+          "quote": "Net (loss) income attributable to common stockholders | (0.12) | 0.13 | 1.18",
+          "type": "chunk"
+        },
+        "text": "Basic net loss attributable to common stockholders per share for 2022 was (0.12).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000740260-23-000070#8#0013",
+          "quote": "Net (loss) income attributable to common stockholders | (0.12) | 0.13 | 1.17",
+          "type": "chunk"
+        },
+        "text": "Diluted net loss attributable to common stockholders per share for 2022 was (0.12).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d321f7e597f583e0b3f99370d8bd41e912069327779e37b5556bd81f2ce5f6b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001702280",
+    "input_tokens": 24484,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1825
+  }
+}

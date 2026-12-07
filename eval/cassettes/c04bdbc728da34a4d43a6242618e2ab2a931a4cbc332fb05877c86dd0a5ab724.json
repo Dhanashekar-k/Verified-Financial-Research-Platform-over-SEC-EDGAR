@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora reports no line called SG&A. Its closest line is Distribution, selling, and administrative expenses, which was 5,309,984 (in thousands of dollars) for the fiscal year ended September 30, 2023 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The filing reports the line as Distribution, selling, and administrative expenses, not as selling, general and administrative expense",
+      "Figure is in thousands of dollars as printed in the consolidated statement of operations"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001140859-23-000197#8#0010",
+          "quote": "Distribution, selling, and administrative | 5,309,984 | 4,848,962 | 3,594,251",
+          "type": "chunk"
+        },
+        "text": "Distribution, selling, and administrative expenses were 5,309,984 (in thousands) in fiscal 2023",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c04bdbc728da34a4d43a6242618e2ab2a931a4cbc332fb05877c86dd0a5ab724",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001138480",
+    "input_tokens": 16848,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1097
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'gap' as the difference in selling, general and administrative expense between the first and last company listed, for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": 4977,
+        "mention": "AFLAC INC"
+      },
+      {
+        "cik": 731766,
+        "mention": "UNITEDHEALTH GROUP INC"
+      },
+      {
+        "cik": 1051470,
+        "mention": "CROWN CASTLE INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "sga"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "167c9f816a92fecbb92e95d9db46305b814ddfd092e9234eb5b382f444973f5d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000151420",
+    "input_tokens": 251,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 430
+  }
+}

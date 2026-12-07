@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Allegion's FY2023 dividend payout ratio. The only payout ratio figures (21.1% for 2023) appear in a table for a filer that the passages do not name, so I cannot attribute them to Allegion. Allegion's passages give dividends declared per share of $4.24 for 2023 and $2.80 for 2022 [24], but no net income or earnings per share, so the ratio cannot be computed from these passages.",
+    "caveats": [
+      "The 21.1% payout ratio in passage [11] is attributed to an unnamed filer with a September fiscal year end, which does not match Allegion's December 31 fiscal year, so it was not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Allegion total dividends declared per share: $4.24 in 2023 and $2.80 in 2022 [24]",
+        "A dividend payout ratio of 21.1% for the year ended September 30, 2023 appears in a filer table that does not name the company [11]"
+      ],
+      "missing": [
+        "Allegion net income or earnings per share for FY2023",
+        "An Allegion-reported dividend payout ratio for FY2023"
+      ],
+      "reason": "No passage gives Allegion's dividend payout ratio for FY2023, and the passages lack the earnings figure needed to compute it."
+    }
+  },
+  "request_key": "9b4353ce3b19f73809e7939b1d588d5a53ef122d949b899579665a8097dc08ab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000612885",
+    "input_tokens": 7776,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 827
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show a decrease in cost of revenue for fiscal 2022. Operating expenses rose: property operations expense increased $66,734 to $435,342 from $368,608 [8][10], and tenant reinsurance expense rose $4,072 to $33,560 [10]. Total expenses increased $145,848 to $888,017 [10].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Property operations expense rose $66,734 (18.1%) to $435,342 in 2022 from $368,608 in 2021, driven by stabilized-store cost increases and acquisitions [10][11].",
+        "Tenant reinsurance expense rose $4,072 (13.8%) to $33,560, due to more stores operated and higher claim payouts from storm events [10][11].",
+        "Total expenses rose $145,848 (19.7%) to $888,017 in 2022 from $742,169 in 2021 [10]."
+      ],
+      "missing": [
+        "A passage stating a decrease in cost of revenue or the specific expense lines that fell in fiscal 2022.",
+        "A definition of 'cost of revenue' matching a line item in the filing, so it can be mapped to property operations or total expenses."
+      ],
+      "reason": "The passages show increases in the expense lines, not a decrease, and no passage describes a decline in cost of revenue for fiscal 2022."
+    }
+  },
+  "request_key": "ae91c6265470215c44aa8a363916e4af2e1436e4379e534f9e97220f6e5e3132",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004240785",
+    "input_tokens": 80799,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 734
+  }
+}

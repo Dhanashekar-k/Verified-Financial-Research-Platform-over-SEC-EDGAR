@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the figures needed to compute Keurig Dr Pepper's asset turnover for fiscal year 2022, so I can't give a value.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [3] is the FY2022 deferred tax assets and liabilities table heading, with no figures.",
+        "Passage [10] is the FY2022 auditor's report, which confirms the financial statements exist but gives no revenue or asset amounts."
+      ],
+      "missing": [
+        "FY2022 total revenue or net sales for Keurig Dr Pepper Inc.",
+        "Total assets at December 31, 2022 and December 31, 2021 from the FY2022 consolidated balance sheet"
+      ],
+      "reason": "The passages do not include FY2022 net sales or revenue, or total assets (beginning and ending), which are needed to compute asset turnover."
+    }
+  },
+  "request_key": "be6f00cd97efbec0412cbabc9b4622ee1656005f77835f3160621771011215a3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000610985",
+    "input_tokens": 9418,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 491
+  }
+}

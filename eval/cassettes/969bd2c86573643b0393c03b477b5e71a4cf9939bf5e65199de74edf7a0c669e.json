@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ventas, Inc.'s diluted EPS for fiscal year 2022 was {c1}. [1]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-$0.12 per share",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4337295808184187172",
+          "fact_ids": [
+            4337295808184187172
+          ],
+          "type": "expr"
+        },
+        "text": "Ventas, Inc.'s diluted EPS for FY2022 was {c1}",
+        "unit": "USD/shares",
+        "value": "-0.1200"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "969bd2c86573643b0393c03b477b5e71a4cf9939bf5e65199de74edf7a0c669e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000082830",
+    "input_tokens": 230,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 198
+  }
+}

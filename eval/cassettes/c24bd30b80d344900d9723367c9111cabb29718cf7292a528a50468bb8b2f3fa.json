@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 return on assets is {c1} [1], computed as consolidated net income (loss) divided by the average of year-end total assets for 2021 and 2022, which are stated in [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Uses consolidated net income (loss) including noncontrolling interests, not net income attributable to The AES Corporation.",
+      "Average total assets are the simple average of the December 31, 2021 and December 31, 2022 balances."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/((x2+x3)/2)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000874761-23-000010#8#0012",
+              "fact_id": null,
+              "number": "(505)",
+              "quote": "NET INCOME (LOSS) | (505)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000874761-23-000010#8#0008",
+              "fact_id": null,
+              "number": "38,363",
+              "quote": "TOTAL ASSETS | $38,363 | $32,963",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000874761-23-000010#8#0008",
+              "fact_id": null,
+              "number": "32,963",
+              "quote": "TOTAL ASSETS | $38,363 | $32,963",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 return on assets: {c1}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0008",
+          "quote": "TOTAL ASSETS | $38,363 | $32,963",
+          "type": "chunk"
+        },
+        "text": "Total assets were 38,363 million at December 31, 2022 and 32,963 million at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c24bd30b80d344900d9723367c9111cabb29718cf7292a528a50468bb8b2f3fa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003146980",
+    "input_tokens": 41143,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4272
+  }
+}

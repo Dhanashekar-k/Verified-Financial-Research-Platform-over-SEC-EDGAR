@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text gives Charter's total debt principal at December 31, 2022 [1]. The material does not report total assets for fiscal 2022, so the debt-to-assets ratio cannot be computed from it.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "FY2022 total assets are not in the material, so the debt-to-assets ratio is not answered",
+      "the $97.4 billion is principal amount of debt, not a balance-sheet carrying value"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001091667-23-000024#7#0036",
+          "quote": "The principal amount of our debt as of December 31, 2022 was $97.4 billion",
+          "type": "chunk"
+        },
+        "text": "The principal amount of our debt as of December 31, 2022 was $97.4 billion.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "297d681311e65a7c16d3986d6d0008ebbc4f35322a6edc1ad3eba4099aca5c89",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001052530",
+    "input_tokens": 13934,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1336
+  }
+}

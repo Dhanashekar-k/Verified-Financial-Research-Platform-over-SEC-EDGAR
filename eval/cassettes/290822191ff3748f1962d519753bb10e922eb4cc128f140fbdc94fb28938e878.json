@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Dynamics had more noncurrent long-term debt at FY2021 year end: {r1} versus {r2} for A. O. Smith, a gap of {c3}.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$10.5 billion",
+        "id": "r1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8124171843553944945",
+          "fact_ids": [
+            8124171843553944945
+          ],
+          "type": "expr"
+        },
+        "text": "General Dynamics long-term debt, FY2021: {r1}",
+        "unit": "USD",
+        "value": "10490000000"
+      },
+      {
+        "display": "$189.9 million",
+        "id": "r2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1738895724343164907",
+          "fact_ids": [
+            1738895724343164907
+          ],
+          "type": "expr"
+        },
+        "text": "A. O. Smith long-term debt, FY2021: {r2}",
+        "unit": "USD",
+        "value": "189900000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8124171843553944945 - f:1738895724343164907",
+          "fact_ids": [
+            8124171843553944945,
+            1738895724343164907
+          ],
+          "type": "expr"
+        },
+        "text": "Gap between General Dynamics and A. O. Smith long-term debt, FY2021: {c3}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "290822191ff3748f1962d519753bb10e922eb4cc128f140fbdc94fb28938e878",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000162380",
+    "input_tokens": 636,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 435
+  }
+}

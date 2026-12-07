@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Lockheed Martin's two-year revenue CAGR from FY2020 to FY2022 is about **0.9%**. Total net sales were $65,398 million in FY2020 and $65,984 million in FY2022 [63]. The calculation is (65,984 / 65,398)^(1/2) \u2212 1 \u2248 0.9%.",
+    "caveats": [
+      "CAGR computed from total net sales on the consolidated statement of earnings: (65,984/65,398)^(1/2) - 1."
+    ],
+    "claims": [
+      {
+        "display": "$65,398 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63",
+          "quote": "Total net sales",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's total net sales in FY2020 were $65,398 million.",
+        "unit": "USD millions",
+        "value": "65398"
+      },
+      {
+        "display": "$65,984 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63",
+          "quote": "Total net sales",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's total net sales in FY2022 were $65,984 million.",
+        "unit": "USD millions",
+        "value": "65984"
+      },
+      {
+        "display": "0.9%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63",
+          "quote": "Total net sales",
+          "type": "chunk"
+        },
+        "text": "The two-year revenue CAGR from FY2020 to FY2022 is approximately 0.9%.",
+        "unit": "percent",
+        "value": "0.9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "80c036020f08e79b5d968c1d76bc5b7b30f155ce7d9df8d859069e1c8dc9af71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.18526235",
+    "input_tokens": 182084,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 601
+  }
+}

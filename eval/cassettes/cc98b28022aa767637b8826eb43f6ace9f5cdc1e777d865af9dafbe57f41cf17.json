@@ -1,0 +1,77 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Lockheed Martin's FY2020 asset turnover ratio is about **1.33**. FY2020 net sales were $65,398 million [67]. Total assets were $50,710 million at year-end 2020 and $47,528 million at year-end 2019 [69], so average total assets were (50,710 + 47,528) / 2 = $49,119 million. Dividing 65,398 by 49,119 gives 1.33.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$65,398 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2020_10K#p67",
+          "quote": "Total net sales\n65,398",
+          "type": "chunk"
+        },
+        "text": "Lockheed Martin's FY2020 total net sales were $65,398 million.",
+        "unit": "USD millions",
+        "value": "65398"
+      },
+      {
+        "display": "$50,710 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2020_10K#p69",
+          "quote": "Total assets\n$\n50,710",
+          "type": "chunk"
+        },
+        "text": "Total assets at December 31, 2020 were $50,710 million.",
+        "unit": "USD millions",
+        "value": "50710"
+      },
+      {
+        "display": "$47,528 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2020_10K#p69",
+          "quote": "Total assets\n$\n50,710 \n$\n47,528",
+          "type": "chunk"
+        },
+        "text": "Total assets at December 31, 2019 were $47,528 million.",
+        "unit": "USD millions",
+        "value": "47528"
+      },
+      {
+        "display": "1.33",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:LOCKHEEDMARTIN_2020_10K#p67",
+          "quote": "Total net sales\n65,398",
+          "type": "chunk"
+        },
+        "text": "FY2020 asset turnover ratio = 65,398 / ((50,710 + 47,528)/2) = approximately 1.33.",
+        "unit": "ratio",
+        "value": "1.33"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cc98b28022aa767637b8826eb43f6ace9f5cdc1e777d865af9dafbe57f41cf17",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.18417935",
+    "input_tokens": 180321,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 737
+  }
+}

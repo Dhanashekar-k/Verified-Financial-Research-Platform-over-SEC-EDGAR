@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NXP Semiconductors N.V.'s net profit margin for fiscal year 2023 was {c1} [1], computed as consolidated net income divided by 2023 revenue.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Net income is consolidated net income (loss), including the portion attributable to non-controlling interests"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0001413447-24-000013#8#0011",
+              "fact_id": null,
+              "number": "2,822",
+              "quote": "Net income (loss) | 2,822 | 2,833 | 1,906",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001413447-24-000013#1#0000",
+              "fact_id": null,
+              "number": "13,276",
+              "quote": "we generated revenue of $13,276 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "NXP Semiconductors N.V.'s net profit margin for fiscal year 2023 (net income divided by revenue) was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1b7e67090b6250491e2a1ab599e73603d3ee8a4e90e466ec7b9b63c206b630d4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001690080",
+    "input_tokens": 23890,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1895
+  }
+}

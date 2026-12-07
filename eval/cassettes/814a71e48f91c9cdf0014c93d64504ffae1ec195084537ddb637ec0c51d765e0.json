@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Williams Companies, Inc.'s operating income increased over the period, rising from {c1} in FY2021 to {c2} in FY2022 and {c3} in FY2023 [1][2][3]. Both year-over-year changes were increases, so the trend is increasing, and the peak was FY2023 [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1524824746149250416",
+          "fact_ids": [
+            -1524824746149250416
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "2631000000.0000"
+      },
+      {
+        "display": "$3.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5529768722248255741",
+          "fact_ids": [
+            5529768722248255741
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income for FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "3018000000.0000"
+      },
+      {
+        "display": "$4.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:235866890829955624",
+          "fact_ids": [
+            235866890829955624
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income for FY2023 was {c3}, the highest of the three years.",
+        "unit": "USD",
+        "value": "4311000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "814a71e48f91c9cdf0014c93d64504ffae1ec195084537ddb637ec0c51d765e0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000327480",
+    "input_tokens": 653,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1092
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not contain the balance sheet figures needed to compute this ratio.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages describe the revolving credit facility, senior notes and convertible notes by name and maturity, and the leverage covenant compliance at December 31, 2022.",
+        "Passages report 2022 cash, cash equivalents and investments, interest expense, and cash flow amounts for 2022 and 2023.",
+        "Passages discuss deferred merchant bookings and the transition tax liability at December 31, 2022."
+      ],
+      "missing": [
+        "Current debt (current portion of long-term debt) at December 31, 2022 from the consolidated balance sheet.",
+        "Noncurrent long-term debt at December 31, 2022 from the consolidated balance sheet.",
+        "Total assets at December 31, 2022 from the consolidated balance sheet."
+      ],
+      "reason": "None of the passages gives current debt, noncurrent long-term debt, or total assets at December 31, 2022, so the debt-to-assets ratio cannot be computed from the material."
+    }
+  },
+  "request_key": "65a48b28d58371c5785b534a6d565770f1abadf642c206870b4af5953f19cf56",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000945330",
+    "input_tokens": 14465,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 801
+  }
+}

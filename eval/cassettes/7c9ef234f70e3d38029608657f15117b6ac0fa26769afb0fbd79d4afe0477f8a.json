@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not state Coinbase Global, Inc.'s gross profit for fiscal year 2020, and no cost of revenue figure for that year is available.",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total revenue for the year ended December 31, 2020 appears in a revenue table in the filing, but no cost of revenue or gross profit figure is given.",
+        "The filing reports the cost of crypto assets used in fulfilling customer transactions for 2020, which is recorded in Other operating expense, net and is not a gross profit input."
+      ],
+      "missing": [
+        "Cost of revenue for fiscal year 2020 (no CostOfRevenue or CostOfGoodsAndServicesSold fact was available).",
+        "A gross profit figure for fiscal year 2020 stated in the filing."
+      ],
+      "reason": "No passage or numeric result gives Coinbase's gross profit or cost of revenue for fiscal year 2020."
+    }
+  },
+  "request_key": "7c9ef234f70e3d38029608657f15117b6ac0fa26769afb0fbd79d4afe0477f8a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000881185",
+    "input_tokens": 12998,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 850
+  }
+}

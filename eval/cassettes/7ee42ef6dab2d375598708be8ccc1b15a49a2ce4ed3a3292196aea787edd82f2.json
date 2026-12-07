@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As of Q2 2023 (the Form 10-Q for the quarter ended June 30, 2023), three debt securities were registered on the New York Stock Exchange under 3M's name: the 1.500% Notes due 2026 (MMM26) [1], the 1.750% Notes due 2030 (MMM30) [2], and the 1.500% Notes due 2031 (MMM31) [3]. The common stock (MMM) is equity, not debt, and is not included.",
+    "caveats": [
+      "Read from the filing text, not from XBRL",
+      "Source is the cover page of the Form 10-Q for the period ended June 30, 2023",
+      "Common stock (MMM) is an equity security and is excluded from the debt list"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p1#0000",
+          "quote": "1.500% Notes due 2026 | MMM26 | New York Stock Exchange",
+          "type": "chunk"
+        },
+        "text": "3M's 1.500% Notes due 2026 (ticker MMM26) are registered on the New York Stock Exchange.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p1#0000",
+          "quote": "1.750% Notes due 2030 | MMM30 | New York Stock Exchange",
+          "type": "chunk"
+        },
+        "text": "3M's 1.750% Notes due 2030 (ticker MMM30) are registered on the New York Stock Exchange.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p1#0000",
+          "quote": "1.500% Notes due 2031 | MMM31 | New York Stock Exchange",
+          "type": "chunk"
+        },
+        "text": "3M's 1.500% Notes due 2031 (ticker MMM31) are registered on the New York Stock Exchange.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7ee42ef6dab2d375598708be8ccc1b15a49a2ce4ed3a3292196aea787edd82f2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001253385",
+    "input_tokens": 14062,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2126
+  }
+}

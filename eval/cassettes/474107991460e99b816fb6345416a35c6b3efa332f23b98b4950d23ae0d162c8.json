@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta Materials Inc had the lowest total current liabilities at the end of fiscal 2022, at {c1}. Its inventory at the end of fiscal 2022 was {c2}.[1][2]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1132433219251185453",
+          "fact_ids": [
+            1132433219251185453
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials Inc had total current liabilities of {c1} at the end of fiscal 2022, the lowest of the four companies.",
+        "unit": "USD",
+        "value": "1445600000"
+      },
+      {
+        "display": "$873.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2529071979788764370",
+          "fact_ids": [
+            -2529071979788764370
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials Inc had inventory of {c2} at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "873700000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "474107991460e99b816fb6345416a35c6b3efa332f23b98b4950d23ae0d162c8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000196830",
+    "input_tokens": 1610,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 378
+  }
+}

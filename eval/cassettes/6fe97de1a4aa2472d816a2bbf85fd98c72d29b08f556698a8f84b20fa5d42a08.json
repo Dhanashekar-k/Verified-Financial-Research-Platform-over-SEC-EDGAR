@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a ranking. None gives the current portion of debt at the end of fiscal 2022 for A. O. Smith, Micron, or Danaher. Passage [14] (Danaher) mentions minimum principal payments for the next five years, but its table is not included. The Micron passages ([6], [9], [11], [15], [16]) are stock performance graphs, not debt data. No passage covers A. O. Smith at all.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Danaher's FY2023 10-K states its minimum principal payments for the next five years, but the amounts are not in the passage [14].",
+        "Micron passages [6], [9], [11], [15] and [16] are stock performance graph tables, not debt disclosures."
+      ],
+      "missing": [
+        "A. O. Smith current portion of debt (short-term or current maturities of long-term debt) at fiscal year-end 2022.",
+        "Micron current portion of debt at fiscal year-end 2022 (its fiscal 2022 balance sheet or debt note).",
+        "Danaher current portion of debt at December 31, 2022 (the debt table in its FY2022 10-K)."
+      ],
+      "reason": "The passages lack the fiscal 2022 current portion of debt for all three companies, so no ordering can be established."
+    }
+  },
+  "request_key": "6fe97de1a4aa2472d816a2bbf85fd98c72d29b08f556698a8f84b20fa5d42a08",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000531335",
+    "input_tokens": 5880,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 880
+  }
+}

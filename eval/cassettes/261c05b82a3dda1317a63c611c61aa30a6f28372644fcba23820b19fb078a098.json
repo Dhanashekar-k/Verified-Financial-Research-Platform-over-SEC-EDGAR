@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text does not support an increase in Old Dominion's operating income for 2023. Operating income fell from 1,840,632 thousand in 2022 to 1,640,673 thousand in 2023 [1]. Revenue from operations also declined, from 6,260,077 thousand to 5,866,152 thousand [2]. Operating supplies and expenses dropped from 852,955 thousand to 718,326 thousand, the largest reduction among the expense lines shown [3]. The passages do not explain what caused these changes.",
+    "caveats": [
+      "The question assumes operating income increased in 2023, but the figures show a decrease.",
+      "The passages do not describe the drivers of the change in operating income.",
+      "Figures are read from the filing text, not from XBRL.",
+      "Amounts are in thousands of US dollars."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Operating income | 1,640,673 | 1,840,632 | 1,391,602",
+          "type": "chunk"
+        },
+        "text": "Operating income was 1,640,673 (in thousands) in 2023, down from 1,840,632 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Revenue from operations | $5,866,152 | $6,260,077 | $5,256,328",
+          "type": "chunk"
+        },
+        "text": "Revenue from operations was 5,866,152 (in thousands) in 2023, compared with 6,260,077 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Operating supplies and expenses | 718,326 | 852,955 | 567,615",
+          "type": "chunk"
+        },
+        "text": "Operating supplies and expenses were 718,326 (in thousands) in 2023, compared with 852,955 in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "261c05b82a3dda1317a63c611c61aa30a6f28372644fcba23820b19fb078a098",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001357185",
+    "input_tokens": 15288,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2296
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The California Department of Pesticide Regulation matter was resolved by a final settlement reached on December 31, 2020, under which the company agreed to pay a penalty of $90,401 [1]. DPR had initially offered to settle for approximately $134,000, and the company later provided information supporting a reduction [1]. For environmental proceedings involving a governmental authority, the company used a threshold of $1 million [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$90,401",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000089800-21-000010#3#0000",
+          "quote": "agreed to pay a penalty of $90,401",
+          "type": "chunk"
+        },
+        "text": "The company agreed to pay a penalty of $90,401 to resolve the California Department of Pesticide Regulation matter.",
+        "unit": "USD",
+        "value": "90401"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000089800-21-000010#3#0000",
+          "quote": "DPR offered to settle the allegations for approximately $134,000",
+          "type": "chunk"
+        },
+        "text": "The California Department of Pesticide Regulation and the company reached a final settlement on December 31, 2020, after DPR had initially offered to settle the allegations for approximately $134,000.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$1 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000089800-21-000010#3#0000",
+          "quote": "the Company will be using a threshold of $1 million for such proceedings",
+          "type": "chunk"
+        },
+        "text": "The company used a threshold of $1 million for disclosing environmental proceedings involving a governmental authority.",
+        "unit": "USD millions",
+        "value": "1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6d761e4a5d0663aeb883bd11847ef2cf5db399ba508e3dff3c5024f145149223",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000855085",
+    "input_tokens": 10595,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1232
+  }
+}

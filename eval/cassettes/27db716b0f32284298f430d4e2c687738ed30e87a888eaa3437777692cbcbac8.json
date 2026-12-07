@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not include total Pfizer revenue by region for Q2 2023. For Inlyta alone, the Q2 2023 filing table shows international revenue at 94 versus 112 in Q2 2022, a total change of (16), which is the largest regional percentage decline in that table [1].",
+    "caveats": [
+      "Covers only Inlyta, a single product, not total Pfizer revenue by geographic region.",
+      "No total-company Q2 2023 regional revenue figures appear in the material, so the regional comparison cannot be made for all of Pfizer.",
+      "Read from the filing text, not from XBRL.",
+      "The (16) is the total percentage change, not the operational change."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p49#0000",
+          "quote": "Int\u2019l. | 94 | 112 | (16) | (12)",
+          "type": "chunk"
+        },
+        "text": "For Inlyta in Q2 2023, international revenue was 94 versus 112 in Q2 2022, a total change of (16).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "27db716b0f32284298f430d4e2c687738ed30e87a888eaa3437777692cbcbac8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001303035",
+    "input_tokens": 13670,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2403
+  }
+}

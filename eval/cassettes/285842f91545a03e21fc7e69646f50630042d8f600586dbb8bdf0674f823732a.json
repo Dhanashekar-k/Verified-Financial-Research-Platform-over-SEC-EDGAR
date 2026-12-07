@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Super Micro Computer's return on assets for fiscal 2023 was 18.6% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "18.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2677823811095421580 / ((f:-4349926530625763222 + f:4504459610169055418) / 2)",
+          "fact_ids": [
+            2677823811095421580,
+            -4349926530625763222,
+            4504459610169055418
+          ],
+          "type": "expr"
+        },
+        "text": "Super Micro Computer's return on assets for fiscal 2023 was 18.6%.",
+        "unit": "ratio",
+        "value": "0.1860511764430566792145011066"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "285842f91545a03e21fc7e69646f50630042d8f600586dbb8bdf0674f823732a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000178935",
+    "input_tokens": 283,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 584
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Using the operating-income-to-interest-expense method you specified, Eversource's FY2021 ratio is about 3.42x: operating income of $1,993.3 million [1] divided by interest expense of $582.4 million [1]. This is a simple ratio, not the company's own interest coverage definition, which is based on pre-tax income and is described in a separate passage that does not give a 2021 figure.",
+    "caveats": [
+      "The ratio uses operating income as the numerator, as you asked. It is not the company's defined interest coverage ratio, which uses income before income tax expense plus interest and amortization of capitalized interest.",
+      "Interest expense is taken from the consolidated total column of the segment table."
+    ],
+    "claims": [
+      {
+        "display": "3.42x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000072741-22-000015#8#0326",
+          "quote": "Operating Income | 715.8 | 301.9 | 838.1 | 63.8 | 70.5 | 3.2 | 1,993.3",
+          "type": "chunk"
+        },
+        "text": "Eversource's FY2021 interest coverage ratio, computed as operating income divided by interest expense, is about 3.42x.",
+        "unit": "ratio",
+        "value": "3.42"
+      },
+      {
+        "display": "$1,993.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000072741-22-000015#8#0326",
+          "quote": "Operating Income | 715.8 | 301.9 | 838.1 | 63.8 | 70.5 | 3.2 | 1,993.3",
+          "type": "chunk"
+        },
+        "text": "Eversource's total operating income for the year ended December 31, 2021 was $1,993.3 million.",
+        "unit": "USD millions",
+        "value": "1993.3"
+      },
+      {
+        "display": "$582.4 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000072741-22-000015#8#0326",
+          "quote": "Interest Expense | (236.4) | (58.6) | (133.2) | (32.0) | (168.8) | 46.6 | (582.4)",
+          "type": "chunk"
+        },
+        "text": "Eversource's total interest expense for the year ended December 31, 2021 was $582.4 million.",
+        "unit": "USD millions",
+        "value": "582.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f405447453e9e6caa94c122a8a1e62e21f01b4ae7f20902607b0250346c4607f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000929935",
+    "input_tokens": 11217,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1407
+  }
+}

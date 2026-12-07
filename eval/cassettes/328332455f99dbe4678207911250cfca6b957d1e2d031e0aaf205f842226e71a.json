@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Coinbase Global, Inc.'s research and development expense for fiscal year 2020 or fiscal year 2023, so no annualised growth rate can be computed. Passage [13] describes R&D expense for a company whose fiscal-year filing is not identified as Coinbase, and passage [6] gives R&D figures for a fiscal year ended January 31, 2020 without naming the company.",
+    "caveats": [
+      "Passage [13] and passage [6] appear to come from filings of other companies, so they were not used to compute a Coinbase growth rate."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [6]: R&D expense of $209,895 (thousands) for the fiscal year ended January 31, 2020 versus $158,783 for the prior year, a 32% change; the company is not named.",
+        "Passage [13]: R&D expense remained relatively flat in fiscal year 2023 and rose $30.7 million, or 6.0%, in fiscal year 2022; no total R&D dollar amount for FY2020 or FY2023 is given, and the company is not named as Coinbase."
+      ],
+      "missing": [
+        "Coinbase Global, Inc.'s research and development expense (or the equivalent line, such as technology and development expense) for fiscal year 2020 and fiscal year 2023 from its 10-K filings."
+      ],
+      "reason": "The passages lack Coinbase's R&D expense for FY2020 and FY2023, and the R&D figures that are present are not attributed to Coinbase."
+    }
+  },
+  "request_key": "328332455f99dbe4678207911250cfca6b957d1e2d031e0aaf205f842226e71a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000704685",
+    "input_tokens": 8772,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 995
+  }
+}

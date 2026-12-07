@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Williams Companies had total stockholders' equity of 11,423 million at December 31, 2021 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages give no December 31, 2021 total stockholders' equity for Eversource Energy, C. H. Robinson Worldwide, or Southern Company, so the requested ordering cannot be completed.",
+      "Williams figure is stated in millions, as printed in the statement of equity."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000107263-23-000007#8#0016",
+          "quote": "Balance at December 31, 2021 | 35 | 1,250 | 24,449 | (13,237) | (33) | (1,041) | 11,423 | 2,678 | 14,101",
+          "type": "chunk"
+        },
+        "text": "Williams Companies total stockholders' equity at December 31, 2021 was 11,423 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b28b676cbd99278d9a9e6e1ec9d7d9584a32dfb6ee997849b12c40f2192a315d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001224380",
+    "input_tokens": 14026,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2005
+  }
+}

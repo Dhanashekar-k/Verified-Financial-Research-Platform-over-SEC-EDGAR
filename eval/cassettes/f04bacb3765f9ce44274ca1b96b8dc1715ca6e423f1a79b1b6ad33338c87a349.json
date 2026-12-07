@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Pick the company with the highest cash and cash equivalents at the end of fiscal 2022, then report that company's operating income for fiscal 2022.",
+      "Read 'operating income' as operating income."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Motorola Solutions, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Edwards Lifesciences Corp"
+      },
+      {
+        "cik": null,
+        "mention": "Apple Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cash",
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "f04bacb3765f9ce44274ca1b96b8dc1715ca6e423f1a79b1b6ad33338c87a349",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159295",
+    "input_tokens": 90,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 498
+  }
+}

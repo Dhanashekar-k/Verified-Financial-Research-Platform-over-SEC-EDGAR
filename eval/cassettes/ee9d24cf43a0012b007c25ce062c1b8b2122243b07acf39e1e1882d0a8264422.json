@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Danaher's current portion of debt for FY2022 was larger than A. O. Smith's by {c1} [1]. Among the three companies listed, Danaher is the top and A. O. Smith the bottom.",
+    "caveats": [
+      "Only the three companies in the numeric results are compared; the ranking covers those three."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -6328396072013229526,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -312548930357251752,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Danaher's FY2022 current debt exceeded A. O. Smith's FY2022 current debt by {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ee9d24cf43a0012b007c25ce062c1b8b2122243b07acf39e1e1882d0a8264422",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000251730",
+    "input_tokens": 598,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 800
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Arista Networks, Inc.'s days sales outstanding for fiscal year 2023 was {c1} [1]. Accounts receivable, net and revenue for FY2023 were later restated; this figure uses the amounts as originally filed.",
+    "caveats": [
+      "Accounts receivable, net for FY2023 was later restated; the figure used is as originally filed.",
+      "Revenue for FY2023 was later restated; the figure used is as originally filed.",
+      "Restated values are not given here; the figure uses the amounts as originally reported."
+    ],
+    "claims": [
+      {
+        "display": "60.7 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(365 * ((f:2427086490218161741 + f:-6804007433731892055) / 2)) / f:-9170331148034012050",
+          "fact_ids": [
+            2427086490218161741,
+            -6804007433731892055,
+            -9170331148034012050
+          ],
+          "type": "expr"
+        },
+        "text": "Arista Networks, Inc.'s days sales outstanding for FY2023 is {c1} days.",
+        "unit": "ratio",
+        "value": "60.65506355790482457158224815"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4ef1f2f072de2e51c17335874bdd58905227621f54951df8bde841acc29d95a0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000310480",
+    "input_tokens": 433,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1068
+  }
+}

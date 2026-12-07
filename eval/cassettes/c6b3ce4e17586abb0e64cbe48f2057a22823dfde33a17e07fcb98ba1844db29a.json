@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's free cash flow for fiscal year 2022 was USD {c1} [1], computed as net cash provided by operating activities less capital expenditures. This figure is read from the 2022 cash flow statement in the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Free cash flow is not a measure reported by the company; it is defined here as operating cash flow less capital expenditures",
+      "Figures are for the fiscal year ended December 31, 2022, as reported in the 2022 Form 10-K"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000822416-23-000007#8#0013",
+              "fact_id": null,
+              "number": "668,466",
+              "quote": "Net cash provided by operating activities | 668,466",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000822416-23-000007#8#0013",
+              "fact_id": null,
+              "number": "112,661",
+              "quote": "Capital expenditures | (112,661)",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Free cash flow for fiscal 2022 is USD {c1}, computed as net cash provided by operating activities less capital expenditures.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c6b3ce4e17586abb0e64cbe48f2057a22823dfde33a17e07fcb98ba1844db29a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001252930",
+    "input_tokens": 14292,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2066
+  }
+}

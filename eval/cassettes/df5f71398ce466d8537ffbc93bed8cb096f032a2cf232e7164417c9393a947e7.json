@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EchoStar Corp's research and development expense for Q4 FY2022 was {c1} [1]. No fourth-quarter figure was reported, so this amount is derived as the full-year figure minus the first nine months.",
+    "caveats": [
+      "Q4 FY2022 was not reported; the figure is the full fiscal year minus the first nine months."
+    ],
+    "claims": [
+      {
+        "display": "$7.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-178943275550166749",
+          "fact_ids": [
+            -178943275550166749
+          ],
+          "type": "expr"
+        },
+        "text": "EchoStar Corp's research and development expense for Q4 FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "7248000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "df5f71398ce466d8537ffbc93bed8cb096f032a2cf232e7164417c9393a947e7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000167730",
+    "input_tokens": 318,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 520
+  }
+}

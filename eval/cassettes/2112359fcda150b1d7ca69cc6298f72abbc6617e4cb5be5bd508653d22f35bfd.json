@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'ordered by net income' as ranking the same companies on net income for fiscal 2022, highest to lowest."
+    ],
+    "companies": [
+      {
+        "cik": 91142,
+        "mention": "SMITH A O CORP"
+      },
+      {
+        "cik": 723125,
+        "mention": "MICRON TECHNOLOGY INC"
+      },
+      {
+        "cik": 313616,
+        "mention": "DANAHER CORP /DE/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "2112359fcda150b1d7ca69cc6298f72abbc6617e4cb5be5bd508653d22f35bfd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 6274,
+    "cost_usd": "0.000448875",
+    "input_tokens": 260,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 175
+  }
+}

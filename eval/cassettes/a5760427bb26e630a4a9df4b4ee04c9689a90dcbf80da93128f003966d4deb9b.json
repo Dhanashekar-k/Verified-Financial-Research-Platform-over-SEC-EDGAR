@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Eaton Corp plc's capital expenditure intensity for FY2023 was 3.3% of revenue [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "3.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5431862594459301653 / f:-3514160077432395116",
+          "fact_ids": [
+            -5431862594459301653,
+            -3514160077432395116
+          ],
+          "type": "expr"
+        },
+        "text": "Eaton Corp plc's FY2023 capital expenditure intensity (capital expenditures divided by revenue) was 3.3%.",
+        "unit": "ratio",
+        "value": "0.03263493705811346783928263494"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a5760427bb26e630a4a9df4b4ee04c9689a90dcbf80da93128f003966d4deb9b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000148935",
+    "input_tokens": 283,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 464
+  }
+}

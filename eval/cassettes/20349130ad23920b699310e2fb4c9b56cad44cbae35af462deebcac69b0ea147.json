@@ -1,0 +1,66 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "JnJ's FY2022 inventory turnover is about **2.7x**. That is cost of products sold of $31,089 million [47] divided by average inventory of about $11,435 million, the mean of $12,483 million at FY2022 year-end and $10,387 million at FY2021 year-end [46]. Using year-end inventory alone gives about 2.5x. Inventory turnover is a meaningful measure for JnJ because it holds and sells physical goods, so no special caveat is needed.",
+    "caveats": [
+      "Average inventory uses only the two year-end balances (FY2022 and FY2021).",
+      "Using year-end FY2022 inventory alone gives about 2.49x."
+    ],
+    "claims": [
+      {
+        "display": "$31,089 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Cost of products sold",
+          "type": "chunk"
+        },
+        "text": "JnJ's cost of products sold in FY2022 was $31,089 million.",
+        "unit": "USD millions",
+        "value": "31089"
+      },
+      {
+        "display": "$12,483 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p46",
+          "quote": "Inventories (Notes 1 and 3)",
+          "type": "chunk"
+        },
+        "text": "JnJ's inventories were $12,483 million at FY2022 year-end and $10,387 million at FY2021 year-end.",
+        "unit": "USD millions",
+        "value": "12483"
+      },
+      {
+        "display": "about 2.7x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Cost of products sold",
+          "type": "chunk"
+        },
+        "text": "FY2022 inventory turnover (cost of products sold divided by average inventory of $11,435 million) is about 2.72 times.",
+        "unit": "ratio",
+        "value": "2.72"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "20349130ad23920b699310e2fb4c9b56cad44cbae35af462deebcac69b0ea147",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.20326835",
+    "input_tokens": 197555,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1108
+  }
+}

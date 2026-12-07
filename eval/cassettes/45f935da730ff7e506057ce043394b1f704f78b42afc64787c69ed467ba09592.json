@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not explain why PulteGroup's net income dropped in fiscal year 2022. They include statement headings and notes, such as the FY2022 Consolidated Statements of Comprehensive Income and Cash Flows, but none of the excerpts contain the net income figures, the drivers of the change, or management's explanation.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 Consolidated Statements of Operations and Comprehensive Income are referenced but their line items are not included in the passages.",
+        "FY2022 depreciation expense was $59.8 million, and advertising costs were $61.6 million, in 2022 [17]."
+      ],
+      "missing": [
+        "FY2022 and FY2021 net income figures from the Consolidated Statements of Operations",
+        "Management's discussion and analysis (MD&A) explaining the drivers of the net income change, such as gross margin, homebuilding revenue, or other income and expense",
+        "Income statement line items (revenues, cost of sales, SG&A, taxes) for 2022 versus 2021"
+      ],
+      "reason": "The passages contain only financial statement headings, performance graph data, and selected notes (advertising costs, depreciation, employee benefits). None state FY2022 net income, its change from the prior year, or the reasons for any change."
+    }
+  },
+  "request_key": "45f935da730ff7e506057ce043394b1f704f78b42afc64787c69ed467ba09592",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000328285",
+    "input_tokens": 4084,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 427
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fastenal's total current liabilities were $682.2 million at the end of FY2021 [1], rose to $789.8 million at the end of FY2022 [2], and fell to $661.3 million at the end of FY2023 [3]. The trend was mixed. The peak was FY2022, and there was one year-over-year increase (FY2021 to FY2022).",
+    "caveats": [
+      "The trend classification (mixed), the peak year, and the count of one year-over-year increase are read from the three year-end values and are not separate computed figures."
+    ],
+    "claims": [
+      {
+        "display": "$682.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1470953562207000225",
+          "fact_ids": [
+            -1470953562207000225
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal's total current liabilities at the end of FY2021 were $682.2 million.",
+        "unit": "USD",
+        "value": "682200000.0000"
+      },
+      {
+        "display": "$789.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2695092661748081848",
+          "fact_ids": [
+            -2695092661748081848
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal's total current liabilities at the end of FY2022 were $789.8 million, the peak of the three years.",
+        "unit": "USD",
+        "value": "789800000.0000"
+      },
+      {
+        "display": "$661.3 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6931261701143902463",
+          "fact_ids": [
+            6931261701143902463
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal's total current liabilities at the end of FY2023 were $661.3 million.",
+        "unit": "USD",
+        "value": "661300000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "45fba09651afb0f29602865b1c067ab2af726d26e28287c2a6093167a3efbe90",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000365985",
+    "input_tokens": 629,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1263
+  }
+}

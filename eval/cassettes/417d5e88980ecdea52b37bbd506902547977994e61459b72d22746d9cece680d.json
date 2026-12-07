@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Williams Companies reported the larger inventory at the end of FY2021, at {c2}, against {c1} for Norwegian Cruise Line Holdings Ltd. [1][2]. The difference, Norwegian minus Williams, is {c3} [3], so Williams's inventory was larger by that amount.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$118.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3091202199437532986",
+          "fact_ids": [
+            3091202199437532986
+          ],
+          "type": "expr"
+        },
+        "text": "Norwegian Cruise Line Holdings Ltd. inventory at the end of FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "118205000.0000"
+      },
+      {
+        "display": "$379.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5664923841058091059",
+          "fact_ids": [
+            -5664923841058091059
+          ],
+          "type": "expr"
+        },
+        "text": "The Williams Companies, Inc. inventory at the end of FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "379000000.0000"
+      },
+      {
+        "display": "-$260.8 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3091202199437532986 - f:-5664923841058091059",
+          "fact_ids": [
+            3091202199437532986,
+            -5664923841058091059
+          ],
+          "type": "expr"
+        },
+        "text": "The difference in FY2021 inventory, Norwegian Cruise Line Holdings Ltd. minus The Williams Companies, Inc., is {c3}.",
+        "unit": "USD",
+        "value": "-260795000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "417d5e88980ecdea52b37bbd506902547977994e61459b72d22746d9cece680d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000402380",
+    "input_tokens": 691,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1384
+  }
+}

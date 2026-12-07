@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a decline in Kinder Morgan's cost of revenue in fiscal 2022. The consolidated income statement shows costs of sales rising from $6,493 million in 2021 to $9,255 million in 2022, an increase of $2,762 million [94]. The filings tie the higher costs mainly to higher commodity sales, which rose from $8,714 million to $10,897 million [94]. In the Crude and Condensate segment, higher revenues of $974 million came with a corresponding increase in cost of sales, from increased marketing activities [36]. The passages do not identify any driver of a cost decline.",
+    "caveats": [
+      "Costs of sales is the closest line item to cost of revenue in the passages; operations and maintenance expense rose from $2,368 million to $2,655 million [94]."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Costs of sales were $9,255 million in 2022 versus $6,493 million in 2021, an increase [94].",
+        "Commodity sales rose to $10,897 million in 2022 from $8,714 million in 2021 [94].",
+        "Crude and Condensate had higher revenues of $974 million with a corresponding increase in cost of sales, from increased marketing activities [36]."
+      ],
+      "missing": [
+        "Any passage describing a decline in cost of revenue for fiscal 2022; the figures given show an increase."
+      ],
+      "reason": "The question assumes cost of revenue declined in 2022, but the passages show costs of sales increased."
+    }
+  },
+  "request_key": "5953df3fc604cd4cba637842e1dbe6b7f655f3eecd818231984a5b693507fbe5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.032105675",
+    "input_tokens": 122721,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1071
+  }
+}

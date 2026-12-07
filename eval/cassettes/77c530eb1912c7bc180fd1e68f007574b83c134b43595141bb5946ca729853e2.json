@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Current portion of debt grew by {c1} from the end of fiscal 2021 to the end of fiscal 2022 [1], measured from FY2021. The dollar change cannot be stated from the material provided.",
+    "caveats": [
+      "The dollar amount of the change is not available: the individual FY2021 and FY2022 current debt values were not provided in the numeric results.",
+      "Growth is measured from FY2021 (growth_from: FY2021)."
+    ],
+    "claims": [
+      {
+        "display": "7287.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6328396072013229526 - f:8133339096815525329) / f:8133339096815525329",
+          "fact_ids": [
+            -6328396072013229526,
+            8133339096815525329
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in current portion of debt, FY2022 versus FY2021: {c1}",
+        "unit": "ratio",
+        "value": "72.875"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "77c530eb1912c7bc180fd1e68f007574b83c134b43595141bb5946ca729853e2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000303080",
+    "input_tokens": 320,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1061
+  }
+}

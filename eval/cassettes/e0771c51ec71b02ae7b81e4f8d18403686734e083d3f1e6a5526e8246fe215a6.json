@@ -1,0 +1,51 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "The passages label the year ended January 28, 2023 as fiscal 2022, so I took \"FY2023\" to mean that year-end. Merchandise inventories, net rose by $104.2 million, to $1.6 billion from $1.5 billion a year earlier [3]. Ulta attributes the increase primarily to three things [3]:\n- the opening of 47 new stores since January 29, 2022\n- inventory to support new brand launches and brand expansions\n- inventory cost increases",
+    "caveats": [
+      "The passages call the year ended January 28, 2023 \"fiscal 2022\"; the question's \"FY2023\" was interpreted as that period."
+    ],
+    "claims": [
+      {
+        "display": "$104.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p3",
+          "quote": "million increase was primarily due to the opening of 47 new stores since January 29, 2022,",
+          "type": "chunk"
+        },
+        "text": "Merchandise inventories, net increased by $104.2 million at the end of the fourth quarter of fiscal 2022 (year ended January 28, 2023).",
+        "unit": "USD millions",
+        "value": "104.2"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p3",
+          "quote": "inventory to support new brand launches and brand expansions, and inventory cost",
+          "type": "chunk"
+        },
+        "text": "The inventory increase was primarily due to the opening of 47 new stores, inventory to support new brand launches and brand expansions, and inventory cost increases.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e0771c51ec71b02ae7b81e4f8d18403686734e083d3f1e6a5526e8246fe215a6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.01557635",
+    "input_tokens": 9418,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1197
+  }
+}

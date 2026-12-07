@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain the noncurrent long-term debt figures needed to rank these three companies for fiscal 2021.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Zimmer Biomet's total liabilities and stockholders' equity at December 31, 2021 was $23,456.4 million, and its total stockholders' equity was $12,666.4 million.",
+        "Northrop Grumman's filing passages list indentures and supplemental indentures but give no debt balances."
+      ],
+      "missing": [
+        "Noncurrent long-term debt at December 31, 2021 for General Dynamics Corp",
+        "Noncurrent long-term debt at December 31, 2021 for Northrop Grumman Corp /DE/",
+        "Noncurrent long-term debt at December 31, 2021 for Zimmer Biomet Holdings, Inc. (the balance-sheet line for long-term debt, net of current portion)"
+      ],
+      "reason": "No passage or numeric result gives the end-of-fiscal-2021 noncurrent long-term debt for General Dynamics, Northrop Grumman or Zimmer Biomet, so no ranking can be made."
+    }
+  },
+  "request_key": "45909f7321d45ff711879bf97a7a17bcd87fea4d3b014375181da9ce3c605cb2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000912130",
+    "input_tokens": 14166,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 728
+  }
+}

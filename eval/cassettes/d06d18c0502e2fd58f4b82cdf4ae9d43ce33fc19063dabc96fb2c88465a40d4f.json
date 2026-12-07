@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't compute this gap from the passages. The earlier ranking was never established, so \"first\" and \"last\" are undefined. The passages also contain no total current liabilities figures for EOG Resources or SLB, so the gap between companies can't be calculated. The only total current liabilities figures are Martin Marietta's: $499.3 million for 2020 and $838.5 million for 2019 [10].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Martin Marietta total current liabilities were $499.3 million at December 31, 2020 [10].",
+        "Martin Marietta total current liabilities were $838.5 million at December 31, 2019 [10]."
+      ],
+      "missing": [
+        "Total current liabilities for EOG Resources and SLB for the same period.",
+        "A ranking of the three companies by net income, which would establish which company is first and which is last."
+      ],
+      "reason": "The ordering of the three companies was not established, and total current liabilities are reported only for Martin Marietta, so no gap between the first and last company can be computed."
+    }
+  },
+  "request_key": "d06d18c0502e2fd58f4b82cdf4ae9d43ce33fc19063dabc96fb2c88465a40d4f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000838835",
+    "input_tokens": 12670,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 752
+  }
+}

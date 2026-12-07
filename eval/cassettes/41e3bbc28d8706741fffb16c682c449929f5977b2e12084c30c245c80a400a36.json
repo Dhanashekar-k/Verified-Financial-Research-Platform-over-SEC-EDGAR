@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Allegion plc's FY2023 dividend payout ratio is {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "29.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4715808619955795193 / f:-3983549500228455514",
+          "fact_ids": [
+            -4715808619955795193,
+            -3983549500228455514
+          ],
+          "type": "expr"
+        },
+        "text": "Allegion plc's FY2023 dividend payout ratio is {c1}.",
+        "unit": "ratio",
+        "value": "0.2936713545521835677276091784"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "41e3bbc28d8706741fffb16c682c449929f5977b2e12084c30c245c80a400a36",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000177430",
+    "input_tokens": 252,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 572
+  }
+}

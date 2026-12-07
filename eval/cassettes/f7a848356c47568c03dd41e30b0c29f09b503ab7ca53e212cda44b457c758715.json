@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AT&T originally reported 2021 revenue of $168.9 billion ($168,864 million) in its FY2021 10-K [4]. The most recent figure for that year is $134.0 billion ($134,038 million), shown in the FY2023 10-K [2] and also in the FY2022 10-K [1]. The passages don't state why the figure changed. The original table includes a Video row that the later tables do not show.",
+    "caveats": [
+      "The passages do not state the units on the revenue tables. The figures are treated as USD millions, consistent with AT&T's other tables that state 'Dollars in millions'.",
+      "The passages do not explain the reason for the change between the two figures."
+    ],
+    "claims": [
+      {
+        "display": "$168.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732717-22-000015#8#0042",
+          "quote": "AT&T Inc. | $168,864",
+          "type": "chunk"
+        },
+        "text": "AT&T originally reported 2021 revenue of $168,864 million in its FY2021 10-K.",
+        "unit": "USD millions",
+        "value": "168864"
+      },
+      {
+        "display": "$134.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000732717-24-000009#8#0044",
+          "quote": "AT&T Inc. | $134,038",
+          "type": "chunk"
+        },
+        "text": "The most recent restated 2021 revenue for AT&T is $134,038 million, as shown in the FY2023 10-K.",
+        "unit": "USD millions",
+        "value": "134038"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732717-23-000011#8#0045",
+          "quote": "AT&T Inc. | $134,038 | $90,289 | $43,749 | $17,852 | $25,897",
+          "type": "chunk"
+        },
+        "text": "The FY2022 10-K also reports 2021 revenue as $134,038 million, matching the FY2023 10-K.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f7a848356c47568c03dd41e30b0c29f09b503ab7ca53e212cda44b457c758715",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000880335",
+    "input_tokens": 7205,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2011
+  }
+}

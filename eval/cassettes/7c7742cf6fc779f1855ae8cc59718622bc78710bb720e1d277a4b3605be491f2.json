@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state PulteGroup's FY2021 earnings per share. Passage [9] is only the header of the FY2021 Consolidated Statements of Operations, with no per-share figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [9] (chunk 0000822416-22-000007#8#0003) is the header of the FY2021 Consolidated Statements of Operations for the years ended December 31, 2021, 2020, and 2019, stated in $000's except per share data."
+      ],
+      "missing": [
+        "The FY2021 Consolidated Statements of Operations body showing basic and/or diluted earnings per share for 2021."
+      ],
+      "reason": "None of the passages contain PulteGroup's FY2021 EPS figure. Passage [9] is only the header of the FY2021 Consolidated Statements of Operations, without the line items."
+    }
+  },
+  "request_key": "7c7742cf6fc779f1855ae8cc59718622bc78710bb720e1d277a4b3605be491f2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000318585",
+    "input_tokens": 3755,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 454
+  }
+}

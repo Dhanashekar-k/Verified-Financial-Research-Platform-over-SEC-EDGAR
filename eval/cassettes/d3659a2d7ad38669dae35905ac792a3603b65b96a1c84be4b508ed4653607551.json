@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Chipotle Mexican Grill's working capital for fiscal year 2023 was {c1} [1], computed as current assets minus current liabilities.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$590.1 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3154985679512618086 - f:2032006454448420218",
+          "fact_ids": [
+            3154985679512618086,
+            2032006454448420218
+          ],
+          "type": "expr"
+        },
+        "text": "Chipotle Mexican Grill's working capital for fiscal year 2023 was {c1}.",
+        "unit": "USD",
+        "value": "590088000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d3659a2d7ad38669dae35905ac792a3603b65b96a1c84be4b508ed4653607551",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000178130",
+    "input_tokens": 281,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 569
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked from highest to lowest by net cash provided by operating activities in fiscal 2021: Fiserv is highest at {c1} [1], MGM Resorts International is second at {c2} [2], and VeriSign is lowest at {c3} [3]. VeriSign's FY2021 figure was later restated to {c4} [4]; the ranking uses the originally filed figure.",
+    "caveats": [
+      "VeriSign's FY2021 net cash from operating activities was later restated; the ranking uses the figure as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$4.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1180119574196924996",
+          "fact_ids": [
+            1180119574196924996
+          ],
+          "type": "expr"
+        },
+        "text": "Fiserv FY2021 net cash provided by operating activities: {c1}",
+        "unit": "USD",
+        "value": "4034000000.0000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4708733010824755512",
+          "fact_ids": [
+            4708733010824755512
+          ],
+          "type": "expr"
+        },
+        "text": "MGM Resorts International FY2021 net cash provided by operating activities: {c2}",
+        "unit": "USD",
+        "value": "1373423000.0000"
+      },
+      {
+        "display": "$807.2 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1644195590083183659",
+          "fact_ids": [
+            1644195590083183659
+          ],
+          "type": "expr"
+        },
+        "text": "VeriSign FY2021 net cash provided by operating activities as originally filed: {c3}",
+        "unit": "USD",
+        "value": "807152000.0000"
+      },
+      {
+        "display": "$807.2 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8776045406852088949",
+          "fact_ids": [
+            -8776045406852088949
+          ],
+          "type": "expr"
+        },
+        "text": "VeriSign FY2021 net cash provided by operating activities as later restated: {c4}",
+        "unit": "USD",
+        "value": "807200000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f3331250883b9a4d16dd701ffcf8618558dbac5b69cba973c59366b812cc8f21",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000570930",
+    "input_tokens": 802,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2036
+  }
+}

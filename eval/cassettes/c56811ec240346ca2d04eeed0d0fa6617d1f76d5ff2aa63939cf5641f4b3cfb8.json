@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Chipotle's fourth-quarter fiscal 2022 capital expenditures. The only Chipotle capex figures are forward-looking expectations for 2022 from the FY2021 10-K [10]: about $260 million for new restaurants and about $150 million for existing restaurants, before landlord reimbursements. The capex tables in [13] belong to a different filer (CIK 0000096021), not Chipotle, so I did not use them.",
+    "caveats": [
+      "The capex table in passage [13] (CIK 0000096021) is not Chipotle's filing and was excluded."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2021 10-K expects approximately $260 million in capex for new restaurants and approximately $150 million for existing restaurants in 2022, before landlord reimbursements [10]."
+      ],
+      "missing": [
+        "Chipotle's fiscal 2022 capital expenditures broken out by quarter, especially Q4 2022, from the FY2022 10-K or the related 10-Q filings."
+      ],
+      "reason": "The passages give no quarterly capital expenditure data for Chipotle, and no actual fiscal 2022 capex figure for Chipotle."
+    }
+  },
+  "request_key": "c56811ec240346ca2d04eeed0d0fa6617d1f76d5ff2aa63939cf5641f4b3cfb8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000614035",
+    "input_tokens": 8064,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 774
+  }
+}

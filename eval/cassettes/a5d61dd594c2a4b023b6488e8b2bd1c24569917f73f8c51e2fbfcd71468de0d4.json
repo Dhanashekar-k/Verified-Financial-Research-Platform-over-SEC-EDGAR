@@ -1,0 +1,117 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities increased by {c1} million, or {c2}, from fiscal 2022 to fiscal 2023 [1][2]. The fiscal 2023 and fiscal 2022 amounts are stated in the filing text as [3] and [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The change and percent are computed from figures stated in the MD&A text, which are rounded to $0.1 million",
+      "Fiscal years end September 30"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0001140859-23-000197#7#0029",
+              "fact_id": null,
+              "number": "3,911.3",
+              "quote": "our operating activities provided cash of $3,911.3 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001140859-22-000098#7#0046",
+              "fact_id": null,
+              "number": "2,703.1",
+              "quote": "our operating activities provided cash of $2,703.1 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net cash provided by operating activities increased by {c1} million from fiscal 2022 to fiscal 2023.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "0001140859-23-000197#7#0029",
+              "fact_id": null,
+              "number": "3,911.3",
+              "quote": "our operating activities provided cash of $3,911.3 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001140859-22-000098#7#0046",
+              "fact_id": null,
+              "number": "2,703.1",
+              "quote": "our operating activities provided cash of $2,703.1 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net cash provided by operating activities grew by {c2} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001140859-23-000197#7#0029",
+          "quote": "our operating activities provided cash of $3,911.3 million",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $3,911.3 million in fiscal 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001140859-22-000098#7#0046",
+          "quote": "our operating activities provided cash of $2,703.1 million",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $2,703.1 million in fiscal 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a5d61dd594c2a4b023b6488e8b2bd1c24569917f73f8c51e2fbfcd71468de0d4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002114180",
+    "input_tokens": 22562,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3857
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The question does not name a company or periods. Reading it as Martin Marietta's total current liabilities from the first year shown (2023) to the last (2021), the gap is {c1} million [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question does not say which company or periods it means; this assumes Martin Marietta Materials, with 2023 as the first and 2021 as the last year shown in the passages.",
+      "The 2021 figure comes from the 2023 filing's comparative balance sheet, which covers 2022 and 2021."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-019275#8#0015",
+              "fact_id": null,
+              "number": "1,170.2",
+              "quote": "Total Current Liabilities | 1,170.2 | 1,445.6",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-004361#8#0016",
+              "fact_id": null,
+              "number": "752.6",
+              "quote": "Total Current Liabilities | 1,445.6 | 752.6",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Gap between 2023 total current liabilities and 2021 total current liabilities: {c1} million",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "94ad30b63cd6716dee003b997072b080d55464271a943f1450d087f36d368ef6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001136330",
+    "input_tokens": 12800,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1898
+  }
+}

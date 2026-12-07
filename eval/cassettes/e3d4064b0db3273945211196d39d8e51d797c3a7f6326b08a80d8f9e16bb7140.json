@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'highest to lowest' as ranking by total liabilities in descending order."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Foot Locker"
+      },
+      {
+        "cik": null,
+        "mention": "Kroger"
+      },
+      {
+        "cik": null,
+        "mention": "Starbucks"
+      },
+      {
+        "cik": null,
+        "mention": "Chipotle Mexican Grill"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e3d4064b0db3273945211196d39d8e51d797c3a7f6326b08a80d8f9e16bb7140",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000071245",
+    "input_tokens": 69,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 150
+  }
+}

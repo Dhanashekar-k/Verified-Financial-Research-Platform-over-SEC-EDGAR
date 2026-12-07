@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan, Inc. had the highest inventory at the end of fiscal 2021, at $562.0 million [1]. Its dividends paid on common stock in fiscal 2021 were $2.4 billion [2].",
+    "caveats": [
+      "Targa Resources Corp. has no FY2021 dividends paid figure in the XBRL data, so it is not compared on that metric."
+    ],
+    "claims": [
+      {
+        "display": "$562.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1075418711494965417",
+          "fact_ids": [
+            -1075418711494965417
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan, Inc. had inventory of $562.0 million at the end of FY2021, the highest of the three companies.",
+        "unit": "USD",
+        "value": "562000000.0000"
+      },
+      {
+        "display": "$2.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8270149561990171491",
+          "fact_ids": [
+            -8270149561990171491
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan, Inc. paid $2.4 billion in dividends on common stock in FY2021.",
+        "unit": "USD",
+        "value": "2443000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "89cf70d6c3745b97d624115eb546fa68c61784d3199c23d688c91ae730b3ef8d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000359585",
+    "input_tokens": 1146,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1134
+  }
+}

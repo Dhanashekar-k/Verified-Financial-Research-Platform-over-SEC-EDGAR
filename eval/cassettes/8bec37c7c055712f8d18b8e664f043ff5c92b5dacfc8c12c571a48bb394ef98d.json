@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DOMINOS PIZZA INC had the lowest capital expenditures of the three companies in fiscal 2022, at $87.2 million [1]. Its total current liabilities at the end of fiscal 2022 were $536.6 million [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$87.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3890837720957169431",
+          "fact_ids": [
+            3890837720957169431
+          ],
+          "type": "expr"
+        },
+        "text": "DOMINOS PIZZA INC capital expenditures in FY2022 were $87.2 million, the lowest of the three companies.",
+        "unit": "USD",
+        "value": "87234000.0000"
+      },
+      {
+        "display": "$536.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8561390349570879376",
+          "fact_ids": [
+            -8561390349570879376
+          ],
+          "type": "expr"
+        },
+        "text": "DOMINOS PIZZA INC total current liabilities at the end of FY2022 were $536.6 million.",
+        "unit": "USD",
+        "value": "536621000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8bec37c7c055712f8d18b8e664f043ff5c92b5dacfc8c12c571a48bb394ef98d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000298635",
+    "input_tokens": 1167,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 886
+  }
+}

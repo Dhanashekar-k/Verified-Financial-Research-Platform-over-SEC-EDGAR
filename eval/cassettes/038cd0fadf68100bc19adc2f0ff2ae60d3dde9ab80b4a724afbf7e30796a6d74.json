@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not identify Danaher Corp. Passage [22] shows a current portion, net of $(226,079) thousand for 2022 and $(315,093) thousand for 2021, but it does not name the company, so I cannot attribute it to Danaher.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [22] (chunk 0001037868-23-000012, FY2022, section 8): Current portion, net of $(226,079) thousand in 2022 and $(315,093) thousand in 2021, with total debt, net of $2,385,007 thousand (2022) and $2,544,241 thousand (2021). The filer is not named in the passage."
+      ],
+      "missing": [
+        "A Danaher Corp filing or passage stating its current portion of debt (or total debt) at the end of fiscal 2021 and fiscal 2022, with the company identified."
+      ],
+      "reason": "None of the passages identify DANAHER CORP /DE/ or report its current portion of debt. The only current-portion figures (passage [22]) are not tied to Danaher in the text."
+    }
+  },
+  "request_key": "038cd0fadf68100bc19adc2f0ff2ae60d3dde9ab80b4a724afbf7e30796a6d74",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000399685",
+    "input_tokens": 4497,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 630
+  }
+}

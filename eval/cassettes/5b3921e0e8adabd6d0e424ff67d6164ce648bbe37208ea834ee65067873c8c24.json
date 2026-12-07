@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'higher ... by how much' as a comparison of the two companies' interest expense in FY2023 with the difference stated."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Dollar General"
+      },
+      {
+        "cik": null,
+        "mention": "Sherwin-Williams"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "interest_expense"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "5b3921e0e8adabd6d0e424ff67d6164ce648bbe37208ea834ee65067873c8c24",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000065795",
+    "input_tokens": 40,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 134
+  }
+}

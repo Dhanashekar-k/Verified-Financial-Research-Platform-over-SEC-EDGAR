@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza Inc had the lowest capital expenditures in fiscal 2022, at {c1} [1], compared with {c2} [2] for W.W. Grainger and {c3} [3] for Cencora. Its total current liabilities at the end of fiscal 2022 were {c4} [4].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$87.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3890837720957169431",
+          "fact_ids": [
+            3890837720957169431
+          ],
+          "type": "expr"
+        },
+        "text": "Domino's Pizza Inc capital expenditures in FY2022 were {c1}.",
+        "unit": "USD",
+        "value": "87234000.0000"
+      },
+      {
+        "display": "$256.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3337937567673632960",
+          "fact_ids": [
+            -3337937567673632960
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. Grainger capital expenditures in FY2022 were {c2}.",
+        "unit": "USD",
+        "value": "256000000.0000"
+      },
+      {
+        "display": "$496.3 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2031022905230302296",
+          "fact_ids": [
+            -2031022905230302296
+          ],
+          "type": "expr"
+        },
+        "text": "Cencora capital expenditures in FY2022 were {c3}.",
+        "unit": "USD",
+        "value": "496318000.0000"
+      },
+      {
+        "display": "$536.6 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8561390349570879376",
+          "fact_ids": [
+            -8561390349570879376
+          ],
+          "type": "expr"
+        },
+        "text": "Domino's Pizza Inc total current liabilities at the end of FY2022 were {c4}.",
+        "unit": "USD",
+        "value": "536621000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2a87d3fba8740ded09ac0585eece16ebeab3c111e3a642b5ca4758ab5a325186",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000464180",
+    "input_tokens": 1167,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1536
+  }
+}

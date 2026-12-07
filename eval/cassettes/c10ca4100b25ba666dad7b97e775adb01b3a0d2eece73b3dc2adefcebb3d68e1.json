@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sherwin-Williams had higher FY2023 interest expense, at {c2} against {c1} for Dollar General [1][2]. The difference, Dollar General minus Sherwin-Williams, is {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$326.8 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:510997718901426480",
+          "fact_ids": [
+            510997718901426480
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar General's FY2023 interest expense was {c1}.",
+        "unit": "USD",
+        "value": "326781000.0000"
+      },
+      {
+        "display": "$417.5 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:243506735183644125",
+          "fact_ids": [
+            243506735183644125
+          ],
+          "type": "expr"
+        },
+        "text": "Sherwin-Williams' FY2023 interest expense was {c2}.",
+        "unit": "USD",
+        "value": "417500000.0000"
+      },
+      {
+        "display": "-$90.7 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:510997718901426480 - f:243506735183644125",
+          "fact_ids": [
+            510997718901426480,
+            243506735183644125
+          ],
+          "type": "expr"
+        },
+        "text": "The FY2023 interest expense difference, Dollar General minus Sherwin-Williams, is {c3}.",
+        "unit": "USD",
+        "value": "-90719000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c10ca4100b25ba666dad7b97e775adb01b3a0d2eece73b3dc2adefcebb3d68e1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000388580",
+    "input_tokens": 635,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1340
+  }
+}

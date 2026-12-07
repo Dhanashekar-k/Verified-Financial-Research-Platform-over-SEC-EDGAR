@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walt Disney's quick ratio for fiscal 2023 was {c1}.[1]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.99x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5509735432754281740 - f:-4057099537641624544) / f:6250682817175583746",
+          "fact_ids": [
+            -5509735432754281740,
+            -4057099537641624544,
+            6250682817175583746
+          ],
+          "type": "expr"
+        },
+        "text": "Walt Disney's quick ratio for fiscal 2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.9891133305501140049455666528"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ac749f76e9ce0b7d50ad9e9c1256f6c5f55acbdb8796a6bf5a3731c9f8fc40a7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000177730",
+    "input_tokens": 283,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 567
+  }
+}

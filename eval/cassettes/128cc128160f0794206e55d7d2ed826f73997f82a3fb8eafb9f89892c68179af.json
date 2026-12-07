@@ -1,0 +1,103 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Visa Inc. reported the highest net cash provided by operating activities in fiscal year 2022, at {c1} [1]. Visa's total current liabilities at the end of fiscal year 2022 were {c2} [2]. Paychex Inc. reported {c3} [3] as originally filed, and that figure was later restated to {c4} [4]. Synopsys Inc. reported {c5} [5].",
+    "caveats": [
+      "Paychex's FY2022 operating cash flow was later restated; the figure shown as originally filed is given first, followed by the restated figure."
+    ],
+    "claims": [
+      {
+        "display": "$18.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1328123592307854992",
+          "fact_ids": [
+            -1328123592307854992
+          ],
+          "type": "expr"
+        },
+        "text": "Visa's net cash provided by operating activities in FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "18849000000.0000"
+      },
+      {
+        "display": "$20.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2723307354815860184",
+          "fact_ids": [
+            2723307354815860184
+          ],
+          "type": "expr"
+        },
+        "text": "Visa's total current liabilities at the end of FY2022 were {c2}.",
+        "unit": "USD",
+        "value": "20853000000.0000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1627757324935630311",
+          "fact_ids": [
+            -1627757324935630311
+          ],
+          "type": "expr"
+        },
+        "text": "Paychex's net cash provided by operating activities in FY2022, as originally filed, was {c3}.",
+        "unit": "USD",
+        "value": "1505500000.0000"
+      },
+      {
+        "display": "$1.6 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2481513768192830251",
+          "fact_ids": [
+            -2481513768192830251
+          ],
+          "type": "expr"
+        },
+        "text": "Paychex's FY2022 net cash provided by operating activities was later restated to {c4}.",
+        "unit": "USD",
+        "value": "1589700000.0000"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7782150102250818301",
+          "fact_ids": [
+            -7782150102250818301
+          ],
+          "type": "expr"
+        },
+        "text": "Synopsys's net cash provided by operating activities in FY2022 was {c5}.",
+        "unit": "USD",
+        "value": "1738900000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "128cc128160f0794206e55d7d2ed826f73997f82a3fb8eafb9f89892c68179af",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000568430",
+    "input_tokens": 1332,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1920
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DTE Energy's dividend payout ratio in fiscal 2023, calculated as common dividends paid divided by net income, was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "53.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5778448786696572826 / f:-8561013465543870570",
+          "fact_ids": [
+            -5778448786696572826,
+            -8561013465543870570
+          ],
+          "type": "expr"
+        },
+        "text": "DTE Energy's dividend payout ratio for fiscal 2023 (common dividends paid divided by net income) was {c1}.",
+        "unit": "ratio",
+        "value": "0.5382963493199713672154617037"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0077ef1f6b84f5e4b5026a852911650f817ebf3efb235f9e765132ecd7ddab25",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000202630",
+    "input_tokens": 276,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 668
+  }
+}

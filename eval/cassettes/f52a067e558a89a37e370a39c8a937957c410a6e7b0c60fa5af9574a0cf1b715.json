@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza reported capital expenditures of $87.2 million in fiscal 2022 [1], and W.W. Grainger reported $256 million for 2022 [2], so Domino's was lower of those two. The material has no capital expenditure figure for Cencora, so I cannot confirm which of the three was lowest. The material also does not state total current liabilities at the end of fiscal 2022 for Domino's or Grainger.",
+    "caveats": [
+      "Cencora capital expenditures for fiscal 2022 were not found in the material, so the lowest of the three cannot be confirmed.",
+      "Total current liabilities at the end of fiscal 2022 were not found for Domino's Pizza or W.W. Grainger.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-003938#7#0041",
+          "quote": "In 2022, we spent $87.2 million on capital expenditures",
+          "type": "chunk"
+        },
+        "text": "Domino's Pizza spent 87.2 million on capital expenditures in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000277135-23-000014#7#0018",
+          "quote": "Capital expenditures were $256 million and $255 million for the years ended December 31, 2022 and 2021",
+          "type": "chunk"
+        },
+        "text": "W.W. Grainger's capital expenditures were $256 million for the year ended December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f52a067e558a89a37e370a39c8a937957c410a6e7b0c60fa5af9574a0cf1b715",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001184730",
+    "input_tokens": 13613,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1929
+  }
+}

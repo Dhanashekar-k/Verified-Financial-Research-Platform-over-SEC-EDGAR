@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apple Inc. had the highest cash and cash equivalents at the end of fiscal 2022 of the three companies, at {c1} [1]. Its operating income in fiscal 2022 was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$23.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7689106585439066841",
+          "fact_ids": [
+            7689106585439066841
+          ],
+          "type": "expr"
+        },
+        "text": "Apple Inc. had cash and cash equivalents of {c1} at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "23646000000.0000"
+      },
+      {
+        "display": "$119.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4009070781677844152",
+          "fact_ids": [
+            -4009070781677844152
+          ],
+          "type": "expr"
+        },
+        "text": "Apple Inc.'s operating income in fiscal 2022 was {c2}.",
+        "unit": "USD",
+        "value": "119437000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3b9d8521de6623a919a044bccf516bbfbca68eadcd5c5d223714699e91fabea9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000309930",
+    "input_tokens": 1367,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 879
+  }
+}

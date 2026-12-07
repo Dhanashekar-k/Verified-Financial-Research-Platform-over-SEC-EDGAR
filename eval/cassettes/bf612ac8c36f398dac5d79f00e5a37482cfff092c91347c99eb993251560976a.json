@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NXP Semiconductors N.V.'s net profit margin for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "21.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6727503963696299915 / f:-8515263211751507318",
+          "fact_ids": [
+            6727503963696299915,
+            -8515263211751507318
+          ],
+          "type": "expr"
+        },
+        "text": "NXP Semiconductors N.V.'s net profit margin for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.2106809279903585417294365773"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bf612ac8c36f398dac5d79f00e5a37482cfff092c91347c99eb993251560976a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000196430",
+    "input_tokens": 272,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 644
+  }
+}

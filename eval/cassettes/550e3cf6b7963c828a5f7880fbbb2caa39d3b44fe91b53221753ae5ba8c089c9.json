@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Selling, general and administrative expenses were $680 million in 2021 [1] and $759 million in 2023 [2], so the gap between the first and last years is {c3} [3]. The filing text does not give a figure for 2022 in this comparison, and this uses 2021 and 2023 as the first and last years because those are the periods the question refers to.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Period assumed: 2021 and 2023 are taken as the first and last years, since the question does not name them and the passages give SG&A for 2021, 2022 and 2023.",
+      "The 2021 figure is as reported in the 2023 filing and the 2023 figure as reported in the 2024 filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001051470-23-000041#7#0009",
+          "quote": "from $680 million during 2021",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses were $680 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001051470-24-000062#7#0010",
+          "quote": "Selling, general and administrative expenses for 2023 were $759 million",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses were $759 million in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001051470-24-000062#7#0010",
+              "fact_id": null,
+              "number": "759",
+              "quote": "Selling, general and administrative expenses for 2023 were $759 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001051470-23-000041#7#0009",
+              "fact_id": null,
+              "number": "680",
+              "quote": "from $680 million during 2021",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The gap in selling, general and administrative expense between 2021 and 2023 is {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "550e3cf6b7963c828a5f7880fbbb2caa39d3b44fe91b53221753ae5ba8c089c9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001199030",
+    "input_tokens": 10914,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2526
+  }
+}

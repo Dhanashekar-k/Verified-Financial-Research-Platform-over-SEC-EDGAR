@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't rank these five companies from the passages provided. None of the passages names Zebra Technologies, Tapestry, Huntington Ingalls, Carrier Global or Keurig Dr Pepper, and none gives their fiscal 2022 current debt. The only fiscal 2022 debt tables (passages [2], [16], [21] and [22]) are for filers that the passages don't identify as any of the five, so I can't attribute those figures to them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [2] gives fiscal 2022 figures (April 30, 2022) for current portion of long-term debt ($0) and short-term borrowings ($180.0 million), but does not name the company.",
+        "Passage [21] gives other financing obligations as of December 31, 2022 ($192 million current), but does not name the company or give total current debt."
+      ],
+      "missing": [
+        "Balance sheet or debt note from each of Zebra Technologies, Tapestry, Huntington Ingalls, Carrier Global and Keurig Dr Pepper for fiscal year 2022, showing the current portion of long-term debt and short-term borrowings, commercial paper or notes payable at fiscal year-end 2022.",
+        "Passages that identify each filer by name or CIK so the figures can be matched to the correct company."
+      ],
+      "reason": "The passages do not identify the five companies named in the question and do not give their fiscal 2022 current portion of long-term debt or short-term borrowings, so the ranking cannot be computed from them."
+    }
+  },
+  "request_key": "45e2b6ad41ca600fcec3dd1e48e44feb5ecd3b38abe4421ae14f23d4dd4f56f7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000660385",
+    "input_tokens": 6401,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1292
+  }
+}

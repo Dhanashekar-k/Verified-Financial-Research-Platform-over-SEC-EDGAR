@@ -1,0 +1,63 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Block (Square) total net revenue grew from $4,713,500 thousand in FY2019 to $9,497,578 thousand in FY2020 [86]. Growth = (9,497,578 \u2212 4,713,500) / 4,713,500 = 101.5%.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$9,497,578 thousand",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2020_10K#p86",
+          "quote": "Total net revenue\n9,497,578 \n4,713,500 \n3,298,177",
+          "type": "chunk"
+        },
+        "text": "Square's total net revenue for FY2020 was $9,497,578 thousand.",
+        "unit": "USD thousands",
+        "value": "9497578"
+      },
+      {
+        "display": "$4,713,500 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2020_10K#p86",
+          "quote": "Total net revenue\n9,497,578 \n4,713,500 \n3,298,177",
+          "type": "chunk"
+        },
+        "text": "Square's total net revenue for FY2019 was $4,713,500 thousand.",
+        "unit": "USD thousands",
+        "value": "4713500"
+      },
+      {
+        "display": "101.5%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2020_10K#p86",
+          "quote": "Total net revenue\n9,497,578 \n4,713,500 \n3,298,177",
+          "type": "chunk"
+        },
+        "text": "Total revenue growth rate from FY2019 to FY2020 was 101.5%.",
+        "unit": "percent",
+        "value": "101.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b89dd6412651567fac7d86f2e05aa7f15358cbbfc7dbe8004ac79a34ffef0862",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.19263635",
+    "input_tokens": 189608,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 571
+  }
+}

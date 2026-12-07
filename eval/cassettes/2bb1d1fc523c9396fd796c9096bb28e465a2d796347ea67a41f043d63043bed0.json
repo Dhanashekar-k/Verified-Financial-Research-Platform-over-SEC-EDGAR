@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CDW Corp's debt-to-assets ratio for fiscal year 2021 was 52.0% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "52.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:6288477473281212423 + f:8780105751806214860) / f:-6443085184515996837",
+          "fact_ids": [
+            6288477473281212423,
+            8780105751806214860,
+            -6443085184515996837
+          ],
+          "type": "expr"
+        },
+        "text": "CDW Corp's debt-to-assets ratio for FY2021 was 52.0%.",
+        "unit": "ratio",
+        "value": "0.5196069518311438398715093110"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2bb1d1fc523c9396fd796c9096bb28e465a2d796347ea67a41f043d63043bed0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000133335",
+    "input_tokens": 286,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 401
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "D.R. Horton's fiscal 2022 free cash flow, calculated as net cash provided by operating activities minus expenditures for property and equipment, was USD {c1} million [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "capital expenditures are taken as expenditures for property and equipment only; the fiscal 2022 cash flow statement shows no expenditures related to rental properties",
+      "free cash flow is a calculated measure, not a figure reported by the company"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000882184-22-000184#8#0019",
+              "fact_id": null,
+              "number": "561.8",
+              "quote": "Net cash provided by operating activities | 561.8 | 534.4 | 1,421.6",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000882184-22-000184#8#0020",
+              "fact_id": null,
+              "number": "148.2",
+              "quote": "Expenditures for property and equipment | (148.2)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Fiscal 2022 free cash flow (operating cash flow minus expenditures for property and equipment): USD {c1} million",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a4e65c7bcec0eca8b3de08287c901224ea13eafab1cf2b84c54b6fa0235db55e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001235130",
+    "input_tokens": 16446,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1564
+  }
+}

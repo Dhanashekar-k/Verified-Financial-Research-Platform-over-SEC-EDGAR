@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "D.R. Horton's free cash flow in fiscal year 2022, calculated as operating cash flow minus capital expenditures, was {c1}. [1]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$413.6 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4189828436150064648 - f:8849499746957479671",
+          "fact_ids": [
+            4189828436150064648,
+            8849499746957479671
+          ],
+          "type": "expr"
+        },
+        "text": "D.R. Horton's free cash flow in fiscal year 2022 was {c1}.",
+        "unit": "USD",
+        "value": "413600000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8ec1d20c4de63dcec94afd5c19d3712b3bb06c2c5050c4ae115dfb232fda470f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000203730",
+    "input_tokens": 278,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 672
+  }
+}

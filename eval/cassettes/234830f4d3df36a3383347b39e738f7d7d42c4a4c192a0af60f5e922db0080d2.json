@@ -1,0 +1,95 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Gross margin is of limited use for J&J, but it did decline slightly in FY2022. Gross profit was $63,854M on sales of $94,943M (about 67.3%), versus $63,920M on $93,775M (about 68.2%) in FY2021, a decline of roughly 0.9 percentage points [47]. Sales rose 1.3% while cost of products sold rose from $29,855M to $31,089M [47].\n\nThe filing says cost of products sold increased as a percent of sales because of [34]:\n- one-time COVID-19 vaccine manufacturing exit related costs;\n- currency impacts in the Pharmaceutical segment;\n- commodity inflation in the MedTech and Consumer Health segments.\n\nThese were partially offset by supply chain benefits in the Consumer Health segment [34].\n\nWhy gross margin is not very informative here: J&J's profitability is shaped by large costs below gross profit. In 2022 R&D was $14.6B [47], SM&A was $24.8B [47] and other expense was $1.9B [47]. Cost of products sold also includes intangible asset amortization of $4.3B [34]. Segment pre-tax margin, which ranges from 16.8% to 30.3% across the three segments [36], and operating-expense trends say more about the business than gross margin alone does.",
+    "caveats": [
+      "The 0.9-point gross margin decline is computed from income statement figures, not stated directly in the filing.",
+      "The filing does not quantify how much each cost driver contributed to the margin change.",
+      "Operating-expense figures are cited as context for why gross margin is of limited use; this is an interpretation, not a statement from the filing."
+    ],
+    "claims": [
+      {
+        "display": "$63,854M",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Gross profit\n63,854 \n63,920 \n54,157",
+          "type": "chunk"
+        },
+        "text": "J&J's FY2022 gross profit was $63,854 million.",
+        "unit": "USD millions",
+        "value": "63854"
+      },
+      {
+        "display": "about 67.3%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Sales to customers\n$\n94,943 \n93,775 \n82,584",
+          "type": "chunk"
+        },
+        "text": "FY2022 gross margin was about 67.3% (63,854/94,943), versus about 68.2% in FY2021 (63,920/93,775), a decline of roughly 0.9 percentage points.",
+        "unit": "percent",
+        "value": "67.3"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p34",
+          "quote": "One-time COVID-19 vaccine manufacturing exit related costs",
+          "type": "chunk"
+        },
+        "text": "Cost of products sold increased as a percent of sales, driven by one-time COVID-19 vaccine manufacturing exit related costs, currency impacts in the Pharmaceutical segment, and commodity inflation in MedTech and Consumer Health, partially offset by supply chain benefits in Consumer Health.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$4.3 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p34",
+          "quote": "The intangible asset amortization expense included in cost of products sold was $4.3 billion and $4.7 billion for the fiscal years 2022 and 2021,",
+          "type": "chunk"
+        },
+        "text": "Intangible asset amortization included in cost of products sold was $4.3 billion in FY2022.",
+        "unit": "USD billions",
+        "value": "4.3"
+      },
+      {
+        "display": "$14.6B",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47",
+          "quote": "Research and development expense\n14,603 \n14,714 \n12,159",
+          "type": "chunk"
+        },
+        "text": "R&D expense in FY2022 was $14,603 million.",
+        "unit": "USD millions",
+        "value": "14603"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "234830f4d3df36a3383347b39e738f7d7d42c4a4c192a0af60f5e922db0080d2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.20494335",
+    "input_tokens": 197535,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1447
+  }
+}

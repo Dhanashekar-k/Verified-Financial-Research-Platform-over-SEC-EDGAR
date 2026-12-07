@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities increased in each year from FY2021 to FY2023, rising from {c1} in FY2021 to {c2} in FY2022 and then to {c3} in FY2023 [1][2][3]. The trend was increasing, FY2023 was the peak, and both year-over-year changes were increases.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$937.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2581676271620076615",
+          "fact_ids": [
+            -2581676271620076615
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "937000000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2081140266974312927",
+          "fact_ids": [
+            2081140266974312927
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities for FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "1333000000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4540130811262066938",
+          "fact_ids": [
+            4540130811262066938
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities for FY2023 was {c3}, the highest of the three years.",
+        "unit": "USD",
+        "value": "2031000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ad6c9642a9944b082e0ced653301fb8a08240344744f6c6f5c47830fb38a72ab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000338830",
+    "input_tokens": 660,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1136
+  }
+}

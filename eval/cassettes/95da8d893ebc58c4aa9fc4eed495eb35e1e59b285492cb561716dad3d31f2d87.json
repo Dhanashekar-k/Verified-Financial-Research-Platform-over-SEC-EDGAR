@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "About **36.5%**. The passages label the fiscal year ended January 28, 2023 as \"fiscal 2022\", so I treated that as the year the question means. Ulta repurchased $328.1 million of stock in Q4 [3], out of $900.0 million for the full year [3]. $328.1M / $900.0M \u2248 36.5%.",
+    "caveats": [
+      "The passages call the year ended January 28, 2023 \"fiscal 2022\", not \"fiscal 2023\". I assumed the question refers to that year; the fiscal 2023 outlook of about $900 million in repurchases is only a plan."
+    ],
+    "claims": [
+      {
+        "display": "$328.1 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p3",
+          "quote": "common stock at a cost of $328.1 million",
+          "type": "chunk"
+        },
+        "text": "Ulta repurchased shares at a cost of $328.1 million in the fourth quarter of fiscal 2022 (ended January 28, 2023).",
+        "unit": "USD millions",
+        "value": "328.1"
+      },
+      {
+        "display": "$900.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p3",
+          "quote": "common stock at a cost of $900.0 million",
+          "type": "chunk"
+        },
+        "text": "Ulta repurchased shares at a cost of $900.0 million during the full fiscal year 2022 (ended January 28, 2023).",
+        "unit": "USD millions",
+        "value": "900"
+      },
+      {
+        "display": "36.5%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p3",
+          "quote": "common stock at a cost of $328.1 million",
+          "type": "chunk"
+        },
+        "text": "Q4 repurchases of $328.1 million were about 36.5% of the full-year repurchases of $900.0 million.",
+        "unit": "percent",
+        "value": "36.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "95da8d893ebc58c4aa9fc4eed495eb35e1e59b285492cb561716dad3d31f2d87",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.01599735",
+    "input_tokens": 9429,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1279
+  }
+}

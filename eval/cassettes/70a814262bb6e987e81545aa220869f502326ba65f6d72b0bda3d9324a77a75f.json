@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not report a gross profit line. Derived as total revenues less cost of sales (excluding depreciation and amortization), FY2021 gross profit was $2,604,302 thousand, or about $2.60 billion [1].",
+    "caveats": [
+      "Gross profit is not a reported line item. This figure is derived and excludes depreciation and amortization ($680,422 thousand in 2021), since cost of sales is stated net of D&A.",
+      "The passage holding the income statement does not name the company explicitly; the figures are taken as Extra Space Storage's FY2021 results."
+    ],
+    "claims": [
+      {
+        "display": "$2.60 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0009",
+          "quote": "Total Revenues | 4,491,531 | 4,147,270 | 4,262,584",
+          "type": "chunk"
+        },
+        "text": "FY2021 gross profit, derived as total revenues ($4,491,531 thousand) minus cost of sales excluding depreciation and amortization ($1,887,229 thousand), was $2,604,302 thousand.",
+        "unit": "USD thousands",
+        "value": "2604302"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "70a814262bb6e987e81545aa220869f502326ba65f6d72b0bda3d9324a77a75f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000952585",
+    "input_tokens": 11610,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1419
+  }
+}

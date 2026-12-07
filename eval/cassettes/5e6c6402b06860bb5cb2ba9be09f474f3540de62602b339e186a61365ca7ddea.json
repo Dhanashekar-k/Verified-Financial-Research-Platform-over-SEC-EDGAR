@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not give Delta's revenue for fiscal year 2026. The closest figure it contains is total operating revenue for 2023 of $58,048 million [1].",
+    "caveats": [
+      "No FY2026 revenue figure appears in the material; the figure given is for 2023",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000027904-24-000003#8#0010",
+          "quote": "Total operating revenue | 58,048 | 50,582 | 29,899",
+          "type": "chunk"
+        },
+        "text": "Total operating revenue for 2023 was $58,048 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5e6c6402b06860bb5cb2ba9be09f474f3540de62602b339e186a61365ca7ddea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001014885",
+    "input_tokens": 14897,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1005
+  }
+}

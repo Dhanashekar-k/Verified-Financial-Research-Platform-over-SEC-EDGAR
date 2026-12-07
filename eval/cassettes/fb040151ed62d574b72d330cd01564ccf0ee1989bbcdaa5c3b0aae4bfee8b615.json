@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza's quick ratio for fiscal 2022 (year ended January 1, 2023), computed as (cash and cash equivalents plus accounts receivable) divided by total current liabilities, is {c1} [1]. The filing does not state a quick ratio, so this is a computed figure.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The quick ratio is not stated in the filing; it is computed here as (cash and cash equivalents + accounts receivable, net) / total current liabilities at January 1, 2023, a common definition that excludes restricted cash, advertising fund assets and inventories.",
+      "The balance sheet passage does not itself state its scale; the figures are applied as stated, and the ratio is unaffected by a common scale."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-003938#8#0005",
+              "fact_id": null,
+              "number": "60,356",
+              "quote": "Cash and cash equivalents | $60,356 | $148,160",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000950170-23-003938#8#0005",
+              "fact_id": null,
+              "number": "257,492",
+              "quote": "Accounts receivable, net of reserves of $4,762 in 2022 and $1,869 in 2021 | 257,492 | 255,327",
+              "ref": "x2",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000950170-23-003938#8#0006",
+              "fact_id": null,
+              "number": "536,621",
+              "quote": "Total current liabilities | 536,621 | 590,741",
+              "ref": "x3",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Quick ratio for fiscal 2022: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fb040151ed62d574b72d330cd01564ccf0ee1989bbcdaa5c3b0aae4bfee8b615",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001934930",
+    "input_tokens": 24192,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2814
+  }
+}

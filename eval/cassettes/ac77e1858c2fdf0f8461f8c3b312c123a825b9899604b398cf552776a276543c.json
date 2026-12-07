@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Assurant, Inc.'s capital expenditures in Q4 of fiscal 2023 were {c1} [1]. No fourth-quarter figure was reported; this amount is derived as the full fiscal year minus the first nine months.",
+    "caveats": [
+      "Q4 FY2023 was not reported separately; the figure is the full fiscal year minus the first nine months."
+    ],
+    "claims": [
+      {
+        "display": "$54.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7224881602792963716",
+          "fact_ids": [
+            7224881602792963716
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures in Q4 FY2023 were {c1}.",
+        "unit": "USD",
+        "value": "54300000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ac77e1858c2fdf0f8461f8c3b312c123a825b9899604b398cf552776a276543c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000204430",
+    "input_tokens": 322,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 666
+  }
+}

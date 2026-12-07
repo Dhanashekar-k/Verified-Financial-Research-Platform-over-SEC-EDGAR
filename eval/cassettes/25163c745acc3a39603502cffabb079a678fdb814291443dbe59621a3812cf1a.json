@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net cash provided by operating activities' as net cash from operating activities (operating cash flow).",
+      "Report both the dollar change and the percent change between fiscal 2022 and fiscal 2023."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Cencora, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "25163c745acc3a39603502cffabb079a678fdb814291443dbe59621a3812cf1a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000122545",
+    "input_tokens": 70,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 355
+  }
+}

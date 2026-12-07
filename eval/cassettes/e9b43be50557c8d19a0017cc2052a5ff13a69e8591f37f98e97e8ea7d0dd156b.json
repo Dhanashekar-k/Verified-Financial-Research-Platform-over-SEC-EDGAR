@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support a ranking of companies by operating income.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Northrop Grumman's filings describe year-over-year changes in its operating income and in segment operating income for 2021 and 2022.",
+        "The filings describe operating margin rates for Northrop Grumman's segments and total company."
+      ],
+      "missing": [
+        "Operating income figures for the same companies in the same period, from XBRL facts or from filing text.",
+        "Operating income values for companies other than Northrop Grumman."
+      ],
+      "reason": "The passages describe changes in operating income for Northrop Grumman but give no operating income level for any company, so the companies cannot be ranked."
+    }
+  },
+  "request_key": "e9b43be50557c8d19a0017cc2052a5ff13a69e8591f37f98e97e8ea7d0dd156b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000885230",
+    "input_tokens": 12503,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 953
+  }
+}

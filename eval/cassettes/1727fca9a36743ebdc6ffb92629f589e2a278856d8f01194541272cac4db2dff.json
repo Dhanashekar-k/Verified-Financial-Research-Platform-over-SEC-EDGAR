@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Based on FY2022 filing data, 3M's purchases of property, plant and equipment were {c1} of net sales [1], which points to moderate rather than heavy capital intensity. The balance sheet also reports net property, plant and equipment at year-end 2022 [2]. The material has no peer or industry benchmark, so this judgment rests on the ratio alone.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No peer or industry benchmark is in the material, so capital intensity is judged from this ratio alone",
+      "Capital spending is measured as cash purchases of PP&E and excludes leased assets"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:3M_2022_10K#p52#0000",
+              "fact_id": null,
+              "number": "1,749",
+              "quote": "Purchases of property, plant and equipment (PP&E) | (1,749)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:3M_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "34,229",
+              "quote": "Net sales | $ | 34,229 $ | 35,355",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Purchases of property, plant and equipment as a percent of FY2022 net sales: {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p50#0000",
+          "quote": "Property, plant and equipment \u2014 net | 9,178 | 9,429",
+          "type": "chunk"
+        },
+        "text": "Property, plant and equipment \u2014 net was 9,178 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1727fca9a36743ebdc6ffb92629f589e2a278856d8f01194541272cac4db2dff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002540580",
+    "input_tokens": 33805,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3314
+  }
+}

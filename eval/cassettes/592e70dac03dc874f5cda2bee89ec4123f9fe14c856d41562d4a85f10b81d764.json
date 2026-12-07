@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's diluted EPS for FY2021 was $7.43 [1]. Basic EPS for the same year was $7.44 [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are for the fiscal year ended December 31, 2021, from the Consolidated Statements of Operations in the 2022 Form 10-K filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000822416-22-000007#8#0005",
+          "quote": "Diluted | $7.43 | $5.18 | $3.66",
+          "type": "chunk"
+        },
+        "text": "Diluted net income per share for 2021 was $7.43.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-22-000007#8#0005",
+          "quote": "Basic | $7.44 | $5.19 | $3.67",
+          "type": "chunk"
+        },
+        "text": "Basic net income per share for 2021 was $7.44.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "592e70dac03dc874f5cda2bee89ec4123f9fe14c856d41562d4a85f10b81d764",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000938130",
+    "input_tokens": 12866,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1092
+  }
+}

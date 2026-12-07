@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings in the material do not report Alexandria Real Estate Equities' gross profit for 2023. Neither the revenue nor the cost-of-revenue line needed to compute it appears in the passages, so no figure is given.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: the XBRL revenue and cost-of-revenue facts needed for gross profit were not available."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages give 2023 net income attributable to common stockholders, depreciation and amortization, and funds from operations reconciliations.",
+        "Passages describe 2023 capitalized interest, capitalized costs, and annual rental revenue by mega campus versus non-mega campus."
+      ],
+      "missing": [
+        "Consolidated total revenue for fiscal 2023 from the income statement.",
+        "Consolidated cost of revenue (or cost of goods and services sold) for fiscal 2023 from the income statement."
+      ],
+      "reason": "No passage reports 2023 total revenue or cost of revenue for Alexandria Real Estate Equities, so gross profit for 2023 cannot be determined from the material."
+    }
+  },
+  "request_key": "d5caf297413a6e1e1c9bb31030c551521e9b7a16dac0f6cee534d3a90e0745fb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001153435",
+    "input_tokens": 17933,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 952
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the R&D question as asking for the R&D spending of the company with the highest 2021 operating cash flow.",
+      "Read 'cash from operating activities' as net cash from operating activities."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "SLB"
+      },
+      {
+        "cik": null,
+        "mention": "Martin Marietta Materials"
+      },
+      {
+        "cik": null,
+        "mention": "Halliburton"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow",
+      "r_and_d"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "ff527cdf35b0811ba50b3dd61492a2a4959cf15891a4557b65104a563902e566",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000156145",
+    "input_tokens": 77,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 488
+  }
+}

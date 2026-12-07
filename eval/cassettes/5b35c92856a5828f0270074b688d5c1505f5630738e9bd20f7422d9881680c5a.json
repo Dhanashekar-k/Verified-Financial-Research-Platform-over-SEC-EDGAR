@@ -1,0 +1,86 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin changed by {c1} from FY2021 to FY2022, on the figures as originally filed [1]. Gross margin remains a usable metric for this company because the filing reports sales and cost of products sold as separate lines: cost of products sold was 31,089 in 2022 against 29,855 in 2021 [2], and sales were 94,943 in 2022 against 93,775 in 2021 [3]. The material does not explain what drove the change. The only related text is a general statement from the FY2021 filing about protecting margins against rising costs [4].",
+    "caveats": [
+      "FY2022 and FY2021 gross profit and revenue were later restated; the figures used are as originally filed, and no restated value is given.",
+      "The material contains no explanation of the drivers of the FY2022 change in gross margin or cost of products sold.",
+      "Passage figures were read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "-0.9 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4263930307550363979 / f:3634032647140568781) - (f:-853237021436913197 / f:-7460595696868202210)",
+          "fact_ids": [
+            -4263930307550363979,
+            3634032647140568781,
+            -853237021436913197,
+            -7460595696868202210
+          ],
+          "type": "expr"
+        },
+        "text": "Gross margin changed by {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.009080665955593505"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#8#0005",
+          "quote": "Cost of products sold | 31,089 | 29,855 | 28,427",
+          "type": "chunk"
+        },
+        "text": "Cost of products sold was 31,089 in 2022 against 29,855 in 2021 (dollars in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#8#0005",
+          "quote": "Sales to customers | $94,943 | 93,775 | 82,584",
+          "type": "chunk"
+        },
+        "text": "Sales to customers were 94,943 in 2022 against 93,775 in 2021 (dollars in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-22-000022#7#0055",
+          "quote": "In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+          "type": "chunk"
+        },
+        "text": "The FY2021 filing states that in the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5b35c92856a5828f0270074b688d5c1505f5630738e9bd20f7422d9881680c5a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003216580",
+    "input_tokens": 38920,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4995
+  }
+}

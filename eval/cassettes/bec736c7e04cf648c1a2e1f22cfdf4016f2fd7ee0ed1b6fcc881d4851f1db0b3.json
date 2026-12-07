@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not support identifying which company had the highest noncurrent long-term debt at the end of fiscal 2021, and they contain no accounts receivable figures for any of the four companies.",
+    "caveats": [
+      "Read from the filing text, not from XBRL; no numeric results were available for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "PPG Industries had $1.4 billion of Term Loan Credit Agreement borrowings outstanding as of December 31, 2021.",
+        "Motorola Solutions had no outstanding commercial paper as of December 31, 2021 and a $2.25 billion revolving credit facility.",
+        "Xylem had its 2019 Credit Facility undrawn as of December 31, 2021, and $1 billion of green bond senior notes issued in 2020.",
+        "The Coca-Cola Company's passages list subsidiaries only and do not state any debt or receivables figures."
+      ],
+      "missing": [
+        "Noncurrent long-term debt as of fiscal year-end 2021 for each of PPG Industries, Motorola Solutions, The Coca-Cola Company and Xylem, from their balance sheets.",
+        "Accounts receivable as of fiscal year-end 2021 for the company with the highest noncurrent long-term debt."
+      ],
+      "reason": "None of the passages gives noncurrent long-term debt for all four companies as of fiscal year-end 2021, and none gives accounts receivable for any of them."
+    }
+  },
+  "request_key": "bec736c7e04cf648c1a2e1f22cfdf4016f2fd7ee0ed1b6fcc881d4851f1db0b3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001143330",
+    "input_tokens": 17645,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 957
+  }
+}

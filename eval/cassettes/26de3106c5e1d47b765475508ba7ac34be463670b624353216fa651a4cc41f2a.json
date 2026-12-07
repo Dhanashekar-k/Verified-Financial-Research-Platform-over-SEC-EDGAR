@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Crown Castle's SG&A did not fall in 2022. It rose {c1} from FY2021 to FY2022 [1].",
+    "caveats": [
+      "Growth is measured from FY2021 (growth_from: FY2021); the supplied material does not say what drove the change in SG&A."
+    ],
+    "claims": [
+      {
+        "display": "10.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4058817378124257779 - f:6803249012593593039) / f:6803249012593593039",
+          "fact_ids": [
+            -4058817378124257779,
+            6803249012593593039
+          ],
+          "type": "expr"
+        },
+        "text": "Crown Castle's selling, general and administrative expense grew {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.1029411764705882352941176471"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "26de3106c5e1d47b765475508ba7ac34be463670b624353216fa651a4cc41f2a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001632630",
+    "input_tokens": 24281,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1587
+  }
+}

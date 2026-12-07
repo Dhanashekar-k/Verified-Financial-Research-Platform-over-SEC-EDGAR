@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EOG Resources reported the larger net cash provided by operating activities in fiscal 2021, at $8.8 billion [1], compared with $4.7 billion for SLB [2]. The difference is $4.1 billion in EOG's favor [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$8.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6236299812565428814",
+          "fact_ids": [
+            6236299812565428814
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources reported net cash provided by operating activities of $8.8 billion in FY2021.",
+        "unit": "USD",
+        "value": "8791000000.0000"
+      },
+      {
+        "display": "$4.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2989952424961289094",
+          "fact_ids": [
+            2989952424961289094
+          ],
+          "type": "expr"
+        },
+        "text": "SLB reported net cash provided by operating activities of $4.7 billion in FY2021.",
+        "unit": "USD",
+        "value": "4651000000.0000"
+      },
+      {
+        "display": "$4.1 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6236299812565428814 - f:2989952424961289094",
+          "fact_ids": [
+            6236299812565428814,
+            2989952424961289094
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' FY2021 operating cash flow was $4.1 billion higher than SLB's.",
+        "unit": "USD",
+        "value": "4140000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0fa16ded8ec813733c2a9d54e3cd36b2a40899c8e19f4fbd44ed315fd8acbade",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000259535",
+    "input_tokens": 665,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 830
+  }
+}

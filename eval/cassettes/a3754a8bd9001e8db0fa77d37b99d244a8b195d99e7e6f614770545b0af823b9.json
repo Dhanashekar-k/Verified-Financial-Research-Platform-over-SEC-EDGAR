@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The question does not name a company, so net income is given for each company in the results for FY2022: Motorola Solutions, Inc. reported $1.4 billion [1], Edwards Lifesciences Corp reported $1.5 billion [2], and Apple Inc. reported $99.8 billion [3].",
+    "caveats": [
+      "The question does not say which company 'its' refers to, so all three companies in the results are shown.",
+      "The year is FY2022, the only fiscal year in the results; the year of the earlier question is not available to confirm it."
+    ],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5030813080562940318",
+          "fact_ids": [
+            5030813080562940318
+          ],
+          "type": "expr"
+        },
+        "text": "Motorola Solutions, Inc. net income for FY2022 was $1.4 billion.",
+        "unit": "USD",
+        "value": "1363000000.0000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6284338768805956963",
+          "fact_ids": [
+            6284338768805956963
+          ],
+          "type": "expr"
+        },
+        "text": "Edwards Lifesciences Corp net income for FY2022 was $1.5 billion.",
+        "unit": "USD",
+        "value": "1521900000.0000"
+      },
+      {
+        "display": "$99.8 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8524936706169806918",
+          "fact_ids": [
+            -8524936706169806918
+          ],
+          "type": "expr"
+        },
+        "text": "Apple Inc. net income for FY2022 was $99.8 billion.",
+        "unit": "USD",
+        "value": "99803000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a3754a8bd9001e8db0fa77d37b99d244a8b195d99e7e6f614770545b0af823b9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000339735",
+    "input_tokens": 559,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1172
+  }
+}

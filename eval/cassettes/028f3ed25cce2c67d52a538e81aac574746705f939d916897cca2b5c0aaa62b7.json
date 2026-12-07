@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report an inventory figure for Moody's Corporation for fiscal year 2023.",
+    "caveats": [
+      "No InventoryNet fact was found for FY2023 (not found in XBRL)."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 consolidated balance sheet lists cash and cash equivalents, short-term investments, accounts receivable, other current assets and total current assets, with no inventory line.",
+        "Accounts receivable, net was $1,659 million at December 31, 2023."
+      ],
+      "missing": [
+        "An inventory line or inventory balance for Moody's at December 31, 2023 in the XBRL facts or the filing text."
+      ],
+      "reason": "No XBRL inventory fact exists for FY2023, and none of the passages mention inventory."
+    }
+  },
+  "request_key": "028f3ed25cce2c67d52a538e81aac574746705f939d916897cca2b5c0aaa62b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001362935",
+    "input_tokens": 24063,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 564
+  }
+}

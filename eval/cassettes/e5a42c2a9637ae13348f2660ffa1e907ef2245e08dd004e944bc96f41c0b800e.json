@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fastenal's 2022 net profit margin, computed as net earnings divided by net sales from the consolidated statement of earnings, was {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No net profit margin figure is stated in the passages; the margin is computed as net earnings ($1,086.9 million) divided by net sales ($6,980.6 million) for 2022",
+      "The statement's '(Amounts in millions)' heading appears in an adjacent chunk and is applied to the table values"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x2 / x1",
+          "inputs": [
+            {
+              "chunk_id": "0000815556-23-000009#8#0008",
+              "fact_id": null,
+              "number": "6,980.6",
+              "quote": "Net sales | $6,980.6",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000815556-23-000009#8#0008",
+              "fact_id": null,
+              "number": "1,086.9",
+              "quote": "Net earnings | $1,086.9",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net profit margin in 2022 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e5a42c2a9637ae13348f2660ffa1e907ef2245e08dd004e944bc96f41c0b800e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001375330",
+    "input_tokens": 15770,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2260
+  }
+}

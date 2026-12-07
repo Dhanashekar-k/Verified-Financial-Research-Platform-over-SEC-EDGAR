@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From lowest to highest, total current liabilities at the end of fiscal 2022 were: Martin Marietta Materials Inc. $1.4 billion [1], EOG Resources Inc. $5.5 billion [2], and SLB Limited/NV $12.0 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1132433219251185453",
+          "fact_ids": [
+            1132433219251185453
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials Inc. had total current liabilities of $1.4 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "1445600000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5578132514444299987",
+          "fact_ids": [
+            5578132514444299987
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources Inc. had total current liabilities of $5.5 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "5513000000"
+      },
+      {
+        "display": "$12.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5508302884421530897",
+          "fact_ids": [
+            5508302884421530897
+          ],
+          "type": "expr"
+        },
+        "text": "SLB Limited/NV had total current liabilities of $12.0 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "12018000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "97f91c772dac2c50549c70450f02d4473797e56bbe50082cd6a0e44eac808e21",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000180385",
+    "input_tokens": 662,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 514
+  }
+}

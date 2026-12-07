@@ -1,0 +1,86 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Targa's consolidated balance sheet total, which equals total assets, was $15,208.2 million at December 31, 2021 [1] and $19,560.0 million at December 31, 2022 [2], an increase of {c3} [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The material has no consolidated total assets figure for December 31, 2023, so the trend through 2023, the peak year and the count of year-over-year increases cannot be determined.",
+      "Total assets is taken as the balance sheet total of liabilities, Series A Preferred Stock and owners' equity, which equals total assets.",
+      "Parent-only balance sheet figures and the summarized balance sheet of an unconsolidated affiliate were excluded because they are not Targa's consolidated total assets."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-003797#16#0011",
+          "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+          "type": "chunk"
+        },
+        "text": "Total liabilities, Series A Preferred Stock and owners' equity, equal to total assets, was $15,208.2 million at December 31, 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-003797#16#0011",
+          "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+          "type": "chunk"
+        },
+        "text": "Total liabilities, Series A Preferred Stock and owners' equity, equal to total assets, was $19,560.0 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-003797#16#0011",
+              "fact_id": null,
+              "number": "19,560.0",
+              "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-003797#16#0011",
+              "fact_id": null,
+              "number": "15,208.2",
+              "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The increase from December 31, 2021 to December 31, 2022 was {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "51ad0ede8f3fa3b7cb0298d5cf736106084a8a946bb99cb332c8e47cb24bbe03",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001699230",
+    "input_tokens": 13403,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4029
+  }
+}

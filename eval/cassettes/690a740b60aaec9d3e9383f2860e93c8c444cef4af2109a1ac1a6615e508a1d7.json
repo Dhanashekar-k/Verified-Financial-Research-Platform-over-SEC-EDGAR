@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan's 2023 dividend payout ratio was about 106.6% [19]. This is declared dividends of $1.13 per share divided by basic and diluted earnings per share of $1.06 [19], so dividends declared exceeded earnings per share.",
+    "caveats": [
+      "Computed on a per-share, declared basis. Using cash dividends paid ($2,529 million) over net income attributable to Kinder Morgan ($2,391 million) gives roughly 106%, which is close but not identical."
+    ],
+    "claims": [
+      {
+        "display": "$1.06",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001506307-24-000011#7#0018",
+          "quote": "Basic and diluted earnings per share | $1.06",
+          "type": "chunk"
+        },
+        "text": "Basic and diluted earnings per share for 2023 was $1.06.",
+        "unit": "USD/shares",
+        "value": "1.06"
+      },
+      {
+        "display": "$1.13",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001506307-24-000011#7#0018",
+          "quote": "Declared dividends per share | $1.13",
+          "type": "chunk"
+        },
+        "text": "Declared dividends per share for 2023 were $1.13.",
+        "unit": "USD/shares",
+        "value": "1.13"
+      },
+      {
+        "display": "106.6%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001506307-24-000011#7#0018",
+          "quote": "Declared dividends per share | $1.13",
+          "type": "chunk"
+        },
+        "text": "Kinder Morgan's 2023 dividend payout ratio, declared dividends per share divided by basic and diluted earnings per share, was about 106.6%.",
+        "unit": "percent",
+        "value": "106.6"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "690a740b60aaec9d3e9383f2860e93c8c444cef4af2109a1ac1a6615e508a1d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.032356175",
+    "input_tokens": 121673,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1481
+  }
+}

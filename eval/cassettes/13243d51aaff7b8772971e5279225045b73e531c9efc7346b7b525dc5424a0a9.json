@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support an annualised growth rate for Coinbase's research and development expense from fiscal 2020 to fiscal 2023. Coinbase reports technology and development expenses rather than a separate R&D line. The 2023 technology and development expense is stated in the filing as shown in [1]. The filing also gives the change for 2021 against 2020 in [2], but no fiscal 2020 expense level, so the three-year annualised rate cannot be computed.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Coinbase reports technology and development expense, not research and development expense, so the measure used is technology and development",
+      "The fiscal 2020 technology and development expense level is not in the material, so no annualised growth rate from 2020 to 2023 can be computed",
+      "The 375% figure is the 2021 change against 2020 and is not a 2020 to 2023 growth rate"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001679788-24-000022#8#0013",
+          "quote": "Technology and development | 1,324,541 | 2,326,354 | 1,291,561",
+          "type": "chunk"
+        },
+        "text": "Technology and development expense for the year ended December 31, 2023 was 1,324,541 (in thousands).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001679788-22-000031#7#0024",
+          "quote": "Technology and development expenses for the year ended December 31, 2021 increased by $1.0 billion, or 375%, compared to the year ended December 31, 2020",
+          "type": "chunk"
+        },
+        "text": "Technology and development expenses for the year ended December 31, 2021 increased by $1.0 billion, or 375%, compared to the year ended December 31, 2020.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "13243d51aaff7b8772971e5279225045b73e531c9efc7346b7b525dc5424a0a9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001775530",
+    "input_tokens": 21814,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2652
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not increase in fiscal 2023. It fell from 2022 to 2023 [1]. The statement of operations shows lower operating supplies and expenses [2] and lower purchased transportation [3], while depreciation and amortization rose [4].",
+    "caveats": [
+      "The question's premise is incorrect: operating income decreased in 2023, it did not increase.",
+      "No XBRL figure was provided; figures read from the filing text, not from XBRL.",
+      "The passages contain no management discussion explaining why these expense lines changed, so the causes of the operating income change are not established.",
+      "Amounts are in thousands as declared by the statement of operations."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Operating income | 1,640,673 | 1,840,632 | 1,391,602",
+          "type": "chunk"
+        },
+        "text": "Operating income was 1,640,673 (in thousands) in 2023, down from 1,840,632 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Operating supplies and expenses | 718,326 | 852,955 | 567,615",
+          "type": "chunk"
+        },
+        "text": "Operating supplies and expenses were 718,326 (in thousands) in 2023, compared with 852,955 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Purchased transportation | 121,516 | 158,111 | 185,785",
+          "type": "chunk"
+        },
+        "text": "Purchased transportation was 121,516 (in thousands) in 2023, compared with 158,111 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Depreciation and amortization | 324,435 | 276,050 | 259,883",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization was 324,435 (in thousands) in 2023, compared with 276,050 in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eb563ba3def8cd49121e20eee92c3b9f001e603b24559673ef52e46537eeae05",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001448980",
+    "input_tokens": 15288,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2651
+  }
+}

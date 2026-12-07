@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not report Disney's current portion of debt at the end of Q1 2022. The passages are exhibit indexes, a guarantor discussion, and a registered debt table for fiscal year-end periods, none of which gives a current portion of debt figure for the quarter ended April 2, 2022.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no XBRL figure for this measure was available."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages list debt-related exhibits (indentures and credit agreements) and a registered debt table with par and carrying values for fiscal year-end periods."
+      ],
+      "missing": [
+        "The current portion of long-term debt balance from the Q1 2022 quarterly balance sheet (10-Q for the quarter ended April 2, 2022)."
+      ],
+      "reason": "No passage in the material states Disney's current portion of debt at the end of Q1 2022."
+    }
+  },
+  "request_key": "bf0a2faf4ff6b5c4a532a93925d96ad5dcf2c6ca9a299f0494c984332e0d52c4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000813130",
+    "input_tokens": 14311,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 303
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not identify Booking Holdings, so I cannot compute its 2022 debt-to-assets ratio. The 2022 balance-sheet passages [9], [7] and [16] belong to other registrants that are not named as Booking Holdings. Using those figures would mean guessing the company, which I won't do.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [9] (FY2022 balance sheet, company not named) shows current maturities of debt 1,191, long-term debt excluding current maturities 11,857, and total liabilities and shareholders' equity 36,884.",
+        "Passage [7] (FY2023 balance sheet, company not named) shows 2022 current maturities of debt 1,191, long-term debt 11,857 and total liabilities and shareholders' equity 39,912 for 2023.",
+        "Passage [16] and [17] show balance sheets for a different registrant with 2022 figures that are not attributed to Booking Holdings."
+      ],
+      "missing": [
+        "A Booking Holdings 2022 10-K balance sheet showing current maturities of debt, long-term debt, and total assets at December 31, 2022."
+      ],
+      "reason": "None of the passages name Booking Holdings or give its 2022 balance sheet. The 2022 balance-sheet figures shown belong to companies the passages do not identify as Booking Holdings."
+    }
+  },
+  "request_key": "7b2f9b3f42d7eb79a69eb013309492aff78e9b69a4d9b93b88cee4d026b71ceb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000825635",
+    "input_tokens": 10846,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1064
+  }
+}

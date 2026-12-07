@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current liabilities' as current liabilities.",
+      "Sort the companies from lowest to highest current liabilities."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Halliburton"
+      },
+      {
+        "cik": null,
+        "mention": "SLB"
+      },
+      {
+        "cik": null,
+        "mention": "EOG Resources"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "17abfaf6528c954bd01429e644222d80301d0529ed7fa4c0b80a6a1e84b32268",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000119495",
+    "input_tokens": 54,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 346
+  }
+}

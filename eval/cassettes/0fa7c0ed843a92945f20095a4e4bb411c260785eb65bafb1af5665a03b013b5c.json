@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give capital expenditures for the fourth quarter of 2022. They only report full-year 2022 capital expenditures of $479.2 million [28].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total capital expenditures for 2022 were $479.2 million.",
+        "The cash flow statement shows purchases of leasehold improvements, property and equipment of $479,164 thousand for the year ended December 31, 2022."
+      ],
+      "missing": [
+        "Quarterly capital expenditure data for the three months ended December 31, 2022 (for example, from a quarterly report or the fourth-quarter cash flow detail)."
+      ],
+      "reason": "The passages report only full-year 2022 capital expenditures, with no quarterly breakdown, so Q4 2022 capex cannot be determined."
+    }
+  },
+  "request_key": "0fa7c0ed843a92945f20095a4e4bb411c260785eb65bafb1af5665a03b013b5c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002605185",
+    "input_tokens": 48502,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 651
+  }
+}

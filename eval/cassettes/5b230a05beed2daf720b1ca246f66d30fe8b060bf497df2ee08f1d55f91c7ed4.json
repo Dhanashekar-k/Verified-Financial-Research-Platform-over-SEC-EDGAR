@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'noncurrent long-term debt' as Noncurrent long-term debt.",
+      "Read 'accounts receivable' as Accounts receivable, net, for the company with the highest long-term debt."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PPG Industries, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Motorola Solutions, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "The Coca-Cola Company"
+      },
+      {
+        "cik": null,
+        "mention": "Xylem Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "long_term_debt",
+      "receivables"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "5b230a05beed2daf720b1ca246f66d30fe8b060bf497df2ee08f1d55f91c7ed4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000171195",
+    "input_tokens": 108,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 542
+  }
+}

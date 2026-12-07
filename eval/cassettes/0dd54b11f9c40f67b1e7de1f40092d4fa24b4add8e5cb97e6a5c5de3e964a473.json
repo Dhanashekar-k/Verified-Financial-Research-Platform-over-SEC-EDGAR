@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Nike's three-year average of cost of sales as a percent of revenues for FY2016 to FY2018 is {c1} [1], computed from the consolidated statements of income in the FY2018 10-K.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Cost of sales is used as cost of goods sold; figures are in millions of USD from the Consolidated Statements of Income (FY2018 10-K).",
+      "Average is a simple mean of the three annual ratios for FY2016, FY2017 and FY2018."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x2/x1 + x4/x3 + x6/x5)/3",
+          "inputs": [
+            {
+              "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+              "fact_id": null,
+              "number": "36,397",
+              "quote": "Revenues | $ | 36,397 | $ | 34,350 | $ | 32,376",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+              "fact_id": null,
+              "number": "20,441",
+              "quote": "Cost of sales | 20,441 | 19,038 | 17,405",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+              "fact_id": null,
+              "number": "34,350",
+              "quote": "Revenues | $ | 36,397 | $ | 34,350 | $ | 32,376",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+              "fact_id": null,
+              "number": "19,038",
+              "quote": "Cost of sales | 20,441 | 19,038 | 17,405",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+              "fact_id": null,
+              "number": "32,376",
+              "quote": "Revenues | $ | 36,397 | $ | 34,350 | $ | 32,376",
+              "ref": "x5",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:NIKE_2018_10K#p46#0000",
+              "fact_id": null,
+              "number": "17,405",
+              "quote": "Cost of sales | 20,441 | 19,038 | 17,405",
+              "ref": "x6",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Three-year average of cost of sales as a percent of revenues, FY2016 to FY2018: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0dd54b11f9c40f67b1e7de1f40092d4fa24b4add8e5cb97e6a5c5de3e964a473",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001461730",
+    "input_tokens": 15743,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2611
+  }
+}

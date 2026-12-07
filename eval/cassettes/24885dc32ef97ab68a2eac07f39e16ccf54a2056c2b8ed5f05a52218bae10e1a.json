@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support ranking the companies by net income. The question refers to an earlier comparison that is not in the material, and no net income figures were computed from XBRL for these companies. The passages contain only scattered net income lines without a declared scale or a company list to rank.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "One stockholders' equity table gives net income (loss) lines for a single company across fiscal years 2020 to 2022, without a declared unit scale.",
+        "Passages give earnings per share and tax and investment disclosures for other companies, but no net income totals that can be compared across companies."
+      ],
+      "missing": [
+        "The list of companies from the earlier question.",
+        "Net income for each of those companies for the same fiscal period, computed from XBRL or stated in the filings with a declared scale."
+      ],
+      "reason": "No passage or numeric result gives net income for a set of companies that could be ordered, and the earlier list of companies is not in the material."
+    }
+  },
+  "request_key": "24885dc32ef97ab68a2eac07f39e16ccf54a2056c2b8ed5f05a52218bae10e1a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000833630",
+    "input_tokens": 11976,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 852
+  }
+}

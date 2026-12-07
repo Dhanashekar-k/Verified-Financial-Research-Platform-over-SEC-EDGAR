@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Electric Co's current portion of debt at the end of fiscal year 2022, as originally reported, was {c1} [1]. That figure was later restated, and the latest restated figure is {c2} [2].",
+    "caveats": [
+      "The current debt figure for FY2022 was restated after the original filing; the originally reported value is given as the primary figure and the latest restated value is shown separately."
+    ],
+    "claims": [
+      {
+        "display": "$3.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3954137403696755744",
+          "fact_ids": [
+            -3954137403696755744
+          ],
+          "type": "expr"
+        },
+        "text": "Current portion of debt at the end of FY2022, as originally reported: {c1}.",
+        "unit": "USD",
+        "value": "3757000000.0000"
+      },
+      {
+        "display": "$3.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8730681666759202224",
+          "fact_ids": [
+            -8730681666759202224
+          ],
+          "type": "expr"
+        },
+        "text": "Latest restated current portion of debt for FY2022: {c2}.",
+        "unit": "USD",
+        "value": "3739000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0bac9ca8532b4eb6306855522a2835f21303b98c691ba34ce4170ef7b3a375c3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000250230",
+    "input_tokens": 448,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 824
+  }
+}

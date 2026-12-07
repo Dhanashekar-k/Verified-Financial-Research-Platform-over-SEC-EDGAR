@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walmart's FY2018 operating margin on total revenues was {c1} [1].",
+    "caveats": [
+      "FY2019 consolidated operating income and total revenues are not in the passages, so the FY2018 to FY2019 change in operating margin cannot be computed.",
+      "The FY2018 margin uses total revenues including membership and other income; the FY2019 comparison is missing.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:WALMART_2018_10K#p57#0000",
+              "fact_id": null,
+              "number": "20,437",
+              "quote": "Operating income | 20,437 | 22,764 | 24,105",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:WALMART_2018_10K#p57#0000",
+              "fact_id": null,
+              "number": "500,343",
+              "quote": "Total revenues | 500,343 | 485,873 | 482,130",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Walmart's FY2018 operating margin on total revenues was {c1} percent.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "db5258fddc55b1c582154922362413eab85c4f58e1caaa0723faada4a95efe09",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001478730",
+    "input_tokens": 18943,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2039
+  }
+}

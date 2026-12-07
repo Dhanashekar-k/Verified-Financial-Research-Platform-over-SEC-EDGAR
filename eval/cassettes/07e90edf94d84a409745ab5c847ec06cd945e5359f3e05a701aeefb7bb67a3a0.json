@@ -1,0 +1,103 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Extra Space Storage's statements of operations have no line labelled cost of revenue. The closest line is property operations expense, which is reported in the 2022 10-K alongside its 2021 comparative [1]. The change from 2021 to 2022 is an increase of {c2} in thousands of dollars [2], which is {c3} [3].",
+    "caveats": [
+      "No cost of revenue line appears in the filings; property operations expense is used as the closest proxy and may not match the measure intended.",
+      "Amounts are in thousands of dollars, per the statement heading 'dollars in thousands'.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-005628#8#0009",
+          "quote": "Property operations | 435,342 | 368,608 | 360,615",
+          "type": "chunk"
+        },
+        "text": "Property operations expense was 368,608 in 2021 and 435,342 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001628280-23-005628#8#0009",
+              "fact_id": null,
+              "number": "435,342",
+              "quote": "Property operations | 435,342 | 368,608 | 360,615",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001628280-23-005628#8#0009",
+              "fact_id": null,
+              "number": "368,608",
+              "quote": "Property operations | 435,342 | 368,608 | 360,615",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The year-over-year increase in property operations expense from 2021 to 2022 is {c2} in thousands of dollars.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2",
+          "inputs": [
+            {
+              "chunk_id": "0001628280-23-005628#8#0009",
+              "fact_id": null,
+              "number": "435,342",
+              "quote": "Property operations | 435,342 | 368,608 | 360,615",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001628280-23-005628#8#0009",
+              "fact_id": null,
+              "number": "368,608",
+              "quote": "Property operations | 435,342 | 368,608 | 360,615",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The percentage increase in property operations expense from 2021 to 2022 is {c3}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "07e90edf94d84a409745ab5c847ec06cd945e5359f3e05a701aeefb7bb67a3a0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002489780",
+    "input_tokens": 30504,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3771
+  }
+}

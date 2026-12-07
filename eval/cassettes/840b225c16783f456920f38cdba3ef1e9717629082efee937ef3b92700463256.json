@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'first and last of them' as the first and last companies in the previous list: General Dynamics and Zimmer Biomet.",
+      "Read 'noncurrent long-term debt' as long-term debt."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "GENERAL DYNAMICS CORP"
+      },
+      {
+        "cik": null,
+        "mention": "NORTHROP GRUMMAN CORP /DE/"
+      },
+      {
+        "cik": null,
+        "mention": "ZIMMER BIOMET HOLDINGS, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "840b225c16783f456920f38cdba3ef1e9717629082efee937ef3b92700463256",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000222170",
+    "input_tokens": 266,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 710
+  }
+}

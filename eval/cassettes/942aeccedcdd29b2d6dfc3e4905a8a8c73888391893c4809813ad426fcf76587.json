@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Income tax expense changed by {c1} from FY2022 to FY2023 [1]. The percent change could not be computed from the material provided [2].",
+    "caveats": [
+      "The percent change is not available: the numeric results give only the dollar change, and no FY2022 or FY2023 income tax expense figure was provided to compute it from.",
+      "Dollar change taken from the computed numeric result r1 (FY2022 to FY2023)."
+    ],
+    "claims": [
+      {
+        "display": "$64.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7063296610517220637 - f:1466229752198960495",
+          "fact_ids": [
+            -7063296610517220637,
+            1466229752198960495
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense changed by {c1} from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "64000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "942aeccedcdd29b2d6dfc3e4905a8a8c73888391893c4809813ad426fcf76587",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000251930",
+    "input_tokens": 312,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 858
+  }
+}

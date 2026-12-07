@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total revenue for the year ended December 31, 2023 was 3,108,383 (in thousands) [1]. The question does not name the comparison period, so this is the 2023 figure from the consolidated statements of operations. The passages do not give a 2024 total revenue figure with a declared scale, so it is not stated here.",
+    "caveats": [
+      "The question does not name the period it compares against, so the figure is for fiscal 2023, the year-earlier column of the statement.",
+      "The 2024 total revenue table in the passages does not declare a scale, so no 2024 figure is stated.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001679788-24-000022#8#0013",
+          "quote": "Total revenue | 3,108,383 | 3,194,208 | 7,839,444",
+          "type": "chunk"
+        },
+        "text": "Total revenue for the year ended December 31, 2023 was 3,108,383 (in thousands) per the consolidated statements of operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ff69fd7846df38796986545eee62d421a37ef97041ecafd29ce323db4b4ebfd3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001653880",
+    "input_tokens": 23941,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1740
+  }
+}

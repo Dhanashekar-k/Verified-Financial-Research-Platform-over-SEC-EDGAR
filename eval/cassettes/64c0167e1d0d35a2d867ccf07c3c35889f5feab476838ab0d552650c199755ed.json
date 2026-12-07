@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report Ventas, Inc.'s earnings per share for fiscal 2022. They include the FY2022 Consolidated Statements of Equity heading [2] and FY2022 balance sheet data [19], but no income statement or per-share earnings figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 Consolidated Statements of Equity heading is present [2], but it contains no EPS figures.",
+        "The FY2022 balance sheet shows total Ventas stockholders' equity and share counts as of December 31, 2022 [19], which are not earnings per share."
+      ],
+      "missing": [
+        "The FY2022 Consolidated Statements of Income (or the income statement section of the FY2022 10-K) showing basic and diluted earnings per share for the year ended December 31, 2022."
+      ],
+      "reason": "None of the provided passages contain Ventas's fiscal 2022 earnings per share. The passages cover only statement headings, balance sheet items, exhibit lists, and a business overview."
+    }
+  },
+  "request_key": "64c0167e1d0d35a2d867ccf07c3c35889f5feab476838ab0d552650c199755ed",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000557385",
+    "input_tokens": 7566,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 647
+  }
+}

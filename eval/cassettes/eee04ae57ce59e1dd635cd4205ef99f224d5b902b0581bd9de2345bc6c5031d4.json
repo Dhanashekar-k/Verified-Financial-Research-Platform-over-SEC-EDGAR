@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "VEEVA SYSTEMS INC's research and development expense increased in each year shown, so the trend was increasing rather than mixed. It rose from $382.0 million in FY2022 [1] to $520.3 million in FY2023 [2] and $629.0 million in FY2024 [3]. FY2024 was the peak, and both year-over-year changes were increases.",
+    "caveats": [
+      "The increasing direction, the peak year and the count of year-over-year increases are read from the three fiscal-year values; no growth result was computed."
+    ],
+    "claims": [
+      {
+        "display": "$382.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1886354541085882688",
+          "fact_ids": [
+            1886354541085882688
+          ],
+          "type": "expr"
+        },
+        "text": "Research and development expense for FY2022 was $382.0 million.",
+        "unit": "USD",
+        "value": "382035000.0000"
+      },
+      {
+        "display": "$520.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2172357917393082751",
+          "fact_ids": [
+            2172357917393082751
+          ],
+          "type": "expr"
+        },
+        "text": "Research and development expense for FY2023 was $520.3 million.",
+        "unit": "USD",
+        "value": "520278000.0000"
+      },
+      {
+        "display": "$629.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4610036695931007160",
+          "fact_ids": [
+            -4610036695931007160
+          ],
+          "type": "expr"
+        },
+        "text": "Research and development expense for FY2024 was $629.0 million, the highest of the three years.",
+        "unit": "USD",
+        "value": "629031000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eee04ae57ce59e1dd635cd4205ef99f224d5b902b0581bd9de2345bc6c5031d4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000404085",
+    "input_tokens": 641,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1413
+  }
+}

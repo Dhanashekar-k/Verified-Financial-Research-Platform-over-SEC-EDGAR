@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give cost of revenue for fiscal 2022 for any of the three companies, so I cannot rank them. Targa's FY2022 filing shows net income and Adjusted EBITDA but no cost of revenue [12]. Norwegian Cruise Line Holdings has no passage at all. The Kinder Morgan passages are an index page and later-year figures with no FY2022 cost of revenue [19][22].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Targa Resources Corp. FY2022 income statement excerpt: net income $1,531.4 million, net income attributable to Targa Resources Corp. $1,195.5 million, Adjusted EBITDA $2,901.1 million (no cost of revenue line)."
+      ],
+      "missing": [
+        "FY2022 consolidated statement of operations (cost of revenue or costs of sales) for Targa Resources Corp.",
+        "FY2022 consolidated statement of operations (cost of revenue) for Kinder Morgan, Inc.",
+        "Any filing passage for Norwegian Cruise Line Holdings Ltd. with FY2022 cost of revenue"
+      ],
+      "reason": "The passages contain no FY2022 cost of revenue figure for Targa Resources Corp., Kinder Morgan, Inc., or Norwegian Cruise Line Holdings Ltd., and no passage covers Norwegian Cruise Line Holdings at all, so the requested ranking cannot be determined."
+    }
+  },
+  "request_key": "29627102517f4002f4ab535c6331d9cd04b85ed4471f9df6f13887a11ac57712",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000791135",
+    "input_tokens": 9821,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1131
+  }
+}

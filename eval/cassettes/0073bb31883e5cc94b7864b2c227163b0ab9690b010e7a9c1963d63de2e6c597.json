@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AT&T's 2021 total operating revenues were originally reported as $168,864 million [1]. The 2022 annual report shows 2021 operating revenues of $134,038 million, which is the most recent restated figure in the material [2]. The passages do not explain why the 2021 figure changed.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The 2021 figure was restated in the 2022 annual report; the passages do not state the reason for the restatement.",
+      "The 2022 annual report's $134,038 million figure is labeled AT&T Operating Revenues and may not be on the same basis as the consolidated total operating revenues of $168,864 million."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000732717-22-000015#8#0000",
+          "quote": "Total operating revenues | 168,864 | 171,760 | 181,193",
+          "type": "chunk"
+        },
+        "text": "AT&T's originally reported 2021 total operating revenues were 168,864 (dollars in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732717-23-000011#7#0002",
+          "quote": "AT&T Operating Revenues | $120,741 | $134,038 | $143,050",
+          "type": "chunk"
+        },
+        "text": "In the 2022 annual report, 2021 AT&T operating revenues are shown as 134,038 (dollars in millions), a restated figure.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0073bb31883e5cc94b7864b2c227163b0ab9690b010e7a9c1963d63de2e6c597",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001826330",
+    "input_tokens": 25690,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2080
+  }
+}

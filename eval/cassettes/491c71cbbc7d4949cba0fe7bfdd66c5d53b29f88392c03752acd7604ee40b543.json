@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Using the December 31, 2022 figures in the filing text, the top company (Danaher) had a larger current portion of debt than the bottom company (A. O. Smith), by {c1} [1]. Danaher's figure is its notes payable and current portion of long-term debt, while A. O. Smith's is its long-term debt due within one year.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Top and bottom were taken as the order of the companies in the passages; Micron has no current debt figure in the passages, so it is not compared.",
+      "Danaher's figure includes notes payable, so it is not a pure current portion of long-term debt; the comparison uses December 31, 2022 for both companies."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000313616-24-000052#7#0055",
+              "fact_id": null,
+              "number": "591",
+              "quote": "$591 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000091142-23-000025#8#0004",
+              "fact_id": null,
+              "number": "10.0",
+              "quote": "Long-term debt due within one year | 10.0 | 6.8",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Danaher's notes payable and current portion of long-term debt exceeded A. O. Smith's long-term debt due within one year by {c1} at December 31, 2022.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "491c71cbbc7d4949cba0fe7bfdd66c5d53b29f88392c03752acd7604ee40b543",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001289130",
+    "input_tokens": 12466,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2576
+  }
+}

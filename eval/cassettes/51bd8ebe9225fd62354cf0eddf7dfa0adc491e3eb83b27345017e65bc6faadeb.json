@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Erie Indemnity's debt-to-assets ratio at December 31, 2021 was about 4.19%. Total borrowings were $93,832 thousand (current portion of long-term borrowings of $2,098 thousand plus long-term borrowings of $91,734 thousand) [11], against total assets of $2,242,057 thousand [11]. This uses total borrowings as the debt measure, since the passages do not define the ratio.",
+    "caveats": [
+      "Debt is defined here as current portion of long-term borrowings plus long-term borrowings; the passages do not state a debt-to-assets definition."
+    ],
+    "claims": [
+      {
+        "display": "4.19%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000922621-22-000013#8#0010",
+          "quote": "Total assets | $2,242,057 | $2,117,122",
+          "type": "chunk"
+        },
+        "text": "Erie Indemnity Company's debt-to-assets ratio in fiscal year 2021 was approximately 4.19%, computed as total borrowings of $93,832 thousand divided by total assets of $2,242,057 thousand.",
+        "unit": "percent",
+        "value": "4.19"
+      },
+      {
+        "display": "$2,242,057 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000922621-22-000013#8#0010",
+          "quote": "Total assets | $2,242,057 | $2,117,122",
+          "type": "chunk"
+        },
+        "text": "Erie Indemnity Company's total assets at December 31, 2021 were $2,242,057 thousand.",
+        "unit": "USD thousands",
+        "value": "2242057"
+      },
+      {
+        "display": "$91,734 thousand",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000922621-22-000013#8#0010",
+          "quote": "Long-term borrowings | 91,734 | 93,833",
+          "type": "chunk"
+        },
+        "text": "Erie Indemnity Company's long-term borrowings at December 31, 2021 were $91,734 thousand.",
+        "unit": "USD thousands",
+        "value": "91734"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "51bd8ebe9225fd62354cf0eddf7dfa0adc491e3eb83b27345017e65bc6faadeb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000708985",
+    "input_tokens": 6813,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1404
+  }
+}

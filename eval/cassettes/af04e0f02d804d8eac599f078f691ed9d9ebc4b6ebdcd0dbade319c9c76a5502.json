@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar General's working capital for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.3 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3445606545711521147 - f:-7008292147220894018",
+          "fact_ids": [
+            -3445606545711521147,
+            -7008292147220894018
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar General's working capital for fiscal year 2023 was {c1}.",
+        "unit": "USD",
+        "value": "1285023000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "af04e0f02d804d8eac599f078f691ed9d9ebc4b6ebdcd0dbade319c9c76a5502",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170530",
+    "input_tokens": 264,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 542
+  }
+}

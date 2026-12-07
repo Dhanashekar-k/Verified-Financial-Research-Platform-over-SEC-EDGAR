@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Live Nation Entertainment, Inc. had the highest net cash provided by operating activities among the four companies in FY2022, at {c1} [1]. Its FY2022 revenue was {c2} [2]. Its FY2022 operating cash flow was later restated; the figure shown is as originally filed.",
+    "caveats": [
+      "Live Nation's FY2022 net cash from operating activities was later restated; the figure used is as originally filed, and the restated value is not given here."
+    ],
+    "claims": [
+      {
+        "display": "$1.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4899157905708495652",
+          "fact_ids": [
+            4899157905708495652
+          ],
+          "type": "expr"
+        },
+        "text": "Live Nation Entertainment, Inc. had the highest net cash provided by operating activities in FY2022, at {c1}.",
+        "unit": "USD",
+        "value": "1832063000.0000"
+      },
+      {
+        "display": "$16.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8868038795524367997",
+          "fact_ids": [
+            -8868038795524367997
+          ],
+          "type": "expr"
+        },
+        "text": "Live Nation Entertainment, Inc.'s revenue in FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "16681254000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e219f2dc424d353cdec912f98f2bd044dc6388858d751d3a612131ed90329abe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000443580",
+    "input_tokens": 2115,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1264
+  }
+}

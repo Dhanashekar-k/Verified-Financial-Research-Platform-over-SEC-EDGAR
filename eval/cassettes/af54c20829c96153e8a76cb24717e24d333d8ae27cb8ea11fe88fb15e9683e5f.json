@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pretax income fell to 9,585 million in 2022 from 10,689 million in 2021, while total revenues net of interest expense rose to 52,862 million from 42,380 million [1][2]. The filing attributes the 2022 provision to a reserve build of $617 million, compared with a reserve release of $2.5 billion in the prior year [3]. These figures do not establish an operating margin trend, and the material does not say whether operating margin is a useful metric for this company.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Operating income and revenue facts were not found in XBRL, so no operating margin was computed for FY2021 or FY2022",
+      "Pretax income is not operating income, so these figures do not give an operating margin",
+      "The passages do not state whether operating margin is a useful metric for this company"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0011",
+          "quote": "Pretax income | 9,585 | 10,689 | 4,296",
+          "type": "chunk"
+        },
+        "text": "Pretax income was 9,585 million in 2022, down from 10,689 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0010",
+          "quote": "Total revenues net of interest expense | 52,862 | 42,380 | 36,087",
+          "type": "chunk"
+        },
+        "text": "Total revenues net of interest expense were 52,862 million in 2022, up from 42,380 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#7#0008",
+          "quote": "reserve build of $617 million compared with a reserve release of $2.5 billion in the prior year",
+          "type": "chunk"
+        },
+        "text": "The 2022 provision reflected a reserve build of $617 million, compared with a reserve release of $2.5 billion in the prior year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "af54c20829c96153e8a76cb24717e24d333d8ae27cb8ea11fe88fb15e9683e5f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003056535",
+    "input_tokens": 46930,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2765
+  }
+}

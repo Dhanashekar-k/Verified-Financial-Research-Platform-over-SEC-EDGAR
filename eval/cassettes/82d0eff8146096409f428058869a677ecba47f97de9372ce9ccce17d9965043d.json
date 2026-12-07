@@ -1,0 +1,79 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "No, not as of FY2022. Operating margin is a meaningful metric for Adobe, because it is a profitable subscription software company, and it fell in FY2022.\n\n- FY2022: operating income of $6,098M on revenue of $17,606M gives a margin of about 34.6% [54].\n- FY2021: operating income of $5,802M on revenue of $15,785M gives about 36.8% [54].\n- FY2020: operating income of $4,237M on revenue of $12,868M gives about 32.9% [54].\n\nThe margin contracted by roughly 2.1 percentage points in FY2022, though it is still above FY2020. Operating expenses grew 15% against revenue growth of 12% [40], and cost of revenue grew 16% [40]. FY2021 also included an extra (53rd) week [40].",
+    "caveats": [
+      "Margins are computed from reported GAAP operating income and total revenue; FY2021 was a 53-week year, which slightly affects comparability."
+    ],
+    "claims": [
+      {
+        "display": "34.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2022 operating margin was about 34.6% (operating income $6,098M / revenue $17,606M).",
+        "unit": "percent",
+        "value": "34.6"
+      },
+      {
+        "display": "36.8%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2021 operating margin was about 36.8% (operating income $5,802M / revenue $15,785M).",
+        "unit": "percent",
+        "value": "36.8"
+      },
+      {
+        "display": "32.9%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p54",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2020 operating margin was about 32.9% (operating income $4,237M / revenue $12,868M).",
+        "unit": "percent",
+        "value": "32.9"
+      },
+      {
+        "display": "15%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p40",
+          "quote": "Operating expenses of $9.34 billion increased by $1.23 billion, or 15%",
+          "type": "chunk"
+        },
+        "text": "Operating expenses increased 15% in fiscal 2022 to $9.34 billion, faster than the 12% revenue growth.",
+        "unit": "percent",
+        "value": "15"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "82d0eff8146096409f428058869a677ecba47f97de9372ce9ccce17d9965043d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.13932635",
+    "input_tokens": 131698,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1491
+  }
+}

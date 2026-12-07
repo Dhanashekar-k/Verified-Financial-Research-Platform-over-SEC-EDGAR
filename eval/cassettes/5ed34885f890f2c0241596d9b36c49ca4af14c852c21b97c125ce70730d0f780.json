@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza Inc's asset turnover for fiscal year 2023 was 2.73x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "2.73x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4485825705455500 / ((f:2315697800623679944 + f:-2354695324573491436) / 2)",
+          "fact_ids": [
+            4485825705455500,
+            2315697800623679944,
+            -2354695324573491436
+          ],
+          "type": "expr"
+        },
+        "text": "Domino's Pizza Inc's asset turnover for fiscal year 2023 was 2.73x.",
+        "unit": "ratio",
+        "value": "2.733716189825212381603359047"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5ed34885f890f2c0241596d9b36c49ca4af14c852c21b97c125ce70730d0f780",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000094335",
+    "input_tokens": 291,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 244
+  }
+}

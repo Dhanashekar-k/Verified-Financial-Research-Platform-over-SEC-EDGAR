@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Allegion plc's quick ratio for fiscal year 2023 was {r1}, computed as (current assets minus inventory) divided by current liabilities [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.85x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6039752341018489049 - f:-1771811327887640242) / f:-1706867306693694747",
+          "fact_ids": [
+            -6039752341018489049,
+            -1771811327887640242,
+            -1706867306693694747
+          ],
+          "type": "expr"
+        },
+        "text": "Allegion plc's quick ratio for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.8543113827915161618968231916"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1d51500e91e366c8f4ef1d86746206e14bed1a97a1e56463a6176ba3abbd8fbf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000101830",
+    "input_tokens": 305,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 259
+  }
+}

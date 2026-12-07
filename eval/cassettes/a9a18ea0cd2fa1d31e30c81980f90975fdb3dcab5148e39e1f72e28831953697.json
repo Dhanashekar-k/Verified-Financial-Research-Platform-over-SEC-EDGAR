@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sherwin-Williams' debt-to-assets ratio for fiscal 2021 was {c1} [1], calculated as short-term borrowings plus current portion of long-term debt plus long-term debt, divided by total assets at December 31, 2021.",
+    "caveats": [
+      "Current debt includes short-term borrowings and the current portion of long-term debt; these sum with long-term debt to total debt as reported in the filing text.",
+      "Long-term debt for 2021 is taken from the comparative column of the 2022 10-K balance sheet.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1+x2+x3)/x4*100",
+          "inputs": [
+            {
+              "chunk_id": "0000089800-22-000007#8#0015",
+              "fact_id": null,
+              "number": "763.5",
+              "quote": "Short-term borrowings | $763.5",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000089800-22-000007#8#0015",
+              "fact_id": null,
+              "number": "260.6",
+              "quote": "Current portion of long-term debt | 260.6",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000089800-23-000007#8#0016",
+              "fact_id": null,
+              "number": "8,590.9",
+              "quote": "Long-term debt | 9,591.0 | 8,590.9",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000089800-22-000007#8#0015",
+              "fact_id": null,
+              "number": "20,666.7",
+              "quote": "Total Assets | $20,666.7",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Debt-to-assets ratio for fiscal 2021 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a9a18ea0cd2fa1d31e30c81980f90975fdb3dcab5148e39e1f72e28831953697",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001522780",
+    "input_tokens": 13809,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3242
+  }
+}

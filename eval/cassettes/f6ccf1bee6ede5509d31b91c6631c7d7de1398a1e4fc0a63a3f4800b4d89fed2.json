@@ -1,0 +1,94 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "**No, not on a quick-ratio basis.** Verizon's FY2022 quick ratio is about **0.54**, below the usual 1.0 benchmark, so its immediate liquidity looks thin by this measure.\n\n- Cash and cash equivalents were $2,605M [56].\n- Accounts receivable, net, were $24,506M [56].\n- Total current liabilities were $50,171M [56].\n- Quick ratio = (2,605 + 24,506) / 50,171 \u2248 0.54.\n\nThe ratio is still a relevant measure for Verizon. Its low value mainly reflects large current liabilities relative to liquid assets. Verizon also reports $9.4 billion of unused revolving credit capacity [18] and operating cash flow of $37.1 billion [38], so it has other liquidity sources the ratio does not capture.",
+    "caveats": [
+      "The quick ratio is computed as (cash + net accounts receivable) / current liabilities, since no short-term investments appear on the balance sheet. Excluding only inventories from current assets would give about 0.71.",
+      "The 1.0 benchmark is a general rule of thumb and is not taken from the filing."
+    ],
+    "claims": [
+      {
+        "display": "$2,605M",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p56",
+          "quote": "Cash and cash equivalents",
+          "type": "chunk"
+        },
+        "text": "Verizon's cash and cash equivalents at December 31, 2022 were $2,605 million.",
+        "unit": "USD millions",
+        "value": "2605"
+      },
+      {
+        "display": "$24,506M",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p56",
+          "quote": "Accounts receivable, net",
+          "type": "chunk"
+        },
+        "text": "Verizon's accounts receivable, net, at December 31, 2022 were $24,506 million.",
+        "unit": "USD millions",
+        "value": "24506"
+      },
+      {
+        "display": "$50,171M",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p56",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Verizon's total current liabilities at December 31, 2022 were $50,171 million.",
+        "unit": "USD millions",
+        "value": "50171"
+      },
+      {
+        "display": "0.54",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p56",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Verizon's FY2022 quick ratio, calculated as (cash and cash equivalents + net accounts receivable) / total current liabilities, is about 0.54, below 1.0.",
+        "unit": "ratio",
+        "value": "0.54"
+      },
+      {
+        "display": "$9.4 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p18",
+          "quote": "$9.4 billion of unused borrowing capacity under our existing revolving credit facility",
+          "type": "chunk"
+        },
+        "text": "Verizon had $9.4 billion of unused borrowing capacity under its revolving credit facility as of December 31, 2022.",
+        "unit": "USD billions",
+        "value": "9.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f6ccf1bee6ede5509d31b91c6631c7d7de1398a1e4fc0a63a3f4800b4d89fed2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.18440735",
+    "input_tokens": 175989,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1649
+  }
+}

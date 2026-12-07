@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Erie Indemnity's debt-to-assets ratio was about 4.19% at December 31, 2021, using total borrowings of $93.8 million (long-term borrowings of $91,734 thousand [1] plus the current portion of $2,098 thousand [1]) against total assets of $2,242.1 million [1]. Total liabilities were $899.6 million, or about 40.1% of total assets, if a broader leverage measure is preferred [1].",
+    "caveats": [
+      "Debt is defined as long-term borrowings plus the current portion of long-term borrowings from the balance sheet; the filing does not state a debt-to-assets ratio, so this is derived.",
+      "Using total liabilities instead gives about 40.1% (899,579 / 2,242,057)."
+    ],
+    "claims": [
+      {
+        "display": "$2,242,057 thousand",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000922621-22-000013#8#0010",
+          "quote": "Total assets | $2,242,057 | $2,117,122",
+          "type": "chunk"
+        },
+        "text": "Total assets at December 31, 2021 were $2,242,057 thousand.",
+        "unit": "USD thousands",
+        "value": "2242057"
+      },
+      {
+        "display": "4.19%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000922621-22-000013#8#0010",
+          "quote": "Long-term borrowings | 91,734 | 93,833",
+          "type": "chunk"
+        },
+        "text": "Debt-to-assets ratio at December 31, 2021: total borrowings of $93,832 thousand (long-term $91,734 thousand plus current portion $2,098 thousand) divided by total assets of $2,242,057 thousand, about 4.19%.",
+        "unit": "percent",
+        "value": "4.19"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "132d3be045934f67603fa2c8f1a6598f5c0ba11c4643732812d96ed74c88ff78",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004316935",
+    "input_tokens": 78402,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1518
+  }
+}

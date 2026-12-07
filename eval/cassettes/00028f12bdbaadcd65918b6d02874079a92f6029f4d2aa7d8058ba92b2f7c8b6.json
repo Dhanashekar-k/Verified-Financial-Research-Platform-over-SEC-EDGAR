@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Eversource's FY2021 interest coverage ratio, computed as operating income divided by interest expense, is about 3.42x: operating income of $1,993.3 million divided by interest expense of $582.4 million [85]. Both figures come from the consolidated income statement; the same statement also appears in the financial statements [136].",
+    "caveats": [
+      "The ratio uses operating income before other income and before income taxes, as you specified; it is not an EBIT-based coverage measure that includes Other Income, Net.",
+      "Interest expense is the total reported figure, which is not reduced by AFUDC borrowed-funds capitalization shown in the notes."
+    ],
+    "claims": [
+      {
+        "display": "$1,993.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000072741-22-000015#7#0084",
+          "quote": "Operating Income | 1,993.3 | 1,988.7 | 4.6",
+          "type": "chunk"
+        },
+        "text": "Eversource's operating income for fiscal 2021 was $1,993.3 million.",
+        "unit": "USD millions",
+        "value": "1993.3"
+      },
+      {
+        "display": "$582.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000072741-22-000015#7#0084",
+          "quote": "Interest Expense | 582.4 | 538.4 | 44.0",
+          "type": "chunk"
+        },
+        "text": "Eversource's interest expense for fiscal 2021 was $582.4 million.",
+        "unit": "USD millions",
+        "value": "582.4"
+      },
+      {
+        "display": "3.42x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000072741-22-000015#7#0084",
+          "quote": "Operating Income | 1,993.3 | 1,988.7 | 4.6",
+          "type": "chunk"
+        },
+        "text": "Eversource's FY2021 interest coverage ratio (operating income divided by interest expense) is about 3.42x.",
+        "unit": "ratio",
+        "value": "3.42"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "00028f12bdbaadcd65918b6d02874079a92f6029f4d2aa7d8058ba92b2f7c8b6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.056922925",
+    "input_tokens": 223945,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 680
+  }
+}

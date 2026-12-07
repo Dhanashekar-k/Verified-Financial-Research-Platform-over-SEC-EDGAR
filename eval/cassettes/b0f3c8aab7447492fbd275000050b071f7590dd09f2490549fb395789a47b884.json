@@ -1,0 +1,52 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's average net profit margin for FY2015\u2013FY2017 is about **2.8%**. I used net earnings attributable to Best Buy shareholders divided by revenue for each year [56]:\n- FY2017: $1,228M / $39,403M \u2248 3.12%\n- FY2016: $897M / $39,528M \u2248 2.27%\n- FY2015: $1,233M / $40,339M \u2248 3.06%\n\nThe simple average of the three margins is \u2248 2.8%.",
+    "caveats": [
+      "Net profit margin is computed using net earnings attributable to Best Buy Co., Inc. shareholders (including discontinued operations); using net earnings from continuing operations would give a different result.",
+      "The average is a simple average of the three annual margins."
+    ],
+    "claims": [
+      {
+        "display": "2.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2017_10K#p56",
+          "quote": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "type": "chunk"
+        },
+        "text": "Best Buy's FY2015\u2013FY2017 three-year average net profit margin (net earnings attributable to Best Buy shareholders / revenue) is approximately 2.8%.",
+        "unit": "percent",
+        "value": "2.8"
+      },
+      {
+        "display": "$1,228 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2017_10K#p56",
+          "quote": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "type": "chunk"
+        },
+        "text": "FY2017 net earnings attributable to Best Buy shareholders were $1,228 million on revenue of $39,403 million.",
+        "unit": "USD millions",
+        "value": "1228"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b0f3c8aab7447492fbd275000050b071f7590dd09f2490549fb395789a47b884",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.13107635",
+    "input_tokens": 125393,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1102
+  }
+}

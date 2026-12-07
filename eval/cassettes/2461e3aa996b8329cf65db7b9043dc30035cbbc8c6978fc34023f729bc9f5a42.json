@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not settle which of the three companies had the highest FY2022 revenue. It gives MGM Resorts International's 2022 net revenues in the filing text [1], but it gives no FY2022 revenue for Broadridge or Accenture. It also does not give FY2022 net cash provided by operating activities for any of the three companies.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No FY2022 revenue for Accenture plc or Broadridge Financial Solutions appears in the passages, so the highest-revenue comparison cannot be made.",
+      "No FY2022 net cash provided by operating activities for MGM Resorts, Accenture or Broadridge appears in the passages; the MGM cash flow statement excerpt is cut off before its operating total.",
+      "MGM's FY2022 net revenues differ between passages: the MD&A shows $13,127,485 thousand while the financial statement excerpt shows $13,550,304 thousand; the financial statement figure is cited here."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#8#0075",
+          "quote": "Net Revenues | $13,550,304 | $11,114,592",
+          "type": "chunk"
+        },
+        "text": "MGM Resorts International reported 2022 net revenues of $13,550,304 thousand.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2461e3aa996b8329cf65db7b9043dc30035cbbc8c6978fc34023f729bc9f5a42",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001470680",
+    "input_tokens": 13942,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3007
+  }
+}

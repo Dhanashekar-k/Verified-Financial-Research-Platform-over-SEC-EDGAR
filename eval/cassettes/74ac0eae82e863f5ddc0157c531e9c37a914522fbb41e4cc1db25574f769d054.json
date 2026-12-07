@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material I was given does not contain Chipotle Mexican Grill's net income for fiscal year 2026. The XBRL net income figure for that year was not found, and the passages do not state it.",
+    "caveats": [
+      "No NetIncomeLoss fact exists for FY2026 in the available data."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Chipotle stock performance graph values from several 10-K filings",
+        "Advertising, marketing and promotional costs for 2020 to 2022",
+        "Chipotle Rewards liability roll-forwards for 2020 to 2025",
+        "ESPP share counts and 401(k) matching contributions for 2021 to 2025"
+      ],
+      "missing": [
+        "Net income for fiscal year 2026 (NetIncomeLoss fact, or a passage from the FY2026 filing stating it)"
+      ],
+      "reason": "No passage or numeric result gives Chipotle's net income for fiscal year 2026, and no NetIncomeLoss fact was found."
+    }
+  },
+  "request_key": "74ac0eae82e863f5ddc0157c531e9c37a914522fbb41e4cc1db25574f769d054",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000668085",
+    "input_tokens": 9801,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 637
+  }
+}

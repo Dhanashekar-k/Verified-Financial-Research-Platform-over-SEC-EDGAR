@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's year-end 2018 net property, plant and equipment was ${c1} billion [1], from the supplemental balance sheet table in Note 7 (reported in millions).",
+    "caveats": [
+      "Read from the filing text (Note 7, Supplemental Balance Sheet Information), not from XBRL.",
+      "Source table is in millions; the figure is converted to USD billions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000000",
+          "inputs": [
+            {
+              "chunk_id": "fb:3M_2018_10K#p81#0000",
+              "fact_id": null,
+              "number": "8,738",
+              "quote": "Property, plant and equipment - net | $ | 8,738",
+              "ref": "x1",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Year-end 2018 net property, plant and equipment: {c1} billion USD",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "31d3558c5906f51cd5868be0ddc65c2174becb280bf1bf15fcd11d40194c12cd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001541980",
+    "input_tokens": 21728,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1735
+  }
+}

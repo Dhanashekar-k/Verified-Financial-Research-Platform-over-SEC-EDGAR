@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give PulteGroup's diluted earnings per share for fiscal 2021. The PulteGroup statements of operations [9], [11], and [13] are cited by their headings only, without the per-share lines. The diluted EPS figures that do appear ([19], [20], [22]) come from filings with different chunk IDs and are not PulteGroup's.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "PulteGroup's Consolidated Statements of Operations for 2021 exist in the filings but the passages omit the per-share lines [9][11][13]."
+      ],
+      "missing": [
+        "The PulteGroup Consolidated Statements of Operations (FY2021 10-K, chunk 0000822416-22-000007#8#0003) showing the diluted earnings per share line for 2021."
+      ],
+      "reason": "The PulteGroup FY2021 diluted EPS figure is not in the passages. The statements of operations that would contain it are shown only by heading, and the EPS values that do appear belong to other filings."
+    }
+  },
+  "request_key": "170801026090db8ee630c2e29db987edf0e8d184ac002b8f494dcbd01a3fa146",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000407585",
+    "input_tokens": 4125,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 736
+  }
+}

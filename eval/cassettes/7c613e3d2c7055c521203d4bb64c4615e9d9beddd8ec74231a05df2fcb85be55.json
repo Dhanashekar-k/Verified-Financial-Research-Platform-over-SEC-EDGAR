@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The question does not name the company, so net income for FY2021 is given for each company in the results. Kinder Morgan, Inc. reported $1.8 billion [1]. Williams Companies, Inc. reported $1.5 billion [2]. FirstEnergy Corp reported $1.3 billion [3]. Norwegian Cruise Line Holdings Ltd. reported -$4.5 billion [4].",
+    "caveats": [
+      "The question does not identify which company 'its' refers to, so all four results are listed.",
+      "The year FY2021 comes from the numeric results, not from the question."
+    ],
+    "claims": [
+      {
+        "display": "$1.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6442709575197701183",
+          "fact_ids": [
+            -6442709575197701183
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan, Inc. net income for FY2021 was $1.8 billion.",
+        "unit": "USD",
+        "value": "1784000000.0000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4623857595418443142",
+          "fact_ids": [
+            4623857595418443142
+          ],
+          "type": "expr"
+        },
+        "text": "Williams Companies, Inc. net income for FY2021 was $1.5 billion.",
+        "unit": "USD",
+        "value": "1517000000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5565149596391310118",
+          "fact_ids": [
+            5565149596391310118
+          ],
+          "type": "expr"
+        },
+        "text": "FirstEnergy Corp net income for FY2021 was $1.3 billion.",
+        "unit": "USD",
+        "value": "1283000000.0000"
+      },
+      {
+        "display": "-$4.5 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6124611858138716883",
+          "fact_ids": [
+            -6124611858138716883
+          ],
+          "type": "expr"
+        },
+        "text": "Norwegian Cruise Line Holdings Ltd. net income for FY2021 was -$4.5 billion.",
+        "unit": "USD",
+        "value": "-4506587000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7c613e3d2c7055c521203d4bb64c4615e9d9beddd8ec74231a05df2fcb85be55",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000444335",
+    "input_tokens": 786,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1545
+  }
+}

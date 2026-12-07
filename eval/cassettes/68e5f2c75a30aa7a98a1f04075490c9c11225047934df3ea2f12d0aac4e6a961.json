@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Carrier Global's quick ratio for fiscal 2021, computed as (current assets minus inventory) divided by current liabilities, is {c1} [1]. The inputs are read from the December 31, 2021 consolidated balance sheet in the filing text, not from XBRL facts.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Total current assets and total current liabilities include assets and liabilities held for sale (Chubb business) as reported on the balance sheet."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1 - x2) / x3",
+          "inputs": [
+            {
+              "chunk_id": "0001783180-22-000010#8#0011",
+              "fact_id": null,
+              "number": "11,407",
+              "quote": "Total current assets | 11,407 | 8,524",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001783180-22-000010#8#0011",
+              "fact_id": null,
+              "number": "1,970",
+              "quote": "Inventories, net | 1,970 | 1,629",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001783180-22-000010#8#0011",
+              "fact_id": null,
+              "number": "6,627",
+              "quote": "Total current liabilities | 6,627 | 5,110",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Carrier Global's quick ratio at December 31, 2021 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "68e5f2c75a30aa7a98a1f04075490c9c11225047934df3ea2f12d0aac4e6a961",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001450030",
+    "input_tokens": 21604,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1392
+  }
+}

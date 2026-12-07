@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SLB Limited/NV had greater capital expenditures for fiscal 2023, at {c1} [1], compared with {c2} for Martin Marietta Materials Inc. [2]. The difference is {c3} [3]. The Martin Marietta figure is as originally filed; it was later restated.",
+    "caveats": [
+      "Martin Marietta Materials Inc. fiscal 2023 capital expenditures were later restated; the figure used is as originally filed.",
+      "The difference is computed as SLB Limited/NV minus Martin Marietta Materials Inc. using the figures as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$1.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3653791996739575832",
+          "fact_ids": [
+            3653791996739575832
+          ],
+          "type": "expr"
+        },
+        "text": "SLB Limited/NV capital expenditures for fiscal 2023 were {c1}.",
+        "unit": "USD",
+        "value": "1939000000.0000"
+      },
+      {
+        "display": "$650.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6352328936734043451",
+          "fact_ids": [
+            6352328936734043451
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials Inc. capital expenditures for fiscal 2023 were {c2}, as originally filed.",
+        "unit": "USD",
+        "value": "650300000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 3653791996739575832,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 6352328936734043451,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "SLB Limited/NV capital expenditures exceeded Martin Marietta Materials Inc. capital expenditures for fiscal 2023 by {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "08f121abc8bac736364a0fb39db9e30cd4144b7a8321f1fc34a5a4f54b319f03",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000514880",
+    "input_tokens": 1021,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1768
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At fiscal year-end September 24, 2022, Apple's current term debt was 11,128 million [1]. It also reported 9,982 million of commercial paper as a current liability [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are in millions as stated in the balance sheet.",
+      "The current share of total debt was not computed because no XBRL-derived total debt figure was available."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000320193-22-000108#8#0006",
+          "quote": "Term debt | 11,128 | 9,613",
+          "type": "chunk"
+        },
+        "text": "Current term debt was 11,128 million at September 24, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000320193-22-000108#8#0006",
+          "quote": "Commercial paper | 9,982 | 6,000",
+          "type": "chunk"
+        },
+        "text": "Commercial paper of 9,982 million was reported as a current liability at September 24, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cfe5a144e5a611afae560b0dc98a06c6aec190a6725134197ebcf5818071c01d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001223530",
+    "input_tokens": 15599,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1687
+  }
+}

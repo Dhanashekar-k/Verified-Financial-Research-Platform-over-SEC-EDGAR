@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The IRS issued a Statutory Notice of Deficiency on September 17, 2015 seeking approximately $3.3 billion of additional federal income tax for 2007 through 2009, and stated it intended to reallocate over $9 billion of income to the U.S. parent from foreign affiliates licensed to manufacture and sell its products [1]. The Company says the IRS retroactively rejected a transfer-pricing methodology agreed in a 1996 Closing Agreement, which the IRS had audited and confirmed for tax years 1996 through 2006, and did so without prior notice [1]. The IRS designated the matter for litigation on October 15, 2015, which forecloses any alternative means of resolving the dispute with the IRS, so the Company could either pay the full asserted tax or litigate in federal court; it filed a Tax Court petition in December 2015 [1]. On November 18, 2020 the Tax Court issued an opinion predominantly siding with the IRS, and the Company disagrees and intends to vigorously defend its position on appeal [2]. The Company estimates a potential aggregate incremental tax and interest liability of about $13 billion, of which about $4.9 billion relates to 2007 through 2009 and would be payable within 90 days of a final Tax Court decision [3]. The Company believes it is more likely than not to prevail on appeal [3].",
+    "caveats": [
+      "The 2007 through 2009 payment figure of $4.9 billion is included in the 10-K's Tax Court discussion; the case remains pending and the Company believes it is more likely than not to prevail on appeal."
+    ],
+    "claims": [
+      {
+        "display": "$3.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000021344-22-000009#8#0117",
+          "quote": "seeking approximately $3.3 billion of additional federal income tax for years 2007 through 2009",
+          "type": "chunk"
+        },
+        "text": "The IRS Statutory Notice of Deficiency sought approximately $3.3 billion of additional federal income tax for 2007 through 2009.",
+        "unit": "USD billions",
+        "value": "3.3"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000021344-22-000009#8#0118",
+          "quote": "The IRS designated the Company\u2019s matter for litigation on October 15, 2015. Litigation designation is an IRS determination that forecloses to a company any and all alternative means for resolution of a tax dispute.",
+          "type": "chunk"
+        },
+        "text": "The matter was designated for litigation by the IRS on October 15, 2015, which forecloses other means of resolution, so the Company had to pay the asserted tax or litigate in federal courts; it filed a Tax Court petition in December 2015.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$13 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000021344-22-000009#7#0068",
+          "quote": "the Company currently estimates that the potential aggregate incremental tax and interest liability could be approximately $13 billion as of December 31, 2021",
+          "type": "chunk"
+        },
+        "text": "The potential aggregate incremental tax and interest liability is approximately $13 billion as of December 31, 2021.",
+        "unit": "USD billions",
+        "value": "13"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9e1cc279c907b998008969d4264a7310ff9c0eda51a876d07a108a264501a32c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.039762925",
+    "input_tokens": 153130,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1115
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support a ranking of these three companies by selling, general and administrative expense for fiscal year 2022.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Aflac passages discuss its adjusted expense ratio and DAC amortization for 2022 compared with 2021, which is not selling, general and administrative expense.",
+        "UnitedHealth Group and Crown Castle passages contain only exhibit lists, stock performance data or compensation plan references, with no operating expense figures."
+      ],
+      "missing": [
+        "Selling, general and administrative expense for fiscal year 2022 for AFLAC INC, UNITEDHEALTH GROUP INC and CROWN CASTLE INC, from XBRL facts or from income statement text in the filings."
+      ],
+      "reason": "The passages do not state selling, general and administrative expense for any of the three companies, so no ranking can be made."
+    }
+  },
+  "request_key": "6198356eb5c05ea0c08ffbdeadec1c01f1aac58572d694034591080f766d6570",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000924830",
+    "input_tokens": 13280,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 956
+  }
+}

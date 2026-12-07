@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DTE Energy's 2023 dividend payout ratio was about 53.8%: common dividends paid of $752 million [106] divided by net income attributable to DTE Energy of $1,397 million [94].",
+    "caveats": [
+      "The ratio uses dividends paid in cash ($752 million) as the question asks; dividends declared in 2023 were $800 million, which would give a ratio of about 57.3%."
+    ],
+    "claims": [
+      {
+        "display": "53.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000936340-24-000076#8#0023",
+          "quote": "Dividends paid on common stock | (752) | (685) | (791)",
+          "type": "chunk"
+        },
+        "text": "DTE Energy's 2023 dividend payout ratio (common dividends paid divided by net income) was about 53.8%.",
+        "unit": "percent",
+        "value": "53.8"
+      },
+      {
+        "display": "$752 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000936340-24-000076#8#0023",
+          "quote": "Dividends paid on common stock | (752) | (685) | (791)",
+          "type": "chunk"
+        },
+        "text": "DTE Energy paid $752 million in dividends on common stock in 2023.",
+        "unit": "USD millions",
+        "value": "752"
+      },
+      {
+        "display": "$1,397 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000936340-24-000076#8#0011",
+          "quote": "Net Income Attributable to DTE Energy Company | $1,397 | $1,083 | $907",
+          "type": "chunk"
+        },
+        "text": "DTE Energy's net income attributable to DTE Energy Company in 2023 was $1,397 million.",
+        "unit": "USD millions",
+        "value": "1397"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5426deba81c7773866786eea14b8b91c786f24b335819e2695346b8a5c60be76",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.042843175",
+    "input_tokens": 162376,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1730
+  }
+}

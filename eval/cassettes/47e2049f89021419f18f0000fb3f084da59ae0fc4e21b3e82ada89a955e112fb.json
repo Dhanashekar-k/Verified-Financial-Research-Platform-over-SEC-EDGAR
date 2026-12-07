@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Asset turnover for fiscal 2023 is about 2.67x, calculated as total revenues of $4,479.4 million [63] divided by year-end total assets of $1,674.9 million [60]. Using average total assets of about $1,638.6 million (year-end 2023 and January 1, 2023) gives about 2.73x.",
+    "caveats": [
+      "Asset turnover is not stated in the filing; it is derived here as total revenues divided by total assets. Using average total assets of $1,638,560 thousand gives about 2.73x."
+    ],
+    "claims": [
+      {
+        "display": "$4,479.4 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-019725#8#0009",
+          "quote": "Total revenues | 4,479,358 | 4,537,158 | 4,357,373",
+          "type": "chunk"
+        },
+        "text": "Total revenues for fiscal 2023 were $4,479,358 thousand.",
+        "unit": "USD thousands",
+        "value": "4479358"
+      },
+      {
+        "display": "$1,674.9 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-019725#8#0006",
+          "quote": "Total assets | $1,674,899 | $1,602,221",
+          "type": "chunk"
+        },
+        "text": "Total assets at December 31, 2023 were $1,674,899 thousand.",
+        "unit": "USD thousands",
+        "value": "1674899"
+      },
+      {
+        "display": "2.67x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-24-019725#8#0009",
+          "quote": "Total revenues | 4,479,358 | 4,537,158 | 4,357,373",
+          "type": "chunk"
+        },
+        "text": "Asset turnover for fiscal 2023 equals total revenues divided by year-end total assets: 4,479,358 / 1,674,899 = about 2.67x.",
+        "unit": "ratio",
+        "value": "2.67"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "47e2049f89021419f18f0000fb3f084da59ae0fc4e21b3e82ada89a955e112fb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004154435",
+    "input_tokens": 74937,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1561
+  }
+}

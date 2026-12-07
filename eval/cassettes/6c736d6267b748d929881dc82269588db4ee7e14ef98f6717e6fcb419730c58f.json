@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Chipotle's working capital at December 31, 2023 was $590.1 million: total current assets of $1,620.7 million less total current liabilities of $1,030.6 million [47].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$590.1 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001562762-24-000023#8#0004",
+          "quote": "Total current assets | 1,620,713 | 1,175,837",
+          "type": "chunk"
+        },
+        "text": "Chipotle's working capital at December 31, 2023 was $590,088 thousand, computed as total current assets minus total current liabilities.",
+        "unit": "USD thousands",
+        "value": "590088"
+      },
+      {
+        "display": "$1.62 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001562762-24-000023#8#0004",
+          "quote": "Total current assets | 1,620,713 | 1,175,837",
+          "type": "chunk"
+        },
+        "text": "Total current assets were $1,620,713 thousand as of December 31, 2023.",
+        "unit": "USD thousands",
+        "value": "1620713"
+      },
+      {
+        "display": "$1.03 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001562762-24-000023#8#0004",
+          "quote": "Total current liabilities | 1,030,625 | 921,880",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities were $1,030,625 thousand as of December 31, 2023.",
+        "unit": "USD thousands",
+        "value": "1030625"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6c736d6267b748d929881dc82269588db4ee7e14ef98f6717e6fcb419730c58f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002708735",
+    "input_tokens": 47798,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1206
+  }
+}

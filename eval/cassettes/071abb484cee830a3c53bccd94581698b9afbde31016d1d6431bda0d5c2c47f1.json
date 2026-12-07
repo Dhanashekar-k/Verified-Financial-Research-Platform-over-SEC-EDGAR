@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora, Inc.'s net cash provided by operating activities changed by {c1} from fiscal year 2022 to fiscal year 2023 [1].",
+    "caveats": [
+      "The percent change was not computed: the numeric results give only the dollar change, and the fiscal-year operating cash flow figures needed to compute a percent change are not in the material."
+    ],
+    "claims": [
+      {
+        "display": "$1.2 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5254300516818185501 - f:-3235501277858427279",
+          "fact_ids": [
+            5254300516818185501,
+            -3235501277858427279
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities changed by {c1} from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "1208246000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "071abb484cee830a3c53bccd94581698b9afbde31016d1d6431bda0d5c2c47f1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000276630",
+    "input_tokens": 321,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 955
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Leidos originally reported net cash provided by operating activities of 1,031 million for fiscal 2021 [1]. The fiscal 2022 filing states that operating cash flow decreased $45 million in fiscal 2022 compared with fiscal 2021 [2], but the passages do not give the restated fiscal 2021 value or the most recent value.",
+    "caveats": [
+      "The passages do not state the most recent (restated) fiscal 2021 value of net cash provided by operating activities.",
+      "The passages do not quantify the restatement; the fiscal 2022 filing gives only the change from fiscal 2021 to fiscal 2022.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001336920-22-000007#8#0019",
+          "quote": "Net cash provided by operating activities | 1,031 | 1,334 | 992",
+          "type": "chunk"
+        },
+        "text": "Originally reported net cash provided by operating activities for fiscal 2021 was 1,031 (in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001336920-23-000015#7#0026",
+          "quote": "Net cash provided by operating activities decreased $45 million for fiscal 2022 as compared to fiscal 2021.",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities decreased $45 million for fiscal 2022 as compared to fiscal 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "16e879280b4111c91d58b7a703f2f3839255d06e4ce1c3673409009bd81592db",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001728180",
+    "input_tokens": 21352,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2555
+  }
+}

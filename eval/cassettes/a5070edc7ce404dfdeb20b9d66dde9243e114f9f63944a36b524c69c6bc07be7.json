@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's capital spending for fiscal 2021 (year ended December 25, 2021) was ${c1} billion, shown as an investing outflow on the consolidated statement of cash flows [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "the millions scale comes from the statement's '(in millions)' header, not from the line itself",
+      "uses the gross capital spending line from the cash flow statement only; the MD&A net capital spending figure is not used"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000000",
+          "inputs": [
+            {
+              "chunk_id": "0000077476-22-000010#7#0079",
+              "fact_id": null,
+              "number": "4,625",
+              "quote": "Capital spending | (4,625)",
+              "ref": "x1",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2021 capital spending from the consolidated statement of cash flows, in USD billions: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a5070edc7ce404dfdeb20b9d66dde9243e114f9f63944a36b524c69c6bc07be7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002152780",
+    "input_tokens": 28369,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2850
+  }
+}

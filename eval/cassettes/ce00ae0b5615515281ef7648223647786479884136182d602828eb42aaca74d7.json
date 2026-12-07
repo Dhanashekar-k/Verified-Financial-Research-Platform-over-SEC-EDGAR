@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta's total current liabilities increased by $693.0 million from the end of fiscal 2021 to the end of fiscal 2022 [1]. The percent change is not stated because no computed percent result was available.",
+    "caveats": [
+      "The percent change was not computed in the numeric results, so it is not given."
+    ],
+    "claims": [
+      {
+        "display": "$693.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1132433219251185453 - f:-3105672738739768502",
+          "fact_ids": [
+            1132433219251185453,
+            -3105672738739768502
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta's total current liabilities increased by $693.0 million from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "693000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ce00ae0b5615515281ef7648223647786479884136182d602828eb42aaca74d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000258785",
+    "input_tokens": 320,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 896
+  }
+}

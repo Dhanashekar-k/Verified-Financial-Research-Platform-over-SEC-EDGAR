@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give the current assets or current liabilities (or the cash, receivables and inventory components) needed to compute Domino's quick ratio for fiscal 2022, so I cannot calculate it. The passages do state total debt of $5.02 billion as of January 1, 2023 [22], which is not an input to the quick ratio.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "As of January 1, 2023, the Company had $5.02 billion in total debt [22]."
+      ],
+      "missing": [
+        "Fiscal 2022 current assets, with cash and cash equivalents, short-term investments, receivables and inventories broken out",
+        "Fiscal 2022 total current liabilities",
+        "Fiscal 2022 balance sheet from the consolidated financial statements"
+      ],
+      "reason": "The passages lack the balance sheet line items needed to compute the quick ratio for fiscal 2022."
+    }
+  },
+  "request_key": "1e26bab6879fea50c629866c3d0961be4d4ca13c6ade5c6e236f955c215b65ca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000891385",
+    "input_tokens": 14871,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 522
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not identify Veeva Systems, so I can't attribute any figure to it. Several filings report operating cash flow for a fiscal year ended around January 2022, including $1,431.5 million for the year ended January 29, 2022 [10][21], $24,181 million for the year ended January 31, 2022 [1][2], and $1,531 million for the year ended January 31, 2022 [6]. None of these passages names Veeva as the filer.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net cash provided by operating activities of $1,431.5 million for the year ended January 29, 2022 (passage 21, chunk 0000935703-22-000020#7#0033)",
+        "Net cash provided by operating activities of $24,181 million for the fiscal year ended January 31, 2022 (passage 1, chunk 0000104169-23-000020#7#0036)",
+        "Net cash provided by operating activities of $1,531 million for the fiscal year ended January 31, 2022 (passage 6, chunk 0000769397-23-000036#7#0064)"
+      ],
+      "missing": [
+        "A passage from Veeva Systems' own 10-K or 10-Q showing net cash provided by operating activities for its fiscal year ended around January 31, 2022, with the company name stated."
+      ],
+      "reason": "The passages do not name Veeva Systems. Each filing shown is for a different company or fiscal period, and I cannot tell which filer is Veeva without outside knowledge."
+    }
+  },
+  "request_key": "fcb985a45894d51add4684217282c37dd7f9eda8db99a5d8efc4418d69364306",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000505235",
+    "input_tokens": 4028,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1146
+  }
+}

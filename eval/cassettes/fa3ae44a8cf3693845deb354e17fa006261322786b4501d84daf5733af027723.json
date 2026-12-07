@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not report an inventory figure for Moody's Corporation in fiscal year 2023.",
+    "caveats": [
+      "The InventoryNet fact for FY2023 was not found in XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The consolidated balance sheet at December 31, 2023 has no inventory line among its current assets.",
+        "The balance sheet lists accounts receivable and other current assets for that date."
+      ],
+      "missing": [
+        "A reported inventory balance for Moody's at December 31, 2023 (an InventoryNet fact or a passage stating inventory)."
+      ],
+      "reason": "No passage or numeric result gives Moody's inventory for fiscal year 2023, and the XBRL InventoryNet fact is absent."
+    }
+  },
+  "request_key": "fa3ae44a8cf3693845deb354e17fa006261322786b4501d84daf5733af027723",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001324680",
+    "input_tokens": 22932,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 625
+  }
+}

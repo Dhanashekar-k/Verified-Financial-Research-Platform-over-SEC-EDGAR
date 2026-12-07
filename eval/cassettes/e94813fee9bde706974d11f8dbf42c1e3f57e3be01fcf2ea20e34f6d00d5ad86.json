@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Electric's FY2021 income tax expense as first filed was {c1} [1]. It was later restated, and the restated figure is {c2} [2].",
+    "caveats": [
+      "FY2021 income tax expense was restated after the original filing; the as-filed figure is shown first and the restated figure second."
+    ],
+    "claims": [
+      {
+        "display": "-$286.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5308993719525320687",
+          "fact_ids": [
+            -5308993719525320687
+          ],
+          "type": "expr"
+        },
+        "text": "As first filed, General Electric's FY2021 income tax expense was {c1}.",
+        "unit": "USD",
+        "value": "-286000000.0000"
+      },
+      {
+        "display": "-$757.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1758183546219750915",
+          "fact_ids": [
+            -1758183546219750915
+          ],
+          "type": "expr"
+        },
+        "text": "As later restated, General Electric's FY2021 income tax expense is {c2}.",
+        "unit": "USD",
+        "value": "-757000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e94813fee9bde706974d11f8dbf42c1e3f57e3be01fcf2ea20e34f6d00d5ad86",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000347280",
+    "input_tokens": 2119,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 878
+  }
+}

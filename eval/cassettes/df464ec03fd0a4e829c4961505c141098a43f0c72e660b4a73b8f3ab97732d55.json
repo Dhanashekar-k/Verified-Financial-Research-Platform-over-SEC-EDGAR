@@ -1,0 +1,152 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin is a usable measure here, since the consolidated statement of earnings reports cost of products sold and gross profit. Computed from those reported lines, FY2022 gross margin was {c1} against {c2} in FY2021, a change of {c3} percentage points [1][2][3]. The filing text provided does not explain what drove that change in cost of products sold or gross profit. The FY2021 10-K says the company tries to protect margins through cost reduction, productivity and price increases [4], but that is a general policy statement, not an explanation of the FY2022 movement.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Gross margin is computed as gross profit divided by sales to customers, using the consolidated statement of earnings in the FY2022 10-K.",
+      "The passages do not state the drivers of the change in cost of products sold or gross profit.",
+      "The FY2022 figures are compared with FY2021 figures from the same filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "63,854",
+              "quote": "Gross profit | 63,854",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "94,943",
+              "quote": "Sales to customers | $ | 94,943",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 gross margin (gross profit divided by sales to customers): {c1}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x3/x4*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "63,920",
+              "quote": "Gross profit | 63,854 | 63,920",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "93,775",
+              "quote": "Sales to customers | $ | 94,943 | 93,775",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2021 gross margin (gross profit divided by sales to customers): {c2}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-x3/x4)*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "63,854",
+              "quote": "Gross profit | 63,854",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "94,943",
+              "quote": "Sales to customers | $ | 94,943",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "63,920",
+              "quote": "Gross profit | 63,854 | 63,920",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "93,775",
+              "quote": "Sales to customers | $ | 94,943 | 93,775",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in gross margin from FY2021 to FY2022, in percentage points: {c3}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-22-000022#7#0055",
+          "quote": "In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+          "type": "chunk"
+        },
+        "text": "The company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "df464ec03fd0a4e829c4961505c141098a43f0c72e660b4a73b8f3ab97732d55",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002942380",
+    "input_tokens": 38866,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3909
+  }
+}

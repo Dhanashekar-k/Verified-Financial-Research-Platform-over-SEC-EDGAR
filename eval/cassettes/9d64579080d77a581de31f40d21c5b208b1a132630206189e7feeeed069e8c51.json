@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not show a drop in MGM Resorts' revenue for 2022. Net revenues rose from 2021 to 2022 [1]. The passages do not give a reason for a revenue decline, and they do not explain the reasons for the increase. They do report the Cosmopolitan's net revenue after its 2022 acquisition [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question assumes a revenue drop, but the passages show net revenues rose in 2022.",
+      "The passages do not state the reason for the 2022 revenue change."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#7#0011",
+          "quote": "Net revenues | $13,127,485 | $9,680,140 | $5,162,082",
+          "type": "chunk"
+        },
+        "text": "MGM Resorts' net revenues were 13,127,485 (in thousands) in 2022, up from 9,680,140 (in thousands) in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000789570-23-000008#8#0071",
+          "quote": "The Cosmopolitan\u2019s net revenue for the period from May 17, 2022 through December 31, 2022 was $783 million",
+          "type": "chunk"
+        },
+        "text": "The Cosmopolitan's net revenue from its May 17, 2022 acquisition through December 31, 2022 was $783 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9d64579080d77a581de31f40d21c5b208b1a132630206189e7feeeed069e8c51",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002172380",
+    "input_tokens": 30056,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2591
+  }
+}

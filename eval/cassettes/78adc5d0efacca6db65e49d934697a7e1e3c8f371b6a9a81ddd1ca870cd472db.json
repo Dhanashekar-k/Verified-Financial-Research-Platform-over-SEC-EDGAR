@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not provide PulteGroup's free cash flow for fiscal 2022. The cash flow statement passages [2] and [3] contain only headers and no line items for operating cash flow or capital expenditures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "[2] Consolidated Statements of Cash Flows for the years ended December 31, 2022, 2021, and 2020 ($000's omitted), with no line items shown.",
+        "[3] Consolidated Statements of Cash Flows for the years ended December 31, 2024, 2023, and 2022 ($000's omitted), with no line items shown."
+      ],
+      "missing": [
+        "Net cash provided by operating activities for fiscal 2022 from the consolidated statement of cash flows.",
+        "Capital expenditures (purchases of property and equipment) for fiscal 2022 from the consolidated statement of cash flows."
+      ],
+      "reason": "The passages contain only the headers of the consolidated statements of cash flows and no figures for operating cash flow or capital expenditures, so free cash flow for fiscal 2022 cannot be computed."
+    }
+  },
+  "request_key": "78adc5d0efacca6db65e49d934697a7e1e3c8f371b6a9a81ddd1ca870cd472db",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000332035",
+    "input_tokens": 3789,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 501
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's operating income was 1,493,602 (in thousands) for fiscal 2016 [1], and 903,095 (in thousands) for fiscal 2015 [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The year-over-year percentage change is not stated because it requires arithmetic over these two figures, which is not performed here; no XBRL operating income fact was found for FY2016.",
+      "Fiscal 2016 was a 53-week year, compared with 52-week fiscal 2015, per the FY2017 10-K text."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p62#0000",
+          "quote": "Operating income | 1,493,602 | 903,095 | 412,685",
+          "type": "chunk"
+        },
+        "text": "Adobe's operating income was 1,493,602 (in thousands) for fiscal 2016, the year ended December 2, 2016.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p62#0000",
+          "quote": "Operating income | 1,493,602 | 903,095 | 412,685",
+          "type": "chunk"
+        },
+        "text": "Adobe's operating income was 903,095 (in thousands) for fiscal 2015, the year ended November 27, 2015.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7d864a35a3248f5b0f9d619b59443e777e4b776bc958de508e9d0a7dd84af950",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001864035",
+    "input_tokens": 28190,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1743
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon's quick ratio for FY 2022 is {c1} [1], computed from the December 31, 2022 balance sheet as quick assets (cash and cash equivalents plus accounts receivable, net) divided by total current liabilities. Because quick assets do not fully cover current liabilities, the quick ratio alone points to a tight near-term position. The quick ratio is a limited measure for Verizon, though, because its current liabilities include debt and operating lease liabilities that a telecom operator rolls over, and its operating cash flow is large. The company states that its sources of funds are sufficient to meet operating and investing requirements over the next 12 months and beyond [2], so the quick ratio is not by itself a sign of liquidity stress.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The balance sheet has no marketable securities line in current assets, so quick assets are taken as cash and cash equivalents plus accounts receivable, net; inventories and prepaid expenses are excluded.",
+      "The quick ratio measures near-term liquidity only and does not reflect the company's access to external financing or its large operating cash flow."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "0000732712-23-000012#8#0012",
+              "fact_id": null,
+              "number": "2,605",
+              "quote": "Cash and cash equivalents | $2,605 | $2,921",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000732712-23-000012#8#0012",
+              "fact_id": null,
+              "number": "24,506",
+              "quote": "Accounts receivable, net | 24,506 | 23,846",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000732712-23-000012#8#0012",
+              "fact_id": null,
+              "number": "50,171",
+              "quote": "Total current liabilities | 50,171 | 47,160",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Verizon's quick ratio at December 31, 2022 is {c1}, computed as (cash and cash equivalents plus accounts receivable, net) divided by total current liabilities.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p37#0002",
+          "quote": "Our sources of funds, primarily from operations and, to the extent necessary, from external financing arrangements, are sufficient to meet ongoing operating and investing requirements over the next 12 months and beyond.",
+          "type": "chunk"
+        },
+        "text": "Our sources of funds, primarily from operations and, to the extent necessary, from external financing arrangements, are sufficient to meet ongoing operating and investing requirements over the next 12 months and beyond.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ac5b0be216f25e0b0b13f0a5220dc966a4ef4cbdd1549b7330dc9acc96f7f19f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002815680",
+    "input_tokens": 37697,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3636
+  }
+}

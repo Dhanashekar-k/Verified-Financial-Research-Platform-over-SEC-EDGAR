@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'lowest total current liabilities' as the smallest current_liabilities value among the four companies, then report that company's inventory for the same fiscal year."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "SLB LIMITED/NV"
+      },
+      {
+        "cik": null,
+        "mention": "MARTIN MARIETTA MATERIALS INC"
+      },
+      {
+        "cik": null,
+        "mention": "EOG RESOURCES INC"
+      },
+      {
+        "cik": null,
+        "mention": "HALLIBURTON CO"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_liabilities",
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "fcad2ae9a9765590185f8b5b30dc47a2583752270918700f811069a73b5b5a1e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000157295",
+    "input_tokens": 110,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 486
+  }
+}

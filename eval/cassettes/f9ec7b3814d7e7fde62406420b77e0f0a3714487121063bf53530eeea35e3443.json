@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Avery Dennison's interest expense was increasing over fiscal 2021 to 2023, not mixed. It rose in 2022 compared with 2021 [1] and rose again in 2023 compared with 2022 [2]. That is two year-over-year increases, and 2023 is the peak of the period. The passages report the year-over-year changes, not the absolute interest expense for each year.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages give only the year-over-year changes, not the absolute interest expense amounts for 2021, 2022 or 2023, so the peak year is inferred from the increases.",
+      "Interest expense in 2021 was described as comparable to 2020, but no 2021 level is given."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000008818-24-000003#7#0015",
+          "quote": "Interest expense increased by approximately $13.9 million in 2022 compared to 2021",
+          "type": "chunk"
+        },
+        "text": "Interest expense increased by approximately $13.9 million in 2022 compared to 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000008818-24-000003#7#0015",
+          "quote": "Interest expense increased by approximately $34.9 million in 2023 compared to 2022",
+          "type": "chunk"
+        },
+        "text": "Interest expense increased by approximately $34.9 million in 2023 compared to 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f9ec7b3814d7e7fde62406420b77e0f0a3714487121063bf53530eeea35e3443",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001309580",
+    "input_tokens": 13405,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2470
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt).",
+      "Report both the dollar change and the percent change between the two year-ends."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "DANAHER CORP /DE/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "bdbf3605578771ac4fd3731f4e142076a1b8eba96db8783da4e997d7fa03fef5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000158795",
+    "input_tokens": 75,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 499
+  }
+}

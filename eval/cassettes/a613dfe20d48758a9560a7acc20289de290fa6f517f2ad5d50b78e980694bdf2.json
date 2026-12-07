@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora, Inc.'s net profit margin for fiscal year 2023 was {r1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.7%",
+        "id": "r1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4725966314589531047 / f:-1287495021831847067",
+          "fact_ids": [
+            4725966314589531047,
+            -1287495021831847067
+          ],
+          "type": "expr"
+        },
+        "text": "Cencora, Inc.'s net profit margin for fiscal year 2023 was {r1}.",
+        "unit": "ratio",
+        "value": "0.006657017556978728098403541006"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a613dfe20d48758a9560a7acc20289de290fa6f517f2ad5d50b78e980694bdf2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000186180",
+    "input_tokens": 272,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 603
+  }
+}

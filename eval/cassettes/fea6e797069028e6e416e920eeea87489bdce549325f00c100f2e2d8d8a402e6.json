@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing passages provided do not include EOG Resources' diluted EPS for 2021. They report 2021 net income of $4,664 million, but no share count or EPS figure appears in the material, so the question cannot be answered from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "EOG realized net income of $4,664 million during 2021 (Form 10-K for 2021, Item 7 overview)."
+      ],
+      "missing": [
+        "Diluted EPS for 2021 as originally reported (the 2021 consolidated statement of income or the EPS note)."
+      ],
+      "reason": "The passages do not state diluted earnings per share for 2021, and the share count needed to compute it is not in the material."
+    }
+  },
+  "request_key": "fea6e797069028e6e416e920eeea87489bdce549325f00c100f2e2d8d8a402e6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001180730",
+    "input_tokens": 20303,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 575
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Extra Space Storage Inc.'s cost of revenue increased by {c1} from fiscal 2021 to fiscal 2022 [1]. The percentage change cannot be stated from the material provided.",
+    "caveats": [
+      "The percentage change is not given: the numeric results contain only the dollar change, not the individual fiscal year cost of revenue values needed to compute it."
+    ],
+    "claims": [
+      {
+        "display": "$66.7 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4274553533484487972 - f:2072524008250017803",
+          "fact_ids": [
+            4274553533484487972,
+            2072524008250017803
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue increased by {c1} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "66734000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ef4726da52b58a6e88195188e9f27be7c0630ccae9be0032299f12a1ec500cbd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000245980",
+    "input_tokens": 313,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 834
+  }
+}

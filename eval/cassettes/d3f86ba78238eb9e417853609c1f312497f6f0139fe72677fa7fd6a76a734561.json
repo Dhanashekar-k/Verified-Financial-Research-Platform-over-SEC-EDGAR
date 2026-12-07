@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a full ranking. They give Williams' total stockholders' equity at December 31, 2021 as $11,423 million [1][10], but contain no equity figures for Eversource Energy, C. H. Robinson Worldwide, or Southern Co.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The Williams Companies, Inc. total stockholders' equity at December 31, 2021 was $11,423 million (USD millions)."
+      ],
+      "missing": [
+        "Total stockholders' equity at the end of fiscal year 2021 for Eversource Energy",
+        "Total stockholders' equity at the end of fiscal year 2021 for C. H. Robinson Worldwide, Inc.",
+        "Total stockholders' equity at the end of fiscal year 2021 for Southern Co"
+      ],
+      "reason": "The passages contain stockholders' equity data only for The Williams Companies, Inc. and nothing for Eversource Energy, C. H. Robinson Worldwide, Inc., or Southern Co, so the four companies cannot be ranked."
+    }
+  },
+  "request_key": "d3f86ba78238eb9e417853609c1f312497f6f0139fe72677fa7fd6a76a734561",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000762285",
+    "input_tokens": 12104,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 559
+  }
+}

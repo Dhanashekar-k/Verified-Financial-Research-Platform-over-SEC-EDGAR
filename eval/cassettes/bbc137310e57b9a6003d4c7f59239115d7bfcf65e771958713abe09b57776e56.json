@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Targa Resources Corp.'s consolidated total assets were $19,560.0 million at December 31, 2022 [1], up from $15,208.2 million at December 31, 2021 [1]. The passage reports these figures as total liabilities, Series A Preferred Stock and owners' equity, which equals total assets on a balance sheet. The passages do not show a separate 'Total assets' line for the consolidated company.",
+    "caveats": [
+      "The $19,560.0 million figure is the total of liabilities, Series A Preferred Stock and owners' equity, used here as total assets. The passages do not state a consolidated 'Total assets' line directly.",
+      "Parent-only and unconsolidated affiliate balance sheet figures in the passages are not Targa's consolidated total assets and were not used."
+    ],
+    "claims": [
+      {
+        "display": "$19,560.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-003797#16#0011",
+          "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+          "type": "chunk"
+        },
+        "text": "Targa Resources Corp.'s total assets at December 31, 2022 were $19,560.0 million (reported as total liabilities, Series A Preferred Stock and owners' equity).",
+        "unit": "USD millions",
+        "value": "19560"
+      },
+      {
+        "display": "$15,208.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-003797#16#0011",
+          "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+          "type": "chunk"
+        },
+        "text": "Targa Resources Corp.'s total assets at December 31, 2021 were $15,208.2 million (reported as total liabilities, Series A Preferred Stock and owners' equity).",
+        "unit": "USD millions",
+        "value": "15208.2"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-003797#16#0011",
+          "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+          "type": "chunk"
+        },
+        "text": "The passages do not include a separate 'Total assets' line for the consolidated company; the figures shown are total liabilities, Series A Preferred Stock and owners' equity.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bbc137310e57b9a6003d4c7f59239115d7bfcf65e771958713abe09b57776e56",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000954835",
+    "input_tokens": 10490,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1652
+  }
+}

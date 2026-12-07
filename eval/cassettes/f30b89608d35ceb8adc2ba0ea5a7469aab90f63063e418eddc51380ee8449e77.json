@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not give cash and cash equivalents at the end of fiscal 2022 for Edwards Lifesciences, Generac Holdings, or Moderna, so I cannot rank them.",
+    "caveats": [
+      "The question's measure could not be computed from XBRL facts, and no passage states it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Edwards Lifesciences: no borrowings were outstanding under its credit agreement as of December 31, 2022 and 2023.",
+        "Generac Holdings: Adjusted EBITDA attributable to Generac Holdings Inc. was $810,280 thousand for 2022.",
+        "Moderna: no passage in the material addresses this company."
+      ],
+      "missing": [
+        "Cash and cash equivalents at December 31, 2022 for Edwards Lifesciences from its balance sheet.",
+        "Cash and cash equivalents at December 31, 2022 for Generac Holdings from its balance sheet.",
+        "Cash and cash equivalents at December 31, 2022 for Moderna from its balance sheet."
+      ],
+      "reason": "None of the passages states cash and cash equivalents at December 31, 2022 for any of the three companies, and no XBRL figure was computed for this measure."
+    }
+  },
+  "request_key": "f30b89608d35ceb8adc2ba0ea5a7469aab90f63063e418eddc51380ee8449e77",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000823430",
+    "input_tokens": 11967,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 813
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the inputs needed to calculate Motorola Solutions' fiscal 2023 days sales outstanding. They give no accounts receivable balance for year-end 2022 or 2023, and no total 2023 net sales or revenue figure. Passage [7] gives 2022 segment sales and passage [4] gives 2025 and 2024 net sales, but neither covers 2023 revenue or receivables.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net sales were $11.7 billion in 2025 compared to $10.8 billion in 2024 [4].",
+        "Segment net sales were $5.7 billion in 2022 for Products and Systems Integration and $3.4 billion for Software and Services [7].",
+        "Company-reported days sales outstanding was 63 days in 2025 compared to 61 days in 2024 [22]."
+      ],
+      "missing": [
+        "Accounts receivable, net at December 31, 2022 and December 31, 2023 for Motorola Solutions",
+        "Total net sales (revenue) for fiscal year 2023 for Motorola Solutions"
+      ],
+      "reason": "The passages lack Motorola Solutions' accounts receivable balances at the start and end of fiscal 2023 and its fiscal 2023 revenue, so the DSO cannot be computed from them."
+    }
+  },
+  "request_key": "c995956675a443189d5ee59340a9572cf87425721127b9229e0b0c1e501404b0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000735635",
+    "input_tokens": 9786,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 916
+  }
+}

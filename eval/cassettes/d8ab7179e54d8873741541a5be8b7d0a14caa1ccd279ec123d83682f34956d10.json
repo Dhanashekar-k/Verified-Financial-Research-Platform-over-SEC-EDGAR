@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's effective tax rate changed by 2.4 percentage points between FY2021 and FY2022 [1]. FY2021 income before income taxes was later restated, and this figure uses the value as originally filed [1].",
+    "caveats": [
+      "FY2021 income before income taxes was later restated; the figure used is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "2.4 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1735836888763117674 / f:-4542501123502202789) - (f:4977485811288149174 / f:1091504207533120072)",
+          "fact_ids": [
+            -1735836888763117674,
+            -4542501123502202789,
+            4977485811288149174,
+            1091504207533120072
+          ],
+          "type": "expr"
+        },
+        "text": "Corning's effective tax rate changed by 2.4 percentage points between FY2021 and FY2022.",
+        "unit": "ratio",
+        "value": "0.0238751416454764337447407478"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d8ab7179e54d8873741541a5be8b7d0a14caa1ccd279ec123d83682f34956d10",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000313035",
+    "input_tokens": 410,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1095
+  }
+}

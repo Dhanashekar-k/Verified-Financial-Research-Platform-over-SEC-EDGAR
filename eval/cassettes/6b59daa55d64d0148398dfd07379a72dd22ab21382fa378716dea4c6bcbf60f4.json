@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a 2020 to 2023 revenue CAGR. Coinbase's 2020 total net revenue is $9,497,578 thousand [7][10], but the only 2023 revenue figure is $2.9 billion from the FY2024 filing [8], which uses a different basis that excludes crypto asset sales. Combining them would produce a misleading growth rate.",
+    "caveats": [
+      "The FY2024 filing's 2023 revenue figure is not directly comparable to the 2020 total net revenue reported in earlier filings."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total net revenue for 2020 was $9,497,578 thousand (FY2022 10-K) [7][10].",
+        "For 2023, net revenue was $2.9 billion, including $1.5 billion in transaction revenue and $1.4 billion in subscription and services revenue (FY2024 10-K) [8]."
+      ],
+      "missing": [
+        "Coinbase's total net revenue for 2023 reported on the same basis as the 2020 figure (including crypto asset sales), so both endpoints of the CAGR are comparable."
+      ],
+      "reason": "The passages give Coinbase's 2020 total net revenue on the originally reported basis, and a 2023 net revenue figure on a restated basis from a later filing. No 2023 total net revenue on the same basis as the 2020 figure is provided, so a CAGR cannot be computed consistently."
+    }
+  },
+  "request_key": "6b59daa55d64d0148398dfd07379a72dd22ab21382fa378716dea4c6bcbf60f4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000642835",
+    "input_tokens": 7110,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1080
+  }
+}

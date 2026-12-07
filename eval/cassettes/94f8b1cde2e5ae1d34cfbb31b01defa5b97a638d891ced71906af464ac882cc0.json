@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt) for fiscal 2022.",
+      "Rank the same companies on current debt for fiscal 2022 and report the difference between the top and bottom company."
+    ],
+    "companies": [
+      {
+        "cik": 91142,
+        "mention": "SMITH A O CORP"
+      },
+      {
+        "cik": 723125,
+        "mention": "MICRON TECHNOLOGY INC"
+      },
+      {
+        "cik": 313616,
+        "mention": "DANAHER CORP /DE/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "94f8b1cde2e5ae1d34cfbb31b01defa5b97a638d891ced71906af464ac882cc0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000189570",
+    "input_tokens": 254,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 582
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Capital expenditures went down from fiscal 2021 to fiscal 2022. The dollar change is {c1}[1], and the percentage change is {c2}[2], where a negative value means a decrease.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Fiscal 2021 and fiscal 2022 amounts are both taken from the consolidated statements of cash flows in the fiscal 2022 annual report; the fiscal 2021 amount is as reported there and no restatement is shown",
+      "Dollar amounts are computed from figures in thousands as stated in that statement"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x2 - x1",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-003938#8#0019",
+              "fact_id": null,
+              "number": "94,172",
+              "quote": "Capital expenditures | (87,234) | (94,172) | (88,768)",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000950170-23-003938#8#0019",
+              "fact_id": null,
+              "number": "87,234",
+              "quote": "Capital expenditures | (87,234) | (94,172) | (88,768)",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in capital expenditures from fiscal 2021 to fiscal 2022, in dollars: {c1}",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x2 - x1) / x1 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-003938#8#0019",
+              "fact_id": null,
+              "number": "94,172",
+              "quote": "Capital expenditures | (87,234) | (94,172) | (88,768)",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000950170-23-003938#8#0019",
+              "fact_id": null,
+              "number": "87,234",
+              "quote": "Capital expenditures | (87,234) | (94,172) | (88,768)",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Percentage change in capital expenditures from fiscal 2021 to fiscal 2022: {c2}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2f7be94092d981f7cae9ea3297b9308265190be0dd4d2aff0800cdbb9a37192e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002833980",
+    "input_tokens": 37788,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3691
+  }
+}

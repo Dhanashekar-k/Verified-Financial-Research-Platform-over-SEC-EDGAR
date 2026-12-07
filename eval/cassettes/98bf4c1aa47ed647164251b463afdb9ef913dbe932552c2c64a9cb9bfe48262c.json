@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AT&T reported total operating revenues of $168,864 million for 2021 in its FY2021 10-K [7]. The passages contain no restated figure for 2021. They say only that certain prior-period amounts were reclassified to conform to the current period's presentation [6], so I can't give a restated 2021 number from these passages.",
+    "caveats": [
+      "The only source is AT&T's FY2021 10-K. Its figure is the originally reported 2021 number. No later restatement appears in these passages, so the restated figure the question asks about cannot be confirmed."
+    ],
+    "claims": [
+      {
+        "display": "$168,864 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000732717-22-000015#7#0006",
+          "quote": "Total Operating Revenues | 168,864 | 171,760 | 181,193",
+          "type": "chunk"
+        },
+        "text": "AT&T reported total operating revenues of $168,864 million for 2021 in its FY2021 10-K.",
+        "unit": "USD millions",
+        "value": "168864"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732717-22-000015#7#0005",
+          "quote": "Certain prior-period amounts have been reclassified to conform to the current period\u2019s presentation.",
+          "type": "chunk"
+        },
+        "text": "The filing contains no restated 2021 revenue figure; it notes only that certain prior-period amounts were reclassified to conform to the current period's presentation.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98bf4c1aa47ed647164251b463afdb9ef913dbe932552c2c64a9cb9bfe48262c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.035716675",
+    "input_tokens": 135975,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1309
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by FY2021 operating income, highest first:\n\n1. Northrop Grumman Corp /DE/: {c1} [1]\n2. General Dynamics Corp: {c2} [2]\n3. Zimmer Biomet Holdings, Inc.: {c3} as originally filed [3]\n\nZimmer Biomet's FY2021 operating income was later restated to {c4} [4]. The ranking uses the figure as originally filed.",
+    "caveats": [
+      "Ranking is by FY2021 operating income, highest first.",
+      "Zimmer Biomet's FY2021 operating income was restated after filing; the ranking uses the originally filed figure."
+    ],
+    "claims": [
+      {
+        "display": "$5.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:209494920777455476",
+          "fact_ids": [
+            209494920777455476
+          ],
+          "type": "expr"
+        },
+        "text": "Northrop Grumman Corp /DE/ had FY2021 operating income of {c1}.",
+        "unit": "USD",
+        "value": "5651000000.0000"
+      },
+      {
+        "display": "$4.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3172349852715005345",
+          "fact_ids": [
+            -3172349852715005345
+          ],
+          "type": "expr"
+        },
+        "text": "General Dynamics Corp had FY2021 operating income of {c2}.",
+        "unit": "USD",
+        "value": "4163000000.0000"
+      },
+      {
+        "display": "$780.1 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5049311093601706151",
+          "fact_ids": [
+            5049311093601706151
+          ],
+          "type": "expr"
+        },
+        "text": "Zimmer Biomet Holdings, Inc. had FY2021 operating income of {c3} as originally filed.",
+        "unit": "USD",
+        "value": "780100000.0000"
+      },
+      {
+        "display": "$860.3 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8308399798013617080",
+          "fact_ids": [
+            -8308399798013617080
+          ],
+          "type": "expr"
+        },
+        "text": "Zimmer Biomet's FY2021 operating income as later restated is {c4}.",
+        "unit": "USD",
+        "value": "860300000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9c8821c84ddb4d6c4e1858e981f7c505b16256f5add1e9bd30419d0232ea5c4a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000522580",
+    "input_tokens": 780,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1847
+  }
+}

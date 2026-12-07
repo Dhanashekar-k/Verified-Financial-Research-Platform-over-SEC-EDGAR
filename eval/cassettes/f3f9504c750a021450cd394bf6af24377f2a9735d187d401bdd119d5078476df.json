@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan's passages do not report a dividend payout ratio for 2023. Using declared dividends per share of $1.13 and basic and diluted EPS of $1.06 [1], the ratio is about 106.6% (declared dividends divided by EPS). This is my calculation, not a figure the company reports.",
+    "caveats": [
+      "The passages do not state a dividend payout ratio for Kinder Morgan for 2023. The 21.1% figure for 2023 in passage [20] comes from a filing with a September 30 fiscal year end, and the passage does not name the company, so it should not be attributed to Kinder Morgan.",
+      "The 106.6% figure is derived from declared dividends per share divided by basic and diluted EPS. Companies often define payout ratio on adjusted or cash earnings, so the company's own figure may differ."
+    ],
+    "claims": [
+      {
+        "display": "106.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001506307-24-000011#7#0018",
+          "quote": "Declared dividends per share | $1.13 | $1.11 | $0.02 | 2%",
+          "type": "chunk"
+        },
+        "text": "Kinder Morgan's 2023 dividend payout ratio, computed as declared dividends per share ($1.13) divided by basic and diluted EPS ($1.06), is about 106.6%.",
+        "unit": "percent",
+        "value": "106.6"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f3f9504c750a021450cd394bf6af24377f2a9735d187d401bdd119d5078476df",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000807135",
+    "input_tokens": 8726,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1414
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages don't support an answer. None of them names Veeva Systems, and none gives Veeva's revenue for fiscal 2022 or fiscal 2023. Passage [1] shows net revenues of $3,338 million in 2023 and $2,796 million in 2022, a 19% change, but it does not say which company reported them, so I can't attribute it to Veeva.",
+    "caveats": [
+      "Passages [1] and [19] may belong to a different company, and I have not assumed they are Veeva's figures."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [1] reports net revenues of $3,338 million (2023) and $2,796 million (2022), a 19% change, for an unnamed company.",
+        "Passage [19] reports net revenues of $2,796 million (2022) and $2,551 million (2021), a 10% change, for an unnamed company."
+      ],
+      "missing": [
+        "Veeva Systems' consolidated revenue for fiscal 2022 and fiscal 2023 from its own 10-K filings, which would give the dollar change and percentage change."
+      ],
+      "reason": "The passages do not identify Veeva Systems, and none reports Veeva's revenue for fiscal 2022 or fiscal 2023."
+    }
+  },
+  "request_key": "6d5c61725848d9a1b4f7db4b5531f57be9afe6f42874852bdf97cf4c969b1724",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000408635",
+    "input_tokens": 4066,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 752
+  }
+}

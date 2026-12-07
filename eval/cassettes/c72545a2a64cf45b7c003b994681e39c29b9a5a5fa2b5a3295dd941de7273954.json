@@ -1,0 +1,60 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support the premise that Travelers' selling, general and administrative expense dropped in 2023. The filing reports general and administrative expenses rising to $5.18 billion in 2023, $366 million or 8% higher than 2022, which the company attributed primarily to the impact of costs associated with higher business volumes [15]. Segment discussions also cite higher employee and technology related expenses and support for business growth [31][39].",
+    "caveats": [
+      "The filing reports 'general and administrative expenses' rather than 'selling, general and administrative expense'."
+    ],
+    "claims": [
+      {
+        "display": "$5.18 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000086312-24-000012#7#0014",
+          "quote": "General and administrative expenses in 2023 were $5.18 billion, $366 million or 8% higher than in 2022, primarily reflecting the impact of costs associated with higher business volumes.",
+          "type": "chunk"
+        },
+        "text": "General and administrative expenses in 2023 were $5.18 billion, $366 million or 8% higher than in 2022.",
+        "unit": "USD millions",
+        "value": "5176"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000086312-24-000012#7#0014",
+          "quote": "primarily reflecting the impact of costs associated with higher business volumes",
+          "type": "chunk"
+        },
+        "text": "The increase in general and administrative expenses in 2023 was primarily attributed to the impact of costs associated with higher business volumes, not a decline.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": {
+      "found": [
+        "General and administrative expenses in 2023 were $5.18 billion, $366 million or 8% higher than in 2022, primarily reflecting the impact of costs associated with higher business volumes.",
+        "Bond & Specialty and Personal Insurance general and administrative expenses also rose in 2023, citing higher employee and technology related expenses."
+      ],
+      "missing": [
+        "Any passage showing a decline in selling, general and administrative expense in 2023"
+      ],
+      "reason": "The premise is incorrect: general and administrative expenses rose in 2023 rather than dropped, so no reason for a decline is stated in the passages."
+    }
+  },
+  "request_key": "c72545a2a64cf45b7c003b994681e39c29b9a5a5fa2b5a3295dd941de7273954",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.050476175",
+    "input_tokens": 197938,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 724
+  }
+}

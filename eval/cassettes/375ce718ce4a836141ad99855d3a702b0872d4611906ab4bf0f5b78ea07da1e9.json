@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Disney's total segment revenues for fiscal 2022 were $83,745 million [1]. This is the sum of its two segments, not a consolidated revenue line, and the passages do not give a separate consolidated sales total.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figure is total segment revenues (DMED plus DPEP) from the segment table, not consolidated revenue",
+      "Table is stated in millions"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001744489-22-000213#7#0024",
+          "quote": "Total segment revenues | $83,745 | $67,418 | 24 %",
+          "type": "chunk"
+        },
+        "text": "Total segment revenues for fiscal 2022 were $83,745 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "375ce718ce4a836141ad99855d3a702b0872d4611906ab4bf0f5b78ea07da1e9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000894680",
+    "input_tokens": 12282,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1035
+  }
+}

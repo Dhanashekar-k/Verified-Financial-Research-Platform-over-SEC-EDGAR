@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The Coca-Cola Company reported the highest noncurrent long-term debt of the four companies at the end of fiscal 2021, $38.1 billion [1]. Its accounts receivable at the end of fiscal 2021 was $3.5 billion [2].",
+    "caveats": [
+      "PPG Industries' fiscal 2021 accounts receivable was not found in the XBRL data (no AccountsReceivableNetCurrent fact), so it is not compared here."
+    ],
+    "claims": [
+      {
+        "display": "$38.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1712092500638970158",
+          "fact_ids": [
+            1712092500638970158
+          ],
+          "type": "expr"
+        },
+        "text": "The Coca-Cola Company reported long-term debt of $38.1 billion at the end of fiscal 2021, the highest of the four companies.",
+        "unit": "USD",
+        "value": "38116000000.0000"
+      },
+      {
+        "display": "$3.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7094870781875598063",
+          "fact_ids": [
+            7094870781875598063
+          ],
+          "type": "expr"
+        },
+        "text": "The Coca-Cola Company's accounts receivable at the end of fiscal 2021 was $3.5 billion.",
+        "unit": "USD",
+        "value": "3512000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0903b6a1a51c2f2a259e21db99b834414c854708130d7e63325a491b6d4637b0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3757,
+    "cost_usd": "0.0005609125",
+    "input_tokens": 1502,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1004
+  }
+}

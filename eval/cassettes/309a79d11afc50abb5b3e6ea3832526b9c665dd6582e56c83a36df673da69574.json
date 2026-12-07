@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of revenue did not decrease in FY2022. It grew {c1} from FY2021 [1].",
+    "caveats": [
+      "The question assumes a decrease in cost of revenue, but the numeric result shows an increase of 18.1% over FY2021.",
+      "The provided passages do not explain what drove the change in cost of revenue, so the drivers are not found in the material.",
+      "The growth figure is measured from FY2021."
+    ],
+    "claims": [
+      {
+        "display": "18.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:4274553533484487972 - f:2072524008250017803) / f:2072524008250017803",
+          "fact_ids": [
+            4274553533484487972,
+            2072524008250017803
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue grew {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.1810432763260699713516798333"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "309a79d11afc50abb5b3e6ea3832526b9c665dd6582e56c83a36df673da69574",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001594180",
+    "input_tokens": 23002,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1689
+  }
+}

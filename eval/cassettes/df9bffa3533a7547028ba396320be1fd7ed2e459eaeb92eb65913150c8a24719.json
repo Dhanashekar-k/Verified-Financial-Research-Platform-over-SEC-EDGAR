@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'first and last of them' as EOG Resources (first in the previous list) and Martin Marietta Materials (last in the previous list).",
+      "Read 'gap' as the difference between the two companies' total current liabilities for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": 821189,
+        "mention": "EOG RESOURCES INC"
+      },
+      {
+        "cik": 916076,
+        "mention": "MARTIN MARIETTA MATERIALS INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "df9bffa3533a7547028ba396320be1fd7ed2e459eaeb92eb65913150c8a24719",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000189720",
+    "input_tokens": 242,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 585
+  }
+}

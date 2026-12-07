@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Erie Indemnity's debt-to-assets ratio for fiscal year 2021 was {c1} [1], computed from its December 31, 2021 balance sheet as current plus long-term borrowings over total assets.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Debt is defined here as the current portion of long-term borrowings plus long-term borrowings; the filing does not state a debt-to-assets ratio.",
+      "The ratio is unit-independent because the balance sheet amounts share one scale; the filing states the statements are in thousands of dollars.",
+      "Total liabilities would give a different ratio and was not used."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1+x2)/x3*100",
+          "inputs": [
+            {
+              "chunk_id": "0000922621-22-000013#8#0010",
+              "fact_id": null,
+              "number": "2,098",
+              "quote": "Current portion of long-term borrowings | 2,098",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000922621-22-000013#8#0010",
+              "fact_id": null,
+              "number": "91,734",
+              "quote": "Long-term borrowings | 91,734",
+              "ref": "x2",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000922621-22-000013#8#0010",
+              "fact_id": null,
+              "number": "2,242,057",
+              "quote": "Total assets | $2,242,057",
+              "ref": "x3",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The debt-to-assets ratio for fiscal 2021 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "46ade87e8f7b013cd583beedebace941607c37c0c8eb11643c06bf2d3dcb5481",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001500580",
+    "input_tokens": 16020,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2711
+  }
+}

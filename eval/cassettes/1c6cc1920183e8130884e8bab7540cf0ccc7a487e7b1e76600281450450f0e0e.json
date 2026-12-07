@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain FY2021 noncurrent long-term debt figures for General Dynamics or A. O. Smith, so I cannot say which company had more or the gap.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [13] is a FY2021 debt note (chunk 0000012927-22-000010) with no company name or debt figures shown in the passage text."
+      ],
+      "missing": [
+        "FY2021 year-end noncurrent (long-term) debt for General Dynamics",
+        "FY2021 year-end noncurrent (long-term) debt for A. O. Smith",
+        "Passages from each company's FY2021 10-K balance sheet or debt note"
+      ],
+      "reason": "None of the passages identify General Dynamics or A. O. Smith or give their FY2021 year-end noncurrent long-term debt. The FY2021 debt passages are for other filers."
+    }
+  },
+  "request_key": "1c6cc1920183e8130884e8bab7540cf0ccc7a487e7b1e76600281450450f0e0e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000429885",
+    "input_tokens": 5586,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 533
+  }
+}

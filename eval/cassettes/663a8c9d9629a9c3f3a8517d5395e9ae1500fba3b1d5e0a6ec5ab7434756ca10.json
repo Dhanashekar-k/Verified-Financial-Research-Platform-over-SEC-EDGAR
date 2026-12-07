@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages give Targa Resources Corp.'s consolidated balance sheet for December 31, 2022, but not a line labeled total assets. The balance sheet total for that date is $19,560.0 million, shown as total liabilities, Series A Preferred Stock and owners' equity [1]. Since the balance sheet balances, that total equals total assets, but the filing does not label it that way.",
+    "caveats": [
+      "Read from the filing text, not from XBRL",
+      "The question named no period; the figure is the latest consolidated balance sheet total in the passages, as of December 31, 2022",
+      "The filing labels this line total liabilities, Series A Preferred Stock and owners' equity, not total assets",
+      "The parent-only balance sheets in the passages are not consolidated totals and were not used"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-003797#16#0011",
+          "quote": "Total liabilities, Series A Preferred Stock and owners' equity | $19,560.0 | $15,208.2",
+          "type": "chunk"
+        },
+        "text": "At December 31, 2022, the balance sheet total is $19,560.0 million, shown as total liabilities, Series A Preferred Stock and owners' equity.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "663a8c9d9629a9c3f3a8517d5395e9ae1500fba3b1d5e0a6ec5ab7434756ca10",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001040530",
+    "input_tokens": 11324,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1810
+  }
+}

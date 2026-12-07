@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "On the balance sheet line for cash and cash equivalents, the figures were $906 million at the end of 2020 [1], $835 million at the end of 2021 [2] and $902 million at the end of 2022 [3]. The trend was mixed: cash fell in 2021 and rose in 2022, so 2020 was the peak and there was one year-over-year increase (2022) [4].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Figures are the balance sheet cash and cash equivalents line; the revised cash flow statement measure, which includes settlement cash and cash equivalents, shows a different path with its peak at the end of 2021.",
+      "The 2020 year-end figure is taken from the 2020 annual filing's liquidity discussion and is not from the balance sheet table."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000798354-21-000004#7#0038",
+          "quote": "cash and cash equivalents of $906 million",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents were $906 million at December 31, 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000798354-22-000004#7#0032",
+          "quote": "cash and cash equivalents of $835 million",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents were $835 million at December 31, 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000798354-23-000004#8#0008",
+          "quote": "Cash and cash equivalents | $902 | $835",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents were $902 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000798354-23-000004#8#0008",
+          "quote": "Cash and cash equivalents | $902 | $835",
+          "type": "chunk"
+        },
+        "text": "The trend was mixed: cash fell in 2021 and rose in 2022, with the peak at the end of 2020 and one year-over-year increase.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d2cd939b8fb6cf49cace621bde9ae2fd6224a51560ffa9d2cdc85d94c1f8edb1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001468380",
+    "input_tokens": 11561,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3474
+  }
+}

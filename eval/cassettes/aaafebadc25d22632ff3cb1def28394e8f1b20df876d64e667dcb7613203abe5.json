@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EOG Resources reported net cash provided by operating activities of $8.8 billion for FY2021 [1]. Martin Marietta Materials reported $1.1 billion for FY2021 [2].",
+    "caveats": [
+      "The gap between the two figures was not computed: the numeric results contain no difference, and arithmetic cannot be done here.",
+      "'First' and 'last' are taken as the order in which the companies are listed in the numeric results (EOG Resources first, Martin Marietta Materials last)."
+    ],
+    "claims": [
+      {
+        "display": "$8.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6236299812565428814",
+          "fact_ids": [
+            6236299812565428814
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources reported operating cash flow of $8.8 billion for FY2021.",
+        "unit": "USD",
+        "value": "8791000000.0000"
+      },
+      {
+        "display": "$1.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1738801606570720958",
+          "fact_ids": [
+            1738801606570720958
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials reported operating cash flow of $1.1 billion for FY2021.",
+        "unit": "USD",
+        "value": "1137700000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aaafebadc25d22632ff3cb1def28394e8f1b20df876d64e667dcb7613203abe5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000434435",
+    "input_tokens": 773,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1508
+  }
+}

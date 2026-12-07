@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CARRIER GLOBAL Corp's quick ratio for FY2021, computed as (current assets minus inventory) divided by current liabilities, was 1.42x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.42x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6201335870833397784 - f:-4031539620132921057) / f:-4079208792204820966",
+          "fact_ids": [
+            -6201335870833397784,
+            -4031539620132921057,
+            -4079208792204820966
+          ],
+          "type": "expr"
+        },
+        "text": "CARRIER GLOBAL Corp's quick ratio for FY2021 was 1.42x.",
+        "unit": "ratio",
+        "value": "1.424022936472008450279161008"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c5b495158545edf03bb9e5395c3ac6242966d51e3ed9b34c8a452e4b60b5ebe6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000100685",
+    "input_tokens": 318,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 264
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Keurig Dr Pepper Inc. had the highest total current debt of the three companies at the end of FY2022, at $895.0 million [1]. Its net cash provided by operating activities in FY2022 was $2.8 billion [2].",
+    "caveats": [
+      "Total current debt for Baker Hughes Co ($677.0 million) and Otis Worldwide Corp ($670.0 million) was lower than Keurig Dr Pepper Inc.'s."
+    ],
+    "claims": [
+      {
+        "display": "$895.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4278275871829289335",
+          "fact_ids": [
+            4278275871829289335
+          ],
+          "type": "expr"
+        },
+        "text": "Keurig Dr Pepper Inc. had the highest total current debt of the three companies at the end of FY2022, at $895.0 million.",
+        "unit": "USD",
+        "value": "895000000.0000"
+      },
+      {
+        "display": "$2.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7773771655589296316",
+          "fact_ids": [
+            7773771655589296316
+          ],
+          "type": "expr"
+        },
+        "text": "Keurig Dr Pepper Inc.'s net cash provided by operating activities in FY2022 was $2.8 billion.",
+        "unit": "USD",
+        "value": "2837000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a4a1500f03a75bf1086c29c7d20c685f2a301136b6387c445203f3601d36a0bd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000314985",
+    "input_tokens": 1274,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 930
+  }
+}

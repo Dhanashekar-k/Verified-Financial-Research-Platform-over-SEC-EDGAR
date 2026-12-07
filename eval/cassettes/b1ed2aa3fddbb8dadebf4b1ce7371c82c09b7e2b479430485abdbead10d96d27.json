@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Starbucks' capital expenditure intensity for fiscal year 2023 was 6.5% of revenue, computed as capital expenditures divided by revenue [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "6.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3304554359098201260 / f:-5709848152183031139",
+          "fact_ids": [
+            3304554359098201260,
+            -5709848152183031139
+          ],
+          "type": "expr"
+        },
+        "text": "Starbucks' capital expenditure intensity for FY2023 was 6.5% (capital expenditures divided by revenue).",
+        "unit": "ratio",
+        "value": "0.06486618708235581894395090005"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b1ed2aa3fddbb8dadebf4b1ce7371c82c09b7e2b479430485abdbead10d96d27",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000094335",
+    "input_tokens": 281,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 246
+  }
+}

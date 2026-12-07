@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ordered by total assets for FY2022, UnitedHealth Group ranks first at $245.7 billion [1], followed by AFLAC at $131.0 billion as originally filed [2], and Crown Castle at $38.9 billion [3]. AFLAC's FY2022 total assets were later restated, to $131.7 billion [4].",
+    "caveats": [
+      "The AFLAC FY2022 figure of $131.0 billion is as originally filed; it was later restated."
+    ],
+    "claims": [
+      {
+        "display": "$245.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8202228773255331315",
+          "fact_ids": [
+            -8202228773255331315
+          ],
+          "type": "expr"
+        },
+        "text": "UnitedHealth Group had total assets of $245.7 billion in FY2022, the highest of the three companies.",
+        "unit": "USD",
+        "value": "245705000000.0000"
+      },
+      {
+        "display": "$131.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5791169715122297340",
+          "fact_ids": [
+            -5791169715122297340
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC had total assets of $131.0 billion in FY2022 as originally filed.",
+        "unit": "USD",
+        "value": "131017000000.0000"
+      },
+      {
+        "display": "$38.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1279877983182116849",
+          "fact_ids": [
+            1279877983182116849
+          ],
+          "type": "expr"
+        },
+        "text": "Crown Castle had total assets of $38.9 billion in FY2022.",
+        "unit": "USD",
+        "value": "38921000000.0000"
+      },
+      {
+        "display": "$131.7 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-802123625710104372",
+          "fact_ids": [
+            -802123625710104372
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC's FY2022 total assets were later restated to $131.7 billion.",
+        "unit": "USD",
+        "value": "131738000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b94e29ac7a975da7f271dbfd2c6f11c365d30c3f0004a63309ad411d764341dd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000439185",
+    "input_tokens": 763,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1529
+  }
+}

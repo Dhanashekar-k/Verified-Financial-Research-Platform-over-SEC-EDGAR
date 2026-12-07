@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a ranking by net income. None of them reports net income for A. O. Smith, Micron Technology, or Danaher. The Danaher passages cover debt, guarantees, and balance sheet items such as retained earnings [20][21], the Micron passages are stock performance graphs and debt or accounting-policy notes [3][4][5][7][12][15][19][22][23], and no passage covers A. O. Smith at all.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Danaher balance sheet data as of December 31, 2022 and 2021, including retained earnings of 39,205 and 32,827 (USD millions) [20]",
+        "Danaher debt and guarantee disclosures [1][21][24]",
+        "Micron stock performance graph data and accounting-policy notes, not income data [3][4][5][7][12][15][19][22][23]"
+      ],
+      "missing": [
+        "Consolidated statements of operations or other net income figures for A. O. Smith for the relevant fiscal year",
+        "Micron Technology consolidated statements of operations showing net income",
+        "Danaher consolidated statement of earnings showing net income for the same fiscal year",
+        "Confirmation of which fiscal year is meant (the earlier question referred to fiscal 2022)"
+      ],
+      "reason": "No passage reports net income for A. O. Smith, Micron Technology, or Danaher, so the companies cannot be ordered by it."
+    }
+  },
+  "request_key": "a6985b68154d9b1e96f1741e95af1198fa8265108264052ac7528b6f0b8391a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000655185",
+    "input_tokens": 8162,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 919
+  }
+}

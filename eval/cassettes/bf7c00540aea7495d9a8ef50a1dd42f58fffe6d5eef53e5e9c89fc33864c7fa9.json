@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give either company's 2022 cost of revenue. The Equinix passage introduces a cost of revenues split by region for 2022 and 2021 but its table is not included, and the Extra Space passages do not report cost of revenue at all.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Equinix's 2022 cost of revenues is introduced by region in the filing text, but the amounts are not in the passages provided.",
+        "Extra Space Storage's 2022 passages cover capitalized software amortization, stock compensation and equity balances, none of which is cost of revenue."
+      ],
+      "missing": [
+        "Equinix's total cost of revenues for fiscal year 2022 (the regional cost of revenues table).",
+        "Extra Space Storage's cost of revenue (or the income statement line that corresponds to it) for fiscal year 2022."
+      ],
+      "reason": "No passage states the 2022 cost of revenue for Equinix or Extra Space, so the comparison cannot be made from the material."
+    }
+  },
+  "request_key": "bf7c00540aea7495d9a8ef50a1dd42f58fffe6d5eef53e5e9c89fc33864c7fa9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000825380",
+    "input_tokens": 12406,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 733
+  }
+}

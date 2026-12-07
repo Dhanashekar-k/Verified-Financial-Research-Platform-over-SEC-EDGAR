@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "GE's compound annual growth rate in current portion of debt, measured from FY2020 to FY2023, was {c1} [1]. This growth is measured from FY2020. The FY2023 figure was later restated, and the result uses the originally filed figure; the restated value is not given here.",
+    "caveats": [
+      "Growth is measured from FY2020 to FY2023, a three-year compound rate.",
+      "FY2023 current debt (short-term borrowings and current maturities of long-term debt) was restated later; the figure used is as originally filed and the restated value is not given."
+    ],
+    "claims": [
+      {
+        "display": "-35.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-846660651021093830 / f:-5256061449517934274) ** (1 / 3) - 1",
+          "fact_ids": [
+            -846660651021093830,
+            -5256061449517934274
+          ],
+          "type": "expr"
+        },
+        "text": "GE's current portion of debt CAGR from FY2020 to FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "-0.3569897778892851946236902895"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "43502b469f1337a319e285cde783271977e485238acc5ef78110e222dbe36f46",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000318130",
+    "input_tokens": 396,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1106
+  }
+}

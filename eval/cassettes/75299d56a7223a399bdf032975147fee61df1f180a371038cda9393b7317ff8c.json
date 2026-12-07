@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Eaton Corp plc's capital expenditures or revenue for fiscal year 2023, so capital expenditure intensity cannot be calculated from them. The passages only point to where the MD&A, market risk disclosure, and financial statements are presented [1][2][3].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Item 7 information is presented in Management's Discussion and Analysis of Financial Condition and Results of Operations [1]",
+        "Item 7A market risk information is presented in Market Risk Disclosure [2]",
+        "Item 8 financial statements are presented in Item 15 [3]"
+      ],
+      "missing": [
+        "Consolidated statement of cash flows or capital expenditure figure for fiscal year 2023",
+        "Total revenue (net sales) figure for fiscal year 2023"
+      ],
+      "reason": "The passages are cross-references to other sections of the 10-K and do not state capital expenditures or revenue for fiscal year 2023."
+    }
+  },
+  "request_key": "75299d56a7223a399bdf032975147fee61df1f180a371038cda9393b7317ff8c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000114085",
+    "input_tokens": 340,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 319
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not increase in fiscal 2023. It fell to $1,640.7 million from $1,840.6 million in 2022 [1]. The 2023 filing attributes the lower results mainly to revenue falling $393.9 million, or 6.3%, as LTL tonnage per day dropped 9.0%, partly offset by a 3.5% rise in LTL revenue per hundredweight [2]. The operating ratio also rose to 72.0% from 70.6% [3].",
+    "caveats": [
+      "The question assumes operating income rose in 2023, but the passages show it declined. The filing's passages do not give a single explicit cause for the decline beyond the revenue and cost factors described above."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Operating income | 1,640,673 | 1,840,632 | 1,391,602",
+          "type": "chunk"
+        },
+        "text": "Old Dominion's operating income decreased in fiscal 2023 rather than increased.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$1.64 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#8#0004",
+          "quote": "Operating income | 1,640,673 | 1,840,632 | 1,391,602",
+          "type": "chunk"
+        },
+        "text": "Operating income for 2023 was $1,640,673 thousand, compared with $1,840,632 thousand in 2022.",
+        "unit": "USD thousands",
+        "value": "1640673"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-020176#7#0008",
+          "quote": "Revenue decreased $393.9 million, or 6.3%, in 2023 compared to 2022.",
+          "type": "chunk"
+        },
+        "text": "Revenue decreased $393.9 million, or 6.3%, in 2023 compared to 2022, driven by a 9.0% decrease in LTL tonnage per day, partly offset by a 3.5% increase in LTL revenue per hundredweight.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8fd0c875f421624285b06e28c482a46426ab844d2ff94de3f4d4bf86c9bed97a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002272085",
+    "input_tokens": 36005,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1818
+  }
+}

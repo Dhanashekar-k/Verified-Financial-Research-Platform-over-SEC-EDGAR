@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin fell by 0.9 percentage points in FY2022 versus FY2021 [1]. FY2022 and FY2021 gross profit and revenue were later restated, so this change uses the figures as originally filed [1]. Cost of products sold was 31,089 million in 2022 versus 29,855 million in 2021 [2], while sales to customers were $94,943 million against $93,775 million [3]. The material does not name a specific driver of the change; the only cost-related statement is from the FY2021 annual report, which says the company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases [4].",
+    "caveats": [
+      "Gross profit and revenue for FY2021 and FY2022 were later restated; the figures are as originally filed and no restated figure is given.",
+      "The material does not identify the drivers of the FY2022 gross margin change; the cost and sales lines show amounts but not causes.",
+      "The cost reduction statement comes from the FY2021 filing, not the FY2022 filing.",
+      "The material does not address whether gross margin is a useful metric for Johnson & Johnson, so that part of the question is not answered.",
+      "Sales and cost figures read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "-0.9 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4263930307550363979 / f:3634032647140568781) - (f:-853237021436913197 / f:-7460595696868202210)",
+          "fact_ids": [
+            -4263930307550363979,
+            3634032647140568781,
+            -853237021436913197,
+            -7460595696868202210
+          ],
+          "type": "expr"
+        },
+        "text": "Gross margin changed by -0.9 percentage points in FY2022 compared with FY2021.",
+        "unit": "ratio",
+        "value": "-0.0090806659555935051159643856"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#8#0005",
+          "quote": "Cost of products sold | 31,089 | 29,855 | 28,427",
+          "type": "chunk"
+        },
+        "text": "Cost of products sold was 31,089 million in 2022 versus 29,855 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#8#0005",
+          "quote": "Sales to customers | $94,943 | 93,775 | 82,584",
+          "type": "chunk"
+        },
+        "text": "Sales to customers were $94,943 million in 2022 versus $93,775 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-22-000022#7#0055",
+          "quote": "In the face of increasing costs, the Company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+          "type": "chunk"
+        },
+        "text": "The FY2021 annual report says the company strives to maintain its profit margins through cost reduction programs, productivity improvements and periodic price increases.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "991e1945982bbc6e384700ad44ab65da88bb74af51ce4fce28fa4e6779026013",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003184835",
+    "input_tokens": 39356,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4793
+  }
+}

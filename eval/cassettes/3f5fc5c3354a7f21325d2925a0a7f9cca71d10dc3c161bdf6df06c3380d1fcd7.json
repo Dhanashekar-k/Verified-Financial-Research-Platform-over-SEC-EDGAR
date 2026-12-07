@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Chipotle's FY2022 net margin was about 10.4%: net income of $899.1 million [48] divided by total revenue of $8.63 billion [47], which is roughly 10.41%.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "10.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001058090-23-000010#8#0008",
+          "quote": "Net income | $899,101 | $652,984 | $355,766",
+          "type": "chunk"
+        },
+        "text": "Chipotle's FY2022 net margin (net income divided by total revenue) was 10.4%.",
+        "unit": "percent",
+        "value": "10.4"
+      },
+      {
+        "display": "$899.1 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058090-23-000010#8#0008",
+          "quote": "Net income | $899,101 | $652,984 | $355,766",
+          "type": "chunk"
+        },
+        "text": "Chipotle's FY2022 net income was $899.1 million.",
+        "unit": "USD thousands",
+        "value": "899101"
+      },
+      {
+        "display": "$8.63 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058090-23-000010#8#0007",
+          "quote": "Total revenue | 8,634,652 | 7,547,061 | 5,984,634",
+          "type": "chunk"
+        },
+        "text": "Chipotle's FY2022 total revenue was $8.63 billion.",
+        "unit": "USD thousands",
+        "value": "8634652"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3f5fc5c3354a7f21325d2925a0a7f9cca71d10dc3c161bdf6df06c3380d1fcd7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002766385",
+    "input_tokens": 48481,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1300
+  }
+}

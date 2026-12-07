@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta Materials' debt-to-equity ratio for fiscal year 2022, computed as the sum of current debt and noncurrent long-term debt divided by total stockholders' equity, was 0.70x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.70x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:1979176018509197940 + f:7938050614776330328) / f:-4750228378810408747",
+          "fact_ids": [
+            1979176018509197940,
+            7938050614776330328,
+            -4750228378810408747
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials' debt-to-equity ratio for FY2022 was 0.70x.",
+        "unit": "ratio",
+        "value": "0.7028798549612997698905236734"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4852caa8445c09b36460bbce1a2f91e10ee0d664c48fbf493c4bdb4b2ab53379",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000105135",
+    "input_tokens": 337,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 278
+  }
+}

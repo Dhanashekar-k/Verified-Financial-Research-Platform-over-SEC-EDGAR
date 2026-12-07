@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Avery Dennison Corp's inventory turnover for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "6.92x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2493127294241926058 / ((f:-6321585221302668474 + f:7039487418388276903) / 2)",
+          "fact_ids": [
+            2493127294241926058,
+            -6321585221302668474,
+            7039487418388276903
+          ],
+          "type": "expr"
+        },
+        "text": "Avery Dennison Corp's inventory turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "6.922017630796515570392780763"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a4d849f9e8fb56158f84996c519e0773fb41fb72d885160b358c0989c4222db2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000236180",
+    "input_tokens": 302,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 797
+  }
+}

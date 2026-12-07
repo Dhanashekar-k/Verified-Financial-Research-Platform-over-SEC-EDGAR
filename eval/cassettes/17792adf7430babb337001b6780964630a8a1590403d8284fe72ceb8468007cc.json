@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not contain Coinbase's gross profit for fiscal year 2020. Cost of revenue for that year could not be computed from XBRL facts, and no passage states gross profit or cost of revenue for 2020.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filings state depreciation and amortization expense of $14.3 million for 2020.",
+        "The filings state that the cost of crypto assets used in fulfilling customer transactions was $131.9 million for 2020, recorded in other operating expense, net rather than as a cost of revenue."
+      ],
+      "missing": [
+        "Cost of revenue for fiscal 2020 (no CostOfRevenue or CostOfGoodsAndServicesSold fact was found).",
+        "Total net revenue for fiscal 2020 together with cost of revenue, or a gross profit figure stated in the filings."
+      ],
+      "reason": "No claim in the material addresses Coinbase's fiscal 2020 gross profit, because neither cost of revenue nor a stated gross profit figure is available for that year."
+    }
+  },
+  "request_key": "17792adf7430babb337001b6780964630a8a1590403d8284fe72ceb8468007cc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000898980",
+    "input_tokens": 12953,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 918
+  }
+}

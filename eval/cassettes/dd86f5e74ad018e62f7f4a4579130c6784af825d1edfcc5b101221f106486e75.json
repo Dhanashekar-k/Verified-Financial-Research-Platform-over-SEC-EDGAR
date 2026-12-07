@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan's cost of revenue did not decline in fiscal 2022. The XBRL-derived figure shows an increase of 42.5% from FY2021 to FY2022 [1]. The filing text describes a decline in costs of sales for 2023 compared with 2022, driven primarily by lower commodity prices [2]. The material does not explain any cost of revenue decline in 2022.",
+    "caveats": [
+      "The growth figure is measured from FY2021 to FY2022 and is an increase, not a decline.",
+      "The passage describing the decrease in costs of sales covers 2023 compared with 2022, not fiscal 2022.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": "42.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7221375492932208881 - f:4113797788805971780) / f:4113797788805971780",
+          "fact_ids": [
+            7221375492932208881,
+            4113797788805971780
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue grew 42.5% in FY2022 compared with FY2021, so it did not decline in that year.",
+        "unit": "ratio",
+        "value": "0.4253811797320190974896041891"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001506307-24-000011#7#0019",
+          "quote": "Costs of sales decreased $4,317 million in 2023 compared to 2022. The decrease was primarily due to lower costs of sales for natural gas of $3,587 million and for products of $622 million driven primarily by lower commodity prices.",
+          "type": "chunk"
+        },
+        "text": "The decrease in costs of sales was for 2023 compared with 2022 and was primarily driven by lower commodity prices.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dd86f5e74ad018e62f7f4a4579130c6784af825d1edfcc5b101221f106486e75",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001774985",
+    "input_tokens": 23599,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2305
+  }
+}

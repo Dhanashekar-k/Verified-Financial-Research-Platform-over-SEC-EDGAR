@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Generac Holdings Inc.'s capital expenditure intensity for fiscal year 2023 was 3.2% [1].",
+    "caveats": [
+      "Period is FY2023 as named in the question."
+    ],
+    "claims": [
+      {
+        "display": "3.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4687791792515706761 / f:-2742705088054370722",
+          "fact_ids": [
+            4687791792515706761,
+            -2742705088054370722
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditure intensity for GENERAC HOLDINGS INC. in FY2023 was 3.2%.",
+        "unit": "ratio",
+        "value": "0.03208319256851238245671341923"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ccd6d291bf8246f65701f6eb9f630a99d16b696d27137e65ba316cc835c472da",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000093835",
+    "input_tokens": 276,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 245
+  }
+}

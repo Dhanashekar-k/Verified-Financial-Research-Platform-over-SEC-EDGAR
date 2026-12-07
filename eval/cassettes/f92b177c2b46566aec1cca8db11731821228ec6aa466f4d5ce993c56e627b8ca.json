@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Johnson & Johnson's inventory turnover for FY2022 was {c1}, so it sold through its average inventory about {c1} times in the year [1]. This figure uses cost of revenue and inventory as originally filed, and both were later restated. The material provided contains no passage on whether conventional inventory turnover is meaningful for this company, so that part of the question is not assessed here.",
+    "caveats": [
+      "Cost of revenue for FY2022 was later restated; the figure used is as originally filed, and the restated value is not given.",
+      "Inventory, net for FY2022 was later restated; the figure used is as originally filed, and the restated value is not given.",
+      "Turnover divides cost of revenue by the average of beginning and ending inventory, net.",
+      "No passage in the material addresses whether conventional inventory management is meaningful for Johnson & Johnson, so that part of the question is not answered."
+    ],
+    "claims": [
+      {
+        "display": "2.72x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2508612241442366295 / ((f:4791400795546771 + f:-5439882817998097024) / 2)",
+          "fact_ids": [
+            2508612241442366295,
+            4791400795546771,
+            -5439882817998097024
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "2.718758198513336248360297333"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f92b177c2b46566aec1cca8db11731821228ec6aa466f4d5ce993c56e627b8ca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.000605325",
+    "input_tokens": 459,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1238
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Reconciliation tables of funds from operations and net income for 2023 and other years",
+        "Investment income and expense lines from a non-real estate investment summary for 2023",
+        "A table of annual rental revenue as of December 31, 2023, split between mega campus and non-mega campus properties"
+      ],
+      "missing": [
+        "Consolidated total revenues for FY2023 (no RevenueFromContractWithCustomerExcludingAssessedTax or Revenues fact)",
+        "Consolidated cost of revenue for FY2023 (no CostOfRevenue or CostOfGoodsAndServicesSold fact)",
+        "A passage stating gross profit for 2023"
+      ],
+      "reason": "The material contains no figure for Alexandria Real Estate Equities' 2023 gross profit, and no revenue or cost of revenue total from which it could be computed."
+    }
+  },
+  "request_key": "ad803b1cdaf3b0956043d0fd0ab8a4b60d9bc02f4509ab748fd7417d0e8d3798",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001125730",
+    "input_tokens": 16773,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1061
+  }
+}

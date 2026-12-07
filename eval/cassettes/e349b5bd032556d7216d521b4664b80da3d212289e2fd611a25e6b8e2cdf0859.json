@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Extra Space Storage Inc.'s cost of revenue changed by $66.7 million from FY2021 to FY2022 [1].",
+    "caveats": [
+      "The percentage change in cost of revenue was not computed in the numeric results, so no percentage is stated.",
+      "Dollar change is FY2022 minus FY2021 cost of revenue as reported in XBRL."
+    ],
+    "claims": [
+      {
+        "display": "$66.7 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4274553533484487972 - f:2072524008250017803",
+          "fact_ids": [
+            4274553533484487972,
+            2072524008250017803
+          ],
+          "type": "expr"
+        },
+        "text": "Extra Space Storage Inc.'s cost of revenue changed by $66.7 million from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "66734000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e349b5bd032556d7216d521b4664b80da3d212289e2fd611a25e6b8e2cdf0859",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000222435",
+    "input_tokens": 313,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 752
+  }
+}

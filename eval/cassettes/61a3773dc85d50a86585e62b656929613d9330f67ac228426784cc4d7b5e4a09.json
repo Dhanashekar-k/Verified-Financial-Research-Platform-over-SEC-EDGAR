@@ -1,0 +1,107 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "No. The Q2 2023 10-Q describes no new spin-off of a large business segment. The only spin-off it mentions is the earlier one: the Upjohn Business was spun off on November 16, 2020 and combined with Mylan to form Viatris [4][13]. The filing also says Pfizer manages two operating segments, Biopharma and Business Innovation [12].\n\nThe pending and planned transactions are not spin-offs:\n- The proposed acquisition of Seagen is an acquisition (about $43 billion enterprise value) [12].\n- In July 2023 Pfizer agreed to divest its early-stage rare disease gene therapy portfolio to Alexion for up to $1 billion plus royalties. This is a sale of assets, not a spin-off of a segment [40].\n- Pfizer continues to own 32% of Haleon, following GSK's demerger of the Consumer Healthcare JV. The filing says its Seagen financing plan does not involve monetizing any portion of that stake [14][59].",
+    "caveats": [
+      "The passages do not state outright that no spin-off is planned; this answer rests on the absence of any such disclosure in the 10-Q excerpts provided."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p6",
+          "quote": "that was spun-off on November 16, 2020 and combined with Mylan to create Viatris",
+          "type": "chunk"
+        },
+        "text": "The Upjohn Business was spun off on November 16, 2020 and combined with Mylan to create Viatris; this is a past spin-off, not a current one.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p13",
+          "quote": "We manage our commercial operations through two operating segments, each led by a single manager: Biopharma and Business Innovation.",
+          "type": "chunk"
+        },
+        "text": "Pfizer manages its commercial operations through two operating segments, Biopharma and Business Innovation.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$43 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p13",
+          "quote": "for $229 in cash per Seagen share for a total enterprise value of approximately $43 billion",
+          "type": "chunk"
+        },
+        "text": "The proposed Seagen acquisition has a total enterprise value of approximately $43 billion.",
+        "unit": "USD billions",
+        "value": "43"
+      },
+      {
+        "display": "up to $1 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p41",
+          "quote": "Alexion will pay us total consideration of up to $1 billion, plus tiered royalties based on annual net sales of the assets.",
+          "type": "chunk"
+        },
+        "text": "In July 2023 Pfizer agreed to sell and license its early-stage rare disease gene therapy portfolio to Alexion for total consideration of up to $1 billion plus tiered royalties.",
+        "unit": "USD billions",
+        "value": "1"
+      },
+      {
+        "display": "32%",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p15",
+          "quote": "We continue to own 32% of the ordinary shares of Haleon after the demerger.",
+          "type": "chunk"
+        },
+        "text": "Pfizer continues to own 32% of Haleon after GSK's demerger of the Consumer Healthcare JV.",
+        "unit": "percent",
+        "value": "32"
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p60",
+          "quote": "Our financing plan for Seagen does not involve monetizing any portion of our Haleon stake.",
+          "type": "chunk"
+        },
+        "text": "Pfizer's financing plan for Seagen does not involve monetizing any portion of its Haleon stake.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "61a3773dc85d50a86585e62b656929613d9330f67ac228426784cc4d7b5e4a09",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.11353335",
+    "input_tokens": 106520,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1368
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report an inventory figure for Moody's in fiscal 2023. The consolidated balance sheet's current assets list cash and cash equivalents, short-term investments, accounts receivable, and other current assets, with no inventory line [75].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Current assets at December 31, 2023 are cash and cash equivalents $2,130 million, short-term investments $63 million, accounts receivable $1,659 million, and other current assets $489 million, for total current assets of $4,341 million [75].",
+        "Other current assets are itemized in Note 13 (prepaid taxes, prepaid expenses, capitalized costs, FX forwards, interest receivable, other) with no inventory component [184]."
+      ],
+      "missing": [
+        "A balance sheet inventory line or an inventory note in the financial statements for fiscal year 2023, if the company reports inventory at all."
+      ],
+      "reason": "None of the passages mention inventory. The consolidated balance sheet at December 31, 2023 has no inventory line item among its current assets."
+    }
+  },
+  "request_key": "a7848946c7c24a7fff3df18123eda03a4a47571770dbac135f0e085194237d8e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027632675",
+    "input_tokens": 106709,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 695
+  }
+}

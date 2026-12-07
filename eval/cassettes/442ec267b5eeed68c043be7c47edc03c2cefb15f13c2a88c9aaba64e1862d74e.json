@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora's FY2023 net profit margin was about 0.66%: net income of $1,732.6 million [60] divided by revenue of $262,173.4 million [59], which gives roughly 0.661%.",
+    "caveats": [
+      "Net income here is consolidated net income including noncontrolling interests; net income attributable to Cencora, Inc. was $1,745,293 thousand, which would give a margin of about 0.67%."
+    ],
+    "claims": [
+      {
+        "display": "0.66%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001140859-23-000197#8#0011",
+          "quote": "Net income | 1,732,576 | 1,666,540 | 1,544,608",
+          "type": "chunk"
+        },
+        "text": "Cencora's FY2023 net profit margin (net income divided by revenue) was about 0.661%.",
+        "unit": "percent",
+        "value": "0.661"
+      },
+      {
+        "display": "$1,732.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001140859-23-000197#8#0011",
+          "quote": "Net income | 1,732,576 | 1,666,540 | 1,544,608",
+          "type": "chunk"
+        },
+        "text": "Cencora's FY2023 net income was $1,732,576 thousand.",
+        "unit": "USD thousands",
+        "value": "1732576"
+      },
+      {
+        "display": "$262,173.4 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001140859-23-000197#8#0010",
+          "quote": "Revenue | $262,173,411 | $238,587,006 | $213,988,843",
+          "type": "chunk"
+        },
+        "text": "Cencora's FY2023 revenue was $262,173,411 thousand.",
+        "unit": "USD thousands",
+        "value": "262173411"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "442ec267b5eeed68c043be7c47edc03c2cefb15f13c2a88c9aaba64e1862d74e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004382435",
+    "input_tokens": 80352,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1390
+  }
+}

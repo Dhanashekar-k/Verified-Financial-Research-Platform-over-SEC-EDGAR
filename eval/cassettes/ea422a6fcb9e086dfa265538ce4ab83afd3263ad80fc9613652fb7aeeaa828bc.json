@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total current liabilities were mixed over FY2021 to FY2023. They rose from {c1} at the end of FY2021 to {c2} at the end of FY2022, then fell to {c3} at the end of FY2023 [1][2][3]. The peak was FY2022. There was one year-over-year increase (FY2022 over FY2021) and one decrease (FY2023 under FY2022) [1][2][3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$682.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1470953562207000225",
+          "fact_ids": [
+            -1470953562207000225
+          ],
+          "type": "expr"
+        },
+        "text": "Total current liabilities were {c1} at the end of FY2021.",
+        "unit": "USD",
+        "value": "682200000.0000"
+      },
+      {
+        "display": "$789.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2695092661748081848",
+          "fact_ids": [
+            -2695092661748081848
+          ],
+          "type": "expr"
+        },
+        "text": "Total current liabilities were {c2} at the end of FY2022, the peak of the three years.",
+        "unit": "USD",
+        "value": "789800000.0000"
+      },
+      {
+        "display": "$661.3 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6931261701143902463",
+          "fact_ids": [
+            6931261701143902463
+          ],
+          "type": "expr"
+        },
+        "text": "Total current liabilities were {c3} at the end of FY2023.",
+        "unit": "USD",
+        "value": "661300000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ea422a6fcb9e086dfa265538ce4ab83afd3263ad80fc9613652fb7aeeaa828bc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000397780",
+    "input_tokens": 629,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1378
+  }
+}

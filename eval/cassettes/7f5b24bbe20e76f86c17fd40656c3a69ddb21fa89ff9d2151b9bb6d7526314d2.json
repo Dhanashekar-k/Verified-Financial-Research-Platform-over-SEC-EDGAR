@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give noncurrent long-term debt at fiscal year-end 2021 for Edwards Lifesciences, PPG Industries or Xylem, so the three companies cannot be ranked from it.",
+    "caveats": [
+      "The question's measure could not be computed from XBRL facts; this answer relies only on passage text.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "PPG borrowed under its 2021 term loan credit agreement in June and in December 2021, and its revolving credit agreement had no amounts outstanding at December 31, 2021",
+        "PPG states that its commercial paper borrowings are classified as long-term debt",
+        "Xylem's 2019 Credit Facility was undrawn and no commercial paper was outstanding at December 31, 2021",
+        "Xylem issued senior notes in 2020 due in 2028 and 2031",
+        "Edwards Lifesciences has a 4.300% Senior Notes due 2028, but the passages give no debt balance for it"
+      ],
+      "missing": [
+        "Noncurrent long-term debt balance at December 31, 2021 for Edwards Lifesciences",
+        "Noncurrent long-term debt balance at December 31, 2021 for PPG Industries",
+        "Noncurrent long-term debt balance at December 31, 2021 for Xylem",
+        "Balance-sheet or debt-note figures from each company's fiscal 2021 filing"
+      ],
+      "reason": "None of the passages states noncurrent long-term debt at the end of fiscal 2021 for any of the three companies, so the requested ranking cannot be made."
+    }
+  },
+  "request_key": "7f5b24bbe20e76f86c17fd40656c3a69ddb21fa89ff9d2151b9bb6d7526314d2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001099280",
+    "input_tokens": 13424,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1625
+  }
+}

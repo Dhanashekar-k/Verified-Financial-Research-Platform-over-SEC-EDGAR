@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Dynamics had more long-term debt at FY2021 year-end, $10.5 billion [1], compared with $189.9 million for A. O. Smith [2]. The gap is $10.3 billion [3], with General Dynamics ahead.",
+    "caveats": [
+      "Gap is General Dynamics minus A. O. Smith, both at FY2021 year-end."
+    ],
+    "claims": [
+      {
+        "display": "$10.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8124171843553944945",
+          "fact_ids": [
+            8124171843553944945
+          ],
+          "type": "expr"
+        },
+        "text": "General Dynamics long-term debt at FY2021 end was $10.5 billion.",
+        "unit": "USD",
+        "value": "10490000000.0000"
+      },
+      {
+        "display": "$189.9 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1738895724343164907",
+          "fact_ids": [
+            1738895724343164907
+          ],
+          "type": "expr"
+        },
+        "text": "A. O. Smith long-term debt at FY2021 end was $189.9 million.",
+        "unit": "USD",
+        "value": "189900000.0000"
+      },
+      {
+        "display": "$10.3 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8124171843553944945 - f:1738895724343164907",
+          "fact_ids": [
+            8124171843553944945,
+            1738895724343164907
+          ],
+          "type": "expr"
+        },
+        "text": "General Dynamics long-term debt exceeded A. O. Smith's by $10.3 billion at FY2021 end.",
+        "unit": "USD",
+        "value": "10300100000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "267b82c90a4041f491f8d19941bb76139b60deaa6761d5a96ad05159bf401a7d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000314585",
+    "input_tokens": 636,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1056
+  }
+}

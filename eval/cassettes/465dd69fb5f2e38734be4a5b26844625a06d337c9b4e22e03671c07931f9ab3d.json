@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include Booking Holdings' total assets or the split of its debt between current and noncurrent portions at December 31, 2022, so the debt-to-assets ratio cannot be calculated from them. The passages give the aggregate principal of senior notes as $12.5 billion [7] and the carrying value of Euro-denominated debt as $7.6 billion [8].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "At December 31, 2022, outstanding senior notes had an aggregate principal amount of $12.5 billion, with $500 million payable within the next twelve months.",
+        "At December 31, 2022, the carrying value of the Euro-denominated debt was $7.6 billion."
+      ],
+      "missing": [
+        "Total assets at December 31, 2022 from the Consolidated Balance Sheet.",
+        "Current debt (current portion of long-term debt) and noncurrent long-term debt at December 31, 2022 from the Consolidated Balance Sheet."
+      ],
+      "reason": "The passages do not report total assets or the current portion of debt at December 31, 2022, so the requested ratio cannot be computed."
+    }
+  },
+  "request_key": "465dd69fb5f2e38734be4a5b26844625a06d337c9b4e22e03671c07931f9ab3d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001841935",
+    "input_tokens": 33662,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 566
+  }
+}

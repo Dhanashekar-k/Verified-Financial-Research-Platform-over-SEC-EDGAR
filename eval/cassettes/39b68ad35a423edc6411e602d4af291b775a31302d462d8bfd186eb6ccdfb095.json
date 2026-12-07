@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Arthur J. Gallagher originally reported total current assets of {c1} at December 31, 2022 [1]. The 2022 figure was later revised to {c2} [2], a restatement that is shown in the 2023 10-K balance sheet.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The 2022 total current assets were restated; the latest figure is the revised 2022 amount shown in the 2023 10-K balance sheet comparative column."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-002456#8#0006",
+          "quote": "Total current assets | 22,834.6 | 17,670.4",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2022, as originally reported: 22,834.6 (in millions).",
+        "unit": "USD millions",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-013370#8#0006",
+          "quote": "Total current assets | 32,116.1 | 22,285.2",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2022, as revised in the 2023 10-K: 22,285.2 (in millions).",
+        "unit": "USD millions",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "39b68ad35a423edc6411e602d4af291b775a31302d462d8bfd186eb6ccdfb095",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001704830",
+    "input_tokens": 25245,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1683
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Leidos's FY2022 inventory turnover was about 43.9x. Cost of revenues was $12,312 million [7], and average inventory was $280.5 million, the mean of $274 million at December 31, 2021 and $287 million at December 30, 2022 [49]. Dividing $12,312 million by $280.5 million gives roughly 43.9x.",
+    "caveats": [
+      "Turnover uses the average of the start-of-year (December 31, 2021: $274 million) and end-of-year (December 30, 2022: $287 million) inventory balances, as the question defines."
+    ],
+    "claims": [
+      {
+        "display": "43.9x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001336920-23-000015#7#0006",
+          "quote": "Cost of revenues | 12,312 | 11,723",
+          "type": "chunk"
+        },
+        "text": "Leidos's FY2022 inventory turnover (cost of revenues divided by average inventory) was about 43.9x.",
+        "unit": "ratio",
+        "value": "43.89"
+      },
+      {
+        "display": "$287 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001336920-23-000015#8#0008",
+          "quote": "Inventory, net | 287 | 274",
+          "type": "chunk"
+        },
+        "text": "Inventory, net was $287 million as of December 30, 2022.",
+        "unit": "USD millions",
+        "value": "287"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bcb61d8904ba36442f1f830ce3fcbc47de3594df9cfadc969c8d326fca2b53e4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004384885",
+    "input_tokens": 81441,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1182
+  }
+}

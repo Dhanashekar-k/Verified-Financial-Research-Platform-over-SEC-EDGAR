@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Three of Boeing's FY2022 revenue categories exceed 20% of total revenue of $66,608 million [2]: Commercial Airplanes at about 38.8% ($25,867 million), Defense, Space & Security at about 34.8% ($23,162 million), and Global Services at about 26.4% ($17,611 million). Boeing Capital (about 0.3%) and the unallocated and eliminations line do not. The passages break revenue down by segment, not by product or service category, so these segments are the closest match.",
+    "caveats": [
+      "The passages report revenue by segment, not by product or service category. Sales of products ($55,893 million, about 83.9%) exceeds 20%, but sales of services ($10,715 million, about 16.1%) does not. Segment-level results are used here as the category breakdown."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+          "quote": "Commercial Airplanes | $25,867 | $19,493 | $16,162",
+          "type": "chunk"
+        },
+        "text": "Yes, three Boeing FY2022 revenue categories (segments) each exceed 20% of total revenue: Commercial Airplanes, Defense, Space & Security, and Global Services.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "38.8%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+          "quote": "Commercial Airplanes | $25,867 | $19,493 | $16,162",
+          "type": "chunk"
+        },
+        "text": "Commercial Airplanes revenue was about 38.8% of Boeing's FY2022 total revenue.",
+        "unit": "percent",
+        "value": "38.8"
+      },
+      {
+        "display": "34.8%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+          "quote": "Defense, Space & Security | 23,162 | 26,540 | 26,257",
+          "type": "chunk"
+        },
+        "text": "Defense, Space & Security revenue was about 34.8% of Boeing's FY2022 total revenue.",
+        "unit": "percent",
+        "value": "34.8"
+      },
+      {
+        "display": "26.4%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p62#0000",
+          "quote": "Global Services | 17,611 | 16,328 | 15,543",
+          "type": "chunk"
+        },
+        "text": "Global Services revenue was about 26.4% of Boeing's FY2022 total revenue.",
+        "unit": "percent",
+        "value": "26.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a829ecfa4bcc0107ac2ca25d8bc92d6b3136a7be2bfc18235cef988fdfdd0dab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001090585",
+    "input_tokens": 12325,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1828
+  }
+}

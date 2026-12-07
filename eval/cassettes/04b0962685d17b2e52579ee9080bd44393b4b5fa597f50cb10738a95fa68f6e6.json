@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Among the four companies, COSTAR GROUP, INC. had the lowest net cash provided by operating activities in FY2021, at {c1} [1]. Its income tax expense for FY2021 was {c2} [2], as originally filed. Both figures were later restated: the latest restated operating cash flow is {c3} [3] and the latest restated income tax expense is {c4} [4].",
+    "caveats": [
+      "Figures for the comparison are as originally filed; both COSTAR figures were later restated and the restated values are shown separately.",
+      "Comparison covers only the four companies named in the question."
+    ],
+    "claims": [
+      {
+        "display": "$469.7 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-636997429235317696",
+          "fact_ids": [
+            -636997429235317696
+          ],
+          "type": "expr"
+        },
+        "text": "COSTAR GROUP, INC. net cash provided by operating activities for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "469731000.0000"
+      },
+      {
+        "display": "$111.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2912844909163972881",
+          "fact_ids": [
+            2912844909163972881
+          ],
+          "type": "expr"
+        },
+        "text": "COSTAR GROUP, INC. income tax expense for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "111404000.0000"
+      },
+      {
+        "display": "$469.7 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2026514955444345385",
+          "fact_ids": [
+            2026514955444345385
+          ],
+          "type": "expr"
+        },
+        "text": "The latest restated net cash provided by operating activities for COSTAR GROUP, INC. FY2021 is {c3}.",
+        "unit": "USD",
+        "value": "469700000.0000"
+      },
+      {
+        "display": "$111.4 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5655508919472439804",
+          "fact_ids": [
+            5655508919472439804
+          ],
+          "type": "expr"
+        },
+        "text": "The latest restated income tax expense for COSTAR GROUP, INC. FY2021 is {c4}.",
+        "unit": "USD",
+        "value": "111400000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "04b0962685d17b2e52579ee9080bd44393b4b5fa597f50cb10738a95fa68f6e6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000622030",
+    "input_tokens": 1879,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2025
+  }
+}

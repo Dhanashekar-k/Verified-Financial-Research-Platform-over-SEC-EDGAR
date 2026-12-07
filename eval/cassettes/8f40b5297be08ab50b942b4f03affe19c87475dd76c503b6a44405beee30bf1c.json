@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Grainger's SG&A increased in each year from FY2021 to FY2023, rising from $3.2 billion [1] to $3.6 billion [2] and then to $3.9 billion [3]. The trend is increasing, FY2023 is the peak, and there were two year-over-year increases [1][2][3].",
+    "caveats": [
+      "The increasing direction, the FY2023 peak and the count of two year-over-year increases are read from the three figures above; no growth rate was computed."
+    ],
+    "claims": [
+      {
+        "display": "$3.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8859576825475259186",
+          "fact_ids": [
+            -8859576825475259186
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. GRAINGER, INC. SG&A for FY2021 was $3.2 billion.",
+        "unit": "USD",
+        "value": "3173000000.0000"
+      },
+      {
+        "display": "$3.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:601951744474395367",
+          "fact_ids": [
+            601951744474395367
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. GRAINGER, INC. SG&A for FY2022 was $3.6 billion.",
+        "unit": "USD",
+        "value": "3634000000.0000"
+      },
+      {
+        "display": "$3.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8390776763972512455",
+          "fact_ids": [
+            8390776763972512455
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. GRAINGER, INC. SG&A for FY2023 was $3.9 billion, the highest of the three years.",
+        "unit": "USD",
+        "value": "3931000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8f40b5297be08ab50b942b4f03affe19c87475dd76c503b6a44405beee30bf1c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000378385",
+    "input_tokens": 642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1310
+  }
+}

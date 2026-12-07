@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as shown on each balance sheet.",
+      "Rank the three companies by current debt at fiscal year-end 2022, then report operating cash flow for the top-ranked company in fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Otis Worldwide Corp"
+      },
+      {
+        "cik": null,
+        "mention": "Baker Hughes Co"
+      },
+      {
+        "cik": null,
+        "mention": "Keurig Dr Pepper Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt",
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "ac0f4f007d3a93f46c25e8c3f52609bacde184c0c412001908b910e9f1c79ee7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159845",
+    "input_tokens": 146,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 489
+  }
+}

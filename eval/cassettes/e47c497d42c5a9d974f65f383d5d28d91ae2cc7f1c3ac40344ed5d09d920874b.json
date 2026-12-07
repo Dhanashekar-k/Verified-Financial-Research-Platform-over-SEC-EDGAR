@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan's cost of revenue did not decline in fiscal 2022. It grew {c1} from FY2021 [1].",
+    "caveats": [
+      "The material does not explain what caused the change in cost of revenue in fiscal 2022.",
+      "Growth is measured from FY2021.",
+      "The passages discuss cost of sales changes only for 2023 compared with 2022, not for 2022 compared with 2021."
+    ],
+    "claims": [
+      {
+        "display": "42.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7221375492932208881 - f:4113797788805971780) / f:4113797788805971780",
+          "fact_ids": [
+            7221375492932208881,
+            4113797788805971780
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue grew {c1} in FY2022 compared with FY2021.",
+        "unit": "ratio",
+        "value": "0.4253811797320190974896041891"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e47c497d42c5a9d974f65f383d5d28d91ae2cc7f1c3ac40344ed5d09d920874b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001678180",
+    "input_tokens": 24192,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1787
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Capital expenditure intensity for FY2023 was about 3.2% of net sales: capex of $129.06 million [1] divided by net sales of $4.02 billion [2].",
+    "caveats": [
+      "Capex is taken as cash expenditures for property and equipment from the cash flow statement; the filing does not define a capex intensity ratio."
+    ],
+    "claims": [
+      {
+        "display": "$129.06 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001437749-24-005040#8#0020",
+          "quote": "Expenditures for property and equipment | (129,060) | (86,188) | (109,992)",
+          "type": "chunk"
+        },
+        "text": "Generac's FY2023 expenditures for property and equipment (capex) were $129,060 thousand.",
+        "unit": "USD thousands",
+        "value": "129060"
+      },
+      {
+        "display": "$4.02 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001437749-24-005040#8#0011",
+          "quote": "Net sales | $4,022,667 | $4,564,737 | $3,737,184",
+          "type": "chunk"
+        },
+        "text": "Generac's FY2023 net sales were $4,022,667 thousand.",
+        "unit": "USD thousands",
+        "value": "4022667"
+      },
+      {
+        "display": "3.2%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001437749-24-005040#8#0020",
+          "quote": "Expenditures for property and equipment | (129,060) | (86,188) | (109,992)",
+          "type": "chunk"
+        },
+        "text": "Generac's FY2023 capital expenditure intensity (capex divided by net sales) was about 3.2%.",
+        "unit": "percent",
+        "value": "3.21"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6aeb869fdb5b47b613e9e88995ebf25a15c615ff973ae27be5e0b5d53db4a355",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004631785",
+    "input_tokens": 86329,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1192
+  }
+}

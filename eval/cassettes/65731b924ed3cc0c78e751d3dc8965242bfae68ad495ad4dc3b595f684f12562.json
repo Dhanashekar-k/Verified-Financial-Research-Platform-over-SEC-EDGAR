@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Xylem's FY2021 quick ratio is about 1.66, calculated as (cash and cash equivalents of $1,349 million plus receivables of $953 million) divided by total current liabilities of $1,391 million [77]. The passages do not report a quick ratio, so this is derived from the balance sheet. Excluding only inventories instead gives about 1.77.",
+    "caveats": [
+      "Quick ratio is not reported in the passages; it is derived. Using (current assets - inventories) / current liabilities instead gives about 1.77 ((3,160 - 700) / 1,391).",
+      "Balance sheet figures are in USD millions as of December 31, 2021."
+    ],
+    "claims": [
+      {
+        "display": "1.66x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001524472-22-000009#8#0010",
+          "quote": "Total current liabilities | 1,391 | 1,956",
+          "type": "chunk"
+        },
+        "text": "Xylem's quick ratio for fiscal year 2021 is about 1.66, computed as (cash and cash equivalents $1,349M + receivables $953M) / total current liabilities $1,391M.",
+        "unit": "ratio",
+        "value": "1.66"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "65731b924ed3cc0c78e751d3dc8965242bfae68ad495ad4dc3b595f684f12562",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.005052385",
+    "input_tokens": 94906,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1159
+  }
+}

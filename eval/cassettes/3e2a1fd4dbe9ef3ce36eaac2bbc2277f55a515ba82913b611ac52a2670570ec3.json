@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Super Micro Computer's return on assets for fiscal 2023 was about 17.4%, calculated as net income of $640.0 million [47] divided by year-end total assets of $3,674.7 million [44]. Using average total assets instead would give roughly 18.6%.",
+    "caveats": [
+      "ROA here uses year-end total assets; the passages do not define ROA, so this is a derived figure. Using average total assets of $3,439.9 million (June 30, 2022 total assets of $3,205,077 thousand) gives about 18.6%."
+    ],
+    "claims": [
+      {
+        "display": "$640.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001375365-23-000036#8#0008",
+          "quote": "Net income | $639,998 | $285,163 | $111,865",
+          "type": "chunk"
+        },
+        "text": "Net income for fiscal 2023 was $639,998 thousand.",
+        "unit": "USD thousands",
+        "value": "639998"
+      },
+      {
+        "display": "$3,674.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001375365-23-000036#8#0005",
+          "quote": "Total assets | $3,674,729 | $3,205,077",
+          "type": "chunk"
+        },
+        "text": "Total assets as of June 30, 2023 were $3,674,729 thousand.",
+        "unit": "USD thousands",
+        "value": "3674729"
+      },
+      {
+        "display": "17.4%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001375365-23-000036#8#0008",
+          "quote": "Net income | $639,998 | $285,163 | $111,865",
+          "type": "chunk"
+        },
+        "text": "Return on assets for fiscal 2023 is net income divided by year-end total assets: 639,998 / 3,674,729, about 17.4%.",
+        "unit": "percent",
+        "value": "17.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3e2a1fd4dbe9ef3ce36eaac2bbc2277f55a515ba82913b611ac52a2670570ec3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004874885",
+    "input_tokens": 88761,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1678
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Yes. Three of Boeing's four reportable segments each exceeded 20% of FY2022 total revenue of $66,608 million [24]:\n\n- **Commercial Airplanes (BCA):** $25,867 million, about 39% of revenue [31].\n- **Defense, Space & Security (BDS):** $23,162 million, about 35% [37].\n- **Global Services (BGS):** $17,611 million, about 26% [40].\n\nBoeing Capital was only $199 million, well under 20% [24]. The passages also split revenue into products ($55,893 million, about 84%) and services ($10,715 million, about 16%), so products as a whole exceed 20% and services do not [55].",
+    "caveats": [
+      "Percentages for the segments are computed from segment revenue divided by total revenue; the filing also states 39%, 35% and 26% directly.",
+      "The answer treats reportable segments as the product/service categories. The filing does not break revenue into narrower product categories (for example by aircraft model)."
+    ],
+    "claims": [
+      {
+        "display": "$66,608 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p24",
+          "quote": "$66,608",
+          "type": "chunk"
+        },
+        "text": "Boeing's total revenues for FY2022 were $66,608 million.",
+        "unit": "USD millions",
+        "value": "66608"
+      },
+      {
+        "display": "about 39%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p31",
+          "quote": "$25,867",
+          "type": "chunk"
+        },
+        "text": "Commercial Airplanes revenue of $25,867 million was about 39% of Boeing's FY2022 total revenue, above 20%.",
+        "unit": "percent",
+        "value": "38.8"
+      },
+      {
+        "display": "about 35%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p37",
+          "quote": "$23,162",
+          "type": "chunk"
+        },
+        "text": "Defense, Space & Security revenue of $23,162 million was about 35% of Boeing's FY2022 total revenue, above 20%.",
+        "unit": "percent",
+        "value": "34.8"
+      },
+      {
+        "display": "about 26%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p40",
+          "quote": "$17,611",
+          "type": "chunk"
+        },
+        "text": "Global Services revenue of $17,611 million was about 26% of Boeing's FY2022 total revenue, above 20%.",
+        "unit": "percent",
+        "value": "26.4"
+      },
+      {
+        "display": "$199 million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p41",
+          "quote": "$199",
+          "type": "chunk"
+        },
+        "text": "Boeing Capital revenue was $199 million in FY2022, far below 20% of total revenue.",
+        "unit": "USD millions",
+        "value": "199"
+      },
+      {
+        "display": "about 84%",
+        "id": "c6",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p55",
+          "quote": "$55,893",
+          "type": "chunk"
+        },
+        "text": "Sales of products were $55,893 million, about 84% of total revenue, while sales of services were $10,715 million, about 16%.",
+        "unit": "percent",
+        "value": "83.9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8b73c367e99a562bac255eef13c37187f7febd9dab7119d5fb4a4941163a7d48",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.19005435",
+    "input_tokens": 180751,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1826
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For long-lived assets other than goodwill, Halliburton first groups individual assets at the lowest level for which identifiable cash flows are largely independent, then compares estimated future undiscounted cash flows from the asset group to its carrying amount; if those cash flows are less, it determines fair value using a discounted cash flow analysis and records any excess of carrying amount over fair value as an impairment [1][2]. Tests occur when events or changes in circumstances indicate the carrying value may not be recoverable [2]. For goodwill, the company tests each reporting unit (which equals its two reportable segments, Completion and Production and Drilling and Evaluation) annually during the third quarter, or more often when indicators exist, by comparing the reporting unit's estimated fair value, from a discounted cash flow analysis, with its carrying value including goodwill; an impairment loss is recorded only if carrying amount exceeds fair value [2][3]. The key difference is that long-lived assets use a recoverability screen on undiscounted cash flows before any fair value measurement, while goodwill is compared directly at the reporting-unit level against fair value on a scheduled annual basis [2][3].",
+    "caveats": [
+      "Goodwill testing is described in the MD&A passage; the long-lived asset grouping and undiscounted cash flow screen are described in the same section."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000045012-21-000009#7#0028",
+          "quote": "We then compare estimated future undiscounted cash flows expected to result from the use and eventual disposition of the asset group to its carrying amount.",
+          "type": "chunk"
+        },
+        "text": "For long-lived assets other than goodwill, Halliburton groups assets at the lowest level with largely independent cash flows, compares undiscounted cash flows to carrying amount, and if lower, measures fair value with a discounted cash flow analysis and records any excess carrying amount over fair value as an impairment.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000045012-21-000009#7#0027",
+          "quote": "We conduct impairment tests on long-lived assets, other than goodwill, whenever events or changes in circumstances indicate that the carrying value may not be recoverable.",
+          "type": "chunk"
+        },
+        "text": "Long-lived assets other than goodwill are tested for impairment whenever events or changes in circumstances indicate that the carrying value may not be recoverable.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000045012-21-000009#7#0028",
+          "quote": "We perform our goodwill impairment assessment for each reporting unit, which is the same as our reportable segments, the Completion and Production division and the Drilling and Evaluation division, comparing the estimated fair value of each reporting unit to the reporting unit's carrying value, including goodwill.",
+          "type": "chunk"
+        },
+        "text": "Goodwill is tested annually during the third quarter, or more frequently when events indicate impairment; each reporting unit's estimated fair value (from a discounted cash flow analysis) is compared with its carrying value including goodwill, and an impairment loss is recorded only if carrying amount exceeds fair value. The reporting units are the same as the two reportable segments.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e442ffc5e9af5643541e82acf903d26e906ee090fc9a7ec042c7ca3e8117b912",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003265535",
+    "input_tokens": 59189,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1155
+  }
+}

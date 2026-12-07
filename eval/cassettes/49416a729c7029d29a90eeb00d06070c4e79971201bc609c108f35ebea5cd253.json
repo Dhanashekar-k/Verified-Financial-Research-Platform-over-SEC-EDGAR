@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "W.W. Grainger's net cash provided by operating activities increased in each year from FY2021 to FY2023, so the trend is increasing rather than mixed. It was $937.0 million in FY2021 [1], $1.3 billion in FY2022 [2], and $2.0 billion in FY2023 [3]. The peak was FY2023 [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$937.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2581676271620076615",
+          "fact_ids": [
+            -2581676271620076615
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow was $937.0 million in FY2021.",
+        "unit": "USD",
+        "value": "937000000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2081140266974312927",
+          "fact_ids": [
+            2081140266974312927
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow was $1.3 billion in FY2022.",
+        "unit": "USD",
+        "value": "1333000000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4540130811262066938",
+          "fact_ids": [
+            4540130811262066938
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow was $2.0 billion in FY2023, the highest of the three years.",
+        "unit": "USD",
+        "value": "2031000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "49416a729c7029d29a90eeb00d06070c4e79971201bc609c108f35ebea5cd253",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000339285",
+    "input_tokens": 660,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1150
+  }
+}

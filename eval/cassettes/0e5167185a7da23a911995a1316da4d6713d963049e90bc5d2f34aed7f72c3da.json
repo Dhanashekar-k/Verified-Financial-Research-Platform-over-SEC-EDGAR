@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Motorola Solutions, Inc.'s days sales outstanding for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "59.0 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(365 * ((f:-7052738243467425594 + f:-3976733521155646739) / 2)) / f:-2611330933660958892",
+          "fact_ids": [
+            -7052738243467425594,
+            -3976733521155646739,
+            -2611330933660958892
+          ],
+          "type": "expr"
+        },
+        "text": "Motorola Solutions, Inc.'s days sales outstanding for fiscal year 2023 was {c1}.",
+        "unit": "ratio",
+        "value": "59.04088995790739627179795550"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0e5167185a7da23a911995a1316da4d6713d963049e90bc5d2f34aed7f72c3da",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000219980",
+    "input_tokens": 343,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 724
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The California Department of Pesticide Regulation (DPR) matter, which alleged misbranded and/or unregistered pesticide sales, was resolved on December 31, 2020, when the Company and DPR reached a final settlement under which the Company agreed to pay a penalty of $90,401 [1]. DPR had originally offered to settle for approximately $134,000 [1]. For environmental proceedings involving a governmental authority, the company uses a threshold of $1 million [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The threshold statement in the fiscal 2020 10-K refers to recent SEC amendments; the cited passage is from the fiscal 2020 filing (accession 0000089800-21-000010)."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000089800-21-000010#3#0000",
+          "quote": "On December 31, 2020, the Company and DPR reached a final settlement to resolve the matter, pursuant to which the Company agreed to pay a penalty of $90,401.",
+          "type": "chunk"
+        },
+        "text": "On December 31, 2020, the Company and DPR reached a final settlement, under which the Company agreed to pay a penalty of $90,401.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000089800-21-000010#3#0000",
+          "quote": "the Company will be using a threshold of $1 million for such proceedings",
+          "type": "chunk"
+        },
+        "text": "The Company uses a threshold of $1 million for environmental proceedings in which a governmental authority is a party and potential monetary sanctions are involved.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2d8f13395bdf5e20d9fda3eb07de07da7fc88e53e7a031382e83d84f0fbb9f13",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001008030",
+    "input_tokens": 16729,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 599
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report a gross profit figure for Extra Space Storage Inc. for fiscal 2021. The filing gives total revenues of $1,577,362 thousand and total expenses of $742,169 thousand [1][7][9], along with segment operating expenses and net operating income [29]. Gross profit is not defined in the filing, so I cannot state it without assuming a definition.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total revenues for 2021 were $1,577,362 thousand (passage 7).",
+        "Total expenses for 2021 were $742,169 thousand, including property operations of $368,608 thousand and tenant reinsurance expense of $29,488 thousand (passages 9 and 41).",
+        "Total segment net operating income for 2021 was $1,113,002 thousand (passage 167)."
+      ],
+      "missing": [
+        "A gross profit line or cost of revenue figure in the income statement, or a stated definition of gross profit that would allow it to be computed from the reported line items."
+      ],
+      "reason": "The filing does not report a gross profit line or a cost of revenue figure, and gross profit is not defined in the passages."
+    }
+  },
+  "request_key": "074a4f7db24149f02153eabf8d04e14349f23b74c58bdf5d02f09e676f671374",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004269435",
+    "input_tokens": 81687,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 671
+  }
+}

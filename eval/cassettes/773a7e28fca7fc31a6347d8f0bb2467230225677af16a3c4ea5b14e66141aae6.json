@@ -1,0 +1,63 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Las Vegas Strip Resorts had the highest Adjusted Property EBITDAR contribution in FY2022, at $3,142,308 thousand (about $3.1 billion), ahead of Regional Operations at $1,294,630 thousand (about $1.3 billion) [13]. MGM China was a loss of $203,136 thousand [13].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p13",
+          "quote": "Las Vegas Strip Resorts \n$ \n877,052  $ \n698,739  $ \n3,142,308  $ \n1,738,211",
+          "type": "chunk"
+        },
+        "text": "Las Vegas Strip Resorts had the highest Adjusted Property EBITDAR in FY2022 of $3,142,308 thousand (about $3.1 billion), the highest of any region.",
+        "unit": "USD thousands",
+        "value": "3142308"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p13",
+          "quote": "Regional Operations \n \n319,517   \n309,250   \n1,294,630   \n1,217,814",
+          "type": "chunk"
+        },
+        "text": "Regional Operations had FY2022 Adjusted Property EBITDAR of $1,294,630 thousand, the second highest.",
+        "unit": "USD thousands",
+        "value": "1294630"
+      },
+      {
+        "display": "$203,136 thousand loss",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p13",
+          "quote": "(203,136)",
+          "type": "chunk"
+        },
+        "text": "MGM China had an FY2022 Adjusted Property EBITDAR loss of $203,136 thousand.",
+        "unit": "USD thousands",
+        "value": "-203136"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "773a7e28fca7fc31a6347d8f0bb2467230225677af16a3c4ea5b14e66141aae6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.02450835",
+    "input_tokens": 20855,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 696
+  }
+}

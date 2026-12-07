@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show Martin Marietta's current liabilities. The only current-liabilities figures are in passage [8], which does not name the company. It reports current liabilities of $9,523 million in 2022 and $9,035 million in 2021, a change of $488 million, or about 5.4%.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [8] (FY2022 10-K): current liabilities of $9,523 million at December 31, 2022 versus $9,035 million at December 31, 2021, a change of $488 million (about 5.4%). The filer is not named in the passage."
+      ],
+      "missing": [
+        "A passage from Martin Marietta's FY2022 10-K (or equivalent filing) reporting total current liabilities for December 31, 2022 and December 31, 2021."
+      ],
+      "reason": "None of the passages identify Martin Marietta, so the figures cannot be attributed to the company named in the question. The only relevant current-liabilities data (passage [8]) is for an unnamed filer."
+    }
+  },
+  "request_key": "10ee01a73dcf061c3cf249ee62f9d0ba6b1efe7eacbb00d277c9edb1a3051854",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000433985",
+    "input_tokens": 4023,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 862
+  }
+}

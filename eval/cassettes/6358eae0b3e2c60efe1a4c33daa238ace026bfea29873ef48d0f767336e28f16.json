@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material contains no inventory figures for Williams, Targa Resources or Kinder Morgan, so I cannot identify which company had the highest year-end 2021 inventory. For reference only, the filing text reports Williams' cash dividends on common stock for the year ended December 31, 2021 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No year-end 2021 inventory figure for Williams, Targa Resources or Kinder Morgan appears in the material, so the company with the highest inventory could not be selected.",
+      "The dividend figure is Williams' only and is not confirmed as the answer for the selected company."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000107263-23-000007#8#0015",
+          "quote": "Cash dividends \u2013 common stock ($1.64 per share) | \u2014 | \u2014 | \u2014 | (1,992) | \u2014 | \u2014 | (1,992) | \u2014 | (1,992)",
+          "type": "chunk"
+        },
+        "text": "Williams' cash dividends on common stock were 1,992 (in millions), $1.64 per share, for the year ended December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6358eae0b3e2c60efe1a4c33daa238ace026bfea29873ef48d0f767336e28f16",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001297980",
+    "input_tokens": 13533,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2398
+  }
+}

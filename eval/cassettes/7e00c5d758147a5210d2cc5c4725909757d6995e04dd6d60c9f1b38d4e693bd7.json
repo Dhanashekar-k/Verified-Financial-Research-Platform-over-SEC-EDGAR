@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SLB generated the most cash from operating activities in 2021, at {c1} [1]. Halliburton was next at {c4} [4] and Martin Marietta at {c3} [3]. SLB's research and development spending in 2021 was {c2} [2].",
+    "caveats": [
+      "No research and development expense figure was found for Martin Marietta Materials in 2021.",
+      "No research and development expense figure was found for Halliburton in 2021."
+    ],
+    "claims": [
+      {
+        "display": "$4.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2989952424961289094",
+          "fact_ids": [
+            2989952424961289094
+          ],
+          "type": "expr"
+        },
+        "text": "SLB generated the most operating cash flow of the three companies in 2021, at {c1}.",
+        "unit": "USD",
+        "value": "4651000000.0000"
+      },
+      {
+        "display": "$554.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-369664920063848053",
+          "fact_ids": [
+            -369664920063848053
+          ],
+          "type": "expr"
+        },
+        "text": "SLB's research and development expense in 2021 was {c2}.",
+        "unit": "USD",
+        "value": "554000000.0000"
+      },
+      {
+        "display": "$1.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1738801606570720958",
+          "fact_ids": [
+            1738801606570720958
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials generated {c3} of operating cash flow in 2021.",
+        "unit": "USD",
+        "value": "1137700000.0000"
+      },
+      {
+        "display": "$1.9 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7386920640348569214",
+          "fact_ids": [
+            -7386920640348569214
+          ],
+          "type": "expr"
+        },
+        "text": "Halliburton generated {c4} of operating cash flow in 2021.",
+        "unit": "USD",
+        "value": "1911000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7e00c5d758147a5210d2cc5c4725909757d6995e04dd6d60c9f1b38d4e693bd7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000403380",
+    "input_tokens": 1006,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1325
+  }
+}

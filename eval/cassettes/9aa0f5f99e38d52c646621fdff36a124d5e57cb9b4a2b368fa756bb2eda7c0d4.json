@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Capital expenditures fell by {c1} from fiscal year 2021 to fiscal year 2022 [1]. The percentage change is measured from FY2021. The dollar change is not in the material, so it is not stated.",
+    "caveats": [
+      "The dollar change in capital expenditures between FY2021 and FY2022 is not available in the numeric results, so only the percentage change is given."
+    ],
+    "claims": [
+      {
+        "display": "-7.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3890837720957169431 - f:-2841288966070925890) / f:-2841288966070925890",
+          "fact_ids": [
+            3890837720957169431,
+            -2841288966070925890
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures changed by {c1} from fiscal 2021 to fiscal 2022, measured from FY2021.",
+        "unit": "ratio",
+        "value": "-0.07367370343626555664103979952"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9aa0f5f99e38d52c646621fdff36a124d5e57cb9b4a2b368fa756bb2eda7c0d4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000273930",
+    "input_tokens": 322,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 944
+  }
+}

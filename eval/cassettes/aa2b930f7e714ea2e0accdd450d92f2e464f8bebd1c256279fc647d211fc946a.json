@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'ordered by total assets' as ranking the same companies on total assets for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": 4977,
+        "mention": "AFLAC INC"
+      },
+      {
+        "cik": 731766,
+        "mention": "UNITEDHEALTH GROUP INC"
+      },
+      {
+        "cik": 1051470,
+        "mention": "CROWN CASTLE INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "aa2b930f7e714ea2e0accdd450d92f2e464f8bebd1c256279fc647d211fc946a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000086570",
+    "input_tokens": 254,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 170
+  }
+}

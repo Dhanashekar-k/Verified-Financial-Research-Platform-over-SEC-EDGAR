@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Micron Technology had the lowest total current debt of the four companies at the end of fiscal year 2022, at {c1} [1]. Its dividends paid on common stock in fiscal year 2022 were {c2} [2].",
+    "caveats": [
+      "Total current debt is the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as shown on each balance sheet.",
+      "Bunge Global SA ($846.0 million), Danaher ($591.0 million) and Qualcomm ($1.9 billion) have higher total current debt than Micron.",
+      "No dividends paid figure was found for Danaher or Qualcomm; this does not affect the answer."
+    ],
+    "claims": [
+      {
+        "display": "$103.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7771599370609747299",
+          "fact_ids": [
+            -7771599370609747299
+          ],
+          "type": "expr"
+        },
+        "text": "Micron Technology's total current debt at the end of FY2022 was {c1}, the lowest of the four companies.",
+        "unit": "USD",
+        "value": "103000000.0000"
+      },
+      {
+        "display": "$461.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1314663555726685247",
+          "fact_ids": [
+            -1314663555726685247
+          ],
+          "type": "expr"
+        },
+        "text": "Micron Technology paid {c2} in dividends on common stock in fiscal year 2022.",
+        "unit": "USD",
+        "value": "461000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0dec3dc4407e0a91387ce780257de4f0596aa2c8f12b88fa38dc3eb0fc7917e2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000374680",
+    "input_tokens": 1592,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1093
+  }
+}

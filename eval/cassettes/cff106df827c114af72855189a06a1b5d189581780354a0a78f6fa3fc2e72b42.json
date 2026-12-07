@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a full answer. Only Bunge's FY2022 current debt appears: short-term debt, including the current portion of long-term debt, was $1,392 million at December 31, 2022 [1]. No passage gives FY2022 current debt for Micron, Danaher or Qualcomm, so the lowest of the four cannot be identified. No passage gives Bunge's FY2022 dividends paid on common stock either; the dividend figures in the passages belong to other companies.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Bunge: short-term debt, including the current portion of long-term debt, was $1,392 million at December 31, 2022 [1]."
+      ],
+      "missing": [
+        "FY2022 year-end current portion of long-term debt and short-term borrowings for Micron Technology, Danaher and Qualcomm",
+        "FY2022 dividends paid on common stock for the company with the lowest total current debt",
+        "Bunge's FY2022 dividends paid on common stock"
+      ],
+      "reason": "The passages cover only one of the four companies' FY2022 current debt and do not include the dividends paid on common stock for any company that could be the lowest-debt company."
+    }
+  },
+  "request_key": "cff106df827c114af72855189a06a1b5d189581780354a0a78f6fa3fc2e72b42",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000754335",
+    "input_tokens": 8945,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1159
+  }
+}

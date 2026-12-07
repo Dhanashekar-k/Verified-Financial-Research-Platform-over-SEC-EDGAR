@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing passages do not give Allegion's FY2023 net earnings attributable to shareholders, so the dividend payout ratio cannot be computed from the material provided. The passages do state dividends paid to ordinary shareholders in 2023 of $158.7 million, and dividends declared at $0.45 per share for 2023.",
+    "caveats": [
+      "Parent-only condensed statements show 2023 net earnings of $540.4 million, but these are not consolidated net earnings and were not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Dividends paid to ordinary shareholders during the year ended December 31, 2023: $158.7 million",
+        "Dividends declared in 2023: $0.45 per ordinary share on four dates"
+      ],
+      "missing": [
+        "Consolidated net earnings attributable to Allegion plc for FY2023 (or diluted EPS), needed as the denominator of the payout ratio"
+      ],
+      "reason": "The passages contain FY2023 dividends paid but not the consolidated net earnings needed to compute a payout ratio."
+    }
+  },
+  "request_key": "74cc778713b969953862a2018827e58604d3ea10c57d30eed86518d1696811fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000813080",
+    "input_tokens": 11275,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 910
+  }
+}

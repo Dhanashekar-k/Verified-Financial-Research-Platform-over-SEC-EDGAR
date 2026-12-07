@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by FY2021 net cash provided by operating activities, highest to lowest: Fiserv at $4.0 billion [1], MGM Resorts International at $1.4 billion [2], and VeriSign at $807.2 million [3]. VeriSign's FY2021 figure was later restated, and the restated value is also $807.2 million [4]. The ranking uses the figure as originally filed.",
+    "caveats": [
+      "VeriSign's FY2021 operating cash flow was restated; the ranking uses the figure as originally filed.",
+      "The restated VeriSign value is $807.2 million, the same rounded amount as the original figure, so the order is unchanged."
+    ],
+    "claims": [
+      {
+        "display": "$4.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1180119574196924996",
+          "fact_ids": [
+            1180119574196924996
+          ],
+          "type": "expr"
+        },
+        "text": "Fiserv net cash provided by operating activities in FY2021 was $4.0 billion.",
+        "unit": "USD",
+        "value": "4034000000.0000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4708733010824755512",
+          "fact_ids": [
+            4708733010824755512
+          ],
+          "type": "expr"
+        },
+        "text": "MGM Resorts International net cash provided by operating activities in FY2021 was $1.4 billion.",
+        "unit": "USD",
+        "value": "1373423000.0000"
+      },
+      {
+        "display": "$807.2 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1644195590083183659",
+          "fact_ids": [
+            1644195590083183659
+          ],
+          "type": "expr"
+        },
+        "text": "VeriSign net cash provided by operating activities in FY2021 as originally filed was $807.2 million.",
+        "unit": "USD",
+        "value": "807152000.0000"
+      },
+      {
+        "display": "$807.2 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8776045406852088949",
+          "fact_ids": [
+            -8776045406852088949
+          ],
+          "type": "expr"
+        },
+        "text": "VeriSign's FY2021 net cash provided by operating activities was later restated to $807.2 million.",
+        "unit": "USD",
+        "value": "807200000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "53b0867d5abfcb1a3156045f55b35c8c3685c7155cd2afa232caafc563403d92",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000482885",
+    "input_tokens": 802,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1696
+  }
+}

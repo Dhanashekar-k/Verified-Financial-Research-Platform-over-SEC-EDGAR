@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Eversource's interest coverage ratio for fiscal 2021, computed as operating income divided by interest expense, is {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Operating income and interest expense are taken from the 2021 consolidated statement of income, reported in thousands of dollars.",
+      "Operating income is the reported line, before Other Income, Net, and interest expense is the reported Interest Expense line."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1 / x2",
+          "inputs": [
+            {
+              "chunk_id": "0000072741-22-000015#8#0012",
+              "fact_id": null,
+              "number": "1,993,321",
+              "quote": "Operating Income | 1,993,321 | 1,988,734 | 1,590,491",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000072741-22-000015#8#0012",
+              "fact_id": null,
+              "number": "582,334",
+              "quote": "Interest Expense | 582,334 | 538,452 | 533,197",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Eversource's fiscal 2021 interest coverage, operating income divided by interest expense, is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f0e185248ec67cc8a9f8249cb3b9850ad6019d28548ec4ab8f7ed941886c6de3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002454530",
+    "input_tokens": 39409,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1849
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not describe any 2022 spin-off of AWS; they report AWS as a segment within consolidated net sales [1]. Consolidated net sales grew {c2} from 2021 to 2022, measured from the 2021 figure [2]. AWS remained inside that total and has its own 2022 net sales figure in the filing [3].",
+    "caveats": [
+      "The passages do not mention a spin-off of AWS in 2022; the question's premise is not supported by the material.",
+      "The figures show consolidated net sales for 2021 to 2022 only; they cannot isolate any effect from a spin-off.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001018724-23-000004#8#0010",
+          "quote": "Total net sales | 386,064 | 469,822 | 513,983",
+          "type": "chunk"
+        },
+        "text": "Consolidated total net sales were 469,822 million in 2021 and 513,983 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001018724-23-000004#8#0010",
+              "fact_id": null,
+              "number": "513,983",
+              "quote": "Total net sales | 386,064 | 469,822 | 513,983",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001018724-23-000004#8#0010",
+              "fact_id": null,
+              "number": "469,822",
+              "quote": "Total net sales | 386,064 | 469,822 | 513,983",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Consolidated net sales grew {c2} from 2021 to 2022.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001018724-23-000004#7#0014",
+          "quote": "AWS | 62,202 | 80,096",
+          "type": "chunk"
+        },
+        "text": "AWS net sales were 80,096 million in 2022, reported as a segment within consolidated net sales.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a4bc0692775b48b27f7a5194c774e4e06bb72f9c9d08fe5c2a14e0f23b36c34a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001869880",
+    "input_tokens": 18446,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3703
+  }
+}

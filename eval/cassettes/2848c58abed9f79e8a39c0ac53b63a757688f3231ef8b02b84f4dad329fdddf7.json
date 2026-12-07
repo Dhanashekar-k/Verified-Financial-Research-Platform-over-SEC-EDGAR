@@ -1,0 +1,94 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "**Slightly, at the midpoint, but it is not a clear acceleration.**\n\n- FY2022 adjusted EPS was $10.15, up 3.6% [1].\n- FY2023 adjusted EPS guidance is $10.45\u2013$10.65 (midpoint $10.55), which implies growth of 3.0%\u20135.0% with a 4.0% midpoint [5].\n- The 4.0% midpoint is a bit above 2022's 3.6%, but the range runs from below to above that rate.\n- On an operational basis, guidance is $10.50 (midpoint), growth of 3.5% [1][5]. That is about the same as 2022's 3.6%, so it does not show acceleration.",
+    "caveats": [
+      "The 2023 reported-basis adjusted EPS guidance uses an illustrative Euro rate of $1.08, while operational guidance excludes currency effects, so the two growth figures are not on the same basis.",
+      "The 4.0% midpoint is only 0.4 percentage points above 2022's 3.6%, and the guidance range of 3.0%\u20135.0% straddles it, so any acceleration is marginal."
+    ],
+    "claims": [
+      {
+        "display": "$10.15",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1",
+          "quote": "adjusted EPS of $10.15",
+          "type": "chunk"
+        },
+        "text": "J&J's FY2022 adjusted EPS was $10.15.",
+        "unit": "USD/shares",
+        "value": "10.15"
+      },
+      {
+        "display": "3.6%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1",
+          "quote": "increasing by 3.6%*",
+          "type": "chunk"
+        },
+        "text": "FY2022 adjusted EPS increased 3.6%.",
+        "unit": "percent",
+        "value": "3.6"
+      },
+      {
+        "display": "$10.55",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5",
+          "quote": "$10.45 \u2013 $10.65 / $10.55",
+          "type": "chunk"
+        },
+        "text": "FY2023 adjusted EPS guidance midpoint is $10.55, within a range of $10.45\u2013$10.65.",
+        "unit": "USD/shares",
+        "value": "10.55"
+      },
+      {
+        "display": "4.0%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p5",
+          "quote": "3.0% \u2013 5.0% / 4.0%",
+          "type": "chunk"
+        },
+        "text": "FY2023 adjusted EPS guidance implies growth of 3.0%\u20135.0% with a 4.0% midpoint, slightly above the 3.6% growth in FY2022.",
+        "unit": "percent",
+        "value": "4"
+      },
+      {
+        "display": "3.5%",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1",
+          "quote": "adjusted operational EPS of $10.50, reflecting growth of 3.5%*",
+          "type": "chunk"
+        },
+        "text": "FY2023 adjusted operational EPS guidance is $10.50, reflecting growth of 3.5%.",
+        "unit": "percent",
+        "value": "3.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2848c58abed9f79e8a39c0ac53b63a757688f3231ef8b02b84f4dad329fdddf7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.04147235",
+    "input_tokens": 31219,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 2016
+  }
+}

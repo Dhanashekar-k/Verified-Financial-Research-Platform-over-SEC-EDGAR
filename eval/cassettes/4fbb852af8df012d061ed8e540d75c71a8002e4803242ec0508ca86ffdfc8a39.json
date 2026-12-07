@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Based on the fiscal periods FY2023 to FY2025 (chosen from the latest filings on record), 3M's cash dividends paid did not follow a stable trend. They were $3.3 billion in FY2023 [1], $2.0 billion in FY2024 [2], and $1.6 billion in FY2025 [3], declining in each year. The figures show a downward pattern, not stability.",
+    "caveats": [
+      "Period covers FY2023 to FY2025, chosen from the latest filings on record because 'historically' was not given a specific range.",
+      "Figures are total cash dividends paid, not dividends per share, so they do not directly show the per-share dividend trend."
+    ],
+    "claims": [
+      {
+        "display": "$3.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5921128015983015106",
+          "fact_ids": [
+            5921128015983015106
+          ],
+          "type": "expr"
+        },
+        "text": "3M paid $3.3 billion in dividends in FY2023.",
+        "unit": "USD",
+        "value": "3311000000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4083738255665663629",
+          "fact_ids": [
+            -4083738255665663629
+          ],
+          "type": "expr"
+        },
+        "text": "3M paid $2.0 billion in dividends in FY2024.",
+        "unit": "USD",
+        "value": "1982000000.0000"
+      },
+      {
+        "display": "$1.6 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3231431110417350539",
+          "fact_ids": [
+            -3231431110417350539
+          ],
+          "type": "expr"
+        },
+        "text": "3M paid $1.6 billion in dividends in FY2025.",
+        "unit": "USD",
+        "value": "1562000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4fbb852af8df012d061ed8e540d75c71a8002e4803242ec0508ca86ffdfc8a39",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000367835",
+    "input_tokens": 616,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1273
+  }
+}

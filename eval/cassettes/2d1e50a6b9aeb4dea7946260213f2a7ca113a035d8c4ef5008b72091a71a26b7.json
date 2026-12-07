@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by FY2022 net income, highest first: 1. EOG Resources, $7.8 billion [1]. 2. SLB, $3.4 billion [2]. 3. Martin Marietta Materials, $866.8 million as originally filed [3]. Martin Marietta's FY2022 net income was later restated to $867.0 million [4].",
+    "caveats": [
+      "Martin Marietta's FY2022 net income was restated after filing; the ranking uses the originally filed figure."
+    ],
+    "claims": [
+      {
+        "display": "$7.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2150685399900705525",
+          "fact_ids": [
+            -2150685399900705525
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources had FY2022 net income of $7.8 billion, ranked first.",
+        "unit": "USD",
+        "value": "7759000000.0000"
+      },
+      {
+        "display": "$3.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2999632225247844012",
+          "fact_ids": [
+            2999632225247844012
+          ],
+          "type": "expr"
+        },
+        "text": "SLB had FY2022 net income of $3.4 billion, ranked second.",
+        "unit": "USD",
+        "value": "3441000000.0000"
+      },
+      {
+        "display": "$866.8 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2415570627767322881",
+          "fact_ids": [
+            -2415570627767322881
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials had FY2022 net income of $866.8 million as originally filed, ranked third.",
+        "unit": "USD",
+        "value": "866800000.0000"
+      },
+      {
+        "display": "$867.0 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7709485364838580496",
+          "fact_ids": [
+            7709485364838580496
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials' FY2022 net income was later restated to $867.0 million.",
+        "unit": "USD",
+        "value": "867000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2d1e50a6b9aeb4dea7946260213f2a7ca113a035d8c4ef5008b72091a71a26b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000434835",
+    "input_tokens": 761,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1512
+  }
+}

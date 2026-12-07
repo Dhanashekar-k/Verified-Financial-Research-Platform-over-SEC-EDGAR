@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AppLovin's net cash provided by operating activities for fiscal 2022 was $412.8 million [1]. The material does not give the fiscal 2022 operating cash flow for Synopsys, Live Nation or Moody's, so the requested lowest-to-highest ordering cannot be established.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Synopsys: the passages give no fiscal 2022 operating cash flow amount; the FY2023 filing only describes a decrease versus fiscal 2022.",
+      "Live Nation: the passages state only that operating cash flow increased $51.5 million in 2022 versus 2021, without a 2022 level.",
+      "Moody's: the passages state only year-over-year changes in operating cash flow (a $531 million decrease for 2022 versus 2021), without a 2022 level.",
+      "The ordering of all four companies cannot be determined from the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001751008-23-000006#7#0062",
+          "quote": "Net cash provided by operating activities was $412.8 million for 2022",
+          "type": "chunk"
+        },
+        "text": "AppLovin reported net cash provided by operating activities of $412.8 million for 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aad38d8b93a5a7feb8a25e26c1d44a6379446224a8242fb743cccaeeea3d9335",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001167380",
+    "input_tokens": 13396,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1903
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AT&T reported FY2021 revenue of {c1} as originally filed [1]. That figure was later restated; the most recent restated value for FY2021 is {c2} [2].",
+    "caveats": [
+      "The FY2021 revenue was restated after it was originally filed; the restated figure is shown separately."
+    ],
+    "claims": [
+      {
+        "display": "$168.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4999789697994772647",
+          "fact_ids": [
+            4999789697994772647
+          ],
+          "type": "expr"
+        },
+        "text": "AT&T's FY2021 revenue as originally filed was {c1}.",
+        "unit": "USD",
+        "value": "168864000000.0000"
+      },
+      {
+        "display": "$134.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1257592522906320263",
+          "fact_ids": [
+            -1257592522906320263
+          ],
+          "type": "expr"
+        },
+        "text": "AT&T's FY2021 revenue as most recently restated is {c2}.",
+        "unit": "USD",
+        "value": "134038000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0432cf412350c567ea15c37c8c1c1aca3b8b5e4ce2035f7172fb69edf99dfac3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000199930",
+    "input_tokens": 407,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 631
+  }
+}

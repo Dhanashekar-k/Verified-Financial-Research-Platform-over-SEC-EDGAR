@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AFLAC's FY2022 selling, general and administrative expense was $3.3 billion as originally filed [1]; it was later restated to $3.2 billion [2]. Crown Castle's FY2022 selling, general and administrative expense was $750.0 million [3].",
+    "caveats": [
+      "The gap between the first (AFLAC INC) and last (Crown Castle INC.) companies was not computed: the numeric results give no difference figure, so no gap is stated.",
+      "The AFLAC FY2022 figure is stated as originally filed; it was later restated, and the latest restated value is shown separately.",
+      "Taken as the three companies in the order listed in the numeric results."
+    ],
+    "claims": [
+      {
+        "display": "$3.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8484880769581933077",
+          "fact_ids": [
+            8484880769581933077
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC INC selling, general and administrative expense, FY2022, as originally filed: $3.3 billion.",
+        "unit": "USD",
+        "value": "3250000000.0000"
+      },
+      {
+        "display": "$3.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2957450700465907886",
+          "fact_ids": [
+            2957450700465907886
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC INC selling, general and administrative expense, FY2022, as later restated: $3.2 billion.",
+        "unit": "USD",
+        "value": "3249000000.0000"
+      },
+      {
+        "display": "$750.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4058817378124257779",
+          "fact_ids": [
+            -4058817378124257779
+          ],
+          "type": "expr"
+        },
+        "text": "CROWN CASTLE INC. selling, general and administrative expense, FY2022: $750.0 million.",
+        "unit": "USD",
+        "value": "750000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2c1e209d19a128da0b26f2c74e04522c08dbc19777a271952fc6b1c9ad18512b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000537685",
+    "input_tokens": 743,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1927
+  }
+}

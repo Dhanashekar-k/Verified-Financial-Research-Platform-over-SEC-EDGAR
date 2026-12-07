@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sherwin-Williams' debt-to-assets ratio for fiscal year 2021 is 42.8% [1].",
+    "caveats": [
+      "Fiscal year 2021 is the period named in the question; no period was chosen by note."
+    ],
+    "claims": [
+      {
+        "display": "42.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:4626503781182214588 + f:8973551593873537700) / f:-8014100565070360472",
+          "fact_ids": [
+            4626503781182214588,
+            8973551593873537700,
+            -8014100565070360472
+          ],
+          "type": "expr"
+        },
+        "text": "Sherwin-Williams' debt-to-assets ratio for FY2021, computed as (current debt plus noncurrent long-term debt) divided by total assets, is 42.8%.",
+        "unit": "ratio",
+        "value": "0.4282976962940382354222009319"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dd2922068ab2c4a5fb203c43b245cc99d3fef0d243099f99e4a4a907f99b9d5e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000111185",
+    "input_tokens": 328,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 304
+  }
+}

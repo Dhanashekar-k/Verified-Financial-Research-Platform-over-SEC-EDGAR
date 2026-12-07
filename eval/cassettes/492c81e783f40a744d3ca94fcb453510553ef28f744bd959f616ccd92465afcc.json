@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's FY2022 10-K says it expects to gradually return 787 production to 5 per month in 2023 [1]. Production of the 777X, which is paused, is expected to resume in 2023 [2]. For the 737, Boeing plans to gradually increase production rates based on market demand and supply chain capacity, without giving a specific FY2023 rate [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Passages are from Boeing's FY2022 10-K and give no specific FY2023 737 rate",
+      "The 777X item is a resumption of paused production, not a stated rate change"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#7#0038",
+          "quote": "We are currently producing at low rates and expect to gradually return to 5 per month in 2023.",
+          "type": "chunk"
+        },
+        "text": "Boeing is currently producing the 787 at low rates and expects to gradually return to 5 per month in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#1A#0004",
+          "quote": "Production of the 777X is currently paused and is expected to resume in 2023.",
+          "type": "chunk"
+        },
+        "text": "Production of the 777X is currently paused and is expected to resume in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#1A#0004",
+          "quote": "We plan to gradually increase 737 production rates based on market demand and supply chain capacity.",
+          "type": "chunk"
+        },
+        "text": "Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "492c81e783f40a744d3ca94fcb453510553ef28f744bd959f616ccd92465afcc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001593885",
+    "input_tokens": 22477,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1805
+  }
+}

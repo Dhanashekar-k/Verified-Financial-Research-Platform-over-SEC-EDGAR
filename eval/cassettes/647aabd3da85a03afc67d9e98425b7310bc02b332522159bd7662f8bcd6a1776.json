@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SLB's net profit margin for fiscal year 2023 was {c1} [1], calculated as net income divided by total revenue. The figures are read from the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Net income used is total net income, including noncontrolling interests; net income attributable to SLB was not used."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-006884#8#0001",
+              "fact_id": null,
+              "number": "4,275",
+              "quote": "Net income | 4,275 | 3,492 | 1,928",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-24-006884#8#0001",
+              "fact_id": null,
+              "number": "33,135",
+              "quote": "Total Revenue | 33,135 | 28,091 | 22,929",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "SLB's net profit margin for fiscal 2023 was {c1}, calculated as net income divided by total revenue.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "647aabd3da85a03afc67d9e98425b7310bc02b332522159bd7662f8bcd6a1776",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001452180",
+    "input_tokens": 18862,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1949
+  }
+}

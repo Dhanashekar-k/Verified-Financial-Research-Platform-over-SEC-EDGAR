@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as the catalog's current debt: current portion of long-term debt plus short-term borrowings, commercial paper and notes payable."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Zebra Technologies Corp"
+      },
+      {
+        "cik": null,
+        "mention": "Tapestry, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Huntington Ingalls Industries, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Carrier Global Corp"
+      },
+      {
+        "cik": null,
+        "mention": "Keurig Dr Pepper Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "433af7df9349d1e9ca3690efa679e1442d7e8ab50e443fc3b1e8784480cca76d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000180445",
+    "input_tokens": 178,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 565
+  }
+}

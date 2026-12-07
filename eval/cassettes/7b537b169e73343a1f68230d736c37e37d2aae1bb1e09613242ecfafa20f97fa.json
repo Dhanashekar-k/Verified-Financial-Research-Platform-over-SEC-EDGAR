@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As of September 24, 2022, Apple had about $21.1 billion of debt due within 12 months: $9.98 billion of commercial paper [1] and $11.13 billion of current term debt [1]. Apple's balance sheet lists these as current liabilities.",
+    "caveats": [
+      "The $21.1 billion figure adds commercial paper to current term debt. Apple's total term debt is $111.8 billion, and the $11.1 billion current portion is the part due within 12 months."
+    ],
+    "claims": [
+      {
+        "display": "$21.1 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000320193-22-000108#8#0006",
+          "quote": "Commercial paper | 9,982 | 6,000",
+          "type": "chunk"
+        },
+        "text": "Apple's total debt due within 12 months as of September 24, 2022 was about $21,110 million (commercial paper of $9,982 million plus current term debt of $11,128 million).",
+        "unit": "USD millions",
+        "value": "21110"
+      },
+      {
+        "display": "$11.13 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000320193-22-000108#8#0006",
+          "quote": "Term debt | 11,128 | 9,613",
+          "type": "chunk"
+        },
+        "text": "Current term debt as of September 24, 2022 was $11,128 million.",
+        "unit": "USD millions",
+        "value": "11128"
+      },
+      {
+        "display": "$9.98 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000320193-22-000108#8#0006",
+          "quote": "Commercial paper | 9,982 | 6,000",
+          "type": "chunk"
+        },
+        "text": "Commercial paper outstanding as of September 24, 2022 was $9,982 million, all payable within 12 months.",
+        "unit": "USD millions",
+        "value": "9982"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7b537b169e73343a1f68230d736c37e37d2aae1bb1e09613242ecfafa20f97fa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002375235",
+    "input_tokens": 41328,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1166
+  }
+}

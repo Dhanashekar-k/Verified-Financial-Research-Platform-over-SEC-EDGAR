@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Delta Air Lines, Inc. reported the highest total stockholders' equity among the four companies as of fiscal year 2021, at {c1}. Its cash and cash equivalents as of the end of fiscal year 2021 were {c2} [2].",
+    "caveats": [
+      "Figures are for fiscal year 2021 as reported in XBRL data."
+    ],
+    "claims": [
+      {
+        "display": "$3.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7749951721376339404",
+          "fact_ids": [
+            7749951721376339404
+          ],
+          "type": "expr"
+        },
+        "text": "Delta Air Lines reported total stockholders' equity of {c1} as of fiscal year 2021, the highest of the four companies.",
+        "unit": "USD",
+        "value": "3887000000"
+      },
+      {
+        "display": "$7.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5106379608063392759",
+          "fact_ids": [
+            -5106379608063392759
+          ],
+          "type": "expr"
+        },
+        "text": "Delta Air Lines' cash and cash equivalents were {c2} as of the end of fiscal year 2021.",
+        "unit": "USD",
+        "value": "7933000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0c2d6177a561e1af4093df73fcc05f90d7589f44b11186d3d9bd7a316916a592",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000209330",
+    "input_tokens": 1680,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 414
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's net income did not drop in fiscal 2022; it rose 34.5% from FY2021 [1]. Net income was $2,617,317 thousand in 2022 against $1,946,320 thousand in 2021 [2]. The filing attributes the higher result mainly to Homebuilding, where income before income taxes increased 45% on a 17% higher average selling price and a 330 bps gross margin increase [3]. Financial Services income before income taxes decreased 40% [4].",
+    "caveats": [
+      "The premise is incorrect: the net income growth figure for FY2022 is positive, measured from FY2021.",
+      "Net income amounts and the business-segment explanations are read from the filing text, not from XBRL.",
+      "The filing text does not give a single overall reason for the net income change."
+    ],
+    "claims": [
+      {
+        "display": "34.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1045725127549345264 - f:3007492417401696939) / f:3007492417401696939",
+          "fact_ids": [
+            -1045725127549345264,
+            3007492417401696939
+          ],
+          "type": "expr"
+        },
+        "text": "Net income grew 34.5% in FY2022 compared with FY2021, so it did not drop.",
+        "unit": "ratio",
+        "value": "0.3447516338526038883636812035"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#8#0005",
+          "quote": "Net income | $2,617,317 | $1,946,320 | $1,406,839",
+          "type": "chunk"
+        },
+        "text": "Net income was $2,617,317 in 2022 versus $1,946,320 in 2021, in thousands.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#7#0004",
+          "quote": "Homebuilding income before income taxes increased 45% in 2022, primarily as the result of a 17% higher average selling price combined with a 330 bps increase in gross margin",
+          "type": "chunk"
+        },
+        "text": "Homebuilding income before income taxes increased 45% in 2022, driven by a 17% higher average selling price and a 330 bps gross margin increase.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000822416-23-000007#7#0004",
+          "quote": "Financial Services income before income taxes decreased 40% in 2022 compared with 2021 primarily as the result of a lower capture rate and revenue per loan due to increased competitiveness in the mortgage industry in 2022.",
+          "type": "chunk"
+        },
+        "text": "Financial Services income before income taxes decreased 40% in 2022 compared with 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "988c0695ea723d76a0619515c5a84e703790c75fff6a79835fc9860a54f0b684",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001688585",
+    "input_tokens": 17151,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3249
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2022 dividend payout ratio is about 79.82%, or 0.7982 as a ratio. This is total cash dividends paid of $7,616 million [66] divided by net income attributable to shareowners of The Coca-Cola Company of $9,542 million [63] (7,616 / 9,542 = 0.7982).",
+    "caveats": [
+      "Dividends paid are taken from the cash flow statement and net income from the income statement, as the question specifies."
+    ],
+    "claims": [
+      {
+        "display": "$7,616 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2022_10K#p66",
+          "quote": "Dividends\n(7,616)",
+          "type": "chunk"
+        },
+        "text": "Coca-Cola paid cash dividends of $7,616 million in FY2022.",
+        "unit": "USD millions",
+        "value": "7616"
+      },
+      {
+        "display": "$9,542 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2022_10K#p63",
+          "quote": "Net Income Attributable to Shareowners of The Coca-Cola Company",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to shareowners of The Coca-Cola Company in FY2022 was $9,542 million.",
+        "unit": "USD millions",
+        "value": "9542"
+      },
+      {
+        "display": "79.82%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2022_10K#p66",
+          "quote": "Dividends\n(7,616)",
+          "type": "chunk"
+        },
+        "text": "FY2022 dividend payout ratio = 7,616 / 9,542 = 79.82%.",
+        "unit": "percent",
+        "value": "79.82"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "61519a0966f06683d7f7276abe739b773831a0560d90c4e6d75310b31c1efed7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.23650135",
+    "input_tokens": 233263,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 613
+  }
+}

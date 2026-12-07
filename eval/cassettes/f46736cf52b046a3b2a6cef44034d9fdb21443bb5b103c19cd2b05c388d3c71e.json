@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "GENERAL ELECTRIC CO's income tax expense for FY2021 as originally filed was -$286.0 million [1]. The figure was later restated, and the latest restated value is -$757.0 million [2].",
+    "caveats": [
+      "FY2021 income tax expense was restated; the as-filed figure is shown first and the latest restated figure second."
+    ],
+    "claims": [
+      {
+        "display": "-$286.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5308993719525320687",
+          "fact_ids": [
+            -5308993719525320687
+          ],
+          "type": "expr"
+        },
+        "text": "GENERAL ELECTRIC CO's FY2021 income tax expense as originally filed was -$286.0 million.",
+        "unit": "USD",
+        "value": "-286000000.0000"
+      },
+      {
+        "display": "-$757.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1758183546219750915",
+          "fact_ids": [
+            -1758183546219750915
+          ],
+          "type": "expr"
+        },
+        "text": "GENERAL ELECTRIC CO's FY2021 income tax expense as later restated is -$757.0 million.",
+        "unit": "USD",
+        "value": "-757000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f46736cf52b046a3b2a6cef44034d9fdb21443bb5b103c19cd2b05c388d3c71e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000320735",
+    "input_tokens": 2119,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 784
+  }
+}

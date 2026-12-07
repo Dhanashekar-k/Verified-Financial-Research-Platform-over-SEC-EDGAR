@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For fiscal year 2025 (the latest fiscal year filed, used because the question named no period), Targa Resources Corp.'s total assets were {r1}[1].",
+    "caveats": [
+      "The period was not named in the question; FY2025, the latest fiscal year filed by every company asked about, is used."
+    ],
+    "claims": [
+      {
+        "display": "$25.2 billion",
+        "id": "r1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1965586679518770646",
+          "fact_ids": [
+            1965586679518770646
+          ],
+          "type": "expr"
+        },
+        "text": "Targa Resources Corp.'s total assets for FY2025 were {r1}.",
+        "unit": "USD",
+        "value": "25218400000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2b05d24309d22c89a2e20924932708a237476b0b93b445130d39310f1ab59966",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000094780",
+    "input_tokens": 269,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 238
+  }
+}

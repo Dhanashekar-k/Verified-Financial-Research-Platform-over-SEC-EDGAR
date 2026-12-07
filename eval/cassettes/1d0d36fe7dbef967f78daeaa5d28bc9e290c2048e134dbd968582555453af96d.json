@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text reports revenue of $39,403 million for FY2017, $39,528 million for FY2016 and $40,339 million for FY2015 [1]. Net earnings attributable to Best Buy Co., Inc. shareholders for the same three years are 1,228, 897 and 1,233 million dollars [2]. These are the inputs for a net profit margin, but the passages do not state a margin or a three-year average of one.",
+    "caveats": [
+      "The three-year average net profit margin was not computed from XBRL facts, and no margin figure appears in the passages.",
+      "Read from the filing text, not from XBRL.",
+      "The margin inputs above use net earnings attributable to Best Buy shareholders; the net earnings line including noncontrolling interests differs slightly for FY2015."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+          "quote": "Revenue | $ | 39,403 | $ | 39,528 | $ | 40,339",
+          "type": "chunk"
+        },
+        "text": "Revenue was $39,403 million for FY2017, $39,528 million for FY2016 and $40,339 million for FY2015.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2017_10K#p56#0000",
+          "quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | $ | 1,228 | $ | 897 | $ | 1,233",
+          "type": "chunk"
+        },
+        "text": "Net earnings attributable to Best Buy Co., Inc. shareholders were $1,228 million for FY2017, $897 million for FY2016 and $1,233 million for FY2015.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1d0d36fe7dbef967f78daeaa5d28bc9e290c2048e134dbd968582555453af96d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001426685",
+    "input_tokens": 15793,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2473
+  }
+}

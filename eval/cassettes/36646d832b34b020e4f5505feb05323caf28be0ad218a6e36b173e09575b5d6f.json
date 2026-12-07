@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Extra Space Storage's FY2021 filing does not report a gross profit line. The consolidated statement of operations shows total revenues of 1,577,362 [1] (in thousands of dollars), with property operations expenses of 368,608 [2] and tenant reinsurance expenses of 29,488 [3]. Gross profit is not stated in the filing text, so no gross profit figure is given.",
+    "caveats": [
+      "Gross profit is not a reported line item in the filing; the figures above are the revenue and expense lines of the statement of operations.",
+      "The XBRL revenue measure was in conflict, so the figures are read from the filing text, not from XBRL.",
+      "Amounts are in thousands of dollars as stated in the statement heading."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004274#8#0009",
+          "quote": "Total revenues | 1,577,362 | 1,356,212 | 1,308,454",
+          "type": "chunk"
+        },
+        "text": "Total revenues for the year ended December 31, 2021 were 1,577,362 (in thousands of dollars).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004274#8#0009",
+          "quote": "Property operations | 368,608 | 360,615 | 336,050",
+          "type": "chunk"
+        },
+        "text": "Property operations expenses for 2021 were 368,608 (in thousands of dollars).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004274#8#0009",
+          "quote": "Tenant reinsurance | 29,488 | 26,494 | 29,376",
+          "type": "chunk"
+        },
+        "text": "Tenant reinsurance expenses for 2021 were 29,488 (in thousands of dollars).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "36646d832b34b020e4f5505feb05323caf28be0ad218a6e36b173e09575b5d6f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001840130",
+    "input_tokens": 22241,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2825
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read MCK FY2024 and CAH FY2023 as each company's own fiscal year, paired in the order the user gave them.",
+      "Use SG&A as originally reported, not restated figures.",
+      "Read 'how much higher' as the difference between the two SG&A amounts."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "MCK"
+      },
+      {
+        "cik": null,
+        "mention": "CAH"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "sga"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2024
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "f0f7968dc05d8223e05496137908021f7f329af4c4c856a6a996590d4f6a1217",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000197795",
+    "input_tokens": 45,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 661
+  }
+}

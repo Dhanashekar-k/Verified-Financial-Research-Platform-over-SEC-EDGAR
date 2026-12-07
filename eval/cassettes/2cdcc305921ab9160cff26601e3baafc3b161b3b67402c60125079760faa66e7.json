@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Only the receivable balances are available: accounts receivable, net was 1,710 (in millions) at December 31, 2023 [1] and 1,518 (in millions) at December 31, 2022 [2].",
+    "caveats": [
+      "Total revenue for fiscal 2023 is not in the provided material, so days sales outstanding cannot be calculated.",
+      "Read from the filing text, not from XBRL.",
+      "Balance sheet figures are stated in millions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000068505-24-000008#8#0012",
+          "quote": "Accounts receivable, net | 1,710 | 1,518",
+          "type": "chunk"
+        },
+        "text": "Accounts receivable, net was 1,710 (in millions) at December 31, 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000068505-24-000008#8#0012",
+          "quote": "Accounts receivable, net | 1,710 | 1,518",
+          "type": "chunk"
+        },
+        "text": "Accounts receivable, net was 1,518 (in millions) at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2cdcc305921ab9160cff26601e3baafc3b161b3b67402c60125079760faa66e7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001621280",
+    "input_tokens": 20959,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2206
+  }
+}

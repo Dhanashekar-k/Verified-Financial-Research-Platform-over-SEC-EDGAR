@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain the inventory balances needed to compute Leidos's fiscal 2022 inventory turnover, so I cannot give a figure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cost of revenues for fiscal 2022 was $12,312 million (consolidated statements of income).",
+        "The inventories accounting policy describes how inventory is valued but gives no inventory amounts."
+      ],
+      "missing": [
+        "Inventory balance at the end of fiscal 2021 (start of fiscal 2022).",
+        "Inventory balance at the end of fiscal 2022 (December 30, 2022), for example from the consolidated balance sheet."
+      ],
+      "reason": "The passages give fiscal 2022 cost of revenues but no inventory balance at the start or end of the year, so the turnover cannot be computed."
+    }
+  },
+  "request_key": "0b307722082f270615fa4b6b6c1ba7c50af05877024862927f9758cd1b50f394",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001396430",
+    "input_tokens": 23522,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 794
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coinbase Global, Inc.'s net income declined at a compound annual growth rate of -33.5% from FY2020 to FY2023 [1]. This growth rate is measured from FY2020 to FY2023 over three years.",
+    "caveats": [
+      "Growth is measured from FY2020 to FY2023 (three years); the material gives no year-by-year net income figures for the other years."
+    ],
+    "claims": [
+      {
+        "display": "-33.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7360659222675304436 / f:822664606428507726) ** (1 / 3) - 1",
+          "fact_ids": [
+            7360659222675304436,
+            822664606428507726
+          ],
+          "type": "expr"
+        },
+        "text": "Coinbase Global, Inc. net income compound annual growth rate, FY2020 to FY2023: -33.5%",
+        "unit": "ratio",
+        "value": "-0.3348032958893207312988253816"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3b731f1cbb35fc1bd685ad81d9ec6a566cf51b65a8fa53816dda1d541b51b0df",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000235835",
+    "input_tokens": 281,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 812
+  }
+}

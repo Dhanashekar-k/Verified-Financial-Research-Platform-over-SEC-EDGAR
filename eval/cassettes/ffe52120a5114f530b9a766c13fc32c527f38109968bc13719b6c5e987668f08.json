@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing passages do not give NiSource's 2021 operating revenues or operating income, so no operating margin can be stated for 2021.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage 0001111711-22-000007#7#0006 says 2021 net income rose mainly because of higher operating income compared with 2020, without giving a figure.",
+        "Passage 0001111711-22-000007#7#0014 gives a total change in operating expense of $375.0 million for 2021 versus 2020, but not operating revenues or operating income."
+      ],
+      "missing": [
+        "Total operating revenues for 2021",
+        "Operating income for 2021"
+      ],
+      "reason": "No passage gives the 2021 operating revenues or operating income needed to compute operating margin."
+    }
+  },
+  "request_key": "ffe52120a5114f530b9a766c13fc32c527f38109968bc13719b6c5e987668f08",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001127980",
+    "input_tokens": 18648,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 695
+  }
+}

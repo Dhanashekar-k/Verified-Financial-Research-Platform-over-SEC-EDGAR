@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Avery Dennison's interest expense increased in each year from FY2021 to FY2023, so the trend is increasing, not mixed. It was $70.2 million in FY2021 [1], rose to $84.1 million in FY2022 [2], and reached $119.0 million in FY2023 [3], which is the peak [3].",
+    "caveats": [
+      "The year-over-year increase count is two: an increase from FY2021 to FY2022 and another from FY2022 to FY2023."
+    ],
+    "claims": [
+      {
+        "display": "$70.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6640399636650350044",
+          "fact_ids": [
+            -6640399636650350044
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense for Avery Dennison Corp in FY2021 was $70.2 million.",
+        "unit": "USD",
+        "value": "70200000.0000"
+      },
+      {
+        "display": "$84.1 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4504926879815952788",
+          "fact_ids": [
+            -4504926879815952788
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense for Avery Dennison Corp in FY2022 was $84.1 million.",
+        "unit": "USD",
+        "value": "84100000.0000"
+      },
+      {
+        "display": "$119.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7408364580608630900",
+          "fact_ids": [
+            -7408364580608630900
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense for Avery Dennison Corp in FY2023 was $119.0 million, the highest of the three years.",
+        "unit": "USD",
+        "value": "119000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3c11e2f0f47eb54fc892f294045cd65c4dd3e20fad138c1fd30e1e5d8f32b58c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000374935",
+    "input_tokens": 628,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1299
+  }
+}

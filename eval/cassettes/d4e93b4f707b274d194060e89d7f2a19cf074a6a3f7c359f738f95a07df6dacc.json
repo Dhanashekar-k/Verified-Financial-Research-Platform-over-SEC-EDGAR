@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support computing Allegion plc's quick ratio for fiscal 2023. They give no consolidated total current assets, no inventory balance, and no consolidated total current liabilities. The only current asset and current liability totals are from the condensed parent-only balance sheet, which is not the consolidated figure the ratio needs [43].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Selected condensed balance sheet, Allegion plc (parent only), December 31, 2023: total current assets $16.3 million and total current liabilities $84.5 million [43]."
+      ],
+      "missing": [
+        "Consolidated total current assets at December 31, 2023",
+        "Inventory at December 31, 2023",
+        "Consolidated total current liabilities at December 31, 2023 (the Consolidated Balance Sheets in the financial statements)"
+      ],
+      "reason": "The passages lack the consolidated balance sheet inputs needed for the quick ratio: total current assets, inventory and total current liabilities. The only current asset and liability totals shown are for Allegion plc parent-only condensed information."
+    }
+  },
+  "request_key": "d4e93b4f707b274d194060e89d7f2a19cf074a6a3f7c359f738f95a07df6dacc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001334335",
+    "input_tokens": 23160,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 636
+  }
+}

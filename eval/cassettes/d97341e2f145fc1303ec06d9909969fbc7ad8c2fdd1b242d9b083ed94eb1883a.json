@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the first and last of them' as the first and last companies in the previous ranking order.",
+      "Read 'the gap' as the difference in operating cash flow between those two companies for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "EOG RESOURCES INC"
+      },
+      {
+        "cik": null,
+        "mention": "SLB LIMITED/NV"
+      },
+      {
+        "cik": null,
+        "mention": "HALLIBURTON CO"
+      },
+      {
+        "cik": null,
+        "mention": "MARTIN MARIETTA MATERIALS INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d97341e2f145fc1303ec06d9909969fbc7ad8c2fdd1b242d9b083ed94eb1883a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000181570",
+    "input_tokens": 269,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 547
+  }
+}

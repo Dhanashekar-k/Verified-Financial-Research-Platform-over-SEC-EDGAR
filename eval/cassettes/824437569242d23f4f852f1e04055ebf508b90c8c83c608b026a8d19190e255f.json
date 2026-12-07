@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Avery Dennison's average inventory turnover was 6.0 in fiscal 2022, down from 7.0 in 2021 [41].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "6.0",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000008818-23-000002#7#0040",
+          "quote": "Average inventory turnover was 6.0 in 2022 compared to 7.0 in 2021",
+          "type": "chunk"
+        },
+        "text": "Average inventory turnover was 6.0 in fiscal 2022.",
+        "unit": "ratio",
+        "value": "6"
+      },
+      {
+        "display": "7.0",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000008818-23-000002#7#0040",
+          "quote": "compared to 7.0 in 2021",
+          "type": "chunk"
+        },
+        "text": "Average inventory turnover was 7.0 in fiscal 2021.",
+        "unit": "ratio",
+        "value": "7"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "824437569242d23f4f852f1e04055ebf508b90c8c83c608b026a8d19190e255f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004390835",
+    "input_tokens": 83675,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 759
+  }
+}

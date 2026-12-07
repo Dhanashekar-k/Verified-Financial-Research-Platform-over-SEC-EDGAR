@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NXP's FY2023 net profit margin was about 21.1% [68]. This is net income attributable to stockholders of $2,797 million divided by revenue of $13,276 million [68].",
+    "caveats": [
+      "Using total net income of $2,822 million (before the $25 million attributable to non-controlling interests) instead gives a margin of about 21.3%."
+    ],
+    "claims": [
+      {
+        "display": "21.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001413447-24-000013#8#0008",
+          "quote": "Net income (loss) attributable to stockholders | 2,797 | 2,787 | 1,871",
+          "type": "chunk"
+        },
+        "text": "NXP's net profit margin for fiscal year 2023 was about 21.1%, calculated as net income attributable to stockholders ($2,797 million) divided by revenue ($13,276 million).",
+        "unit": "percent",
+        "value": "21.07"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d3af2572c8514950247c9d30e62c213e54ebd33c325c26c412cb10a2243599b9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004410785",
+    "input_tokens": 82124,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1149
+  }
+}

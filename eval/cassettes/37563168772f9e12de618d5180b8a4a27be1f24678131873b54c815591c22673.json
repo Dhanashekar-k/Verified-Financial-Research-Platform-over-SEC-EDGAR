@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta's debt-to-equity ratio for FY2022 was about 0.70. Current maturities of long-term debt were $699.1 million [1] and long-term debt was $4,340.9 million [2], for total debt of $5,040.0 million. Total shareholders' equity was $7,170.5 million [2], so the ratio is 5,040.0 / 7,170.5 \u2248 0.70.",
+    "caveats": [
+      "Current debt uses the line 'Current maturities of long-term debt, including discharged debt' ($699.1 million at December 31, 2022), which includes discharged debt; the ratio is based on total shareholders' equity, not total equity."
+    ],
+    "claims": [
+      {
+        "display": "0.70",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-004361#8#0016",
+          "quote": "Long-term debt | 4,340.9 | 5,100.8",
+          "type": "chunk"
+        },
+        "text": "Martin Marietta Materials' debt-to-equity ratio for fiscal year 2022 was approximately 0.70, calculated as (current maturities of long-term debt of $699.1 million plus long-term debt of $4,340.9 million) divided by total shareholders' equity of $7,170.5 million.",
+        "unit": "ratio",
+        "value": "0.70288"
+      },
+      {
+        "display": "$5,040.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-019275#8#0014",
+          "quote": "Current maturities of long-term debt, including discharged debt | 399.6 | 699.1",
+          "type": "chunk"
+        },
+        "text": "Martin Marietta Materials' total debt at December 31, 2022 was $5,040.0 million, being current maturities of long-term debt of $699.1 million plus long-term debt of $4,340.9 million.",
+        "unit": "USD millions",
+        "value": "5040"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "37563168772f9e12de618d5180b8a4a27be1f24678131873b54c815591c22673",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000984685",
+    "input_tokens": 12147,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1440
+  }
+}

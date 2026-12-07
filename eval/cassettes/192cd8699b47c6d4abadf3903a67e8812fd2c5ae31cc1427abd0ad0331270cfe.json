@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'restated' as a revision of the fiscal 2022 total liabilities figure, so both the originally reported and the latest reported values are needed.",
+      "Read 'most recent figure' as the value shown in the latest filing that includes fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "EchoStar"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "total_liabilities"
+    ],
+    "narrative_topics": [
+      "restatement of total liabilities"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "8"
+    ]
+  },
+  "request_key": "192cd8699b47c6d4abadf3903a67e8812fd2c5ae31cc1427abd0ad0331270cfe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000203995",
+    "input_tokens": 59,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 683
+  }
+}

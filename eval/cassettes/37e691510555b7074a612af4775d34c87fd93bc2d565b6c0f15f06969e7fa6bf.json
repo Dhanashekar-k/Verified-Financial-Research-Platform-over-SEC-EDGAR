@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ON Semiconductor Corp's asset turnover for fiscal year 2022 is 0.77x, computed as revenue divided by the average of total assets at the start and end of the year [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.77x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5714421736799593736 / ((f:1328358545971739809 + f:-1048919476893947092) / 2)",
+          "fact_ids": [
+            5714421736799593736,
+            1328358545971739809,
+            -1048919476893947092
+          ],
+          "type": "expr"
+        },
+        "text": "ON Semiconductor Corp's asset turnover for FY2022 is 0.77x.",
+        "unit": "ratio",
+        "value": "0.7707838644726793029230021523"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "37e691510555b7074a612af4775d34c87fd93bc2d565b6c0f15f06969e7fa6bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000101685",
+    "input_tokens": 323,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 267
+  }
+}

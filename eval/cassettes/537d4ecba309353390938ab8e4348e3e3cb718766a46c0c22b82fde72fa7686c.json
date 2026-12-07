@@ -1,0 +1,79 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "answer_markdown": "FY2017 ROA is about **1.42%**. This uses net income attributable to shareowners of The Coca-Cola Company ($1,248 million) [1] and average total assets of ($87,896M + $87,270M) / 2 = $87,583M [2]. The result is 1,248 / 87,583 = 1.42%. Using consolidated net income of $1,283M instead would give about 1.46%.",
+    "caveats": [
+      "Net income attributable to shareowners ($1,248M) was used; consolidated net income ($1,283M) would give about 1.46%."
+    ],
+    "claims": [
+      {
+        "display": "$1,248 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p49",
+          "quote": "NET INCOME ATTRIBUTABLE TO SHAREOWNERS OF",
+          "type": "chunk"
+        },
+        "text": "FY2017 net income attributable to shareowners of The Coca-Cola Company was $1,248 million.",
+        "unit": "USD millions",
+        "value": "1248"
+      },
+      {
+        "display": "$87,896 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p70",
+          "quote": "Total assets",
+          "type": "chunk"
+        },
+        "text": "Total assets were $87,896 million at Dec 31, 2017 and $87,270 million at Dec 31, 2016.",
+        "unit": "USD millions",
+        "value": "87896"
+      },
+      {
+        "display": "$87,583 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p70",
+          "quote": "Total assets",
+          "type": "chunk"
+        },
+        "text": "Average total assets for FY2016 and FY2017 were $87,583 million.",
+        "unit": "USD millions",
+        "value": "87583"
+      },
+      {
+        "display": "1.42%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2017_10K#p49",
+          "quote": "NET INCOME ATTRIBUTABLE TO SHAREOWNERS OF",
+          "type": "chunk"
+        },
+        "text": "FY2017 ROA = 1,248 / 87,583 = 1.42%.",
+        "unit": "percent",
+        "value": "1.42"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "537d4ecba309353390938ab8e4348e3e3cb718766a46c0c22b82fde72fa7686c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.26402535",
+    "input_tokens": 257562,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 1258
+  }
+}

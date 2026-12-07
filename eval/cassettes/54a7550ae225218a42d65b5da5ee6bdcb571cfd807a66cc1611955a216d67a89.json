@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not report an inventory figure for Moody's in fiscal 2023. The consolidated balance sheet at December 31, 2023 has no inventory line.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The consolidated balance sheet at December 31, 2023 lists current assets as cash and cash equivalents, short-term investments, accounts receivable, net, and other current assets, totaling $4,341 million.",
+        "The balance sheet lists accounts payable and accrued liabilities of $1,076 million at December 31, 2023."
+      ],
+      "missing": [
+        "An inventory line item or inventory balance for fiscal 2023 in the consolidated balance sheet or a note to the financial statements."
+      ],
+      "reason": "None of the passages mention inventory, and the balance sheet at December 31, 2023 has no inventory line item."
+    }
+  },
+  "request_key": "54a7550ae225218a42d65b5da5ee6bdcb571cfd807a66cc1611955a216d67a89",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001360830",
+    "input_tokens": 23975,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 561
+  }
+}

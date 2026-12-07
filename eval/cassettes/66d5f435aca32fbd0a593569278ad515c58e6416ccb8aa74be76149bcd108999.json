@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report a gross profit figure for Extra Space Storage Inc. for fiscal 2021.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2021 Consolidated Statements of Operations report total revenues of $1,577,362 thousand and total expenses of $742,169 thousand, but no gross profit line."
+      ],
+      "missing": [
+        "A reported gross profit figure for FY2021, or a single unambiguous revenue value with cost of revenue, from XBRL facts or a passage stating gross profit."
+      ],
+      "reason": "No passage in the material reports a gross profit figure, and the XBRL gross profit could not be computed because the revenue tags conflict."
+    }
+  },
+  "request_key": "66d5f435aca32fbd0a593569278ad515c58e6416ccb8aa74be76149bcd108999",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001313835",
+    "input_tokens": 21336,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 913
+  }
+}

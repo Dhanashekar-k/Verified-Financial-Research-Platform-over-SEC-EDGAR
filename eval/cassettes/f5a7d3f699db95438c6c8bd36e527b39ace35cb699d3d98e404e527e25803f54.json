@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lockheed Martin's total net sales grew at a two-year compound annual rate of {c1} from FY2020 to FY2022 [1]. This is read from the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Uses FY2022 total net sales ($65,984 million) as the end value and FY2020 total net sales ($65,398 million) as the start value from the consolidated statements of earnings in the FY2022 10-K.",
+      "Two-year CAGR computed over the FY2020 to FY2022 span."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)**0.5-1",
+          "inputs": [
+            {
+              "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63#0000",
+              "fact_id": null,
+              "number": "65,984",
+              "quote": "Total net sales | 65,984 | 67,044 | 65,398",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:LOCKHEEDMARTIN_2022_10K#p63#0000",
+              "fact_id": null,
+              "number": "65,398",
+              "quote": "Total net sales | 65,984 | 67,044 | 65,398",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Two-year total net sales CAGR from FY2020 to FY2022: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f5a7d3f699db95438c6c8bd36e527b39ace35cb699d3d98e404e527e25803f54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002556180",
+    "input_tokens": 41892,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1759
+  }
+}

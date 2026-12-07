@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lockheed Martin's FY2020 asset turnover ratio is {c1}, calculated as FY2020 total net sales over the average of total assets at December 31, 2019 and 2020 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Average total assets uses the December 31, 2019 and December 31, 2020 balance sheet totals.",
+      "Total net sales is the FY2020 revenue figure used in the numerator."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "fb:LOCKHEEDMARTIN_2020_10K#p67#0000",
+              "fact_id": null,
+              "number": "65,398",
+              "quote": "Total net sales | 65,398 | 59,812 | 53,762",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000936468-21-000013#8#0012",
+              "fact_id": null,
+              "number": "50,710",
+              "quote": "Total assets | $50,710 | $47,528",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000936468-21-000013#8#0012",
+              "fact_id": null,
+              "number": "47,528",
+              "quote": "Total assets | $50,710 | $47,528",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2020 asset turnover ratio = FY2020 revenue / average total assets (2019 and 2020): {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e795fb0c124e3c2ef7c96e3a1c9520728aa0891cf97d4d267fa6fa656cf228aa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001768280",
+    "input_tokens": 27089,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1568
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Debt-to-assets for FY2021 is about 46.5%. Total debt of $9,615.0 million (short-term borrowings $763.5 million, current portion of long-term debt $260.6 million, long-term debt $8,590.9 million) [17][68][69] divided by total assets of $20,666.7 million [68] gives 46.5%.",
+    "caveats": [
+      "Current debt is taken as short-term borrowings plus current portion of long-term debt; total assets is the balance sheet figure of $20,666.7 million."
+    ],
+    "claims": [
+      {
+        "display": "46.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000089800-22-000007#7#0016",
+          "quote": "Total debt outstanding | $9,615.0 | $8,292.1",
+          "type": "chunk"
+        },
+        "text": "Debt-to-assets ratio for FY2021 is 46.5% (total debt of $9,615.0 million divided by total assets of $20,666.7 million).",
+        "unit": "percent",
+        "value": "46.5"
+      },
+      {
+        "display": "$9,615.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000089800-22-000007#7#0016",
+          "quote": "Total debt outstanding | $9,615.0 | $8,292.1",
+          "type": "chunk"
+        },
+        "text": "Total debt outstanding at December 31, 2021 was $9,615.0 million, comprising short-term borrowings and long-term debt including the current portion.",
+        "unit": "USD millions",
+        "value": "9615"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9f625dffe95441b4cffc9d94a08d92c81fe198164a4cd1d8b6f7cd8c685f4ceb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027096175",
+    "input_tokens": 98908,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1826
+  }
+}

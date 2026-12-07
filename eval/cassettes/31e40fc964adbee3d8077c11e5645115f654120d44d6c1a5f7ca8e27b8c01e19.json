@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Motorola Solutions' days sales outstanding for 2023 is about 59.0 days. Accounts receivable, net was $1,710 million at year-end 2023 and $1,518 million at the start of the year [88], so the average is $1,614 million. Net sales were $9,978 million in 2023 [83]. DSO = 365 \u00d7 1,614 \u00f7 9,978 \u2248 59.0 days.",
+    "caveats": [
+      "DSO is a derived metric, not reported in the filing; it is computed from the balance sheet and income statement figures using the formula you specified."
+    ],
+    "claims": [
+      {
+        "display": "$1,710 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000068505-24-000008#8#0012",
+          "quote": "Accounts receivable, net | 1,710 | 1,518",
+          "type": "chunk"
+        },
+        "text": "Accounts receivable, net was $1,710 million at December 31, 2023.",
+        "unit": "USD millions",
+        "value": "1710"
+      },
+      {
+        "display": "$1,518 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000068505-24-000008#8#0012",
+          "quote": "Accounts receivable, net | 1,710 | 1,518",
+          "type": "chunk"
+        },
+        "text": "Accounts receivable, net was $1,518 million at December 31, 2022, the start of fiscal 2023.",
+        "unit": "USD millions",
+        "value": "1518"
+      },
+      {
+        "display": "$9,978 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000068505-24-000008#8#0007",
+          "quote": "Net sales | 9,978 | 9,112 | 8,171",
+          "type": "chunk"
+        },
+        "text": "Net sales for the year ended December 31, 2023 were $9,978 million.",
+        "unit": "USD millions",
+        "value": "9978"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000068505-24-000008#8#0012",
+          "quote": "Accounts receivable, net | 1,710 | 1,518",
+          "type": "chunk"
+        },
+        "text": "Days sales outstanding for fiscal 2023 is about 59.0 days, computed as 365 times the average of opening and closing accounts receivable ($1,614 million) divided by net sales ($9,978 million).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "31e40fc964adbee3d8077c11e5645115f654120d44d6c1a5f7ca8e27b8c01e19",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.029307175",
+    "input_tokens": 107042,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1968
+  }
+}

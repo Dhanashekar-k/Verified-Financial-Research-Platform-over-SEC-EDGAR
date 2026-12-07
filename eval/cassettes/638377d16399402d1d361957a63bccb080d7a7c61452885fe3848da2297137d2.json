@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'annualised growth rate' as compound annual growth rate (CAGR) from fiscal 2020 to fiscal 2023."
+    ],
+    "companies": [
+      {
+        "cik": 1679788,
+        "mention": "Coinbase Global, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "cagr",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "638377d16399402d1d361957a63bccb080d7a7c61452885fe3848da2297137d2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000080120",
+    "input_tokens": 245,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 146
+  }
+}

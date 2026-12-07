@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not answer this question, so no company can be identified as having the lowest inventory and no operating income figure can be given.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages from FirstEnergy, Norwegian Cruise Line Holdings and Williams cover exhibits, stockholder equity, revenues, and pre-tax and net income, but not inventory or operating income.",
+        "No passage covers Kinder Morgan."
+      ],
+      "missing": [
+        "Year-end fiscal 2021 inventory for each of the four companies, from balance sheet data or filing text.",
+        "Fiscal 2021 operating income for the company with the lowest inventory."
+      ],
+      "reason": "None of the passages reports inventory for FirstEnergy, Norwegian Cruise Line Holdings, Williams or Kinder Morgan at the end of fiscal 2021, and none reports operating income for fiscal 2021."
+    }
+  },
+  "request_key": "8249ef11de01c7254df6b1fc9cd17442c646abf98a7bf40d52611b497d81bccb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000864230",
+    "input_tokens": 13153,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 739
+  }
+}

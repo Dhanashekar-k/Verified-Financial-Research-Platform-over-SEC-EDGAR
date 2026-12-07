@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Rank the three companies by inventory at fiscal year-end 2021 and take the highest.",
+      "Then report that company's dividends paid on common stock for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "WILLIAMS COMPANIES, INC."
+      },
+      {
+        "cik": null,
+        "mention": "Targa Resources Corp."
+      },
+      {
+        "cik": null,
+        "mention": "KINDER MORGAN, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory",
+      "dividends_paid"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "2f9a99ac099eb8478585b3196ab615fc77e2506351cbacbf660f575e73592c3c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166895",
+    "input_tokens": 97,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 527
+  }
+}

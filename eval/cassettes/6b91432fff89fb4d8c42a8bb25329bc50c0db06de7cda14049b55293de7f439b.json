@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Danaher Corp's current portion of debt grew by 7287.5% from FY2021 to FY2022 [1]. The dollar change over the same period is not in the material, so it is not stated.",
+    "caveats": [
+      "The dollar change in current portion of debt from FY2021 to FY2022 was not computed in the numeric results and is not stated.",
+      "Growth is measured from FY2021."
+    ],
+    "claims": [
+      {
+        "display": "7287.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6328396072013229526 - f:8133339096815525329) / f:8133339096815525329",
+          "fact_ids": [
+            -6328396072013229526,
+            8133339096815525329
+          ],
+          "type": "expr"
+        },
+        "text": "Current portion of debt grew 7287.5% from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "72.875"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6b91432fff89fb4d8c42a8bb25329bc50c0db06de7cda14049b55293de7f439b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000215285",
+    "input_tokens": 320,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

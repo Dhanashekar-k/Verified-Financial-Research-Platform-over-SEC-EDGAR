@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Norwegian Cruise Line Holdings Ltd. had the lowest inventory of the four companies at the end of fiscal year 2021, at {c1} [1]. Its operating income for fiscal year 2021 was {c2} [2].",
+    "caveats": [
+      "Of the four companies, Norwegian Cruise Line Holdings had the lowest FY2021 inventory, ahead of Kinder Morgan ($562.0 million), Williams Companies ($379.0 million) and FirstEnergy ($260.0 million)."
+    ],
+    "claims": [
+      {
+        "display": "$118.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3091202199437532986",
+          "fact_ids": [
+            3091202199437532986
+          ],
+          "type": "expr"
+        },
+        "text": "Norwegian Cruise Line Holdings Ltd. inventory at the end of FY2021 was {c1}",
+        "unit": "USD",
+        "value": "118205000"
+      },
+      {
+        "display": "-$2.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3695781521990279275",
+          "fact_ids": [
+            -3695781521990279275
+          ],
+          "type": "expr"
+        },
+        "text": "Norwegian Cruise Line Holdings Ltd. operating income for FY2021 was {c2}",
+        "unit": "USD",
+        "value": "-2552348000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b2e85d2826bd5020d895f7417b87c35b1fdba36f52d07a8b87a29b50beefb1a9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000450730",
+    "input_tokens": 1623,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1391
+  }
+}

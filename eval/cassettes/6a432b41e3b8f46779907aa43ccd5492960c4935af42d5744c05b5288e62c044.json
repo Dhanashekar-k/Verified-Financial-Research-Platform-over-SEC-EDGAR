@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apple Inc. had more total current debt than HP INC at the end of fiscal year 2022: $11.1 billion for Apple [1] against $218.0 million for HP [2], a gap of $10.9 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$11.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5406914167397799402",
+          "fact_ids": [
+            5406914167397799402
+          ],
+          "type": "expr"
+        },
+        "text": "Apple Inc. total current debt at the end of FY2022 was $11.1 billion.",
+        "unit": "USD",
+        "value": "11128000000.0000"
+      },
+      {
+        "display": "$218.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4920631934899242704",
+          "fact_ids": [
+            4920631934899242704
+          ],
+          "type": "expr"
+        },
+        "text": "HP INC total current debt at the end of FY2022 was $218.0 million.",
+        "unit": "USD",
+        "value": "218000000.0000"
+      },
+      {
+        "display": "$10.9 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5406914167397799402 - f:4920631934899242704",
+          "fact_ids": [
+            5406914167397799402,
+            4920631934899242704
+          ],
+          "type": "expr"
+        },
+        "text": "Apple Inc. had $10.9 billion more total current debt than HP INC at the end of FY2022.",
+        "unit": "USD",
+        "value": "10910000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6a432b41e3b8f46779907aa43ccd5492960c4935af42d5744c05b5288e62c044",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000266335",
+    "input_tokens": 671,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 856
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support a ranking of these five companies by total current debt at the end of fiscal 2022. No balance-sheet current debt figure is given for every company, so no order can be stated. What the passages do show: Tapestry had $31.2 million of its Term Loan in current debt as of July 2, 2022 [1]. Huntington Ingalls reported a fair value of $390 million for the current portion of its long-term debt as of December 31, 2022 [2], which is a fair value rather than a balance-sheet carrying amount. Zebra's estimated fair value of total debt was $2.0 billion at December 31, 2022 [3], which does not isolate current debt. Carrier had no borrowings under its commercial paper program at December 31, 2022 [4]. The passages give nothing for Keurig Dr Pepper's fiscal 2022 current debt.",
+    "caveats": [
+      "No figure for total current debt was computed from XBRL facts; the answer is read from the filing text, not from XBRL.",
+      "The ranking cannot be determined: the balance-sheet current debt figures for Zebra, Carrier, and Keurig Dr Pepper at fiscal 2022 year end are not in the passages.",
+      "The Huntington Ingalls figure of $390 million is a fair value, not the carrying amount on the balance sheet.",
+      "The Tapestry figure covers only the Term Loan portion and is as of July 2, 2022, its fiscal 2022 year end, not December 31.",
+      "The Zebra passage does not name the company; attribution is inferred from the filing identifier.",
+      "The Keurig Dr Pepper short-term borrowings and current portion table referenced in the passages has no figures in the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001116132-22-000018#7#0042",
+          "quote": "As of July 2, 2022, $31.2 million of the Term Loan is included in Current debt on the Consolidated Balance Sheet.",
+          "type": "chunk"
+        },
+        "text": "Tapestry had $31.2 million of its Term Loan included in Current debt as of July 2, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001501585-23-000010#8#0093",
+          "quote": "The estimated fair value of the current portion of the Company's long-term debt was $390 million as of December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Huntington Ingalls reported an estimated fair value of $390 million for the current portion of its long-term debt as of December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000877212-23-000025#8#0082",
+          "quote": "The estimated fair value of the Company\u2019s debt approximated $2.0 billion and $1.0 billion as of December 31, 2022 and 2021",
+          "type": "chunk"
+        },
+        "text": "The filing reports an estimated fair value of debt of $2.0 billion as of December 31, 2022, covering total debt rather than current debt.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001783180-23-000012#8#0051",
+          "quote": "As of December 31, 2022, there were no borrowings outstanding under the commercial paper program.",
+          "type": "chunk"
+        },
+        "text": "Carrier had no borrowings outstanding under its commercial paper program as of December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "53149b64fffc9e74438d19760d01747931a2d6b9ec2f272cb2925edaf27a90a0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001806830",
+    "input_tokens": 15080,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4124
+  }
+}

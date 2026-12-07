@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Johnson & Johnson's cash and cash equivalents at the end of fiscal 2022 were $14.1 billion as originally filed [1]. That figure was later restated to $12.9 billion [2].",
+    "caveats": [
+      "The FY2022 cash and cash equivalents figure was restated after it was originally filed; both the original and restated amounts are given."
+    ],
+    "claims": [
+      {
+        "display": "$14.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8329305921524579300",
+          "fact_ids": [
+            8329305921524579300
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2022, as originally filed, was $14.1 billion.",
+        "unit": "USD",
+        "value": "14127000000.0000"
+      },
+      {
+        "display": "$12.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7007673625703945212",
+          "fact_ids": [
+            -7007673625703945212
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents for FY2022, as subsequently restated, was $12.9 billion.",
+        "unit": "USD",
+        "value": "12889000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7bb81fef121572ef2b002de09b7ed88aba9da9accdfdcd55e34e4de5dbeda9b9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000215835",
+    "input_tokens": 436,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 701
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EchoStar originally reported total liabilities of $2.6 billion for fiscal 2022 (as of December 31, 2022) [1]. That figure was later restated, and the most recent restated figure is $36.7 billion [2]. The restatement is large relative to the original figure, so it should be checked against the restated filing.",
+    "caveats": [
+      "Total liabilities for fiscal 2022 were restated; the $2.6 billion figure is as originally filed and the $36.7 billion figure is the latest restated value.",
+      "The restated figure is much larger than the original and was not checked against the filing text."
+    ],
+    "claims": [
+      {
+        "display": "$2.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:979969385302199123",
+          "fact_ids": [
+            979969385302199123
+          ],
+          "type": "expr"
+        },
+        "text": "EchoStar originally reported total liabilities of $2.6 billion for fiscal 2022 (as of December 31, 2022).",
+        "unit": "USD",
+        "value": "2599948000.0000"
+      },
+      {
+        "display": "$36.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6009718974896904360",
+          "fact_ids": [
+            -6009718974896904360
+          ],
+          "type": "expr"
+        },
+        "text": "The most recent restated figure for EchoStar's total liabilities at the end of fiscal 2022 is $36.7 billion.",
+        "unit": "USD",
+        "value": "36698089000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a8b17b2a1d4bc8d262d838d35882b4f5e3615052a8eb65098e3e81322d665073",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001194735",
+    "input_tokens": 16499,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1404
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not support a per-shareholder liquidation figure for JPMorgan Chase as of 2021 Q1. The passages give no net asset value at March 31, 2021 and no count of common shares outstanding, so per-share proceeds cannot be computed.",
+    "caveats": [
+      "Liquidation proceeds would go first to creditors and preferred shareholders, so any per-share figure would be lower than total equity divided by shares."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The aggregate liquidation value of the Firm's preferred stock was $35.2 billion at December 31, 2021.",
+        "The Firm was authorized to issue 9.0 billion shares of common stock with a par value of $1 per share at December 31, 2021 and 2020."
+      ],
+      "missing": [
+        "Net assets available to common shareholders at March 31, 2021 after paying liabilities and preferred stock.",
+        "Number of common shares outstanding at March 31, 2021.",
+        "Liquidation value of the Firm's assets, which the filings do not estimate."
+      ],
+      "reason": "No passage gives the net assets available to common shareholders at March 31, 2021 or the number of common shares outstanding, so a per-shareholder liquidation amount cannot be determined."
+    }
+  },
+  "request_key": "e03db4af6f10b2693228fa6fc8856c5851cad6f9a1e966e9f352b13844b92b80",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001047930",
+    "input_tokens": 13237,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1457
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From lowest to highest, total current liabilities at the end of fiscal 2022 were: Halliburton $5.3 billion [1], EOG Resources $5.5 billion [2], and SLB $12.0 billion [3]. Halliburton is the lowest and SLB the highest. [1][2][3]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$5.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:44814629767390936",
+          "fact_ids": [
+            44814629767390936
+          ],
+          "type": "expr"
+        },
+        "text": "Halliburton had total current liabilities of $5.3 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "5345000000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5578132514444299987",
+          "fact_ids": [
+            5578132514444299987
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources had total current liabilities of $5.5 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "5513000000"
+      },
+      {
+        "display": "$12.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5508302884421530897",
+          "fact_ids": [
+            5508302884421530897
+          ],
+          "type": "expr"
+        },
+        "text": "SLB had total current liabilities of $12.0 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "12018000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "be00a3690ca7e682ec596213f51609cfe3613c24db6047e9010fb67f935f1304",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000175035",
+    "input_tokens": 625,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 500
+  }
+}

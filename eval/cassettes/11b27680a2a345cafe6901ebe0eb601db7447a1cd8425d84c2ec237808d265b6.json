@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Starbucks' fiscal 2023 capital expenditure intensity was {c1} [1], calculated as additions to property, plant and equipment divided by total net revenues for the fiscal year ended October 1, 2023. The inputs were read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Capital expenditures are taken as additions to property, plant and equipment in the fiscal 2023 cash flow statement; the outflow sign is removed."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000829224-23-000058#8#0011",
+              "fact_id": null,
+              "number": "2,333.6",
+              "quote": "Additions to property, plant and equipment | (2,333.6)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000829224-23-000058#8#0001",
+              "fact_id": null,
+              "number": "35,975.6",
+              "quote": "Total net revenues | 35,975.6",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Fiscal 2023 capital expenditures as a share of total net revenues: {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "11b27680a2a345cafe6901ebe0eb601db7447a1cd8425d84c2ec237808d265b6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001912330",
+    "input_tokens": 27745,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2013
+  }
+}

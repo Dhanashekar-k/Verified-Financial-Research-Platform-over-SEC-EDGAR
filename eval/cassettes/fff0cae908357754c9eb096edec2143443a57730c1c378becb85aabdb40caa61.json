@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan's dividend payout ratio for fiscal 2023 was {c1} [1].",
+    "caveats": [
+      "The ratio is computed from two XBRL facts; the underlying line items are not named in the numeric result."
+    ],
+    "claims": [
+      {
+        "display": "105.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2634832693851093395 / f:-1056175932639490281",
+          "fact_ids": [
+            -2634832693851093395,
+            -1056175932639490281
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan's dividend payout ratio for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "1.057716436637390213299874529"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fff0cae908357754c9eb096edec2143443a57730c1c378becb85aabdb40caa61",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000266780",
+    "input_tokens": 264,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 927
+  }
+}

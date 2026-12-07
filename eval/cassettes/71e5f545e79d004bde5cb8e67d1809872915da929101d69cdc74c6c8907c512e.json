@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Based on the filings provided, EOG Resources ranks above Halliburton on net cash provided by operating activities for fiscal 2021. EOG reported $8,791 million [1], and Halliburton reported $1,911 million [2]. SLB LIMITED/NV could not be ranked because the material has no 2021 operating cash flow figure for it.",
+    "caveats": [
+      "SLB LIMITED/NV could not be ranked: no 2021 net cash provided by operating activities figure for SLB appears in the material.",
+      "The measure could not be computed from XBRL facts; the EOG and Halliburton figures are read from the filing text, not from XBRL.",
+      "Figures are for fiscal year 2021 as the question names it; no period was chosen by the system."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000821189-22-000017#7#0035",
+          "quote": "Net cash provided by operating activities of $8,791 million in 2021",
+          "type": "chunk"
+        },
+        "text": "EOG reported net cash provided by operating activities of $8,791 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000045012-22-000013#8#0013",
+          "quote": "Total cash flows provided by operating activities | 1,911 | 1,881 | 2,445",
+          "type": "chunk"
+        },
+        "text": "Halliburton reported total cash flows provided by operating activities of $1,911 million in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "71e5f545e79d004bde5cb8e67d1809872915da929101d69cdc74c6c8907c512e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001314380",
+    "input_tokens": 14826,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2205
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Travelers' FY2023 inventory figure. None of the passages names Travelers. The FY2023 inventory note headers (passages [11] and [18]) state the table period but contain no amounts.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [11] (chunk 0000915913-24-000016#8#0055) is a FY2023 inventories note header covering December 31, 2023 and 2022, with no amounts shown.",
+        "Passage [18] (chunk 0001069183-24-000006#8#0065) is a FY2023 inventory note header covering December 31, 2023 and 2022, with no amounts shown."
+      ],
+      "missing": [
+        "A passage naming Travelers and containing its inventory table for December 31, 2023.",
+        "Confirmation that the filing is Travelers' 10-K for FY2023."
+      ],
+      "reason": "None of the passages names Travelers or contains a Travelers inventory figure for FY2023. The only FY2023 inventory material is note headers without numbers."
+    }
+  },
+  "request_key": "6cb1857a5021b8c30d6ebf9930b314f2c18188706d68a7471b77f6b0da2f8230",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000494185",
+    "input_tokens": 6082,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 691
+  }
+}

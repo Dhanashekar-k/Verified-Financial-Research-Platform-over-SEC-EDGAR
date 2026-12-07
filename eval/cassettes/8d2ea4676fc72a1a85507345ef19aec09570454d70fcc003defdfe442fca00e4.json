@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 Consolidated Statements of Operations do not list a restructuring costs line, so the restructuring cost directly outlined there is 0 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No restructuring costs line appears in the FY2022 income statement, so the amount is stated as 0 per the question's instruction"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0011",
+          "quote": "Operating margin | 2,548 | 2,711 | 2,693",
+          "type": "chunk"
+        },
+        "text": "The Consolidated Statements of Operations for 2022, 2021 and 2020 show an Operating margin line and no restructuring costs line.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8d2ea4676fc72a1a85507345ef19aec09570454d70fcc003defdfe442fca00e4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002472735",
+    "input_tokens": 42989,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1218
+  }
+}

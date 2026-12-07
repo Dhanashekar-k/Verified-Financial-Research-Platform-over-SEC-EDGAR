@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Taking the first and last companies in the NUMERIC RESULTS list, the FY2021 gap in net cash provided by operating activities is {c3} [3]. EOG Resources reported {c1} [1] and Martin Marietta Materials reported {c2} [2].",
+    "caveats": [
+      "The first and last companies were taken in the order the results are listed (EOG Resources first, Martin Marietta Materials last), and all four figures are FY2021."
+    ],
+    "claims": [
+      {
+        "display": "$8.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6236299812565428814",
+          "fact_ids": [
+            6236299812565428814
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources FY2021 operating cash flow was {c1}.",
+        "unit": "USD",
+        "value": "8791000000.0000"
+      },
+      {
+        "display": "$1.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1738801606570720958",
+          "fact_ids": [
+            1738801606570720958
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials FY2021 operating cash flow was {c2}.",
+        "unit": "USD",
+        "value": "1137700000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 6236299812565428814,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 1738801606570720958,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The FY2021 gap in operating cash flow between EOG Resources and Martin Marietta Materials is {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3a3287d7a4c78cbfd2460d7f1f6a7c83d7088c7ad52a093ec0ca5aeab2aa0637",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000505730",
+    "input_tokens": 773,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1781
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give CDW Corp's debt-to-assets ratio for fiscal year 2021. They contain no total assets figure and no total debt figure for CDW Corp.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage 5 (CDW Corp FY2021 10-K) states that as of December 31, 2021 CDW had $1.0 billion of availability for borrowings under its revolving loan facility, but gives no debt or asset totals.",
+        "Passage 10 reports a net debt-to-capital ratio of 24.2% at December 31, 2021, but it is not a debt-to-assets ratio and the passage does not identify the company as CDW."
+      ],
+      "missing": [
+        "CDW Corp's total debt (or total debt, net) at December 31, 2021",
+        "CDW Corp's total assets at December 31, 2021",
+        "CDW Corp's FY2021 balance sheet or the MD&A debt and asset figures"
+      ],
+      "reason": "No passage gives CDW Corp's total debt or total assets for fiscal year 2021, so the debt-to-assets ratio cannot be computed from the passages."
+    }
+  },
+  "request_key": "17e3353e4609fe7972a6cda1958a49fb84dc237db286ba35e6874e4fc0131d2c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000596135",
+    "input_tokens": 8146,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 686
+  }
+}

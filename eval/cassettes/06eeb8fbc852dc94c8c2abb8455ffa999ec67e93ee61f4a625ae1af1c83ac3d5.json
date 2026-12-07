@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Generac's capital expenditure intensity for fiscal 2023 was {c1}, calculated as expenditures for property and equipment divided by net sales [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Capital expenditure is 'Expenditures for property and equipment' from the cash flow statement; intensity is that amount divided by fiscal 2023 net sales.",
+      "The quoted passages do not repeat the 'U.S. Dollars in Thousands' header; the thousands scale is taken from the statement header of the same filing, and the ratio is unaffected because both figures share the same scale."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100*x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001437749-24-005040#8#0020",
+              "fact_id": null,
+              "number": "129,060",
+              "quote": "Expenditures for property and equipment | (129,060) | (86,188) | (109,992)",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001437749-24-005040#8#0011",
+              "fact_id": null,
+              "number": "4,022,667",
+              "quote": "Net sales | $4,022,667 | $4,564,737 | $3,737,184",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditure intensity for fiscal 2023 was {c1} of net sales.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "06eeb8fbc852dc94c8c2abb8455ffa999ec67e93ee61f4a625ae1af1c83ac3d5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001703180",
+    "input_tokens": 17692,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3187
+  }
+}

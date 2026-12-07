@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta's fiscal 2022 debt-to-equity ratio is about 0.70x. Current debt of $699.1 million (current maturities of discharged long-term debt) [108] plus noncurrent long-term debt of $4,340.9 million [109] totals $5,040.0 million. Divided by total shareholders' equity of $7,170.5 million [109], that gives roughly 0.70.",
+    "caveats": [
+      "Current debt is taken as the $699.1 million 'Current maturities of discharged long-term debt' line (the 0.650% Senior Notes due July 2023, which were satisfied and discharged but remain on the balance sheet). Equity is total shareholders' equity of $7,170.5 million; using total equity including noncontrolling interests ($7,172.8 million) gives about 0.70 as well."
+    ],
+    "claims": [
+      {
+        "display": "0.70x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-004361#8#0016",
+          "quote": "Long-term debt | 4,340.9 | 5,100.8",
+          "type": "chunk"
+        },
+        "text": "Martin Marietta's debt-to-equity ratio for fiscal 2022 is about 0.70, calculated as total debt of $5,040.0 million divided by total shareholders' equity of $7,170.5 million.",
+        "unit": "ratio",
+        "value": "0.7029"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cebea77f04fd24860b1bade42b2e77ea59338b5dbbf3bef7be515d7d4eaa50f3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.029582925",
+    "input_tokens": 109365,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1724
+  }
+}

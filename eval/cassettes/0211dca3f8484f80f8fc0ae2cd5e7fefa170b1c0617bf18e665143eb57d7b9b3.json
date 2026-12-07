@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Hilton's 10-K describes two reportable segments, management and franchise and ownership, which are based on similar products or services [1]. The management and franchise segment includes hotels managed for third-party owners and franchised hotels that license Hilton's IP, and it earns revenue from management and franchise fees charged to third-party hotel owners, licensing fees from HGV and strategic partners, and fees for managing hotels in the ownership segment [2][3]. The ownership segment's revenues are correlated with its owned and leased hotels, and the segment continued to record an operating loss [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not give a full description of the ownership segment's own revenue sources beyond its owned and leased hotels"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-22-000013#7#0002",
+          "quote": "Our operations consist of two reportable segments that are based on similar products or services: (i) management and franchise and (ii) ownership.",
+          "type": "chunk"
+        },
+        "text": "Hilton reports two reportable segments, management and franchise and ownership, which are based on similar products or services.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-22-000013#7#0002",
+          "quote": "This segment generates its revenue from: (i) management and franchise fees charged to third-party hotel owners; (ii) licensing fees from HGV and strategic partnerships, including co-branded credit card arrangements, for the right to use our IP; and (iii) fees for managing hotels in our ownership segment.",
+          "type": "chunk"
+        },
+        "text": "The management and franchise segment generates its revenue from management and franchise fees charged to third-party hotel owners, licensing fees from HGV and strategic partnerships for the right to use Hilton's IP, and fees for managing hotels in the ownership segment.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-22-000013#8#0145",
+          "quote": "The management and franchise segment includes all of the hotels we manage for third-party owners, as well as all franchised hotels that license our IP, and where we provide other contracted services to third-party owners, but the day-to-day services of the hotels are operated or managed by someone other than us.",
+          "type": "chunk"
+        },
+        "text": "The management and franchise segment includes all of the hotels Hilton manages for third-party owners and all franchised hotels that license its IP, where the day-to-day services are operated or managed by someone other than Hilton.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-22-000013#7#0041",
+          "quote": "which are correlated with our ownership segment revenues and segment operating losses",
+          "type": "chunk"
+        },
+        "text": "Ownership segment revenues are correlated with its owned and leased hotels, and the ownership segment continued to experience an operating loss.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0211dca3f8484f80f8fc0ae2cd5e7fefa170b1c0617bf18e665143eb57d7b9b3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001895485",
+    "input_tokens": 17584,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3990
+  }
+}

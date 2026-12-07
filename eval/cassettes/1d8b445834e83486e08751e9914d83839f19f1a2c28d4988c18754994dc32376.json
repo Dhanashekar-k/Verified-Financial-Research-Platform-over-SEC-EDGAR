@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's inventory turnover for fiscal 2022 was {c1}, calculated as cost of goods sold divided by the average of beginning and ending inventories [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "average inventory uses only the beginning (December 31, 2021: 3,414 million) and ending (December 31, 2022: 4,233 million) balance sheet inventories, not an average of interim balances"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "fb:COCACOLA_2022_10K#p63#0000",
+              "fact_id": null,
+              "number": "18,000",
+              "quote": "Cost of goods sold | 18,000 | 15,357 | 13,433",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:COCACOLA_2022_10K#p65#0000",
+              "fact_id": null,
+              "number": "4,233",
+              "quote": "Inventories | 4,233 | 3,414",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:COCACOLA_2022_10K#p65#0000",
+              "fact_id": null,
+              "number": "3,414",
+              "quote": "Inventories | 4,233 | 3,414",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Inventory turnover for fiscal 2022 was {c1} (cost of goods sold divided by average inventories).",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1d8b445834e83486e08751e9914d83839f19f1a2c28d4988c18754994dc32376",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002502330",
+    "input_tokens": 38850,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2152
+  }
+}

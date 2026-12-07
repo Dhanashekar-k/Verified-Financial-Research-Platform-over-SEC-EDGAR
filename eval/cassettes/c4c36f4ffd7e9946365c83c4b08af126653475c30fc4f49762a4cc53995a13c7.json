@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't produce the ranking from these passages. Only Martin Marietta's FY2022 net income is reported: consolidated net earnings of $866.8 million [14]. The passages contain no FY2022 net income figure for EOG Resources or SLB Limited, so the three companies cannot be ordered lowest to highest.",
+    "caveats": [
+      "The FY2022 Martin Marietta figure is consolidated net earnings, not net earnings attributable to Martin Marietta, which is not given for 2022 in these passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Martin Marietta Materials FY2022 consolidated net earnings: $866.8 million [14]"
+      ],
+      "missing": [
+        "FY2022 net income for EOG Resources Inc",
+        "FY2022 net income for SLB Limited/NV"
+      ],
+      "reason": "The passages report net income only for Martin Marietta Materials. They contain no FY2022 net income (or net earnings) figure for EOG Resources or SLB Limited, so a ranking of all three companies cannot be made."
+    }
+  },
+  "request_key": "c4c36f4ffd7e9946365c83c4b08af126653475c30fc4f49762a4cc53995a13c7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000955135",
+    "input_tokens": 14001,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 951
+  }
+}

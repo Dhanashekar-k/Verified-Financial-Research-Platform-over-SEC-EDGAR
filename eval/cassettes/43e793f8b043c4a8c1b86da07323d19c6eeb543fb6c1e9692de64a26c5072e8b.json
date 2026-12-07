@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material's only legal proceeding is a New York State lawsuit against PepsiCo and two Frito-Lay subsidiaries over plastic packaging pollution [1]. Management says the outcome of that matter and other litigation is not expected to have a material adverse effect on financial condition, results of operations or cash flows [2].",
+    "caveats": [
+      "No legal proceedings passage from the FY2021 or FY2022 filings was in the material, so no legal battles from those years can be confirmed.",
+      "The New York State matter comes from a later filing (0000077476-24-000008), not from FY2021 or FY2022.",
+      "The claim is read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000077476-24-000008#3#0000",
+          "quote": "The lawsuit does not specify the amount of damages sought and we believe we have strong defenses to each of these claims.",
+          "type": "chunk"
+        },
+        "text": "PepsiCo discloses a pending New York State lawsuit against it and two Frito-Lay subsidiaries, alleging that its packaging caused plastic pollution in a river.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000077476-24-000008#3#0000",
+          "quote": "management believes that the final outcome of the foregoing will not have a material adverse effect on our financial condition, results of operations or cash flows.",
+          "type": "chunk"
+        },
+        "text": "Management believes the final outcome of the New York State matter and other litigation will not have a material adverse effect on financial condition, results of operations or cash flows.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "43e793f8b043c4a8c1b86da07323d19c6eeb543fb6c1e9692de64a26c5072e8b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002726585",
+    "input_tokens": 42376,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2356
+  }
+}

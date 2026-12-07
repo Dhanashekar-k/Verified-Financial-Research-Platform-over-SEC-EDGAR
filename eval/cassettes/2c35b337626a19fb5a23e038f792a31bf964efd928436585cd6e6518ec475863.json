@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by FY2021 net income, highest first: EOG Resources ({c1}) leads, followed by SLB ({c2}), Halliburton ({c3}), and Martin Marietta Materials ({c4}) [1][2][3][4].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:28849638934316689",
+          "fact_ids": [
+            28849638934316689
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources had FY2021 net income of {c1}.",
+        "unit": "USD",
+        "value": "4664000000"
+      },
+      {
+        "display": "$1.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8630929993575444859",
+          "fact_ids": [
+            -8630929993575444859
+          ],
+          "type": "expr"
+        },
+        "text": "SLB had FY2021 net income of {c2}.",
+        "unit": "USD",
+        "value": "1881000000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5193161579773229768",
+          "fact_ids": [
+            5193161579773229768
+          ],
+          "type": "expr"
+        },
+        "text": "Halliburton had FY2021 net income of {c3}.",
+        "unit": "USD",
+        "value": "1457000000"
+      },
+      {
+        "display": "$702.5 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2327051538657606003",
+          "fact_ids": [
+            -2327051538657606003
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials had FY2021 net income of {c4}.",
+        "unit": "USD",
+        "value": "702500000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2c35b337626a19fb5a23e038f792a31bf964efd928436585cd6e6518ec475863",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.000451875",
+    "input_tokens": 775,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 561
+  }
+}

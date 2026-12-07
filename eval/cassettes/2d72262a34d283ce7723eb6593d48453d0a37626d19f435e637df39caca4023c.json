@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora, Inc.'s debt-to-assets ratio for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "10.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8862333376192373096 + f:-4922239919902794767) / f:-7226816402154054952",
+          "fact_ids": [
+            -8862333376192373096,
+            -4922239919902794767,
+            -7226816402154054952
+          ],
+          "type": "expr"
+        },
+        "text": "Cencora, Inc.'s debt-to-assets ratio for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "0.1008269252230209091074962833"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2d72262a34d283ce7723eb6593d48453d0a37626d19f435e637df39caca4023c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000210680",
+    "input_tokens": 292,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 697
+  }
+}

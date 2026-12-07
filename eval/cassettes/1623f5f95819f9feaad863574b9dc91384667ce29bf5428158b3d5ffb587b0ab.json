@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Dynamics' net profit margin for fiscal year 2023 (year ended December 31, 2023) is {c3} [3], computed from net earnings [1] divided by revenue [2]. The figures are read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Net profit margin is computed here as net earnings divided by revenue, not a margin reported by the company",
+      "Figures are for the fiscal year ended December 31, 2023, as reported in the 2023 annual filing"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000040533-24-000007#8#0001",
+          "quote": "Net earnings | $3,315 | $3,390 | $3,257",
+          "type": "chunk"
+        },
+        "text": "Net earnings for 2023 were $3,315 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000040533-24-000007#8#0001",
+          "quote": "42,272 | 39,407 | 38,469",
+          "type": "chunk"
+        },
+        "text": "Revenue for 2023 was $42,272 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2",
+          "inputs": [
+            {
+              "chunk_id": "0000040533-24-000007#8#0001",
+              "fact_id": null,
+              "number": "3,315",
+              "quote": "Net earnings | $3,315 | $3,390 | $3,257",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000040533-24-000007#8#0001",
+              "fact_id": null,
+              "number": "42,272",
+              "quote": "42,272 | 39,407 | 38,469",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The net profit margin for 2023 was {c3}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1623f5f95819f9feaad863574b9dc91384667ce29bf5428158b3d5ffb587b0ab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001462380",
+    "input_tokens": 17016,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2359
+  }
+}

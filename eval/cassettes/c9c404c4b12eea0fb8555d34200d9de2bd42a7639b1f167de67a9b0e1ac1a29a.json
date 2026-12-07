@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by selling, general and administrative expense in FY2022, highest to lowest: UnitedHealth Group [1] at $47.8 billion, then Aflac [2] at $3.3 billion as originally filed, then Crown Castle [3] at $750.0 million. Aflac's FY2022 SG&A was later restated to $3.2 billion [4].",
+    "caveats": [
+      "Aflac's FY2022 SG&A was restated after the original filing; the ranking uses the figure as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$47.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-895352166890379284",
+          "fact_ids": [
+            -895352166890379284
+          ],
+          "type": "expr"
+        },
+        "text": "UnitedHealth Group FY2022 SG&A was $47.8 billion.",
+        "unit": "USD",
+        "value": "47782000000.0000"
+      },
+      {
+        "display": "$3.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8484880769581933077",
+          "fact_ids": [
+            8484880769581933077
+          ],
+          "type": "expr"
+        },
+        "text": "Aflac FY2022 SG&A as originally filed was $3.3 billion.",
+        "unit": "USD",
+        "value": "3250000000.0000"
+      },
+      {
+        "display": "$750.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4058817378124257779",
+          "fact_ids": [
+            -4058817378124257779
+          ],
+          "type": "expr"
+        },
+        "text": "Crown Castle FY2022 SG&A was $750.0 million.",
+        "unit": "USD",
+        "value": "750000000.0000"
+      },
+      {
+        "display": "$3.2 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2957450700465907886",
+          "fact_ids": [
+            2957450700465907886
+          ],
+          "type": "expr"
+        },
+        "text": "Aflac FY2022 SG&A as later restated was $3.2 billion.",
+        "unit": "USD",
+        "value": "3249000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c9c404c4b12eea0fb8555d34200d9de2bd42a7639b1f167de67a9b0e1ac1a29a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000414435",
+    "input_tokens": 813,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1420
+  }
+}

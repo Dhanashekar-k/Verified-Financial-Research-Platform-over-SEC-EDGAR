@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total net revenue grew {c1} from FY2019 to FY2020, based on the consolidated statement of operations [1]. This is the top-line growth an investment banking analyst would read from the income statement.",
+    "caveats": [
+      "No XBRL figure was computed for this measure; the growth rate is read from the filing text, not from XBRL.",
+      "Growth is measured from FY2019 total net revenue to FY2020 total net revenue, both as reported in the FY2020 Form 10-K filed under the former name Square, Inc.; the FY2019 figure is not restated.",
+      "Only the income statement top line was used; the calculation is rounded to one decimal place in the display."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:BLOCK_2020_10K#p86#0000",
+              "fact_id": null,
+              "number": "9,497,578",
+              "quote": "Total net revenue | 9,497,578 | 4,713,500 | 3,298,177",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:BLOCK_2020_10K#p86#0000",
+              "fact_id": null,
+              "number": "4,713,500",
+              "quote": "Total net revenue | 9,497,578 | 4,713,500 | 3,298,177",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total net revenue grew {c1} from FY2019 to FY2020.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1b210d80f3b0c876ed59cfbec7685f04dfb2f57786e272e95931b9daa03a3964",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002154580",
+    "input_tokens": 29850,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2561
+  }
+}

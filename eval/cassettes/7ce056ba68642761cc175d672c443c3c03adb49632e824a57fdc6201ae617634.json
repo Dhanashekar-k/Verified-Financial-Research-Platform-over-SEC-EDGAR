@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "KDP's asset turnover for fiscal 2022 was about 0.27x, calculated as net sales of $14,057 million [8] divided by year-end total assets of $51,837 million [85]. Using average total assets of about $51,218 million gives roughly the same result.",
+    "caveats": [
+      "Asset turnover is derived, not reported by the filing. It uses net sales divided by year-end total assets; the passages do not state a turnover figure."
+    ],
+    "claims": [
+      {
+        "display": "$14,057 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001418135-23-000003#7#0007",
+          "quote": "Net sales | $14,057 | $12,683",
+          "type": "chunk"
+        },
+        "text": "KDP's net sales for the year ended December 31, 2022 were $14,057 million.",
+        "unit": "USD millions",
+        "value": "14057"
+      },
+      {
+        "display": "$51,837 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001418135-23-000003#8#0012",
+          "quote": "Total assets | $51,837 | $50,598",
+          "type": "chunk"
+        },
+        "text": "KDP's total assets as of December 31, 2022 were $51,837 million.",
+        "unit": "USD millions",
+        "value": "51837"
+      },
+      {
+        "display": "0.27x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001418135-23-000003#7#0007",
+          "quote": "Net sales | $14,057 | $12,683",
+          "type": "chunk"
+        },
+        "text": "KDP's asset turnover for fiscal 2022 was about 0.27x (net sales divided by year-end total assets).",
+        "unit": "ratio",
+        "value": "0.2712"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7ce056ba68642761cc175d672c443c3c03adb49632e824a57fdc6201ae617634",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.028628425",
+    "input_tokens": 105532,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1727
+  }
+}

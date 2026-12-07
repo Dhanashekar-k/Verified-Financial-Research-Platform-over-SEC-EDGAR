@@ -1,0 +1,139 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M has a long dividend record: it has paid dividends since 1916 [1], and 2023 marked the 65th consecutive year of dividend increases [2]. Dividends for 2023 totalled {c3} per share [3]. Dividends for 2024 totalled {c4} per share [4], because the dividend was reset to $0.70 per share after the Solventum spin-off [5]. In February 2025 the Board declared a first-quarter 2025 dividend of $0.73 per share, an increase of 4 percent [6]. The record supports long-term continuity and recent increases, but the 2024 total fell well below 2023 because of the reset, and full-year 2025 dividends are not in the material. Figures are for FY2023, FY2024 and FY2025, as chosen from the latest filings on record.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Full-year 2025 dividends are not in the material; only the first-quarter 2025 dividend is given.",
+      "The 2024 total is not directly stated; it is computed from the quarterly amounts.",
+      "The 2024 decline reflects the dividend reset after the Solventum spin-off, so the years are not directly comparable.",
+      "Period FY2023, FY2024 and FY2025 chosen from the latest filings on record."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-25-000006#7#0072",
+          "quote": "3M has paid dividends since 1916.",
+          "type": "chunk"
+        },
+        "text": "3M has paid dividends since 1916.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p73#0001",
+          "quote": "This is equivalent to an annual dividend of $6.00 per share and marked the 65th consecutive year of dividend increases.",
+          "type": "chunk"
+        },
+        "text": "2023 marked the 65th consecutive year of dividend increases.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd_per_share",
+          "expr": "4*x1",
+          "inputs": [
+            {
+              "chunk_id": "0000066740-25-000006#7#0072",
+              "fact_id": null,
+              "number": "1.50",
+              "quote": "$1.50 per share for each quarter in 2023",
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Dividends declared and paid for 2023 totalled {c3} per share, four quarters of $1.50.",
+        "unit": "USD/shares",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd_per_share",
+          "expr": "x1+3*x2",
+          "inputs": [
+            {
+              "chunk_id": "0000066740-25-000006#7#0072",
+              "fact_id": null,
+              "number": "1.51",
+              "quote": "$1.51 per share for the first quarter of 2024",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000066740-25-000006#7#0072",
+              "fact_id": null,
+              "number": "0.70",
+              "quote": "$0.70 per share for each of the second, third, and fourth quarters of 2024",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Dividends declared and paid for 2024 totalled {c4} per share: one quarter of $1.51 and three quarters of $0.70.",
+        "unit": "USD/shares",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-25-000006#7#0029",
+          "quote": "In May 2024, 3M's Board of Directors declared a second-quarter 2024 dividend of $0.70 per share resetting 3M's dividend post-Solventum spin.",
+          "type": "chunk"
+        },
+        "text": "In May 2024 the Board reset the quarterly dividend to $0.70 per share after the Solventum spin-off.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-25-000006#7#0029",
+          "quote": "In February 2025, 3M's Board of Directors declared a first-quarter 2025 dividend of $0.73 per share, an increase of 4 percent.",
+          "type": "chunk"
+        },
+        "text": "In February 2025 the Board declared a first-quarter 2025 dividend of $0.73 per share, an increase of 4 percent.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1ca748e5af2d1814208153606885fcd1e50002a3fe0e7f99562b722074255039",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002272980",
+    "input_tokens": 15343,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5936
+  }
+}

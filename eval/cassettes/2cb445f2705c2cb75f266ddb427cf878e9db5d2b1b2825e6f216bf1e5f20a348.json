@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Paychex, Inc.'s net cash provided by operating activities was higher in fiscal year 2022, at $1.5 billion [1], compared with $986.0 million for Leidos Holdings, Inc. [2], a difference of $519.5 million [3]. Both figures are as originally filed, and both companies' FY2022 operating cash flow was later restated.",
+    "caveats": [
+      "Both FY2022 operating cash flow figures were later restated; the figures given are as originally filed, and the restated values are not used in this comparison.",
+      "Paychex's restated FY2022 value is $1.6 billion and Leidos's is $992.0 million, so the difference would change on a restated basis."
+    ],
+    "claims": [
+      {
+        "display": "$1.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1627757324935630311",
+          "fact_ids": [
+            -1627757324935630311
+          ],
+          "type": "expr"
+        },
+        "text": "Paychex, Inc.'s net cash provided by operating activities in FY2022 was $1.5 billion (as originally filed).",
+        "unit": "USD",
+        "value": "1505500000"
+      },
+      {
+        "display": "$986.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8292305724025855790",
+          "fact_ids": [
+            -8292305724025855790
+          ],
+          "type": "expr"
+        },
+        "text": "Leidos Holdings, Inc.'s net cash provided by operating activities in FY2022 was $986.0 million (as originally filed).",
+        "unit": "USD",
+        "value": "986000000"
+      },
+      {
+        "display": "$519.5 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1627757324935630311 - f:-8292305724025855790",
+          "fact_ids": [
+            -1627757324935630311,
+            -8292305724025855790
+          ],
+          "type": "expr"
+        },
+        "text": "Paychex's FY2022 operating cash flow exceeded Leidos's by $519.5 million (both as originally filed).",
+        "unit": "USD",
+        "value": "519500000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2cb445f2705c2cb75f266ddb427cf878e9db5d2b1b2825e6f216bf1e5f20a348",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000467435",
+    "input_tokens": 1378,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1519
+  }
+}

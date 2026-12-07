@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report an inventory figure for Alexandria Real Estate Equities for fiscal year 2022.",
+    "caveats": [
+      "Inventory was not found in XBRL facts or in the provided passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages cover FY2022 net income attributable to common stockholders, depreciation and amortization, funds from operations, and real estate acquisitions and sales.",
+        "Passages cover FY2022 investing cash flows and the carrying amount of non-real estate investments."
+      ],
+      "missing": [
+        "The consolidated balance sheet line for inventory as of December 31, 2022, or an inventory figure in the filing text."
+      ],
+      "reason": "No passage in the material reports inventory for fiscal year 2022, and no XBRL InventoryNet fact was available."
+    }
+  },
+  "request_key": "faba708eb785e70505a4b8bc9fda26449047c3df5f5c6430bc987c4e8892747f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001053680",
+    "input_tokens": 17102,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 707
+  }
+}

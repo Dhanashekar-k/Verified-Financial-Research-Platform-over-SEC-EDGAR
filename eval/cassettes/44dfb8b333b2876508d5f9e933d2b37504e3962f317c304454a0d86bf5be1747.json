@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Domino's Pizza's asset turnover for fiscal 2023 is {c1}, computed as total revenues divided by average total assets for the year [1]. This figure is read from the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Average total assets is the mean of the December 31, 2023 and January 1, 2023 balances; the fiscal 2023 year ended December 31, 2023.",
+      "Using year-end total assets alone instead of the average would give a different ratio."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-019725#8#0009",
+              "fact_id": null,
+              "number": "4,479,358",
+              "quote": "Total revenues | 4,479,358 | 4,537,158 | 4,357,373",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000950170-24-019725#8#0006",
+              "fact_id": null,
+              "number": "1,674,899",
+              "quote": "Total assets | $1,674,899 | $1,602,221",
+              "ref": "x2",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000950170-24-019725#8#0006",
+              "fact_id": null,
+              "number": "1,602,221",
+              "quote": "Total assets | $1,674,899 | $1,602,221",
+              "ref": "x3",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Asset turnover for fiscal 2023 (total revenues divided by average total assets): {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "44dfb8b333b2876508d5f9e933d2b37504e3962f317c304454a0d86bf5be1747",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001711730",
+    "input_tokens": 24853,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1789
+  }
+}

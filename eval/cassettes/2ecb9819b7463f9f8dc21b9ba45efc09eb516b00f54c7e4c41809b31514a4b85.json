@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Chipotle's FY2022 net income or total revenue, so its FY2022 net margin cannot be computed from them. The FY2022 income statement passage [15] has only a heading and no figures. Passage [7] reports net income margins for 2024 and 2025 under a different filer, not Chipotle's FY2022.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 Chipotle consolidated statements of income and comprehensive income are referenced in passage [15], but its figures are not included.",
+        "Passage [11] states that Chipotle's restaurant operating costs were 76.1% of total revenue in 2022, which is not net income."
+      ],
+      "missing": [
+        "Chipotle's FY2022 net income (in USD thousands) from the consolidated statements of income",
+        "Chipotle's FY2022 total revenue (in USD thousands) from the consolidated statements of income"
+      ],
+      "reason": "The passages do not contain Chipotle's FY2022 net income or total revenue, which are needed to compute net margin."
+    }
+  },
+  "request_key": "2ecb9819b7463f9f8dc21b9ba45efc09eb516b00f54c7e4c41809b31514a4b85",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000476285",
+    "input_tokens": 5694,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 697
+  }
+}
