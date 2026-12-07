@@ -1,0 +1,402 @@
+{
+ "url": "https://d32m8s2vnowo3s.cloudfront.net",
+ "release": "v0.3.0",
+ "health": {
+  "status": "ok",
+  "postgres": true,
+  "corpus_version": 1,
+  "engine": "real",
+  "router": "not_deployed",
+  "version": "0.3.0"
+ },
+ "composer": "haiku",
+ "asks": [
+  {
+   "question": "How much did Apple's net income change from fiscal 2022 to fiscal 2023, in dollars and as a percentage?",
+   "http": 200,
+   "wall_ms": 7006,
+   "body": {
+    "request_id": "req_1a2508db96ba8aa0e918d687d53",
+    "trace_id": "897b3fb0617eaac6edd1b54d9a382b5f",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Apple",
+       "cik": 320193
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2022,
+       "fiscal_period": "FY"
+      },
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "net_income"
+     ],
+     "operation": "growth",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": [
+      "Read 'net income change' as the percentage growth in net income; the dollar difference is also reported from the same two fiscal years."
+     ]
+    },
+    "answer_markdown": "Apple's net income changed by -$2.8 billion from fiscal 2022 to fiscal 2023 [1], a change of -2.8% [2].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric_derived",
+      "text": "Apple's net income change from FY2022 to FY2023, in dollars",
+      "value": "-2808000000.0000",
+      "unit": "USD",
+      "display": "-$2.8 billion",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:-611618533264214592 - f:-8524936706169806918",
+       "fact_ids": [
+        -611618533264214592,
+        -8524936706169806918
+       ]
+      },
+      "verification": null
+     },
+     {
+      "id": "c2",
+      "kind": "numeric_derived",
+      "text": "Apple's net income percentage change from FY2022 to FY2023",
+      "value": "-0.02813542679077783232968948829",
+      "unit": "ratio",
+      "display": "-2.8%",
+      "primary": false,
+      "provenance": {
+       "type": "expr",
+       "expr": "(f:-611618533264214592 - f:-8524936706169806918) / f:-8524936706169806918",
+       "fact_ids": [
+        -611618533264214592,
+        -8524936706169806918
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       -611618533264214592,
+       -8524936706169806918
+      ],
+      "chunk_id": null,
+      "label": "Apple Inc. NetIncomeLoss, FY2023 (10-K) / Apple Inc. NetIncomeLoss, FY2022 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm"
+     },
+     {
+      "n": 2,
+      "kind": "fact",
+      "fact_ids": [
+       -611618533264214592,
+       -8524936706169806918
+      ],
+      "chunk_id": null,
+      "label": "Apple Inc. NetIncomeLoss, FY2023 (10-K) / Apple Inc. NetIncomeLoss, FY2022 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm"
+     }
+    ],
+    "caveats": [
+     "Read 'net income change' as the percentage growth in net income; the dollar difference is also reported from the same two fiscal years."
+    ],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 11064,
+     "output_tokens": 813,
+     "cost_usd": 0.001773525
+    },
+    "latency_ms": {
+     "total": 6853,
+     "plan": 3911,
+     "sql": 30,
+     "retrieval": 0,
+     "compose": 2772,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "question": "Which had higher research and development expense in fiscal 2023, Microsoft or Apple, and by how much?",
+   "http": 200,
+   "wall_ms": 8581,
+   "body": {
+    "request_id": "req_1a2508dd510e1cae2194eecfbe7",
+    "trace_id": "0639583cbaf509791aa41a9b98dee091",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Microsoft",
+       "cik": 789019
+      },
+      {
+       "mention": "Apple",
+       "cik": 320193
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "r_and_d"
+     ],
+     "operation": "compare",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": [
+      "Read 'by how much' as the difference in R&D expense between the two companies."
+     ]
+    },
+    "answer_markdown": "Apple had higher research and development expense in fiscal 2023, at $29.9 billion [2], compared with $27.2 billion [1] for Microsoft. Microsoft was $2.7 billion lower than Apple on research and development expense for FY2023 [3].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric",
+      "text": "Microsoft's research and development expense in FY2023 was $27.2 billion.",
+      "value": "27195000000.0000",
+      "unit": "USD",
+      "display": "$27.2 billion",
+      "primary": false,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:4693994399520332909",
+       "fact_ids": [
+        4693994399520332909
+       ]
+      },
+      "verification": null
+     },
+     {
+      "id": "c2",
+      "kind": "numeric",
+      "text": "Apple's research and development expense in FY2023 was $29.9 billion.",
+      "value": "29915000000.0000",
+      "unit": "USD",
+      "display": "$29.9 billion",
+      "primary": false,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:7764006477118499512",
+       "fact_ids": [
+        7764006477118499512
+       ]
+      },
+      "verification": null
+     },
+     {
+      "id": "c3",
+      "kind": "numeric_derived",
+      "text": "Microsoft was $2.7 billion lower than Apple on research and development expense for FY2023.",
+      "value": "-2720000000.0000",
+      "unit": "USD",
+      "display": "-$2.7 billion",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:4693994399520332909 - f:7764006477118499512",
+       "fact_ids": [
+        4693994399520332909,
+        7764006477118499512
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       4693994399520332909
+      ],
+      "chunk_id": null,
+      "label": "MICROSOFT CORP ResearchAndDevelopmentExpense, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm"
+     },
+     {
+      "n": 2,
+      "kind": "fact",
+      "fact_ids": [
+       7764006477118499512
+      ],
+      "chunk_id": null,
+      "label": "Apple Inc. ResearchAndDevelopmentExpense, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm"
+     },
+     {
+      "n": 3,
+      "kind": "fact",
+      "fact_ids": [
+       4693994399520332909,
+       7764006477118499512
+      ],
+      "chunk_id": null,
+      "label": "MICROSOFT CORP ResearchAndDevelopmentExpense, FY2023 (10-K) / Apple Inc. ResearchAndDevelopmentExpense, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm"
+     }
+    ],
+    "caveats": [
+     "Read 'by how much' as the difference in R&D expense between the two companies."
+    ],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 11089,
+     "output_tokens": 1640,
+     "cost_usd": 0.00099065
+    },
+    "latency_ms": {
+     "total": 8394,
+     "plan": 1137,
+     "sql": 21,
+     "retrieval": 0,
+     "compose": 7196,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "question": "What was Microsoft's operating margin in fiscal 2023?",
+   "http": 200,
+   "wall_ms": 3932,
+   "body": {
+    "request_id": "req_1a2508df62584a75767a5df2b38",
+    "trace_id": "f87937fe15428223a7111f05fda67604",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Microsoft",
+       "cik": 789019
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "operating_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "Microsoft's operating margin in fiscal 2023 was 41.8% [1].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric_derived",
+      "text": "Microsoft's operating margin in fiscal 2023 was 41.8%.",
+      "value": "0.4177288063610409834131609372",
+      "unit": "ratio",
+      "display": "41.8%",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:6744392422534612738 / f:2809695217092519244",
+       "fact_ids": [
+        6744392422534612738,
+        2809695217092519244
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       6744392422534612738,
+       2809695217092519244
+      ],
+      "chunk_id": null,
+      "label": "MICROSOFT CORP OperatingIncomeLoss, FY2023 (10-K) / MICROSOFT CORP RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm"
+     }
+    ],
+    "caveats": [],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 10702,
+     "output_tokens": 646,
+     "cost_usd": 0.00045495
+    },
+    "latency_ms": {
+     "total": 3858,
+     "plan": 931,
+     "sql": 26,
+     "retrieval": 0,
+     "compose": 2878,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  }
+ ]
+}

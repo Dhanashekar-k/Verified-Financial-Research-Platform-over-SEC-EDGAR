@@ -322,3 +322,13 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **T8a** stays NOT MEASURED for v0.2.1 (its errors include the 242 500s). To re-run it needs a fresh load key (the old one is revoked).
 - **Ingestion:** the 06:00Z run's `days: []` is explained by the code and the done markers; nothing changed.
 - **API dollars:** the five real smoke asks cost $0.1583 (sum of `cost_usd` in `smoke_2026-12-07_v0.2.2.json`); the stubbed asks $0. The smoke key (tenant smoke-v022) is revoked.
+
+## 2026-12-07 (Sprint U fix round 1, v0.3.0)
+
+- **Done:** a growth or change plan returns amount and percent (ADR-103); cross-company differences worded as higher or lower and "(not computed)" never shown (ADR-104); `tests/api` in `make test`; one engine dev rerun; v0.3.0 deployed and smoked.
+- **Result:** family B 13 / 10 / 1 to 22 / 0 / 2 (`eval/results/sprint_u_round1/`); FinanceBench rule still fails (24 / 13 against B0's 13 / 6). Dev is now optimistic: the fixes were found on dev.
+- **Decisions:** code does not edit the writer's prose beyond sentences that say only the difference (review showed the first version could reverse a comparison). `av2-B1-004` refusal (writer left the figures empty) left unfixed so shipped code is measured code.
+- **Found:** Exxon has no facts or chunks (holding-company CIK); Walmart revenue tags conflict; the served writer is Sonnet, not the ADR-012 Haiku; CI had been red since v0.2.1 (shallow checkout, fixed).
+- **API dollars:** $0.0226 (rerun $0.0194, smoke $0.0032).
+- **Next:** decide the served writer; the test split; `docs/review/16_sprint_u_round1.md`.
+
