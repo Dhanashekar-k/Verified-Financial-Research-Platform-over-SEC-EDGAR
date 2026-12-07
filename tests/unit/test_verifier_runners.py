@@ -224,7 +224,20 @@ def test_categories_do_not_overlap() -> None:
     assert CONTROL_CATEGORY not in DROP_CATEGORIES + BOUNDARY_CATEGORIES
 
 
-@pytest.mark.skipif(not SET_PATH.exists(), reason="the hand-written set does not exist yet")
+def _is_injected_set() -> bool:
+    """`eval/sets/adversarial_claims.jsonl` was promoted (f23f38c) as the injected-error set
+    (ADR-057), which has its own rows and checks (`eval.verifier_inject`); this validity test is
+    for the original hand-written format of the M6 runner."""
+    if not SET_PATH.exists():
+        return False
+    first = SET_PATH.read_text().splitlines()[0]
+    return "base_id" in json.loads(first)
+
+
+@pytest.mark.skipif(
+    not SET_PATH.exists() or _is_injected_set(),
+    reason="the hand-written set does not exist; the file is the injected-error set (ADR-057)",
+)
 def test_the_hand_written_set_is_valid(trace: Any) -> None:
     """Validity only. Its score is a measurement, never a test assertion: a test that demanded
     catches would turn the set into a target to tune against."""

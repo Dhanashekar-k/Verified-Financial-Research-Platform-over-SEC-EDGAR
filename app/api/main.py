@@ -42,7 +42,7 @@ from app.api.service import AskService, _WithRecord, write_usage
 from app.api.telemetry import api_span, setup_tracing
 
 UI_DIR = Path(__file__).resolve().parents[1] / "ui"
-API_VERSION = "0.1.0"
+API_VERSION = "0.2.0"
 _LOCAL = {"127.0.0.1", "::1", "localhost"}
 
 
