@@ -4,7 +4,7 @@
 # The serving box is x86_64 (ADR-034: m7i-flex.large), so the image is linux/amd64 and is built
 # natively on the GitHub runner (no QEMU). If the box ever becomes Graviton, build linux/arm64.
 #
-# What goes in: the app (nothing from eval/, ADR-075), the embedding code,
+# What goes in: the app (no eval code, ADR-075; one data file, ADR-102), the embedding code,
 # and the migration. What stays out (the repo's .dockerignore): gold sets,
 # results, cassettes, data, tests, docs, the Spark code. The embedding model and the reranker are
 # NOT baked in: they are mounted from /opt/edgarqa/data (staged from the lake bucket).
@@ -21,6 +21,9 @@ COPY app ./app
 COPY pipelines/__init__.py ./pipelines/__init__.py
 COPY pipelines/common ./pipelines/common
 COPY serving/sql/api ./serving/sql/api
+# The one file under eval/ the app reads at run time (catalog.VERIFIED_PATH): a reviewed list of
+# metric names, not gold and not code (ADR-102; the app still imports nothing from eval/, ADR-075).
+COPY eval/gen/numeric_metrics_verified.txt ./eval/gen/numeric_metrics_verified.txt
 
 # The intentional bad deploy (docs/runbook.md): built with BAD_DEPLOY=1 the process refuses to
 # start, the health check fails and deploy.sh rolls back to the previous release.

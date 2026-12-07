@@ -28,13 +28,19 @@ def test_no_module_under_app_imports_eval() -> None:
     assert bad == {}
 
 
+ALLOWED_EVAL_DATA = (
+    "eval/gen/numeric_metrics_verified.txt"  # a reviewed list the app reads (ADR-102)
+)
+
+
 def test_the_api_image_does_not_copy_eval() -> None:
+    """No eval code in the image; the one data file under eval/ the app reads is the exception."""
     copies = [
         line
         for line in (ROOT / "deploy" / "Dockerfile").read_text().splitlines()
         if line.startswith(("COPY", "ADD"))
-        and "eval" in line.split()[1:-1]
-        or line.startswith("COPY eval")
+        and any(src.strip("./").split("/")[0] == "eval" for src in line.split()[1:-1])
+        and line.split()[1].strip("./") != ALLOWED_EVAL_DATA
     ]
     assert copies == []
 

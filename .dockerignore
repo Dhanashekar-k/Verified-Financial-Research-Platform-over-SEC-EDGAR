@@ -19,6 +19,8 @@ eval/results
 eval/cassettes
 eval/judges
 eval/gen
+# the tag-chain review allowlist app/engine/plan/catalog.py reads at run time (data, not gold)
+!eval/gen/numeric_metrics_verified.txt
 load
 web
 **/*.tfstate*
