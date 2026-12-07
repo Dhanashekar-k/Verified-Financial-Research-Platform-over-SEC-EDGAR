@@ -313,3 +313,12 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **Mistake:** my `printenv` filter on the box printed the CloudFront origin-verify secret once.
 - **API dollars:** T7 $0.7181, smoke $0.0243, rescore $0; see `docs/review/15_track_l_and_e_prep.md`.
 - **Next:** decide on v0.2.2; Sprint U/D per `docs/review/08_fast_finish.md`.
+
+## 2026-12-07 (v0.2.2: the image lacked the verified-metrics file)
+
+- **Fix:** `.dockerignore` re-includes `eval/gen/numeric_metrics_verified.txt` and the Dockerfile copies it (the ignore exception alone would not have put it in the image); a new test fails if a file `app/` reads is excluded or not copied (fails on the old files); ADR-075's test now allows exactly this one copy (ADR-102). `make lint` and `make test` pass (4673 passed, 2 skipped); `make test` runs only `tests/unit` and `tests/property`, so `tests/api` (33 passed) was run separately, which is why the stale OpenAPI snapshot was never caught by it.
+- **Shipped:** tag v0.2.2, deploy run 47768346437 green. In the running container the file is present and 17 verified metrics load. Smoke through CloudFront: 120 stubbed asks and 5 real margin questions, all 200; 125 `POST /v1/ask` and 0 `FileNotFoundError` since the container started. Two real asks refused, and one (Pfizer gross margin FY2022) printed "(not computed)": engine behaviour not touched here, not diagnosed. The exact question that 500ed in T8a cannot be recovered.
+- **Usage metrics:** `usage-report --exclude-tenant`; with all internal tenants out, 0 real users and 0 real questions (37 excluded); the metrics are NOT MEASURED as user figures.
+- **T8a** stays NOT MEASURED for v0.2.1 (its errors include the 242 500s). To re-run it needs a fresh load key (the old one is revoked).
+- **Ingestion:** the 06:00Z run's `days: []` is explained by the code and the done markers; nothing changed.
+- **API dollars:** the five real smoke asks cost $0.1583 (sum of `cost_usd` in `smoke_2026-12-07_v0.2.2.json`); the stubbed asks $0. The smoke key (tenant smoke-v022) is revoked.

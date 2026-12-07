@@ -1,0 +1,411 @@
+{
+ "url": "https://d32m8s2vnowo3s.cloudfront.net",
+ "release": "v0.2.2",
+ "stub_sweep_120": {
+  "200": 120
+ },
+ "asks": [
+  {
+   "question": "What was Apple's gross margin in fiscal 2023?",
+   "http": 200,
+   "wall_ms": 4040,
+   "body": {
+    "request_id": "req_1a24f51fd8fb20e7615bd83ad52",
+    "trace_id": "d351dde7c17b6916088e7bcf5a743a77",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Apple",
+       "cik": 320193
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "gross_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "Apple's gross margin in fiscal 2023 was 44.1% [1].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric_derived",
+      "text": "Apple's gross margin for FY2023 was 44.1%",
+      "value": "0.4413112957720756095333759474",
+      "unit": "ratio",
+      "display": "44.1%",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:4317011615306853367 / f:-278928744904007774",
+       "fact_ids": [
+        4317011615306853367,
+        -278928744904007774
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       4317011615306853367,
+       -278928744904007774
+      ],
+      "chunk_id": null,
+      "label": "Apple Inc. GrossProfit, FY2023 (10-K) / Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm"
+     }
+    ],
+    "caveats": [],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 10695,
+     "output_tokens": 260,
+     "cost_usd": 0.014128375
+    },
+    "latency_ms": {
+     "total": 3947,
+     "plan": 1470,
+     "sql": 29,
+     "retrieval": 0,
+     "compose": 2375,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "question": "What was Exxon Mobil's gross margin in fiscal 2022?",
+   "http": 200,
+   "wall_ms": 1456,
+   "body": {
+    "request_id": "req_1a24f520dad7e4d1673fdb19453",
+    "trace_id": "ef465929e2e3b87a07c53f8b6e6ac581",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Exxon Mobil",
+       "cik": 34088
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2022,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "gross_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "The filings in the corpus do not support an answer to this question.",
+    "claims": [],
+    "citations": [],
+    "caveats": [],
+    "verification": null,
+    "refusal": {
+     "reason": "The filings in the corpus do not support an answer to this question.",
+     "found": [],
+     "missing": [
+      "gross_margin for EXXON MOBIL CORP, FY2022 (missing_input)"
+     ]
+    },
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 6089,
+     "output_tokens": 72,
+     "cost_usd": 9.959e-05
+    },
+    "latency_ms": {
+     "total": 1254,
+     "plan": 1181,
+     "sql": 21,
+     "retrieval": 28,
+     "compose": 0,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "question": "What was Walmart's operating margin in fiscal 2021?",
+   "http": 200,
+   "wall_ms": 13670,
+   "body": {
+    "request_id": "req_1a24f5212eee54d7e8132d08e6d",
+    "trace_id": "b9a4f1d8f134ac418484efe24626e21b",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Walmart",
+       "cik": 104169
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2020,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "operating_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "I can't state Walmart's fiscal 2021 operating margin from the material provided. The XBRL revenue figure was ambiguous because two candidate revenue tags disagreed. The filing passages also don't include fiscal 2021 consolidated operating income or total revenues. The passages do say that fiscal 2021 operating expenses as a percentage of net sales were flat and that the gross profit rate rose 20 basis points. That is not enough to calculate the margin.",
+    "claims": [],
+    "citations": [],
+    "caveats": [
+     "XBRL revenue for FY2021 had conflicting candidates (RevenueFromContractWithCustomerExcludingAssessedTax vs Revenues), so no margin was computed.",
+     "The passages include the fiscal 2020 income statement, not fiscal 2021, so a fiscal 2020 margin was not substituted."
+    ],
+    "verification": null,
+    "refusal": {
+     "reason": "The fiscal 2021 operating margin could not be computed: XBRL revenue was ambiguous, and the passages lack consolidated fiscal 2021 operating income and total revenues.",
+     "found": [
+      "Fiscal 2021 operating expenses as a percentage of net sales were flat compared with the previous fiscal year.",
+      "The fiscal 2021 gross profit rate increased 20 basis points compared with the previous fiscal year.",
+      "Walmart U.S. segment operating income increased $1.7 billion in fiscal 2021 (segment only, not consolidated)."
+     ],
+     "missing": [
+      "Consolidated operating income for fiscal 2021",
+      "An unambiguous total revenue or net sales figure for fiscal 2021 (the XBRL candidate tags conflicted)"
+     ]
+    },
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 43026,
+     "output_tokens": 1100,
+     "cost_usd": 0.07600379
+    },
+    "latency_ms": {
+     "total": 13603,
+     "plan": 970,
+     "sql": 20,
+     "retrieval": 4177,
+     "compose": 8415,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "question": "What was Pfizer's gross margin in fiscal 2022?",
+   "http": 200,
+   "wall_ms": 12328,
+   "body": {
+    "request_id": "req_1a24f52494ba4ae0c1a10a21a28",
+    "trace_id": "d739ab55c2fb116e1090b21e4834755c",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Pfizer",
+       "cik": 78003
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2022,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "gross_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "Computed from the income statement figures in the FY2022 10-K (revenues less cost of sales, divided by revenues), Pfizer's gross margin for fiscal 2022 was (not computed) .",
+    "claims": [],
+    "citations": [],
+    "caveats": [
+     "read from the filing text, not from XBRL",
+     "Gross margin could not be computed from XBRL because the revenue tags disagree (RevenueFromContractWithCustomerExcludingAssessedTax vs Revenues); this uses total Revenues as printed in the consolidated statement of income",
+     "Cost of sales is stated exclusive of amortization of intangible assets, so the margin is before that amortization",
+     "A calculation in the draft answer could not be checked and was removed."
+    ],
+    "verification": null,
+    "refusal": {
+     "reason": "The calculation needed for this answer could not be checked.",
+     "found": [],
+     "missing": [
+      "a checkable calculation"
+     ]
+    },
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 37526,
+     "output_tokens": 1106,
+     "cost_usd": 0.06505239
+    },
+    "latency_ms": {
+     "total": 12017,
+     "plan": 929,
+     "sql": 21,
+     "retrieval": 3853,
+     "compose": 7190,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "question": "What was Microsoft's operating margin in fiscal 2023?",
+   "http": 200,
+   "wall_ms": 5357,
+   "body": {
+    "request_id": "req_1a24f52789e043f83e5bfd9193b",
+    "trace_id": "f74ccfdbad627a504f39231f408963bb",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Microsoft",
+       "cik": 789019
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "operating_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "Microsoft's operating margin in fiscal 2023 was 41.8% [1].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric_derived",
+      "text": "Microsoft's operating margin for FY2023 was 41.8%.",
+      "value": "0.4177288063610409834131609372",
+      "unit": "ratio",
+      "display": "41.8%",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:6744392422534612738 / f:2809695217092519244",
+       "fact_ids": [
+        6744392422534612738,
+        2809695217092519244
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       6744392422534612738,
+       2809695217092519244
+      ],
+      "chunk_id": null,
+      "label": "MICROSOFT CORP OperatingIncomeLoss, FY2023 (10-K) / MICROSOFT CORP RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm"
+     }
+    ],
+    "caveats": [],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 10702,
+     "output_tokens": 267,
+     "cost_usd": 0.00301439
+    },
+    "latency_ms": {
+     "total": 5254,
+     "plan": 1112,
+     "sql": 21,
+     "retrieval": 0,
+     "compose": 4101,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  }
+ ]
+}
