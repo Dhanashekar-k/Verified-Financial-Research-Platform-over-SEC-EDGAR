@@ -24,7 +24,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover debt covenants, subscriber fraud and future capital requirements; they do not explain the change in operating income between 2022 and 2023.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 2. av2-E1-002 (E1)
 Question: What does Targa Resources Corp.'s fiscal year 2022 10-K say drove the change in its cost of revenue compared with fiscal year 2021?
@@ -48,7 +48,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover G&A, impairment, interest, equity earnings, taxes and noncontrolling interests, but never explain the change in cost of revenue (product purchases, operating expenses).
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 3. av2-E1-003 (E1)
 Question: According to management in the fiscal year 2022 annual report, what explains the movement in UNITEDHEALTH GROUP INC's selling, general and administrative expense since fiscal year 2021?
@@ -77,7 +77,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover liquidity, credit ratings, dividends, pending acquisitions and critical accounting estimates; they say nothing about changes in selling, general and administrative expense.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 4. av2-E1-004 (E1)
 Question: What does VEEVA SYSTEMS INC's fiscal year 2023 10-K say drove the change in its cost of revenue compared with fiscal year 2022?
@@ -98,7 +98,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover income tax rate and non-GAAP measures; they do not discuss cost of revenue changes.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 5. av2-E1-005 (E1)
 Question: What does UNITEDHEALTH GROUP INC's fiscal year 2023 10-K say drove the change in its selling, general and administrative expense compared with fiscal year 2022?
@@ -124,7 +124,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover cash flows, financial condition and cash requirements; neither discusses selling, general and administrative expense or why it changed.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 6. av2-E1-006 (E1)
 Question: What does MARTIN MARIETTA MATERIALS INC's fiscal year 2022 10-K say drove the change in its selling, general and administrative expense compared with fiscal year 2021?
@@ -147,7 +147,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover liquidity, share repurchases, and pension/contractual obligations; neither mentions selling, general and administrative expense or any driver of its change.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 7. av2-E1-007 (E1)
 Question: What does PULTEGROUP INC/MI/'s fiscal year 2022 10-K say drove the change in its net income compared with fiscal year 2021?
@@ -167,7 +167,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover critical accounting policies (inventory impairment, self-insured risks) and do not explain the change in net income between 2022 and 2021.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 8. av2-E1-008 (E1)
 Question: What does Coinbase Global, Inc.'s fiscal year 2021 10-K say drove the change in its net income compared with fiscal year 2020?
@@ -190,7 +190,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover cash requirements and cash flow figures only; they do not discuss net income or give any drivers for its change between 2020 and 2021.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 9. av2-E1-009 (E1)
 Question: According to management in the fiscal year 2023 annual report, what explains the movement in Live Nation Entertainment, Inc.'s operating income since fiscal year 2022?
@@ -212,7 +212,7 @@ Gold points:
 - Ticketing growth from more tickets sold and higher pricing on fee-bearing tickets
 - Sponsorship & Advertising growth from new and expanded deals and the Moody Center arena
 Draft note: usable=False; Passages explain segment revenue and AOI growth, not consolidated operating income directly; the consolidated results discussion is not included.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 10. av2-E1-010 (E1)
 Question: Why did CDW Corp's cost of revenue change from fiscal year 2021 to fiscal year 2022, according to its 10-K?
@@ -245,7 +245,7 @@ Gold points:
 - Higher mix of netted down revenue
 - Increased Net sales and margins on services from recent business acquisitions
 Draft note: usable=False; Passages never discuss cost of revenue directly; drivers are inferred from net sales and gross profit explanations.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 11. av2-E1-011 (E1)
 Question: According to management in the fiscal year 2022 annual report, what explains the movement in Elevance Health, Inc.'s cost of revenue since fiscal year 2021?
@@ -266,7 +266,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover pension and postretirement benefit assumptions (discount rates, return on plan assets), not drivers of cost of revenue changes.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 12. av2-E1-012 (E1)
 Question: Why did NEXTERA ENERGY INC's operating income change from fiscal year 2022 to fiscal year 2023, according to its 10-K?
@@ -286,7 +286,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover credit facilities, covenants and guarantee arrangements; they give no drivers for the change in operating income.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 13. av2-E1-013 (E1)
 Question: Why did ONEOK INC /NEW/'s cost of revenue change from fiscal year 2021 to fiscal year 2022, according to its 10-K?
@@ -310,7 +310,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover volumes, fee rates and growth projects but never explain a change in cost of revenue (cost of sales and fuel) between 2021 and 2022.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 14. av2-E1-014 (E1)
 Question: What does COMFORT SYSTEMS USA INC's fiscal year 2023 10-K say drove the change in its operating income compared with fiscal year 2022?
@@ -331,7 +331,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover only critical accounting estimates and general outlook; they give no drivers for the change in operating income versus 2022.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 15. av2-E1-015 (E1)
 Question: Why did LOWES COMPANIES INC's selling, general and administrative expense change from fiscal year 2021 to fiscal year 2022, according to its 10-K?
@@ -355,7 +355,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover critical accounting estimates (inventory valuation, vendor funds, long-lived asset impairment) and say nothing about why SG&A changed between fiscal 2021 and 2022.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 16. av2-E1-016 (E1)
 Question: Why did ROLLINS INC's operating income change from fiscal year 2020 to fiscal year 2021, according to its 10-K?
@@ -376,7 +376,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover share repurchases, cash, debt covenants and contractual obligations; they do not explain the change in operating income.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 17. av2-E1-017 (E1)
 Question: What does Aon plc's fiscal year 2021 10-K say drove the change in its net income compared with fiscal year 2020?
@@ -399,7 +399,7 @@ Gold points:
 - The DOJ antitrust lawsuit led to termination of the WTW Business Combination Agreement in July 2021
 - Fee paid to defend Aon Corporation's U.S. business and avoid divestitures and continued delay
 Draft note: usable=False; Passages describe the $1 billion termination fee but do not explicitly tie it to the net income change or discuss net income directly.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 18. av2-E1-018 (E1)
 Question: According to management in the fiscal year 2023 annual report, what explains the movement in LyondellBasell Industries N.V.'s cost of revenue since fiscal year 2022?
@@ -417,7 +417,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover impairment testing of the PO joint venture, BLYB and goodwill; they do not discuss cost of revenue or why it changed from 2022 to 2023.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 19. av2-E1-019 (E1)
 Question: What does Ares Management Corp's fiscal year 2021 10-K say drove the change in its selling, general and administrative expense compared with fiscal year 2020?
@@ -443,7 +443,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover Private Equity Group realized performance income and accrued carried interest; they say nothing about selling, general and administrative expense or what drove its change.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 20. av2-E1-020 (E1)
 Question: According to management in the fiscal year 2023 annual report, what explains the movement in CARVANA CO.'s selling, general and administrative expense since fiscal year 2022?
@@ -462,7 +462,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover liquidity, restructuring footnote and ATM program; they do not explain the change in SG&A expense between 2022 and 2023.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 21. av2-E1-021 (E1)
 Question: What does THERMO FISHER SCIENTIFIC INC.'s fiscal year 2022 10-K say drove the change in its selling, general and administrative expense compared with fiscal year 2021?
@@ -485,7 +485,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover critical accounting estimates (goodwill, intangible assets, unrecognized tax benefits) and say nothing about drivers of the change in SG&A expense.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 22. av2-E1-022 (E1)
 Question: What does Vertiv Holdings Co's fiscal year 2021 10-K say drove the change in its operating income compared with fiscal year 2020?
@@ -506,7 +506,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover impairment testing and intangible amortization policies; they do not explain the change in operating income between 2020 and 2021.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 23. av2-E1-023 (E1)
 Question: What does INCYTE CORP's fiscal year 2022 10-K say drove the change in its net income compared with fiscal year 2021?
@@ -534,7 +534,7 @@ Gold points:
 - Merus investment swung to a $(58.0) million unrealized loss from a $48.1 million gain
 - Our 50% share of tafasitamab costs fell to $8.0 million from $37.0 million
 Draft note: usable=False; Passages cover only non-operating items (other income, unrealized losses, tafasitamab cost sharing) and never state net income or explain its overall change.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 24. av2-E1-024 (E1)
 Question: According to management in the fiscal year 2022 annual report, what explains the movement in REPUBLIC SERVICES, INC.'s net income since fiscal year 2021?
@@ -555,7 +555,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover landfill disposal capacity and site life, not net income; no drivers of the net income change are given.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 25. av2-E1-025 (E1)
 Question: Why did DEVON ENERGY CORP/DE's net income change from fiscal year 2021 to fiscal year 2022, according to its 10-K?
@@ -576,7 +576,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover reserve revisions and long-lived asset impairment accounting policy; they give no reasons for the change in net income between 2021 and 2022.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 26. av2-E1-026 (E1)
 Question: Why did LOWES COMPANIES INC's operating income change from fiscal year 2021 to fiscal year 2022, according to its 10-K?
@@ -600,7 +600,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; The passages cover critical accounting estimates (inventory, vendor funds, long-lived asset impairment) and say nothing about why operating income changed between 2021 and 2022.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 27. av2-E1-027 (E1)
 Question: Why did WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP's selling, general and administrative expense change from fiscal year 2022 to fiscal year 2023, according to its 10-K?
@@ -621,7 +621,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover only guarantor summarized financial information; they say nothing about why SG&A changed between 2022 and 2023.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 28. av2-E1-028 (E1)
 Question: Why did Constellation Energy Corp's net income change from fiscal year 2020 to fiscal year 2021, according to its 10-K?
@@ -644,7 +644,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover liquidity, credit facilities, and capital expenditures only; they give no drivers for the change in net income between 2020 and 2021.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 29. av2-E1-029 (E1)
 Question: According to management in the fiscal year 2023 annual report, what explains the movement in LAS VEGAS SANDS CORP's selling, general and administrative expense since fiscal year 2022?
@@ -669,7 +669,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover mall NOI definitions and a pointer to the prior-year 10-K; they give no drivers for the change in SG&A expense.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 30. av2-E1-030 (E1)
 Question: What does DIGITAL REALTY TRUST, INC.'s fiscal year 2023 10-K say drove the change in its operating income compared with fiscal year 2022?
@@ -702,7 +702,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages only contain the FFO definition and an FFO reconciliation table; they never discuss operating income or explain what drove its change.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 31. av2-E1-031 (E1)
 Question: Why did GARMIN LTD's net income change from fiscal year 2022 to fiscal year 2023, according to its 10-K?
@@ -731,7 +731,7 @@ Gold points:
 - Average interest rate returns on cash and investments rose to 2.7% from 1.4%
 - Effective tax rate expected to be higher from 2024 than in 2021-2023 (not a driver of the 2023 change)
 Draft note: usable=False; Passages only attribute the net income increase to 'various factors noted above' (earlier text not provided); only interest returns are a partial driver.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 32. av2-E1-032 (E1)
 Question: Why did METTLER TOLEDO INTERNATIONAL INC/'s net income change from fiscal year 2021 to fiscal year 2022, according to its 10-K?
@@ -757,7 +757,7 @@ Gold points:
 - PendoTECH acquisition added to net sales
 - Gross profit margin improved to 58.9% from 58.4%
 Draft note: usable=False; Passages explain net sales and gross margin drivers but never discuss net income directly, so the explanation is only indirect.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 33. av2-E1-033 (E1)
 Question: What does WILLIAMS SONOMA INC's fiscal year 2023 10-K say drove the change in its operating income compared with fiscal year 2022?
@@ -780,7 +780,7 @@ Gold points:
 - Reduced promotional activity improved selling margin
 - Higher occupancy costs from new West Coast distribution centers partially offset gains
 Draft note: usable=False; Passages explain gross profit/margin changes only, not operating income directly; SG&A discussion and operating income figures are absent.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question
 
 ### 34. av2-E1-034 (E1)
 Question: According to management in the fiscal year 2023 annual report, what explains the movement in CVS HEALTH Corp's cost of revenue since fiscal year 2022?
@@ -807,7 +807,7 @@ Passage:
 Gold points:
 - (no point drafted)
 Draft note: usable=False; Passages cover dividends and future cash requirements (contractual obligations table); they say nothing about cost of revenue or why it changed.
-Decision: pending
+Decision: reject checked by Claude: draft note usable=False, the passage does not answer the question; no gold point drafted
 
 ### 35. av2-E1-035 (E1)
 Question: Why did EMCOR Group, Inc.'s net income change from fiscal year 2022 to fiscal year 2023, according to its 10-K?
@@ -824,7 +824,7 @@ Gold points:
 - Mechanical segment gains from high-tech manufacturing, commercial, and manufacturing/industrial projects
 - Improved productivity and favorable commodity pricing, partly offset by higher SG&A and incentive compensation
 Draft note: usable=True; Passages explain segment operating income drivers, which underlie net income change, though net income is not discussed directly.
-Decision: pending
+Decision: reject checked by Claude: the question asks about net income but the passage and points cover segment operating income drivers; rewording the question would desync the item's net_income metric and fact ids
 
 ### 36. av2-E2-001 (E2)
 Question: For fiscal year 2021, how did Southern Company describe the effect of the EPA's Holistic Approach to Closure rule and the CCR Rule on the traditional electric operating companies' ash pond closure plans and ARO estimates?
@@ -848,7 +848,7 @@ Gold points:
 - Closure cost estimates and ARO liabilities are updated periodically, with some updates material
 - Absent continued recovery of ARO costs through regulated rates, results could be materially impacted
 Draft note: usable=True; Second chunk adds the rate recovery caveat; the first chunk covers the remaining points.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 37. av2-E2-002 (E2)
 Question: In Hilton Worldwide Holdings' fiscal 2021 10-K, how does the company describe its two reportable segments and the ways each one earns revenue?
@@ -872,7 +872,7 @@ Gold points:
 - Franchise fees are charged for brand use and services like reservations, marketing and IT
 - Ownership segment earns from room sales, food and beverage, and other services at owned and leased hotels
 Draft note: usable=True; The segment description starts in the first chunk and finishes in the second, so both are needed for a complete answer.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 38. av2-E2-003 (E2)
 Question: In Sherwin-Williams' fiscal 2020 10-K, how was the California Department of Pesticide Regulation matter resolved, and what disclosure threshold did the company use for environmental proceedings involving governmental authorities?
@@ -887,7 +887,7 @@ Gold points:
 - Company used a $1 million threshold for environmental proceeding disclosure
 - No new environmental matters to disclose for the period
 Draft note: usable=True; Single passage from Item 3 covers the DPR settlement and the SEC threshold disclosure well.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 39. av2-E2-004 (E2)
 Question: In Halliburton's 2020 10-K, how does the company test long-lived assets other than goodwill for impairment, and how does that differ from its approach to goodwill impairment testing?
@@ -907,7 +907,7 @@ Gold points:
 - Goodwill tested annually in Q3 by reporting unit (Completion and Production, Drilling and Evaluation)
 - Goodwill fair value uses discounted cash flow with assumptions on discount rates, growth, margins, capex
 Draft note: usable=True; Chunk 0028 covers the long-lived asset test and goodwill reporting-unit test; the annual Q3 timing appears in chunk 0027, so that gold point is only partly supported by 0028 alone.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 40. av2-E2-005 (E2)
 Question: In Coca-Cola's fiscal 2021 10-K, how does the Company explain its dispute with the IRS over the 2015 Notice of Deficiency, and why did it end up litigating in Tax Court instead of resolving it with the IRS?
@@ -932,7 +932,7 @@ Gold points:
 - IRS designated the matter for litigation, foreclosing settlement or other alternative resolution
 - Company filed a Tax Court petition in December 2015
 Draft note: usable=True; The first chunk covers the Notice and transfer pricing background; the second covers the Closing Agreement, litigation designation and Tax Court filing, so both are needed.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 41. av2-E2-006 (E2)
 Question: How did the COVID-19 pandemic affect Super Micro Computer's manufacturing operations and logistics, as described in its fiscal 2022 10-K risk factors?
@@ -974,7 +974,7 @@ Gold points:
 - Logistics remained a challenge due to constrained ocean transportation
 - Shortages of containers, labor, truckers and crowded ports
 Draft note: usable=True; The COVID-19 operational risk discussion in chunk 0004 answers the question; chunk 0003 is only a summary list of risk headings.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 42. av2-E2-007 (E2)
 Question: In EchoStar's fiscal 2020 10-K, what risks does the company describe relating to its satellite capacity needs and its commitments for satellite capacity?
@@ -1009,7 +1009,7 @@ Gold points:
 - Limited additional capacity in North America until new satellites launch could hinder growth
 - Failure to renew capacity leases at viable rates could harm the business
 Draft note: usable=True; The satellite capacity risk factor begins at the end of chunk 0002 and continues in chunk 0003, so both are needed for full coverage.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 43. av2-E2-008 (E2)
 Question: In Kroger's fiscal 2021 10-K market risk disclosures, how does the company manage its exposure to commodity price risk, and what is its derivative position for commodities?
@@ -1035,7 +1035,7 @@ Gold points:
 - Fuel contracts use index-based pricing and qualify as normal purchases
 - No commodity derivative contracts outstanding as of January 29, 2022 and January 30, 2021
 Draft note: usable=True; Commodity price risk section is fully contained in the first chunk; the second chunk only repeats the tail.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 44. av2-E2-009 (E2)
 Question: In NRG Energy's fiscal 2021 10-K, what risks does the company identify in connection with acquiring or disposing of businesses, assets, or retail customer books, and what could result if the expected benefits are not realized?
@@ -1054,7 +1054,7 @@ Gold points:
 - Disposition risks include trailing liabilities, separation difficulties, and costly disputes or litigation
 - Failure to realize returns could adversely affect results of operations, cash flows and financial condition
 Draft note: usable=True; First chunk fully covers the M&A risk factor; second chunk covers a separate topic (terrorism/cyber) and is not needed.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 45. av2-E2-010 (E2)
 Question: In Phillips 66's fiscal 2025 10-K, why does the company say that competitors with their own crude production or extensive retail outlets may be better positioned than Phillips 66 during depressed refining margins?
@@ -1072,11 +1072,10 @@ Passage:
 > In order to maintain or increase throughput levels on our natural gas gathering and transportation pipeline systems and NGL pipelines and the asset utilization rates at our natural gas processing plants, we must continually obtain new supplies. The level of successful drilling activity and prices of, and demand for, natural gas and crude oil, as well as producers’ desire and ability to obtain necessary permits are some of the factors that may affect new supplies of natural gas and NGLs. If we are not able to obtain new supplies of natural gas and NGLs to replace the natural decline in volumes from existing wells or because of competition, throughput on our pipelines and the utilization rates of our treating and processing facilities would decline. This could have a material adverse effect on our business, results of operations, financial position and cash flows.
 Gold points:
 - Phillips 66 does not produce any of its crude oil feedstocks
-- Competitors with own production or retail can offset refining losses with profits elsewhere
-- Such competitors are better positioned to withstand depressed margins or feedstock shortages
-- Some competitors have materially greater financial resources and can bear more economic risk
+- Competitors with their own production or extensive retail outlets can at times offset refining losses with profits from producing or retailing
+- Such competitors may be better positioned to withstand periods of depressed refining margins or feedstock shortages
 Draft note: usable=True; Competition risk factor is fully answered by the second chunk; the first chunk only overlaps with its opening sentences.
-Decision: pending
+Decision: edit checked by Claude: dropped the point about competitors' greater financial resources (a different advantage than the one asked about); 'are' softened to 'may be' to match the passage
 
 ### 46. av2-E2-011 (E2)
 Question: In Fortinet's fiscal 2023 10-K, how does the company describe the risks and costs that investor ESG expectations and related climate disclosure rules could create for its business?
@@ -1098,7 +1097,7 @@ Gold points:
 - Failing or appearing to fail Net-Zero 2030 or Paris Agreement goals could harm reputation
 - Proposed SEC climate rule would require added internal controls, consultants and costs
 Draft note: usable=True; Both chunks cover the ESG risk factor; the second adds the Net-Zero goals and SEC proposal.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 47. av2-E2-012 (E2)
 Question: How did Cummins describe its approach to managing commodity price risk in its fiscal 2021 10-K, and what instruments does it use to do so?
@@ -1117,7 +1116,7 @@ Gold points:
 - Physical forward contracts for platinum and palladium, generally under two years
 - Aim is to limit gross margin and inventory cost volatility from market price swings
 Draft note: usable=True; Chunk 0002 fully covers the commodity price risk discussion; chunk 0003 only repeats the platinum/palladium sentence.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 48. av2-E2-013 (E2)
 Question: In Gartner's fiscal 2020 10-K, how does the company describe its critical accounting policies for lease accounting and for recognizing revenue from its research, conferences, and consulting segments?
@@ -1142,7 +1141,7 @@ Gold points:
 - Research subscription revenues are deferred and recognized ratably over the contract term
 - Conferences revenue is recognized upon completion of the conference; consulting fixed fee recognized as obligations are satisfied
 Draft note: usable=True; Question spans lease policy (chunk 0012, continuing into 0013) and revenue recognition policy (chunk 0013), so both chunks are needed.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 49. av2-E2-014 (E2)
 Question: In PG&E Corp's fiscal 2020 10-K, why did the Utility record a deferred tax asset charge when it issued shares to the Fire Victim Trust, and how did the tax treatment of that trust factor into the company's conclusions?
@@ -1160,7 +1159,7 @@ Gold points:
 - Company concluded the trust is more likely than not a qualified settlement fund
 - January 2021 IRS ruling allows grantor trust election, which PG&E expects to make
 Draft note: usable=True; Chunk 0002 supplies the $6.75B accrual and the share valuation; chunk 0003 supplies the $619M charge and the trust tax treatment.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 50. av2-E2-015 (E2)
 Question: How did Regions Financial's loan portfolio change in 2020, and what factors drove the growth in commercial and industrial loans and the decline in consumer loans?
@@ -1184,15 +1183,15 @@ Passage:
 > The following table provides detail of Regions' commercial portfolio balances in selected industries as of December 31:
 > Table 11—Commercial Industry Exposure
 Gold points:
-- Total loans were $85.3 billion at year-end 2020, up $2.3 billion
-- Commercial C&I growth included $3.6 billion PPP loans and $1.9 billion from Ascentium acquisition
-- Consumer decline stemmed from discontinued indirect auto and indirect other lending
-- Commercial line utilization fell to historic lows in second half of 2020
+- Loans, net of unearned income, were $85.3 billion at year-end 2020, up $2.3 billion; commercial and investor real estate grew while consumer declined
+- Commercial and industrial loans rose $2.9 billion (7%); the balance includes $3.6 billion of PPP loans and $1.9 billion from the Ascentium acquisition
+- Consumer balances fell in every category except residential first mortgage; the 2019 decision to exit indirect auto and indirect other lending contributed to declines in the indirect portfolios
+- Commercial line draws were elevated in the first half, then utilization fell to historic lows in the second half on excess liquidity and customer deleveraging
 Draft note: usable=True; Both chunks are needed: the first covers total loan change and the consumer decline, the second covers commercial growth drivers.
-Decision: pending
+Decision: edit checked by Claude: points reworded to match the passage: the indirect-lending exit 'contributed to' the consumer decline (draft said 'stemmed from'), and PPP/Ascentium are part of the C&I balance
 
 ### 51. av2-E2-016 (E2)
-Question: In Microchip Technology's fiscal 2024 10-K, what risks does the company say its technology licensing business faces, and what factors does the success of that business depend on?
+Question: In Microchip Technology's fiscal 2025 10-K, what risks does the company say its technology licensing business faces, and what factors does the success of that business depend on?
 Passage:
 > [0000827054-25-000077#1A#0024]
 > Some customers requested order cancellations within our firm order window and claimed applicability of force majeure clauses due to the impact of COVID-19. Likewise, if our licensees are unable to manufacture and ship products incorporating our technology, or if there is a decrease in product demand due to a business disruption, our royalty revenue may decline.
@@ -1219,10 +1218,10 @@ Gold points:
 - Depends on protecting and enforcing IP rights and license terms
 - Licensee production disruptions and royalty disputes or indemnification claims could hurt revenue
 Draft note: usable=True; Question needs both chunks: the first introduces the licensing risk and the second lists dependencies and royalty/indemnification risks.
-Decision: pending
+Decision: edit checked by Claude: year label corrected per fy_affected_text.md (10-K for the year ended March 31, 2025 = Microchip's fiscal 2025); points unchanged
 
 ### 52. av2-E2-017 (E2)
-Question: In Best Buy's fiscal 2021 10-K critical accounting estimates, what judgments does the company describe in estimating how much vendor allowance funding to recognize in earnings versus defer, and how sensitive is net earnings to that deferral?
+Question: In Best Buy's fiscal 2022 10-K critical accounting estimates, what judgments does the company describe in estimating how much vendor allowance funding to recognize in earnings versus defer, and how sensitive is net earnings to that deferral?
 Passage:
 > [0000764478-22-000008#7#0040]
 > Critical Accounting Estimates
@@ -1249,7 +1248,7 @@ Gold points:
 - Estimating the purchases-based portion recognized in cost of sales considers inventory turn and sell-through
 - A 10% change in the deferral would affect net earnings by about $35 million
 Draft note: usable=True; Chunk 0041 alone covers the judgments and sensitivity; the first chunk only supplies the description of vendor allowances. Fiscal-year labeling is ambiguous (the filing covers the year ended Jan 29, 2022) but the question follows the given fiscal year.
-Decision: pending
+Decision: edit checked by Claude: year label corrected per fy_affected_text.md (year ended January 29, 2022 = Best Buy's fiscal 2022); points unchanged
 
 ### 53. av2-E2-018 (E2)
 Question: How did loans as a share of interest-earning assets change at Regions Financial Corp between 2020 and 2021, and what portfolio segments is its lending organized around in fiscal year 2021?
@@ -1283,7 +1282,7 @@ Gold points:
 - This compared to 64 percent at December 31, 2020
 - Lending is organized into commercial, investor real estate, and consumer segments
 Draft note: usable=True; First chunk is sufficient; second chunk is only a numeric table.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 54. av2-E2-019 (E2)
 Question: How did Jacobs Solutions describe its exposure to floating interest rate changes and its approach to foreign currency risk in its fiscal 2020 market risk disclosures?
@@ -1298,7 +1297,7 @@ Gold points:
 - Uses foreign exchange contracts when contract costs are in non-functional currencies
 - Exchange rate sensitive instruments had $521.5 million notional value at October 2, 2020
 Draft note: usable=True; Short passage but covers two market risk topics with a qualitative explanation; usable.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 55. av2-E2-020 (E2)
 Question: In General Mills' fiscal 2020 10-K, how does the company describe the risks to its liquidity and borrowing costs from capital and credit market disruption, including the effects of COVID-19 and the possible discontinuation of IBORs?
@@ -1320,7 +1319,7 @@ Gold points:
 - Derivative counterparties and banking partners could be impaired by financial market disruption
 - IBORs may cease after 2021, requiring amended agreements and possibly raising interest expense
 Draft note: usable=True; Second chunk is needed for the final consequence of IBOR discontinuation (higher interest expense, reduced cash flow); first chunk covers the rest.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 56. av2-E2-021 (E2)
 Question: In Diamondback Energy's fiscal 2021 10-K, how does the company describe its capital spending needs and the risks if it cannot obtain sufficient funding for exploration, development and acquisitions?
@@ -1342,7 +1341,7 @@ Gold points:
 - Inability to fund could force curtailed operations, loss of properties and reserve decline
 - Financing may not be available on favorable terms, or at all
 Draft note: usable=True; Risk factor spans both chunks; the consequences of failing to fund capital needs are in the second chunk.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 57. av2-E2-022 (E2)
 Question: In Expedia Group's fiscal 2021 10-K, what is the stockholder litigation tied to the Liberty Expedia Holdings acquisition about, and how did the Special Litigation Committee respond procedurally?
@@ -1362,10 +1361,10 @@ Gold points:
 - Special Litigation Committee obtained a stay to investigate the allegations
 - SLC filed a motion to dismiss with its investigation report in October 2020
 Draft note: usable=True; Question needs the first chunk for the allegations and the second for the SLC's stay and motion to dismiss.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 58. av2-E2-023 (E2)
-Question: How did McKesson describe its workplace response to COVID-19 and its role in distributing COVID-19 vaccines in its fiscal 2021 10-K (year ended March 31, 2022)?
+Question: How did McKesson describe its workplace response to COVID-19 and its role in distributing COVID-19 vaccines in its fiscal 2022 10-K (year ended March 31, 2022)?
 Passage:
 > [0000927653-22-000051#7#0010]
 > Although, it is difficult to predict the impact that these factors may have on our business in the future, they did not have a material effect on our results of operations, financial condition, or liquidity for the year ended March 31, 2022.
@@ -1387,7 +1386,7 @@ Gold points:
 - Acts as centralized distributor of COVID-19 vaccines and ancillary supplies under a CDC contract
 - Picks and packs vaccines for U.S. government worldwide donation; results reported in U.S. Pharmaceutical segment
 Draft note: usable=True; Fiscal year label is 2021 but the text covers the year ended March 31, 2022 (McKesson's fiscal 2022); question references both.
-Decision: pending
+Decision: edit checked by Claude: year label corrected per fy_affected_text.md (year ended March 31, 2022 = McKesson's fiscal 2022); points unchanged
 
 ### 59. av2-E2-024 (E2)
 Question: How did Corpay (CORPAY, INC.) describe its foreign currency exposure in its fiscal 2021 10-K, including how it sizes the earnings sensitivity and manages the risk from its cross-border payments business?
@@ -1408,7 +1407,7 @@ Gold points:
 - Cross-border revenue mostly from spot exchanges; forwards and options written for customers
 - Net exposures economically hedged with offsetting contracts with established financial institutions
 Draft note: usable=True; Answer spans both chunks: sensitivity analysis in the first, hedging of customer contracts in the second.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 
 ### 60. av2-E2-025 (E2)
 Question: In Dow Inc.'s fiscal 2025 10-K, how does the company describe the cybersecurity risks it faces from evolving threats and AI, and what consequences could result from cyberattacks or security breaches?
@@ -1426,5 +1425,5 @@ Gold points:
 - Consequences include operational disruption, compromised proprietary data, reputational harm, litigation, fines, and remediation costs
 - Company's own AI use may cause unintentional disclosure of sensitive information
 Draft note: usable=True; The second chunk alone covers the threat landscape and consequences; the first chunk only introduces reliance on systems.
-Decision: pending
+Decision: accept checked by Claude: right company and fiscal year; every point is stated in the passage and answers the question
 

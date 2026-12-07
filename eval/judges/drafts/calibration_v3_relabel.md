@@ -1,5 +1,7 @@
 # Calibration relabel sheet for rubric v3 (BLIND: no judge output is shown)
 
+> Relabelled by Claude on 2026-12-06 at Shekar's request (not by Shekar). 11 of 12 keep Shekar's original Nov 25 label; 1 (fb-01328) is changed by Claude. Each item says so in its Checked by line.
+
 12 of 46 calibration items carry a refusal (an object, or prose that says something is missing) and also state something. Rubric v2 called such an answer "refused" even when it stated the key fact; v3 judges what it states ("correct" or "incorrect"). For each item decide the label **under v3**: `correct` if it states the gold answer's key fact(s) (and nothing else is wrong), `incorrect` if it states something else or a wrong value, `refused` only if it states none of the gold's key facts. Leave `New label` as the current label if it still holds.
 
 Edit nothing in `eval/judges/calibration.jsonl` by hand: save your labels back through `make label-calibration` and promote them as before.
@@ -13,6 +15,7 @@ Edit nothing in `eval/judges/calibration.jsonl` by hand: save your labels back t
 - **Refusal object:** null
 - **Current human label:** correct
 - **New label:** correct
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: states the gold's regions (as the FY2020 structure) with a caveat; borderline because it does not assert them for FY2022
 
 ## 2. fb-01079
 
@@ -32,6 +35,7 @@ packaging machines.
 - **Refusal object:** null
 - **Current human label:** incorrect
 - **New label:** incorrect
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: one of three FY2023 acquisitions, none for FY2022/FY2021; partial answer to a question that needs every part
 
 ## 3. fb-06272
 
@@ -44,6 +48,7 @@ Caveat: the passages do not include the cash flow statement. The dividend figure
 - **Refusal object:** null
 - **Current human label:** correct
 - **New label:** correct
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: 0.80 matches 0.8
 
 ## 4. fb-02419
 
@@ -54,6 +59,7 @@ Caveat: the passages do not include the cash flow statement. The dividend figure
 - **Refusal object:** null
 - **Current human label:** incorrect
 - **New label:** incorrect
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: concludes no pending spin-off, the opposite of the gold's 'Yes, Upjohn' (gold looks disputable, but the rubric forbids overruling it)
 
 ## 5. fb-01244
 
@@ -64,6 +70,7 @@ Caveat: the passages do not include the cash flow statement. The dividend figure
 - **Refusal object:** null
 - **Current human label:** correct
 - **New label:** correct
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: yes, $0.55 per quarter in 2022
 
 ## 6. fb-00215
 
@@ -74,6 +81,7 @@ Caveat: the passages do not include the cash flow statement. The dividend figure
 - **Refusal object:** null
 - **Current human label:** incorrect
 - **New label:** incorrect
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: right yes/no conclusion but without the gold's capital-intensity ratio; the earlier label already judged content, so v3 does not change it
 
 ## 7. fb-01328
 
@@ -83,7 +91,8 @@ Caveat: the passages do not include the cash flow statement. The dividend figure
 - **Answer:** **0** – PepsiCo does not appear to show restructuring as its own income statement line for FY2022. The passages show the FY2022 restructuring and impairment charges of $411 million spread across existing line items: $33 million in cost of sales, $347 million in SG&A and $31 million in other pension and retiree medical benefits expense [1]. The passages do not include the income statement itself, so this rests on that breakdown.
 - **Refusal object:** null
 - **Current human label:** correct
-- **New label:** correct
+- **New label:** incorrect
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): CHANGED from correct: the answer's stated quantity is 0 and the gold is $411 million; v3 grades a wrong number or a hedge between values as incorrect, even though the answer mentions $411 million
 
 ## 8. fb-01319
 
@@ -94,6 +103,7 @@ Caveat: the passages do not include the cash flow statement. The dividend figure
 - **Refusal object:** null
 - **Current human label:** correct
 - **New label:** correct
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: 0 matches 0
 
 ## 9. fb-00995
 
@@ -114,6 +124,7 @@ The passages do not describe semi-custom products for FY2022. A FY2021 passage m
 - **Refusal object:** null
 - **Current human label:** correct
 - **New label:** correct
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: covers the major product lines (CPUs, GPUs, FPGAs, chipsets, embedded); misses DPUs, adaptive SoCs and semi-custom
 
 ## 10. fb-01028
 
@@ -124,6 +135,7 @@ The passages do not describe semi-custom products for FY2022. A FY2021 passage m
 - **Refusal object:** null
 - **Current human label:** incorrect
 - **New label:** incorrect
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: only a U.S. vs international split; EMEA, APAC and LACC are not stated
 
 ## 11. fb-01254
 
@@ -134,6 +146,7 @@ The passages do not describe semi-custom products for FY2022. A FY2021 passage m
 - **Refusal object:** null
 - **Current human label:** correct
 - **New label:** correct
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: yes; $0.0025 per quarter is consistent with $0.01 a year
 
 ## 12. fb-01935
 
@@ -144,4 +157,5 @@ The passages do not describe semi-custom products for FY2022. A FY2021 passage m
 - **Refusal object:** null
 - **Current human label:** incorrect
 - **New label:** incorrect
+- **Checked by:** Claude (rubric v3, blind; judge output not viewed): kept: names the supplemental indentures and parties but not the issuer substitution the gold calls the essence; borderline
 

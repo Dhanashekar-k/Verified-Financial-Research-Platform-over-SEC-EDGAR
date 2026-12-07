@@ -1,6 +1,6 @@
 # Judge calibration: disagreements
 
-n = 46, agreement = 41/46, Cohen's kappa = 0.646
+n = 46, agreement = 42/46, Cohen's kappa = 0.728
 
 ## fb-01009: human `correct`, judge `refused`
 
@@ -33,14 +33,6 @@ The FY2021 passage provided is only an auditor's report, so it contains no legal
 - **Answer:** Yes, based on the passages, Verizon appears capital intensive in FY2022: it invested $23.1 billion in capital expenditures during 2022, including about $6.2 billion of C-Band related spending [7]. The passages also show large ongoing capital needs, with a 2022 capital program guided at $16.5–$17.5 billion plus an additional $5.0–$6.0 billion for C-Band [5]. Long-term debt commitments were $150.2 billion as of December 31, 2021 [5]. The passages do not give FY2022 revenue or total assets, so capex intensity as a ratio cannot be computed from them.
 - **Refusal:** null
 - **Judge reason:** The answer reaches the gold conclusion (Yes, Verizon is capital intensive in FY2022) and supports it with large capex figures, though it does not give the 2.77 capital intensity ratio and says it cannot be computed from the passages.
-
-## fb-01328: human `correct`, judge `incorrect`
-
-- **Question:** What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.
-- **Gold:** Pepsico's restructuring costs in FY2022 amounted to $411 million .
-- **Answer:** **0** – PepsiCo does not appear to show restructuring as its own income statement line for FY2022. The passages show the FY2022 restructuring and impairment charges of $411 million spread across existing line items: $33 million in cost of sales, $347 million in SG&A and $31 million in other pension and retiree medical benefits expense [1]. The passages do not include the income statement itself, so this rests on that breakdown.
-- **Refusal:** null
-- **Judge reason:** The gold answer is $411 million, but the system answer's final answer is 0, even though it mentions the $411 million charge being spread across other line items.
 
 ## fb-01254: human `correct`, judge `incorrect`
 

@@ -133,7 +133,7 @@ For each row open the filing and look at the statement line named below. Set the
 - Company's own year label: UNIVERSAL HEALTH SERVICES INC: fiscal year 2021 (project key 2021; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2021 (10-K 0001564590-22-006717)
 - Company's own year label: MSCI Inc.: fiscal year 2021 (project key 2021; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2021 (10-K 0001564590-22-004803)
 - Company's own year label: HCA Healthcare, Inc.: fiscal year 2021 (project key 2021; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2021 (10-K 0001193125-22-046707)
-- Verdict: pending
+- Verdict: agree checked by Claude: MSCI's own FY2021 10-K prints no current-debt line (0); UHS current maturities 48,409K; HCA debt due within one year 237M; no other current-debt lines on any of the three; MSCI < UHS < HCA
 
 ### 15. av2-D3-038 (D3)
 - Question: First pick the company with the highest total current debt at the end of fiscal year 2021 from UNIVERSAL HEALTH SERVICES INC, IQVIA HOLDINGS INC., WYNN RESORTS LTD and GARTNER INC, then tell me its cash and cash equivalents at the end of fiscal year 2021. Total current debt means the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as each company's balance sheet shows them.
@@ -147,7 +147,7 @@ For each row open the filing and look at the statement line named below. Set the
 - Company's own year label: IQVIA HOLDINGS INC.: fiscal year 2021 (project key 2021; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2021 (10-K 0001478242-22-000041)
 - Company's own year label: WYNN RESORTS LTD: fiscal year 2021 (project key 2021; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2021 (10-K 0001174922-22-000031)
 - Company's own year label: GARTNER INC: fiscal year 2021 (project key 2021; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2021 (10-K 0000749251-22-000006)
-- Verdict: pending
+- Verdict: agree checked by Claude: IQVIA 91M is highest (Wynn 50M, UHS 48.4M, Gartner 5.9M; no other current-debt lines); IQVIA cash and equivalents 1,366M
 
 ### 16. av2-A1-020 (A1)
 - Question: WY cost of revenue FY2022? need it quick
@@ -266,7 +266,7 @@ For each row open the filing and look at the statement line named below. Set the
 - Statement line: income statement, "cost of revenue" (CostOfRevenue), period ending 2022-12-31, filed 2023-02-28, value 435342000.0000, https://www.sec.gov/Archives/edgar/data/1289490/000162828023005628/0001628280-23-005628-index.htm
 - Company's own year label: EQUINIX INC: fiscal year 2022 (project key 2022; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2022 (10-K 0001628280-23-004039)
 - Company's own year label: Extra Space Storage Inc.: fiscal year 2022 (project key 2022; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2022 (10-K 0001628280-23-005628)
-- Verdict: pending
+- Verdict: agree checked by Claude: Equinix cost of revenues 3,751,501K vs Extra Space property operations 435,342K (its own CostOfRevenue line) = 3,316,159K; note: Extra Space also prints tenant reinsurance expense 33,560K; including it moves the difference by 1.0%, winner unchanged; ADR-092's label rule does not catch this case
 
 ### 29. av2-D2-006 (D2)
 - Question: Put these companies in order of total current debt at the end of fiscal year 2022, highest to lowest: ZEBRA TECHNOLOGIES CORP, TAPESTRY, INC., HUNTINGTON INGALLS INDUSTRIES, INC., CARRIER GLOBAL Corp and Keurig Dr Pepper Inc.. Total current debt means the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as each company's balance sheet shows them.
@@ -281,7 +281,7 @@ For each row open the filing and look at the statement line named below. Set the
 - Company's own year label: HUNTINGTON INGALLS INDUSTRIES, INC.: fiscal year 2022 (project key 2022; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2022 (10-K 0001501585-23-000010)
 - Company's own year label: CARRIER GLOBAL Corp: fiscal year 2022 (project key 2022; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2022 (10-K 0001783180-23-000012)
 - Company's own year label: Keurig Dr Pepper Inc.: fiscal year 2022 (project key 2022; its label is the same number as the project key); 10-K cover: fiscal year ended December 31, 2022 (10-K 0001418135-23-000003)
-- Verdict: pending
+- Verdict: agree checked by Claude: Keurig Dr Pepper 895M > Huntington Ingalls 399M > Zebra 214M > Carrier 140M > Tapestry 31.2M; each is the company's only current-debt line (HII's other current lines are postretirement and workers' comp); Tapestry FY2022 ended Jul 2, 2022
 
 ### 30. av2-D3-015 (D3)
 - Question: Of FREEPORT-MCMORAN INC, DEVON ENERGY CORP/DE and OCCIDENTAL PETROLEUM CORP /DE/, find the one with the highest net cash provided by operating activities in fiscal year 2021. What was its total assets at the end of fiscal year 2021?
