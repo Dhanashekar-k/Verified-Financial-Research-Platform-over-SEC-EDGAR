@@ -38,11 +38,11 @@
    },
    "financebench": {
     "abstained": 26,
-    "wrong": 5,
-    "correct": 12,
-    "error": 2
+    "wrong": 6,
+    "correct": 13
    }
-  }
+  },
+  "financebench_file": "2026-12-05T21-24-31Z_b0-0.2.0_haiku.json"
  },
  "B1": {
   "file": "2026-12-07T01-29-44Z_b1-0.1.0_haiku.json",
@@ -80,8 +80,15 @@
    },
    "analyst_g": {
     "unscored": 23
+   },
+   "financebench": {
+    "wrong": 6,
+    "correct": 30,
+    "error": 7,
+    "abstained": 2
    }
-  }
+  },
+  "financebench_file": "2026-12-05T21-22-12Z_longctx-0.1.0_haiku.json"
  },
  "engine": {
   "file": "2026-12-07T01-28-56Z_engine-0.7.0_haiku.json",
@@ -258,14 +265,46 @@
    }
   }
  },
- "B1 (FinanceBench: whole PDF)": {
-  "file": "2026-12-07T01-29-24Z_longctx-0.1.0_haiku.json",
+ "engine_nosql": {
+  "file": "../../2026-12-07T02-21-22Z_engine_nosql-0.7.0_haiku.json",
+  "cost_usd_of_original_run": null,
   "sets": {
+   "analyst_a": {
+    "wrong": 20,
+    "abstained": 14
+   },
+   "analyst_b": {
+    "abstained": 6,
+    "wrong": 13,
+    "correct": 5
+   },
+   "analyst_c": {
+    "wrong": 9,
+    "correct": 8,
+    "abstained": 23
+   },
+   "analyst_d": {
+    "abstained": 15,
+    "wrong": 21,
+    "correct": 1
+   },
+   "analyst_e": {
+    "correct": 8
+   },
+   "analyst_f": {
+    "abstained": 19,
+    "wrong": 8,
+    "correct": 6
+   },
+   "analyst_g": {
+    "abstained": 11,
+    "wrong": 10,
+    "correct": 2
+   },
    "financebench": {
-    "error": 11,
-    "wrong": 3,
-    "correct": 29,
-    "abstained": 2
+    "wrong": 13,
+    "abstained": 7,
+    "correct": 25
    }
   }
  }

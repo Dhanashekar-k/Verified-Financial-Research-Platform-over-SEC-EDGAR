@@ -18,8 +18,13 @@ FILES = {
     "engine+verifier": "2026-12-07T01-33-22Z_engine-0.7.0_haiku_verifier.json",
     "engine_noscope": "2026-12-07T01-31-56Z_engine_noscope-0.7.0_haiku.json",
     "engine_nocalc": "2026-12-07T01-33-08Z_engine_nocalc-0.7.0_haiku.json",
+    "engine_nosql": "../../2026-12-07T02-21-22Z_engine_nosql-0.7.0_haiku.json",  # batch run, already the fixed scorer
 }
-FB_B1 = "2026-12-07T01-29-24Z_longctx-0.1.0_haiku.json"
+# FinanceBench rows for B0 and B1 come from the 2026-12-05 runs: they hold the retried rows (output cap 8,192)
+FB_FILES = {
+    "B0": "../../2026-12-05T21-24-31Z_b0-0.2.0_haiku.json",
+    "B1": "../../2026-12-05T21-22-12Z_longctx-0.1.0_haiku.json",
+}
 SETS = [
     "analyst_a",
     "analyst_b",
@@ -53,7 +58,9 @@ def main() -> None:
     out: dict[str, dict] = {}
     for name, f in FILES.items():
         out[name] = {"file": f, "cost_usd_of_original_run": None, "sets": counts(D / f)}
-    out["B1 (FinanceBench: whole PDF)"] = {"file": FB_B1, "sets": counts(D / FB_B1)}
+    for name, f in FB_FILES.items():
+        out[name]["sets"]["financebench"] = counts(D / f)["financebench"]
+        out[name]["financebench_file"] = f.removeprefix("../../")
     for name, v in out.items():
         print(name, v["file"])
         for s in SETS:

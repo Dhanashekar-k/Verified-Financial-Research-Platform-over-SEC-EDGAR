@@ -1,0 +1,178 @@
+{
+  "kind": "router_tau_sweep",
+  "status": "DRAFT until Sprint C chooses tau and writes the ADR",
+  "split": "dev",
+  "rule": "the tau with the largest local share whose paired accuracy difference to the planner baseline has a 95% lower bound of at least -0.02; ties go to the higher tau",
+  "baseline": {
+    "router": "planner",
+    "results_file": "2026-12-07T02-25-54Z_engine-0.7.0_haiku.json",
+    "n": 147,
+    "local_share": 0.0,
+    "local_n": 0,
+    "accuracy": {
+      "numeric": 0.9583333333333334,
+      "financebench": 0.5333333333333333
+    },
+    "cost_per_question_usd": 0.0003581976700680272,
+    "p95_latency_ms": "NOT MEASURED"
+  },
+  "taus": [
+    {
+      "router": "onnx+llm@0.5",
+      "results_file": "2026-12-07T02-36-13Z_engine-0.7.0_haiku.json",
+      "n": 147,
+      "local_share": 0.8775510204081632,
+      "local_n": 129,
+      "accuracy": {
+        "numeric": 0.9583333333333334,
+        "financebench": 0.4888888888888889
+      },
+      "cost_per_question_usd": 0.0001082145918367347,
+      "p95_latency_ms": "NOT MEASURED",
+      "accuracy_vs_planner": {
+        "n_paired": 117,
+        "mean_diff": -0.017094017094017096,
+        "ci95": [
+          -0.042735042735042736,
+          0.0
+        ],
+        "p": 0.2655734426557344,
+        "excludes_sets": [
+          "unanswerable"
+        ]
+      },
+      "tau": 0.5
+    },
+    {
+      "router": "onnx+llm@0.6",
+      "results_file": "2026-12-07T02-40-42Z_engine-0.7.0_haiku.json",
+      "n": 147,
+      "local_share": 0.7755102040816326,
+      "local_n": 114,
+      "accuracy": {
+        "numeric": 0.9583333333333334,
+        "financebench": 0.5111111111111111
+      },
+      "cost_per_question_usd": 0.0,
+      "p95_latency_ms": "NOT MEASURED",
+      "accuracy_vs_planner": {
+        "n_paired": 117,
+        "mean_diff": -0.008547008547008548,
+        "ci95": [
+          -0.02564102564102564,
+          0.0
+        ],
+        "p": 0.7309269073092691,
+        "excludes_sets": [
+          "unanswerable"
+        ]
+      },
+      "tau": 0.6
+    },
+    {
+      "router": "onnx+llm@0.7",
+      "results_file": "2026-12-07T02-44-16Z_engine-0.7.0_haiku.json",
+      "n": 147,
+      "local_share": 0.6326530612244898,
+      "local_n": 93,
+      "accuracy": {
+        "numeric": 0.9583333333333334,
+        "financebench": 0.5333333333333333
+      },
+      "cost_per_question_usd": 0.0,
+      "p95_latency_ms": "NOT MEASURED",
+      "accuracy_vs_planner": {
+        "n_paired": 117,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "excludes_sets": [
+          "unanswerable"
+        ]
+      },
+      "tau": 0.7
+    },
+    {
+      "router": "onnx+llm@0.8",
+      "results_file": "2026-12-07T02-47-22Z_engine-0.7.0_haiku.json",
+      "n": 147,
+      "local_share": 0.4421768707482993,
+      "local_n": 65,
+      "accuracy": {
+        "numeric": 0.9583333333333334,
+        "financebench": 0.5333333333333333
+      },
+      "cost_per_question_usd": 0.0,
+      "p95_latency_ms": "NOT MEASURED",
+      "accuracy_vs_planner": {
+        "n_paired": 117,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "excludes_sets": [
+          "unanswerable"
+        ]
+      },
+      "tau": 0.8
+    },
+    {
+      "router": "onnx+llm@0.9",
+      "results_file": "2026-12-07T02-50-23Z_engine-0.7.0_haiku.json",
+      "n": 147,
+      "local_share": 0.2108843537414966,
+      "local_n": 31,
+      "accuracy": {
+        "numeric": 0.9583333333333334,
+        "financebench": 0.5333333333333333
+      },
+      "cost_per_question_usd": 0.0,
+      "p95_latency_ms": "NOT MEASURED",
+      "accuracy_vs_planner": {
+        "n_paired": 117,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "excludes_sets": [
+          "unanswerable"
+        ]
+      },
+      "tau": 0.9
+    },
+    {
+      "router": "onnx+llm@0.95",
+      "results_file": "2026-12-07T02-53-23Z_engine-0.7.0_haiku.json",
+      "n": 147,
+      "local_share": 0.06802721088435375,
+      "local_n": 10,
+      "accuracy": {
+        "numeric": 0.9583333333333334,
+        "financebench": 0.5333333333333333
+      },
+      "cost_per_question_usd": 0.0,
+      "p95_latency_ms": "NOT MEASURED",
+      "accuracy_vs_planner": {
+        "n_paired": 117,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "excludes_sets": [
+          "unanswerable"
+        ]
+      },
+      "tau": 0.95
+    }
+  ],
+  "knee_tau": 0.7
+}
