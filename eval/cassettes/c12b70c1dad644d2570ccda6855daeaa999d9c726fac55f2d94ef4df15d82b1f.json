@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block's total revenue grew by {c1} from FY2019 to FY2020 [1], an increase of {c2} [2].",
+    "caveats": [
+      "Growth is measured from FY2019 to FY2020, the period named in the question's FY2019 - FY2020 range."
+    ],
+    "claims": [
+      {
+        "display": "101.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4865144004443266525 - f:-2596637729094699084) / f:-2596637729094699084",
+          "fact_ids": [
+            -4865144004443266525,
+            -2596637729094699084
+          ],
+          "type": "expr"
+        },
+        "text": "Total revenue growth rate, FY2019 to FY2020, was {c1}.",
+        "unit": "ratio",
+        "value": "1.014973586506842049432481171"
+      },
+      {
+        "display": "$4.8 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4865144004443266525 - f:-2596637729094699084",
+          "fact_ids": [
+            -4865144004443266525,
+            -2596637729094699084
+          ],
+          "type": "expr"
+        },
+        "text": "The change in total revenue from FY2019 to FY2020 was {c2}.",
+        "unit": "USD",
+        "value": "4784078000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c12b70c1dad644d2570ccda6855daeaa999d9c726fac55f2d94ef4df15d82b1f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000315180",
+    "input_tokens": 642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1045
+  }
+}

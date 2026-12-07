@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Capital expenditures for DOMINOS PIZZA INC fell by {c2} [2], a change of {c1} [1], from fiscal 2021 to fiscal 2022.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-7.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3890837720957169431 - f:-2841288966070925890) / f:-2841288966070925890",
+          "fact_ids": [
+            3890837720957169431,
+            -2841288966070925890
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures changed by {c1} from fiscal 2021 to fiscal 2022.",
+        "unit": "ratio",
+        "value": "-0.07367370343626555664103979952"
+      },
+      {
+        "display": "-$6.9 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3890837720957169431 - f:-2841288966070925890",
+          "fact_ids": [
+            3890837720957169431,
+            -2841288966070925890
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures changed by {c2} from fiscal 2021 to fiscal 2022.",
+        "unit": "USD",
+        "value": "-6938000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1c0e729bf323cb8eeef0e479f82552805e9000f62c7911003905da95d5273ec3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000434030",
+    "input_tokens": 624,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1524
+  }
+}

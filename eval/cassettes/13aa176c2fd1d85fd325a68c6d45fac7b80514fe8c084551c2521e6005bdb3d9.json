@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "W.W. Grainger's income tax expense rose by {c1} from fiscal 2022 to fiscal 2023 [1]. Measured from the fiscal 2022 amount, that is an increase of {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$64.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7063296610517220637 - f:1466229752198960495",
+          "fact_ids": [
+            -7063296610517220637,
+            1466229752198960495
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense changed by {c1} from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "64000000.0000"
+      },
+      {
+        "display": "12.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:-7063296610517220637 - f:1466229752198960495) / f:1466229752198960495",
+          "fact_ids": [
+            -7063296610517220637,
+            1466229752198960495
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense grew by {c2} from FY2022 to FY2023, measured from FY2022.",
+        "unit": "ratio",
+        "value": "0.1200750469043151969981238274"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "13aa176c2fd1d85fd325a68c6d45fac7b80514fe8c084551c2521e6005bdb3d9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000315180",
+    "input_tokens": 647,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1044
+  }
+}

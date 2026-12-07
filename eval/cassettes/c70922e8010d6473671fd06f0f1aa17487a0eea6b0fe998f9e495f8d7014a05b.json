@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The current portion of debt for DANAHER CORP /DE/ changed by {c1} from the end of FY2021 to the end of FY2022 [1]. Measured from FY2021, that is a growth of {c2} [2].",
+    "caveats": [
+      "Growth is measured from the FY2021 value."
+    ],
+    "claims": [
+      {
+        "display": "$583.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6328396072013229526 - f:8133339096815525329",
+          "fact_ids": [
+            -6328396072013229526,
+            8133339096815525329
+          ],
+          "type": "expr"
+        },
+        "text": "Change in current portion of debt from FY2021 to FY2022: {c1}",
+        "unit": "USD",
+        "value": "583000000.0000"
+      },
+      {
+        "display": "7287.5%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:-6328396072013229526 - f:8133339096815525329) / f:8133339096815525329",
+          "fact_ids": [
+            -6328396072013229526,
+            8133339096815525329
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in current portion of debt from FY2021 to FY2022, measured from FY2021: {c2}",
+        "unit": "ratio",
+        "value": "72.875"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c70922e8010d6473671fd06f0f1aa17487a0eea6b0fe998f9e495f8d7014a05b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000283380",
+    "input_tokens": 621,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 922
+  }
+}

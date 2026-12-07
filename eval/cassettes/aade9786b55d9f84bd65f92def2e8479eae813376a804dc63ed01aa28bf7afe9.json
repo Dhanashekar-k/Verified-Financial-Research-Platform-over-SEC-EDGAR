@@ -1,0 +1,74 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of revenue did not decline in fiscal 2022; it rose. It grew {c1} from FY2021 [1], an increase of {c2} [2]. The filing text links part of the increase to the Crude and Condensate business, where higher revenues came with a corresponding increase in cost of sales from increased marketing activities [3].",
+    "caveats": [
+      "The question assumed a decline in cost of revenue for FY2022, but the figures show an increase.",
+      "The filing text explains only one segment's rise in cost of sales and gives no consolidated cause for FY2022.",
+      "The filings' explanation of a cost-of-sales decrease covers 2023 compared with 2022, not FY2022.",
+      "Cause read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "42.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:7221375492932208881 - f:4113797788805971780) / f:4113797788805971780",
+          "fact_ids": [
+            7221375492932208881,
+            4113797788805971780
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan cost of revenue grew {c1} in FY2022 from FY2021.",
+        "unit": "ratio",
+        "value": "0.4253811797320190974896041891"
+      },
+      {
+        "display": "$2.8 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7221375492932208881 - f:4113797788805971780",
+          "fact_ids": [
+            7221375492932208881,
+            4113797788805971780
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan cost of revenue increased by {c2} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "2762000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001506307-23-000023#7#0036",
+          "quote": "Our Crude and Condensate business also had higher revenues of $974 million with a corresponding increase in cost of sales, resulting from increased marketing activities.",
+          "type": "chunk"
+        },
+        "text": "Our Crude and Condensate business also had higher revenues of $974 million with a corresponding increase in cost of sales, resulting from increased marketing activities.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aade9786b55d9f84bd65f92def2e8479eae813376a804dc63ed01aa28bf7afe9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002232330",
+    "input_tokens": 23905,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4061
+  }
+}

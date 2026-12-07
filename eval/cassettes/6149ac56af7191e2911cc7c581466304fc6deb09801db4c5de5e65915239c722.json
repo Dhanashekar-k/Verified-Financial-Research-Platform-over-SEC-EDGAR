@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Veeva Systems' revenue grew {c1} from fiscal 2022 to fiscal 2023 [1]. In dollar terms, the change was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "16.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2869250519476817230 - f:-3059328418411781479) / f:-3059328418411781479",
+          "fact_ids": [
+            -2869250519476817230,
+            -3059328418411781479
+          ],
+          "type": "expr"
+        },
+        "text": "Veeva Systems' revenue grew {c1} from fiscal 2022 to fiscal 2023, a growth rate measured from FY2022.",
+        "unit": "ratio",
+        "value": "0.1644082458340469975583228017"
+      },
+      {
+        "display": "$304.3 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2869250519476817230 - f:-3059328418411781479",
+          "fact_ids": [
+            -2869250519476817230,
+            -3059328418411781479
+          ],
+          "type": "expr"
+        },
+        "text": "The dollar change in Veeva Systems' revenue from fiscal 2022 to fiscal 2023 was {c2}.",
+        "unit": "USD",
+        "value": "304283000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6149ac56af7191e2911cc7c581466304fc6deb09801db4c5de5e65915239c722",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.000562725",
+    "input_tokens": 617,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1036
+  }
+}
