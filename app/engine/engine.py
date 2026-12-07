@@ -81,6 +81,9 @@ MIN_COMPANIES_FOR_A_FISCAL_YEAR = 100
 TRACKED_CIKS_PATH = Path(
     os.environ.get("EDGARQA_TRACKED_CIKS_PATH", "data/targets/tracked_ciks.csv")
 )
+# On the list by ADR-108's gold rule but not index members, so a rank over "universe" (05 4.5: the
+# tracked S&P 500 CIKs) leaves them out: Activision Blizzard and Foot Locker.
+NOT_SP500_CIKS = frozenset({718877, 850209})
 # The writer for a question the learned router sent down the numeric route (M07 section 1): the
 # answer is a number the compiler already computed, so the cheaper model writes it.
 NUMERIC_ROUTE_COMPOSER = "claude-haiku-5-5"
@@ -667,13 +670,13 @@ class EngineSystem:
         return verify_answer(answer, evidence, ctx, verifier=self._verifier)
 
     def _universe_for(self, plan: QueryPlan) -> list[int] | None:
-        """The tracked CIKs a ``rank`` ranges over (read once from the tracked-CIK file); every
-        other operation ignores the universe."""
+        """The tracked S&P 500 CIKs a ``rank`` ranges over (read once from the tracked-CIK file);
+        every other operation ignores the universe."""
         if plan.operation != "rank":
             return None
         if self._tracked is None:
             self._tracked = load_tracked_ciks()
-        return sorted(self._tracked)
+        return sorted(set(self._tracked) - NOT_SP500_CIKS)
 
     # --- periods -------------------------------------------------------------------------
 
