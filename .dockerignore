@@ -9,6 +9,8 @@
 .mypy_cache
 .ruff_cache
 data
+# the one company list the API and the eval share (public CIKs, tickers and names; ADR-108)
+!data/targets/tracked_ciks.csv
 warehouse
 spark-warehouse
 infra

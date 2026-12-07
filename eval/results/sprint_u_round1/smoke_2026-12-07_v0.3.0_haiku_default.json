@@ -1,0 +1,109 @@
+{
+ "url": "https://d32m8s2vnowo3s.cloudfront.net",
+ "release": "v0.3.0",
+ "health": {
+  "status": "ok",
+  "postgres": true,
+  "corpus_version": 1,
+  "engine": "real",
+  "router": "not_deployed",
+  "version": "0.3.0"
+ },
+ "composer": "auto (server default)",
+ "asks": [
+  {
+   "question": "What was Apple's gross margin in fiscal 2023?",
+   "http": 200,
+   "wall_ms": 4626,
+   "body": {
+    "request_id": "req_1a250c887deb69e46d8e034c6a3",
+    "trace_id": "c138f0af25ab811df292cfd11ef48206",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Apple",
+       "cik": 320193
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "gross_margin"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "Apple's gross margin in fiscal 2023 was 44.1% [1].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric_derived",
+      "text": "Apple's gross margin in fiscal 2023 was 44.1%.",
+      "value": "0.4413112957720756095333759474",
+      "unit": "ratio",
+      "display": "44.1%",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:4317011615306853367 / f:-278928744904007774",
+       "fact_ids": [
+        4317011615306853367,
+        -278928744904007774
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       4317011615306853367,
+       -278928744904007774
+      ],
+      "chunk_id": null,
+      "label": "Apple Inc. GrossProfit, FY2023 (10-K) / Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm"
+     }
+    ],
+    "caveats": [],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 10695,
+     "output_tokens": 565,
+     "cost_usd": 0.001612625
+    },
+    "latency_ms": {
+     "total": 4494,
+     "plan": 1493,
+     "sql": 29,
+     "retrieval": 0,
+     "compose": 2912,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  }
+ ]
+}

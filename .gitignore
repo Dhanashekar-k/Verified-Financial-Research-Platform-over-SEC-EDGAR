@@ -8,7 +8,11 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-data/
+# data/ is local, except the one company list the API image ships (ADR-108)
+data/*
+!data/targets/
+data/targets/*
+!data/targets/tracked_ciks.csv
 warehouse/
 spark-warehouse/
 metastore_db/

@@ -27,6 +27,7 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 
 from app.engine.answer import Answer, Claim, ExprProvenance, Refusal
 from app.engine.compose.calc import NOT_COMPUTED, _renumber
+from app.engine.compose.format import format_result
 from app.engine.compose.place import FOLLOW, adjusted
 from app.engine.plan.schema import NumericResult
 
@@ -77,6 +78,31 @@ def result_aliases(answer: Answer, results: Sequence[NumericResult]) -> dict[str
             if i is not None:
                 out.setdefault(f"r{i}", claim.id)
     return out
+
+
+def copy_figures(answer: Answer, results: Sequence[NumericResult]) -> Answer:
+    """A claim that cites a numeric result but left its figure empty gets the compiler's ``value``,
+    ``display`` and unit. Only what is empty is filled: a figure the writer gave stays as it is for
+    the grounding check to judge, and no display is put beside a value that is not the result's."""
+    by_prov = {(r.expr, tuple(sorted(r.fact_ids))): r for r in results}
+    claims: list[Claim] = []
+    for claim in answer.claims:
+        prov = claim.provenance
+        r = (
+            by_prov.get((prov.expr, tuple(sorted(prov.fact_ids))))
+            if isinstance(prov, ExprProvenance)
+            else None
+        )
+        update: dict[str, object] = {}
+        if r is not None and claim.value in (None, r.value):
+            if claim.value is None:
+                update["value"] = r.value
+            if not claim.display:
+                update["display"] = format_result(r)
+            if not claim.unit:
+                update["unit"] = r.unit
+        claims.append(claim.model_copy(update=update) if update else claim)
+    return answer.model_copy(update={"claims": claims})
 
 
 _BOUNDARY = re.compile(r"(?<=[.!?;])(\s+)")

@@ -4,7 +4,8 @@ v0.2.0 and v0.2.1 shipped without ``eval/gen/numeric_metrics_verified.txt``: ``.
 excluded ``eval/gen`` and the Dockerfile never copied it, so a calc fallback raised
 ``FileNotFoundError`` (HTTP 500). Two things must both hold for a file: ``.dockerignore`` must not
 exclude it, and the Dockerfile must COPY it (or a directory holding it). ``data/`` is not baked
-in: ``deploy.sh`` mounts it read-only at ``/app/data``.
+in (``deploy.sh`` mounts it read-only at ``/app/data``); the one file taken from it, the company
+list, is copied elsewhere in the image and named by ``EDGARQA_TRACKED_CIKS_PATH`` (ADR-108).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ RUNTIME_FILES = {
     "ALIASES_PATH": resolve_company.ALIASES_PATH,
     "SHIFT_FILE": fiscal_labels.SHIFT_FILE,
     "MIGRATION": db.MIGRATION,
+    "TRACKED_CIKS_PATH": ROOT / "data/targets/tracked_ciks.csv",
 }
 
 
@@ -82,3 +84,12 @@ def test_the_matcher_would_have_caught_the_old_dockerignore() -> None:
     assert not _ignored(
         "eval/gen/numeric_metrics_verified.txt", [*old, "!eval/gen/numeric_metrics_verified.txt"]
     )
+
+
+def test_the_company_list_is_read_from_where_the_image_puts_it() -> None:
+    """The mount over ``/app/data`` would hide a copy left under it."""
+    docker = (ROOT / "deploy" / "Dockerfile").read_text()
+    (line,) = [ln for ln in docker.splitlines() if ln.startswith("COPY data/targets/")]
+    destination = "/app/" + line.split()[-1].removeprefix("./")
+    assert f"ENV EDGARQA_TRACKED_CIKS_PATH={destination}" in docker
+    assert not destination.startswith("/app/data/")

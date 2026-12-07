@@ -459,6 +459,32 @@ def test_d1_winner_is_taken_from_the_claimed_values_not_the_order_of_mention() -
     assert score_row(row("D1", g), swapped).correct is False
 
 
+@pytest.mark.parametrize(
+    "said",
+    [
+        "Beta was $5.0 million higher than Alpha on revenue.",
+        "Alpha was $1.5 billion lower than Beta.",
+        "Beta's margin was 2.1 percentage points above Alpha's.",
+    ],
+)
+def test_a_decimal_point_does_not_split_a_comparison(said: str) -> None:
+    """Found after seeing dev results (ADR-105): the sentence splitter broke at the "." in
+    "$5.0 million", so neither side of the comparison could be read."""
+    g = ChoiceGold(
+        criterion_metric="revenue",
+        extreme="highest",
+        chosen=B,
+        candidates=[RankEntry(entity=e, value=D(v), unit="USD") for e, v in ((B, 30), (A, 20))],
+        answer_metric="revenue",
+        answer=make_number("difference", D("10"), "USD"),
+    )
+    right = ans(num("10", "USD", "difference", primary=True), md=said)
+    assert score_row(row("D1", g), right).correct is True
+    swapped = said.replace("Alpha", "X").replace("Beta", "Alpha").replace("X", "Beta")
+    wrong = ans(num("10", "USD", "difference", primary=True), md=swapped)
+    assert score_row(row("D1", g), wrong).correct is False
+
+
 # --- F ---
 
 

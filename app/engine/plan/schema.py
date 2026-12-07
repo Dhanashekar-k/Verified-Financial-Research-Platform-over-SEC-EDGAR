@@ -122,7 +122,8 @@ class NumericResult(BaseModel):
     resolution: (
         Literal["single_candidate", "candidates_agree", "reconciles_with_gross_profit"] | None
     ) = None
-    compare_cik: int | None = None  # "difference" only: value(cik) - value(compare_cik)
+    # "difference" only: value(cik) - value(compare_cik); the compiler makes cik the higher one
+    compare_cik: int | None = None
     rank: int | None = None  # rank rows only, 1 = best
     notes: list[Note] = []
     # ratio only: ``metric`` / ``metric_b``. average, cagr and change: every period used, in order

@@ -6,6 +6,8 @@ position (``answer_markdown`` rule 7, and ``calc.py`` renumbers them the same wa
 
 from __future__ import annotations
 
+import re
+
 from app.api.engines import EngineRun
 from app.api.evidence import ChunkInfo, Evidence, FactInfo, chunk_url, filing_url
 from app.api.schemas import (
@@ -88,6 +90,15 @@ def citation_for(
     )
 
 
+_MARKER = re.compile(r"\s*\[(\d+)\]")
+
+
+def with_cited(markdown: str, citations: list[Citation], limit: int) -> list[Citation]:
+    """The first ``limit`` citations plus every one a ``[n]`` marker in the text points to."""
+    marked = {int(n) for n in _MARKER.findall(markdown)}
+    return [c for i, c in enumerate(citations) if i < limit or c.n in marked]
+
+
 def build_response(
     run: EngineRun,
     evidence: Evidence,
@@ -116,9 +127,13 @@ def build_response(
         )
         for c in answer.claims
     ]
-    citations = [citation_for(i, c, facts, chunks) for i, c in enumerate(answer.claims, start=1)][
-        :max_citations
-    ]
+    # a marker with no claim behind it points at nothing and is removed
+    markdown = _MARKER.sub(
+        lambda m: m[0] if 1 <= int(m[1]) <= len(answer.claims) else "", answer.answer_markdown
+    )
+    answer = answer.model_copy(update={"answer_markdown": markdown})
+    citations = [citation_for(i, c, facts, chunks) for i, c in enumerate(answer.claims, start=1)]
+    citations = with_cited(markdown, citations, max_citations)
     v = run.verification
     t = run.timings_ms
     latency = {

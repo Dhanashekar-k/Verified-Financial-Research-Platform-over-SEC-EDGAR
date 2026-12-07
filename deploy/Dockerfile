@@ -24,6 +24,9 @@ COPY serving/sql/api ./serving/sql/api
 # The one file under eval/ the app reads at run time (catalog.VERIFIED_PATH): a reviewed list of
 # metric names, not gold and not code (ADR-102; the app still imports nothing from eval/, ADR-075).
 COPY eval/gen/numeric_metrics_verified.txt ./eval/gen/numeric_metrics_verified.txt
+# The company list the eval uses (ADR-108). Not under data/: deploy.sh mounts that directory.
+COPY data/targets/tracked_ciks.csv ./reference/tracked_ciks.csv
+ENV EDGARQA_TRACKED_CIKS_PATH=/app/reference/tracked_ciks.csv
 
 # The intentional bad deploy (docs/runbook.md): built with BAD_DEPLOY=1 the process refuses to
 # start, the health check fails and deploy.sh rolls back to the previous release.
