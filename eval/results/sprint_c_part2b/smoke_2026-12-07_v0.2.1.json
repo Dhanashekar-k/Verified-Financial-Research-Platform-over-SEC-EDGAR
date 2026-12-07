@@ -1,0 +1,363 @@
+{
+ "url": "https://d32m8s2vnowo3s.cloudfront.net",
+ "release": "v0.2.1",
+ "asks": [
+  {
+   "id": "av2-A1-002",
+   "question": "PULTEGROUP INC/MI/: diluted earnings per share, in fiscal year 2021?",
+   "http": 200,
+   "wall_ms": 3915,
+   "body": {
+    "request_id": "req_1a24f14b1911c5d750634e1e287",
+    "trace_id": "f7300bdc01314cadbd679b1453c83ead",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "PulteGroup Inc",
+       "cik": 822416
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2021,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "eps_diluted"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": [
+      "Read 'diluted earnings per share' as diluted EPS."
+     ]
+    },
+    "answer_markdown": "PulteGroup's diluted earnings per share for fiscal year 2021 was $7.43 per share [1].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric",
+      "text": "PulteGroup's diluted earnings per share for fiscal year 2021 was $7.43 per share.",
+      "value": "7.4300",
+      "unit": "USD/shares",
+      "display": "$7.43 per share",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:7761648516040664358",
+       "fact_ids": [
+        7761648516040664358
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       7761648516040664358
+      ],
+      "chunk_id": null,
+      "label": "PULTEGROUP INC/MI/ EarningsPerShareDiluted, FY2021 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/822416/000082241622000007/0000822416-22-000007-index.htm"
+     }
+    ],
+    "caveats": [
+     "Read 'diluted earnings per share' as diluted EPS."
+    ],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 10706,
+     "output_tokens": 290,
+     "cost_usd": 0.014089375
+    },
+    "latency_ms": {
+     "total": 3780,
+     "plan": 1532,
+     "sql": 27,
+     "retrieval": 0,
+     "compose": 2142,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "id": "av2-D2-001",
+   "question": "Order Accenture plc, CHARLES RIVER LABORATORIES INTERNATIONAL, INC. and Palantir Technologies Inc. by revenue in fiscal year 2022. Give the full ranking, highest to lowest.",
+   "http": 200,
+   "wall_ms": 4654,
+   "body": {
+    "request_id": "req_1a24f14c0b4fca89427fbcf0f50",
+    "trace_id": "d798b88a1f955d11a1d8e3acf24f6404",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Accenture plc",
+       "cik": 1467373
+      },
+      {
+       "mention": "CHARLES RIVER LABORATORIES INTERNATIONAL, INC.",
+       "cik": 1100682
+      },
+      {
+       "mention": "Palantir Technologies Inc.",
+       "cik": 1321655
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2022,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "revenue"
+     ],
+     "operation": "rank",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": []
+    },
+    "answer_markdown": "Ranking by fiscal year 2022 revenue, highest to lowest: 1. Accenture plc at $61.6 billion [1]; 2. Charles River Laboratories International, Inc. at $4.0 billion [2]; 3. Palantir Technologies Inc. at $1.9 billion [3].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric",
+      "text": "Accenture plc revenue in FY2022 was $61.6 billion.",
+      "value": "61594305000.0000",
+      "unit": "USD",
+      "display": "$61.6 billion",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:3974843005214461077",
+       "fact_ids": [
+        3974843005214461077
+       ]
+      },
+      "verification": null
+     },
+     {
+      "id": "c2",
+      "kind": "numeric",
+      "text": "Charles River Laboratories International, Inc. revenue in FY2022 was $4.0 billion.",
+      "value": "3976060000.0000",
+      "unit": "USD",
+      "display": "$4.0 billion",
+      "primary": false,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:-1922975377109983017",
+       "fact_ids": [
+        -1922975377109983017
+       ]
+      },
+      "verification": null
+     },
+     {
+      "id": "c3",
+      "kind": "numeric",
+      "text": "Palantir Technologies Inc. revenue in FY2022 was $1.9 billion.",
+      "value": "1905871000.0000",
+      "unit": "USD",
+      "display": "$1.9 billion",
+      "primary": false,
+      "provenance": {
+       "type": "expr",
+       "expr": "f:253421977661417903",
+       "fact_ids": [
+        253421977661417903
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       3974843005214461077
+      ],
+      "chunk_id": null,
+      "label": "Accenture plc Revenues, FY2022 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737322000295/0001467373-22-000295-index.htm"
+     },
+     {
+      "n": 2,
+      "kind": "fact",
+      "fact_ids": [
+       -1922975377109983017
+      ],
+      "chunk_id": null,
+      "label": "CHARLES RIVER LABORATORIES INTERNATIONAL, INC. RevenueFromContractWithCustomerExcludingAssessedTax, FY2022 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1100682/000110068223000006/0001100682-23-000006-index.htm"
+     },
+     {
+      "n": 3,
+      "kind": "fact",
+      "fact_ids": [
+       253421977661417903
+      ],
+      "chunk_id": null,
+      "label": "Palantir Technologies Inc. RevenueFromContractWithCustomerExcludingAssessedTax, FY2022 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165523000011/0001321655-23-000011-index.htm"
+     }
+    ],
+    "caveats": [],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 11176,
+     "output_tokens": 692,
+     "cost_usd": 0.00673229
+    },
+    "latency_ms": {
+     "total": 4571,
+     "plan": 1394,
+     "sql": 33,
+     "retrieval": 0,
+     "compose": 3132,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  },
+  {
+   "id": "av2-C1-001",
+   "question": "Using quick ratio = (current assets minus inventory) divided by current liabilities, what was Allegion plc's quick ratio in fiscal year 2023?",
+   "http": 200,
+   "wall_ms": 4205,
+   "body": {
+    "request_id": "req_1a24f14d2f84e72882bb33cd932",
+    "trace_id": "2f665abdd9a947b7937dbeae9efd5b2d",
+    "route": {
+     "label": "numeric",
+     "source": "planner",
+     "confidence": null
+    },
+    "plan": {
+     "intent": "numeric",
+     "companies": [
+      {
+       "mention": "Allegion plc",
+       "cik": 1579241
+      }
+     ],
+     "periods": [
+      {
+       "fiscal_year": 2023,
+       "fiscal_period": "FY"
+      }
+     ],
+     "period_text": null,
+     "metrics": [
+      "quick_ratio"
+     ],
+     "operation": "value",
+     "narrative_topics": [],
+     "section_hints": [],
+     "needs_clarification": null,
+     "assumptions": [
+      "Read the quick ratio as current assets less inventory over current liabilities, as the user defined it."
+     ]
+    },
+    "answer_markdown": "Allegion plc's quick ratio for fiscal year 2023, computed as (current assets minus inventory) divided by current liabilities, was 0.85x [1].",
+    "claims": [
+     {
+      "id": "c1",
+      "kind": "numeric_derived",
+      "text": "0.85x",
+      "value": "0.8543113827915161618968231916",
+      "unit": "ratio",
+      "display": "0.85x",
+      "primary": true,
+      "provenance": {
+       "type": "expr",
+       "expr": "(f:-6039752341018489049 - f:-1771811327887640242) / f:-1706867306693694747",
+       "fact_ids": [
+        -6039752341018489049,
+        -1771811327887640242,
+        -1706867306693694747
+       ]
+      },
+      "verification": null
+     }
+    ],
+    "citations": [
+     {
+      "n": 1,
+      "kind": "fact",
+      "fact_ids": [
+       -6039752341018489049,
+       -1771811327887640242,
+       -1706867306693694747
+      ],
+      "chunk_id": null,
+      "label": "Allegion plc AssetsCurrent, FY2023 (10-K) / Allegion plc InventoryNet, FY2023 (10-K) / Allegion plc LiabilitiesCurrent, FY2023 (10-K)",
+      "section": null,
+      "quote": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1579241/000157924124000006/0001579241-24-000006-index.htm"
+     }
+    ],
+    "caveats": [
+     "Read the quick ratio as current assets less inventory over current liabilities, as the user defined it."
+    ],
+    "verification": null,
+    "refusal": null,
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 10787,
+     "output_tokens": 339,
+     "cost_usd": 0.00347689
+    },
+    "latency_ms": {
+     "total": 4106,
+     "plan": 1625,
+     "sql": 20,
+     "retrieval": 0,
+     "compose": 2450,
+     "verify": 0
+    },
+    "corpus_version": 1,
+    "engine_version": "0.7.0",
+    "cached": false
+   }
+  }
+ ]
+}
