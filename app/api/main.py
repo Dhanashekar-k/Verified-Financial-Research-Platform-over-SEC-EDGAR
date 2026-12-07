@@ -279,18 +279,26 @@ def create_app(
                 "Too much feedback too fast.",
                 headers={"Retry-After": str(retry)},
             )
-        with database.conn() as c:
+        with database.conn() as c, c.transaction():
             # The row must exist and belong to this tenant: nobody rates another tester's answer.
+            # FOR UPDATE: a click and a comment for one request cannot both insert.
             row = c.execute(
-                "SELECT 1 FROM usage_log WHERE request_id = %s AND tenant_id = %s",
+                "SELECT 1 FROM usage_log WHERE request_id = %s AND tenant_id = %s FOR UPDATE",
                 (body.request_id, who.tenant_id),
             ).fetchone()
             if row is None:
                 raise ApiError(404, "not_found", "No such request for this key.")
-            c.execute(
-                "INSERT INTO feedback (request_id, rating, comment) VALUES (%s, %s, %s)",
-                (body.request_id, body.rating, body.comment),
+            # one row per request: the click saves the rating, a later comment updates it
+            updated = c.execute(
+                "UPDATE feedback SET rating = %s, comment = COALESCE(%s, comment) "
+                "WHERE request_id = %s",
+                (body.rating, body.comment, body.request_id),
             )
+            if updated.rowcount == 0:
+                c.execute(
+                    "INSERT INTO feedback (request_id, rating, comment) VALUES (%s, %s, %s)",
+                    (body.request_id, body.rating, body.comment),
+                )
         return Response(status_code=204)
 
     @app.post("/v1/keys/redeem", response_model=RedeemResponse)

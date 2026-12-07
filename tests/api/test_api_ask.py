@@ -173,6 +173,29 @@ def test_feedback_is_stored_for_the_owner_only(
     assert bad_rating.status_code == 400
 
 
+def test_a_request_keeps_one_feedback_row_that_a_comment_updates(
+    client: TestClient, api_key: str, db: Database
+) -> None:
+    """The thumbs click saves the rating at once; the comment, sent later, updates that row."""
+    rid = ask(client, api_key).json()["request_id"]
+    assert wait_for(lambda: _count(db, "usage_log") == 1)
+
+    def post(**body: Any) -> int:
+        payload = {"request_id": rid, **body}
+        return client.post("/v1/feedback", json=payload, headers=bearer(api_key)).status_code
+
+    def rows() -> list[tuple[Any, ...]]:
+        with db.conn() as c:
+            return c.execute("SELECT rating, comment FROM feedback").fetchall()
+
+    assert post(rating=1) == 204 and rows() == [(1, None)]
+    assert post(rating=1, comment="clear") == 204 and rows() == [(1, "clear")]
+    assert post(rating=-1) == 204 and rows() == [(-1, "clear")]  # a changed mind keeps the words
+    with ThreadPoolExecutor(8) as pool:
+        assert set(pool.map(lambda _: post(rating=1), range(8))) == {204}
+    assert rows() == [(1, "clear")]
+
+
 def test_admin_stub_path_needs_the_token_and_costs_nothing(
     client: TestClient, api_key: str, engine: FakeEngine, db: Database
 ) -> None:
