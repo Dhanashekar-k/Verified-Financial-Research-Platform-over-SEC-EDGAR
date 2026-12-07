@@ -87,7 +87,7 @@ Box `i-03c13a20998728a50` **running, left on** (LaunchTime 2026-12-06T04:26:45Z,
 ## 8. API dollars spent
 
 From the results files (`cost.total_usd` + `config.failed_usage_usd`): about **$7.54** over the $5 allowance and the $1 extension you gave after I went over. **$5.19 of it is my mistake:** a `longctx` run started without `--composer haiku` used the Sonnet composer, found no cassettes and ran live
-(`eval/results/superseded/2026-12-07T01-02-05Z_longctx-0.1.0_sonnet.json`, with a note). B1 on `analyst_v2` cost $1.40 + $0.29 against my $0.48 estimate (I priced the items only; the harness sent more). After your approval the extra spend was $0.0745 (nosql $0.006, planner baseline $0.0527, tau 0.5 $0.0159; the rest replayed at $0).
+(`eval/results/superseded/2026-12-07T01-02-05Z_longctx-0.1.0_sonnet.json`, with a note). B1 on `analyst_v2` cost $1.40 + $0.29 against my $0.48 estimate (the reason for the gap is not diagnosed; my estimate was characters / 4 of Items 7, 7A and 8 at the Haiku batch rate). After your approval the extra spend was $0.0745 (nosql $0.006, planner baseline $0.0527, tau 0.5 $0.0159; the rest replayed at $0).
 Batches I killed mid-flight (the first set of seven arms) may have billed a small amount that is NOT MEASURED. Smoke asks $0.1250 (in `usage_log`, not in the results files). Not counted: earlier sessions.
 
 ## 9. Limits
@@ -101,4 +101,4 @@ Dev only, same rows the fixes were found on; E uses LLM-drafted, Claude-reviewed
 3. **Send the ten codes** (tester-11 to tester-20, printed above in the session, expire 2026-12-14); tester-01 to tester-10 are still unused.
 4. **API spend:** the files say about $7.54; check the Anthropic console total. Decide whether to set a lower guard for the test split run (Sprint D).
 5. **Optional review:** E (25 items) and the 20 injected rows are Claude-checked only (ADR-094); the fb-01328 relabel is why kappa is 0.776 and not 0.685.
-6. `eval/sets/drafts/analyst_v2_fy_staging/` and `eval/sets/drafts/zz_new/` are still untracked scratch to delete by hand; `data/` tracked-CIK and the SNS confirmation email are from part 2a.
+6. `eval/sets/drafts/analyst_v2_fy_staging/` and `eval/sets/drafts/zz_new/` are still untracked scratch to delete by hand (`rm` is blocked for me), and the SNS confirmation email from part 2a is still yours to click.
