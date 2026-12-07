@@ -79,3 +79,11 @@ A review before the commit found eleven problems in the first version, among the
 
 ## 5. Release
 
+- `make test lint check-gold` on the reviewed code: 4894 passed, 2 skipped; ruff and mypy clean; 7 gold files match `CHECKSUMS`. Two small commits followed; CI (`lint-and-test`) passed on the pull request with them.
+- Pull request #1 merged to `main`. The branch rule also asks for a code-owner review that the author cannot give, so it was merged with the admin right, as Shekar chose when asked.
+- Tag `v0.4.0` (`bdc601f`); deploy run 47941348765 succeeded; `/v1/health` through CloudFront reports `0.4.0`.
+- Answer cache: 116 live entries expired. Daily spend cap 5.00 and writer Haiku (`planner`), checked in the box file and the running container.
+- Smoke in a headless browser on the live page (`eval/results/sprint_u_round2b/smoke_2026-12-07_v0.4.0.json`): a lower-case ticker question and a comparison across fiscal calendars both answered; the thumbs click saved at once and the comment updated the same row (`database_after.feedback_rows`: one). Two asks, $0.0022; the smoke key (tenant `smoke-v040`) is revoked. The box is left running.
+
+**Spend:** dev rerun $0.0209, tester replay $0.1025, smoke $0.0022. A few development checks also called the model and were not all metered; they were a few cents at most. The cap given was $5.
+

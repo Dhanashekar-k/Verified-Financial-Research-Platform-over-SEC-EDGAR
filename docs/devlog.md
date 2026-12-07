@@ -345,4 +345,5 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - Review found eleven problems before the commit; all fixed. Two test strings that echoed tester wording were reworded before anything was pushed.
 - Dev: 169 to 177 correct of 244, 43 to 42 wrong. Tester replay: 13 of 14 wrong refusals answer. Dev and the replay are both optimistic (`docs/review/17_sprint_u_round2.md`).
 - Next: ship v0.4.0 by pull request and tag; the General Mills dividends tag and the minus-sign phrasings are left.
+- Shipped v0.4.0: PR #1 (admin-merged past the self-review rule, Shekar's choice), tag deploy, cache expired, browser smoke saved one rating. Box left running.
 
