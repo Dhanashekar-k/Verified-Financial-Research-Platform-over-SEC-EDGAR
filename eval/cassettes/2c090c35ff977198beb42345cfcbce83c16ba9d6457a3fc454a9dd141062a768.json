@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The gap in total current liabilities for FY2022 between EOG Resources and Martin Marietta Materials was {c1} [1], with EOG at {c2} [2] and Martin Marietta at {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.1 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5578132514444299987 - f:1132433219251185453",
+          "fact_ids": [
+            5578132514444299987,
+            1132433219251185453
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' FY2022 total current liabilities exceeded Martin Marietta Materials' by {c1}.",
+        "unit": "USD",
+        "value": "4067400000.0000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5578132514444299987",
+          "fact_ids": [
+            5578132514444299987
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources reported total current liabilities of {c2} in FY2022.",
+        "unit": "USD",
+        "value": "5513000000.0000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1132433219251185453",
+          "fact_ids": [
+            1132433219251185453
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials reported total current liabilities of {c3} in FY2022.",
+        "unit": "USD",
+        "value": "1445600000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2c090c35ff977198beb42345cfcbce83c16ba9d6457a3fc454a9dd141062a768",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000436880",
+    "input_tokens": 751,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1510
+  }
+}

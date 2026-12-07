@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SLB Limited/NV had greater FY2023 capital expenditures, at {c1} [1], compared with {c2} for Martin Marietta Materials Inc. [2]. The difference is {c3} [3]. Martin Marietta's FY2023 capital expenditures were later restated to {c4} [4]; the figures above use the amount as originally filed.",
+    "caveats": [
+      "Martin Marietta's FY2023 capital expenditures were restated after filing; the figure used is as originally filed.",
+      "The difference is computed from the originally filed figures and is affected by the same restatement."
+    ],
+    "claims": [
+      {
+        "display": "$1.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3653791996739575832",
+          "fact_ids": [
+            3653791996739575832
+          ],
+          "type": "expr"
+        },
+        "text": "SLB's FY2023 capital expenditures were {c1}.",
+        "unit": "USD",
+        "value": "1939000000.0000"
+      },
+      {
+        "display": "$650.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6352328936734043451",
+          "fact_ids": [
+            6352328936734043451
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta Materials Inc.'s FY2023 capital expenditures were {c2}.",
+        "unit": "USD",
+        "value": "650300000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3653791996739575832 - f:6352328936734043451",
+          "fact_ids": [
+            3653791996739575832,
+            6352328936734043451
+          ],
+          "type": "expr"
+        },
+        "text": "SLB's FY2023 capital expenditures exceeded Martin Marietta's by {c3}.",
+        "unit": "USD",
+        "value": "1288700000.0000"
+      },
+      {
+        "display": "$650.0 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7745367832433528172",
+          "fact_ids": [
+            -7745367832433528172
+          ],
+          "type": "expr"
+        },
+        "text": "Martin Marietta's restated FY2023 capital expenditures were {c4}.",
+        "unit": "USD",
+        "value": "650000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3993b9216fc63ea42c98934e37e798613bb11aca1e31275f44c89f238ebc7cd0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000561780",
+    "input_tokens": 1019,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1956
+  }
+}

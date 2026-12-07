@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In FY2022, Danaher's current portion of debt was higher than A. O. Smith's by {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -6328396072013229526,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -312548930357251752,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Danaher's FY2022 current portion of debt was higher than A. O. Smith's by {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dec14075725d07729e07101eda303e0e50e6a56642956f64c5ad5405c23af1d8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000235380",
+    "input_tokens": 711,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 712
+  }
+}

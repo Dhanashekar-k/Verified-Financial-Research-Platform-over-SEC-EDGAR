@@ -339,3 +339,10 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - Next: tester triage (part B), then ship once through a PR; expire the answer cache at ship. Dev D1 with the new difference order is NOT MEASURED.
 - Shekar approved the `compiler.py` edit. Company list rule applied (ADR-108): Activision Blizzard and Foot Locker added.
 - **Queued for part B:** (1) the fall wording must also drop the sign in a following "(-2.8%)"; (2) when part B ships, expire the answer cache (the command is in `docs/runbook.md`, box tuning).
+
+## 2026-12-07: Sprint U round 2 part B (tester fixes)
+- Labelled tester traffic, then fixed it (ADR-109): short company names, mixed fiscal calendars, follow-up and end-date periods, never only a caveat, quieter restatement notes, feedback saved on the click.
+- Review found eleven problems before the commit; all fixed. Two test strings that echoed tester wording were reworded before anything was pushed.
+- Dev: 169 to 177 correct of 244, 43 to 42 wrong. Tester replay: 13 of 14 wrong refusals answer. Dev and the replay are both optimistic (`docs/review/17_sprint_u_round2.md`).
+- Next: ship v0.4.0 by pull request and tag; the General Mills dividends tag and the minus-sign phrasings are left.
+

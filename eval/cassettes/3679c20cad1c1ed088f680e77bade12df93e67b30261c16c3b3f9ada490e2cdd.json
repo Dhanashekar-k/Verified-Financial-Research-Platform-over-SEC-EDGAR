@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "COSTAR GROUP, INC. had the lowest net cash provided by operating activities among the four companies in fiscal 2021, at {c1} [1]. Its income tax expense for fiscal 2021 was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$469.7 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-636997429235317696",
+          "fact_ids": [
+            -636997429235317696
+          ],
+          "type": "expr"
+        },
+        "text": "COSTAR GROUP, INC. had the lowest net cash provided by operating activities in fiscal 2021, at {c1}.",
+        "unit": "USD",
+        "value": "469731000.0000"
+      },
+      {
+        "display": "$111.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2912844909163972881",
+          "fact_ids": [
+            2912844909163972881
+          ],
+          "type": "expr"
+        },
+        "text": "COSTAR GROUP, INC.'s income tax expense in fiscal 2021 was {c2}.",
+        "unit": "USD",
+        "value": "111404000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3679c20cad1c1ed088f680e77bade12df93e67b30261c16c3b3f9ada490e2cdd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000320780",
+    "input_tokens": 1544,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 887
+  }
+}

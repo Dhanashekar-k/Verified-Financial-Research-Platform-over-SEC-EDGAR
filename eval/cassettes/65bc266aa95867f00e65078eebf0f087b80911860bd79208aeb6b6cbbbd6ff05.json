@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "By total assets for FY2022, largest first: UnitedHealth Group [1] at {c1}, Aflac [2] at {c2}, and Crown Castle [3] at {c3}. Aflac's FY2022 total assets was later restated to {c4} [4]; the figure shown above is as originally filed.",
+    "caveats": [
+      "Aflac's FY2022 total assets was restated after the original filing; the ranking uses the figure as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$245.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8202228773255331315",
+          "fact_ids": [
+            -8202228773255331315
+          ],
+          "type": "expr"
+        },
+        "text": "UnitedHealth Group total assets, FY2022: {c1}",
+        "unit": "USD",
+        "value": "245705000000.0000"
+      },
+      {
+        "display": "$131.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5791169715122297340",
+          "fact_ids": [
+            -5791169715122297340
+          ],
+          "type": "expr"
+        },
+        "text": "Aflac total assets, FY2022 as originally filed: {c2}",
+        "unit": "USD",
+        "value": "131017000000.0000"
+      },
+      {
+        "display": "$38.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1279877983182116849",
+          "fact_ids": [
+            1279877983182116849
+          ],
+          "type": "expr"
+        },
+        "text": "Crown Castle total assets, FY2022: {c3}",
+        "unit": "USD",
+        "value": "38921000000.0000"
+      },
+      {
+        "display": "$131.7 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-802123625710104372",
+          "fact_ids": [
+            -802123625710104372
+          ],
+          "type": "expr"
+        },
+        "text": "Aflac total assets for FY2022 as later restated: {c4}",
+        "unit": "USD",
+        "value": "131738000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "65bc266aa95867f00e65078eebf0f087b80911860bd79208aeb6b6cbbbd6ff05",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000388130",
+    "input_tokens": 876,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1290
+  }
+}

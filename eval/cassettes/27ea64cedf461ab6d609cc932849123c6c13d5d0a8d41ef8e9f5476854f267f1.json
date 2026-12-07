@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's inventory turnover for fiscal 2022 was {c1}, calculated as cost of revenue divided by the average of beginning and ending inventory [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "4.71x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1508720637044348231 / ((f:1819931347979945832 + f:4985996524505966023) / 2)",
+          "fact_ids": [
+            -1508720637044348231,
+            1819931347979945832,
+            4985996524505966023
+          ],
+          "type": "expr"
+        },
+        "text": "Coca-Cola's inventory turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "4.707728520988622989407610828"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "27ea64cedf461ab6d609cc932849123c6c13d5d0a8d41ef8e9f5476854f267f1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.000478675",
+    "input_tokens": 336,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 756
+  }
+}

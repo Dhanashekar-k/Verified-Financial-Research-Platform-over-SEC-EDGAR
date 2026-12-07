@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AFLAC's FY2022 selling, general and administrative expense was {c1} [1] and Crown Castle's was {c2} [2], so the gap between the first and last companies is {c3} [3]. AFLAC's figure is as originally filed; it was later restated, and this answer does not give the restated number.",
+    "caveats": [
+      "AFLAC's FY2022 selling, general and administrative expense was later restated; the figure used is as originally filed, so the gap uses the original figure.",
+      "The gap is computed between the first and last of the three companies in the earlier answer (AFLAC and Crown Castle); UnitedHealth Group is not part of the gap."
+    ],
+    "claims": [
+      {
+        "display": "$3.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8484880769581933077",
+          "fact_ids": [
+            8484880769581933077
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC's FY2022 selling, general and administrative expense was {c1}.",
+        "unit": "USD",
+        "value": "3250000000.0000"
+      },
+      {
+        "display": "$750.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4058817378124257779",
+          "fact_ids": [
+            -4058817378124257779
+          ],
+          "type": "expr"
+        },
+        "text": "Crown Castle's FY2022 selling, general and administrative expense was {c2}.",
+        "unit": "USD",
+        "value": "750000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 8484880769581933077,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -4058817378124257779,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The gap between AFLAC's and Crown Castle's FY2022 selling, general and administrative expense is {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "76284fccc56c347c8cee5fd370dc61ac5784000b994233d650aed9dbeb777110",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000510380",
+    "input_tokens": 856,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1783
+  }
+}

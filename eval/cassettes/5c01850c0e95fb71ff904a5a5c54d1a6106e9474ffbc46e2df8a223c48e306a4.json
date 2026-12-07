@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Halliburton had {c1} [1] and EOG Resources had {c2} [2] in total current liabilities at the end of fiscal 2022, so EOG Resources was larger by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$5.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:44814629767390936",
+          "fact_ids": [
+            44814629767390936
+          ],
+          "type": "expr"
+        },
+        "text": "Halliburton's total current liabilities at the end of fiscal 2022 were {c1}.",
+        "unit": "USD",
+        "value": "5345000000.0000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5578132514444299987",
+          "fact_ids": [
+            5578132514444299987
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' total current liabilities at the end of fiscal 2022 were {c2}.",
+        "unit": "USD",
+        "value": "5513000000.0000"
+      },
+      {
+        "display": "$168.0 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5578132514444299987 - f:44814629767390936",
+          "fact_ids": [
+            5578132514444299987,
+            44814629767390936
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' total current liabilities exceeded Halliburton's by {c3} at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "168000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5c01850c0e95fb71ff904a5a5c54d1a6106e9474ffbc46e2df8a223c48e306a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000372730",
+    "input_tokens": 648,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1274
+  }
+}
