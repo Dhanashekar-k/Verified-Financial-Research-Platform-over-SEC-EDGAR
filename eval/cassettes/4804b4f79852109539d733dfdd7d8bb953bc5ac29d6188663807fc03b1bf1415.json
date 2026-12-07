@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Equinix reported the larger cost of revenue in fiscal year 2022, at {c1} [1] against {c2} [2] for Extra Space Storage, a difference of {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7951960691149941815",
+          "fact_ids": [
+            -7951960691149941815
+          ],
+          "type": "expr"
+        },
+        "text": "Equinix cost of revenue in FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "3751501000"
+      },
+      {
+        "display": "$435.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4274553533484487972",
+          "fact_ids": [
+            4274553533484487972
+          ],
+          "type": "expr"
+        },
+        "text": "Extra Space Storage cost of revenue in FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "435342000"
+      },
+      {
+        "display": "$3.3 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7951960691149941815 - f:4274553533484487972",
+          "fact_ids": [
+            -7951960691149941815,
+            4274553533484487972
+          ],
+          "type": "expr"
+        },
+        "text": "Equinix's FY2022 cost of revenue exceeded Extra Space Storage's by {c3}.",
+        "unit": "USD",
+        "value": "3316159000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4804b4f79852109539d733dfdd7d8bb953bc5ac29d6188663807fc03b1bf1415",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000422380",
+    "input_tokens": 656,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1471
+  }
+}

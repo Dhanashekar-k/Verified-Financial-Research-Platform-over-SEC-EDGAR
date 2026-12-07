@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Dynamics reported long-term debt of {c1} [1], and Zimmer Biomet reported {c2} [2]. The gap between the first and last of them is {c3} [3].",
+    "caveats": [
+      "The gap is General Dynamics minus Zimmer Biomet, the first and last companies in the earlier list; Northrop Grumman is the middle one and is not part of the gap."
+    ],
+    "claims": [
+      {
+        "display": "$10.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8124171843553944945",
+          "fact_ids": [
+            8124171843553944945
+          ],
+          "type": "expr"
+        },
+        "text": "General Dynamics long-term debt for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "10490000000.0000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4160054890816316656",
+          "fact_ids": [
+            4160054890816316656
+          ],
+          "type": "expr"
+        },
+        "text": "Zimmer Biomet long-term debt for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "5463700000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 8124171843553944945,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 4160054890816316656,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The gap in long-term debt between General Dynamics and Zimmer Biomet for FY2021 is {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "703558b6e0740590798a0dcc5a6caebf0ed10ed33d77696cb69432c83bee0420",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.000649725",
+    "input_tokens": 717,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1364
+  }
+}

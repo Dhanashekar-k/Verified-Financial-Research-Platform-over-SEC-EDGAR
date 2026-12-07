@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not state Foot Locker's research and development spending for fiscal 2021. The passages are 2022 8-K filings covering executive transitions, the annual meeting results and related agreements, and none of them mentions R&D expense.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The 2022 8-K passages describe Foot Locker's fiscal 2021 sales as approximately $9 billion, up from approximately $7 billion in 2014, but give no research and development figure.",
+        "The passages describe the CEO transition, the May 2022 annual meeting votes, and the employment and inducement agreements with Mary N. Dillon and Richard A. Johnson."
+      ],
+      "missing": [
+        "The ResearchAndDevelopmentExpense value for fiscal 2021, which is absent from the XBRL facts.",
+        "A passage from Foot Locker's fiscal 2021 annual report (Form 10-K) that discloses research and development spending."
+      ],
+      "reason": "No claim in the provided material addresses Foot Locker's fiscal 2021 research and development expense."
+    }
+  },
+  "request_key": "df824feec1e669cdbba94abee93ebd3f6b1399b79620102dc2be39967e55dffd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000875330",
+    "input_tokens": 13435,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 727
+  }
+}

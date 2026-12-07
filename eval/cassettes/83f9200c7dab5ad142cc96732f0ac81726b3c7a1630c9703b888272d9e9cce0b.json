@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked from highest to lowest by net cash provided by operating activities in fiscal 2021: 1. Fiserv {r1} [1]; 2. MGM Resorts International {r2} [2]; 3. VeriSign {r3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.0 billion",
+        "id": "r1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1180119574196924996",
+          "fact_ids": [
+            1180119574196924996
+          ],
+          "type": "expr"
+        },
+        "text": "Fiserv net cash provided by operating activities in FY2021 was {r1}.",
+        "unit": "USD",
+        "value": "4034000000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "r2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4708733010824755512",
+          "fact_ids": [
+            4708733010824755512
+          ],
+          "type": "expr"
+        },
+        "text": "MGM Resorts International net cash provided by operating activities in FY2021 was {r2}.",
+        "unit": "USD",
+        "value": "1373423000"
+      },
+      {
+        "display": "$807.2 million",
+        "id": "r3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1644195590083183659",
+          "fact_ids": [
+            1644195590083183659
+          ],
+          "type": "expr"
+        },
+        "text": "VeriSign net cash provided by operating activities in FY2021 was {r3}.",
+        "unit": "USD",
+        "value": "807152000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "83f9200c7dab5ad142cc96732f0ac81726b3c7a1630c9703b888272d9e9cce0b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170330",
+    "input_tokens": 630,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 468
+  }
+}

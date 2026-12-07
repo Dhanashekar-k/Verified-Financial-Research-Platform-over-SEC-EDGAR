@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kroger had the highest total liabilities of the four companies at FY2022 end, {c1} [1]. Its FY2022 revenue was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$39.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8164505132468425574",
+          "fact_ids": [
+            -8164505132468425574
+          ],
+          "type": "expr"
+        },
+        "text": "Kroger had total liabilities of {c1} at FY2022 end, the highest of the four companies.",
+        "unit": "USD",
+        "value": "39609000000.0000"
+      },
+      {
+        "display": "$148.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3067667099265493937",
+          "fact_ids": [
+            -3067667099265493937
+          ],
+          "type": "expr"
+        },
+        "text": "Kroger's FY2022 revenue was {c2}.",
+        "unit": "USD",
+        "value": "148258000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "420d536e88095ba1abd52015b1c8f9b25d147d28f4b7be0d46d76e82de089e54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000340280",
+    "input_tokens": 1559,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 962
+  }
+}

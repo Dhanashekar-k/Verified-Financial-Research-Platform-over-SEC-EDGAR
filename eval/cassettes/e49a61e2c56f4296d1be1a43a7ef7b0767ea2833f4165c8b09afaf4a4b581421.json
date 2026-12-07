@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by total liabilities at fiscal 2022 year-end, highest to lowest:\n\n1. Kroger: {c1} [1]\n2. Starbucks: {c2} [2]\n3. Foot Locker: {c3} [3]\n4. Chipotle Mexican Grill: {c4} [4]\n\nFoot Locker and Chipotle both display as $4.6 billion, but the unrounded values put Foot Locker slightly higher.",
+    "caveats": [
+      "Foot Locker and Chipotle both round to $4.6 billion; the ranking uses the unrounded values."
+    ],
+    "claims": [
+      {
+        "display": "$39.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8164505132468425574",
+          "fact_ids": [
+            -8164505132468425574
+          ],
+          "type": "expr"
+        },
+        "text": "Kroger total liabilities for FY2022 were {c1}.",
+        "unit": "USD",
+        "value": "39609000000.0000"
+      },
+      {
+        "display": "$36.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8599813355192153850",
+          "fact_ids": [
+            8599813355192153850
+          ],
+          "type": "expr"
+        },
+        "text": "Starbucks total liabilities for FY2022 were {c2}.",
+        "unit": "USD",
+        "value": "36677100000.0000"
+      },
+      {
+        "display": "$4.6 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-491483064226900159",
+          "fact_ids": [
+            -491483064226900159
+          ],
+          "type": "expr"
+        },
+        "text": "Foot Locker total liabilities for FY2022 were {c3}.",
+        "unit": "USD",
+        "value": "4614000000.0000"
+      },
+      {
+        "display": "$4.6 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2307372488535778600",
+          "fact_ids": [
+            2307372488535778600
+          ],
+          "type": "expr"
+        },
+        "text": "Chipotle Mexican Grill total liabilities for FY2022 were {c4}.",
+        "unit": "USD",
+        "value": "4559481000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e49a61e2c56f4296d1be1a43a7ef7b0767ea2833f4165c8b09afaf4a4b581421",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000442530",
+    "input_tokens": 834,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1516
+  }
+}

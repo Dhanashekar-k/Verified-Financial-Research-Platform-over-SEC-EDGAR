@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Williams Companies, Inc. reported the larger inventory at the end of fiscal year 2021, at {c1}, compared with {c2} for Norwegian Cruise Line Holdings Ltd. The difference is {c3}.[1][2][3]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$118.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3091202199437532986",
+          "fact_ids": [
+            3091202199437532986
+          ],
+          "type": "expr"
+        },
+        "text": "Norwegian Cruise Line Holdings Ltd. reported inventory of {c2} at the end of FY2021.",
+        "unit": "USD",
+        "value": "118205000.0000"
+      },
+      {
+        "display": "$379.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5664923841058091059",
+          "fact_ids": [
+            -5664923841058091059
+          ],
+          "type": "expr"
+        },
+        "text": "Williams Companies, Inc. reported inventory of {c1} at the end of FY2021.",
+        "unit": "USD",
+        "value": "379000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5664923841058091059 - f:3091202199437532986",
+          "fact_ids": [
+            -5664923841058091059,
+            3091202199437532986
+          ],
+          "type": "expr"
+        },
+        "text": "Williams Companies, Inc. reported FY2021 inventory {c3} larger than Norwegian Cruise Line Holdings Ltd.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0685635d9d35ca85ed19f440e95f7887787636bd1b26865b8a703ca606f772b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000186030",
+    "input_tokens": 689,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 519
+  }
+}
