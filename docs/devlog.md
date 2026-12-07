@@ -337,3 +337,5 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - Six known items coded (ADR-105 to ADR-108). Eight dev arms replayed with the scorer fix: no question state changed.
 - Exxon's 3,157 serving facts (CIK 34088) loaded into the live table from the lake. FedEx Freight, Honeywell Aerospace and Vylor have no facts in the lake.
 - Next: tester triage (part B), then ship once through a PR; expire the answer cache at ship. Dev D1 with the new difference order is NOT MEASURED.
+- Shekar approved the `compiler.py` edit. Company list rule applied (ADR-108): Activision Blizzard and Foot Locker added.
+- **Queued for part B:** (1) the fall wording must also drop the sign in a following "(-2.8%)"; (2) when part B ships, expire the answer cache (the command is in `docs/runbook.md`, box tuning).
