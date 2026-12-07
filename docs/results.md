@@ -251,3 +251,24 @@ Read with care. FinanceBench hit@k counts only the chunks of the FinanceBench PD
 - **Narrative recall@10 = recall@20 (40.0%)** for the same reason as FinanceBench: `top_k` = 8. The narrative recall rows are hit@k on `gold_chunk_ids` (one or two chunks per question).
 - **This run needed a rerun.** The first narrative/unanswerable attempt (`eval/results/superseded/2026-11-25T05-43-05Z_baseline-0.2.0_sonnet.json`, $0.8084, kept for the record) lost one row, `nar-001`, to a dropped database connection (the SSM tunnel idled out), which scored it as a system failure. Rerunning from the banked cassettes submitted only the missing judge request; that file (`05-46-32`) has 0 errors and cost $0.0009 by itself, so its row in the cost table understates the run. The narrative/unanswerable batch cost $0.8093 in total ($0.8084 + $0.0009, `cost.total_usd` of the two files).
 - **Box time.** Start call 2026-11-25T04:58:19Z, stop call 05:50:11Z: 51 min 52 s of wall time. Box dollars are NOT MEASURED.
+
+## Track L: pipeline cost and load (hand-written; every figure names its file)
+
+### Pipeline cost, T1, T2, T2b (2026-12-07)
+
+**Computed from the recorded Glue runs of M1 to M3, not re-run (ADR-099).** File: `docs/milestones/track_l_glue_costs.json`, produced by `scripts/track_l_glue_costs.py` (read-only AWS calls). Dollars are billed DPU-hours times $0.44 (`infra/pricing/glue.yaml`); what was charged to a card is NOT MEASURED (credits zero Cost Explorer's dollar field). Cost Explorer cross-check by usage type and UTC day, not by tag (cost allocation tags cannot be activated in this account): 69.973 DPU-hours in Cost Explorer for 2026-11-19 to 26 against 69.944 from the 26 records (`cost_explorer.total_dpu_hours`, `total_recorded.dpu_hours`).
+
+| figure | value | key in the file |
+|---|---|---|
+| T1 `raw.fsds_num` rows (25 quarters, 2020q1 to 2026q1) | 83,533,877 | `T1."raw.fsds_num_rows"` |
+| T1 `raw.fsds_num` bytes, current snapshot (25 data files) | 1,615,286,668 | `T1."raw.fsds_num_current_snapshot_data_files"` |
+| T1 `curated.facts` rows | 23,437,869 | `T1."curated.facts_rows"` |
+| T1 `curated.facts` bytes, current snapshot (79 data files) | 844,555,086 | `T1."curated.facts_current_snapshot_data_files"` |
+| T1 FSDS source ZIPs staged in S3 (`raw/fsds/`, 125 objects) | 2,530,459,233 bytes | `T1.raw_fsds_zips_s3` |
+| T2 full rebuild: `fsds_to_iceberg` + `normalize_facts` | 4.244 DPU-hours, $1.868, 1,527 s of job run time | `T2.dpu_hours`, `T2.cost_usd`, `T2.execution_seconds_sum` |
+| T2 per million `curated.facts` rows | $0.0797 | `T2.usd_per_million_facts` |
+| T2b embedding, 1,097,376 chunks, 4 waves of 20 x G.1X | 39.986 DPU-hours, $17.594 | `T2b.dpu_hours`, `T2b.cost_usd` |
+| T2b per 100k chunks / chunks per minute (whole runs) | $1.603 / 9,150 | `T2b.usd_per_100k_chunks`, `T2b.chunks_per_minute_whole_runs` |
+| All 26 recorded Glue runs, M1 to M3 (smokes, failed and stray runs included) | 69.944 DPU-hours, $30.776 (M1 $2.024, M2 $10.021, M3 $18.731) | `total_recorded`, `per_milestone_glue` |
+
+Limits: T1 and T2 cover 25 quarters, not "since 2009q2" as the plan's T1 wording says. T2 is Glue 5.0, not EMR Serverless (ADR-027). `glue:GetJobs` is denied by the Organization SCP, so runs were found per job name; 8 runs of `aml-*` jobs exist in the account (2026-12-02 and 03), are not edgarqa jobs and are not counted.

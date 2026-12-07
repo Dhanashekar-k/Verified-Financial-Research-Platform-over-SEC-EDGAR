@@ -1,0 +1,594 @@
+{
+ "generated_utc": "2026-12-07T04:07:54+00:00",
+ "git_head": "6fd51db",
+ "method": "computed from the recorded Glue job runs (docs/milestones/job-metrics/*.json), re-read with GetJobRuns; no run was started",
+ "rate_usd_per_dpu_hour": 0.44,
+ "rate_source": "infra/pricing/glue.yaml",
+ "T1": {
+  "scope": "Iceberg tables written by the full-history run",
+  "raw.fsds_num_rows": 83533877,
+  "curated.facts_rows": 23437869,
+  "raw.fsds_num_current_snapshot_data_files": {
+   "files": 25,
+   "bytes": 1615286668
+  },
+  "raw.fsds_num_s3_prefix_all_versions": {
+   "prefix": "s3://edgarqa-lake-019593222039/warehouse/raw.db/fsds_num/",
+   "objects": 102,
+   "bytes": 1616129282,
+   "note": "includes data and metadata of every snapshot still in S3, not only the current one"
+  },
+  "curated.facts_current_snapshot_data_files": {
+   "files": 79,
+   "bytes": 844555086
+  },
+  "curated.facts_s3_prefix_all_versions": {
+   "prefix": "s3://edgarqa-lake-019593222039/warehouse/curated.db/facts/",
+   "objects": 128,
+   "bytes": 1566821721
+  },
+  "raw_fsds_zips_s3": {
+   "prefix": "s3://edgarqa-lake-019593222039/raw/fsds/",
+   "objects": 125,
+   "bytes": 2530459233
+  }
+ },
+ "T2": {
+  "scope": "full-history rebuild of raw.fsds_* and curated.facts on Glue 5.0 (ADR-027), 25 quarters 2020q1-2026q1 (the quarters the run was given; not 2009q2 onward)",
+  "runs": {
+   "edgarqa-fsds-to-iceberg": {
+    "run": "jr_53d15c9a6d5f4780cf53c1181c2f7d42caa2014808ef05701393c87eaefd1627",
+    "state_live": "SUCCEEDED",
+    "dpu_seconds_live": 4209.0,
+    "billed_dpu_seconds": 4209.0,
+    "cost_usd": 0.5144333333333333,
+    "execution_seconds": 420
+   },
+   "edgarqa-normalize-facts": {
+    "run": "jr_0882a5887e8eb5455ba27811b8f9e8e3b89323a87f5a2a4f498a8d8a980f6c6e",
+    "state_live": "SUCCEEDED",
+    "dpu_seconds_live": 11071.0,
+    "billed_dpu_seconds": 11071.0,
+    "cost_usd": 1.3531222222222223,
+    "execution_seconds": 1107
+   }
+  },
+  "dpu_hours": 4.2444444444444445,
+  "cost_usd": 1.8675555555555556,
+  "execution_seconds_sum": 1527,
+  "note": "execution seconds are Glue's own per-run figure; the two jobs were started separately, so the sum is run time, not elapsed time between them",
+  "usd_per_million_facts": 0.0796811158708821
+ },
+ "T2b": {
+  "scope": "embedding of the served scope (10-K, 10-K/A, FinanceBench) in 4 waves, 20 x G.1X",
+  "waves": [
+   {
+    "run": "jr_e3ee826605df6057de42b4a4da69aaeeb37aa357a82c194e297507fa58a83922",
+    "state_live": "SUCCEEDED",
+    "dpu_seconds_live": 38454.0,
+    "billed_dpu_seconds": 38454.0,
+    "cost_usd": 4.699933333333333,
+    "execution_seconds": 1922,
+    "chunks": 300000
+   },
+   {
+    "run": "jr_d3e472e5ed1d037550de55f5aa590d58df8975eb5c889ba70bb783f6b00d5a22",
+    "state_live": "SUCCEEDED",
+    "dpu_seconds_live": 38760.0,
+    "billed_dpu_seconds": 38760.0,
+    "cost_usd": 4.737333333333334,
+    "execution_seconds": 1938,
+    "chunks": 300000
+   },
+   {
+    "run": "jr_92cfccf3f2d93fb398bffbc4b791ac0f86ab9778b6d322eea9069832b0fe8079",
+    "state_live": "SUCCEEDED",
+    "dpu_seconds_live": 39552.0,
+    "billed_dpu_seconds": 39552.0,
+    "cost_usd": 4.834133333333333,
+    "execution_seconds": 1977,
+    "chunks": 300000
+   },
+   {
+    "run": "jr_7bbcec480f8f1a546dfdbd9c69ca2da53ac54a8010a58eb7a2762dc8adcbd340",
+    "state_live": "SUCCEEDED",
+    "dpu_seconds_live": 27182.0,
+    "billed_dpu_seconds": 27182.0,
+    "cost_usd": 3.3222444444444443,
+    "execution_seconds": 1359,
+    "chunks": 197376
+   }
+  ],
+  "chunks": 1097376,
+  "dpu_hours": 39.98555555555556,
+  "cost_usd": 17.593644444444443,
+  "usd_per_100k_chunks": 1.6032466943367125,
+  "chunks_per_minute_whole_runs": 9149.88326848249,
+  "note": "whole job runs including startup, table scan and model load; excludes the smoke runs, the failed control run and the idempotency re-run (listed under all_recorded_runs)"
+ },
+ "per_milestone_glue": {
+  "M1": {
+   "runs": 4,
+   "dpu_hours": 4.599444444444445,
+   "cost_usd": 2.0237555555555558
+  },
+  "M2": {
+   "runs": 11,
+   "dpu_hours": 22.77527777777778,
+   "cost_usd": 10.021122222222221
+  },
+  "M3": {
+   "runs": 11,
+   "dpu_hours": 42.569722222222225,
+   "cost_usd": 18.730677777777775
+  }
+ },
+ "total_recorded": {
+  "runs": 26,
+  "dpu_hours": 69.94444444444444,
+  "cost_usd": 30.775555555555556
+ },
+ "records_matching_live": "26 of 26",
+ "job_discovery": {
+  "jobs_queried": [
+   "aml-csv-to-iceberg",
+   "aml-features",
+   "edgarqa-build-companies",
+   "edgarqa-embed-chunks",
+   "edgarqa-export-serving",
+   "edgarqa-fsds-to-iceberg",
+   "edgarqa-load-filings-html",
+   "edgarqa-normalize-facts",
+   "edgarqa-parse-filings"
+  ],
+  "listing": "ListJobs answered"
+ },
+ "unrecorded_edgarqa_glue_runs": [],
+ "other_glue_jobs_in_account": {
+  "note": "jobs whose name does not start with edgarqa-; excluded from every figure (not checked what they belong to)",
+  "runs": [
+   {
+    "job": "aml-csv-to-iceberg",
+    "run": "jr_79a64d002bdb6b7c654a6f31b7efe111ad6c094b35fb7eb0f77e453e1d61f781",
+    "state": "SUCCEEDED",
+    "started_utc": "2026-12-03T23:00:53.692000+00:00",
+    "dpu_seconds": 919.0,
+    "billed_dpu_seconds": 919.0,
+    "cost_usd": 0.11232222222222223
+   },
+   {
+    "job": "aml-csv-to-iceberg",
+    "run": "jr_6fd5d2b75a2dfc7aead7220b8c6faf869b0be502ee7c225f7f8fa37ffa893743",
+    "state": "SUCCEEDED",
+    "started_utc": "2026-12-02T22:34:50.193000+00:00",
+    "dpu_seconds": 9515.0,
+    "billed_dpu_seconds": 9515.0,
+    "cost_usd": 1.1629444444444446
+   },
+   {
+    "job": "aml-csv-to-iceberg",
+    "run": "jr_bf36f3d24aba173430127b6360f618756b8de44118dfdee0c1ab79079b38e58c",
+    "state": "FAILED",
+    "started_utc": "2026-12-02T22:29:20.582000+00:00",
+    "dpu_seconds": 402.0,
+    "billed_dpu_seconds": 600.0,
+    "cost_usd": 0.07333333333333333
+   },
+   {
+    "job": "aml-csv-to-iceberg",
+    "run": "jr_8ea4ecd6f8eeee681847853260fc638ae67fbc70aeff57ad4e41a2041d4dd6d1",
+    "state": "FAILED",
+    "started_utc": "2026-12-02T22:11:48.737000+00:00",
+    "dpu_seconds": 418.0,
+    "billed_dpu_seconds": 600.0,
+    "cost_usd": 0.07333333333333333
+   },
+   {
+    "job": "aml-features",
+    "run": "jr_a75e9b7ac6b3e06192bbd31f6532af76ca211c1a8dad70427fb447778cb345e5",
+    "state": "SUCCEEDED",
+    "started_utc": "2026-12-03T05:53:18.475000+00:00",
+    "dpu_seconds": 27964.0,
+    "billed_dpu_seconds": 27964.0,
+    "cost_usd": 3.417822222222222
+   },
+   {
+    "job": "aml-features",
+    "run": "jr_17b17fff0ce5d8744d622f84dc18c89c5fc4a1584525ec5700c24f389970dbb3",
+    "state": "FAILED",
+    "started_utc": "2026-12-03T04:56:09.932000+00:00",
+    "dpu_seconds": 29435.0,
+    "billed_dpu_seconds": 29435.0,
+    "cost_usd": 3.597611111111111
+   },
+   {
+    "job": "aml-features",
+    "run": "jr_2e9e465f6c3e3a408c1f2388666e83b62781617eec45623e91b8a1d63e94750e",
+    "state": "FAILED",
+    "started_utc": "2026-12-03T02:08:22.896000+00:00",
+    "dpu_seconds": 31950.0,
+    "billed_dpu_seconds": 31950.0,
+    "cost_usd": 3.905
+   },
+   {
+    "job": "aml-features",
+    "run": "jr_aced5fc6eb7e29bae836d9b3e7fa71d9a6a240f54ca83fde1dd1019f699073c0",
+    "state": "FAILED",
+    "started_utc": "2026-12-02T22:56:17.264000+00:00",
+    "dpu_seconds": 44990.0,
+    "billed_dpu_seconds": 44990.0,
+    "cost_usd": 5.498777777777778
+   }
+  ]
+ },
+ "cost_explorer": {
+  "usage_type": "USE2-ETL-DPU-Hour",
+  "window": "2026-11-19..2026-11-26 (UTC days)",
+  "error": null,
+  "total_dpu_hours": 69.972777,
+  "total_usd_before_credits": 0.0,
+  "usd_at_pricing_rate": 30.78802188,
+  "all_glue_runs_in_window_dpu_hours": 69.94444444444444,
+  "by_day": [
+   {
+    "day_utc": "2026-11-20",
+    "cost_explorer_dpu_hours": 4.736667,
+    "glue_runs_dpu_hours_by_start_day": 4.731111111111112
+   },
+   {
+    "day_utc": "2026-11-21",
+    "cost_explorer_dpu_hours": 22.648888,
+    "glue_runs_dpu_hours_by_start_day": 22.64361111111111
+   },
+   {
+    "day_utc": "2026-11-22",
+    "cost_explorer_dpu_hours": 42.587222,
+    "glue_runs_dpu_hours_by_start_day": 42.569722222222225
+   }
+  ],
+  "by_tag": {
+   "list_cost_allocation_tags": "NOT MEASURED",
+   "reason": "Cost Explorer get-tags returns no tags and ListCostAllocationTags answers 'Linked account doesn't have access to cost allocation tags' (member account); the cross-check is by usage type and UTC day"
+  }
+ },
+ "all_recorded_runs": [
+  {
+   "job": "edgarqa-build-companies",
+   "run": "jr_179daaee2bac8aa82d48712540049a5e3aa099506b6526cf88209ea9d39049fd",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 208.0,
+   "dpu_seconds_live": 208.0,
+   "match": true,
+   "billed_dpu_seconds": 208.0,
+   "cost_usd": 0.02542222222222222,
+   "started_utc": "2026-11-21T08:59:53.233000+00:00",
+   "execution_seconds": 104
+  },
+  {
+   "job": "edgarqa-build-companies",
+   "run": "jr_2f365e2b159f467f2a88fed827e1ceb2af2c07fdca99b91cf76ba4b4f10b461b",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 212.0,
+   "dpu_seconds_live": 212.0,
+   "match": true,
+   "billed_dpu_seconds": 212.0,
+   "cost_usd": 0.02591111111111111,
+   "started_utc": "2026-11-21T03:29:37.379000+00:00",
+   "execution_seconds": 106
+  },
+  {
+   "job": "edgarqa-build-companies",
+   "run": "jr_7cbda27522576564b23afdea466d72e6c9b88b516b71934153f32627747a8503",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 222.0,
+   "dpu_seconds_live": 222.0,
+   "match": true,
+   "billed_dpu_seconds": 222.0,
+   "cost_usd": 0.027133333333333336,
+   "started_utc": "2026-11-21T08:55:25.307000+00:00",
+   "execution_seconds": 111
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_04e0eccfa1f5079772416a91e56bc3b62807c845954afc84f189ceeb79929e1a",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 1861.0,
+   "dpu_seconds_live": 1861.0,
+   "match": true,
+   "billed_dpu_seconds": 1861.0,
+   "cost_usd": 0.22745555555555555,
+   "started_utc": "2026-11-22T01:54:08.763000+00:00",
+   "execution_seconds": 465
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_0e38c3a586f8a1175c6f64bef83aa0b1e2998301b0639bb2207f7fbdaf584ccd",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 1251.0,
+   "dpu_seconds_live": 1251.0,
+   "match": true,
+   "billed_dpu_seconds": 1251.0,
+   "cost_usd": 0.15289999999999998,
+   "started_utc": "2026-11-22T06:27:42.185000+00:00",
+   "execution_seconds": 312
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_46480489bdb8f82c73ae01319214e592b6382ca75b8a22a3036e5506e8fbbf0d",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 923.0,
+   "dpu_seconds_live": 923.0,
+   "match": true,
+   "billed_dpu_seconds": 923.0,
+   "cost_usd": 0.11281111111111111,
+   "started_utc": "2026-11-22T06:23:01.494000+00:00",
+   "execution_seconds": 230
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_7bbcec480f8f1a546dfdbd9c69ca2da53ac54a8010a58eb7a2762dc8adcbd340",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 27182.0,
+   "dpu_seconds_live": 27182.0,
+   "match": true,
+   "billed_dpu_seconds": 27182.0,
+   "cost_usd": 3.3222444444444443,
+   "started_utc": "2026-11-22T08:25:09.730000+00:00",
+   "execution_seconds": 1359
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_92cfccf3f2d93fb398bffbc4b791ac0f86ab9778b6d322eea9069832b0fe8079",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 39552.0,
+   "dpu_seconds_live": 39552.0,
+   "match": true,
+   "billed_dpu_seconds": 39552.0,
+   "cost_usd": 4.834133333333333,
+   "started_utc": "2026-11-22T07:51:22.225000+00:00",
+   "execution_seconds": 1977
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_d3e472e5ed1d037550de55f5aa590d58df8975eb5c889ba70bb783f6b00d5a22",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 38760.0,
+   "dpu_seconds_live": 38760.0,
+   "match": true,
+   "billed_dpu_seconds": 38760.0,
+   "cost_usd": 4.737333333333334,
+   "started_utc": "2026-11-22T07:18:06.594000+00:00",
+   "execution_seconds": 1938
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_e3ee826605df6057de42b4a4da69aaeeb37aa357a82c194e297507fa58a83922",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 38454.0,
+   "dpu_seconds_live": 38454.0,
+   "match": true,
+   "billed_dpu_seconds": 38454.0,
+   "cost_usd": 4.699933333333333,
+   "started_utc": "2026-11-22T06:45:22.010000+00:00",
+   "execution_seconds": 1922
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_ec9698ac5ecc6417d44afa5fb9c53cf7efa1e377b3fb38cae016a20fe6d459bb",
+   "state_record": "FAILED",
+   "state_live": "FAILED",
+   "dpu_seconds_record": 983.0,
+   "dpu_seconds_live": 983.0,
+   "match": true,
+   "billed_dpu_seconds": 983.0,
+   "cost_usd": 0.12014444444444444,
+   "started_utc": "2026-11-22T06:12:24.579000+00:00",
+   "execution_seconds": 245
+  },
+  {
+   "job": "edgarqa-embed-chunks",
+   "run": "jr_f429e61fbbbd405a0aa5d8813c743aa30e65a3cd8856db115a7bf324133327f7",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 218.0,
+   "dpu_seconds_live": 218.0,
+   "match": true,
+   "billed_dpu_seconds": 218.0,
+   "cost_usd": 0.026644444444444446,
+   "started_utc": "2026-11-22T10:53:01.029000+00:00",
+   "execution_seconds": 109
+  },
+  {
+   "job": "edgarqa-export-serving",
+   "run": "jr_6f4a237ef377732e1f6d4ab9e682d0c9d4f4ec13e5e7ff717f349da03bb3ff8a",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 2008.0,
+   "dpu_seconds_live": 2008.0,
+   "match": true,
+   "billed_dpu_seconds": 2008.0,
+   "cost_usd": 0.24542222222222224,
+   "started_utc": "2026-11-22T12:28:53.004000+00:00",
+   "execution_seconds": 200
+  },
+  {
+   "job": "edgarqa-export-serving",
+   "run": "jr_b50118b51f2c9576869f753c81eb783893a57522c324bdafb18d6b84a7fde346",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 2059.0,
+   "dpu_seconds_live": 2059.0,
+   "match": true,
+   "billed_dpu_seconds": 2059.0,
+   "cost_usd": 0.2516555555555556,
+   "started_utc": "2026-11-22T12:11:39.495000+00:00",
+   "execution_seconds": 205
+  },
+  {
+   "job": "edgarqa-fsds-to-iceberg",
+   "run": "jr_53d15c9a6d5f4780cf53c1181c2f7d42caa2014808ef05701393c87eaefd1627",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 4209.0,
+   "dpu_seconds_live": 4209.0,
+   "match": true,
+   "billed_dpu_seconds": 4209.0,
+   "cost_usd": 0.5144333333333333,
+   "started_utc": "2026-11-20T10:54:12.010000+00:00",
+   "execution_seconds": 420
+  },
+  {
+   "job": "edgarqa-fsds-to-iceberg",
+   "run": "jr_63a72cdc446ea620c983f90adb9071bc692d67fc33f007ac3794544e70836823",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 781.0,
+   "dpu_seconds_live": 781.0,
+   "match": true,
+   "billed_dpu_seconds": 781.0,
+   "cost_usd": 0.09545555555555556,
+   "started_utc": "2026-11-20T10:07:50.460000+00:00",
+   "execution_seconds": 195
+  },
+  {
+   "job": "edgarqa-load-filings-html",
+   "run": "jr_b53418449405d2cbd5e5c21ca2dfed602df4d3c3a85437accfd9972157037293",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 182.0,
+   "dpu_seconds_live": 182.0,
+   "match": true,
+   "billed_dpu_seconds": 182.0,
+   "cost_usd": 0.022244444444444445,
+   "started_utc": "2026-11-20T21:37:55.416000+00:00",
+   "execution_seconds": 91
+  },
+  {
+   "job": "edgarqa-load-filings-html",
+   "run": "jr_db5bed49284a1b26204df13472810e1128682ed3a13318a991ec0b3f40b6755f",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 153.0,
+   "dpu_seconds_live": 153.0,
+   "match": true,
+   "billed_dpu_seconds": 153.0,
+   "cost_usd": 0.0187,
+   "started_utc": "2026-11-21T07:58:39.895000+00:00",
+   "execution_seconds": 76
+  },
+  {
+   "job": "edgarqa-normalize-facts",
+   "run": "jr_0882a5887e8eb5455ba27811b8f9e8e3b89323a87f5a2a4f498a8d8a980f6c6e",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 11071.0,
+   "dpu_seconds_live": 11071.0,
+   "match": true,
+   "billed_dpu_seconds": 11071.0,
+   "cost_usd": 1.3531222222222223,
+   "started_utc": "2026-11-20T11:10:38.638000+00:00",
+   "execution_seconds": 1107
+  },
+  {
+   "job": "edgarqa-normalize-facts",
+   "run": "jr_bf730b457cdc47b9d483bda4a5ce84eb5613fc29afde1c6b3bbf8876daf60990",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 497.0,
+   "dpu_seconds_live": 497.0,
+   "match": true,
+   "billed_dpu_seconds": 497.0,
+   "cost_usd": 0.06074444444444444,
+   "started_utc": "2026-11-20T10:16:59.165000+00:00",
+   "execution_seconds": 124
+  },
+  {
+   "job": "edgarqa-parse-filings",
+   "run": "jr_13f897c46dd7f19f4ad686de621e34298193e5b41a2f0a45dcdff47638aac6ba",
+   "state_record": "TIMEOUT",
+   "state_live": "TIMEOUT",
+   "dpu_seconds_record": 54048.0,
+   "dpu_seconds_live": 54048.0,
+   "match": true,
+   "billed_dpu_seconds": 54048.0,
+   "cost_usd": 6.6058666666666666,
+   "started_utc": "2026-11-21T11:24:38.415000+00:00",
+   "execution_seconds": 5404
+  },
+  {
+   "job": "edgarqa-parse-filings",
+   "run": "jr_4f585c4b77d825679f724f6580f71736a6b98c1bf705ceac60364efcc327d1d7",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 8706.0,
+   "dpu_seconds_live": 8706.0,
+   "match": true,
+   "billed_dpu_seconds": 8706.0,
+   "cost_usd": 1.0640666666666667,
+   "started_utc": "2026-11-21T18:53:28.687000+00:00",
+   "execution_seconds": 870
+  },
+  {
+   "job": "edgarqa-parse-filings",
+   "run": "jr_8b041efd8839c149468c563e0f2daed09c46b11eb0b3a9f61c408e0ab303041e",
+   "state_record": "STOPPED",
+   "state_live": "STOPPED",
+   "dpu_seconds_record": 9327.0,
+   "dpu_seconds_live": 9327.0,
+   "match": true,
+   "billed_dpu_seconds": 9327.0,
+   "cost_usd": 1.1399666666666666,
+   "started_utc": "2026-11-21T08:01:55.839000+00:00",
+   "execution_seconds": 932
+  },
+  {
+   "job": "edgarqa-parse-filings",
+   "run": "jr_ab3aa9383f7ab5566a8fbdca9d5133aa807e462b45c4d9af168dfeab2a80ae95",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 292.0,
+   "dpu_seconds_live": 292.0,
+   "match": true,
+   "billed_dpu_seconds": 292.0,
+   "cost_usd": 0.03568888888888889,
+   "started_utc": "2026-11-20T21:39:52.066000+00:00",
+   "execution_seconds": 146
+  },
+  {
+   "job": "edgarqa-parse-filings",
+   "run": "jr_af891577652b8d388b8e46c474dc3008ee83397fe88057de4e74163ba9db35a4",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 8178.0,
+   "dpu_seconds_live": 8178.0,
+   "match": true,
+   "billed_dpu_seconds": 8178.0,
+   "cost_usd": 0.9995333333333333,
+   "started_utc": "2026-11-21T08:29:10.379000+00:00",
+   "execution_seconds": 817
+  },
+  {
+   "job": "edgarqa-parse-filings",
+   "run": "jr_ee7a42f0a68b0b9d8f6deae5fca7436bf5068ee1085975ae2d88dbe365e301ae",
+   "state_record": "SUCCEEDED",
+   "state_live": "SUCCEEDED",
+   "dpu_seconds_record": 463.0,
+   "dpu_seconds_live": 463.0,
+   "match": true,
+   "billed_dpu_seconds": 463.0,
+   "cost_usd": 0.05658888888888889,
+   "started_utc": "2026-11-21T03:29:46.884000+00:00",
+   "execution_seconds": 231
+  }
+ ]
+}
