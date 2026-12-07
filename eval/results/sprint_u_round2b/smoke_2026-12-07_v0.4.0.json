@@ -1,0 +1,61 @@
+{
+  "url": "https://d32m8s2vnowo3s.cloudfront.net",
+  "release": "v0.4.0",
+  "health_version": "0.4.0",
+  "browser": "headless Chrome, throwaway profile",
+  "asks": [
+    {
+      "question": "orcl revenue fy2024?",
+      "answer": "Oracle's FY2024 revenue was $53.0 billion [1].",
+      "refused": false,
+      "caveats": []
+    },
+    {
+      "question": "Which had more revenue in fiscal 2023, Home Depot or Salesforce?",
+      "answer": "Home Depot had more revenue in fiscal 2023, at $152.7 billion, compared with $31.4 billion for Salesforce [1][2].",
+      "refused": false,
+      "caveats": [
+        "Read 'revenue' as total revenue (sales).",
+        "Fiscal years end on different dates: Salesforce's FY2023 ended about the end of January 2023; Home Depot's FY2023 ended about the end of January 2024."
+      ]
+    }
+  ],
+  "thumbs": {
+    "after_click": "Saved. Thank you.",
+    "after_comment": "Saved with your comment. Thank you."
+  },
+  "http": [
+    {
+      "path": "/v1/keys/redeem",
+      "status": 200
+    },
+    {
+      "path": "/v1/ask",
+      "status": 200
+    },
+    {
+      "path": "/v1/feedback",
+      "status": 204
+    },
+    {
+      "path": "/v1/feedback",
+      "status": 204
+    },
+    {
+      "path": "/v1/ask",
+      "status": 200
+    }
+  ],
+  "database_after": {
+    "asks": 2,
+    "cost_usd": 0.002216,
+    "cached": 0,
+    "feedback_rows": [
+      {
+        "rating": 1,
+        "comment": "smoke comment"
+      }
+    ],
+    "keys_still_active": 0
+  }
+}
