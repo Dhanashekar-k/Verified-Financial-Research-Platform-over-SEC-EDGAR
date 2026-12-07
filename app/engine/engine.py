@@ -35,6 +35,7 @@ from app.engine.answer import Answer, Refusal
 from app.engine.baseline import DEFAULT_MODEL_DIR, MODEL_DIR_ENV
 from app.engine.compose.calc import provided_fact_values, resolve_calcs
 from app.engine.compose.composer import citable_fact_ids, compose
+from app.engine.compose.difference import word_differences
 from app.engine.compose.fill import fill_placeholders, result_aliases
 from app.engine.compose.grounding import (
     Violation,
@@ -235,6 +236,16 @@ def uncovered_years(question: str, plan: QueryPlan) -> list[int]:
         covered |= {y - 1 for y in covered}
     covered |= years_named(plan.period_text or "")
     return sorted(years_named(question) - covered)
+
+
+def said_names(plan: QueryPlan, names: Mapping[int, str]) -> dict[int, str]:
+    """Company names for a sentence code writes: as the question wrote them, or the filer name
+    when the question wrote one all in lower case."""
+    said = dict(names)
+    for company in plan.companies:
+        if company.cik is not None and not company.mention.islower():
+            said[company.cik] = company.mention
+    return said
 
 
 def describe_missing(not_found: Sequence[NotFound], names: Mapping[int, str]) -> list[str]:
@@ -585,6 +596,8 @@ class EngineSystem:
             for v in check_grounding(answer, diag.results, by_id, label_ys)
             if v.rule in ("value_changed", "display_changed", "not_a_provided_result")
         }
+        # a difference between two companies is said as "A was X higher/lower than B", by code
+        answer = word_differences(answer, diag.results, said_names(plan, names), unsafe)
         answer, diag.fill_problems = fill_placeholders(
             answer, unsafe, aliases=result_aliases(answer, diag.results)
         )
