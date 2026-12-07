@@ -27,8 +27,9 @@ from app.engine.plan.schema import NumericResult, QueryPlan
 EMPTIED = "The answer could not be completed from the material found."
 NOTHING_TO_SAY = "The filings in the corpus do not support an answer to this question."
 
-ASKS_INPUTS = re.compile(
-    r"(?i)(?:\bnumerator\b|\bdenominator\b|\binputs?\b|\bshow\s+(?:your\s+|the\s+)?"
+ASKS_INPUTS = re.compile(  # read for ratio plans only: nothing else has inputs to show
+    r"(?i)(?:\b(?:cite|show|list|give|state|include)\b[^.?!]*\b(?:figures|numbers|values|amounts)\b"
+    r"|\bnumerator\b|\bdenominator\b|\binputs?\b|\bshow\s+(?:your\s+|the\s+)?"
     r"(?:work(?:ing)?|math|calculation)\b|\b(?:figures?|numbers?|values?|amounts?)\s+"
     r"(?:you\s+|that\s+(?:you\s+|were\s+)?)?used\b|\bshow\b[^.?!]*\bused\b"
     r"|\bhow\s+(?:did\s+you|you)\s+(?:calculat|comput)\w*"
