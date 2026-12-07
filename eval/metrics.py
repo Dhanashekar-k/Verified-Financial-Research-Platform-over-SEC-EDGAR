@@ -16,6 +16,7 @@ from decimal import Decimal
 from typing import Literal
 
 from app.engine.answer import Answer
+from app.engine.compose.fill import has_stray
 from eval.schemas import NumericRow
 
 # Scale words an explicit unit label may carry. Anything else is not a unit we can reconcile.
@@ -133,7 +134,9 @@ def numeric_correct(answer: Answer, row: NumericRow) -> bool:
     ``gold_value`` is the as-filed value (ADR-017): a claim equal to ``latest_value`` on a
     restated row is incorrect. At gold == 0 the relative term is 0, so ``tolerance_abs`` alone
     decides. A missing primary claim, a claim without a value, or units that can't be
-    reconciled are incorrect. A refusal object does not decide (ADR-051): an answer that carries
+    reconciled are incorrect. An answer whose rendered text (markdown, caveats, claim texts,
+    refusal) still holds an unfilled ``{letters digits}`` placeholder is incorrect whatever its
+    claim says (Track L). A refusal object does not decide (ADR-051): an answer that carries
     a refusal or caveats and also a correct primary claim is correct. A row whose own gold unit
     is not one of ``_GOLD_UNITS`` is malformed: it raises ValueError (a scoring error, unscored,
     counted by the 10% guard in ``eval/run.py``) for every system, instead of scoring them all
@@ -141,6 +144,8 @@ def numeric_correct(answer: Answer, row: NumericRow) -> bool:
     """
     if row.unit not in _GOLD_UNITS:
         raise ValueError(f"{row.id}: gold unit {row.unit!r} is not one of {sorted(_GOLD_UNITS)}")
+    if has_stray(answer):  # the text a reader sees still holds `{r1}` or the like: wrong (Track L)
+        return False
     claim = answer.primary_claim()
     if claim is None or claim.kind == "text" or claim.value is None:
         return False

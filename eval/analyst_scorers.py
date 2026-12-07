@@ -45,6 +45,7 @@ from functools import lru_cache
 from typing import Any
 
 from app.engine.answer import Answer, CalcProvenance, Claim, ExprProvenance
+from app.engine.compose.fill import has_stray
 from eval.gen.analyst.core import normalize_question
 from eval.gen.analyst.metrics import METRICS, RATIOS
 from eval.metrics import financebench_correct, normalize_value, premise_corrected
@@ -630,6 +631,9 @@ def _narrative(
     return AnalystScore(financebench_correct(label), {"judge_label": label})
 
 
+_READS_CLAIMS = (MissingGold, NumbersGold, VariantGold, TrendGold, RankGold, ChoiceGold)
+
+
 def _score_gold(
     gold: Any,
     question: str,
@@ -638,6 +642,10 @@ def _score_gold(
     fact_ids: Collection[int] = (),
 ) -> AnalystScore:
     """Score one answer against one typed gold."""
+    if isinstance(gold, _READS_CLAIMS) and has_stray(answer):
+        # The verdict below would read claim values, not the text a reader sees: an answer whose
+        # rendered text still holds an unfilled placeholder is wrong (Track L, ADR-100).
+        return AnalystScore(False, {"state": "unfilled_placeholder", "method": "rendered_text"})
     if isinstance(gold, MissingGold):
         return _missing(gold, answer)
     if not answer.claims:
