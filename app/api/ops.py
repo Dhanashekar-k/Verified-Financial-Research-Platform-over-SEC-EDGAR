@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import sys
+from collections.abc import Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -98,26 +99,46 @@ def latency_report(db: Database) -> dict[str, Any]:
     }
 
 
-def usage_report(db: Database, through: date) -> dict[str, Any]:
-    """The M11 alpha figures, cumulative through ``through`` (UTC)."""
+def usage_report(
+    db: Database, through: date, exclude_tenants: Sequence[str] = ()
+) -> dict[str, Any]:
+    """The M11 alpha figures, cumulative through ``through`` (UTC). ``exclude_tenants`` names
+    internal tenants (smoke, load-test, the owner's own phone): they count in no user metric, and
+    the report says how many questions that left out."""
     end = datetime.combine(through + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
+    out = list(exclude_tenants)
+    # u.tenant_id NOT IN (internal) : tenants.name is not unique, so match on the id set
+    ext = (
+        " AND tenant_id NOT IN (SELECT tenant_id FROM tenants WHERE name = ANY(%s))" if out else ""
+    )
+    ext_u = ext.replace("tenant_id", "u.tenant_id")
+    extra = (out,) if out else ()
     with db.conn() as c:
         n_users, n_q, refused, lat = c.execute(
             "SELECT count(DISTINCT tenant_id), count(*), count(*) FILTER (WHERE refused), "
             "ARRAY[percentile_cont(0.5) WITHIN GROUP (ORDER BY latency_ms), "
             "percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms)] "
-            "FROM usage_log WHERE " + _REAL + " AND created_at < %s",
-            (end,),
+            "FROM usage_log WHERE " + _REAL + " AND created_at < %s" + ext,
+            (end, *extra),
         ).fetchone()
         up, rated, cached = c.execute(
             "SELECT count(*) FILTER (WHERE f.rating = 1), count(*), "
-            "(SELECT count(*) FROM usage_log WHERE " + _REAL + " AND cached AND created_at < %s) "
-            "FROM feedback f JOIN usage_log u USING (request_id) WHERE f.created_at < %s",
-            (end, end),
+            "(SELECT count(*) FROM usage_log WHERE "
+            + _REAL
+            + " AND cached AND created_at < %s"
+            + ext
+            + ") "
+            "FROM feedback f JOIN usage_log u USING (request_id) WHERE f.created_at < %s" + ext_u,
+            (end, *extra, end, *extra),
+        ).fetchone()
+        (n_all,) = c.execute(
+            "SELECT count(*) FROM usage_log WHERE " + _REAL + " AND created_at < %s", (end,)
         ).fetchone()
     nm = NOT_MEASURED
     return {
         "through": str(through),
+        "internal_tenants_excluded": out,
+        "n_questions_excluded": n_all - n_q,
         "n_users": n_users,
         "n_questions": n_q,
         "helpful_rate": round(up / rated, 4) if rated else nm,
@@ -143,6 +164,10 @@ def main(argv: list[str] | None = None) -> int:
     use = sub.add_parser("usage-report")
     use.add_argument("--date", default=None)
     use.add_argument("--out-dir", default="eval/results/users")
+    use.add_argument(
+        "--exclude-tenant", action="append", default=[], metavar="NAME",
+        help="an internal tenant, left out of every figure; repeatable",
+    )  # fmt: skip
     args = ap.parse_args(argv)
 
     db = Database(dsn_from_env(Settings(), os.environ), max_size=2)
@@ -165,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(latency_report(db), indent=2))
     else:
         through = date.fromisoformat(args.date) if args.date else datetime.now(UTC).date()
-        report = usage_report(db, through)
+        report = usage_report(db, through, args.exclude_tenant)
         out = Path(args.out_dir) / f"{through}_usage.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2) + "\n")

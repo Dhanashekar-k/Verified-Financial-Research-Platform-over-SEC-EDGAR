@@ -44,3 +44,24 @@ def test_reports_over_real_requests_and_not_measured_when_empty(
 def _n(db: Database, table: str) -> int:
     with db.conn() as c:
         return int(c.execute(f"SELECT count(*) FROM {table}").fetchone()[0])
+
+
+def test_usage_report_leaves_internal_tenants_out_of_every_figure(
+    client: TestClient, api_key: str, db: Database
+) -> None:
+    for q in ("margin FY2023", "forecast stock price"):
+        client.post("/v1/ask", json={"question": q}, headers=bearer(api_key))
+    assert wait_for(lambda: _n(db, "usage_log") == 2)
+    with db.conn() as c:
+        (name,) = c.execute(
+            "SELECT t.name FROM usage_log u JOIN tenants t USING (tenant_id) LIMIT 1"
+        ).fetchone()
+    today = datetime.now(UTC).date()
+    inside = ops.usage_report(db, today)
+    assert inside["n_users"] == 1 and inside["n_questions"] == 2
+    assert inside["internal_tenants_excluded"] == [] and inside["n_questions_excluded"] == 0
+    outside = ops.usage_report(db, today, [name])
+    assert outside["internal_tenants_excluded"] == [name]
+    assert outside["n_users"] == 0 and outside["n_questions"] == 0
+    assert outside["n_questions_excluded"] == 2
+    assert outside["refusal_rate"] == outside["helpful_rate"] == ops.NOT_MEASURED
