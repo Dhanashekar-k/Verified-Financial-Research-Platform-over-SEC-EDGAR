@@ -8,7 +8,11 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
+      # full history: the pre-registration pin asks git for the last commit that touched a file,
+      # and in a shallow clone every file's last commit is HEAD
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install uv + Python 3.12
         uses: astral-sh/setup-uv@v3
