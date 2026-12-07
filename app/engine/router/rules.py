@@ -53,7 +53,8 @@ def rule_plan(question: str, index: CompanyIndex) -> QueryPlan | None:
             mention = question[tokens[i].start() : tokens[i + n - 1].end()].strip(".,'")
             mention = re.sub(r"['’]s$", "", mention)
             matches = index.resolve(mention)
-            if len(matches) == 1 and matches[0].how != "fuzzy":
+            # exact stages only: this scans a whole sentence, so a short form would claim words
+            if len(matches) == 1 and matches[0].how in ("ticker", "name", "alias"):
                 found.append(CompanyRef(mention=mention, cik=matches[0].cik))
                 for j in range(i, i + n):
                     used[j] = True

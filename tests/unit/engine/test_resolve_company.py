@@ -131,7 +131,6 @@ def test_only_a_mention_written_as_a_ticker_is_a_ticker(index: CompanyIndex) -> 
     assert ciks("T", index) == [ATT]
     for word in ("a", "t", "it", "all", "key", "low", "now", "are", "has", "ice", "well", "fast"):
         assert ciks(word, index) == [], word  # words, not Allstate/KeyCorp/Lowe's/ServiceNow/...
-    assert ciks("aapl", index) == []  # a lower-case ticker asks instead of guessing
     assert ciks("BRK.b", index) == [BERKSHIRE]  # a share-class ticker keeps its dot or dash
 
 
@@ -139,13 +138,67 @@ def test_dollar_prefix_and_whitespace(index: CompanyIndex) -> None:
     assert ciks("  $AAPL ", index) == [APPLE]
 
 
+# --- short forms (ADR-109), on made-up companies -----------------------------------------------
+
+
+def made_up() -> CompanyIndex:
+    return CompanyIndex(
+        [
+            CompanyRecord(cik=1, name="ZORVEX MEXICAN GRILL INC", ticker="ZMG"),
+            CompanyRecord(cik=2, name="Quillon Group Inc", ticker="QLN"),
+            CompanyRecord(cik=3, name="BRAVO MOTOR CO", ticker="B"),
+            CompanyRecord(cik=4, name="BRAVO MOTOR CREDIT CO LLC", ticker=None),
+            CompanyRecord(cik=5, name="Harbor Freightways Inc", ticker="HFW"),
+            CompanyRecord(cik=6, name="Harbor Savings Corp", ticker="HSV"),
+            CompanyRecord(cik=7, name="VEXA MOBIL CORP", ticker="VXM"),
+            CompanyRecord(cik=8, name="First Quarry Inc", ticker="ALL"),
+        ]
+    )
+
+
+@pytest.mark.parametrize(
+    ("mention", "cik"),
+    [
+        ("zmg", 1),  # a ticker in lower case
+        ("Qln", 2),
+        ("Zorvex", 1),  # the first word of one listed name
+        ("zorvex's", 1),
+        ("Zorvex Mexican", 1),
+        ("Quillon", 2),
+        ("VexaMobil", 7),  # two words written as one
+        ("Bravo", 3),  # two matches, one of them with a ticker
+        ("ALL", 8),  # written as a ticker
+    ],
+)
+def test_a_short_form_of_one_listed_company_resolves(mention: str, cik: int) -> None:
+    assert ciks(mention, made_up()) == [cik]
+
+
+def test_two_listed_matches_are_both_returned_so_the_user_is_asked() -> None:
+    assert sorted(ciks("Harbor", made_up())) == [5, 6]
+
+
+@pytest.mark.parametrize("mention", ["all", "All", "first", "b", "gri", "Mexican", "Zorvex Pizza"])
+def test_words_and_fragments_are_not_short_forms(mention: str) -> None:
+    assert ciks(mention, made_up()) == []
+
+
+def test_a_short_form_is_labelled_so_the_rule_planner_can_ignore_it() -> None:
+    assert [m.how for m in resolve_company("zmg", made_up())] == ["short"]
+
+
+def test_lower_case_tickers_and_short_names_on_the_real_list(index: CompanyIndex) -> None:
+    assert ciks("aapl", index) == [APPLE]
+    assert ciks("msft", index) == [789019]
+
+
 # --- ambiguity and misses ----------------------------------------------------------------------
 
 
 def test_johnson_is_not_guessed_but_both_are_offered(index: CompanyIndex) -> None:
-    assert ciks("Johnson", index) == []  # a bare word is a subset of two names: never resolved
-    assert {m.cik for m in index.suggest("Johnson")} >= {JNJ, JCI}
-    text = clarification_for("Johnson", index.suggest("Johnson"))
+    found = resolve_company("Johnson", index)  # two listed names start with it: ask, never pick
+    assert {m.cik for m in found} >= {JNJ, JCI}
+    text = clarification_for("Johnson", found)
     assert "johnson & johnson" in text.lower() and "Which one" in text
 
 
