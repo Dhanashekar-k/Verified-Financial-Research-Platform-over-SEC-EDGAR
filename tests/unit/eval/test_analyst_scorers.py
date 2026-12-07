@@ -933,3 +933,23 @@ def test_d1_winner_ignores_a_second_metrics_claims() -> None:
     assert good.correct is True and good.detail["method"] == "claim_values"
     only_other = d1("Beta had more revenue than Alpha, by $10.", *ni)
     assert only_other.detail["method"] != "claim_values"
+
+
+def test_d3_a_possessive_company_name_is_still_the_company() -> None:
+    # "Domino's Pizza" normalises to "domino s pizza"; the alias is "dominos pizza"
+    dom = Entity(
+        cik=1286681, name="DOMINOS PIZZA INC", aliases=["dominos pizza inc", "dominos pizza"]
+    )
+    g = d3_gold(chosen=dom).model_copy(
+        update={
+            "extreme": "lowest",
+            "candidates": [
+                RankEntry(entity=e, value=D(v), unit="USD")
+                for e, v in ((dom, 10), (B, 20), (C, 30))
+            ],
+        }
+    )
+    value = num("5", "USD millions", "net income", primary=True)
+    md = "Domino's Pizza Inc had the lowest capex, at 10, against 20 for Beta and 30 for Gamma."
+    s = score_row(row("D3", g), ans(value, md=md))
+    assert s.correct is True and s.detail["winner_method"] == "comparatives"

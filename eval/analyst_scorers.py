@@ -339,8 +339,24 @@ def _aliases(e: Any) -> list[str]:
     return [a for a in (e.aliases or [normalize_question(e.name)]) if a]
 
 
+def _with_possessive_forms(aliases: Sequence[str]) -> list[str]:
+    """An alias also as the answer writes it with an apostrophe: normalising "Domino's Pizza"
+    gives "domino s pizza", which "dominos pizza" does not match, so a right answer naming the
+    company that way was read as naming nobody (found on analyst_v2 dev, family D3)."""
+    out = list(aliases)
+    for alias in aliases:
+        words = alias.split()
+        for i, w in enumerate(words):
+            if len(w) > 3 and w.endswith("s"):
+                out.append(" ".join([*words[:i], w[:-1], "s", *words[i + 1 :]]))
+    return out
+
+
 def _mention_re(e: Any) -> re.Pattern[str]:
-    alts = "|".join(re.escape(a) for a in sorted(_aliases(e), key=len, reverse=True))
+    alts = "|".join(
+        re.escape(a)
+        for a in sorted(set(_with_possessive_forms(_aliases(e))), key=len, reverse=True)
+    )
     return re.compile(rf"(?<![a-z0-9])(?:{alts})(?![a-z0-9])")
 
 

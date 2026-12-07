@@ -97,7 +97,7 @@ def default_composer(system: str) -> str:
 DEFAULT_TOP_K = 24
 RECORDED_BASELINE_TOP_K = 8  # eval/results/*baseline-0.2.0*: `--system baseline` reproduces them
 RECALL_KS = (5, 10, 20)
-MAX_BATCH_ROUNDS = 6
+MAX_BATCH_ROUNDS = 12  # a 3-turn family G conversation needs more than 6 sequential rounds
 ANSWERABLE = ("numeric", "financebench", "narrative")
 # analyst_v2 (ADR-055). Family G (multi-turn) is run turn by turn (ADR-057) and reported on its
 # own; F is judged on abstaining (F1) or correcting (F4), so it is not "answerable".
