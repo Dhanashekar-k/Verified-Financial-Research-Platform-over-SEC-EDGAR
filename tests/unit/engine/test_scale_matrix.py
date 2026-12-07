@@ -34,8 +34,9 @@ REVENUE = {2021: 1_000_000_000, 2022: 1_100_000_000, 2023: 1_210_000_000}
 
 
 def only(results: list) -> object:  # type: ignore[type-arg]
-    assert len(results) == 1
-    return results[0]
+    asked = [r for r in results if not r.companion]  # ADR-103 adds the other form
+    assert len(asked) == 1
+    return asked[0]
 
 
 @pytest.mark.parametrize(

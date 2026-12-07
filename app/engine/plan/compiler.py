@@ -791,6 +791,30 @@ class _Run:
             notes=self.notes([(end, last), (start, first)]),
         )
 
+    def movement(
+        self, op: str, metric: str, cik: int, base: PeriodRef, current: PeriodRef
+    ) -> list[NumericResult | NotFound]:
+        """The ``growth`` or ``change`` the plan asked for, then the same movement in the other
+        form (ADR-103): a question about a movement often wants both, and a plan holds one
+        operation. Nothing is added when the asked one is not found, or for a ratio metric (its
+        change is in percentage points and it has no growth rate). A percent the divisor rules
+        refuse is reported as a ``NotFound`` beside the amount."""
+        asked = (
+            self.growth(metric, cik, current, base)
+            if op == "growth"
+            else self.change(metric, cik, base, current)
+        )
+        if isinstance(asked, NotFound) or self.catalog[metric].unit == "ratio":
+            return [asked]
+        other = (
+            self.change(metric, cik, base, current)
+            if op == "growth"
+            else self.growth(metric, cik, current, base)
+        )
+        if isinstance(other, NotFound):
+            return [asked, other.model_copy(update={"detail": f"percent change: {other.detail}"})]
+        return [asked, other.model_copy(update={"companion": True, "periods": [base, current]})]
+
     def cagr(
         self, metric: str, cik: int, first: PeriodRef, last: PeriodRef
     ) -> NumericResult | NotFound:
@@ -1005,10 +1029,12 @@ def compile_plan(
                 for period in periods:
                     run.load(ciks, period)
                 for cik in ciks:
+                    if op == "change":
+                        for got in run.movement(op, metric, cik, periods[0], periods[-1]):
+                            _collect(out, got)
+                        continue
                     if op == "average":
                         got = run.average(metric, cik, periods)
-                    elif op == "change":
-                        got = run.change(metric, cik, periods[0], periods[-1])
                     else:
                         got = run.cagr(metric, cik, periods[0], periods[-1])
                     _collect(out, got)
@@ -1023,11 +1049,8 @@ def compile_plan(
                 run.load(ciks, current)
                 run.load(ciks, base)
                 for cik in ciks:
-                    got = run.growth(metric, cik, current, base)
-                    if isinstance(got, NumericResult):
-                        out.results.append(got)
-                    else:
-                        out.not_found.append(got)
+                    for got in run.movement(op, metric, cik, base, current):
+                        _collect(out, got)
                 continue
             for period in periods:
                 if op == "rank":

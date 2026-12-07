@@ -34,6 +34,11 @@ _RULE_9_PLAIN = """\
    in a passage is not stated. Add the caveat "read from the filing text, not from XBRL". Put any
    other limit in `caveats`; set `refusal` only if the passages do not answer the question.
 """
+COMPANION_NOTE = (
+    "This is the movement of the result before it in the other form (an amount or a rate). State "
+    "both, each in its own claim. Mark as primary the one the question asks for; when it asks for "
+    "both or for neither form in particular, the result before this one."
+)
 # The ablation "engine_nocalc" (ADR-052): rule 2 without the calc option, as before the calculator.
 _CALC_PARAGRAPH_START = "   YOU NEVER DO ARITHMETIC"
 
@@ -143,7 +148,10 @@ def _label(fiscal_year: int, fiscal_period: str, cik: int | None = None) -> str:
 
 def growth_base(r: NumericResult, plan: QueryPlan) -> str:
     """The period a growth rate is measured from, as the compiler chose it (05 4.5): the earlier
-    of two named periods, else the same period a year before."""
+    of two named periods, else the same period a year before. A companion rate (ADR-103) carries
+    its own base: the first period of the change it sits beside."""
+    if r.periods:
+        return _label(r.periods[0].fiscal_year, r.periods[0].fiscal_period, r.cik)
     years = sorted({p.fiscal_year for p in plan.periods})
     year = years[0] if len(years) == 2 else r.fiscal_year - 1
     return _label(year, r.fiscal_period, r.cik)
@@ -175,6 +183,8 @@ def result_view(
         view["periods"] = [_label(p.fiscal_year, p.fiscal_period, r.cik) for p in r.periods]
     if r.rank is not None:
         view["rank"] = r.rank
+    if r.companion:  # per result, so no other question's prompt changes
+        view["companion"] = COMPANION_NOTE
     if r.notes:
         view["notes"] = [
             {

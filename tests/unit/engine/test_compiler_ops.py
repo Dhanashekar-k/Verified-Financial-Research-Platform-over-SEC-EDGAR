@@ -223,9 +223,98 @@ def test_change_is_the_last_period_minus_the_first() -> None:
     results, _, conn = run(
         facts(revenue={2021: 100_000_000, 2023: 130_000_000}), "change", ["revenue"], 2021, 2023
     )
-    (r,) = results
+    r = results[0]
     assert r.value == D(30_000_000) and r.unit == "USD" and r.operation == "change"
-    assert reexecute(r, conn) == r.value
+    assert reexecute(r, conn) == r.value and not r.companion
+
+
+# --- a movement in both forms (ADR-103) ---------------------------------------------------------
+
+
+@pytest.mark.parametrize(("op", "other"), [("growth", "change"), ("change", "growth")])
+def test_a_movement_plan_returns_the_asked_form_and_then_the_other(op: str, other: str) -> None:
+    results, missing, conn = run(
+        facts(revenue={2022: 100_000_000, 2023: 125_000_000}), op, ["revenue"], 2022, 2023
+    )
+    first, second = results
+    assert missing == [] and (first.operation, second.operation) == (op, other)
+    assert (first.companion, second.companion) == (False, True)
+    values = {r.operation: r.value for r in results}
+    assert values == {"change": D(25_000_000), "growth": D("0.25")}
+    assert {r.operation: r.unit for r in results} == {"change": "USD", "growth": "ratio"}
+    assert [p.fiscal_year for p in second.periods] == [2022, 2023]
+    assert all(reexecute(r, conn) == r.value for r in results), "each has its own provenance"
+    assert set(first.fact_ids) == set(second.fact_ids)
+
+
+def test_a_one_period_growth_plan_also_gives_the_amount_over_the_year_before() -> None:
+    results, _, _ = run(
+        facts(revenue={2022: 100_000_000, 2023: 90_000_000}), "growth", ["revenue"], 2023
+    )
+    assert [(r.operation, r.value) for r in results] == [
+        ("growth", D("-0.1")),
+        ("change", D(-10_000_000)),
+    ]
+    assert [p.fiscal_year for p in results[1].periods] == [2022, 2023]
+
+
+def test_the_companion_rate_of_a_long_change_is_measured_from_the_first_period() -> None:
+    results, _, _ = run(
+        facts(revenue={2021: 100_000_000, 2022: 500_000_000, 2023: 150_000_000}),
+        "change",
+        ["revenue"],
+        2021,
+        2022,
+        2023,
+    )
+    assert results[1].value == D("0.5")
+    assert [p.fiscal_year for p in results[1].periods] == [2021, 2023]
+
+
+@pytest.mark.parametrize(
+    ("base", "reason"), [(-5_000_000, "growth_base_nonpositive"), (10, "near_zero_denominator")]
+)
+def test_an_amount_whose_percent_means_nothing_says_why(base: int, reason: str) -> None:
+    results, missing, _ = run(
+        facts(net_income={2022: base, 2023: 20_000_000}), "change", ["net_income"], 2022, 2023
+    )
+    assert [r.operation for r in results] == ["change"]
+    assert [n.reason for n in missing] == [reason]
+    assert missing[0].detail.startswith("percent change: ") and missing[0].fiscal_year == 2023
+
+
+def test_a_refused_growth_plan_gains_nothing() -> None:
+    results, missing, _ = run(
+        facts(net_income={2022: -5_000_000, 2023: 20_000_000}), "growth", ["net_income"], 2023
+    )
+    assert results == [] and [n.reason for n in missing] == ["growth_base_nonpositive"]
+
+
+def test_a_ratio_metrics_change_has_no_companion() -> None:
+    results, missing, _ = run(
+        facts(
+            net_income={2022: 10_000_000, 2023: 30_000_000},
+            revenue={2022: 100_000_000, 2023: 120_000_000},
+        ),
+        "change",
+        ["net_margin"],
+        2022,
+        2023,
+    )
+    assert [r.operation for r in results] == ["change"] and missing == []
+
+
+@pytest.mark.parametrize("op", ["value", "trend", "average", "cagr"])
+def test_no_other_operation_gains_a_result(op: str) -> None:
+    results, _, _ = run(
+        facts(revenue={2021: 100_000_000, 2022: 110_000_000, 2023: 130_000_000}),
+        op,
+        ["revenue"],
+        2021,
+        2022,
+        2023,
+    )
+    assert results and not any(r.companion for r in results)
 
 
 def test_change_of_a_ratio_metric_is_in_fractions_of_a_point() -> None:

@@ -364,11 +364,17 @@ def check_provenance(res: NumericResult) -> None:
         assert res.kind == "derived", "any arithmetic is 'derived'"
 
 
+def asked(out: CompileOutcome) -> list[NumericResult]:
+    """The results the plan named, without the companion a growth or change adds (ADR-103)."""
+    return [r for r in out.results if not r.companion]
+
+
 def one(out: CompileOutcome) -> NumericResult:
-    assert len(out.results) == 1, out
+    assert len(asked(out)) == 1, out
     assert not out.not_found, out
-    check_provenance(out.results[0])
-    return out.results[0]
+    for r in out.results:
+        check_provenance(r)
+    return asked(out)[0]
 
 
 def only_not_found(out: CompileOutcome) -> NotFound:
@@ -1493,10 +1499,11 @@ def test_property_one_request_one_outcome_and_expr_re_executes(
     if op == "growth" and load_catalog()[metric].unit == "ratio":
         op = "value"
     out = run(conn, [metric], [cik], [period], op)
-    assert len(out.results) + len(out.not_found) == 1
+    assert len(asked(out)) + len(out.not_found) == 1
     if out.results:
         res = out.results[0]
-        check_provenance(res)
+        for r in out.results:
+            check_provenance(r)
         assert (res.metric, res.cik, (res.fiscal_year, res.fiscal_period)) == (metric, cik, period)
         assert res.operation == op
         assert res.unit == ("ratio" if op == "growth" else load_catalog()[metric].unit)
@@ -1846,11 +1853,11 @@ def test_growth_from_an_unusable_dollar_base_abstains(
 def test_growth_from_exactly_one_million_is_computed(conn: Any, pg_url: str) -> None:
     with _scratch(pg_url, _two_years("NetIncomeLoss", "1000000", "3000000"), "edge_base") as c:
         res = compile_plan(make_plan(["net_income"], [FAKE_CIK], [(2022, "FY")], "growth"), c)
-    assert [r.value for r in res.results] == [D("2")]
+    assert [r.value for r in asked(res)] == [D("2")]
 
 
 def test_a_small_per_share_base_is_only_held_to_be_positive(conn: Any, pg_url: str) -> None:
     """Gold's $1M floor is for dollar amounts; earnings per share are always small numbers."""
     with _scratch(pg_url, _two_years("EarningsPerShareDiluted", "0.5", "1"), "eps_base") as c:
         res = compile_plan(make_plan(["eps_diluted"], [FAKE_CIK], [(2022, "FY")], "growth"), c)
-    assert [r.value for r in res.results] == [D("1")]
+    assert [r.value for r in asked(res)] == [D("1")]

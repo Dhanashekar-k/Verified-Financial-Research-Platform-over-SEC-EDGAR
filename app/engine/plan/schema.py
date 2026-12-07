@@ -129,6 +129,9 @@ class NumericResult(BaseModel):
     # (``fiscal_year`` / ``fiscal_period`` are the last one).
     metric_b: str | None = None
     periods: list[PeriodRef] = []
+    # ADR-103: the other form of the movement the plan asked for (the amount beside a growth rate,
+    # or the rate beside an amount). ``periods`` is then [base, current].
+    companion: bool = False
 
     @model_validator(mode="after")
     def _consistent(self) -> NumericResult:
@@ -148,6 +151,10 @@ class NumericResult(BaseModel):
             raise ValueError("metric_b is set exactly for 'ratio' results")
         if self.operation in ("average", "cagr", "change") and len(self.periods) < 2:
             raise ValueError(f"a {self.operation} result names at least two periods")
+        if self.companion and (
+            self.operation not in ("growth", "change") or len(self.periods) != 2
+        ):
+            raise ValueError("a companion is a growth or change result over [base, current]")
         if self.rank is not None and self.rank < 1:
             raise ValueError("rank starts at 1")
         return self
