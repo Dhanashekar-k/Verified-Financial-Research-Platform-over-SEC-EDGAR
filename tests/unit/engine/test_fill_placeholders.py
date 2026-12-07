@@ -231,7 +231,8 @@ def test_ids_that_are_not_cN_are_filled_and_detected_too() -> None:
 
 def test_a_display_the_compiler_does_not_agree_with_is_never_put_into_the_text() -> None:
     """The writer's display ($970 billion) differs from the result's ($97.0 billion): grounding
-    names it unsafe, so its claim is removed and no figure of the writer's reaches the user."""
+    names it unsafe, so its claim is removed and no figure of the writer's reaches the user. The
+    compiler's own figure is stated in its place (ADR-109)."""
     raw = Answer(
         answer_markdown="Net income was {c1} [1].", claims=[numeric(display="$970 billion")]
     )
@@ -240,4 +241,6 @@ def test_a_display_the_compiler_does_not_agree_with_is_never_put_into_the_text()
     llm = ScriptedLLM(numeric_plan(periods=[PeriodRef(fiscal_year=2024)]), raw)
     answer = eng.answer("q", EvalCfg(llm=llm, dsn="postgres://x"))  # type: ignore[arg-type]
     assert "$970" not in answer.answer_markdown and not has_placeholder(answer)
-    assert answer.claims == [] and REMOVED_CAVEAT in answer.caveats or answer.refusal is not None
+    assert [c.display for c in answer.claims] == ["$97.0 billion"]
+    assert "$97.0 billion [1]" in answer.answer_markdown and answer.refusal is None
+    assert REMOVED_CAVEAT in answer.caveats

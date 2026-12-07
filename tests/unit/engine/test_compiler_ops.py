@@ -651,7 +651,8 @@ def test_negative_equity_abstains_on_debt_to_equity() -> None:
     assert out.results == [] and out.not_found[0].reason == "nonpositive_denominator"
 
 
-def test_a_restated_prior_year_end_in_an_average_is_noted_with_its_own_period() -> None:
+@pytest.mark.parametrize("every", [False, True])
+def test_a_restated_prior_year_end_in_an_average_is_noted_when_asked(every: bool) -> None:
     conn = TagConn(
         {
             (CIK, "NetIncomeLoss", 2023): 60 * M,
@@ -683,7 +684,89 @@ def test_a_restated_prior_year_end_in_an_average_is_noted_with_its_own_period() 
         ),
         conn,  # type: ignore[arg-type]
         verified=set(),
+        every_restatement=every,
     )
     (r,) = out.results
     restated = [n for n in r.notes if n.code == "restated"]
-    assert restated and "the year before FY2023" in restated[0].text and calls["n"] >= 1
+    assert calls["n"] >= 1
+    if every:
+        assert restated and "the year before FY2023" in restated[0].text
+    else:  # the prior year end is not a year the answer is about
+        assert restated == []
+
+
+@pytest.mark.parametrize(
+    ("latest", "noted"), [(6_177_000_000, False), (6_190_000_000, False), (6_300_000_000, True)]
+)
+def test_a_restatement_is_noted_only_when_the_shown_figure_changes(
+    latest: int, noted: bool
+) -> None:
+    conn = TagConn({(CIK, "NetIncomeLoss", 2023): 6_177_400_000})
+    conn.rows = [(*r[:9], True, None) for r in conn.rows]
+    original = conn.execute
+
+    def execute(sql: str, params: Any = None) -> Any:
+        if "is_latest" in sql:
+            conn._result = [(99, D(latest))]
+            return conn
+        return original(sql, params)
+
+    conn.execute = execute  # type: ignore[method-assign]
+    out = compile_plan(
+        QueryPlan(
+            intent="numeric",
+            companies=[CompanyRef(mention="X", cik=CIK)],
+            periods=fy(2023),
+            metrics=["net_income"],
+            operation="value",
+        ),
+        conn,  # type: ignore[arg-type]
+        verified=set(),
+    )
+    assert bool(out.results[0].notes) is noted
+
+
+def test_label_shifts_turn_each_companys_own_year_into_its_own_key() -> None:
+    """Company 1 names a year by the calendar year it ends in (shift 1), company 2 does not. The
+    plan's 2024 is key 2023 for the first and key 2024 for the second."""
+    conn = TagConn(
+        {
+            (1, "NetIncomeLoss", 2023): 15 * M,
+            (1, "NetIncomeLoss", 2024): 99 * M,
+            (2, "NetIncomeLoss", 2023): 98 * M,
+            (2, "NetIncomeLoss", 2024): 7 * M,
+        }
+    )
+    both = [CompanyRef(mention="A", cik=1), CompanyRef(mention="B", cik=2)]
+    ask = QueryPlan(
+        intent="numeric",
+        companies=both,
+        periods=fy(2024),
+        metrics=["net_income"],
+        operation="compare",
+    )
+    out = compile_plan(ask, conn, label_shifts={1: 1, 2: 0}, verified=set())  # type: ignore[arg-type]
+    values = {(r.cik, r.operation): (r.fiscal_year, r.value) for r in out.results}
+    assert values[(1, "value")] == (2023, D(15 * M))
+    assert values[(2, "value")] == (2024, D(7 * M))
+    assert values[(1, "difference")] == (2023, D(8 * M))  # keyed as the higher company's year
+    ranked = compile_plan(
+        ask.model_copy(update={"operation": "rank"}),
+        conn,  # type: ignore[arg-type]
+        label_shifts={1: 1, 2: 0},
+        verified=set(),
+    )
+    assert [(r.cik, r.fiscal_year, r.rank) for r in ranked.results] == [(1, 2023, 1), (2, 2024, 2)]
+    grown = compile_plan(
+        QueryPlan(
+            intent="numeric",
+            companies=both[:1],
+            periods=fy(2024, 2025),
+            metrics=["net_income"],
+            operation="growth",
+        ),
+        conn,  # type: ignore[arg-type]
+        label_shifts={1: 1},
+        verified=set(),
+    )
+    assert grown.results[0].fiscal_year == 2024 and grown.results[0].value == D("5.6")

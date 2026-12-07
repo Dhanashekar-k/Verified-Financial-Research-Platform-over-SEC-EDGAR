@@ -178,12 +178,16 @@ class Spy:
     ) -> None:
         self.outcome, self.retrieved = outcome, retrieved
         self.compile_calls: list[tuple[QueryPlan, Any, Any]] = []
+        self.compile_options: list[dict[str, Any]] = []
         self.retrieve_calls: list[tuple[QueryPlan, str, Any]] = []
         self.threads: dict[str, int] = {}
         self.retrieve_conns: list[Any] = []
         self.barrier: threading.Barrier | None = None
 
-    def compile(self, plan: QueryPlan, conn: Any, *, universe: Any = None) -> CompileOutcome:
+    def compile(
+        self, plan: QueryPlan, conn: Any, *, universe: Any = None, **options: Any
+    ) -> CompileOutcome:
+        self.compile_options.append(options)
         self.threads["compile"] = threading.get_ident()
         if self.barrier is not None:
             self.barrier.wait(timeout=5)  # only passes if retrieve() runs at the same time
@@ -1135,7 +1139,9 @@ def test_period_text_with_a_year_is_read_as_the_companys_label(own_labels: None)
     assert compiled_periods(spy) == [(2021, "FY")]
 
 
-def test_two_naming_conventions_in_one_question_ask_instead_of_guessing(own_labels: None) -> None:
+def test_two_naming_conventions_are_each_read_by_their_own_label(own_labels: None) -> None:
+    """ADR-109: no question back. The plan keeps the labels and the compiler is told each
+    company's shift."""
     plan = numeric_plan(
         companies=[CompanyRef(mention="Walmart"), CompanyRef(mention="Home Depot")],
         operation="compare",
@@ -1146,13 +1152,10 @@ def test_two_naming_conventions_in_one_question_ask_instead_of_guessing(own_labe
         "Compare Walmart and Home Depot revenue in fiscal 2021.",
         cfg(ScriptedLLM(plan, numeric_answer())),
     )
-    assert ans.refusal is not None and "fiscal-year label" in ans.refusal.reason.lower()
-    # it names the companies of THIS question and which convention each uses, no others
-    reason = ans.refusal.reason
-    assert "for Walmart and Home Depot" in reason
-    assert "Walmart use the year it ends in" in reason
-    assert "Salesforce" not in reason and "Target" not in reason
-    assert not spy.compile_calls
+    assert ans.refusal is None
+    ((compiled, _, _),) = spy.compile_calls
+    assert [p.fiscal_year for p in compiled.periods] == [2021]
+    assert spy.compile_options == [{"label_shifts": {WALMART: 1, HOME_DEPOT: 0}}]
 
 
 def test_the_composer_sees_the_companys_own_year_label(own_labels: None) -> None:

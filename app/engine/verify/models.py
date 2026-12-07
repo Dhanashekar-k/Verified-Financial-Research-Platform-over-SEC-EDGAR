@@ -7,7 +7,7 @@ live database rows (``evidence.py``) and on a saved trace.
 
 from __future__ import annotations
 
-from collections.abc import Collection, Iterable
+from collections.abc import Collection, Iterable, Mapping
 from datetime import date
 from decimal import Decimal
 from typing import Literal
@@ -122,6 +122,7 @@ class CompanyName(BaseModel):
 
 class VerifyContext(BaseModel):
     plan: QueryPlan
+    label_shifts: Mapping[int, int] | None = None  # set when the plan's years are labels (ADR-109)
     results: list[NumericResult] = []  # what the compiler built: the only legal expressions
     not_found: list[NotFound] = []
     unsupported: str | None = None  # why the numeric part could not be compiled at all

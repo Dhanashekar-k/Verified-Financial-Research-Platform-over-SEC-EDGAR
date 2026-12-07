@@ -45,6 +45,8 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
+from app.engine.compose.complete import read_fact_ends
+from app.engine.engine import read_period_end
 from app.engine.plan.catalog import MetricDef, load_catalog
 from app.engine.plan.compiler import compile_plan
 from app.engine.plan.schema import (
@@ -464,6 +466,19 @@ def test_facts_view_exposes_the_fixture(conn: Any) -> None:
     n, total = conn.execute("SELECT count(*), sum(value) FROM facts").fetchone()
     assert n == len(RAW) and isinstance(total, Decimal)
     assert conn.execute("SELECT count(*) FROM facts_dimensional").fetchone()[0] == len(RAW)
+
+
+def test_the_engines_period_end_lookups(conn: Any) -> None:
+    """The two reads behind end dates (ADR-109) against the real fixture rows."""
+    cik = next(r.cik for r in ROWS if r.fact_id == TI_REV_FY22)
+    assert read_fact_ends(conn, [TI_REV_FY22, TI_REV_Q2_22]) == {
+        TI_REV_FY22: date(2022, 12, 31),
+        TI_REV_Q2_22: date(2022, 6, 30),
+    }
+    assert read_fact_ends(conn, []) == {}
+    assert read_period_end(conn, cik, 2022, "FY") == date(2022, 12, 31)
+    assert read_period_end(conn, cik, 2022, "Q2") == date(2022, 6, 30)
+    assert read_period_end(conn, cik, 1999, "FY") is None
 
 
 def test_derived_q4_fixture_row_is_fy_minus_9m() -> None:
@@ -1038,9 +1053,12 @@ def test_unrestated_fact_has_no_notes(conn: Any) -> None:
 
 def test_restated_instant_share_count_at_a_quarter_end(conn: Any) -> None:
     """Dollar Tree's Q2 2022 share count was restated (223.9M -> 223,932,187): the original
-    (is_original) is returned, with the note."""
+    (is_original) is returned. Both read "223.9 million shares", so a reader is told nothing; a
+    question about the restatement itself gets the note (ADR-109)."""
     res = one(run(conn, ["shares_outstanding"], [DT], [(2022, "Q2")]))
     assert res.value == DT_SHS_Q2_22_ORIG_V and res.fact_ids == [DT_SHS_Q2_22_ORIG]
+    assert note(res, "restated") == []
+    res = one(run(conn, ["shares_outstanding"], [DT], [(2022, "Q2")], every_restatement=True))
     (n,) = note(res, "restated")
     assert (n.latest_value, n.latest_fact_id) == (DT_SHS_Q2_22_LATEST_V, DT_SHS_Q2_22_LATEST)
 

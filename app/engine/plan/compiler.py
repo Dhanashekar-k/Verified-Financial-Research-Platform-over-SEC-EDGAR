@@ -15,14 +15,16 @@ period) -> ``_from_tags`` (ADR-043 resolve-or-abstain) / ``_from_formula``.
 from __future__ import annotations
 
 import ast
-from collections.abc import Collection, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Context, Decimal, localcontext
 from typing import Any, Literal
 
 import psycopg
 
+from app.engine.compose.format import format_value
 from app.engine.plan.catalog import MetricDef, load_catalog, verified_metrics_in
+from app.engine.plan.fiscal_labels import own_label
 from app.engine.plan.schema import (
     CompileOutcome,
     FiscalPeriodName,
@@ -165,10 +167,17 @@ def _fact_ids(rows: Sequence[_Row]) -> list[int]:
     return list(dict.fromkeys(r.fact_id for r in rows))
 
 
-def _period_label(period: PeriodRef) -> str:
+def _period_label(period: PeriodRef, cik: int) -> str:
+    """The period as the company names it (ADR-087): ``period`` holds the project's key."""
+    year = own_label(cik, period.fiscal_year)
     if period.fiscal_period == "FY":
-        return f"FY{period.fiscal_year}"
-    return f"{period.fiscal_period} FY{period.fiscal_year}"
+        return f"FY{year}"
+    return f"{period.fiscal_period} FY{year}"
+
+
+def _same_when_shown(original: Decimal, latest: Decimal, unit: str) -> bool:
+    """Whether a reader would see one figure twice."""
+    return format_value(original, unit) == format_value(latest, unit)
 
 
 class _Run:
@@ -180,8 +189,10 @@ class _Run:
         conn: psycopg.Connection[Any],
         tags: set[str],
         verified: Collection[str] | None = None,
+        every_restatement: bool = False,
     ) -> None:
         self.catalog = catalog
+        self.every_restatement = every_restatement
         self._verified = None if verified is None else frozenset(verified)
         self.conn = conn
         self.tags = sorted(tags)  # every tag any requested metric can read
@@ -377,7 +388,7 @@ class _Run:
         before = self.evaluate(base, cik, prior, visiting)
         if isinstance(now, _Missing) or isinstance(before, _Missing):
             why = [
-                f"{_period_label(p)} {base}: {got.reason}"
+                f"{_period_label(p, cik)} {base}: {got.reason}"
                 for p, got in ((period, now), (prior, before))
                 if isinstance(got, _Missing)
             ]
@@ -515,7 +526,13 @@ class _Run:
         )
         for name in dict.fromkeys(n for value, _ in parts for n in value.fallbacks):
             formula = self.catalog[name].fallback_formula
-            when = _labels(period for value, period in parts if name in value.fallbacks)
+            when = " and ".join(
+                dict.fromkeys(
+                    _period_label(period, value.rows[0].cik)
+                    for value, period in parts
+                    if name in value.fallbacks
+                )
+            )
             notes.append(
                 Note(
                     code="derived_fallback",
@@ -552,6 +569,14 @@ class _Run:
                 latest = self.latest_version(row)
                 if latest is None:
                     continue
+                # Worth a reader's time only when it changes what is shown, for a year the
+                # answer is about (not the prior year end inside an average). A question about
+                # the restatement itself gets every one (ADR-109).
+                if not self.every_restatement and (
+                    row.period_end not in value.ends()
+                    or _same_when_shown(row.value, latest[1], self.catalog[row.metric].unit)
+                ):
+                    continue
                 notes.append(
                     Note(
                         code="restated",
@@ -570,8 +595,8 @@ class _Run:
         """The period a fact is for: the result's, or for an average's prior year end, the year
         before it."""
         if row.period_end in value.ends():
-            return _period_label(period)
-        return f"the year before {_period_label(period)}"
+            return _period_label(period, row.cik)
+        return f"the year before {_period_label(period, row.cik)}"
 
     def _label(self, name: str) -> str:
         return self.catalog[name].label or name.replace("_", " ")
@@ -597,12 +622,15 @@ class _Run:
         )
 
     def difference_result(
-        self, metric: str, first: tuple[int, _Value], second: tuple[int, _Value], period: PeriodRef
+        self,
+        metric: str,
+        first: tuple[int, _Value, PeriodRef],
+        second: tuple[int, _Value, PeriodRef],
     ) -> NumericResult:
         # the higher minus the lower (ADR-106): "which had more, and by how much?"
         if second[1].value > first[1].value:
             first, second = second, first
-        (cik_a, a), (cik_b, b) = first, second
+        (cik_a, a, period), (cik_b, b, period_b) = first, second
         return NumericResult(
             metric=metric,
             cik=cik_a,
@@ -615,7 +643,7 @@ class _Run:
             expr=f"{_wrap(a.expr)} - {_wrap(b.expr)}",
             fact_ids=_fact_ids((*a.rows, *b.rows)),
             kind="derived",
-            notes=self.notes([(a, period), (b, period)], two_companies=True),
+            notes=self.notes([(a, period), (b, period_b)], two_companies=True),
         )
 
     def growth(
@@ -632,7 +660,7 @@ class _Run:
                 current,
                 _Missing(
                     "growth_base_missing",
-                    f"no usable {_period_label(base)} value ({before.reason})",
+                    f"no usable {_period_label(base, cik)} value ({before.reason})",
                 ),
             )
         why_not = self._incomparable(cik, now, before, (current, base))
@@ -645,7 +673,7 @@ class _Run:
                 current,
                 _Missing(
                     "growth_base_nonpositive",
-                    f"the {_period_label(base)} value is zero or negative",
+                    f"the {_period_label(base, cik)} value is zero or negative",
                 ),
             )
         if _too_small(before.value, self.catalog[metric].unit):
@@ -655,7 +683,7 @@ class _Run:
                 current,
                 _Missing(
                     "near_zero_denominator",
-                    f"the {_period_label(base)} value is under $1 million",
+                    f"the {_period_label(base, cik)} value is under $1 million",
                 ),
             )
         base_expr = _wrap(before.expr)
@@ -727,7 +755,9 @@ class _Run:
                     metric,
                     cik,
                     last,
-                    _Missing("missing_input", f"{_period_label(period)}: {got.reason}", (metric,)),
+                    _Missing(
+                        "missing_input", f"{_period_label(period, cik)}: {got.reason}", (metric,)
+                    ),
                 )
             values.append(got)
         total = sum((v.value for v in values), Decimal(0))
@@ -763,7 +793,7 @@ class _Run:
                 last,
                 _Missing(
                     "growth_base_missing",
-                    f"no usable {_period_label(first)} value ({start.reason})",
+                    f"no usable {_period_label(first, cik)} value ({start.reason})",
                 ),
             )
         why_not = self._incomparable(cik, end, start, (last, first))
@@ -842,7 +872,8 @@ class _Run:
                 cik,
                 last,
                 _Missing(
-                    "near_zero_denominator", f"the {_period_label(first)} value is under $1 million"
+                    "near_zero_denominator",
+                    f"the {_period_label(first, cik)} value is under $1 million",
                 ),
             )
         years = last.fiscal_year - first.fiscal_year
@@ -899,10 +930,6 @@ class _Run:
             detail=why.detail,
             missing_inputs=list(why.missing_inputs),
         )
-
-
-def _labels(periods: Iterable[PeriodRef]) -> str:
-    return " and ".join(dict.fromkeys(_period_label(p) for p in periods))
 
 
 def _formula_names(formula: str) -> list[str]:
@@ -1005,6 +1032,8 @@ def compile_plan(
     catalog: Mapping[str, MetricDef] | None = None,
     universe: Collection[int] | None = None,
     verified: Collection[str] | None = None,
+    label_shifts: Mapping[int, int] | None = None,
+    every_restatement: bool = False,
 ) -> CompileOutcome:
     """Compile ``plan`` against the ``facts`` view on ``conn`` (read-only use).
 
@@ -1012,19 +1041,29 @@ def compile_plan(
     ``rank`` over "S&P 500" ranges over (the engine passes the tracked CIKs). ``verified`` is the
     set a fallback's ``inputs_verified`` condition accepts; by default the reviewed list in
     ``eval/gen/numeric_metrics_verified.txt``.
+    ``label_shifts`` (ADR-109) is for companies that name their years differently: the plan's years
+    are then each company's own label, turned into that company's key here (``key = label -
+    shift``). Without it the plan's years are keys. Results always carry keys.
+    ``every_restatement`` keeps the restated notes a reader would not otherwise be shown.
     Raises ``UnsupportedPlan`` when the plan cannot be compiled at all; any missing number is a
     ``NotFound`` inside the outcome.
     """
     catalog = load_catalog() if catalog is None else catalog
     op, metrics, ciks, periods = _check_plan(plan, catalog, universe)
-    run = _Run(catalog, conn, _tags_reachable(catalog, metrics), verified)
+    run = _Run(catalog, conn, _tags_reachable(catalog, metrics), verified, every_restatement)
     out = CompileOutcome()
+    shifts = label_shifts or {}
+
+    def at(cik: int, period: PeriodRef) -> PeriodRef:
+        shift = shifts.get(cik, 0)
+        return period.model_copy(update={"fiscal_year": period.fiscal_year - shift})
+
     with localcontext(Context()):  # the default context, whatever the caller changed
         if op == "ratio" and len(metrics) == 2 and any(catalog[m].unit != "ratio" for m in metrics):
             for period in periods:
                 run.load(ciks, period)
                 for cik in ciks:
-                    got = run.ratio(metrics[0], metrics[1], cik, period)
+                    got = run.ratio(metrics[0], metrics[1], cik, at(cik, period))
                     _collect(out, got)
             return out
         for metric in metrics:
@@ -1032,14 +1071,15 @@ def compile_plan(
                 for period in periods:
                     run.load(ciks, period)
                 for cik in ciks:
+                    own = [at(cik, p) for p in periods]
                     if op == "change":
-                        for got in run.movement(op, metric, cik, periods[0], periods[-1]):
+                        for got in run.movement(op, metric, cik, own[0], own[-1]):
                             _collect(out, got)
                         continue
                     if op == "average":
-                        got = run.average(metric, cik, periods)
+                        got = run.average(metric, cik, own)
                     else:
-                        got = run.cagr(metric, cik, periods[0], periods[-1])
+                        got = run.cagr(metric, cik, own[0], own[-1])
                     _collect(out, got)
                 continue
             if op == "growth":
@@ -1052,24 +1092,25 @@ def compile_plan(
                 run.load(ciks, current)
                 run.load(ciks, base)
                 for cik in ciks:
-                    for got in run.movement(op, metric, cik, base, current):
+                    for got in run.movement(op, metric, cik, at(cik, base), at(cik, current)):
                         _collect(out, got)
                 continue
             for period in periods:
                 if op == "rank":
-                    _rank(run, out, metric, period, ciks, sorted(set(universe or ())))
+                    _rank(run, out, metric, period, ciks, sorted(set(universe or ())), at)
                     continue
                 run.load(ciks, period)
-                found: list[tuple[int, _Value]] = []
+                found: list[tuple[int, _Value, PeriodRef]] = []
                 for cik in ciks:
-                    value = run.evaluate(metric, cik, period)
+                    own_period = at(cik, period)
+                    value = run.evaluate(metric, cik, own_period)
                     if isinstance(value, _Value):
-                        found.append((cik, value))
-                        out.results.append(run.value_result(value, cik, period))
+                        found.append((cik, value, own_period))
+                        out.results.append(run.value_result(value, cik, own_period))
                     else:
-                        out.not_found.append(run.not_found(metric, cik, period, value))
+                        out.not_found.append(run.not_found(metric, cik, own_period, value))
                 if op == "compare" and len(ciks) == 2 and len(found) == 2:
-                    out.results.append(run.difference_result(metric, found[0], found[1], period))
+                    out.results.append(run.difference_result(metric, found[0], found[1]))
     return out
 
 
@@ -1084,6 +1125,7 @@ def _rank(
     period: PeriodRef,
     named: list[int],
     universe: list[int],
+    at: Callable[[int, PeriodRef], PeriodRef],
 ) -> None:
     """Highest value first. Named companies are all listed, with a NotFound for each one that has
     no value. Over the universe only the top ten are returned and the companies without a usable
@@ -1092,13 +1134,13 @@ def _rank(
     run.load(ciks, period)
     scored: list[tuple[int, _Value]] = []
     for cik in ciks:
-        value = run.evaluate(metric, cik, period)
+        value = run.evaluate(metric, cik, at(cik, period))
         if isinstance(value, _Value):
             scored.append((cik, value))
         elif named:
-            out.not_found.append(run.not_found(metric, cik, period, value))
+            out.not_found.append(run.not_found(metric, cik, at(cik, period), value))
     scored.sort(key=lambda item: (-item[1].value, item[0]))
     if not named:
         scored = scored[:RANK_LIMIT]
     for position, (cik, value) in enumerate(scored, start=1):
-        out.results.append(run.value_result(value, cik, period, rank=position))
+        out.results.append(run.value_result(value, cik, at(cik, period), rank=position))

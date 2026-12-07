@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping, Sequence
+from datetime import date
 from typing import Any
 
 from app.engine.answer import Answer
+from app.engine.compose.complete import end_words
 from app.engine.compose.format import format_result
 from app.engine.plan.fiscal_labels import own_label
 from app.engine.plan.planner import LLM
@@ -146,19 +148,27 @@ def _label(fiscal_year: int, fiscal_period: str, cik: int | None = None) -> str:
     return f"FY{year}" if fiscal_period == "FY" else f"{fiscal_period} FY{year}"
 
 
-def growth_base(r: NumericResult, plan: QueryPlan) -> str:
+def growth_base(
+    r: NumericResult, plan: QueryPlan, label_shifts: Mapping[int, int] | None = None
+) -> str:
     """The period a growth rate is measured from, as the compiler chose it (05 4.5): the earlier
     of two named periods, else the same period a year before. A companion rate (ADR-103) carries
     its own base: the first period of the change it sits beside."""
     if r.periods:
         return _label(r.periods[0].fiscal_year, r.periods[0].fiscal_period, r.cik)
-    years = sorted({p.fiscal_year for p in plan.periods})
+    # with ``label_shifts`` the plan's years are each company's labels, not keys (ADR-109)
+    shift = (label_shifts or {}).get(r.cik, 0)
+    years = sorted({p.fiscal_year - shift for p in plan.periods})
     year = years[0] if len(years) == 2 else r.fiscal_year - 1
     return _label(year, r.fiscal_period, r.cik)
 
 
 def result_view(
-    r: NumericResult, names: Mapping[int, str], rid: str, compared_with: str | None = None
+    r: NumericResult,
+    names: Mapping[int, str],
+    rid: str,
+    compared_with: str | None = None,
+    period_end: date | None = None,
 ) -> dict[str, Any]:
     prov = r.provenance()
     view: dict[str, Any] = {
@@ -173,6 +183,8 @@ def result_view(
         "kind": "numeric" if r.kind == "reported" else "numeric_derived",
         "provenance": {"type": prov.type, "expr": prov.expr, "fact_ids": prov.fact_ids},
     }
+    if period_end is not None:  # only when the question speaks of an end date
+        view["period_end"] = end_words(period_end)
     if compared_with is not None:
         view["growth_from"] = compared_with
     if r.compare_cik is not None:
@@ -222,6 +234,8 @@ def build_messages(
     assumed_period: str | None = None,
     unsupported: str | None = None,
     text_only: bool = False,
+    period_ends: Mapping[tuple[int, int, str], date] | None = None,
+    label_shifts: Mapping[int, int] | None = None,
 ) -> list[dict[str, Any]]:
     parts = [f"QUESTION\n{question}"]
     if text_only:
@@ -234,7 +248,10 @@ def build_messages(
                 r,
                 names,
                 f"r{i}",
-                growth_base(r, plan) if r.operation == "growth" else None,
+                growth_base(r, plan, label_shifts) if r.operation == "growth" else None,
+                (period_ends or {}).get((r.cik, r.fiscal_year, r.fiscal_period))
+                if r.operation != "difference"
+                else None,
             )
             for i, r in enumerate(results, start=1)
         ]
@@ -283,6 +300,8 @@ def compose(
     text_only: bool = False,
     role: str = COMPOSER_ROLE,
     calc: bool = True,
+    period_ends: Mapping[tuple[int, int, str], date] | None = None,
+    label_shifts: Mapping[int, int] | None = None,
 ) -> tuple[Answer, Usage]:
     answer, usage = llm.structured(
         role,
@@ -297,6 +316,8 @@ def compose(
             assumed_period,
             unsupported,
             text_only,
+            period_ends,
+            label_shifts,
         ),
         Answer,
         max_tokens=MAX_ANSWER_TOKENS,

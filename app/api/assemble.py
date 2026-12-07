@@ -78,7 +78,7 @@ def citation_for(
             quote=quote,
             source_url=chunk_url(info, refs[0][1]) if info else None,
         )
-    label = " / ".join(dict.fromkeys(_fact_label(f) for f in found)) or "reported XBRL facts"
+    label = " / ".join(dict.fromkeys(_fact_label(f) for f in found)) or "reported facts"
     if isinstance(claim.provenance, CalcProvenance):
         label = f"calculation {claim.provenance.expr} over {label}"
     return Citation(

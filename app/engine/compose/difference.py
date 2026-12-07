@@ -54,7 +54,7 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[a-z]+", re.sub(r"['’]s\b", "", text.lower()))
 
 
-def _metric_label(metric: str) -> str:
+def metric_label(metric: str) -> str:
     definition = _catalog().get(metric)
     label = (definition.label if definition else None) or metric.replace("_", " ")
     # "Interest expense" reads mid-sentence in lower case; "EPS" and "R&D" keep their capitals
@@ -72,7 +72,7 @@ def comparison_sentence(r: NumericResult, names: Mapping[int, str]) -> str:
     second = names.get(r.compare_cik, f"CIK {r.compare_cik}")
     year = own_label(r.cik, r.fiscal_year)
     period = f"FY{year}" if r.fiscal_period == "FY" else f"{r.fiscal_period} FY{year}"
-    subject = f"on {_metric_label(r.metric)} for {period}"
+    subject = f"on {metric_label(r.metric)} for {period}"
     if r.value == 0:
         return f"{first} and {second} were the same {subject}."
     word = "higher" if r.value > 0 else "lower"
@@ -97,7 +97,7 @@ def _is_bare(text: str, mention: re.Pattern[str], r: NumericResult, names: Seque
     definition = _catalog().get(r.metric)
     synonyms = definition.synonyms if definition else []
     allowed = set(_PLAIN)
-    for phrase in (_metric_label(r.metric), r.metric.replace("_", " "), *synonyms, *names):
+    for phrase in (metric_label(r.metric), r.metric.replace("_", " "), *synonyms, *names):
         allowed.update(_words(phrase))
     return all(w in allowed for w in _words(rest))
 
