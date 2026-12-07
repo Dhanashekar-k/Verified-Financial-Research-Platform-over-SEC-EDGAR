@@ -18,7 +18,7 @@ from decimal import Decimal
 from typing import Any
 
 from app.api import limits
-from app.api.assemble import build_response
+from app.api.assemble import build_response, with_cited
 from app.api.auth import Principal
 from app.api.cache import AnswerCache, cache_key, previous_digest
 from app.api.config import Settings
@@ -175,7 +175,9 @@ class AskService:
         total_ms = (time.perf_counter() - t0) * 1000
         resp = AskResponse.model_validate(full)
         resp.request_id, resp.trace_id, resp.cached = request_id, trace_hex, cached
-        resp.citations = resp.citations[: body.options.max_citations]
+        resp.citations = with_cited(
+            resp.answer_markdown, resp.citations, body.options.max_citations
+        )
         if not body.options.include_plan:
             resp.plan = None
         if cached:

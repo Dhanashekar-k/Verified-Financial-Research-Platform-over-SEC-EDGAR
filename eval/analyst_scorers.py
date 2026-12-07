@@ -504,12 +504,16 @@ _SUP_LOW = re.compile(r"\b(lowest|smallest|least|fewest)\b")
 _TIME_WORDS = re.compile(r"\b(than|prior|previous|last|earlier|year over year|yoy)\b")
 
 
+# A full stop ends a sentence except between two digits, where it is a decimal point (ADR-105).
+_CLAUSE_END = re.compile(r"(?:[;!?\n]|(?<!\d)\.|\.(?!\d))+")
+
+
 def _comparative_scores(text: str, named: Sequence[Any]) -> tuple[dict[int, int], dict[int, int]]:
     """Per named entity: how often the answer says it is the larger (+) and the smaller (-)."""
     larger: dict[int, int] = dict.fromkeys(range(len(named)), 0)
     smaller: dict[int, int] = dict.fromkeys(range(len(named)), 0)
     rx = [_mention_re(e) for e in named]
-    for sent in re.split(r"[.;!?\n]+", text.lower()):
+    for sent in _CLAUSE_END.split(text.lower()):
         sent = normalize_question(sent)
         marks = sorted((m.start(), m.end(), i) for i, r in enumerate(rx) for m in r.finditer(sent))
         for (_, e1, i), (s2, _, j) in zip(marks, marks[1:], strict=False):

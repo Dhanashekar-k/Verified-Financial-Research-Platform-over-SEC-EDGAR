@@ -1171,26 +1171,29 @@ def test_growth_uses_original_versions_and_notes_the_restated_one(conn: Any) -> 
     assert AF_NI_FY21_LATEST in {n.latest_fact_id for n in note(res, "restated")}
 
 
-def test_compare_two_companies_adds_one_difference_first_minus_second(conn: Any) -> None:
+def test_compare_two_companies_adds_one_difference_higher_minus_lower(conn: Any) -> None:
     """compare = one `value` result per company plus, for exactly two companies, one `difference`
-    result = first minus second, compare_cik = the second company, expr over the two facts."""
+    result = the higher minus the lower (ADR-106), expr over the two facts in that order."""
     out = run(conn, ["net_income"], [TI, DT], [(2022, "FY")], "compare")
     assert len(out.results) == 3 and not out.not_found
     ti = pick(out, cik=TI)
     dt = pick(out, cik=DT)
     assert (ti.value, dt.value) == (TI_NI_FY22_V, DT_NI_FY22_V)
-    diff = pick(out, op="difference", cik=TI)
-    assert diff.compare_cik == DT and diff.value == TI_NI_FY22_V - DT_NI_FY22_V
+    diff = pick(out, op="difference")
+    higher, lower = (TI, DT) if TI_NI_FY22_V >= DT_NI_FY22_V else (DT, TI)
+    assert (diff.cik, diff.compare_cik) == (higher, lower)
+    assert diff.value == abs(TI_NI_FY22_V - DT_NI_FY22_V)
     assert set(diff.fact_ids) == {TI_NI_FY22, DT_NI_FY22} and diff.kind == "derived"
     assert diff.unit == "USD"
+    check_provenance(diff)
 
 
-def test_compare_difference_follows_company_order(conn: Any) -> None:
-    """Swapping the two companies flips the sign: the difference is always plan-first minus
-    plan-second."""
+def test_compare_difference_does_not_depend_on_company_order(conn: Any) -> None:
+    """Naming the two companies the other way round gives the same difference."""
     a = pick(run(conn, ["net_income"], [TI, DT], [(2022, "FY")], "compare"), op="difference")
     b = pick(run(conn, ["net_income"], [DT, TI], [(2022, "FY")], "compare"), op="difference")
-    assert a.value == -b.value and a.cik == TI and b.cik == DT
+    assert (a.value, a.cik, a.compare_cik, a.expr) == (b.value, b.cik, b.compare_cik, b.expr)
+    assert a.value >= 0
 
 
 def test_compare_three_companies_has_no_difference(conn: Any) -> None:
@@ -1530,11 +1533,11 @@ def test_property_no_data_means_no_number(
 
 @given(pair=st.sampled_from(list(combinations(CIKS, 2))), period=st.sampled_from(PERIODS))
 @PROP
-def test_property_difference_is_antisymmetric(
+def test_property_difference_is_higher_minus_lower_in_either_order(
     conn: Any, pair: tuple[int, int], period: Period
 ) -> None:
-    """When both sides exist, compare(a, b).difference == -compare(b, a).difference, and each
-    equals the difference of the two value results (net_income)."""
+    """When both sides exist, compare(a, b) and compare(b, a) give one difference: the larger value
+    minus the smaller, never negative (net_income, ADR-106)."""
     a, b = pair
     ab = run(conn, ["net_income"], [a, b], [period], "compare")
     ba = run(conn, ["net_income"], [b, a], [period], "compare")
@@ -1543,7 +1546,8 @@ def test_property_difference_is_antisymmetric(
     assert len(d_ab) == len(d_ba)
     if d_ab:
         values = {r.cik: r.value for r in ab.results if r.operation == "value"}
-        assert d_ab[0].value == values[a] - values[b] == -d_ba[0].value
+        assert d_ab[0].value == d_ba[0].value == abs(values[a] - values[b])
+        assert values[d_ab[0].cik] >= values[d_ab[0].compare_cik]
         check_provenance(d_ab[0])
 
 

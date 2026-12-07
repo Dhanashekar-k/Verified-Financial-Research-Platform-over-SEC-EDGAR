@@ -76,11 +76,11 @@ class RealEngine:
         return engine_system("engine", tracked_ciks=tracked)
 
     def _tracked_ciks(self) -> list[int]:
+        """The same company list the eval uses (ADR-108), not every row of ``companies``."""
         if self._tracked is None:
-            import psycopg
+            from app.engine.engine import load_tracked_ciks
 
-            with psycopg.connect(self._dsn) as c:
-                self._tracked = [r[0] for r in c.execute("SELECT cik FROM companies").fetchall()]
+            self._tracked = load_tracked_ciks()
         return self._tracked
 
     def _borrow(self) -> Any:

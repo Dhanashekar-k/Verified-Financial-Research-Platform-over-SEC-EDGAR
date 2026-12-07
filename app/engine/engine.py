@@ -36,7 +36,7 @@ from app.engine.baseline import DEFAULT_MODEL_DIR, MODEL_DIR_ENV
 from app.engine.compose.calc import provided_fact_values, resolve_calcs
 from app.engine.compose.composer import citable_fact_ids, compose
 from app.engine.compose.difference import word_differences
-from app.engine.compose.fill import fill_placeholders, result_aliases
+from app.engine.compose.fill import copy_figures, fill_placeholders, result_aliases
 from app.engine.compose.grounding import (
     Violation,
     allowed_numbers,
@@ -44,6 +44,7 @@ from app.engine.compose.grounding import (
     check_markdown,
     numbers_in,
 )
+from app.engine.compose.movement import word_movements
 from app.engine.entities.resolve_company import CompanyIndex, load_aliases
 from app.engine.plan.catalog import load_catalog
 from app.engine.plan.compiler import compile_plan
@@ -75,7 +76,11 @@ from app.engine.verify.pipeline import DEFAULT_VERIFIER, Verifier, verify_answer
 
 VERSION = "0.7.0"
 MIN_COMPANIES_FOR_A_FISCAL_YEAR = 100
-TRACKED_CIKS_PATH = Path("data/targets/tracked_ciks.csv")
+# the one company list, for the eval and the API; the image keeps its copy outside the mounted
+# data/ directory and names it here (ADR-108)
+TRACKED_CIKS_PATH = Path(
+    os.environ.get("EDGARQA_TRACKED_CIKS_PATH", "data/targets/tracked_ciks.csv")
+)
 # The writer for a question the learned router sent down the numeric route (M07 section 1): the
 # answer is a number the compiler already computed, so the cheaper model writes it.
 NUMERIC_ROUTE_COMPOSER = "claude-haiku-5-5"
@@ -415,7 +420,7 @@ class EngineSystem:
         answer, problems = fill_placeholders(answer, aliases=aliases)
         if problems and diag is not None:
             diag.fill_problems.extend(problems)
-        return answer
+        return word_movements(answer)  # a fall is said as a fall, once the figures are in
 
     async def _aanswer(
         self, question: str, cfg: Any, previous: PreviousTurn | None = None
@@ -589,6 +594,8 @@ class EngineSystem:
         answer, diag.calc_problems = resolve_calcs(
             answer, provided_fact_values(diag.results), by_id, enabled=self.use_calc
         )
+        # a cited result's figure the writer left empty is copied from the compiler
+        answer = copy_figures(answer, diag.results)
         # every other claim kind, as calcs; a display the grounding check found different from the
         # compiler's own result is never put into the text (the claim is removed instead)
         unsafe = {
@@ -601,6 +608,7 @@ class EngineSystem:
         answer, diag.fill_problems = fill_placeholders(
             answer, unsafe, aliases=result_aliases(answer, diag.results)
         )
+        answer = word_movements(answer)  # before the verifier, so it reads what a user reads
         shown = {str(y) for y in years_named(question)} | {str(y) for y in label_ys}
         shown |= {str(y - 1) for y in label_ys}  # "the year before"
         for r in diag.results:

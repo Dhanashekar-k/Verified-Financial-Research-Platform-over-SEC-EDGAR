@@ -599,6 +599,9 @@ class _Run:
     def difference_result(
         self, metric: str, first: tuple[int, _Value], second: tuple[int, _Value], period: PeriodRef
     ) -> NumericResult:
+        # the higher minus the lower (ADR-106): "which had more, and by how much?"
+        if second[1].value > first[1].value:
+            first, second = second, first
         (cik_a, a), (cik_b, b) = first, second
         return NumericResult(
             metric=metric,

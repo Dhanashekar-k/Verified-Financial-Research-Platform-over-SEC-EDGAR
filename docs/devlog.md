@@ -332,3 +332,8 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - **API dollars:** $0.0226 (rerun $0.0194, smoke $0.0032).
 - **Next:** decide the served writer; the test split; `docs/review/16_sprint_u_round1.md`.
 
+## 2026-12-07: Sprint U round 2 part A (coded, not deployed)
+- Live default writer set to Haiku by box config; cache expired.
+- Six known items coded (ADR-105 to ADR-108). Eight dev arms replayed with the scorer fix: no question state changed.
+- Exxon's 3,157 serving facts (CIK 34088) loaded into the live table from the lake. FedEx Freight, Honeywell Aerospace and Vylor have no facts in the lake.
+- Next: tester triage (part B), then ship once through a PR; expire the answer cache at ship. Dev D1 with the new difference order is NOT MEASURED.
