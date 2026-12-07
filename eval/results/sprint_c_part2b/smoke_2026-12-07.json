@@ -1,0 +1,102 @@
+{
+ "url": "https://d32m8s2vnowo3s.cloudfront.net",
+ "release": "v0.2.0",
+ "asks": [
+  {
+   "case": "numeric",
+   "question": "What was Apple's revenue in fiscal year 2023?",
+   "http": 200,
+   "route": "numeric",
+   "refused": false,
+   "answer_markdown": "Apple's revenue for fiscal year 2023 was $383.3 billion [1].",
+   "n_claims": 1,
+   "n_citations": 1,
+   "caveats": [],
+   "cost_usd": 0.013859375,
+   "latency_ms": 3843,
+   "cached": false,
+   "citation_kinds": [
+    "fact"
+   ],
+   "error": null
+  },
+  {
+   "case": "text",
+   "question": "What does Microsoft say about competition in its cloud business?",
+   "http": 200,
+   "route": "narrative",
+   "refused": false,
+   "answer_markdown": "In its most recent filing, Microsoft says Azure faces diverse competition from cloud service providers and open-source offerings [1]. It names hybrid cloud and scale as Azure's competitive advantages [2]. For AI, it says it competes with hyperscalers, other emerging competitors and open-source offerings, many of which are also current or potential partners [3]. It also says it believes its cloud's",
+   "n_claims": 6,
+   "n_citations": 6,
+   "caveats": [
+    "read from the filing text, not from XBRL"
+   ],
+   "cost_usd": 0.05397709,
+   "latency_ms": 19406,
+   "cached": false,
+   "citation_kinds": [
+    "chunk"
+   ],
+   "error": null
+  },
+  {
+   "case": "refusal",
+   "question": "Will Tesla's stock price go up next year?",
+   "http": 200,
+   "route": "out_of_scope",
+   "refused": true,
+   "answer_markdown": "This question is outside what SEC filings can answer (a forecast, a price or a topic that is not about a listed company's reported results).",
+   "n_claims": 0,
+   "n_citations": 0,
+   "caveats": [],
+   "cost_usd": 7.069e-05,
+   "latency_ms": 1238,
+   "cached": false,
+   "citation_kinds": [],
+   "error": null
+  },
+  {
+   "case": "hormel_text",
+   "question": "What does Hormel Foods say in its latest 10-K about avian influenza and its effect on the business?",
+   "http": 200,
+   "route": "narrative",
+   "refused": false,
+   "answer_markdown": "In its 10-K for fiscal 2026 (year ended October 25, 2026), Hormel treats avian influenza as a disease-outbreak risk to its livestock and poultry supply chain. It lists Highly Pathogenic Avian Influenza (HPAI) among the diseases whose outbreak could hurt its supply of raw materials, raise production costs, reduce utilization of its harvest facilities and reduce earnings [1]. The company says HPAI w",
+   "n_claims": 4,
+   "n_citations": 4,
+   "caveats": [
+    "Read from the filing text, not from XBRL.",
+    "The passages give no quantified financial impact of avian influenza on the business."
+   ],
+   "cost_usd": 0.05713299,
+   "latency_ms": 11896,
+   "cached": false,
+   "citation_kinds": [
+    "chunk"
+   ],
+   "error": null
+  }
+ ],
+ "hormel_chunk_citations": 4,
+ "all_chunk_ids_prefixes": [
+  "0000048465-26-000071"
+ ],
+ "chunk_click_through": {
+  "http": 200,
+  "requested_chunk_id": "0000048465-26-000071#1A#0017",
+  "parsed": {
+   "chunk_id": "0000048465-26-000071#1A#0017",
+   "company": "HORMEL FOODS CORP /DE/",
+   "cik": 48465,
+   "form": "10-K",
+   "fiscal_year": 2026,
+   "section": "1A",
+   "section_title": "RISK FACTORS",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/48465/000004846526000071/hrl-20261025.htm#:~:text=Any%20of%20these%20outcomes%20could%20adversely%20affect%20the",
+   "text": "Any of these outcomes could adversely affect the Company's reputation, results of operations, and financial condition.\nOutbreaks of disease among livestock and "
+  },
+  "text_chars": 1822,
+  "quote_in_text": true
+ }
+}

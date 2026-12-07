@@ -294,3 +294,13 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - One ask through CloudFront about the Hormel 10-K filed 12-03 (ingested by the manual run): narrative route, every citation a chunk of the new accession, $0.0778, 20.3 s. Smoke key revoked.
 - 0 embeddings on 12-01 and 12-02: those days had only 10-Qs; ADR-037 embeds 10-Ks only. Not a bug.
 - Slip: my first invite parse picked the tenant name instead of the code, leaving one unused invite; it was expired. Next: nothing open on ingestion except the Monday 06:00Z scheduled run (not yet observed).
+
+## 2026-12-07 (Sprint C part 2b: dev runs, three decisions, v0.2.0)
+
+- **Gold and attribution:** `check-gold` clean; ADR-094 records who checked what (family E, the injected set, 14 legacy labels, 12 judge relabels, 4 numeric rows were Claude's, 31 numeric rows Shekar's). Judge kappa reported both ways: 0.685 (labels as of `453621c`) and 0.776 (HEAD; one label, fb-01328, changed by Claude).
+- **Dev runs:** analyst_v2 dev and FinanceBench dev for B0, B1, engine, engine+verifier, noscope, nocalc, nosql. Engine 135 of 199 analyst_v2 items correct against B0's 16; largest losses are family B (one operation per plan, contract change) and D1 (signed gap). Pre-registered FinanceBench rule still fails (24 / 13 against B0's 13 / 6); no engine change was made in the fix round (ADR-098).
+- **Decisions:** scope stays on (ADR-095), verifier stays off (ADR-096; the render, not the checks, costs correct answers), tau 0.7 recorded and the router stays off (ADR-097; not in the serving path, accuracy difference 0.000).
+- **Harness fixes found on dev:** batch rounds 6 to 12 (G turns), scorer missed "Domino's"; all arms rescored in replay at $0.
+- **Shipped:** `main` fast-forwarded, tag `v0.2.0`, deploy run 47739864635 green, smoke through CloudFront (numeric, text, refusal, Hormel chunk click-through all 200), smoke key revoked, tester-11 to tester-20 created.
+- **Mistake:** a `longctx` run without `--composer haiku` cost $5.19; the results files total about $7.54 against the $5 allowance. Quarantined in `eval/results/superseded/`.
+- **Next:** family B contract change (Shekar), the 06:00Z ingestion check, Sprint U.
