@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total liabilities rose by {c1} from December 25, 2021 to December 31, 2022, a change of {c2} [1][2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Balance sheet amounts are reported in thousands; the start point is the December 25, 2021 balance and the end point is the December 31, 2022 balance."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000916365-23-000045#8#0014",
+              "fact_id": null,
+              "number": "6,447,574",
+              "quote": "Total liabilities | 6,447,574 | 5,764,802",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000916365-23-000045#8#0014",
+              "fact_id": null,
+              "number": "5,764,802",
+              "quote": "Total liabilities | 6,447,574 | 5,764,802",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in total liabilities: {c1}",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000916365-23-000045#8#0014",
+              "fact_id": null,
+              "number": "6,447,574",
+              "quote": "Total liabilities | 6,447,574 | 5,764,802",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000916365-23-000045#8#0014",
+              "fact_id": null,
+              "number": "5,764,802",
+              "quote": "Total liabilities | 6,447,574 | 5,764,802",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Percent change in total liabilities: {c2}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c5b8609df7c599f7d2e7321011f974d99ae68d5cfd5d1f9c88772e800d5043c9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001857980",
+    "input_tokens": 26603,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2024
+  }
+}

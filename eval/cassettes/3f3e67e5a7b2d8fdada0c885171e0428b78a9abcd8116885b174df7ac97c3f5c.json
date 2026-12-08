@@ -1,0 +1,99 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Full-year 2022 sales to customers grew {c1} over 2021 [1], which is modest rather than high growth. Net earnings changed by {c2} [2] and diluted EPS by {c3} [3], so earnings fell. Management's 2023 guidance for adjusted operational sales growth is reported as well [4], but that is forward-looking and not FY2022 financials.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Growth is computed from reported millions of sales to customers for fiscal 2022 versus fiscal 2021; the earnings release states its own full-year sales growth figure, which may differ slightly from the computed one because of rounding",
+      "No threshold for high growth was given in the question; the judgment rests on the FY2022 versus FY2021 sales, net earnings and EPS changes"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "94,943",
+              "quote": "Sales to customers | $ | 94,943 | 93,775 | 82,584",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p47#0000",
+              "fact_id": null,
+              "number": "93,775",
+              "quote": "Sales to customers | $ | 94,943 | 93,775 | 82,584",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Full-year 2022 sales to customers grew {c1} over 2021.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0001",
+          "quote": "$17,941 | $20,878 | (14.1)%",
+          "type": "chunk"
+        },
+        "text": "Full-year 2022 net earnings changed by (14.1)% from 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0001",
+          "quote": "$6.73 | $7.81 | (13.8)%",
+          "type": "chunk"
+        },
+        "text": "Full-year 2022 diluted EPS changed by (13.8)% from 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0001",
+          "quote": "Company guides 2023 adjusted operational sales growth excluding COVID-19 Vaccine of 4.0%*",
+          "type": "chunk"
+        },
+        "text": "Management guides 2023 adjusted operational sales growth excluding COVID-19 Vaccine of 4.0%, a forward-looking figure and not FY2022 results.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3f3e67e5a7b2d8fdada0c885171e0428b78a9abcd8116885b174df7ac97c3f5c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003202230",
+    "input_tokens": 38063,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5109
+  }
+}

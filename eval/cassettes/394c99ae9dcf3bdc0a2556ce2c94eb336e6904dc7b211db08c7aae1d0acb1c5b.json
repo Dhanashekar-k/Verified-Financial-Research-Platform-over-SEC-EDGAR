@@ -1,0 +1,105 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2019 cash conversion cycle for General Mills is {c1} days [1]. The inputs are balance sheet inventories, receivables and accounts payable for FY2018 and FY2019, and FY2019 net sales and cost of sales, all read from the filing text.",
+    "caveats": [
+      "No XBRL figure was computed for this measure; the result is read from the filing text, not from XBRL.",
+      "Averages use the FY2018 and FY2019 year-end balance sheet values from the FY2019 10-K.",
+      "Change in inventory is FY2019 minus FY2018 year-end inventory, added to cost of sales in the DPO denominator."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "days",
+          "expr": "365*((x1+x2)/2)/x3 + 365*((x4+x5)/2)/x6 - 365*((x7+x8)/2)/(x3+x1-x2)",
+          "inputs": [
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p55#0000",
+              "fact_id": null,
+              "number": "1,559.3",
+              "quote": "Inventories | 1,559.3 | 1,642.2",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p55#0000",
+              "fact_id": null,
+              "number": "1,642.2",
+              "quote": "Inventories | 1,559.3 | 1,642.2",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p53#0000",
+              "fact_id": null,
+              "number": "11,108.4",
+              "quote": "Cost of sales | 11,108.4",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p55#0000",
+              "fact_id": null,
+              "number": "1,679.7",
+              "quote": "Receivables | 1,679.7 | 1,684.2",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p55#0000",
+              "fact_id": null,
+              "number": "1,684.2",
+              "quote": "Receivables | 1,679.7 | 1,684.2",
+              "ref": "x5",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p53#0000",
+              "fact_id": null,
+              "number": "16,865.2",
+              "quote": "16,865.2",
+              "ref": "x6",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p55#0000",
+              "fact_id": null,
+              "number": "2,854.1",
+              "quote": "Accounts payable | $ | 2,854.1 | $ | 2,746.2",
+              "ref": "x7",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2019_10K#p55#0000",
+              "fact_id": null,
+              "number": "2,746.2",
+              "quote": "Accounts payable | $ | 2,854.1 | $ | 2,746.2",
+              "ref": "x8",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2019 cash conversion cycle (DIO + DSO - DPO) is {c1} days",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "394c99ae9dcf3bdc0a2556ce2c94eb336e6904dc7b211db08c7aae1d0acb1c5b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002045680",
+    "input_tokens": 21122,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3871
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo Global Management, Inc.'s net income did not fall in fiscal 2021; it rose sharply [1]. Net income attributable to Apollo Global Management, Inc. increased by {c2} from FY2020 to FY2021 [2].",
+    "caveats": [
+      "The question assumes net income fell in fiscal 2021, but the figures show an increase.",
+      "The growth rate is measured from FY2020.",
+      "The material gives figures only and does not state why net income rose."
+    ],
+    "claims": [
+      {
+        "display": "1071.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8953999752382069713 - f:-5441122520661427410) / f:-5441122520661427410",
+          "fact_ids": [
+            -8953999752382069713,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "Net income growth in FY2021, measured from FY2020, was {c1}.",
+        "unit": "ratio",
+        "value": "10.71337579617834394904458599"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8953999752382069713 - f:-5441122520661427410",
+          "fact_ids": [
+            -8953999752382069713,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "Net income rose by {c2} from FY2020 to FY2021.",
+        "unit": "USD",
+        "value": "1682000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ac7841baaac4580e9519504f622cef184e9f565264a65f0380ade3688cd94277",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001292330",
+    "input_tokens": 13310,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2420
+  }
+}

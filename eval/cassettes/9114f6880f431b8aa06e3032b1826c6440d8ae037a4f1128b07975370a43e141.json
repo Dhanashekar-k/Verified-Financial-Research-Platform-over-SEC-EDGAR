@@ -1,0 +1,95 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Prudential says changes in equity prices may affect more than its investment values. Its FY2024 10-K states that changes in equity prices may impact other items, including, but not limited to, the following [1]. One is asset-based fees earned on assets under management or contractholder account value [2]. Another is its net exposure to the guarantees provided under certain products [3]. The company manages equity price risk against benchmarks in respective markets [4]. It estimates equity risk from a hypothetical 10% decline in equity benchmark market levels [5].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The FY2024 passages do not include the opening description of equity exposure through asset/liability mismatches, so that part is not stated here.",
+      "The table of estimated potential loss in fair value is not in the passages, so no loss amounts are given."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "Additionally, changes in equity prices may impact other items including, but not limited to, the following:",
+          "type": "chunk"
+        },
+        "text": "Changes in equity prices may impact other items including, but not limited to, the following.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "Asset-based fees earned on assets under management or contractholder account value; and",
+          "type": "chunk"
+        },
+        "text": "One such item is asset-based fees earned on assets under management or contractholder account value.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "Net exposure to the guarantees provided under certain products.",
+          "type": "chunk"
+        },
+        "text": "Another such item is the company's net exposure to the guarantees provided under certain products.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "We manage equity price risk against benchmarks in respective markets.",
+          "type": "chunk"
+        },
+        "text": "Prudential manages equity price risk against benchmarks in respective markets.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "We estimate our equity risk from a hypothetical 10% decline in equity benchmark market levels.",
+          "type": "chunk"
+        },
+        "text": "It estimates equity risk from a hypothetical 10% decline in equity benchmark market levels.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9114f6880f431b8aa06e3032b1826c6440d8ae037a4f1128b07975370a43e141",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002624030",
+    "input_tokens": 35994,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3210
+  }
+}

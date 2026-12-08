@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report an inventory figure for IQVIA Holdings in fiscal 2023.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The December 31, 2023 consolidated balance sheet lists current assets as cash and cash equivalents, trade accounts receivable and unbilled services, prepaid expenses, income taxes receivable, investments in debt, equity and other securities, and other current assets and receivables, with no separate inventory line.",
+        "The FY2023 Form 10-K passages cover debt issuances, the stock performance graph, financial statement schedules, the consolidated statements, and exhibits."
+      ],
+      "missing": [
+        "An inventory line item or inventory note in the FY2023 balance sheet or notes to the consolidated financial statements, or an InventoryNet fact for FY2023."
+      ],
+      "reason": "None of the provided numeric results or passages addresses inventory, and the XBRL InventoryNet fact for FY2023 is absent."
+    }
+  },
+  "request_key": "08da99116160a4bf10b27ebf4e16710469170368dd62219bde3356dd61135c1c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001148830",
+    "input_tokens": 18915,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 725
+  }
+}

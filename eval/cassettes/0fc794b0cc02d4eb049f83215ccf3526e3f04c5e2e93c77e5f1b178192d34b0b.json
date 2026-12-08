@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services, Inc.'s current portion of debt rose by $497.7 million from the end of FY2022 to the end of FY2023 [1]. Measured from FY2022, that is an increase of 1327.4% [2].",
+    "caveats": [
+      "The percentage is growth measured from FY2022 (the base period)."
+    ],
+    "claims": [
+      {
+        "display": "1327.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:9141644953901552933 - f:-4924255897091361950) / f:-4924255897091361950",
+          "fact_ids": [
+            9141644953901552933,
+            -4924255897091361950
+          ],
+          "type": "expr"
+        },
+        "text": "Current portion of debt grew by 1327.4% from FY2022 to FY2023.",
+        "unit": "ratio",
+        "value": "13.27395652753700493399119883"
+      },
+      {
+        "display": "$497.7 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9141644953901552933 - f:-4924255897091361950",
+          "fact_ids": [
+            9141644953901552933,
+            -4924255897091361950
+          ],
+          "type": "expr"
+        },
+        "text": "Current portion of debt increased by $497.7 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "497707000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0fc794b0cc02d4eb049f83215ccf3526e3f04c5e2e93c77e5f1b178192d34b0b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000292535",
+    "input_tokens": 630,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 969
+  }
+}

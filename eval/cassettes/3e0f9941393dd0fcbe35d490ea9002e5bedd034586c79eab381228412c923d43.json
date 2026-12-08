@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "D.R. Horton's income tax expense fell {c1} from FY2022 to FY2023 [1], a decrease of {c2} in dollar terms [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-12.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:572243866218520092 - f:4665799609315358579) / f:4665799609315358579",
+          "fact_ids": [
+            572243866218520092,
+            4665799609315358579
+          ],
+          "type": "expr"
+        },
+        "text": "Percentage change in income tax expense, FY2023 versus FY2022 (growth measured from FY2022): {c1}",
+        "unit": "ratio",
+        "value": "-0.1237529554235626549795282856"
+      },
+      {
+        "display": "-$214.6 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:572243866218520092 - f:4665799609315358579",
+          "fact_ids": [
+            572243866218520092,
+            4665799609315358579
+          ],
+          "type": "expr"
+        },
+        "text": "Change in income tax expense, FY2022 to FY2023: {c2}",
+        "unit": "USD",
+        "value": "-214600000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3e0f9941393dd0fcbe35d490ea9002e5bedd034586c79eab381228412c923d43",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000342730",
+    "input_tokens": 593,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1165
+  }
+}

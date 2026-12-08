@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain a gross profit figure for Welltower Inc. for fiscal year 2022, so I cannot answer the question from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filings say Welltower's primary sources of revenue are resident fees and services, rent, interest income and interest earned on short-term deposits.",
+        "The filings say its primary expenses are property operating expenses, depreciation and amortization, interest expense, general and administrative expenses, and other expenses."
+      ],
+      "missing": [
+        "Total revenue for fiscal year 2022 as reported, since the XBRL revenue tags conflict.",
+        "Cost of revenue for fiscal year 2022, which is not reported in the passages, so gross profit cannot be computed."
+      ],
+      "reason": "No passage or numeric result gives Welltower's 2022 gross profit, and the 2022 revenue input could not be determined from XBRL."
+    }
+  },
+  "request_key": "9e3b5ec57876a6c9623e779ba049b7ae6c6c93ce60783b11ee82a0c5846ca75a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000982680",
+    "input_tokens": 15167,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 810
+  }
+}

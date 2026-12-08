@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's commercial jetliners are developed and marketed principally to the commercial airline industry worldwide [1]. In its Defense, Space & Security segment, the primary customer is the U.S. Department of Defense, which accounted for approximately 84% of that segment's 2021 revenues [2]. Other significant segment customers include NASA and customers in international defense, civil and commercial satellite markets [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The U.S. DoD share of 84% is for 2021 revenues, taken from the FY2021 10-K; the FY2022 filing passages provided do not state a DoD revenue share.",
+      "The segment-level customer statements are not a full customer breakdown for the company as a whole."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#1#0000",
+          "quote": "This segment develops, produces and markets commercial jet aircraft principally to the commercial airline industry worldwide.",
+          "type": "chunk"
+        },
+        "text": "Boeing's Commercial Airplanes segment develops, produces and markets commercial jet aircraft principally to the commercial airline industry worldwide.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-22-000010#1#0001",
+          "quote": "Revenues from the U.S. DoD, including foreign military sales through the U.S. government, accounted for approximately 84% of its 2021 revenues.",
+          "type": "chunk"
+        },
+        "text": "The U.S. Department of Defense is the primary customer of the Defense, Space & Security segment and accounted for approximately 84% of that segment's 2021 revenues.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-22-000010#1#0001",
+          "quote": "Other significant BDS customers include the National Aeronautics and Space Administration (NASA) and customers in international defense, civil and commercial satellite markets.",
+          "type": "chunk"
+        },
+        "text": "Other significant Defense, Space & Security customers include the National Aeronautics and Space Administration (NASA) and customers in international defense, civil and commercial satellite markets.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0d2db59449d8999996a7b67caf21a5327af35a286498d82fb18f46bd825cc866",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002027380",
+    "input_tokens": 27511,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2520
+  }
+}

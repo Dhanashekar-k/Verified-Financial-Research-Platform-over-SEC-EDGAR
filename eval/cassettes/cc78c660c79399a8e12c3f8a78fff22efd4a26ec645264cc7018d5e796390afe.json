@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix's FY2015 unadjusted EBITDA margin was {c1} [1], calculated as unadjusted operating income plus depreciation and amortization of property, equipment and intangibles, divided by total revenues.",
+    "caveats": [
+      "Operating income and revenues are taken from the consolidated statements of operations; D&A is the depreciation and amortization of property, equipment and intangibles line from the consolidated statements of cash flows.",
+      "Amortization of streaming and DVD content assets is excluded from D&A, so the figure is narrower than a content-inclusive EBITDA.",
+      "Figures were read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1+x2)/x3*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:NETFLIX_2015_10K#p40#0000",
+              "fact_id": null,
+              "number": "305,826",
+              "quote": "Operating income | 305,826 | 402,648 | 228,347",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:NETFLIX_2015_10K#p42#0000",
+              "fact_id": null,
+              "number": "62,283",
+              "quote": "Depreciation and amortization of property, equipment and intangibles | 62,283 | 54,028 | 48,374",
+              "ref": "x2",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:NETFLIX_2015_10K#p40#0000",
+              "fact_id": null,
+              "number": "6,779,511",
+              "quote": "Revenues | $ | 6,779,511 | $ | 5,504,656 | $ | 4,374,562",
+              "ref": "x3",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2015 unadjusted EBITDA margin of {c1} of revenues",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cc78c660c79399a8e12c3f8a78fff22efd4a26ec645264cc7018d5e796390afe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001295130",
+    "input_tokens": 14516,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2190
+  }
+}

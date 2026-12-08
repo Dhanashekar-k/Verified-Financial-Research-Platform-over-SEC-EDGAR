@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain PTC Inc.'s fiscal 2022 operating cash flow or capital expenditures, so I cannot calculate its free cash flow. Passage [1] mentions PTC Inc. (PTC) common stock held by the filer, but those are the filer's shares, not PTC's own cash flows.",
+    "caveats": [
+      "Passage [8] reports a fiscal 2022 operating cash flow and free cash flow for a company that is not named in the passage; it is not PTC Inc. data and was not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [1] states that all of the filer's remaining PTC Inc. (PTC) common stock had been sold as of September 30, 2023, after sales began in fiscal 2022."
+      ],
+      "missing": [
+        "PTC Inc.'s fiscal 2022 net cash provided by operating activities",
+        "PTC Inc.'s fiscal 2022 capital expenditures"
+      ],
+      "reason": "No passage gives PTC Inc.'s own fiscal 2022 cash flow figures, so its free cash flow cannot be computed from the provided passages."
+    }
+  },
+  "request_key": "7e731b0f3639015d9e426eccaef0cd2efef1f9f0df25830cc35f8e49070dc0c1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000910485",
+    "input_tokens": 12548,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1063
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not report a gross profit figure for Bank of America for fiscal 2021, so I can't give one.",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The 2021 consolidated statement of income reports total revenue, net of interest expense, and total noninterest expense, but no gross profit line.",
+        "The 2021 filing's income statement shows net income and income before income taxes for 2021."
+      ],
+      "missing": [
+        "A cost of revenue or cost of goods sold figure for 2021 (no CostOfRevenue or CostOfGoodsAndServicesSold fact)",
+        "A reported gross profit line for 2021"
+      ],
+      "reason": "None of the provided passages or numeric results state a gross profit figure, and the cost-of-revenue input needed to compute it is not available in XBRL."
+    }
+  },
+  "request_key": "932daa3ce4b370b94f65acd2780e65d0d76cd1017d4abf232308e31b36c338c5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002099685",
+    "input_tokens": 36048,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1114
+  }
+}

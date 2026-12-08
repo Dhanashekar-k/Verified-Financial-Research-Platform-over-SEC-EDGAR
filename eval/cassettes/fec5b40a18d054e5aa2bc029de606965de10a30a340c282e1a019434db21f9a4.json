@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'dividends paid on common stock' as dividends paid."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "DuPont de Nemours, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "dividends_paid"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "trend",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "fec5b40a18d054e5aa2bc029de606965de10a30a340c282e1a019434db21f9a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000118495",
+    "input_tokens": 94,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 334
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give TE Connectivity plc's operating cash flow for fiscal 2022 and 2023. The fiscal 2022 and 2023 figures come from TE Connectivity Ltd., its predecessor parent, which the filings identify as a different legal entity [14][16]. Passage [7] says the company was organized under Irish law as TE Connectivity plc only beginning in fiscal 2025, so the change cannot be computed for the named entity from these passages.",
+    "caveats": [
+      "If TE Connectivity Ltd. is treated as the same reporting company as TE Connectivity plc, the Ltd. figures would give a change of $664 million, or about 26.9%, but the passages do not establish that equivalence."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity Ltd.: net cash provided by operating activities increased $664 million to $3,132 million in fiscal 2023 from $2,468 million in fiscal 2022 (passage 16).",
+        "TE Connectivity plc: net cash provided by operating activities was $4,139 million in fiscal 2025 and $3,477 million in fiscal 2024 (passage 13)."
+      ],
+      "missing": [
+        "Net cash provided by operating activities for TE Connectivity plc for fiscal 2022 and fiscal 2023 from a filing that names TE Connectivity plc for those years."
+      ],
+      "reason": "The passages provide operating cash flow for fiscal 2022 and 2023 only for TE Connectivity Ltd., not for TE Connectivity plc, so the requested change cannot be computed for the named company."
+    }
+  },
+  "request_key": "d5fd53cdfe7a0e0e2ae2a7a52d3bdc761396e731fe9a7f53d195e4534f0f2988",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000701085",
+    "input_tokens": 8390,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1057
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2021, Merck & Co., Inc. reported noncurrent long-term debt of {c1} [1], compared with {c2} for Hasbro, Inc. [2]. Merck had more, by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$30.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6376660247528057299",
+          "fact_ids": [
+            -6376660247528057299
+          ],
+          "type": "expr"
+        },
+        "text": "Merck & Co., Inc. reported noncurrent long-term debt of {c1} at the end of fiscal 2021.",
+        "unit": "USD",
+        "value": "30690000000.0000"
+      },
+      {
+        "display": "$3.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3610135475860816909",
+          "fact_ids": [
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "Hasbro, Inc. reported noncurrent long-term debt of {c2} at the end of fiscal 2021.",
+        "unit": "USD",
+        "value": "3824200000.0000"
+      },
+      {
+        "display": "$26.9 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6376660247528057299 - f:-3610135475860816909",
+          "fact_ids": [
+            -6376660247528057299,
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "Merck's noncurrent long-term debt exceeded Hasbro's by {c3}.",
+        "unit": "USD",
+        "value": "26865800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6c4133545cf8142f6abb45d1d5ffd3f034188c0f93945bd6694781639d06ce1d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000369080",
+    "input_tokens": 665,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1256
+  }
+}

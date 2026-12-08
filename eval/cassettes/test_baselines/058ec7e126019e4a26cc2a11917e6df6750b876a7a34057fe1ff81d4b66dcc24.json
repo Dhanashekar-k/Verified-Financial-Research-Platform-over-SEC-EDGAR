@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a compound annual growth rate for Airbnb's research and development expense. The Airbnb filings in the passages do not report R&D expense. R&D figures appear only in tables from filings under a different CIK (0000032604), which do not name the company, and those tables conflict with each other on the same years (for example, 2021 R&D is $485 in [4] and $347 in [6]). I have not assumed those tables belong to Airbnb.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Unnamed-filer R&D table in [6] (FY2023 filing): 2021 $347, 2022 $385, 2023 $523 (millions)",
+        "Unnamed-filer R&D table in [4] (FY2022 filing): 2020 $439, 2021 $485, 2022 $526 (millions)",
+        "Airbnb's passages cover related items only, such as depreciation of property and equipment and amortization of internal-use software ([2]), not R&D expense."
+      ],
+      "missing": [
+        "Airbnb, Inc. research and development expense for fiscal year 2020 and fiscal year 2023 from a filing that identifies the company",
+        "Confirmation of which filer the R&D tables belong to and which figures are correct where the filings conflict"
+      ],
+      "reason": "The passages contain no Airbnb, Inc. research and development expense figures. The only R&D figures come from tables in filings that do not name the company, and those tables are internally inconsistent across filings for the same years."
+    }
+  },
+  "request_key": "058ec7e126019e4a26cc2a11917e6df6750b876a7a34057fe1ff81d4b66dcc24",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000771235",
+    "input_tokens": 9683,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1079
+  }
+}

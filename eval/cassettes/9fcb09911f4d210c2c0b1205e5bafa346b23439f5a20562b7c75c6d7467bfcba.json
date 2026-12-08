@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Of the two companies whose fiscal 2023 operating cash flow appears in the material, Sysco had the higher net cash provided by operating activities [1], compared with Henry Schein [2]. The material has no operating cash flow figure for Genuine Parts, so it cannot be ranked against the other two. The material also does not state total stockholders' equity at the end of fiscal 2023 for any of these companies.",
+    "caveats": [
+      "Genuine Parts' fiscal 2023 net cash provided by operating activities is not in the material, so it was not compared.",
+      "Total stockholders' equity at the end of fiscal 2023 is not stated in the material for Sysco, Henry Schein, or Genuine Parts.",
+      "Operating cash flow figures were read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#7#0059",
+          "quote": "Cash flows from operations were $2.9 billion in fiscal 2023",
+          "type": "chunk"
+        },
+        "text": "Sysco reported cash flows from operations of $2.9 billion in fiscal 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-24-000011#1C#0029",
+          "quote": "Net cash provided by operating activities was $500 million",
+          "type": "chunk"
+        },
+        "text": "Henry Schein reported net cash provided by operating activities of $500 million for the year ended December 30, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9fcb09911f4d210c2c0b1205e5bafa346b23439f5a20562b7c75c6d7467bfcba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001336230",
+    "input_tokens": 16278,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2002
+  }
+}

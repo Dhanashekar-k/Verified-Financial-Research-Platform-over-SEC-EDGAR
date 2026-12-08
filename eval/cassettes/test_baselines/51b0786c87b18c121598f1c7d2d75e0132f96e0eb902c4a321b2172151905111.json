@@ -1,0 +1,107 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The Utility recorded a $619 million charge because it had accrued $6.75 billion for the stock-based liability to the Fire Victim Trust and established a deferred tax asset for it in 2019, since the tax deduction generally occurs no earlier than payment. When the Utility issued 477.0 million PG&E Corporation shares to the trust on July 1, 2020, those shares were valued at $4.53 billion, $2.2 billion less than the accrued liability, so the deferred tax asset had to be remeasured to the tax-effected difference between the $6.75 billion accrual and the $4.53 billion deduction [3][4]. On tax treatment, PG&E Corporation concluded as of December 31, 2020 that the trust is more likely than not a \"qualified settlement fund,\" so the deduction occurred at transfer; it received an IRS ruling in January 2021 that the Utility may elect grantor trust treatment, and it expects to elect grantor trust treatment subject to a definitive agreement, with no assurance that agreement will be reached [4][5]. Under a grantor trust election, the Utility's deduction would instead occur when the trust pays fire victims and depend on the trust's share sale price, which could leave PG&E Corporation with a roughly $10.0 billion reduction in its net operating loss and a $1.3 billion net-of-tax charge [5].",
+    "caveats": [
+      "The passages describe the charge and tax conclusions but do not give a full reconciliation of the $619 million figure."
+    ],
+    "claims": [
+      {
+        "display": "$619 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001004980-21-000007#7#0003",
+          "quote": "Therefore, in the quarter ended June 30, 2020, the Utility recorded a charge of $619 million to adjust the measurement of the deferred tax asset",
+          "type": "chunk"
+        },
+        "text": "The Utility recorded a charge of $619 million to adjust the deferred tax asset for the Fire Victim Trust stock transfer in the quarter ended June 30, 2020.",
+        "unit": "USD millions",
+        "value": "619"
+      },
+      {
+        "display": "$4.53 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001004980-21-000007#7#0002",
+          "quote": "On the date of transfer, the shares transferred to the Fire Victim Trust were valued at $4.53 billion, $2.2 billion less than the $6.75 billion that had been accrued as a liability",
+          "type": "chunk"
+        },
+        "text": "The shares transferred to the Fire Victim Trust were valued at $4.53 billion on the transfer date, $2.2 billion less than the $6.75 billion accrued as a liability.",
+        "unit": "USD millions",
+        "value": "4530"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001004980-21-000007#7#0002",
+          "quote": "Because the corresponding tax deduction generally occurs no earlier than payment, the Utility established a deferred tax asset for the accrual in 2019.",
+          "type": "chunk"
+        },
+        "text": "The Utility established a deferred tax asset in 2019 for the $6.75 billion accrual because the corresponding tax deduction generally occurs no earlier than payment.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001004980-21-000007#7#0003",
+          "quote": "PG&E Corporation\u2019s conclusion as of December 31, 2020 that it is more likely than not that the Fire Victim Trust will be treated as a \u201cqualified settlement fund\u201d for U.S. federal income tax purposes",
+          "type": "chunk"
+        },
+        "text": "PG&E Corporation concluded as of December 31, 2020 that the Fire Victim Trust is more likely than not a qualified settlement fund for U.S. federal income tax purposes, so the deduction occurred at the time of stock transfer.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001004980-21-000007#7#0004",
+          "quote": "There can be no assurance that such an agreement will be reached or that PG&E Corporation will be able to avail itself of the benefits of a grantor trust election.",
+          "type": "chunk"
+        },
+        "text": "PG&E Corporation expects to elect grantor trust treatment, subject to entering into a definitive agreement with the Fire Victim Trust, and there is no assurance such an agreement will be reached.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$10.0 billion",
+        "id": "c6",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001004980-21-000007#7#0004",
+          "quote": "Consequently, PG&E Corporation\u2019s net operating loss will decrease by approximately $10.0 billion and result in a $1.3 billion charge, net of tax, decreasing net deferred tax assets by $1.3 billion",
+          "type": "chunk"
+        },
+        "text": "A grantor trust election would reduce PG&E Corporation's net operating loss by approximately $10.0 billion and result in a $1.3 billion charge, net of tax, decreasing net deferred tax assets by $1.3 billion.",
+        "unit": "USD billions",
+        "value": "10"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "51b0786c87b18c121598f1c7d2d75e0132f96e0eb902c4a321b2172151905111",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.063626175",
+    "input_tokens": 245458,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1740
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'inventory' as inventory, net; BNY Mellon is a bank and may not report this line."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "BNY Mellon"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "c41b6cb0352414623cdd3f6b43f0ba5f1b6f31ea1edc11e0eef0edfecc30b29d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000105845",
+    "input_tokens": 21,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 298
+  }
+}

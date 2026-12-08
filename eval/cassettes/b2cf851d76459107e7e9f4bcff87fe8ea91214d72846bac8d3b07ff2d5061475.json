@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Waste Management's dividend payout ratio for fiscal 2023 was {c3} [3]. This is cash dividends declared of $1,136 million [1] divided by net income attributable to Waste Management, Inc. of $2,304 million [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The filing does not state a payout ratio; it is computed here as cash dividends declared divided by net income attributable to Waste Management, Inc.",
+      "Figures are for fiscal year 2023 as reported in the 2023 Form 10-K."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001049#8#0121",
+          "quote": "Cash dividends declared and paid were $1,136 million in 2023",
+          "type": "chunk"
+        },
+        "text": "Cash dividends declared and paid were $1,136 million in 2023, or $2.80 per common share.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001049#8#0012",
+          "quote": "Net income attributable to Waste Management, Inc. | $2,304 | $2,238 | $1,816",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Waste Management, Inc. was $2,304 million in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001558370-24-001049#8#0121",
+              "fact_id": null,
+              "number": "1,136",
+              "quote": "Cash dividends declared and paid were $1,136 million in 2023",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001558370-24-001049#8#0012",
+              "fact_id": null,
+              "number": "2,304",
+              "quote": "Net income attributable to Waste Management, Inc. | $2,304 | $2,238 | $1,816",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Dividend payout ratio for fiscal 2023: {c3}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b2cf851d76459107e7e9f4bcff87fe8ea91214d72846bac8d3b07ff2d5061475",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001948980",
+    "input_tokens": 23598,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2989
+  }
+}

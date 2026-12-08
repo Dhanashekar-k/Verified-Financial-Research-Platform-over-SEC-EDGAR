@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report Lennar's revenue for fiscal year 2027, so no figure is stated.",
+    "caveats": [
+      "No XBRL revenue fact was found for FY2027 (no RevenueFromContractWithCustomerExcludingAssessedTax or Revenues fact)."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages report Lennar total revenues and revenues from home sales for fiscal years 2020 through 2025, including fiscal 2025 figures for the year ended November 30, 2025."
+      ],
+      "missing": [
+        "Lennar fiscal year 2027 revenue, from an XBRL revenue fact or a filing covering fiscal 2027."
+      ],
+      "reason": "No passage or numeric result addresses Lennar's fiscal year 2027 revenue; the material covers fiscal years 2020 through 2025 only."
+    }
+  },
+  "request_key": "fb0a5be410d540f62665e31e0d5a494eeba03b5cda560cb08d49e0433ad7ede4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000642585",
+    "input_tokens": 8826,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 730
+  }
+}

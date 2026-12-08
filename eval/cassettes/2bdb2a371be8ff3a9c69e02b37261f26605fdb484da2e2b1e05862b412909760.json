@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Comcast's cash and cash equivalents were $4,749 million at December 31, 2022 [1], the latest figure in the material; the passages contain no September 30, 2022 (Q3 FY2022) balance.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Q3 FY2022 (September 30, 2022) balance is not in the passages; the figure given is the December 31, 2022 year-end balance",
+      "Excludes restricted cash of $33 million at year-end 2022"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001166691-23-000010#8#0125",
+          "quote": "Cash and cash equivalents | $4,749 | $8,711",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents at December 31, 2022 were $4,749 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2bdb2a371be8ff3a9c69e02b37261f26605fdb484da2e2b1e05862b412909760",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000953580",
+    "input_tokens": 12045,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1318
+  }
+}

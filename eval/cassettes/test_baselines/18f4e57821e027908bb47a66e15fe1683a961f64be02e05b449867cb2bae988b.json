@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Capital expenditure intensity was about 15.3% for 2022. Property additions (capital expenditures) were $1,948 million [56] and railway operating revenues were $12,745 million [49], so $1,948 / $12,745 \u2248 15.3%. This uses property additions as the capital expenditure measure.",
+    "caveats": [
+      "Capital expenditures are taken as property additions from the cash flow statement; the filing does not define a separate capital expenditure figure."
+    ],
+    "claims": [
+      {
+        "display": "15.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000702165-23-000010#8#0014",
+          "quote": "Property additions | (1,948) | (1,470) | (1,494)",
+          "type": "chunk"
+        },
+        "text": "Capital expenditure intensity for 2022 (property additions divided by railway operating revenues) was about 15.3%.",
+        "unit": "percent",
+        "value": "15.28"
+      },
+      {
+        "display": "$1,948 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000702165-23-000010#8#0014",
+          "quote": "Property additions | (1,948) | (1,470) | (1,494)",
+          "type": "chunk"
+        },
+        "text": "Property additions (capital expenditures) in 2022 were $1,948 million.",
+        "unit": "USD millions",
+        "value": "1948"
+      },
+      {
+        "display": "$12,745 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000702165-23-000010#8#0007",
+          "quote": "Railway operating revenues | $12,745 | $11,142 | $9,789",
+          "type": "chunk"
+        },
+        "text": "Railway operating revenues in 2022 were $12,745 million.",
+        "unit": "USD millions",
+        "value": "12745"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "18f4e57821e027908bb47a66e15fe1683a961f64be02e05b449867cb2bae988b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003277535",
+    "input_tokens": 58719,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1297
+  }
+}

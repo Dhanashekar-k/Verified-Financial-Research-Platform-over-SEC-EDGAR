@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Fortive's fiscal 2021 operating income or interest expense, so I can't compute its interest coverage ratio.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Fortive recorded an income tax benefit of $86 million in 2021 related to released uncertain tax position reserves, included in earnings from discontinued operations [8ish: chunk 0000723531 and 0001659166-23-000080 notes].",
+        "Fortive's Environmental & Applied Solutions business had sales of approximately $4.8 billion for the year ended December 31, 2022."
+      ],
+      "missing": [
+        "Fortive's consolidated operating income (operating profit) for fiscal year 2021.",
+        "Fortive's interest expense for fiscal year 2021.",
+        "The Fortive FY2021 consolidated statement of earnings or MD&A results-of-operations table."
+      ],
+      "reason": "None of the passages give Fortive's fiscal 2021 operating income or interest expense. The Fortive passages cover other topics, such as the discontinued-operations tax benefit and the 2022 Environmental & Applied Solutions sales, and the interest expense tables belong to other companies."
+    }
+  },
+  "request_key": "333b09f5af531828127a910e6ed512c77b57ca2031cd1f484bd4412ac44e1a61",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000809335",
+    "input_tokens": 12295,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 709
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The question assumes a decline, but cost of revenue did not fall in FY2022. It rose by {c2}, which is growth of {c1} from FY2021 [1][2]. The filing text attributes higher operating costs to higher labor, food, and repairs and maintenance costs [3], though it does not quantify cost of revenue by cause.",
+    "caveats": [
+      "The question presumes a decline, but the figures show an increase in cost of revenue for FY2022.",
+      "Growth is measured from FY2021.",
+      "The cause given in the filing text (labor, food, and repairs and maintenance) is read from the filing text, not from XBRL, and is stated for operating costs generally rather than for cost of revenue specifically."
+    ],
+    "claims": [
+      {
+        "display": "11.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-3463875657635456433 - f:2918156309527767783) / f:2918156309527767783",
+          "fact_ids": [
+            -3463875657635456433,
+            2918156309527767783
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue grew {c1} in FY2022 compared with FY2021.",
+        "unit": "ratio",
+        "value": "0.1160150476089483873220402985"
+      },
+      {
+        "display": "$89.7 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3463875657635456433 - f:2918156309527767783",
+          "fact_ids": [
+            -3463875657635456433,
+            2918156309527767783
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue increased by {c2} in FY2022 from FY2021.",
+        "unit": "USD",
+        "value": "89712000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-002794#7#0030",
+          "quote": "higher costs of labor, food, and repairs and maintenance",
+          "type": "chunk"
+        },
+        "text": "Management attributed the rise in operating costs to higher costs of labor, food, and repairs and maintenance.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "420cd92e26e627f93cc6af0ebf58f248e49958e79e74c48975f224c74f24349f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002133980",
+    "input_tokens": 30573,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2334
+  }
+}

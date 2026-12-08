@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ross Stores' debt-to-assets ratio for fiscal 2021 (ended January 29, 2022) is about 17.98%. Current debt is zero, since the current portion of long-term debt is shown as \"\u2014\" [40]. Long-term debt is $2,452.3 million [40] and total assets are $13,640.3 million [39], so $2,452.3 / $13,640.3 \u2248 17.98%.",
+    "caveats": [
+      "Current debt is taken as zero because the current portion of long-term debt is shown as \"\u2014\" at January 29, 2022. Total long-term debt of $2,452,325 thousand is used as the noncurrent figure."
+    ],
+    "claims": [
+      {
+        "display": "17.98%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000745732-22-000014#8#0006",
+          "quote": "Long-term debt | 2,452,325 | 2,448,175",
+          "type": "chunk"
+        },
+        "text": "Ross Stores' debt-to-assets ratio for fiscal 2021 was about 17.98%, calculated as (current debt of zero plus long-term debt of $2,452,325 thousand) divided by total assets of $13,640,256 thousand.",
+        "unit": "percent",
+        "value": "17.98"
+      },
+      {
+        "display": "$2,452.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000745732-22-000014#8#0006",
+          "quote": "Long-term debt | 2,452,325 | 2,448,175",
+          "type": "chunk"
+        },
+        "text": "Long-term debt as of January 29, 2022 was $2,452,325 thousand.",
+        "unit": "USD thousands",
+        "value": "2452325"
+      },
+      {
+        "display": "$13,640.3 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000745732-22-000014#8#0005",
+          "quote": "Total assets | $13,640,256 | $12,717,867",
+          "type": "chunk"
+        },
+        "text": "Total assets as of January 29, 2022 were $13,640,256 thousand.",
+        "unit": "USD thousands",
+        "value": "13640256"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f1db69c919a9a9ea17090c9d736bae9d85d5d9debc2f2386a53d86938b83298f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002773335",
+    "input_tokens": 47390,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1546
+  }
+}

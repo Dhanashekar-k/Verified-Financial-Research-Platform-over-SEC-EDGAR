@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'lowest SG&A' as a comparison of SG&A across the three companies in fiscal 2022.",
+      "Read 'total current assets at the end of fiscal 2022' as current assets for fiscal 2022 for the company with the lowest SG&A."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Costco"
+      },
+      {
+        "cik": null,
+        "mention": "Williams-Sonoma"
+      },
+      {
+        "cik": null,
+        "mention": "Ulta Beauty"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "sga",
+      "current_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3d715e8f74084e76c5ea13dda69d1e3d3f29e25e0d22aed8a967527c1960ffcb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166895",
+    "input_tokens": 72,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 532
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not contain EMCOR Group's net income for FY2027. The latest fiscal year covered by the passages is FY2025, and no net income figure for FY2027 appears in them.",
+    "caveats": [
+      "No XBRL NetIncomeLoss fact was found for FY2027."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net income attributable to EMCOR Group, Inc. appears in the passages for fiscal years 2018 through 2024, with the latest annual income statement in the material covering FY2024.",
+        "The filing text also covers the FY2025 income tax provision, but not FY2025 net income."
+      ],
+      "missing": [
+        "A FY2027 net income figure from an EMCOR filing covering that fiscal year (for example, a 10-K for FY2027)."
+      ],
+      "reason": "No passage or numeric result addresses EMCOR's FY2027 net income, and no XBRL net income fact exists for that period."
+    }
+  },
+  "request_key": "d46bd42dafaec395e9b567ccf51eba4571827bc1f0920f017068f9b9de4f9d25",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000714380",
+    "input_tokens": 9001,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 970
+  }
+}

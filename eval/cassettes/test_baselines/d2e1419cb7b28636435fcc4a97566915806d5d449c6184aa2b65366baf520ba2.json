@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net income attributable to Royal Caribbean Cruises Ltd. rose from $2,877 million in 2024 to $4,268 million in 2025, an increase of about 48.3% [8].",
+    "caveats": [
+      "Based on net income attributable to Royal Caribbean Cruises Ltd., not total net income including noncontrolling interest."
+    ],
+    "claims": [
+      {
+        "display": "48.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000884887-26-000007#7#0030",
+          "quote": "Net Income attributable to Royal Caribbean Cruises Ltd. | $4,268 | $2,877 | $1,697",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Royal Caribbean Cruises Ltd. grew by about 48.3% from FY2024 to FY2025.",
+        "unit": "percent",
+        "value": "48.3"
+      },
+      {
+        "display": "$4,268 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000884887-26-000007#7#0030",
+          "quote": "Net Income attributable to Royal Caribbean Cruises Ltd. | $4,268 | $2,877 | $1,697",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Royal Caribbean Cruises Ltd. for FY2025 was $4,268 million.",
+        "unit": "USD millions",
+        "value": "4268"
+      },
+      {
+        "display": "$2,877 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000884887-26-000007#7#0030",
+          "quote": "Net Income attributable to Royal Caribbean Cruises Ltd. | $4,268 | $2,877 | $1,697",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Royal Caribbean Cruises Ltd. for FY2024 was $2,877 million.",
+        "unit": "USD millions",
+        "value": "2877"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d2e1419cb7b28636435fcc4a97566915806d5d449c6184aa2b65366baf520ba2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000927135",
+    "input_tokens": 11021,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1435
+  }
+}

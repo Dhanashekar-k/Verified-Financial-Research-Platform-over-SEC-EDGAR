@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Based only on the material provided, Airbnb had the highest 2021 net cash provided by operating activities of the companies whose figures appear in it [1], ahead of Datadog [2]. The material gives no 2021 operating cash flow for TKO Group Holdings, so Airbnb's lead over TKO cannot be confirmed, and the FIS passage gives only a change, not a total. Airbnb's 2021 figure was later revised, and the material does not give Airbnb's total stockholders' equity at the end of fiscal 2021 or any company's, so that part of the question is unanswered.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No 2021 operating cash flow figure for TKO Group Holdings appears in the material, so it cannot be ranked against Airbnb.",
+      "FIS's passage gives only an increase in 2021 cash flows from operations, not the total, so it cannot be ranked.",
+      "Airbnb's 2021 operating cash flow was revised in its FY2022 10-K, which states that 2021 operating cash flows were understated by $123.0 million; the figure above is as originally reported.",
+      "Total stockholders' equity at the end of fiscal 2021 is not stated in the material for any of the four companies."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001559720-22-000006#7#0014",
+          "quote": "Net cash provided by (used in) operating activities | $222,727 | $(629,732) | $2,189,694",
+          "type": "chunk"
+        },
+        "text": "Airbnb reported net cash provided by operating activities of $2,189,694 thousand for 2021, as originally reported.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001561550-22-000009#7#0002",
+          "quote": "Our operating cash flow was $286.5 million, $109.1 million and $24.2 million for the years ended December 31, 2021, 2020 and 2019",
+          "type": "chunk"
+        },
+        "text": "Datadog reported operating cash flow of $286.5 million for the year ended December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "577a9e0fd6dfdd8f860f6b0a5ebea10837d5b5ffae08de0005a93b623c171249",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001440880",
+    "input_tokens": 12911,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3094
+  }
+}

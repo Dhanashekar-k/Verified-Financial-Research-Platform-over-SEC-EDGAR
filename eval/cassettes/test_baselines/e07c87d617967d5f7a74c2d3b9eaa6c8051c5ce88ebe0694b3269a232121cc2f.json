@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the figures needed to compute days sales outstanding for CMS Energy in fiscal 2022, so I cannot provide a DSO number.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "CMS Energy's FY2022 total net deferred income tax liabilities were $(2,585) million [5]",
+        "CMS Energy's FY2022 utility plant assets were $8,785 million [24]"
+      ],
+      "missing": [
+        "CMS Energy's 2022 total operating revenue (or utility sales revenue) for fiscal year 2022",
+        "CMS Energy's accounts receivable balance at December 31, 2022 (and at December 31, 2021 if an average is used)",
+        "The company's stated DSO formula or day-count convention, if it differs from the standard calculation"
+      ],
+      "reason": "DSO requires CMS Energy's 2022 accounts receivable and operating revenue, and none of the passages report either figure. The passages cover credit facilities, employee counts, deferred taxes, debt, stock returns, and plant assets."
+    }
+  },
+  "request_key": "e07c87d617967d5f7a74c2d3b9eaa6c8051c5ce88ebe0694b3269a232121cc2f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000428035",
+    "input_tokens": 5744,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 494
+  }
+}

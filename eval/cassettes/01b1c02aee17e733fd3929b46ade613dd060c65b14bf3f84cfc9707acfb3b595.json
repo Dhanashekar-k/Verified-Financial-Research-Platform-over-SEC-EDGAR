@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal Holdings' FY2022 revenue was higher, at {c1} [1], compared with {c2} [2] for ROLLINS INC, a difference of {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$27.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5993105927676714796",
+          "fact_ids": [
+            5993105927676714796
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal Holdings, Inc. FY2022 revenue was {c1}.",
+        "unit": "USD",
+        "value": "27518000000.0000"
+      },
+      {
+        "display": "$2.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7283320873928512886",
+          "fact_ids": [
+            -7283320873928512886
+          ],
+          "type": "expr"
+        },
+        "text": "ROLLINS INC FY2022 revenue was {c2}.",
+        "unit": "USD",
+        "value": "2695823000.0000"
+      },
+      {
+        "display": "$24.8 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5993105927676714796 - f:-7283320873928512886",
+          "fact_ids": [
+            5993105927676714796,
+            -7283320873928512886
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal Holdings' FY2022 revenue exceeded ROLLINS INC's by {c3}.",
+        "unit": "USD",
+        "value": "24822177000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "01b1c02aee17e733fd3929b46ade613dd060c65b14bf3f84cfc9707acfb3b595",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000359280",
+    "input_tokens": 644,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1221
+  }
+}

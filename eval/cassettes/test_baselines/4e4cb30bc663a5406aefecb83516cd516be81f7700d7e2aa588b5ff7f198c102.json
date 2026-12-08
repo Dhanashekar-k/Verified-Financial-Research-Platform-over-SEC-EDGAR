@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a full ranking. They give EMCOR Group's fiscal 2023 operating income of $875,756 thousand [15], but contain no fiscal 2023 operating income for Quanta Services, Comfort Systems USA, or Jacobs Solutions. The Jacobs passages are stock performance tables only [10][11].",
+    "caveats": [
+      "Only EMCOR's operating income is directly supported by the passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "EMCOR Group fiscal 2023 operating income was $875,756 thousand [15].",
+        "An unnamed company's fiscal 2023 operating income was $3,823,112 thousand [24], but the passage does not name the company.",
+        "Jacobs Solutions appears only in stock performance tables [10][11], with no operating income figures."
+      ],
+      "missing": [
+        "Fiscal 2023 operating income for Quanta Services.",
+        "Fiscal 2023 operating income for Comfort Systems USA.",
+        "Fiscal 2023 operating income for Jacobs Solutions.",
+        "Confirmation of which company the unnamed passage [24] belongs to."
+      ],
+      "reason": "The passages lack fiscal 2023 operating income for three of the four companies, so a ranking cannot be built from them."
+    }
+  },
+  "request_key": "4e4cb30bc663a5406aefecb83516cd516be81f7700d7e2aa588b5ff7f198c102",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000679835",
+    "input_tokens": 8340,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 982
+  }
+}

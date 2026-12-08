@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Airbnb's FY2021 operating income as originally reported was $429.3 million [1]. The figure was later restated to $429.0 million [2].",
+    "caveats": [
+      "FY2021 operating income was later restated; the originally filed figure is $429.3 million and the latest restated figure is $429.0 million."
+    ],
+    "claims": [
+      {
+        "display": "$429.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7337544447210922799",
+          "fact_ids": [
+            7337544447210922799
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb, Inc. operating income for FY2021, as originally reported, was $429.3 million.",
+        "unit": "USD",
+        "value": "429317000.0000"
+      },
+      {
+        "display": "$429.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6738535472472972478",
+          "fact_ids": [
+            6738535472472972478
+          ],
+          "type": "expr"
+        },
+        "text": "The latest restated operating income for Airbnb, Inc. FY2021 is $429.0 million.",
+        "unit": "USD",
+        "value": "429000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1b180bee3fe4fd95b0329a90c5a72d51c06885a77693e8dd7310f0bf98ff5cc7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000233385",
+    "input_tokens": 407,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 777
+  }
+}

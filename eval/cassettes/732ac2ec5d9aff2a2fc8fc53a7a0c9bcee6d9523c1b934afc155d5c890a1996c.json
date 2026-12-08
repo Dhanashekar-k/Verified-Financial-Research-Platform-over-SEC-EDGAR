@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Archer-Daniels-Midland Co had the highest long-term debt at the end of fiscal 2021 among the four companies, at {c1} [1]. Its interest expense for fiscal year 2021 was {c2} [2].",
+    "caveats": [
+      "Albemarle Corp has no interest expense fact in the XBRL data for FY2021, so its interest expense could not be compared; its long-term debt ($2.0 billion) is below Archer-Daniels-Midland's, so the ranking is unaffected.",
+      "Figures are for fiscal year 2021 as named in the question."
+    ],
+    "claims": [
+      {
+        "display": "$8.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3373047197118404863",
+          "fact_ids": [
+            -3373047197118404863
+          ],
+          "type": "expr"
+        },
+        "text": "Archer-Daniels-Midland Co long-term debt at the end of FY2021 was {c1}",
+        "unit": "USD",
+        "value": "8011000000.0000"
+      },
+      {
+        "display": "$265.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3772490618741659943",
+          "fact_ids": [
+            3772490618741659943
+          ],
+          "type": "expr"
+        },
+        "text": "Archer-Daniels-Midland Co interest expense in fiscal year 2021 was {c2}",
+        "unit": "USD",
+        "value": "265000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "732ac2ec5d9aff2a2fc8fc53a7a0c9bcee6d9523c1b934afc155d5c890a1996c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000359730",
+    "input_tokens": 1518,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1048
+  }
+}

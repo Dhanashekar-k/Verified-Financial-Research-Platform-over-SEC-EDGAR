@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not contain a cost of revenue figure for Blackstone for FY2021.",
+    "caveats": [
+      "Cost of revenue was not found as an XBRL fact or in the filing passages; Blackstone's income statement presents expenses by category rather than as cost of revenue."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2021 Consolidated Statements of Operations passage shows a Total Expenses line and a Total Compensation and Benefits line, which are not cost of revenue measures.",
+        "The filings show Management and Advisory Fees, Incentive Fees and Investment Income as revenue lines, with no cost of revenue line."
+      ],
+      "missing": [
+        "A reported cost of revenue or cost of goods sold line for FY2021 in the Blackstone filings, or a passage that defines one."
+      ],
+      "reason": "No passage or numeric result reports a cost of revenue figure for Blackstone in FY2021, and the XBRL lookup found no CostOfRevenue or CostOfGoodsAndServicesSold fact."
+    }
+  },
+  "request_key": "1f21abac10b7ff6a3e962b53db2b728033abd20ff8fd476bb4ef3bc5dc77c7d9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001198680",
+    "input_tokens": 19017,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 904
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM's FY2022 interest coverage ratio was about 2.42x, using operating income of $1.44 billion [11] as the EBIT proxy and interest expense, net of amounts capitalized, of $594.95 million [11]. The passages do not report an Adjusted EBIT figure, so this uses operating income instead.",
+    "caveats": [
+      "Adjusted EBIT is not defined or reported in the passages; operating income of $1,439,372 thousand was used as the closest available EBIT measure, so the result may differ from a true Adjusted EBIT coverage ratio.",
+      "Interest expense is the FY2022 figure net of amounts capitalized, as reported in the consolidated statement of operations."
+    ],
+    "claims": [
+      {
+        "display": "$1.44 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p11",
+          "quote": "1,439,372",
+          "type": "chunk"
+        },
+        "text": "MGM's FY2022 operating income was $1,439,372 thousand (about $1.44 billion).",
+        "unit": "USD thousands",
+        "value": "1439372"
+      },
+      {
+        "display": "$594.95 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p11",
+          "quote": "594,954",
+          "type": "chunk"
+        },
+        "text": "MGM's FY2022 interest expense, net of amounts capitalized, was $594,954 thousand (about $594.95 million).",
+        "unit": "USD thousands",
+        "value": "594954"
+      },
+      {
+        "display": "2.42x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022Q4_EARNINGS#p11",
+          "quote": "1,439,372",
+          "type": "chunk"
+        },
+        "text": "MGM's FY2022 interest coverage ratio, using operating income as EBIT and interest expense, net of amounts capitalized, as the denominator, was about 2.42x.",
+        "unit": "ratio",
+        "value": "2.42"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e2a2d7001b321bb62274d00caccc47dc86a509bfd75b957aeed6b3a358f45b16",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001590385",
+    "input_tokens": 20876,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2117
+  }
+}

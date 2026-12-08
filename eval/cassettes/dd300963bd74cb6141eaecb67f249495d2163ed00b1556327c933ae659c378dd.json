@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Rank the four companies by operating income in fiscal 2023, then report accounts receivable for the top company at fiscal year end 2023.",
+      "Read 'accounts receivable' as accounts receivable, net."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Jacobs Solutions Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Quanta Services"
+      },
+      {
+        "cik": null,
+        "mention": "EMCOR Group"
+      },
+      {
+        "cik": null,
+        "mention": "Comfort Systems USA"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income",
+      "receivables"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "dd300963bd74cb6141eaecb67f249495d2163ed00b1556327c933ae659c378dd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000161995",
+    "input_tokens": 89,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 509
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the first and last of them' as HASBRO, INC. and 3M CO, the first and last companies in the previous ranking.",
+      "Read 'noncurrent long-term debt' as the long_term_debt metric."
+    ],
+    "companies": [
+      {
+        "cik": 46080,
+        "mention": "HASBRO, INC."
+      },
+      {
+        "cik": 66740,
+        "mention": "3M CO"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "b7e391a27be8d8d0b93a52c8b4c3072882b3fe76d7a9195d2f98bd1050e271c0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000180670",
+    "input_tokens": 256,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 546
+  }
+}

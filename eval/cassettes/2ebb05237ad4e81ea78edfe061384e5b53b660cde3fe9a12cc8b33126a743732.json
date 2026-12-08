@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. JnJ's net margin (net earnings as a percent of sales) rose by 0.1 percentage points from Q2 FY2022 to Q2 FY2023 [1]. Revenue for both quarters was later restated, and the figures used are as originally filed.",
+    "caveats": [
+      "Revenue for Q2 FY2023 was restated after filing; the figure used is as originally filed, and no restated value is given.",
+      "Revenue for Q2 FY2022 was restated after filing; the figure used is as originally filed, and no restated value is given."
+    ],
+    "claims": [
+      {
+        "display": "0.1 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-370527672843361461 / f:9129827305824790931) - (f:6974203195762901673 / f:5324148118475017985)",
+          "fact_ids": [
+            -370527672843361461,
+            9129827305824790931,
+            6974203195762901673,
+            5324148118475017985
+          ],
+          "type": "expr"
+        },
+        "text": "Johnson & Johnson's net margin changed by 0.1 percentage points from Q2 FY2022 to Q2 FY2023.",
+        "unit": "ratio",
+        "value": "0.0010721252331504657464907981"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2ebb05237ad4e81ea78edfe061384e5b53b660cde3fe9a12cc8b33126a743732",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000254085",
+    "input_tokens": 496,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 842
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Netflix's diluted earnings per share for Q1 2021. The only Netflix data is from its FY2017 10-K, which reports annual figures for 2015 to 2017 [8]. Those figures are annual, not quarterly, and do not cover 2021.",
+    "caveats": [
+      "The annual figures in [8] are for different periods and should not be used as a Q1 2021 answer."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Netflix FY2017 10-K: annual diluted EPS of $1.25 (2017), $0.43 (2016) and $0.28 (2015) [8]."
+      ],
+      "missing": [
+        "Netflix's Q1 2021 quarterly report (Form 10-Q) or another source showing three-month diluted EPS for the quarter ended March 31, 2021."
+      ],
+      "reason": "No passage reports Netflix's Q1 2021 diluted EPS. The only Netflix passage covers fiscal years 2015 to 2017 and gives annual figures."
+    }
+  },
+  "request_key": "89cfb5c0efa06ed4a6e48a3926e8a5bb333b09230e85d28b8b11d68f78b4f942",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000392285",
+    "input_tokens": 4679,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 564
+  }
+}

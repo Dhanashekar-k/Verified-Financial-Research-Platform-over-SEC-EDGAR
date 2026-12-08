@@ -1,0 +1,36 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "contradiction": false,
+    "points": [
+      {
+        "covered": true,
+        "index": 0
+      },
+      {
+        "covered": false,
+        "index": 1
+      },
+      {
+        "covered": false,
+        "index": 2
+      },
+      {
+        "covered": false,
+        "index": 3
+      }
+    ],
+    "reason": "The answer covers the local-currency debt natural hedge, but omits IMI/IMIM foreign-currency borrowing for intercompany financing, the GBP Notes and AUD Term Loan examples, and the Euro net investment cross-currency swaps with AOCI treatment (it only mentions net investment hedge swaps generically, which is too vague)."
+  },
+  "request_key": "c751fe62b6a8d66a71b1817da3957f814433993b42ae9b3b0b53a071062d1727",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 683,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00135115",
+    "input_tokens": 392,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 185
+  }
+}

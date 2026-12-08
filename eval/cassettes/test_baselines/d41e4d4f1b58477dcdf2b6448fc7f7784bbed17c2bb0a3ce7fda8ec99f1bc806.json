@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2015 D&A of $167 million [1] divided by FY2015 net revenue of $3,991 million [2] gives a D&A margin of about 4.18%.",
+    "caveats": [
+      "Computed without external data, from the cash flow statement D&A line and the income statement net revenue line only."
+    ],
+    "claims": [
+      {
+        "display": "$167 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p60",
+          "quote": "Depreciation and amortization",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization for FY2015 was $167 million.",
+        "unit": "USD millions",
+        "value": "167"
+      },
+      {
+        "display": "$3,991 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p56",
+          "quote": "Net revenue",
+          "type": "chunk"
+        },
+        "text": "Net revenue for FY2015 was $3,991 million.",
+        "unit": "USD millions",
+        "value": "3991"
+      },
+      {
+        "display": "4.18%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p60",
+          "quote": "Depreciation and amortization",
+          "type": "chunk"
+        },
+        "text": "AMD's FY2015 depreciation and amortization margin, D&A divided by net revenue, was about 4.18%.",
+        "unit": "percent",
+        "value": "4.18"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d41e4d4f1b58477dcdf2b6448fc7f7784bbed17c2bb0a3ce7fda8ec99f1bc806",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.067936425",
+    "input_tokens": 265324,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1215
+  }
+}

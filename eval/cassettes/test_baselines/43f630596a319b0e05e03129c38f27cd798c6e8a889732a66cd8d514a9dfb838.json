@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, in part. Boeing's FY2022 filing describes legal actions tied to the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents [19]. It says the company settled a shareholder derivative lawsuit, receiving $219 in Q2 2022, and settled an SEC investigation in September 2022 with a $200 earnings charge [19]. The passages do not give the current status of the remaining accident-related suits, so their ongoing materiality cannot be confirmed. Other FY2022 litigation in the passages (the Sherman RICO case, the airline-ticket class action, and the derivative action) comes from American Airlines' filing, not Boeing's, so I excluded it [7][9][10].",
+    "caveats": [
+      "Passages [7], [9] and [10] are from American Airlines' FY2022 filing (CIK 0000092380), not Boeing's, so they were not used to describe Boeing's litigation.",
+      "The FY2022 Boeing passage does not state the current status of the accident-related lawsuits, so whether they are still ongoing cannot be confirmed from these passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#8#0187",
+          "quote": "Multiple legal actions have been filed against us as a result of the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302.",
+          "type": "chunk"
+        },
+        "text": "Boeing's FY2022 filing reports multiple legal actions filed against the company arising from the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$219 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#8#0187",
+          "quote": "that resulted in the Company receiving $219 in the second quarter of 2022",
+          "type": "chunk"
+        },
+        "text": "Boeing received $219 million in the second quarter of 2022 from a proposed settlement with plaintiffs in a shareholder derivative lawsuit.",
+        "unit": "USD millions",
+        "value": "219"
+      },
+      {
+        "display": "$200 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#8#0187",
+          "quote": "which resulted in an earnings charge of $200 that was paid in October 2022",
+          "type": "chunk"
+        },
+        "text": "Boeing settled an SEC investigation related to the 737 MAX accidents in September 2022, resulting in a $200 million earnings charge paid in October 2022.",
+        "unit": "USD millions",
+        "value": "200"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "43f630596a319b0e05e03129c38f27cd798c6e8a889732a66cd8d514a9dfb838",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001355835",
+    "input_tokens": 15795,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2195
+  }
+}

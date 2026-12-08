@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco Corp's dividends paid decreased by 0.8% from FY2024 to FY2025 [1]. In dollar terms, the decrease was $8.0 million [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-0.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7567688918479124695 - f:6115759817718622592) / f:6115759817718622592",
+          "fact_ids": [
+            7567688918479124695,
+            6115759817718622592
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco Corp's dividends paid changed by -0.8% from FY2024 to FY2025.",
+        "unit": "ratio",
+        "value": "-0.007936507936507936507936507937"
+      },
+      {
+        "display": "-$8.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7567688918479124695 - f:6115759817718622592",
+          "fact_ids": [
+            7567688918479124695,
+            6115759817718622592
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco Corp's dividends paid changed by -$8.0 million from FY2024 to FY2025.",
+        "unit": "USD",
+        "value": "-8000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9a65fc94fe7867abec31504df21a4b48dde9ece5aef2c192e6e3091500272199",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000268885",
+    "input_tokens": 597,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 881
+  }
+}

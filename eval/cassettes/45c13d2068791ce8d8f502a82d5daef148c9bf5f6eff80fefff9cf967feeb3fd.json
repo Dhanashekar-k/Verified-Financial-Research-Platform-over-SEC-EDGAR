@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills's FY2020 working capital ratio, total current assets divided by total current liabilities at May 31, 2020, was {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001193125-20-186469#8#0009",
+              "fact_id": null,
+              "number": "5,121.3",
+              "quote": "Total current assets | 5,121.3",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001193125-20-186469#8#0009",
+              "fact_id": null,
+              "number": "7,491.5",
+              "quote": "Total current liabilities | 7,491.5",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Working capital ratio at May 31, 2020 (total current assets divided by total current liabilities): {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "45c13d2068791ce8d8f502a82d5daef148c9bf5f6eff80fefff9cf967feeb3fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002001230",
+    "input_tokens": 32923,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1333
+  }
+}

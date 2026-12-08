@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal's FY2022 total liabilities, as originally reported, were $58.4 billion [1]. This figure was later restated; the latest restated value is also $58.4 billion [2].",
+    "caveats": [
+      "The FY2022 total liabilities figure was restated; the restated value is shown separately from the originally filed figure."
+    ],
+    "claims": [
+      {
+        "display": "$58.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3420619247701083097",
+          "fact_ids": [
+            3420619247701083097
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal Holdings, Inc. total liabilities for FY2022, as originally reported, were $58.4 billion.",
+        "unit": "USD",
+        "value": "58443000000.0000"
+      },
+      {
+        "display": "$58.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3607616086026157300",
+          "fact_ids": [
+            -3607616086026157300
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal Holdings, Inc. total liabilities for FY2022, as later restated, were $58.4 billion.",
+        "unit": "USD",
+        "value": "58350000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1ae1f190457134dab14607acba97bb6fa01ba407c2c282395ef55656842cbb87",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000215035",
+    "input_tokens": 405,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 704
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PTC's free cash flow for fiscal year 2022 (year ended September 30, 2022) was {c1} million, calculated as cash flow from operations less capital expenditure [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are for the fiscal year ended September 30, 2022, as reported in the FY2022 Form 10-K table (in millions)"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-22-025211#7#0038",
+              "fact_id": null,
+              "number": "435.3",
+              "quote": "Cash flow from operations | $435.3 | $368.8",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-22-025211#7#0038",
+              "fact_id": null,
+              "number": "19.5",
+              "quote": "Capital expenditure | (19.5) | (24.7)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "PTC's free cash flow for fiscal year 2022 was {c1} million, calculated as cash flow from operations less capital expenditure.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "06f679bf0b44d6a0594f9bf25fa2d76304a5a3f5ed1d15a5a47a14ba3fe41feb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001218680",
+    "input_tokens": 13772,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2033
+  }
+}

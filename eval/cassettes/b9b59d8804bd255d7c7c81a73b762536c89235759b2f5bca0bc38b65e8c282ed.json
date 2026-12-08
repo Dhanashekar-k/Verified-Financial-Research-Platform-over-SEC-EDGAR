@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser Co had the highest cost of revenue of {c1} in fiscal 2022 [1]. Its total liabilities at the end of fiscal 2022 were {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$6.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1080982551510148799",
+          "fact_ids": [
+            1080982551510148799
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co's cost of revenue in FY2022 was {c1}, the highest of the three companies.",
+        "unit": "USD",
+        "value": "6564000000.0000"
+      },
+      {
+        "display": "$6.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3564002542885591045",
+          "fact_ids": [
+            3564002542885591045
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co's total liabilities at the end of FY2022 were {c2}.",
+        "unit": "USD",
+        "value": "6591000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b9b59d8804bd255d7c7c81a73b762536c89235759b2f5bca0bc38b65e8c282ed",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000323430",
+    "input_tokens": 1247,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 957
+  }
+}

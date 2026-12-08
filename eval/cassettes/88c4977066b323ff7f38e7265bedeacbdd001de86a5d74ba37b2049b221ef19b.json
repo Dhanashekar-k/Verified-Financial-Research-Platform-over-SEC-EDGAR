@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cash and cash equivalents moved in both directions over the period, so the trend is mixed. They were {c1} at the end of FY2021 [1], rose to {c2} at the end of FY2022 [2], and then fell to {c3} at the end of FY2023 [3]. There was one year-over-year increase (FY2021 to FY2022) and one decrease (FY2022 to FY2023). The peak was at the end of FY2022 [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4014803194755941276",
+          "fact_ids": [
+            4014803194755941276
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2021 were {c1}.",
+        "unit": "USD",
+        "value": "1854000000.0000"
+      },
+      {
+        "display": "$6.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5826496649705720654",
+          "fact_ids": [
+            -5826496649705720654
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2022 were {c2}, the highest of the three years.",
+        "unit": "USD",
+        "value": "6311000000.0000"
+      },
+      {
+        "display": "$5.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3814125220177351532",
+          "fact_ids": [
+            -3814125220177351532
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2023 were {c3}.",
+        "unit": "USD",
+        "value": "5105000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "88c4977066b323ff7f38e7265bedeacbdd001de86a5d74ba37b2049b221ef19b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000367530",
+    "input_tokens": 654,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1252
+  }
+}

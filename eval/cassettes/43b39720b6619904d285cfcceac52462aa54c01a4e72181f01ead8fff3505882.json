@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages report income before income taxes for the years 2019 to 2022 (United States, International and total) in the 2021 and 2022 Form 10-K tables.",
+        "Passages report effective income tax rates for 2019 to 2021 and cash used by investing activities for 2020 and 2021."
+      ],
+      "missing": [
+        "The measure the follow-up question refers to, such as the prior question or the metric and company it concerns."
+      ],
+      "reason": "The question 'And the year before?' does not name a measure, and no earlier question is in the material, so no passage can be matched to what is being asked."
+    }
+  },
+  "request_key": "43b39720b6619904d285cfcceac52462aa54c01a4e72181f01ead8fff3505882",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000740930",
+    "input_tokens": 10662,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 744
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report Cisco's total assets. They contain only statement headers and captions, such as the Consolidated Statements of Comprehensive Income [1][2][3], Cash Flows [7][8], and Equity [15][16], without any balance sheet figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages identify Cisco Systems, Inc. statement titles (Comprehensive Income, Cash Flows, Equity, Operations) with the note '(in millions)' but no values."
+      ],
+      "missing": [
+        "The Consolidated Balance Sheet or a passage stating total assets for a specific fiscal year."
+      ],
+      "reason": "None of the passages contain a balance sheet or a total assets figure; they consist only of statement titles and headers."
+    }
+  },
+  "request_key": "940c1cfb16952764631cb800542dd12473321072001885c972ce1ae6a92c3d9b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000239085",
+    "input_tokens": 2675,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 352
+  }
+}

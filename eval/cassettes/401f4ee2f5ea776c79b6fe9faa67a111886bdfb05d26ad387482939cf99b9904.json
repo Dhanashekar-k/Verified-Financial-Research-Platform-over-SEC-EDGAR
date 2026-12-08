@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health's selling, general and administrative expense rose {c1} from FY2022 to FY2023, measured from FY2022 as originally filed [1]. That is an increase of {c2} [2]. Both years' SG&A figures were later restated, and the amounts above use the originally filed figures.",
+    "caveats": [
+      "SG&A for FY2023 and FY2022 was later restated; the figures used are as originally filed, and the restated values are not used here.",
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "6.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:5892834296694400593 - f:897475538113093795) / f:897475538113093795",
+          "fact_ids": [
+            5892834296694400593,
+            897475538113093795
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in SG&A from FY2022 to FY2023, as originally reported: {c1}",
+        "unit": "ratio",
+        "value": "0.06078560456440640772438007461"
+      },
+      {
+        "display": "$277.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5892834296694400593 - f:897475538113093795",
+          "fact_ids": [
+            5892834296694400593,
+            897475538113093795
+          ],
+          "type": "expr"
+        },
+        "text": "Increase in SG&A from FY2022 to FY2023, as originally reported: {c2}",
+        "unit": "USD",
+        "value": "277000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "401f4ee2f5ea776c79b6fe9faa67a111886bdfb05d26ad387482939cf99b9904",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000464030",
+    "input_tokens": 1099,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1549
+  }
+}

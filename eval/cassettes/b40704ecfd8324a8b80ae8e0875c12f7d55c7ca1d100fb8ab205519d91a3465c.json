@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Costco's working capital at fiscal year-end 2023 (September 3, 2023) was {c1} million, computed as total current assets minus total current liabilities [1].",
+    "caveats": [
+      "No XBRL figure was computed for this measure; the result is read from the filing text, not from XBRL.",
+      "Both inputs are from the balance sheet at September 3, 2023 (fiscal 2023, a 53-week year), and the amounts are in millions as declared by the statement header 'amounts in millions'."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000909832-23-000042#8#0012",
+              "fact_id": null,
+              "number": "35,879",
+              "quote": "Total current assets | 35,879 | 32,696",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000909832-23-000042#8#0012",
+              "fact_id": null,
+              "number": "33,583",
+              "quote": "Total current liabilities | 33,583 | 31,998",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Working capital at September 3, 2023 was {c1} million (total current assets minus total current liabilities).",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b40704ecfd8324a8b80ae8e0875c12f7d55c7ca1d100fb8ab205519d91a3465c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001393130",
+    "input_tokens": 19086,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1668
+  }
+}

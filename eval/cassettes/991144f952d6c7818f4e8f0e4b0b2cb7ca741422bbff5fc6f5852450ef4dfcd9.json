@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's gross margin rose from 4.8% in FY2021 [1] to 5.3% in FY2022 [2], so on these two annual figures the margin improved.",
+    "caveats": [
+      "Only two annual gross margin figures (FY2021 and FY2022) are available, so the trend is a single-year comparison.",
+      "Both gross margin values are derived ratios computed from XBRL facts.",
+      "The material contains no assessment of whether gross margin is a useful metric for an aircraft manufacturer like Boeing, so that question cannot be answered from it."
+    ],
+    "claims": [
+      {
+        "display": "4.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8398802121685501796 / f:-1054219834606735206",
+          "fact_ids": [
+            -8398802121685501796,
+            -1054219834606735206
+          ],
+          "type": "expr"
+        },
+        "text": "Boeing gross margin for FY2021 was 4.8%.",
+        "unit": "ratio",
+        "value": "0.04843785120251741964486401439"
+      },
+      {
+        "display": "5.3%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6297619435898317707 / f:3374129454924479496",
+          "fact_ids": [
+            -6297619435898317707,
+            3374129454924479496
+          ],
+          "type": "expr"
+        },
+        "text": "Boeing gross margin for FY2022 was 5.3%.",
+        "unit": "ratio",
+        "value": "0.05257626711506125390343502282"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "991144f952d6c7818f4e8f0e4b0b2cb7ca741422bbff5fc6f5852450ef4dfcd9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000379385",
+    "input_tokens": 477,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1347
+  }
+}

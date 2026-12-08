@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The trend from the end of fiscal 2021 to the end of fiscal 2023 was mixed. Cash and cash equivalents decreased in 2022 [1] and increased in 2023 [2]. The passages give only the net change in cash each year, not year-end balances, so the peak year cannot be identified. There was one year-over-year increase in the period, in 2023.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Year-end cash and cash equivalents balances were not in the passages; the trend is based on the net annual change in cash and cash equivalents, so the peak year cannot be determined",
+      "Figures are in thousands as stated in the cash flow statement"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#7#0026",
+          "quote": "Net increase (decrease) in cash and cash equivalents | $147,936 | $(1,562) | $3,880",
+          "type": "chunk"
+        },
+        "text": "Net decrease in cash and cash equivalents of $(1,562) thousand in 2022",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#7#0026",
+          "quote": "Net increase (decrease) in cash and cash equivalents | $147,936 | $(1,562) | $3,880",
+          "type": "chunk"
+        },
+        "text": "Net increase in cash and cash equivalents of $147,936 thousand in 2023",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4162aba6118830c927cd7a95a4e9b8128ec440e9732e8f550467fb211a4eeada",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001308480",
+    "input_tokens": 14613,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2224
+  }
+}

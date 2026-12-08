@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amcor's net accounts receivable at June 30, 2020 was $1,615.9 million, shown on the balance sheet as \"Trade receivables, net\" [50].",
+    "caveats": [
+      "Taken from the consolidated balance sheet line 'Trade receivables, net' as of June 30, 2020, as the question asks."
+    ],
+    "claims": [
+      {
+        "display": "$1,615.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2020_10K#p50",
+          "quote": "Trade receivables, net",
+          "type": "chunk"
+        },
+        "text": "Amcor's trade receivables, net (its net accounts receivable) at June 30, 2020 were $1,615.9 million.",
+        "unit": "USD millions",
+        "value": "1615.9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dc655e11604e6d46e601f452cd61b294fbb37999719e63e2570b3a1c33488b20",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.050443175",
+    "input_tokens": 198291,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 627
+  }
+}

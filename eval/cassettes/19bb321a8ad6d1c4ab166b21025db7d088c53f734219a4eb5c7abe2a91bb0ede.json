@@ -1,0 +1,84 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text does not describe a decline. It describes an increase: general, administrative and other expenses rose by $185.2 million, or 71%, in 2021 compared with 2020 [1]. The increase was driven mainly by amortization expense of $47.1 million tied to the Landmark and Black Creek acquisitions [2] and by placement fees of $9.6 million [3]. The XBRL figure for FY2021 selling, general and administrative expense is {c4} [4], but no prior-year figure was provided, so no decline can be measured from the material.",
+    "caveats": [
+      "The material shows an increase in general, administrative and other expenses in 2021, not a decline.",
+      "No prior-year SG&A figure was provided, so the change in the XBRL SG&A line cannot be computed.",
+      "The passage line item 'general, administrative and other expenses' may not match the XBRL SG&A line exactly.",
+      "Claims 1 to 3 were read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "General, administrative and other expenses increased by $185.2 million, or 71%, for the year ended December 31, 2021 compared to the year ended December 31, 2020.",
+          "type": "chunk"
+        },
+        "text": "General, administrative and other expenses increased by $185.2 million, or 71%, for the year ended December 31, 2021 compared to the year ended December 31, 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "These expenses were driven by amortization expense of $47.1 million for the year ended December 31, 2021 related to the intangible assets recorded in connection with the Landmark Acquisition and the Black Creek Acquisition.",
+          "type": "chunk"
+        },
+        "text": "Amortization expense of $47.1 million for 2021 related to intangible assets from the Landmark Acquisition and Black Creek Acquisition drove these expenses.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "These expenses were also driven by placement fees of $9.6 million primarily in connection to new commitments to an open-ended industrial real estate fund.",
+          "type": "chunk"
+        },
+        "text": "Placement fees of $9.6 million, mainly tied to new commitments to an open-ended industrial real estate fund, also drove these expenses.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$444.2 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-9187743500836391193",
+          "fact_ids": [
+            -9187743500836391193
+          ],
+          "type": "expr"
+        },
+        "text": "Selling, general and administrative expense for fiscal year 2021 was {c4}.",
+        "unit": "USD",
+        "value": "444178000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "19bb321a8ad6d1c4ab166b21025db7d088c53f734219a4eb5c7abe2a91bb0ede",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001589830",
+    "input_tokens": 15030,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3266
+  }
+}

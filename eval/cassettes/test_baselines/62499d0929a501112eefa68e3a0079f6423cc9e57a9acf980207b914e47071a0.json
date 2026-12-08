@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state EQT's actual reported fiscal 2023 capital expenditures. The only total is a forward-looking estimate from the FY2022 10-K: approximately $1.7 to $1.9 billion for 2023, excluding amounts attributable to noncontrolling interests and acquisitions [1]. The FY2023 10-K passage [2] gives only footnote items, such as $35.9 million of water infrastructure capex and $8.5 million attributable to noncontrolling interests, not the total.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2022 10-K guidance (chunk 0000033213-23-000008#7#0027): EQT expected 2023 total capital expenditures of approximately $1.7 to $1.9 billion, excluding amounts attributable to noncontrolling interests and acquisitions.",
+        "FY2023 10-K footnotes (chunk 0000033213-24-000008#7#0022): water infrastructure capex of $35.9 million for 2023 and capex attributable to noncontrolling interests of $8.5 million for 2023."
+      ],
+      "missing": [
+        "The total capital expenditures for fiscal 2023 as reported in EQT's FY2023 10-K (the capital expenditures table or cash flow statement total)."
+      ],
+      "reason": "The passages contain only a 2023 capital expenditure guidance range from the FY2022 10-K, not the actual reported 2023 total from the FY2023 10-K."
+    }
+  },
+  "request_key": "62499d0929a501112eefa68e3a0079f6423cc9e57a9acf980207b914e47071a0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000879385",
+    "input_tokens": 11331,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1182
+  }
+}

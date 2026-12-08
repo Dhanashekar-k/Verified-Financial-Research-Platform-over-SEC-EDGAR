@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "GWW capex for FY2022 was {c1} [1], versus {c2} [2] for DPZ, so GWW's capex was higher by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$256.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3337937567673632960",
+          "fact_ids": [
+            -3337937567673632960
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. Grainger FY2022 capex was {c1}.",
+        "unit": "USD",
+        "value": "256000000.0000"
+      },
+      {
+        "display": "$87.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3890837720957169431",
+          "fact_ids": [
+            3890837720957169431
+          ],
+          "type": "expr"
+        },
+        "text": "Domino's Pizza FY2022 capex was {c2}.",
+        "unit": "USD",
+        "value": "87234000.0000"
+      },
+      {
+        "display": "$168.8 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3337937567673632960 - f:3890837720957169431",
+          "fact_ids": [
+            -3337937567673632960,
+            3890837720957169431
+          ],
+          "type": "expr"
+        },
+        "text": "GWW FY2022 capex exceeded DPZ FY2022 capex by {c3}.",
+        "unit": "USD",
+        "value": "168766000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0b938e876264bc01789358a367a41af79bebd19414ccc321263a78c49d827235",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000317380",
+    "input_tokens": 621,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1058
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Roper Technologies' cash and cash equivalents rose by ${c1} million [1], a change of {c2} [2], from ${c3} million [3] at the end of fiscal 2021 to ${c4} million [4] at the end of fiscal 2022.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Balances are taken from the consolidated statements of cash flows in the 2022 annual report, stated in millions of dollars"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000882835-23-000016#8#0026",
+              "fact_id": null,
+              "number": "792.8",
+              "quote": "Cash and cash equivalents, end of year | $792.8 | $351.5",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000882835-23-000016#8#0026",
+              "fact_id": null,
+              "number": "351.5",
+              "quote": "Cash and cash equivalents, end of year | $792.8 | $351.5",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The change in cash and cash equivalents from the end of 2021 to the end of 2022 was {c1} million dollars.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000882835-23-000016#8#0026",
+              "fact_id": null,
+              "number": "792.8",
+              "quote": "Cash and cash equivalents, end of year | $792.8 | $351.5",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000882835-23-000016#8#0026",
+              "fact_id": null,
+              "number": "351.5",
+              "quote": "Cash and cash equivalents, end of year | $792.8 | $351.5",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The percentage change in cash and cash equivalents over that period was {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000882835-23-000016#8#0026",
+          "quote": "Cash and cash equivalents, end of year | $792.8 | $351.5",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents, end of year, for 2021 were 351.5 (in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000882835-23-000016#8#0026",
+          "quote": "Cash and cash equivalents, end of year | $792.8 | $351.5",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents, end of year, for 2022 were 792.8 (in millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "84052a3b576ad20cb41f13d9ffa1dc99c68a8782754c8fd81e692d2e45d8450b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002632030",
+    "input_tokens": 34234,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3594
+  }
+}

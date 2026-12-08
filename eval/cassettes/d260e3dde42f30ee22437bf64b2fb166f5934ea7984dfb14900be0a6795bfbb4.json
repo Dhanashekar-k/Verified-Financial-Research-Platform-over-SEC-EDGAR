@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services, Inc.'s operating income grew by 29.3% from FY2022 to FY2023 [1]. In dollar terms, the change was an increase of $255.9 million [2].",
+    "caveats": [
+      "The 29.3% growth is measured from FY2022 (the base year)."
+    ],
+    "claims": [
+      {
+        "display": "29.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-3267876705241723260 - f:-2599725083269901712) / f:-2599725083269901712",
+          "fact_ids": [
+            -3267876705241723260,
+            -2599725083269901712
+          ],
+          "type": "expr"
+        },
+        "text": "Quanta Services, Inc.'s operating income grew by 29.3% from FY2022 to FY2023.",
+        "unit": "ratio",
+        "value": "0.2934644255313293381862215587"
+      },
+      {
+        "display": "$255.9 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3267876705241723260 - f:-2599725083269901712",
+          "fact_ids": [
+            -3267876705241723260,
+            -2599725083269901712
+          ],
+          "type": "expr"
+        },
+        "text": "Quanta Services, Inc.'s operating income changed by $255.9 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "255918000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d260e3dde42f30ee22437bf64b2fb166f5934ea7984dfb14900be0a6795bfbb4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000275935",
+    "input_tokens": 618,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 905
+  }
+}

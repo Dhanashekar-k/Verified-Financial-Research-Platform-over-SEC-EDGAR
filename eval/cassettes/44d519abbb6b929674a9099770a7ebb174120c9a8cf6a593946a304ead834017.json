@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna Group's quick ratio for fiscal year 2022 is 0.61x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.61x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:6027753922333794296 - f:6786690722268633611) / f:1252077233846251404",
+          "fact_ids": [
+            6027753922333794296,
+            6786690722268633611,
+            1252077233846251404
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group's quick ratio for FY2022 is 0.61x.",
+        "unit": "ratio",
+        "value": "0.6146886899997574522787358413"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "44d519abbb6b929674a9099770a7ebb174120c9a8cf6a593946a304ead834017",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000089885",
+    "input_tokens": 297,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 225
+  }
+}

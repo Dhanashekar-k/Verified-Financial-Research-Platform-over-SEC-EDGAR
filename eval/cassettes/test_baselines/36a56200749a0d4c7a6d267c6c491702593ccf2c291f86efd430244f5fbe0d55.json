@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Microsoft's total debt decreased from $49.8 billion at June 30, 2022 to $47.2 billion at June 30, 2023 [81]. Long-term debt fell to $41,990 million from $47,032 million, while the current portion rose to $5,247 million from $2,749 million [60].",
+    "caveats": [
+      "Total debt is the sum of long-term debt and the current portion of long-term debt as presented in the debt note; the decrease is driven by lower long-term debt, partly offset by a higher current portion."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MICROSOFT_2023_10K#p81",
+          "quote": "Total debt",
+          "type": "chunk"
+        },
+        "text": "Microsoft's total debt did not increase between FY2022 and FY2023; it decreased.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$47.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MICROSOFT_2023_10K#p81",
+          "quote": "Total debt",
+          "type": "chunk"
+        },
+        "text": "Total debt as of June 30, 2023 was $47,237 million.",
+        "unit": "USD millions",
+        "value": "47237"
+      },
+      {
+        "display": "$49.8 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MICROSOFT_2023_10K#p81",
+          "quote": "Total debt",
+          "type": "chunk"
+        },
+        "text": "Total debt as of June 30, 2022 was $49,781 million.",
+        "unit": "USD millions",
+        "value": "49781"
+      },
+      {
+        "display": "-$2.5 billion",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MICROSOFT_2023_10K#p81",
+          "quote": "Total debt",
+          "type": "chunk"
+        },
+        "text": "Total debt declined by $2,544 million between June 30, 2022 and June 30, 2023.",
+        "unit": "USD millions",
+        "value": "-2544"
+      },
+      {
+        "display": "-5.1%",
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MICROSOFT_2023_10K#p81",
+          "quote": "Total debt",
+          "type": "chunk"
+        },
+        "text": "Total debt decreased by about 5.1% year over year.",
+        "unit": "percent",
+        "value": "-5.1"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "36a56200749a0d4c7a6d267c6c491702593ccf2c291f86efd430244f5fbe0d55",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.037763175",
+    "input_tokens": 142666,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1608
+  }
+}

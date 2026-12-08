@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser's inventory rose by $16.0 million from the end of fiscal 2022 to the end of fiscal 2023 [1]. In percentage terms, that is growth of 2.9% measured from fiscal 2022 [2].",
+    "caveats": [
+      "Growth is measured from the fiscal 2022 year-end inventory balance."
+    ],
+    "claims": [
+      {
+        "display": "$16.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6716411634315232744 - f:-8001286110785445976",
+          "fact_ids": [
+            6716411634315232744,
+            -8001286110785445976
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory increased by $16.0 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "16000000.0000"
+      },
+      {
+        "display": "2.9%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:6716411634315232744 - f:-8001286110785445976) / f:-8001286110785445976",
+          "fact_ids": [
+            6716411634315232744,
+            -8001286110785445976
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory growth from FY2022 to FY2023 was 2.9%.",
+        "unit": "ratio",
+        "value": "0.02909090909090909090909090909"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aa06fd734f23243d81c8d793357f72ef7049e26a7ce82abdceb12d553da80152",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000299335",
+    "input_tokens": 641,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 994
+  }
+}

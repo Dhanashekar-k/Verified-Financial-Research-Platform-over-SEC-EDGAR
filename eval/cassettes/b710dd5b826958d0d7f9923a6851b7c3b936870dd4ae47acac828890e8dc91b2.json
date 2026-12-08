@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dividends paid were reported at the same rounded amount in fiscal 2025 and fiscal 2024, so the percentage change from fiscal 2024 to fiscal 2025 is {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Dividends paid are stated rounded to the nearest $0.1 billion in both years, so the computed change is approximate and may not be the exact change in dollars",
+      "The per-share dividend rate rose from fiscal 2024 to fiscal 2025, but that is not the total dividends paid"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000096021-25-000099#7#0060",
+              "fact_id": null,
+              "number": "1.0",
+              "quote": "Dividends paid in fiscal 2025 were $1.0 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000096021-25-000099#7#0060",
+              "fact_id": null,
+              "number": "1.0",
+              "quote": "as compared to $1.0 billion, or $2.00 per share, in fiscal 2024",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Percentage change in dividends paid from fiscal 2024 to fiscal 2025: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b710dd5b826958d0d7f9923a6851b7c3b936870dd4ae47acac828890e8dc91b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001889330",
+    "input_tokens": 26790,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2112
+  }
+}

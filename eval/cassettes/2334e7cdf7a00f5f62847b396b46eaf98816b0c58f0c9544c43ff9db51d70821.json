@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, on the two fiscal years available, Boeing's gross margin improved. It was {c1} in FY2021 [1] and {c2} in FY2022 [2]. The material has no earlier or later years, so it does not establish a longer trend, and it does not discuss whether gross margin suits a company like Boeing.",
+    "caveats": [
+      "Only FY2021 and FY2022 gross margins are in the material, so the comparison covers two years and no longer trend.",
+      "The material contains no passage explaining the drivers of the change or whether gross margin is a useful metric for Boeing."
+    ],
+    "claims": [
+      {
+        "display": "4.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8398802121685501796 / f:-1054219834606735206",
+          "fact_ids": [
+            -8398802121685501796,
+            -1054219834606735206
+          ],
+          "type": "expr"
+        },
+        "text": "Boeing's gross margin for FY2021 was {c1}.",
+        "unit": "ratio",
+        "value": "0.04843785120251742"
+      },
+      {
+        "display": "5.3%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6297619435898317707 / f:3374129454924479496",
+          "fact_ids": [
+            -6297619435898317707,
+            3374129454924479496
+          ],
+          "type": "expr"
+        },
+        "text": "Boeing's gross margin for FY2022 was {c2}.",
+        "unit": "ratio",
+        "value": "0.052576267115061255"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2334e7cdf7a00f5f62847b396b46eaf98816b0c58f0c9544c43ff9db51d70821",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000381680",
+    "input_tokens": 477,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1344
+  }
+}

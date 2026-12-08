@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'SQ' as Block, Inc.",
+      "The structured data holds one figure per period, so the original and restated amounts are compared from the filing text rather than from the catalog."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Block"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "current_assets"
+    ],
+    "narrative_topics": [
+      "restatement of prior period figures"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "8"
+    ]
+  },
+  "request_key": "f577e637a99534e7dc2ba8f6ac46be75723495b3fbf9cb5ef097516138ace004",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000186245",
+    "input_tokens": 34,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 617
+  }
+}

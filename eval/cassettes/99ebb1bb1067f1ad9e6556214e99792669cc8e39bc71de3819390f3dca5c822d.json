@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Revenue did not decline in fiscal 2020 according to the filing text. Commercial pest control revenue fell 0.5% [1] because COVID-19 government-driven shutdowns hurt that business. Total revenue rose 7.2% [2] to $2.161 billion. Acquisitions contributed most of the growth [3], and the company chose to forgo its normal mid-year price increase in 2020 [4].",
+    "caveats": [
+      "The question assumes a revenue decline, but the filing text shows revenue increased in 2020; only commercial pest control declined (0.5%).",
+      "The filing text does not quantify the COVID-19 effect on total revenue.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Year over year commercial revenues were down 0.5% as commercial pest control was negatively impacted by the COVID-19 virus due to various levels of government-driven shutdowns.",
+          "type": "chunk"
+        },
+        "text": "Year over year commercial revenues were down 0.5% as commercial pest control was negatively impacted by the COVID-19 virus due to various levels of government-driven shutdowns.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Revenues for the year ended December 31, 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+          "type": "chunk"
+        },
+        "text": "Revenues for the year ended December 31, 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Growth accounted for approximately 3.8% of our increase, and our acquisitions contributed the remaining revenue growth.",
+          "type": "chunk"
+        },
+        "text": "Growth accounted for approximately 3.8% of the increase, and acquisitions contributed the remaining revenue growth.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "During 2020, the Company chose to forgo the normal mid-year price increase, which historically contributes approximately 1.0% to our annual revenue growth.",
+          "type": "chunk"
+        },
+        "text": "The company chose to forgo its normal mid-year price increase in 2020, which historically contributes approximately 1.0% to annual revenue growth.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "99ebb1bb1067f1ad9e6556214e99792669cc8e39bc71de3819390f3dca5c822d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001619585",
+    "input_tokens": 18476,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2708
+  }
+}

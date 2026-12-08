@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Selling, general and administrative expense did not drop in 2023; the filing reports that it increased by $40 million from 2022 [1]. The filing attributes the increase primarily to $8 million attributable to Black Knight, payments of claims after a January 2023 NYSE system outage, accruals for regulatory matters, higher travel and entertainment expenses, and increased bad debt expense [2]. The consolidated statements of income show selling, general and administrative expense of 266 in 2023 and 226 in 2022 [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The question describes a drop in SG&A, but the passages describe an increase of $40 million in 2023.",
+      "Income statement amounts are in millions, per the statement heading."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001571949-24-000007#7#0048",
+          "quote": "Selling, general and administrative expenses increased $40 million in 2023 from 2022",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses increased $40 million in 2023 from 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001571949-24-000007#7#0048",
+          "quote": "primarily due to $8 million attributable to Black Knight, payments of claims made following a NYSE system outage that occurred in January 2023, accruals for regulatory matters, an increase in travel and entertainment expenses and increased bad debt expense.",
+          "type": "chunk"
+        },
+        "text": "The increase was primarily due to $8 million attributable to Black Knight, payments of claims made following a NYSE system outage that occurred in January 2023, accruals for regulatory matters, an increase in travel and entertainment expenses and increased bad debt expense.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001571949-24-000007#8#0014",
+          "quote": "Selling, general and administrative | 266 | 226 | 215",
+          "type": "chunk"
+        },
+        "text": "The consolidated statements of income show selling, general and administrative expense of 266 in 2023 and 226 in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bae369b40be749aae0c3b19b52dbfd4f5d7e6b67187fa5ecb927c867c2089844",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002153235",
+    "input_tokens": 26914,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3155
+  }
+}

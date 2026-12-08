@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Pfizer's 2019 results include several non-recurring items that boosted net income. The largest was a gain of $8.1 billion on completion of the Consumer Healthcare JV [18]. In Q2 2019 Pfizer also recorded a benefit of approximately $1.4 billion (tax and interest) from settling IRS issues for 2009-2010 [19], and the Wyeth-related accrual reversal in the same quarter was another one-time benefit [19]. Pfizer's 2019 GAAP-to-adjusted reconciliation also shows $3.51 billion of certain significant items that were removed from GAAP net income [12].",
+    "caveats": [
+      "The passages do not give a single 2019 figure for how much each non-recurring item contributed to net income, so the effects cannot be fully quantified or compared.",
+      "The gain and IRS benefit are described in different passages and are not summed here."
+    ],
+    "claims": [
+      {
+        "display": "$8.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p57#0000",
+          "quote": "(Gain) on completion of Consumer Healthcare JV transaction | \u2014 | (6) | (8,107)",
+          "type": "chunk"
+        },
+        "text": "Pfizer recorded a gain of $8,107 million on completion of the Consumer Healthcare JV transaction in 2019.",
+        "unit": "USD millions",
+        "value": "8107"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p57#0000",
+          "quote": "(Gain) on completion of Consumer Healthcare JV transaction | \u2014 | (6) | (8,107)",
+          "type": "chunk"
+        },
+        "text": "The gain on completion of the Consumer Healthcare JV transaction in 2019 was a non-standard, one-time event that increased 2019 income.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-21-000038#8#0270",
+          "quote": "we recorded a benefit of approximately $1.4 billion, representing tax and interest",
+          "type": "chunk"
+        },
+        "text": "In Q2 2019 Pfizer recorded a benefit of approximately $1.4 billion, representing tax and interest, after settling IRS issues for U.S. tax returns for 2009-2010.",
+        "unit": "USD billions",
+        "value": "1.4"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-21-000038#8#0270",
+          "quote": "The second quarter of 2019 includes the reversal of certain accruals related to our acquisition of Wyeth upon the effective favorable settlement of an IRS audit from multiple tax years.",
+          "type": "chunk"
+        },
+        "text": "The reversal of accruals related to the Wyeth acquisition following a favorable IRS audit settlement in Q2 2019 was a one-time benefit to 2019 results.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$3.51 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-21-000038#7#0061",
+          "quote": "Net income attributable to Pfizer Inc. common shareholders | 16,273 | 3,363 | 126 | (5,435) | (3,510) | 10,817",
+          "type": "chunk"
+        },
+        "text": "Certain significant items totaling $3,510 million were excluded from 2019 GAAP net income attributable to Pfizer common shareholders to arrive at non-GAAP adjusted net income.",
+        "unit": "USD millions",
+        "value": "3510"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8673c12ddccd99261ea53a62843d427a1ce4984813fbb8ce867a2cd567a2448d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001249785",
+    "input_tokens": 12794,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2371
+  }
+}

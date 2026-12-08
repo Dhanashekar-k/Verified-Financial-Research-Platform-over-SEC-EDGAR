@@ -1,0 +1,148 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Derived gross margin rose modestly to {c1} in 2022 from {c2} in 2021 [1][2]. The programs remain thin-margined: the 767, 777X and 787 had near break-even or single-digit margins at December 31, 2022 [3]. A 787 accounting quantity increase in Q4 2022 improved that program's margin [4]. Operating margin was still negative at (5.3)% in 2022 against (4.7)% in 2021 [5].",
+    "caveats": [
+      "Boeing does not report a gross margin line; the derived figure is total revenues less cost of products and cost of services, excluding general and administrative and R&D expense.",
+      "Figures were read from the filing text tables, not from XBRL.",
+      "The 2021 figures are comparatives taken from the FY2022 10-K.",
+      "Program margins are estimates that can change with reach-forward losses, so the derived margin is sensitive to cost-estimate changes."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2-x3)/x1*100",
+          "inputs": [
+            {
+              "chunk_id": "0000012927-23-000007#8#0003",
+              "fact_id": null,
+              "number": "66,608",
+              "quote": "Total revenues | 66,608 | 62,286 | 58,158",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000012927-23-000007#8#0003",
+              "fact_id": null,
+              "number": "53,969",
+              "quote": "Cost of products | (53,969) | (49,954) | (54,568)",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000012927-23-000007#8#0003",
+              "fact_id": null,
+              "number": "9,109",
+              "quote": "Cost of services | (9,109) | (9,283) | (9,232)",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Derived gross margin for 2022 is {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x4-x5-x6)/x4*100",
+          "inputs": [
+            {
+              "chunk_id": "0000012927-23-000007#8#0003",
+              "fact_id": null,
+              "number": "62,286",
+              "quote": "Total revenues | 66,608 | 62,286 | 58,158",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000012927-23-000007#8#0003",
+              "fact_id": null,
+              "number": "49,954",
+              "quote": "Cost of products | (53,969) | (49,954) | (54,568)",
+              "ref": "x5",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000012927-23-000007#8#0003",
+              "fact_id": null,
+              "number": "9,283",
+              "quote": "Cost of services | (9,109) | (9,283) | (9,232)",
+              "ref": "x6",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Derived gross margin for 2021 is {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p51#0001",
+          "quote": "The 767, 777X, and 787 programs had near break-even or single digit margins at December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "The 767, 777X, and 787 programs had near break-even or single digit margins at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p51#0001",
+          "quote": "The increase in the accounting quantity improved the program\u2019s profit margin.",
+          "type": "chunk"
+        },
+        "text": "The increase in the accounting quantity improved the program\u2019s profit margin.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#7#0004",
+          "quote": "Operating margins | (5.3)% | (4.7)% | (22.0)%",
+          "type": "chunk"
+        },
+        "text": "Operating margin was (5.3)% in 2022 against (4.7)% in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "185ad058ac4174462dc44e9dc686c981fdc9ab79a63b441a2c8048345cb86e37",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003556880",
+    "input_tokens": 33721,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 7396
+  }
+}

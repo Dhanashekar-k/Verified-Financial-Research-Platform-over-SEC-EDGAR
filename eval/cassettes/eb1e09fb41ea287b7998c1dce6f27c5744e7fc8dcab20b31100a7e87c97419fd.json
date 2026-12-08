@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain gross profit figures for Cboe Global Markets, NASDAQ, INC. or Weyerhaeuser for fiscal year 2021, so I cannot identify the company with the highest gross profit, and I cannot state its dividends paid on common stock for that year.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no figures were computed from XBRL facts for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cboe's fiscal 2021 10-K states that its common stock dividend decision rests with the Board of Directors and that the company expects to continue paying dividends, without giving a dollar amount.",
+        "The Cboe income statement and cash flow statement passages for 2021 contain only their headings, not line items.",
+        "The NASDAQ passages describe listings and business activity for 2021 but include no income statement or dividend figures.",
+        "No passage about Weyerhaeuser was provided."
+      ],
+      "missing": [
+        "Fiscal 2021 gross profit for Cboe Global Markets, NASDAQ, INC. and WEYERHAEUSER CO, from XBRL facts or the income statements.",
+        "Fiscal 2021 dividends paid on common stock for the company with the highest gross profit, from the cash flow statement or XBRL facts."
+      ],
+      "reason": "The passages do not give fiscal 2021 gross profit for any of the three companies, so the company with the highest value cannot be identified, and no dividends-paid amount for fiscal 2021 appears in the material."
+    }
+  },
+  "request_key": "eb1e09fb41ea287b7998c1dce6f27c5744e7fc8dcab20b31100a7e87c97419fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000834980",
+    "input_tokens": 11063,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1040
+  }
+}

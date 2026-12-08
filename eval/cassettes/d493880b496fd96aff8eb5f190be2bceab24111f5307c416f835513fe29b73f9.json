@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dover's balance sheet at December 31, 2021 reports long-term debt, presented below total current liabilities, in thousands of dollars, as stated in [1]. The filing text gives this line only, so the figure is read from the filing text and not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Amounts are in thousands of dollars as declared by the balance sheet header.",
+      "The balance sheet line is labelled 'Long-term debt' and sits outside current liabilities, which is taken as the noncurrent figure; the current portion of borrowings appears separately as notes payable."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000029905-22-000009#8#0014",
+          "quote": "Long-term debt | 3,018,714 | 3,108,829",
+          "type": "chunk"
+        },
+        "text": "Long-term debt at December 31, 2021, presented below total current liabilities on the balance sheet, was 3,018,714 (in thousands of dollars) as originally reported.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d493880b496fd96aff8eb5f190be2bceab24111f5307c416f835513fe29b73f9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001443180",
+    "input_tokens": 21067,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1472
+  }
+}

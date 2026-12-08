@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Newmont Corp /DE/'s income tax expense changed by -0.5% from Q1 FY2022 to Q1 FY2023 [1]. Measured in dollars, this is a change of -$1.0 million over the same periods [2].",
+    "caveats": [
+      "The growth rate is measured from Q1 FY2022 to Q1 FY2023."
+    ],
+    "claims": [
+      {
+        "display": "-0.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2628394465351275227 - f:-5664331180011004426) / f:-5664331180011004426",
+          "fact_ids": [
+            2628394465351275227,
+            -5664331180011004426
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont Corp /DE/ income tax expense growth in Q1 FY2023, measured from Q1 FY2022, was -0.5%.",
+        "unit": "ratio",
+        "value": "-0.004672897196261682242990654206"
+      },
+      {
+        "display": "-$1.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2628394465351275227 - f:-5664331180011004426",
+          "fact_ids": [
+            2628394465351275227,
+            -5664331180011004426
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont Corp /DE/ income tax expense change between Q1 FY2022 and Q1 FY2023 was -$1.0 million.",
+        "unit": "USD",
+        "value": "-1000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d73e4a6aa6f036e0d9c651c1dbec867362a52ce05a1f4a44e4f4589a0042e2ee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000286685",
+    "input_tokens": 643,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 943
+  }
+}

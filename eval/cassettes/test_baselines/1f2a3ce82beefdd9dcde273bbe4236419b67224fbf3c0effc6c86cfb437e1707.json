@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2020 free cash flow, calculated as net cash provided by operating activities ($3,676.2 million) minus purchases of land, buildings, and equipment ($460.8 million), is $3,215.4 million [8].",
+    "caveats": [
+      "FCF is computed here as operating cash flow minus purchases of land, buildings, and equipment, per the definition in the question; it does not deduct other items such as finance lease principal payments or capitalized software, which are not shown in this statement."
+    ],
+    "claims": [
+      {
+        "display": "$3,676.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-20-186469#8#0014",
+          "quote": "Net cash provided by operating activities | 3,676.2 | 2,807.0 | 2,841.0",
+          "type": "chunk"
+        },
+        "text": "General Mills' FY2020 net cash provided by operating activities was $3,676.2 million.",
+        "unit": "USD millions",
+        "value": "3676.2"
+      },
+      {
+        "display": "$460.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-20-186469#8#0014",
+          "quote": "Purchases of land, buildings, and equipment | (460.8)",
+          "type": "chunk"
+        },
+        "text": "General Mills' FY2020 purchases of land, buildings, and equipment (capital expenditures) were $460.8 million.",
+        "unit": "USD millions",
+        "value": "460.8"
+      },
+      {
+        "display": "$3,215.4 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001193125-20-186469#8#0014",
+          "quote": "Net cash provided by operating activities | 3,676.2 | 2,807.0 | 2,841.0",
+          "type": "chunk"
+        },
+        "text": "General Mills' FY2020 free cash flow, defined as cash from operations minus capex, was $3,215.4 million.",
+        "unit": "USD millions",
+        "value": "3215.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1f2a3ce82beefdd9dcde273bbe4236419b67224fbf3c0effc6c86cfb437e1707",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001067935",
+    "input_tokens": 14462,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1310
+  }
+}

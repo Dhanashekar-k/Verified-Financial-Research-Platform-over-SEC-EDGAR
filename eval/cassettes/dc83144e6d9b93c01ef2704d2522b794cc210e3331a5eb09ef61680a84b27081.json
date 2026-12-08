@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2022 retention ratio is {c1} [1], calculated as (net earnings attributable to General Mills less dividends paid) divided by net earnings attributable to General Mills. The dividends figure comes from the filing text, which states dividends of {c2} [2] in fiscal 2022. The cash flow statement's dividends paid line was not available as an XBRL figure.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No XBRL dividends paid fact was available; dividends are the rounded figure of $1.2 billion from the filing text, so the ratio is approximate",
+      "Retention ratio is one minus the payout ratio, rounded to two decimals"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": null,
+          "expr": "(x1-x2)/x1",
+          "inputs": [
+            {
+              "chunk_id": "fb:GENERALMILLS_2022_10K#p45#0000",
+              "fact_id": null,
+              "number": "2,707.3",
+              "quote": "Net earnings attributable to General Mills | $ | 2,707.3",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2022_10K#p18#0000",
+              "fact_id": null,
+              "number": "1.2",
+              "quote": "dividends totaling $1.2 billion",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 retention ratio for General Mills is {c1}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2022_10K#p18#0000",
+          "quote": "dividends totaling $1.2 billion",
+          "type": "chunk"
+        },
+        "text": "General Mills returned cash to shareholders through dividends totaling $1.2 billion in fiscal 2022",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dc83144e6d9b93c01ef2704d2522b794cc210e3331a5eb09ef61680a84b27081",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002435830",
+    "input_tokens": 31240,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3408
+  }
+}

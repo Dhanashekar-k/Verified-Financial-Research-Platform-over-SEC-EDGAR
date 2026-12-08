@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The premise is incorrect: Carvana's SG&A did not jump in 2023. It decreased by $940 million to $1.8 billion from $2.7 billion in 2022 [27]. The filing attributes the decline to profitability initiatives that began in 2022 and continued through 2023, including reducing headcount, integrating acquired ADESA real estate and reducing the corporate office footprint, and better targeting advertising spend [27]. Lower retail units sold also contributed to reductions in several SG&A categories [28].",
+    "caveats": [
+      "The question assumes SG&A jumped in fiscal 2023, but the filing shows it fell by $940 million."
+    ],
+    "claims": [
+      {
+        "display": "$940 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "Selling, general and administrative expenses decreased by $940 million to $1.8 billion during the year ended December 31, 2023 compared to $2.7 billion during the year ended December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Carvana's selling, general and administrative expenses decreased by $940 million in fiscal 2023, to $1.8 billion from $2.7 billion in 2022.",
+        "unit": "USD millions",
+        "value": "940"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "During 2022, we implemented a number of profitability initiatives to reduce selling, general and administrative expenses, which continued throughout 2023 and included reducing our employee headcount, integrating real estate acquired as part of the ADESA Acquisition and reducing our corporate office footprint, and improving the targeting of our advertising spend.",
+          "type": "chunk"
+        },
+        "text": "The SG&A decline was attributed to profitability initiatives that reduced employee headcount, integrated ADESA real estate, reduced the corporate office footprint and improved advertising targeting.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0027",
+          "quote": "In addition, the reduction in retail units sold contributed to reductions in several categories of selling, general and administrative expenses.",
+          "type": "chunk"
+        },
+        "text": "Lower retail units sold also contributed to reductions in several categories of SG&A expenses.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b4893f5b326f7c348e67159181bd5907aa549d4b00d4d1c41a2090998238863c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.030268675",
+    "input_tokens": 109688,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2208
+  }
+}

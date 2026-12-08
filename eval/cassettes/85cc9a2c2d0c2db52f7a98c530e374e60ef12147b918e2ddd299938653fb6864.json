@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The board of directors, in its sole discretion, sets the quarterly cash distribution based on factors including results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors [1]. Because of this, distribution levels may fluctuate and the company may not be able to meet its public commitments on dividend growth [2]. The passage comes from the 10-K for fiscal 2023, not the fiscal 2022 10-K, and no fiscal 2022 passage on this topic was provided.",
+    "caveats": [
+      "The cited passage is from the 10-K for fiscal 2023 (accession 0001020569-24-000040), not the fiscal 2022 10-K.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "Our board of directors, in its sole discretion, will determine, on a quarterly basis, the amount of cash to be distributed to our stockholders based on a number of factors including, but not limited to, our results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors",
+          "type": "chunk"
+        },
+        "text": "The board of directors, in its sole discretion, determines the quarterly cash distribution based on factors including results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "Consequently, our distribution levels may fluctuate and we may not be able to meet our public commitments with respect to dividend growth.",
+          "type": "chunk"
+        },
+        "text": "Distribution levels may fluctuate, and the company may not be able to meet its public commitments with respect to dividend growth.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "85cc9a2c2d0c2db52f7a98c530e374e60ef12147b918e2ddd299938653fb6864",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001224930",
+    "input_tokens": 14897,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1833
+  }
+}

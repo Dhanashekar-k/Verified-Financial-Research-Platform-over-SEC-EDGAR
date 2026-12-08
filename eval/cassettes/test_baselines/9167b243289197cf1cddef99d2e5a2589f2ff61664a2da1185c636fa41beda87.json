@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services' FY2021 net profit margin was about 3.8%, calculated as net income of $491,983 thousand divided by revenues of $12,980,213 thousand [25][26]. Net income attributable to common stock of $485,956 thousand implies about 3.7% [26].",
+    "caveats": [
+      "The margin uses total net income; on net income attributable to common stock of $485,956 thousand, the margin is about 3.7%."
+    ],
+    "claims": [
+      {
+        "display": "3.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001050915-22-000008#7#0025",
+          "quote": "Net income | 491,983 | 3.8 | 451,959 | 4.0 | 40,024 | 8.9%",
+          "type": "chunk"
+        },
+        "text": "Quanta Services' FY2021 net profit margin (net income divided by revenues) was about 3.8%.",
+        "unit": "percent",
+        "value": "3.79"
+      },
+      {
+        "display": "$12,980,213 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001050915-22-000008#7#0024",
+          "quote": "Revenues | $12,980,213",
+          "type": "chunk"
+        },
+        "text": "Quanta Services' FY2021 consolidated revenues were $12,980,213 thousand.",
+        "unit": "USD thousands",
+        "value": "12980213"
+      },
+      {
+        "display": "$491,983 thousand",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001050915-22-000008#7#0025",
+          "quote": "Net income | 491,983 | 3.8 | 451,959 | 4.0 | 40,024 | 8.9%",
+          "type": "chunk"
+        },
+        "text": "Quanta Services' FY2021 net income was $491,983 thousand.",
+        "unit": "USD thousands",
+        "value": "491983"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9167b243289197cf1cddef99d2e5a2589f2ff61664a2da1185c636fa41beda87",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.040866175",
+    "input_tokens": 155143,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1595
+  }
+}

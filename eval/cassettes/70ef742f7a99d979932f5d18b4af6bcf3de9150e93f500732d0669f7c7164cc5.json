@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's total net sales grew {c1} from fiscal 2016 to fiscal 2017 [1]. The growth is measured from fiscal 2016 total net sales, and fiscal 2017 results include Whole Foods Market from its August 28, 2017 acquisition.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "growth measured from fiscal 2016 total net sales as reported in the consolidated statements of operations"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "177,866",
+              "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "135,987",
+              "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Year-over-year growth in total net sales, fiscal 2017 versus fiscal 2016: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "70ef742f7a99d979932f5d18b4af6bcf3de9150e93f500732d0669f7c7164cc5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001465080",
+    "input_tokens": 18455,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2082
+  }
+}

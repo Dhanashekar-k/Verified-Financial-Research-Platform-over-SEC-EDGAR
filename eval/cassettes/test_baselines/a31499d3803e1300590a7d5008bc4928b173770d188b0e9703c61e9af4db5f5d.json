@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "IDEX's EBITDA covered interest expense by almost 18 times in fiscal 2021 [5]. On an adjusted basis, coverage was almost 19 times [5].",
+    "caveats": [
+      "The passages give coverage as a multiple of EBITDA over interest expense, not a standalone 'interest coverage ratio' line item; the figure is the 'almost 18 times' EBITDA measure."
+    ],
+    "claims": [
+      {
+        "display": "almost 18 times",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000832101-22-000008#7#0002",
+          "quote": "EBITDA of $723.8 million was 26% of sales and covered interest expense by almost 18 times",
+          "type": "chunk"
+        },
+        "text": "IDEX's EBITDA covered interest expense by almost 18 times in fiscal year 2021.",
+        "unit": "ratio",
+        "value": "18"
+      },
+      {
+        "display": "almost 19 times",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000832101-22-000008#7#0002",
+          "quote": "Adjusted EBITDA of $765.4 million was 28% of sales and covered interest expense by almost 19 times",
+          "type": "chunk"
+        },
+        "text": "IDEX's adjusted EBITDA covered interest expense by almost 19 times in fiscal year 2021.",
+        "unit": "ratio",
+        "value": "19"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a31499d3803e1300590a7d5008bc4928b173770d188b0e9703c61e9af4db5f5d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000780185",
+    "input_tokens": 10912,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 869
+  }
+}

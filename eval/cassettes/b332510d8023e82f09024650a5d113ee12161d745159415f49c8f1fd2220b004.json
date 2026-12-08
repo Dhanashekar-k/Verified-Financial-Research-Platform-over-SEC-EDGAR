@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Microsoft's total debt on the balance sheet fell between June 30, 2022 and June 30, 2023, down by {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "FY2023 and FY2022 are taken as the June 30, 2023 and June 30, 2022 balance sheet dates",
+      "Total debt excludes operating and finance lease liabilities"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "(x3+x4)-(x1+x2)",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "5,247",
+              "quote": "Current portion of long-term debt | 5,247 | 2,749",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "41,990",
+              "quote": "Long-term debt | 41,990 | 47,032",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "2,749",
+              "quote": "Current portion of long-term debt | 5,247 | 2,749",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "47,032",
+              "quote": "Long-term debt | 41,990 | 47,032",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Microsoft's total debt (current portion of long-term debt plus long-term debt) was lower by {c1} at June 30, 2023 than at June 30, 2022.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b332510d8023e82f09024650a5d113ee12161d745159415f49c8f1fd2220b004",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001923730",
+    "input_tokens": 26978,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2212
+  }
+}

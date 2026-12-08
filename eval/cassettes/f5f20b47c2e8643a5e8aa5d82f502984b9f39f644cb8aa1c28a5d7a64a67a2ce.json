@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities decreased by {c1} from fiscal year 2021 to fiscal year 2022 [1]. Measured from FY2021, the change is {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-$194.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4647664801178871680 - f:-2647251662316768959",
+          "fact_ids": [
+            -4647664801178871680,
+            -2647251662316768959
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities changed by {c1} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "-194000000.0000"
+      },
+      {
+        "display": "-8.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:-4647664801178871680 - f:-2647251662316768959) / f:-2647251662316768959",
+          "fact_ids": [
+            -4647664801178871680,
+            -2647251662316768959
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities changed by {c2} from FY2021 (growth from FY2021 to FY2022).",
+        "unit": "ratio",
+        "value": "-0.08036454018227009113504556752"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f5f20b47c2e8643a5e8aa5d82f502984b9f39f644cb8aa1c28a5d7a64a67a2ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000298180",
+    "input_tokens": 687,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 968
+  }
+}

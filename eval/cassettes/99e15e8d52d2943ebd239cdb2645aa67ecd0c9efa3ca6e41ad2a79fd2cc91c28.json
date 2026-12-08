@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain IQVIA Holdings' inventory for fiscal 2023, so I cannot state a figure.",
+    "caveats": [
+      "No InventoryNet fact was available for FY2023."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages describe IQVIA's 2023 senior secured and senior notes issuances, its credit facility capacity, and its consolidated net income and earnings per share for 2023."
+      ],
+      "missing": [
+        "An inventory balance for IQVIA Holdings Inc. as of December 31, 2023 (the balance sheet or a note reporting inventory, which the XBRL InventoryNet fact did not supply)."
+      ],
+      "reason": "No claim in the material addresses IQVIA Holdings' inventory for fiscal 2023, and the inventory figure could not be computed from XBRL facts."
+    }
+  },
+  "request_key": "99e15e8d52d2943ebd239cdb2645aa67ecd0c9efa3ca6e41ad2a79fd2cc91c28",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000824330",
+    "input_tokens": 13645,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 481
+  }
+}

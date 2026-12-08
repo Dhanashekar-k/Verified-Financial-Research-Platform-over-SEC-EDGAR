@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support computing Corning's FY2020 DPO with the requested formula. They lack the accounts payable balances for FY2019 and FY2020, FY2020 cost of goods sold, and the inventory change needed. Passage [9] gives a company-reported Days payable outstanding of 44 for 2020, but it counts trade payables only and is not the requested calculation.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Corning's FY2021 10-K reports Days payable outstanding of 44 for 2020 and 50 for 2021, noting that it includes trade payables only [9]",
+        "Corning's FY2021 10-K reports inventories of $2,438 million and $2,481 million in the two years shown [9]"
+      ],
+      "missing": [
+        "Corning's accounts payable balances at the end of FY2019 and FY2020",
+        "Corning's FY2020 cost of goods sold",
+        "Corning's inventory balances at the end of FY2019 and FY2020 to compute the change in inventory"
+      ],
+      "reason": "The passages do not include Corning's accounts payable balances for FY2019 and FY2020, FY2020 cost of goods sold, or the inventory change between FY2019 and FY2020 needed for the requested DPO formula."
+    }
+  },
+  "request_key": "72b13a92d4f909239970a1b3df4028971d034f7e687b192ff4b8ab6c67f9e3d0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000837535",
+    "input_tokens": 12064,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 868
+  }
+}

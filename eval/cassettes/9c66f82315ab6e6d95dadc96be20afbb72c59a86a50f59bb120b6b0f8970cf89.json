@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2022 net income: IDEXX Laboratories {c1} [1]; Pfizer {c2} [2]; Baxter International {c3} [3].",
+    "caveats": [
+      "The company the question refers to is not identified in the material; net income for FY2022 is given for each company in the numeric results."
+    ],
+    "claims": [
+      {
+        "display": "$679.1 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8210931627463469360",
+          "fact_ids": [
+            8210931627463469360
+          ],
+          "type": "expr"
+        },
+        "text": "IDEXX Laboratories net income for FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "679089000.0000"
+      },
+      {
+        "display": "$31.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6134680571747304089",
+          "fact_ids": [
+            6134680571747304089
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer net income for FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "31372000000.0000"
+      },
+      {
+        "display": "-$2.4 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4349614531359012549",
+          "fact_ids": [
+            -4349614531359012549
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International net income for FY2022 was {c3}.",
+        "unit": "USD",
+        "value": "-2433000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9c66f82315ab6e6d95dadc96be20afbb72c59a86a50f59bb120b6b0f8970cf89",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000406030",
+    "input_tokens": 679,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1401
+  }
+}

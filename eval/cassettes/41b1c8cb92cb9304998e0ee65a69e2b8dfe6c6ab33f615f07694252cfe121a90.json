@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The premise is not supported: Apollo's net income rose in fiscal 2021 rather than fell. Growth from FY2020 was 1071.3% [1], an increase of $1.7 billion [2].",
+    "caveats": [
+      "The question assumes a decline; the numeric results show an increase in FY2021 compared with FY2020.",
+      "Growth of 1071.3% is measured from a small FY2020 base.",
+      "The material provided does not state why net income changed, so no reason is given."
+    ],
+    "claims": [
+      {
+        "display": "1071.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8953999752382069713 - f:-5441122520661427410) / f:-5441122520661427410",
+          "fact_ids": [
+            -8953999752382069713,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "Apollo Global Management, Inc. net income rose 1071.3% in FY2021, measured from FY2020.",
+        "unit": "ratio",
+        "value": "10.71337579617834394904458599"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8953999752382069713 - f:-5441122520661427410",
+          "fact_ids": [
+            -8953999752382069713,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "Apollo Global Management, Inc. net income rose by $1.7 billion from FY2020 to FY2021.",
+        "unit": "USD",
+        "value": "1682000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "41b1c8cb92cb9304998e0ee65a69e2b8dfe6c6ab33f615f07694252cfe121a90",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001154035",
+    "input_tokens": 13310,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1879
+  }
+}

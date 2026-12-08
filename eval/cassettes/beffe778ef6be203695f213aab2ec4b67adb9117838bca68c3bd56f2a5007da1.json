@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont originally reported FY2021 income tax expense of {c1} [1]. That figure was later restated, and the latest restated value is {c2} [2].",
+    "caveats": [
+      "FY2021 income tax expense was restated after the original filing; the latest figure is the restated value."
+    ],
+    "claims": [
+      {
+        "display": "$392.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4197908122866483414",
+          "fact_ids": [
+            -4197908122866483414
+          ],
+          "type": "expr"
+        },
+        "text": "Originally reported FY2021 income tax expense was {c1}.",
+        "unit": "USD",
+        "value": "392000000.0000"
+      },
+      {
+        "display": "$237.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3375036476883634597",
+          "fact_ids": [
+            -3375036476883634597
+          ],
+          "type": "expr"
+        },
+        "text": "The latest restated FY2021 income tax expense is {c2}.",
+        "unit": "USD",
+        "value": "237000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "beffe778ef6be203695f213aab2ec4b67adb9117838bca68c3bd56f2a5007da1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000274880",
+    "input_tokens": 426,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 927
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total assets increased in each year, from $87.7 billion at the end of FY2021 [1] to $93.5 billion at FY2022 [2] and $96.7 billion at FY2023 [3]. There were two year-over-year increases, and FY2023 was the peak [3]. The FY2022 figure was later restated to $93.4 billion [4].",
+    "caveats": [
+      "The FY2022 total assets figure was restated after filing; the figures above use the originally filed value except where the restated value is stated."
+    ],
+    "claims": [
+      {
+        "display": "$87.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-854944549817742638",
+          "fact_ids": [
+            -854944549817742638
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2021 were $87.7 billion.",
+        "unit": "USD",
+        "value": "87668700000.0000"
+      },
+      {
+        "display": "$93.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7313797936689823091",
+          "fact_ids": [
+            -7313797936689823091
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2022 were $93.5 billion, as originally filed.",
+        "unit": "USD",
+        "value": "93469400000.0000"
+      },
+      {
+        "display": "$96.7 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3891510266308395020",
+          "fact_ids": [
+            -3891510266308395020
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2023 were $96.7 billion, the highest of the three year-ends.",
+        "unit": "USD",
+        "value": "96684000000.0000"
+      },
+      {
+        "display": "$93.4 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:719501468065269598",
+          "fact_ids": [
+            719501468065269598
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2022 as later restated were $93.4 billion.",
+        "unit": "USD",
+        "value": "93403300000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fdbedc927844650652b6b955c360bee8bb3b996de7acb71f396d70f74c309a17",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000507935",
+    "input_tokens": 838,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1789
+  }
+}

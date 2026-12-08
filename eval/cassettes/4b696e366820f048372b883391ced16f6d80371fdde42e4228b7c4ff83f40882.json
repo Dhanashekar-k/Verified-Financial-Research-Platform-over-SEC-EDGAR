@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not contain total liabilities for December 31, 2021 or December 31, 2022, so the change cannot be stated.",
+    "caveats": [
+      "No XBRL-computed total liabilities figure was available for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net deferred income tax liability was $(4,144) million at December 31, 2021 and $(3,517) million at December 31, 2022.",
+        "Total cash, cash equivalents and restricted cash was $4,283 million at December 31, 2021 and $4,813 million at December 31, 2022."
+      ],
+      "missing": [
+        "Total liabilities at December 31, 2021 and December 31, 2022 from the consolidated balance sheets (the balance sheet totals were not in the passages)."
+      ],
+      "reason": "None of the passages gives Fidelity National Information Services' total liabilities at the end of fiscal 2021 or fiscal 2022, so the change in amount and percent cannot be computed."
+    }
+  },
+  "request_key": "4b696e366820f048372b883391ced16f6d80371fdde42e4228b7c4ff83f40882",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001269380",
+    "input_tokens": 20456,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 899
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give 2022 Q2 net income by business segment, so I cannot say which segment had the highest net income. The Q2 2022 passages report only return on equity (ROE) by line of business.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Q2 2022 ROE by line of business from the 2022 Q2 10-Q business segment highlights: CCB 24%, CIB 14%, CB 15%.",
+        "The 2023 Q2 10-Q segment table shows Q2 2022 total net revenue and income before income tax by segment, but the snippet is truncated before net income."
+      ],
+      "missing": [
+        "Q2 2022 net income by business segment (Consumer & Community Banking, Corporate & Investment Bank, Commercial Banking, Asset & Wealth Management) from the 2022 Q2 10-Q segment results table."
+      ],
+      "reason": "None of the passages gives 2022 Q2 net income for any JPMorgan business segment; the only Q2 2022 segment figures are ROE, and the segment results table is cut off before any net income figure."
+    }
+  },
+  "request_key": "d5f56abc5c35b0e2c6c72b4c51d188c81915bde27d24c1c3d6288f62def19e7c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001037080",
+    "input_tokens": 15480,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 965
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block (then Square, Inc.) had a FY2016 working capital ratio of {c1}, computed from total current assets and total current liabilities at December 31, 2016 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are from the Square, Inc. FY2016 10-K balance sheet, which is the company now named Block",
+      "The calculation does not round the result to two decimal places"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:BLOCK_2016_10K#p68#0000",
+              "fact_id": null,
+              "number": "1,001,425",
+              "quote": "Total current assets | 1,001,425",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:BLOCK_2016_10K#p68#0000",
+              "fact_id": null,
+              "number": "577,464",
+              "quote": "Total current liabilities | 577,464",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Working capital ratio at December 31, 2016 is {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "62cc224b335f475ac6036f92e969cc4a5c8b21a7a01cdf459911a25e53bec84e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001180130",
+    "input_tokens": 15711,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1491
+  }
+}

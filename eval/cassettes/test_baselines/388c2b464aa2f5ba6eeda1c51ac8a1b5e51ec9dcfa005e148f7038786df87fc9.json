@@ -1,0 +1,27 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain NVR's financial statements, so asset turnover for FY2022 cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [],
+      "missing": [
+        "NVR's FY2022 total revenue from its 10-K",
+        "NVR's total assets at the beginning and end of FY2022 (or at year-end 2022 and 2021) from its balance sheet"
+      ],
+      "reason": "None of the numbered passages name NVR or report its FY2022 revenue or total assets, so asset turnover cannot be computed without outside knowledge."
+    }
+  },
+  "request_key": "388c2b464aa2f5ba6eeda1c51ac8a1b5e51ec9dcfa005e148f7038786df87fc9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000748785",
+    "input_tokens": 12954,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 335
+  }
+}

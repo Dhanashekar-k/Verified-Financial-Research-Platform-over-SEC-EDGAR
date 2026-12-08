@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the first and last of them' as Devon Energy and Freeport-McMoRan from the previous list.",
+      "Read 'gap' as the difference in total current liabilities for fiscal 2022 between the two companies."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "DEVON ENERGY CORP/DE"
+      },
+      {
+        "cik": null,
+        "mention": "FREEPORT-MCMORAN INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "5129840c73b48731e1295d6b9b3b388a3f3aaedb3434572927addc263c0384e0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000201320",
+    "input_tokens": 254,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 629
+  }
+}

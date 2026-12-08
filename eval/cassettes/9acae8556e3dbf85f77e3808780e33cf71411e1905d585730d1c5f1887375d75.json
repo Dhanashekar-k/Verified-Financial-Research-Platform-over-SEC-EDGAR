@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read EBITDA as unadjusted operating income plus depreciation and amortization taken from the cash flow statement, as defined by the user.",
+      "Subtract capital expenditures from that EBITDA to get EBITDA less capex.",
+      "Report the result in USD millions, using only income statement and cash flow statement figures."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PepsiCo"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income",
+      "depreciation_amortization",
+      "capex"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "9acae8556e3dbf85f77e3808780e33cf71411e1905d585730d1c5f1887375d75",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000211945",
+    "input_tokens": 128,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 701
+  }
+}

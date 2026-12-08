@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PSEG's 2021 operating margin was about -8.8%. Operating loss was $856 million on operating revenues of $9,722 million [93]. The loss was driven by a $2,637 million loss on asset dispositions and impairments, mainly the sale of the fossil generation assets [93][44].",
+    "caveats": [
+      "The 2021 operating loss reflects the impairment and asset disposition charges tied to the sale of PSEG Power's fossil generation assets, so the margin is not representative of recurring core operations. Excluding the $2,637 million charge, operating income would have been roughly $1,781 million, a margin of about 18.3%; this is my own adjustment, not a figure reported in the filing."
+    ],
+    "claims": [
+      {
+        "display": "$9,722 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-003860#8#0011",
+          "quote": "OPERATING REVENUES | $9,722 | $9,603 | $10,076",
+          "type": "chunk"
+        },
+        "text": "PSEG's 2021 operating revenues were $9,722 million.",
+        "unit": "USD millions",
+        "value": "9722"
+      },
+      {
+        "display": "$(856) million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-003860#8#0011",
+          "quote": "OPERATING INCOME (LOSS) | (856) | 2,270 | 1,943",
+          "type": "chunk"
+        },
+        "text": "PSEG's 2021 operating income (loss) was a loss of $856 million.",
+        "unit": "USD millions",
+        "value": "-856"
+      },
+      {
+        "display": "-8.8%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-003860#8#0011",
+          "quote": "OPERATING INCOME (LOSS) | (856) | 2,270 | 1,943",
+          "type": "chunk"
+        },
+        "text": "PSEG's 2021 operating margin (operating income divided by revenue) was approximately -8.8%.",
+        "unit": "percent",
+        "value": "-8.8"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5b04939322c850c0d91dd5e2a4d8437cfff2f86dcc574c7b2696ef4b540181b0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.047397925",
+    "input_tokens": 182870,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1275
+  }
+}

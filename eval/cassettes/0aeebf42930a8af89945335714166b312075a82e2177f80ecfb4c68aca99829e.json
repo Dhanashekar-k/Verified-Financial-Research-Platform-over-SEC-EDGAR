@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing does not show a drop in selling, general and administrative expenses for 2023. It reports an increase from 2022 [1]. The filing attributes that increase primarily to Black Knight costs, claim payments after the January 2023 NYSE system outage, regulatory accruals, higher travel and entertainment expenses and increased bad debt expense [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question assumes a decrease, but the filing reports an increase in 2023 compared with 2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001571949-24-000007#7#0048",
+          "quote": "Selling, general and administrative expenses increased $40 million in 2023 from 2022",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses increased $40 million in 2023 from 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001571949-24-000007#7#0048",
+          "quote": "primarily due to $8 million attributable to Black Knight, payments of claims made following a NYSE system outage that occurred in January 2023, accruals for regulatory matters, an increase in travel and entertainment expenses and increased bad debt expense.",
+          "type": "chunk"
+        },
+        "text": "The increase was primarily due to $8 million attributable to Black Knight, payments of claims made following a NYSE system outage in January 2023, accruals for regulatory matters, an increase in travel and entertainment expenses and increased bad debt expense.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0aeebf42930a8af89945335714166b312075a82e2177f80ecfb4c68aca99829e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001244830",
+    "input_tokens": 14980,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1896
+  }
+}

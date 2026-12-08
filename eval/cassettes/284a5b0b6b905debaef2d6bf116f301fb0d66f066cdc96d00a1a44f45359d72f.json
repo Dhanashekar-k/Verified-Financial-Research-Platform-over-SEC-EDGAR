@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by FY2021 gross profit, highest to lowest: 1. Weyerhaeuser, {c1} [1]; 2. Nasdaq, {c2} [2]; 3. Cboe Global Markets, {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:487151008837550600",
+          "fact_ids": [
+            487151008837550600
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser had FY2021 gross profit of {c1}, the highest of the three.",
+        "unit": "USD",
+        "value": "4098000000.0000"
+      },
+      {
+        "display": "$3.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6604583237071476905",
+          "fact_ids": [
+            6604583237071476905
+          ],
+          "type": "expr"
+        },
+        "text": "Nasdaq had FY2021 gross profit of {c2}, the second highest.",
+        "unit": "USD",
+        "value": "3420000000.0000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6463392903228517252",
+          "fact_ids": [
+            -6463392903228517252
+          ],
+          "type": "expr"
+        },
+        "text": "Cboe Global Markets had FY2021 gross profit of {c3}, the lowest of the three.",
+        "unit": "USD",
+        "value": "1476100000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "284a5b0b6b905debaef2d6bf116f301fb0d66f066cdc96d00a1a44f45359d72f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000336580",
+    "input_tokens": 630,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1133
+  }
+}

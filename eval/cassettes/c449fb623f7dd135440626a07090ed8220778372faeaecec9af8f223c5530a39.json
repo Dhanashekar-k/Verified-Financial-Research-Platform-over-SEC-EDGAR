@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain a cost of revenue figure for WEC Energy Group for fiscal 2021 or 2022, so I cannot give the dollar or percent change.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no cost of revenue figure was computed."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Consolidated 'Other operation and maintenance' expense is reported as 2,005.5 million in 2021 and 1,938.0 million in 2022 (in millions, passages 0000107815-23-000100#8#0231 and 0000107815-23-000100#8#0228). This is an operating expense line, not a cost of revenue line, and is not used as one here."
+      ],
+      "missing": [
+        "A reported cost of revenue (cost of sales or cost of revenue) figure for fiscal 2021 and fiscal 2022, from XBRL facts or the income statement passage"
+      ],
+      "reason": "None of the passages reports a cost of revenue line for fiscal 2021 or fiscal 2022, so the requested change cannot be computed from the material."
+    }
+  },
+  "request_key": "c449fb623f7dd135440626a07090ed8220778372faeaecec9af8f223c5530a39",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002420880",
+    "input_tokens": 42091,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1178
+  }
+}

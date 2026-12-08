@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain FY2022 SG&A figures for either Humana or SBA Communications, so I can't compute how much higher one is than the other.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Humana FY2024 10-K passage describes 2024 and 2023 EPS and net income, not SG&A.",
+        "SBA Communications passages are exhibit indexes (filings 10-K FY2020, FY2021, FY2025) with no SG&A figures."
+      ],
+      "missing": [
+        "Humana's FY2022 selling, general and administrative expense amount (USD millions)",
+        "SBA Communications' FY2022 selling, general and administrative expense amount (USD thousands or millions)"
+      ],
+      "reason": "The passages include no FY2022 SG&A figure for Humana (CIK 0000049071) or SBA Communications (CIK 0001034054). The Humana passages discuss SG&A-related topics without a dollar amount, and the SBA passages are exhibit lists. The SG&A tables that do appear belong to other companies."
+    }
+  },
+  "request_key": "c858760bba326f1650e8a3b87910505b09aa6147966becdaeb88e9baa804a3b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000753185",
+    "input_tokens": 10532,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 837
+  }
+}

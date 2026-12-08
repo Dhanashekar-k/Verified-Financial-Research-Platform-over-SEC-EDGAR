@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "McKesson's capital expenditures grew 29.2% from Q1 FY2021 to Q1 FY2022 [1]. In dollar terms, this is an increase of $21.0 million [2].",
+    "caveats": [
+      "Growth is measured from Q1 FY2021."
+    ],
+    "claims": [
+      {
+        "display": "29.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:580103382151074510 - f:-2225813495971768481) / f:-2225813495971768481",
+          "fact_ids": [
+            580103382151074510,
+            -2225813495971768481
+          ],
+          "type": "expr"
+        },
+        "text": "McKesson capex grew 29.2% in Q1 FY2022 from Q1 FY2021.",
+        "unit": "ratio",
+        "value": "0.2916666666666666666666666667"
+      },
+      {
+        "display": "$21.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:580103382151074510 - f:-2225813495971768481",
+          "fact_ids": [
+            580103382151074510,
+            -2225813495971768481
+          ],
+          "type": "expr"
+        },
+        "text": "McKesson capex increased by $21.0 million from Q1 FY2021 to Q1 FY2022.",
+        "unit": "USD",
+        "value": "21000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "36486b05dfa0a99ef7d98681ff83cb8359890c6388aa5efbe162979cdefa0b01",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000291785",
+    "input_tokens": 595,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 973
+  }
+}

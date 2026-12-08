@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Entergy's working capital for fiscal year 2021. They only cross-reference the MD&A, market and credit risk section, and financial statements [1][2][3].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [1] refers to the MD&A for Entergy Corporation and subsidiaries for FY2021.",
+        "Passage [2] refers to the MD&A section on market and credit risk sensitive instruments.",
+        "Passage [3] refers to the Item 8 table of contents for the financial statements."
+      ],
+      "missing": [
+        "Total current assets and total current liabilities for Entergy Corporation as of year-end 2021, from the consolidated balance sheet or MD&A liquidity discussion."
+      ],
+      "reason": "The passages are cross-references to report sections and contain no balance sheet figures, so working capital cannot be computed."
+    }
+  },
+  "request_key": "02c788e0e4decb1fffbad42d369f4bf5dead1be5a333bcb203000c44fdfda900",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000149385",
+    "input_tokens": 641,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 400
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Airbnb's operating income for fiscal 2021 as originally reported was {c1} thousand USD, the income from operations in the FY2021 10-K statement of operations [1]. The material does not contain a restated 2021 operating income figure, so no latest restated value is given.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The latest restated 2021 operating income figure is not in the passages; the only revision described (in the FY2022 10-K) concerns cash flow statement lines and states it did not affect the consolidated statements of operations.",
+      "Figure is in thousands of USD as presented in the filing's statement of operations."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001559720-22-000006#8#0012",
+          "quote": "Income (loss) from operations | (501,543) | (3,590,147) | 429,317",
+          "type": "chunk"
+        },
+        "text": "Income from operations for 2021 as originally reported was 429,317 (in thousands of USD).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6133b322fce11516d85a593f08411eee5d9803aada48837478303054b21aedf9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001392730",
+    "input_tokens": 20208,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1442
+  }
+}

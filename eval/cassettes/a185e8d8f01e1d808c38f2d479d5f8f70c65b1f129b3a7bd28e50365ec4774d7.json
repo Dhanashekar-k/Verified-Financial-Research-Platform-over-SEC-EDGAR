@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy, Inc. paid the most in dividends among the four companies, {c1} in FY2023 [1]. It had {c2} in cash and cash equivalents at the end of FY2023 [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8777035554036012709",
+          "fact_ids": [
+            8777035554036012709
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy paid {c1} in dividends in FY2023, the most of the four companies.",
+        "unit": "USD",
+        "value": "1444000000.0000"
+      },
+      {
+        "display": "$582.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8978894728319789362",
+          "fact_ids": [
+            8978894728319789362
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy had {c2} in cash and cash equivalents at the end of FY2023.",
+        "unit": "USD",
+        "value": "582000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a185e8d8f01e1d808c38f2d479d5f8f70c65b1f129b3a7bd28e50365ec4774d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000353530",
+    "input_tokens": 1549,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1017
+  }
+}

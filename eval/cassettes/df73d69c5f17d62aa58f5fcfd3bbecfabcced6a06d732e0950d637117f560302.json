@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Workday originally reported fiscal 2022 net income of $29,373 thousand [1]. The passages do not give a restated fiscal 2022 net income figure.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No passage states that fiscal 2022 net income was restated, and no restated figure is given",
+      "The latest figure is not in the passages; the fiscal 2023 and 2026 filings provided do not report fiscal 2022 net income"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001327811-22-000030#8#0011",
+          "quote": "Net income (loss) | $29,373 | $(282,431) | $(480,674)",
+          "type": "chunk"
+        },
+        "text": "Workday originally reported net income of $29,373 thousand for fiscal 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "df73d69c5f17d62aa58f5fcfd3bbecfabcced6a06d732e0950d637117f560302",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001417630",
+    "input_tokens": 20906,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1402
+  }
+}

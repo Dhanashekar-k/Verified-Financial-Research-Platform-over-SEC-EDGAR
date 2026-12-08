@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'its' as the company with the highest total liabilities at the end of fiscal 2022 among the four previously named companies.",
+      "Report net income for fiscal 2022 for each of the four companies so the top company's figure is shown."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "COPART INC"
+      },
+      {
+        "cik": null,
+        "mention": "CVS HEALTH Corp"
+      },
+      {
+        "cik": null,
+        "mention": "LOWES COMPANIES INC"
+      },
+      {
+        "cik": null,
+        "mention": "DOLLAR TREE, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3f1572fa9cd9e386ba90a13b8b89e7432b94aeb9db2b92ac23358e0a9393049c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000204370",
+    "input_tokens": 345,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 623
+  }
+}

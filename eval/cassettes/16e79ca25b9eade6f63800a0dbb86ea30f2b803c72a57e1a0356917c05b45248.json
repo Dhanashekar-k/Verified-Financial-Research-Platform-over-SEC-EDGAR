@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "KKR & Co. Inc. reported 2020 income tax expense of $609.1 million [1]. The material does not include Chubb Limited's 2020 income tax expense, so it cannot be determined which company had the bigger expense or by how much.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Chubb Limited's 2020 income tax expense is not in the provided passages, so the comparison is not possible"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001404912-21-000008#7#0044",
+          "quote": "For the year ended December 31, 2020, income tax expense was $609.1 million compared to $528.8 million for the prior period.",
+          "type": "chunk"
+        },
+        "text": "KKR & Co. Inc. income tax expense for the year ended December 31, 2020 was $609.1 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "16e79ca25b9eade6f63800a0dbb86ea30f2b803c72a57e1a0356917c05b45248",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000894630",
+    "input_tokens": 11986,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1094
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Newmont's total stockholders' equity at December 31, 2022, so its debt-to-equity ratio for fiscal 2022 cannot be calculated. Passage [13] reports Newmont's total consolidated indebtedness of about $6,132 at that date, but no equity figure for Newmont.",
+    "caveats": [
+      "The 42.7% debt-to-capital ratio in passage [9] comes from a filing whose company identifiers do not match Newmont's, so I did not use it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Newmont's total consolidated indebtedness was approximately $6,132 at December 31, 2022, none of it secured other than $561 of lease and other financing obligations [13]."
+      ],
+      "missing": [
+        "Newmont's total stockholders' equity (or total equity) at December 31, 2022, from the balance sheet or selected financial data of its FY2022 10-K."
+      ],
+      "reason": "Newmont's total stockholders' equity at December 31, 2022 is not in the passages, so a debt-to-equity ratio cannot be computed."
+    }
+  },
+  "request_key": "410805912d498273d7787e4d47cf60f2ef31b0cb028b514a6bd786b8065bcc11",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000793635",
+    "input_tokens": 9316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1242
+  }
+}

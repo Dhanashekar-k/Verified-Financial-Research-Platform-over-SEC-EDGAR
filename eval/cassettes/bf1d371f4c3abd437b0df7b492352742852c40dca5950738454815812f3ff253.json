@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show which segment dragged down 3M's 2022 growth once M&A is excluded [1]. The only 2022 segment table in the material is for Health Care, and its organic sales change was positive, so Health Care was not the drag [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No 2022 organic sales figures for the Safety and Industrial, Transportation and Electronics, or Consumer segments appear in the passages.",
+      "The Consumer sales declines in the passages are not clearly dated to 2022, so they were not used."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p32#0000",
+          "quote": "Organic sales | 3.2 | % | 10.2 | %",
+          "type": "chunk"
+        },
+        "text": "Health Care's 2022 organic sales change was 3.2, a positive figure, so Health Care did not drag growth on an organic basis.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bf1d371f4c3abd437b0df7b492352742852c40dca5950738454815812f3ff253",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002397780",
+    "input_tokens": 34529,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2598
+  }
+}

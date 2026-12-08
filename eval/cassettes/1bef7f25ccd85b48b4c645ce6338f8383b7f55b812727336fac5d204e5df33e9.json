@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages give total assets only for Occidental (CIK 797468). Its total assets were lower at the end of 2022 than at the end of 2021, and lower at the end of 2021 than at the end of 2020 [1][2][3]. The earlier company list isn't in the material, and the passages don't give total assets for the other companies, so the full ordering can't be completed.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "figures are in millions of dollars",
+      "the list of companies from the earlier question is not provided, so the ordering across companies is incomplete",
+      "total assets for the other companies are not in the passages"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000797468-23-000011#8#0009",
+          "quote": "TOTAL ASSETS | $72,609 | $75,036",
+          "type": "chunk"
+        },
+        "text": "Occidental's total assets were $72,609 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000797468-23-000011#8#0009",
+          "quote": "TOTAL ASSETS | $72,609 | $75,036",
+          "type": "chunk"
+        },
+        "text": "Occidental's total assets were $75,036 million at December 31, 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000797468-22-000008#8#0008",
+          "quote": "TOTAL ASSETS | $75,036 | $80,064",
+          "type": "chunk"
+        },
+        "text": "Occidental's total assets were $80,064 million at December 31, 2020.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1bef7f25ccd85b48b4c645ce6338f8383b7f55b812727336fac5d204e5df33e9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001228730",
+    "input_tokens": 13483,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2131
+  }
+}

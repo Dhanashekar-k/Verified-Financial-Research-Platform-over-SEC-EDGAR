@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Expeditors International of Washington's operating income rose {c1} from Q3 FY2021 to Q3 FY2022 [1]. In dollar terms, the increase was {c2} [2].",
+    "caveats": [
+      "The percentage change is measured from Q3 FY2021, the base period."
+    ],
+    "claims": [
+      {
+        "display": "7.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:1927697370690300407 - f:7787389792475200508) / f:7787389792475200508",
+          "fact_ids": [
+            1927697370690300407,
+            7787389792475200508
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in operating income from Q3 FY2021 to Q3 FY2022: {c1}.",
+        "unit": "ratio",
+        "value": "0.07615029092981126834777600549"
+      },
+      {
+        "display": "$37.3 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1927697370690300407 - f:7787389792475200508",
+          "fact_ids": [
+            1927697370690300407,
+            7787389792475200508
+          ],
+          "type": "expr"
+        },
+        "text": "Change in operating income from Q3 FY2021 to Q3 FY2022: {c2}.",
+        "unit": "USD",
+        "value": "37286000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b160ab36b19b14467172bab66d8d4b09e93ae0ea06f0ed5eb9edfa9d179af537",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000335980",
+    "input_tokens": 648,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1127
+  }
+}

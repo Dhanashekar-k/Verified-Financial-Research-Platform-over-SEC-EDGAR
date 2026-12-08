@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's new unsecured five-year revolving credit agreement, entered into May 26, 2023, is $4.2 billion, replacing a $3.8 billion five-year agreement it terminated the same day [3]. That is an increase of $400 million.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$400 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+          "quote": "On May 26, 2023, PepsiCo entered into a new $4,200,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "PepsiCo increased its unsecured five-year revolving credit agreement by $400 million on May 26, 2023 (from $3.8 billion to $4.2 billion).",
+        "unit": "USD",
+        "value": "400000000"
+      },
+      {
+        "display": "$4.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+          "quote": "On May 26, 2023, PepsiCo entered into a new $4,200,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "PepsiCo entered into a new $4.2 billion five-year unsecured revolving credit agreement on May 26, 2023.",
+        "unit": "USD",
+        "value": "4200000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e4f61d5a2bc037191f18e6fdad2e9ad45f190bc5c79bc094324be40bab88d023",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001033985",
+    "input_tokens": 14358,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1195
+  }
+}

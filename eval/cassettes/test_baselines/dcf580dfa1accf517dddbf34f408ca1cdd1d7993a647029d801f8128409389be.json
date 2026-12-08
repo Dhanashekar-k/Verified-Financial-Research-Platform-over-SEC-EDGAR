@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Amcor's Adjusted EBITDA for FY2023. They give Amcor's FY2023 Adjusted EBIT of $1,608 million [6][2][14], which is a different non-GAAP measure. The EBITDA figures in passage [21] are not tied to Amcor in the passage, so I did not use them.",
+    "caveats": [
+      "Adjusted EBIT is not the same measure as Adjusted EBITDA; the passages do not allow converting between them."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Amcor FY2023 Adjusted EBIT was $1,608 million [6]",
+        "Amcor FY2023 Adjusted EBIT of $1,608 million was 1% higher than last year on a comparable constant currency basis [14]"
+      ],
+      "missing": [
+        "An Amcor FY2023 Adjusted EBITDA reconciliation or reported figure, or a passage from Amcor's filings that defines and reports Adjusted EBITDA for FY2023"
+      ],
+      "reason": "The passages do not contain Amcor's Adjusted EBITDA for FY2023. Amcor's filings present Adjusted EBIT and adjusted net income, not Adjusted EBITDA."
+    }
+  },
+  "request_key": "dcf580dfa1accf517dddbf34f408ca1cdd1d7993a647029d801f8128409389be",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000727935",
+    "input_tokens": 10487,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 745
+  }
+}

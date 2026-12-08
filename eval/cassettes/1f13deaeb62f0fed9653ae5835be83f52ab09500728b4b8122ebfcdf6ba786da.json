@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TE Connectivity's fiscal 2024 10-K passage describes revenue as measured by the consideration it expects to receive for products, excluding taxes collected for governmental authorities [2]. Products are generally sold at fixed prices, but distributors and customers receive incentives such as sales rebates, return allowances and scrap allowances, which are accounted for as variable consideration [3]. The company estimates these amounts in the same period revenue is recognized and reduces revenue accordingly [4]. The timing of recognition is described in the fiscal 2025 filing, which says revenue is recognized when product ships and the customer accepts it and holds legal title with a right to payment [1]. The fiscal 2024 passage provided does not itself state the recognition timing.",
+    "caveats": [
+      "The fiscal 2024 passage does not state when revenue is recognized; the recognition timing is taken from the fiscal 2025 filing.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001104659-25-109150#7#0059",
+          "quote": "We transfer control and recognize revenue when we ship product to our customers, the customers accept and have legal title for the product, and we have a right to payment for such product.",
+          "type": "chunk"
+        },
+        "text": "Revenue is recognized when the company ships product to customers, the customers accept and have legal title for the product, and the company has a right to payment for such product (fiscal 2025 filing).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-015227#7#0066",
+          "quote": "Revenue is measured as the amount of consideration that we expect to receive in exchange for those products and excludes taxes assessed by governmental authorities and collected from customers concurrent with the sale of products.",
+          "type": "chunk"
+        },
+        "text": "Revenue is measured as the amount of consideration the company expects to receive for products, excluding taxes assessed by governmental authorities and collected from customers with the sale.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-015227#7#0066",
+          "quote": "Although products are generally sold at fixed prices, certain distributors and customers receive incentives or awards, such as sales rebates, return allowances, scrap allowances, and other rights, which are accounted for as variable consideration.",
+          "type": "chunk"
+        },
+        "text": "Products are generally sold at fixed prices, but distributors and customers receive incentives or awards such as sales rebates, return allowances, scrap allowances and other rights, which are accounted for as variable consideration.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-015227#7#0066",
+          "quote": "We estimate these amounts in the same period revenue is recognized based on the expected value to be provided to customers and reduce revenue accordingly.",
+          "type": "chunk"
+        },
+        "text": "The company estimates variable consideration in the same period revenue is recognized, based on the expected value to be provided to customers, and reduces revenue accordingly.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1f13deaeb62f0fed9653ae5835be83f52ab09500728b4b8122ebfcdf6ba786da",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001489730",
+    "input_tokens": 16273,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2617
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support a ranking of all four companies. The only FY2021 operating cash figure found is for HCA Healthcare, which reported cash provided by operating activities of $8.959 billion in 2021 [1]. No FY2021 operating cash figure for Activision Blizzard, Cadence Design Systems or Universal Health Services appears in the passages, so they cannot be placed in order.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No FY2021 net cash provided by operating activities found for Activision Blizzard, Cadence Design Systems or Universal Health Services, so the ranking cannot be determined.",
+      "HCA Healthcare's fiscal year 2021 is the year ended December 31, 2021."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-22-046707#7#0040",
+          "quote": "Cash provided by operating activities totaled $8.959 billion in 2021 compared to $9.232 billion in 2020",
+          "type": "chunk"
+        },
+        "text": "HCA Healthcare reported cash provided by operating activities of $8.959 billion in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0780b6ba16dc39e2d0e3ab2afea3302217c04968ea35d92899c1bee486af4ced",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001174030",
+    "input_tokens": 14224,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1764
+  }
+}

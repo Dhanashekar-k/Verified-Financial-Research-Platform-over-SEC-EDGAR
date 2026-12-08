@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Newmont's debt-to-equity ratio for FY2022 was about 0.29, calculated as long-term debt of $5,571 million divided by total equity of $19,533 million [1]. Current debt was zero at year-end 2022 [2]. This excludes lease and other financing obligations and uses total equity; using Newmont stockholders' equity of $19,354 million gives about 0.29 as well.",
+    "caveats": [
+      "Debt-to-equity is computed as total debt divided by total equity; the passages do not state a debt-to-equity ratio directly.",
+      "Lease and other financing obligations ($96 million current and $465 million non-current) are excluded from the debt figure."
+    ],
+    "claims": [
+      {
+        "display": "0.29",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001164727-23-000011#8#0018",
+          "quote": "Debt (Note 20) | 5,571 | 5,565",
+          "type": "chunk"
+        },
+        "text": "Newmont's debt-to-equity ratio at December 31, 2022 was about 0.29 (total debt of $5,571 million divided by total equity of $19,533 million).",
+        "unit": "ratio",
+        "value": "0.285"
+      },
+      {
+        "display": "$5,571 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001164727-23-000011#8#0018",
+          "quote": "Debt (Note 20) | 5,571 | 5,565",
+          "type": "chunk"
+        },
+        "text": "Long-term debt (Note 20) at December 31, 2022 was $5,571 million.",
+        "unit": "USD millions",
+        "value": "5571"
+      },
+      {
+        "display": "$19,533 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001164727-23-000011#8#0019",
+          "quote": "Total equity | 19,533 | 21,813",
+          "type": "chunk"
+        },
+        "text": "Total equity at December 31, 2022 was $19,533 million.",
+        "unit": "USD millions",
+        "value": "19533"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bb1ea61cc3d0967ed1a80c231d8547237940a71b7241d775f99ce22945a9be8e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.029201675",
+    "input_tokens": 109180,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1456
+  }
+}

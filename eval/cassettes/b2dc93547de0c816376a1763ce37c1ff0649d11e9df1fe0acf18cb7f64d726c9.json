@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, qualitatively. AMD's FY22 10-K states that a small number of customers will continue to account for a substantial part of its revenue [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages give no customer-specific percentage or dollar amount of revenue for FY22; the statement is a forward-looking remark in the forward-looking statements section."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p4#0001",
+          "quote": "a small number of customers will continue to account for a substantial part of AMD\u2019s revenue in the future",
+          "type": "chunk"
+        },
+        "text": "AMD's FY22 10-K states that a small number of customers will continue to account for a substantial part of AMD's revenue in the future.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b2dc93547de0c816376a1763ce37c1ff0649d11e9df1fe0acf18cb7f64d726c9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001662980",
+    "input_tokens": 27838,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 997
+  }
+}

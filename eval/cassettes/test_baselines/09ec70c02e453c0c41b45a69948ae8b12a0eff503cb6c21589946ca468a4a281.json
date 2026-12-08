@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Microsoft's quick ratio for fiscal 2023 was about 1.54. Using the June 30, 2023 balance sheet, quick assets (cash and cash equivalents of $34,704M, short-term investments of $76,558M, and accounts receivable of $48,688M, totaling $159,950M) divided by total current liabilities of $104,149M gives roughly 1.54 [49]. The quick ratio is not reported in the filing, so this is derived from balance sheet line items.",
+    "caveats": [
+      "Quick ratio definitions vary; this uses cash and equivalents, short-term investments, and accounts receivable over total current liabilities, excluding inventories and other current assets.",
+      "The filing does not report a quick ratio directly."
+    ],
+    "claims": [
+      {
+        "display": "1.54",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-035122#8#0005",
+          "quote": "Cash and cash equivalents | $34,704 | $13,931",
+          "type": "chunk"
+        },
+        "text": "Microsoft's quick ratio for fiscal year 2023 was approximately 1.54, computed as (cash and cash equivalents $34,704M + short-term investments $76,558M + accounts receivable $48,688M) divided by total current liabilities $104,149M.",
+        "unit": "ratio",
+        "value": "1.5358"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "09ec70c02e453c0c41b45a69948ae8b12a0eff503cb6c21589946ca468a4a281",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003836535",
+    "input_tokens": 69709,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1335
+  }
+}

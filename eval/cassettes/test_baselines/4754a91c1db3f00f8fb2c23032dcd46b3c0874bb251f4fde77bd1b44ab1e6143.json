@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. CVS Health paid a quarterly cash dividend of $0.55 per share during 2022 [1]. The filings state that CVS has paid cash dividends every quarter since becoming a public company [1], so a Q2 2022 payment is consistent with the passages. They do not give the specific Q2 payment date.",
+    "caveats": [
+      "The passages do not state the exact payment date of the Q2 2022 dividend, so payment in that specific quarter is inferred from the every-quarter payment history."
+    ],
+    "claims": [
+      {
+        "display": "$0.55 per share",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#5#0000",
+          "quote": "During 2022, 2021 and 2020, the quarterly cash dividend was $0.55, $0.50 and $0.50 per share, respectively.",
+          "type": "chunk"
+        },
+        "text": "The quarterly cash dividend was $0.55 per share in 2022.",
+        "unit": "USD/shares",
+        "value": "0.55"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#5#0000",
+          "quote": "CVS Health Corporation has paid cash dividends every quarter since becoming a public company.",
+          "type": "chunk"
+        },
+        "text": "CVS Health Corporation has paid cash dividends every quarter since becoming a public company.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4754a91c1db3f00f8fb2c23032dcd46b3c0874bb251f4fde77bd1b44ab1e6143",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000917785",
+    "input_tokens": 12844,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1033
+  }
+}

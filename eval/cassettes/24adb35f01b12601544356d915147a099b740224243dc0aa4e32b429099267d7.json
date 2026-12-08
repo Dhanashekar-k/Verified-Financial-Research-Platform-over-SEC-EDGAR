@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's capital expenditures decreased by {c1} from fiscal 2022 to fiscal 2023 [1], based on the cash flow statement in the 2023 Form 10-K.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The percentage is computed from the capital expenditures line of the cash flow statement as printed in the filing text; the ($000's omitted) scale is declared in a different passage of the statement, and the percentage does not depend on the scale."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000822416-24-000010#8#0014",
+              "fact_id": null,
+              "number": "92,201",
+              "quote": "Capital expenditures | (92,201) | (112,661) | (72,781)",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000822416-24-000010#8#0014",
+              "fact_id": null,
+              "number": "112,661",
+              "quote": "Capital expenditures | (92,201) | (112,661) | (72,781)",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures changed by {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "24adb35f01b12601544356d915147a099b740224243dc0aa4e32b429099267d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001562730",
+    "input_tokens": 19293,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2305
+  }
+}

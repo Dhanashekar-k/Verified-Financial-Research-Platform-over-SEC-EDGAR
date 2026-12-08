@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Cognizant's dividends paid in FY2023, so the dividend payout ratio cannot be computed from them. They give net income of $2,126 million [6] and free cash flow of $2,013 million [21], and say the capital allocation framework anticipates about 25% of free cash flow going to dividend payments [28]. That is a planned allocation, not an actual dividend figure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net income for 2023 was $2,126 million [6].",
+        "Free cash flow for 2023 was $2,013 million [22].",
+        "The capital allocation framework anticipates deploying approximately 25% of free cash flow for dividend payments [28]."
+      ],
+      "missing": [
+        "Total cash dividends paid (or declared) in FY2023, from the cash flow statement or the equity/dividends note."
+      ],
+      "reason": "The passages do not report actual dividend payments for FY2023, which is needed to compute the payout ratio."
+    }
+  },
+  "request_key": "767e9dbf93782a5f7fe86c13f8912c75231985785e1d1cd8c169ea23cd55a0b0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001156335",
+    "input_tokens": 19630,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 630
+  }
+}

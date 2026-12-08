@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not report Ares Management Corp's research and development expense for fiscal 2020.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No ResearchAndDevelopmentExpense fact was found for FY2020."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filings describe Ares's AUM, fundraising, capital deployment, management fees, and Fee Related Earnings for 2020 and 2021, but none mention research and development spending."
+      ],
+      "missing": [
+        "A ResearchAndDevelopmentExpense fact for FY2020, or a passage stating Ares's R&D expense for 2020."
+      ],
+      "reason": "No passage or computed figure in the material addresses Ares Management Corp's fiscal 2020 research and development expense."
+    }
+  },
+  "request_key": "983125d676081feaa024ac10fbc3a1bb76dbb64605f67bbab5b56111ba339c71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000952335",
+    "input_tokens": 15366,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 661
+  }
+}

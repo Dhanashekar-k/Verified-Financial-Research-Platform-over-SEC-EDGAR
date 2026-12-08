@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NextEra Energy Inc's debt-to-equity ratio for fiscal year 2023 is {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.44x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6307801222847190465 + f:-3002195972973454843) / f:-9024239046994054659",
+          "fact_ids": [
+            -6307801222847190465,
+            -3002195972973454843,
+            -9024239046994054659
+          ],
+          "type": "expr"
+        },
+        "text": "NextEra Energy Inc debt-to-equity ratio, FY2023: {c1}",
+        "unit": "ratio",
+        "value": "1.438990477795567540237633774"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e186c54d40eca20ab63705e26757a02ea13b6b9b3a699d82d277a6c3c5b04367",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170730",
+    "input_tokens": 298,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 536
+  }
+}

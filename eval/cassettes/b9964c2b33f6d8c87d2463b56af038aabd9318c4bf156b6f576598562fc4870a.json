@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NVR's net income did not drop in fiscal 2022. It rose by {c2}, which is growth of {c1} measured from FY2021 [1][2]. The material provided does not state what drove this change, so it cannot say what caused it.",
+    "caveats": [
+      "The question assumes a drop in net income, but the figures show an increase for FY2022 versus FY2021.",
+      "Growth is measured from FY2021.",
+      "The provided passages do not explain the drivers of the net income change."
+    ],
+    "claims": [
+      {
+        "display": "39.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1475529476297378270 - f:820681896285876033) / f:820681896285876033",
+          "fact_ids": [
+            -1475529476297378270,
+            820681896285876033
+          ],
+          "type": "expr"
+        },
+        "text": "Net income growth in FY2022 from FY2021 was {c1}.",
+        "unit": "ratio",
+        "value": "0.3952846200309043525651340361"
+      },
+      {
+        "display": "$488.9 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1475529476297378270 - f:820681896285876033",
+          "fact_ids": [
+            -1475529476297378270,
+            820681896285876033
+          ],
+          "type": "expr"
+        },
+        "text": "Net income rose by {c2} in FY2022 compared with FY2021.",
+        "unit": "USD",
+        "value": "488856000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b9964c2b33f6d8c87d2463b56af038aabd9318c4bf156b6f576598562fc4870a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001363780",
+    "input_tokens": 16949,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1978
+  }
+}

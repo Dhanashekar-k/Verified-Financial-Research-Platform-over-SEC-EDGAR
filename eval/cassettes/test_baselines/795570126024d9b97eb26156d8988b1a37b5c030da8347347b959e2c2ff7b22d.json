@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna Group's quick ratio for fiscal 2022 is about 0.61. Current assets of $30,120 million less inventories of $4,777 million gives $25,343 million, divided by current liabilities of $41,229 million [81].",
+    "caveats": [
+      "Quick ratio here follows the user's definition: (current assets minus inventory) / current liabilities. It is not a standard formula that excludes other items."
+    ],
+    "claims": [
+      {
+        "display": "$30,120 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001739940-23-000008#8#0010",
+          "quote": "Total current assets | 30,120 | 36,134",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2022 were $30,120 million.",
+        "unit": "USD millions",
+        "value": "30120"
+      },
+      {
+        "display": "$4,777 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001739940-23-000008#8#0010",
+          "quote": "Inventories | 4,777 | 3,722",
+          "type": "chunk"
+        },
+        "text": "Inventories at December 31, 2022 were $4,777 million.",
+        "unit": "USD millions",
+        "value": "4777"
+      },
+      {
+        "display": "$41,229 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001739940-23-000008#8#0010",
+          "quote": "Total current liabilities | 41,229 | 43,572",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at December 31, 2022 were $41,229 million.",
+        "unit": "USD millions",
+        "value": "41229"
+      },
+      {
+        "display": "0.61",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001739940-23-000008#8#0010",
+          "quote": "Total current assets | 30,120 | 36,134",
+          "type": "chunk"
+        },
+        "text": "Cigna Group's quick ratio for fiscal 2022 is (current assets minus inventories) divided by current liabilities: (30,120 - 4,777) / 41,229 \u2248 0.61.",
+        "unit": "ratio",
+        "value": "0.6147"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "795570126024d9b97eb26156d8988b1a37b5c030da8347347b959e2c2ff7b22d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.033609925",
+    "input_tokens": 126918,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1435
+  }
+}

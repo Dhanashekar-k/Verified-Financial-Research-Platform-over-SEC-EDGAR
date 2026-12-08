@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give CMS Energy's net income for fiscal 2026.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "no NetIncomeLoss fact exists for FY2026"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2025 annual report lists CMS Energy's Consolidated Statements of Income for the years ended December 31, 2025, 2024, and 2023, but the passages give no net income figure."
+      ],
+      "missing": [
+        "An XBRL NetIncomeLoss fact for fiscal 2026, or a filing passage stating CMS Energy's 2026 net income."
+      ],
+      "reason": "No numeric result or passage in the material states CMS Energy's net income for fiscal 2026."
+    }
+  },
+  "request_key": "cad869462f1f0b360d176b86bce357051d50b995fa05e79e5d5253437b6c7e06",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000726035",
+    "input_tokens": 9485,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 932
+  }
+}

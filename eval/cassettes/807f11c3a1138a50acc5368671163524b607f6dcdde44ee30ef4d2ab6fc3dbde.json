@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Carvana's SG&A did not jump in fiscal 2023. It fell 34.4% from FY2022 [1], a decrease of $940.0 million [2]. Two SG&A components were also lower in 2023: advertising [3] and logistics costs outside cost of sales [4].",
+    "caveats": [
+      "The question's premise is incorrect: SG&A decreased in FY2023 rather than jumping.",
+      "The FY2022 figure is the base for the comparison.",
+      "The material does not state the reason for the change in SG&A in fiscal 2023.",
+      "The advertising and logistics amounts are read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "-34.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2566407993492528672 - f:1934514604457502078) / f:1934514604457502078",
+          "fact_ids": [
+            -2566407993492528672,
+            1934514604457502078
+          ],
+          "type": "expr"
+        },
+        "text": "Carvana's SG&A in FY2023 changed by -34.4% from FY2022.",
+        "unit": "ratio",
+        "value": "-0.3435672514619883040935672515"
+      },
+      {
+        "display": "-$940.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2566407993492528672 - f:1934514604457502078",
+          "fact_ids": [
+            -2566407993492528672,
+            1934514604457502078
+          ],
+          "type": "expr"
+        },
+        "text": "Carvana's SG&A in FY2023 changed by -$940.0 million from FY2022.",
+        "unit": "USD",
+        "value": "-940000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#8#0038",
+          "quote": "Advertising expenses were $228 million, $490 million, and $479 million during the years ended December 31, 2023, 2022, and 2021, respectively.",
+          "type": "chunk"
+        },
+        "text": "Advertising expenses were $228 million in 2023 and $490 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#8#0040",
+          "quote": "Logistics costs not included in cost of sales are included in selling, general and administrative expenses in the accompanying consolidated statements of operations and were $119 million, $235 million, and $148 million during the years ended December 31, 2023, 2022, and 2021, respectively, excluding compensation and benefits.",
+          "type": "chunk"
+        },
+        "text": "Logistics costs not included in cost of sales were $119 million in 2023 and $235 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "807f11c3a1138a50acc5368671163524b607f6dcdde44ee30ef4d2ab6fc3dbde",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002391885",
+    "input_tokens": 33212,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2850
+  }
+}

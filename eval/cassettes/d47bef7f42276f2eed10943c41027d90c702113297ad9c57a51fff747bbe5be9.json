@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "By inventory at the end of fiscal 2021, from highest to lowest: Ameren ($592.0 million) [1], Edison International ($420.0 million) [2], Royal Caribbean Cruises ($150.2 million) [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$592.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6601239356016126769",
+          "fact_ids": [
+            -6601239356016126769
+          ],
+          "type": "expr"
+        },
+        "text": "Ameren had inventory of $592.0 million at the end of FY2021, the highest of the three.",
+        "unit": "USD",
+        "value": "592000000"
+      },
+      {
+        "display": "$420.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2179640323632203837",
+          "fact_ids": [
+            2179640323632203837
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International had inventory of $420.0 million at the end of FY2021.",
+        "unit": "USD",
+        "value": "420000000"
+      },
+      {
+        "display": "$150.2 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-279062122485805567",
+          "fact_ids": [
+            -279062122485805567
+          ],
+          "type": "expr"
+        },
+        "text": "Royal Caribbean Cruises had inventory of $150.2 million at the end of FY2021, the lowest of the three.",
+        "unit": "USD",
+        "value": "150224000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d47bef7f42276f2eed10943c41027d90c702113297ad9c57a51fff747bbe5be9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000168335",
+    "input_tokens": 626,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 473
+  }
+}

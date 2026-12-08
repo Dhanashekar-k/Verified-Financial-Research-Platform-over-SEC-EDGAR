@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a quick ratio for LabCorp Holdings Inc. for fiscal 2023. The one passage from the apparent LabCorp filing [6] gives total current liabilities of 3,225.2 at December 31, 2023 (USD millions), but it omits total current assets and inventory, which the calculation needs. The passages also do not name the company.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [6] (chunk 0000920148-24-000014, FY2023): total current liabilities of 3,225.2 (USD millions) at December 31, 2023."
+      ],
+      "missing": [
+        "Total current assets for LabCorp Holdings Inc. at fiscal year-end 2023",
+        "Merchandise or total inventory for LabCorp Holdings Inc. at fiscal year-end 2023",
+        "A passage that identifies the filer as LabCorp Holdings Inc."
+      ],
+      "reason": "The passages do not contain the inputs needed for the quick ratio for LabCorp Holdings Inc. in fiscal 2023. Passage [6] has current liabilities but no current assets or inventory line, and no passage names the company."
+    }
+  },
+  "request_key": "89f0318e209480715373b1ed54ae40d06281698c3db8648f587ec13c110eb87f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000787935",
+    "input_tokens": 11392,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 804
+  }
+}

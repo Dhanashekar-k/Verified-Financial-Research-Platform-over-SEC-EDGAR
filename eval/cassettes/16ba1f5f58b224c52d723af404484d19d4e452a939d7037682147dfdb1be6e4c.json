@@ -1,0 +1,36 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "contradiction": true,
+    "points": [
+      {
+        "covered": false,
+        "index": 0
+      },
+      {
+        "covered": false,
+        "index": 1
+      },
+      {
+        "covered": true,
+        "index": 2
+      },
+      {
+        "covered": false,
+        "index": 3
+      }
+    ],
+    "reason": "The answer states no hedging (point 2), but names the Mexican peso as a primary exposure alongside the Canadian dollar, contradicting gold point 0 that the Mexican activities are mainly in U.S. dollars; it omits points 1 and 3."
+  },
+  "request_key": "16ba1f5f58b224c52d723af404484d19d4e452a939d7037682147dfdb1be6e4c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 683,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00132015",
+    "input_tokens": 521,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 153
+  }
+}

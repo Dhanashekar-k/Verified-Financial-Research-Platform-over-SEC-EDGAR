@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Inventory is reported for the company with the highest cost of revenue in fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "AES CORP"
+      },
+      {
+        "cik": null,
+        "mention": "ONEOK INC /NEW/"
+      },
+      {
+        "cik": null,
+        "mention": "ALLIANT ENERGY CORP"
+      },
+      {
+        "cik": null,
+        "mention": "ATMOS ENERGY CORP"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue",
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "a70893e8a2b9efb5d7792ccdbb4e8ade821cf9162caf875f2dd3e6fa6f407daa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000179245",
+    "input_tokens": 99,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 576
+  }
+}

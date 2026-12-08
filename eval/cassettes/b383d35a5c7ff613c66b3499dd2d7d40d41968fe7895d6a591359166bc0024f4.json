@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not state Meta Platforms' stockholders' equity as of fiscal year-end 2023.",
+    "caveats": [
+      "The consolidated balance sheet and statement of stockholders' equity tables are not included in the passages provided."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The auditor's report refers to Meta's consolidated balance sheets as of December 31, 2023 and 2022 and to its consolidated statements of stockholders' equity.",
+        "Income statement, comprehensive income and cash flow figures for 2023 are included in the passages (net income, comprehensive income, cash flows)."
+      ],
+      "missing": [
+        "The consolidated balance sheet line for total stockholders' equity as of December 31, 2023 (in millions)."
+      ],
+      "reason": "None of the provided passages gives Meta's total stockholders' equity at December 31, 2023; the equity statement and balance sheet are referenced but their figures are not included."
+    }
+  },
+  "request_key": "b383d35a5c7ff613c66b3499dd2d7d40d41968fe7895d6a591359166bc0024f4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000890830",
+    "input_tokens": 13710,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 734
+  }
+}

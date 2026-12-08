@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'highest to lowest' as ranking by total current liabilities in descending order."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "DEVON ENERGY CORP/DE"
+      },
+      {
+        "cik": null,
+        "mention": "Diamondback Energy, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "FREEPORT-MCMORAN INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "528d778a5aa798b43655d8a594fd5ef8e59742d5951346a8e166e745e8edc1e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000131395",
+    "input_tokens": 82,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 388
+  }
+}

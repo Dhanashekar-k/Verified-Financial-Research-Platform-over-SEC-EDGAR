@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Palo Alto Networks' net profit margin for fiscal 2023 was about 6.4%: net income of $439.7 million divided by total revenue of $6,892.7 million [1][2]. The filing itself reports net income at 6.4% of revenue [3].",
+    "caveats": [
+      "The margin is derived from net income and total revenue as stated in the MD&A and financial statements, not from a figure the passages state directly as a ratio of net income to revenue."
+    ],
+    "claims": [
+      {
+        "display": "6.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001327567-23-000024#7#0015",
+          "quote": "Net income (loss) | $439.7 | 6.4%",
+          "type": "chunk"
+        },
+        "text": "Net profit margin for fiscal 2023 was 6.38% (net income $439.7 million divided by total revenue $6,892.7 million), reported as 6.4%.",
+        "unit": "percent",
+        "value": "6.38"
+      },
+      {
+        "display": "$6,892.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001327567-23-000024#7#0014",
+          "quote": "Total revenue | 6,892.7 | 100.0%",
+          "type": "chunk"
+        },
+        "text": "Total revenue for fiscal 2023 was $6,892.7 million.",
+        "unit": "USD millions",
+        "value": "6892.7"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f67db05723dfc32d5dc799227541d7d8bdf05e3f629fbc55786b7bb0846d46b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004139435",
+    "input_tokens": 76197,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1249
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AutoZone does not report an asset turnover ratio in these passages, so this is derived. Net sales for fiscal 2023 were $17,457,209 thousand [57] and total assets at August 26, 2023 were $15,985,878 thousand [61]. Dividing net sales by year-end total assets gives about 1.09x. Using average total assets of about $15.63 billion (year-end 2022 total assets were $15,275,043 thousand [61]) gives about 1.12x instead, so the exact figure depends on which asset base is used.",
+    "caveats": [
+      "The passages do not define asset turnover or state it. The 1.09x figure uses year-end total assets of $15,985,878 thousand. Using average total assets ($15,985,878 and $15,275,043 thousand) gives about 1.12x."
+    ],
+    "claims": [
+      {
+        "display": "1.09x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-23-016668#8#0009",
+          "quote": "Net sales | $17,457,209 | $16,252,230 | $14,629,585",
+          "type": "chunk"
+        },
+        "text": "AutoZone's fiscal 2023 asset turnover, calculated as net sales divided by year-end total assets, was about 1.09x.",
+        "unit": "ratio",
+        "value": "1.09"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5b0ae387fed599cff1bd4a6d44105167c96cd07f68ab13ff77398a3e68dd7865",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003776035",
+    "input_tokens": 66979,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1639
+  }
+}

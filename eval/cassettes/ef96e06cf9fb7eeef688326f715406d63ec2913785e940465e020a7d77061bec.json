@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total debt at fiscal year end 2022 is reported in the filing text [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The debt-to-assets ratio was not computed: the passages do not give the split between current debt and noncurrent long-term debt, nor consolidated total assets",
+      "The balance sheet data in the passages covers TEGSA's current and noncurrent assets and liabilities only, so it was not used as total assets",
+      "The ratio cannot be derived from the passages without assuming total debt equals current plus noncurrent debt, which the passages do not state"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-22-017931#7#0053",
+          "quote": "Total debt at fiscal year end 2022 and 2021 was $4,206 million and $4,092 million",
+          "type": "chunk"
+        },
+        "text": "Total debt at fiscal year end 2022 was $4,206 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ef96e06cf9fb7eeef688326f715406d63ec2913785e940465e020a7d77061bec",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001318630",
+    "input_tokens": 14491,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2289
+  }
+}

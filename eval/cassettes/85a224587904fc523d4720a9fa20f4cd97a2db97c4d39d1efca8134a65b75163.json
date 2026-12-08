@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net income attributable to Royal Caribbean Cruises Ltd. increased by {c1} from fiscal 2024 to fiscal 2025 [1], measured from the 2024 figure. This is computed from the rounded billion-dollar figures in the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Figures are rounded to $0.1 billion in the filing text, so the computed percentage is approximate.",
+      "Measured on net income attributable to Royal Caribbean Cruises Ltd.; the total net income figure including noncontrolling interest is not stated in dollars in the passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000884887-26-000007#7#0018",
+              "fact_id": null,
+              "number": "4.3",
+              "quote": "Net Income attributable to Royal Caribbean Cruises Ltd. was $4.3 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000884887-26-000007#7#0018",
+              "fact_id": null,
+              "number": "2.9",
+              "quote": "the 2024 Net Income attributable to Royal Caribbean Cruises Ltd. of $2.9 billion",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net income attributable to Royal Caribbean Cruises Ltd. increased by {c1} from 2024 to 2025.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "85a224587904fc523d4720a9fa20f4cd97a2db97c4d39d1efca8134a65b75163",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001749980",
+    "input_tokens": 21448,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2623
+  }
+}

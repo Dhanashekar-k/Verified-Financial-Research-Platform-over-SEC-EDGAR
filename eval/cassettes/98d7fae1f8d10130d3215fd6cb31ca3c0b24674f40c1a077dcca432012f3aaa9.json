@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo Global Management, Inc.'s dividends paid on common stock grew at a compound annual growth rate of {c1} from FY2020 to FY2023 [1].",
+    "caveats": [
+      "Growth is measured from the FY2020 base period over three annual periods to FY2023."
+    ],
+    "claims": [
+      {
+        "display": "22.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8115699221108886467 / f:1043029315641505901) ** (1 / 3) - 1",
+          "fact_ids": [
+            -8115699221108886467,
+            1043029315641505901
+          ],
+          "type": "expr"
+        },
+        "text": "CAGR of dividends paid on common stock from FY2020 to FY2023: {c1}",
+        "unit": "ratio",
+        "value": "0.225385135045683355891901147"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98d7fae1f8d10130d3215fd6cb31ca3c0b24674f40c1a077dcca432012f3aaa9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000269830",
+    "input_tokens": 330,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 926
+  }
+}

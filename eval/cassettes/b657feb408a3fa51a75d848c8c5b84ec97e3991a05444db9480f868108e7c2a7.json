@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As originally reported, EQT's total liabilities at the end of FY2021 were $11.6 billion [1]. This figure was later restated; the latest restated value is also shown as $11.6 billion [2], which rounds the same but differs in the underlying amount.",
+    "caveats": [
+      "Total liabilities for FY2021 was restated; the originally filed figure is used in the primary claim.",
+      "Both figures display as $11.6 billion after rounding, but the restated amount is higher than the original."
+    ],
+    "claims": [
+      {
+        "display": "$11.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3732670629860475216",
+          "fact_ids": [
+            -3732670629860475216
+          ],
+          "type": "expr"
+        },
+        "text": "EQT total liabilities at FY2021 end, as originally reported, were $11.6 billion.",
+        "unit": "USD",
+        "value": "11561625000.0000"
+      },
+      {
+        "display": "$11.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2421077069676320021",
+          "fact_ids": [
+            -2421077069676320021
+          ],
+          "type": "expr"
+        },
+        "text": "EQT total liabilities at FY2021 end, as latest restated, were $11.6 billion.",
+        "unit": "USD",
+        "value": "11636389000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b657feb408a3fa51a75d848c8c5b84ec97e3991a05444db9480f868108e7c2a7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000246935",
+    "input_tokens": 398,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 833
+  }
+}

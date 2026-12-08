@@ -1,0 +1,107 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corpay's FY2021 10-K describes foreign currency exposure mainly as translation and earnings risk from its international businesses. International businesses were 37.0% of 2021 total revenues [1]. Corpay sizes the earnings sensitivity with a hypothetical 10% change in exchange rates, which it estimated would have increased or decreased 2021 consolidated operating income by approximately $48.0 million [1]. It uses International and Brazil segment operating income as a proxy for foreign earnings [1]. For cross-border payments, most revenue comes from currency exchanges at spot rates, and Corpay also writes foreign currency forward and option contracts for customers to facilitate future payments, which creates additional FX risk and risk-management requirements [1]. The passage does not spell out how that cross-border risk is hedged or offset.",
+    "caveats": [
+      "The FY2021 passage describes the cross-border FX risk but does not explicitly describe how that risk is hedged or offset."
+    ],
+    "claims": [
+      {
+        "display": "37.0%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004531#7A#0000",
+          "quote": "Revenues from our international businesses were 37.0%, 38.6% and 39.8% of total revenues",
+          "type": "chunk"
+        },
+        "text": "Revenues from international businesses were 37.0% of total revenues for 2021.",
+        "unit": "percent",
+        "value": "37"
+      },
+      {
+        "display": "$48.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-004531#7A#0000",
+          "quote": "by approximately $48.0 million had the U.S. dollar exchange rate increased or decreased",
+          "type": "chunk"
+        },
+        "text": "A hypothetical 10% change in foreign currency exchange rates would have increased or decreased 2021 consolidated operating income by approximately $48.0 million.",
+        "unit": "USD millions",
+        "value": "48"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004531#7A#0000",
+          "quote": "The sensitivity analysis measures the potential change in earnings based on a hypothetical 10% change in currency exchange rates.",
+          "type": "chunk"
+        },
+        "text": "Corpay sizes foreign currency earnings risk with a sensitivity analysis based on a hypothetical 10% change in currency exchange rates.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004531#7A#0000",
+          "quote": "We have utilized International and Brazil segment operating income as a proxy for foreign earnings.",
+          "type": "chunk"
+        },
+        "text": "Corpay uses International and Brazil segment operating income as a proxy for foreign earnings.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004531#7A#0000",
+          "quote": "The majority of cross-border payments revenue is from exchanges of currency at spot rates",
+          "type": "chunk"
+        },
+        "text": "The majority of cross-border payments revenue comes from currency exchanges at spot rates.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004531#7A#0000",
+          "quote": "In our cross-border payment solutions, we also write foreign currency forward and option contracts for customers to facilitate future payments.",
+          "type": "chunk"
+        },
+        "text": "In its cross-border payment solutions, Corpay writes foreign currency forward and option contracts for customers to facilitate future payments, which adds foreign exchange risk and risk-management requirements.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f06817da0b0b59e665d8a74d066f59c0f367b8edd601f046feb7fdba10434b5a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001327335",
+    "input_tokens": 15235,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2193
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "YUM BRANDS INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "cagr",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "0008c5b65397d55ac3b8454cf0ef21aa146bbfc8525ca4d68a6a136579208530",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000086295",
+    "input_tokens": 60,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 212
+  }
+}

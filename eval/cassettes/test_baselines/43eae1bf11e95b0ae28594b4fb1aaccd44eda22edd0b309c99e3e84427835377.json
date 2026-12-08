@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NextEra Energy's debt-to-assets ratio for fiscal 2022 was about 0.4088 (40.88%). This divides total debt of $64,966 million (commercial paper $1,709 + other short-term debt $1,368 + current portion of long-term debt $6,633 + long-term debt $55,256) [1] by total assets of $158,935 million [1]. Using long-term debt alone would give about 34.76%.",
+    "caveats": [
+      "Debt-to-assets uses total debt (commercial paper, other short-term debt, current and long-term debt) divided by total consolidated assets. Long-term debt alone ($55,256 million) gives about 34.76%. The passages do not state a debt-to-assets ratio directly."
+    ],
+    "claims": [
+      {
+        "display": "$158,935 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-23-000019#8#0016",
+          "quote": "TOTAL ASSETS | $158,935 | $140,912",
+          "type": "chunk"
+        },
+        "text": "NextEra Energy's total assets at December 31, 2022 were $158,935 million.",
+        "unit": "USD millions",
+        "value": "158935"
+      },
+      {
+        "display": "$64,966 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-23-000019#8#0017",
+          "quote": "Long-term debt ($1,108 and $1,125 related to VIEs, respectively) | 55,256 | 50,960",
+          "type": "chunk"
+        },
+        "text": "NextEra Energy's total debt at December 31, 2022 was about $64,966 million, the sum of commercial paper, other short-term debt, current portion of long-term debt and long-term debt.",
+        "unit": "USD millions",
+        "value": "64966"
+      },
+      {
+        "display": "40.88%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000753308-23-000019#8#0016",
+          "quote": "TOTAL ASSETS | $158,935 | $140,912",
+          "type": "chunk"
+        },
+        "text": "NextEra Energy's debt-to-assets ratio for fiscal year 2022 was about 0.4088, or 40.88%.",
+        "unit": "ratio",
+        "value": "0.4088"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "43eae1bf11e95b0ae28594b4fb1aaccd44eda22edd0b309c99e3e84427835377",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.037307675",
+    "input_tokens": 137969,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2183
+  }
+}

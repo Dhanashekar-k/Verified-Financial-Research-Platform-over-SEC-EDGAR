@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not state Marriott International's revenue for fiscal 2026. No revenue figure was computed from XBRL, and the filing passages contain only statement headers, internal control reports and exhibit lists.",
+    "caveats": [
+      "No revenue fact (RevenueFromContractWithCustomerExcludingAssessedTax or Revenues) was found for FY2026 in XBRL.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages include headers for the consolidated balance sheets, cash flow statements and stockholders' equity statements for fiscal years 2019 through 2025, but no revenue figure.",
+        "Passages include internal control reports and exhibit lists, but no revenue figure."
+      ],
+      "missing": [
+        "A fiscal 2026 revenue figure from the consolidated statements of income, or a passage stating that figure."
+      ],
+      "reason": "No claim in the material addresses Marriott International's fiscal 2026 revenue."
+    }
+  },
+  "request_key": "7c9f1610816b8a7e65b9f9da891e44d2f40c3e59137a54b3ec177e413086bcda",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000673085",
+    "input_tokens": 9636,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 690
+  }
+}

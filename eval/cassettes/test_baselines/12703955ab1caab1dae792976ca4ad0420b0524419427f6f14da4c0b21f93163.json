@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Carvana Co.'s EPS for fiscal year 2020. The Carvana filings provided give EPS for 2021 ($(3.00)) [4], 2022 ($(15.89) basic and diluted, or $(15.74) in a later filing) [4][17], 2023 and 2024 [17], and 2025 [14]. The only 2020 figures are pre-tax loss and balance sheet items, not EPS. The FY2020 EPS table referenced in passages [20] and [21] belongs to a different filer and contains no figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net loss per share of Class A common stock - basic and diluted was $(3.00) for 2021 [4]",
+        "Net loss before income taxes was $462.5 million for the year ended December 31, 2020 [7]"
+      ],
+      "missing": [
+        "Carvana Co.'s FY2020 net loss attributable to Class A common stockholders and weighted-average Class A shares, or the reported FY2020 EPS from the FY2020 or FY2021 Carvana 10-K income statement"
+      ],
+      "reason": "The passages contain no Carvana Co. EPS figure for fiscal year 2020. The EPS data they include covers 2021, 2022, 2023, 2024 and 2025, and the only FY2020 income figure is pre-tax net loss."
+    }
+  },
+  "request_key": "12703955ab1caab1dae792976ca4ad0420b0524419427f6f14da4c0b21f93163",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000824285",
+    "input_tokens": 11584,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 911
+  }
+}

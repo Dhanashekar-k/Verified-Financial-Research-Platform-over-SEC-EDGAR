@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PPL Corp's days sales outstanding in fiscal year 2022 was 34.2 days [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "34.2 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(365 * ((f:4114726558537579750 + f:-2319902117534090093) / 2)) / f:8852595538114913647",
+          "fact_ids": [
+            4114726558537579750,
+            -2319902117534090093,
+            8852595538114913647
+          ],
+          "type": "expr"
+        },
+        "text": "PPL Corp's days sales outstanding in fiscal year 2022 was 34.2 days.",
+        "unit": null,
+        "value": "34.15812452543659832953682612"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "198adb3fc0d4ede54dead48c4858e1665ce36a40574c2d644dd61dea092f2e08",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000218935",
+    "input_tokens": 328,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 735
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, on the filing text, Verizon's capital intensity in FY2022 was high. Capital expenditures were $23.1 billion in 2022 [1], equal to {c2} of total operating revenues [2]. Verizon itself describes 2022 as a peak year of capital investment [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "XBRL capex fact was not found; capex of $23.1 billion is taken from the MD&A text",
+      "capex intensity is capex divided by total operating revenues for FY2022 only",
+      "whether this level counts as capital intensive is an interpretation of one year's ratio"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0003",
+          "quote": "$23.1 billion for capital expenditures",
+          "type": "chunk"
+        },
+        "text": "Verizon reported $23.1 billion for capital expenditures in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100*x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000732712-23-000012#7#0003",
+              "fact_id": null,
+              "number": "23.1",
+              "quote": "$23.1 billion for capital expenditures",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "fb:VERIZON_2022_10K#p54#0000",
+              "fact_id": null,
+              "number": "136,835",
+              "quote": "Total Operating Revenues | 136,835",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures in FY2022 were {c2} of total operating revenues.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p21#0000",
+          "quote": "2022 was a peak year of capital investment for us as we rapidly deployed C-Band spectrum.",
+          "type": "chunk"
+        },
+        "text": "Verizon describes 2022 as a peak year of capital investment for the company.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1bfb6ae6b6895f7e7c14dcc2aa63e0d99dba45b18f38e898e18587350db2513a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002849830",
+    "input_tokens": 39575,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3397
+  }
+}

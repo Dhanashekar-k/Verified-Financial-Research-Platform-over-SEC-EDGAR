@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'operating cash flow ratio' as net cash from operating activities divided by total current liabilities, using the user's definition."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Adobe"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow",
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "ratio",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2017
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "74ca140530e86590485dbfdf929d0c7f3d87847bac553813f518509ceedd3ca0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000121595",
+    "input_tokens": 96,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 346
+  }
+}

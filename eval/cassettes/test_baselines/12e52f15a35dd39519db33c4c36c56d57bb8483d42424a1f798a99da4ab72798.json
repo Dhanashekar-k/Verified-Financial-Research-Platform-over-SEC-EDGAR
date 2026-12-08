@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the current portion of debt at the end of fiscal 2022 for News Corp, Packaging Corp of America, or Hormel Foods, so I can't rank them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Hormel's FY2022 exhibit index lists a Form of 0.650% Notes due 2024 among its debt instruments, but gives no current portion amount.",
+        "Hormel's FY2020 selected data shows Total Debt, Including Finance Leases of $1,303,627 thousand, but no current portion and no FY2022 figure."
+      ],
+      "missing": [
+        "Balance sheet current portion of long-term debt (or current maturities of debt) as of the end of fiscal 2022 for News Corp",
+        "The same figure for Packaging Corp of America",
+        "The same figure for Hormel Foods for fiscal 2022 (Hormel's FY2022 balance sheet)"
+      ],
+      "reason": "None of the passages report current portion of debt for fiscal 2022 for any of the three companies. News Corp and Packaging Corp of America do not appear in the passages at all."
+    }
+  },
+  "request_key": "12e52f15a35dd39519db33c4c36c56d57bb8483d42424a1f798a99da4ab72798",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000875135",
+    "input_tokens": 13831,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 665
+  }
+}

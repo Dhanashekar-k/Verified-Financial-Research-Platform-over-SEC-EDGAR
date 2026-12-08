@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'ordered by cost of revenue' as ranking the same companies on cost of revenue for fiscal 2023, highest to lowest."
+    ],
+    "companies": [
+      {
+        "cik": 1000228,
+        "mention": "HENRY SCHEIN INC"
+      },
+      {
+        "cik": 40987,
+        "mention": "GENUINE PARTS CO"
+      },
+      {
+        "cik": 1385157,
+        "mention": "TE Connectivity plc"
+      },
+      {
+        "cik": 721371,
+        "mention": "CARDINAL HEALTH INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "6a5e0d575dd9ce412afde575331d605a895d9d5677ce5eac8773191d009d2503",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000099020",
+    "input_tokens": 293,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 212
+  }
+}

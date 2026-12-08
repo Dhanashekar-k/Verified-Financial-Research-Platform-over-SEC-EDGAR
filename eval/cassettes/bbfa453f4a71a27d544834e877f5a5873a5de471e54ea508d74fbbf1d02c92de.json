@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not report a cost of revenue line; the nearest reported expense is brokerage and transaction expenses for 2022 [1].",
+    "caveats": [
+      "No cost of revenue or cost of goods sold line appears in the material; brokerage and transaction expenses is the nearest reported operating expense and may not be equivalent to cost of revenue.",
+      "Read from the filing text, not from XBRL.",
+      "Figure is in millions as declared by the table heading."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001783879-23-000045#7#0024",
+          "quote": "Brokerage and transaction | 114 | 158 | 179",
+          "type": "chunk"
+        },
+        "text": "Brokerage and transaction expenses for 2022 were 179 million.",
+        "unit": "USD millions",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bbfa453f4a71a27d544834e877f5a5873a5de471e54ea508d74fbbf1d02c92de",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001505630",
+    "input_tokens": 21986,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1538
+  }
+}

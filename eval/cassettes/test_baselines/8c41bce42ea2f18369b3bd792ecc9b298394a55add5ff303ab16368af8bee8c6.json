@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Verizon's total debt decreased slightly. Total debt was $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021 [78]. Long-term debt on the balance sheet also fell, from $143,425 million to $140,676 million, while debt maturing within one year rose from $7,443 million to $9,963 million [56].",
+    "caveats": [
+      "Total debt is the figure Verizon reports in its MD&A. Long-term debt alone fell by about $2.7 billion, while debt maturing within one year rose by about $2.5 billion."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p78",
+          "quote": "At December 31, 2022, our total debt decreased to $150.6 billion compared to $150.9 billion at December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Verizon's total debt did not increase between 2021 and 2022; it decreased slightly.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$150.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p78",
+          "quote": "At December 31, 2022, our total debt decreased to $150.6 billion compared to $150.9 billion at December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Total debt at December 31, 2022 was $150.6 billion.",
+        "unit": "USD billions",
+        "value": "150.6"
+      },
+      {
+        "display": "$150.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p78",
+          "quote": "At December 31, 2022, our total debt decreased to $150.6 billion compared to $150.9 billion at December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Total debt at December 31, 2021 was $150.9 billion.",
+        "unit": "USD billions",
+        "value": "150.9"
+      },
+      {
+        "display": "-$0.3 billion",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p78",
+          "quote": "At December 31, 2022, our total debt decreased to $150.6 billion compared to $150.9 billion at December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Total debt changed by about -$0.3 billion from 2021 to 2022.",
+        "unit": "USD billions",
+        "value": "-0.3"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8c41bce42ea2f18369b3bd792ecc9b298394a55add5ff303ab16368af8bee8c6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.046460175",
+    "input_tokens": 175959,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1907
+  }
+}

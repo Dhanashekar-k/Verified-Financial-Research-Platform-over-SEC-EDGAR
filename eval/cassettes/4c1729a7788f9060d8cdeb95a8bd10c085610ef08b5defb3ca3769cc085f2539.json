@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Elevance Health's current ratio for fiscal 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.44x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:612795908232150783 / f:-8157402117146868147",
+          "fact_ids": [
+            612795908232150783,
+            -8157402117146868147
+          ],
+          "type": "expr"
+        },
+        "text": "Elevance Health's current ratio for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "1.436409753296164245890263454"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4c1729a7788f9060d8cdeb95a8bd10c085610ef08b5defb3ca3769cc085f2539",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000207180",
+    "input_tokens": 247,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 692
+  }
+}

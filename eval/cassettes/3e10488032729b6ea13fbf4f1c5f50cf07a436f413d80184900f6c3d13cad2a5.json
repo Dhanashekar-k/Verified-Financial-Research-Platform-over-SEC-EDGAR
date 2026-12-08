@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Verisk Analytics' accounts receivable balance at December 31, 2021, either as originally reported or restated. The passages include the cash flow statement, which shows changes in accounts receivable, but not the balance sheet or the Schedule II valuation accounts.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The 2021 Form 10-K cash flow statement reports the change in accounts receivable for 2021 and a provision for doubtful accounts for 2021.",
+        "The 2022 Form 10-K contains the consolidated financial statements for 2022 and 2021, but the balance sheet itself is not among the passages."
+      ],
+      "missing": [
+        "The consolidated balance sheet line for accounts receivable as of December 31, 2021, from the 2021 Form 10-K.",
+        "Any restated accounts receivable figure for December 31, 2021, from the 2022 Form 10-K balance sheet or notes."
+      ],
+      "reason": "No passage states the accounts receivable balance at the end of fiscal 2021, and no restated figure is given."
+    }
+  },
+  "request_key": "3e10488032729b6ea13fbf4f1c5f50cf07a436f413d80184900f6c3d13cad2a5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001248430",
+    "input_tokens": 20582,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 790
+  }
+}

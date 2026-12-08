@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2024, Principal Financial Group's total liabilities were {c1}, compared with {c2} for BXP, Inc. [1][2] That makes Principal Financial's total liabilities {c3} larger. [3]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$302.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5844392473829531433",
+          "fact_ids": [
+            5844392473829531433
+          ],
+          "type": "expr"
+        },
+        "text": "Principal Financial Group total liabilities, FY2024: {c1}",
+        "unit": "USD",
+        "value": "302194600000.0000"
+      },
+      {
+        "display": "$18.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7498704488321050161",
+          "fact_ids": [
+            -7498704488321050161
+          ],
+          "type": "expr"
+        },
+        "text": "BXP, Inc. total liabilities, FY2024: {c2}",
+        "unit": "USD",
+        "value": "18137324000.0000"
+      },
+      {
+        "display": "$284.1 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5844392473829531433 - f:-7498704488321050161",
+          "fact_ids": [
+            5844392473829531433,
+            -7498704488321050161
+          ],
+          "type": "expr"
+        },
+        "text": "The difference between Principal Financial Group's and BXP's FY2024 total liabilities is {c3}",
+        "unit": "USD",
+        "value": "284057276000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d5558f76adf0bbdc2e6cfb296d1a0c1f0edae47aa00b0af2eb67171e63251298",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000327830",
+    "input_tokens": 680,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1088
+  }
+}

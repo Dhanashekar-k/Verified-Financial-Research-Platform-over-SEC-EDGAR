@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text does not support the premise that Apollo's net income fell in fiscal 2021. Net income rose from 2020 to 2021 [1], and net income attributable to Apollo also rose [2]. The passages do not explain what drove the 2021 change.",
+    "caveats": [
+      "The question's premise is incorrect: the filing text shows net income increased in 2021, not fell.",
+      "Read from the filing text, not from XBRL.",
+      "The passages do not give the reasons for the change in 2021 net income."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#8#0015",
+          "quote": "Net income (loss) | (4,746) | 4,267 | 467",
+          "type": "chunk"
+        },
+        "text": "Net income (GAAP) rose to 4,267 million in 2021 from 467 million in 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#8#0015",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | 157",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Apollo Global Management, Inc. rose to 1,839 million in 2021 from 157 million in 2020.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cec8f46b35e5e6f77f52c9de0bdecf7fd4b1f0d68078837cff6b8715336ab919",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001179730",
+    "input_tokens": 12808,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2070
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranking by fiscal 2021 capital expenditures, lowest to highest: 1. Williams Sonoma Inc, {c1} [1]; 2. Tractor Supply Co, {c2} [2]; 3. McDonald's Corp, {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$226.5 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4945994659106100783",
+          "fact_ids": [
+            -4945994659106100783
+          ],
+          "type": "expr"
+        },
+        "text": "Williams Sonoma Inc capital expenditures in FY2021 were {c1}.",
+        "unit": "USD",
+        "value": "226517000.0000"
+      },
+      {
+        "display": "$628.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8066216763365880090",
+          "fact_ids": [
+            8066216763365880090
+          ],
+          "type": "expr"
+        },
+        "text": "Tractor Supply Co capital expenditures in FY2021 were {c2}.",
+        "unit": "USD",
+        "value": "628431000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5754178208741875136",
+          "fact_ids": [
+            -5754178208741875136
+          ],
+          "type": "expr"
+        },
+        "text": "McDonald's Corp capital expenditures in FY2021 were {c3}.",
+        "unit": "USD",
+        "value": "2040000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "475e9fa30b89d4bf44cb1da5a20f0e94c5f9b80e8669a68f3e42358bf8e31fd9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000324880",
+    "input_tokens": 656,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1081
+  }
+}

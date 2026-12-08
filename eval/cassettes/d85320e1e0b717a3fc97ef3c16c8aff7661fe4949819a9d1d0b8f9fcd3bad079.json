@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as shown on each balance sheet.",
+      "Ordered the companies from lowest to highest current debt."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "UNIVERSAL HEALTH SERVICES INC"
+      },
+      {
+        "cik": null,
+        "mention": "MSCI Inc."
+      },
+      {
+        "cik": null,
+        "mention": "HCA Healthcare, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d85320e1e0b717a3fc97ef3c16c8aff7661fe4949819a9d1d0b8f9fcd3bad079",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159545",
+    "input_tokens": 135,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 490
+  }
+}

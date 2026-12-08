@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EQT Corp's capex rose {c1} from Q1 FY2022 to Q1 FY2023 [1], an increase of {c2} [2] measured from Q1 FY2022.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "69.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8761075957363552642 - f:-2078592421155970099) / f:-2078592421155970099",
+          "fact_ids": [
+            -8761075957363552642,
+            -2078592421155970099
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp capex grew {c1} from Q1 FY2022 to Q1 FY2023.",
+        "unit": "ratio",
+        "value": "0.6928366879817709669804058423"
+      },
+      {
+        "display": "$202.5 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8761075957363552642 - f:-2078592421155970099",
+          "fact_ids": [
+            -8761075957363552642,
+            -2078592421155970099
+          ],
+          "type": "expr"
+        },
+        "text": "The change in EQT Corp capex from Q1 FY2022 to Q1 FY2023 was {c2}.",
+        "unit": "USD",
+        "value": "202503000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "01ec27a1ddc3a930f91f0ef3a8aff0a02d0e71e2ce5bb9188e0e5aa7be52b120",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000321480",
+    "input_tokens": 608,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1077
+  }
+}

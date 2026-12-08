@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read unadjusted EBITDA as unadjusted operating income plus depreciation and amortization from the cash flow statement, as the user defined it.",
+      "EBITDA is not a catalog metric, so the filing text is searched for the line items."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Walmart"
+      }
+    ],
+    "intent": "narrative",
+    "metrics": [],
+    "narrative_topics": [
+      "unadjusted EBITDA margin",
+      "unadjusted operating income",
+      "depreciation and amortization from cash flow statement"
+    ],
+    "needs_clarification": null,
+    "operation": null,
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2018
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2019
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      }
+    ],
+    "section_hints": [
+      "8",
+      "7"
+    ]
+  },
+  "request_key": "a2f905fecf492f1440bda0b38ab402b828dbc8497c331368b5ce4d041fab7e35",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000245595",
+    "input_tokens": 136,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 834
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Iron Mountain's fiscal 2021 10-K says its main foreign currency strategy is to finance certain international subsidiaries with debt denominated in local currencies, which provides a natural hedge [1]. It also says it may borrow in foreign currencies, either in the United States or through foreign subsidiaries, to hedge its international investments [2]. It may enter into cross-currency swaps to hedge exchange-rate variability between the United States and its foreign subsidiaries [3]. Its foreign exchange forward contracts are not designated as hedges, and none were outstanding at year-end [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The strategies are described qualitatively; the passages give no amounts for the local-currency debt or the swaps"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#7A#0001",
+          "quote": "One strategy is to finance certain of our international subsidiaries with debt that is denominated in local currencies, thereby providing a natural hedge.",
+          "type": "chunk"
+        },
+        "text": "One strategy is to finance certain of our international subsidiaries with debt that is denominated in local currencies, thereby providing a natural hedge.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0064",
+          "quote": "We may also use borrowings in foreign currencies, either obtained in the United States or by our foreign subsidiaries, to hedge foreign currency risk associated with our international investments.",
+          "type": "chunk"
+        },
+        "text": "The company may use borrowings in foreign currencies, obtained in the United States or by its foreign subsidiaries, to hedge foreign currency risk associated with its international investments.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0064",
+          "quote": "In addition, we may enter into cross-currency swaps to hedge the variability of exchange rates between the United States and our foreign subsidiaries, as well as interest rates.",
+          "type": "chunk"
+        },
+        "text": "The company may enter into cross-currency swaps to hedge the variability of exchange rates between the United States and its foreign subsidiaries, as well as interest rates.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0124",
+          "quote": "On occasion, we enter into forward contracts to hedge our exposures associated with certain foreign currencies. We have not designated any of these forward contracts as hedges. As of December 31, 2021 and 2020, we had no outstanding forward contracts.",
+          "type": "chunk"
+        },
+        "text": "Foreign currency forward contracts are not designated as hedges, and none were outstanding at year-end.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "47294c300cb98e21c4a87c9ee33df41246a159210c1263a0270dfe12ac740295",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002623330",
+    "input_tokens": 27000,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5006
+  }
+}

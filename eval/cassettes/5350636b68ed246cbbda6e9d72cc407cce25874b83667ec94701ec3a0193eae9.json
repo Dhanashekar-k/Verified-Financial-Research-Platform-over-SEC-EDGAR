@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's FY2022 10-K says it is involved in a number of litigation matters [1]. It warns that an adverse resolution of these lawsuits could have a material impact on its financial position and results of operations [2]. It names legal proceedings arising from the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents, discussed in Note 21 [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not describe the status, amounts or expected outcome of the Lion Air or Ethiopian Airlines proceedings, so their materiality is not quantified.",
+      "The filing does not say which of its litigation matters are individually material; it only states that an adverse resolution could have a material impact."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p16#0001",
+          "quote": "We are involved in a number of litigation matters.",
+          "type": "chunk"
+        },
+        "text": "We are involved in a number of litigation matters.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p16#0001",
+          "quote": "An adverse resolution of any of these lawsuits, or future lawsuits, could have a material impact on our financial position and results of operations.",
+          "type": "chunk"
+        },
+        "text": "An adverse resolution of any of these lawsuits, or future lawsuits, could have a material impact on our financial position and results of operations.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p19#0000",
+          "quote": "See Note 21 of the Consolidated Financial Statements for discussion of legal proceedings resulting from the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302.",
+          "type": "chunk"
+        },
+        "text": "Legal proceedings resulting from the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302 are discussed in Note 21.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5350636b68ed246cbbda6e9d72cc407cce25874b83667ec94701ec3a0193eae9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002114130",
+    "input_tokens": 28241,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2721
+  }
+}

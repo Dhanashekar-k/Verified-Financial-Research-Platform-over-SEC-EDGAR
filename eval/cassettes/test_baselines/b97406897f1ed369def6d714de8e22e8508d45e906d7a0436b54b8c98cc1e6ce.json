@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal reported net cash provided by operating activities of $6,340 million for 2021 [1]. The passages do not contain any restated figure for this item, so the most recent restated amount cannot be determined from them.",
+    "caveats": [
+      "The passages contain no restatement of the 2021 operating cash flow figure, so the restated amount is not available from these passages."
+    ],
+    "claims": [
+      {
+        "display": "$6,340 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001633917-22-000027#7#0008",
+          "quote": "Net cash provided by operating activities | $6,340 | $5,854 | $4,071",
+          "type": "chunk"
+        },
+        "text": "PayPal reported net cash provided by operating activities of $6,340 million for fiscal year 2021.",
+        "unit": "USD millions",
+        "value": "6340"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b97406897f1ed369def6d714de8e22e8508d45e906d7a0436b54b8c98cc1e6ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001952235",
+    "input_tokens": 34423,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 855
+  }
+}

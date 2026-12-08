@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Compute the cash conversion cycle from the user's formulas using the reported FY2018 and FY2019 balance sheet and income statement figures.",
+      "Average accounts payable is taken as the mean of the FY2018 and FY2019 year-end payables, since no average payables metric exists.",
+      "Change in inventory is FY2019 inventory minus FY2018 inventory from the balance sheet."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "General Mills"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "average_inventory",
+      "average_receivables",
+      "revenue",
+      "cost_of_revenue",
+      "inventory",
+      "receivables",
+      "payables"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2018
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2019
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "53d990b3b42eb88f4b68e5a5833ba6922e658aa29de7d5f0da416758de5c3afe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000266495",
+    "input_tokens": 234,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 898
+  }
+}

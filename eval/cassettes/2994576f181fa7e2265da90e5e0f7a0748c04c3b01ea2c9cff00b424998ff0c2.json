@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "By total liabilities at the end of fiscal 2021, the ranking from highest to lowest is EQT Corp at {r1}[1], Vulcan Materials Co at {r2}[2], and Expand Energy Corp at {r3}[3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$11.6 billion",
+        "id": "r1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3732670629860475216",
+          "fact_ids": [
+            -3732670629860475216
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp total liabilities at end of FY2021 were {r1}.",
+        "unit": "USD",
+        "value": "11561625000"
+      },
+      {
+        "display": "$7.1 billion",
+        "id": "r2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1592263845412895709",
+          "fact_ids": [
+            -1592263845412895709
+          ],
+          "type": "expr"
+        },
+        "text": "Vulcan Materials Co total liabilities at end of FY2021 were {r2}.",
+        "unit": "USD",
+        "value": "7114900000"
+      },
+      {
+        "display": "$5.3 billion",
+        "id": "r3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8883653554959242535",
+          "fact_ids": [
+            8883653554959242535
+          ],
+          "type": "expr"
+        },
+        "text": "Expand Energy Corp total liabilities at end of FY2021 were {r3}.",
+        "unit": "USD",
+        "value": "5338000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2994576f181fa7e2265da90e5e0f7a0748c04c3b01ea2c9cff00b424998ff0c2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000174680",
+    "input_tokens": 642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 483
+  }
+}

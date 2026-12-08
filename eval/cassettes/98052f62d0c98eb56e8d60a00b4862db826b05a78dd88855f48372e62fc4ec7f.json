@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. American Water Works had negative working capital in FY2022, at -$1.6 billion [1]. The material computes this as the difference between two XBRL facts, and the passages do not assess whether working capital is a relevant metric for this company.",
+    "caveats": [
+      "Working capital is derived as the difference between two XBRL facts; the material does not assess whether it is a relevant liquidity measure for this company."
+    ],
+    "claims": [
+      {
+        "display": "-$1.6 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6832162286932104483 - f:1375422922153900889",
+          "fact_ids": [
+            6832162286932104483,
+            1375422922153900889
+          ],
+          "type": "expr"
+        },
+        "text": "American Water Works had negative working capital of -$1.6 billion in FY2022.",
+        "unit": "USD",
+        "value": "-1561000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98052f62d0c98eb56e8d60a00b4862db826b05a78dd88855f48372e62fc4ec7f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000222235",
+    "input_tokens": 279,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 758
+  }
+}

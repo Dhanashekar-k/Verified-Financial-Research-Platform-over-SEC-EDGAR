@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cencora's capital expenditures changed by {c1} from fiscal 2021 to fiscal 2022 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Fiscal 2021 and fiscal 2022 capital expenditures are as stated in the fiscal 2022 Form 10-K passage."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001140859-22-000098#7#0050",
+              "fact_id": null,
+              "number": "496.3",
+              "quote": "$496.3 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001140859-22-000098#7#0050",
+              "fact_id": null,
+              "number": "438.2",
+              "quote": "$438.2 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures changed by {c1} from fiscal 2021 to fiscal 2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eac897e9ff69f2dd0db22cf986872029724f4788d348d3151acca66ead1a1525",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001601030",
+    "input_tokens": 23284,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1660
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Marsh & McLennan Companies, Inc.'s total current assets at the close of fiscal year 2022 were {c1} as originally filed [1]. The figure was later restated, and the most recent restated value is {c2} [2].",
+    "caveats": [
+      "Total current assets for FY2022 were restated after the original filing; the originally reported figure is given as the primary answer.",
+      "The restated figure is shown for reference only and is not the originally reported value."
+    ],
+    "claims": [
+      {
+        "display": "$8.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2434303318370814057",
+          "fact_ids": [
+            -2434303318370814057
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the close of FY2022, as originally reported, were {c1}.",
+        "unit": "USD",
+        "value": "8299000000.0000"
+      },
+      {
+        "display": "$19.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1016101290065643979",
+          "fact_ids": [
+            -1016101290065643979
+          ],
+          "type": "expr"
+        },
+        "text": "The most recent restated total current assets for FY2022 is {c2}.",
+        "unit": "USD",
+        "value": "18959000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c57dd0e57b2cc663735dfa61550a4810f35cda9067f5ed2504a8a368a7c0d2eb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000238580",
+    "input_tokens": 440,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 779
+  }
+}

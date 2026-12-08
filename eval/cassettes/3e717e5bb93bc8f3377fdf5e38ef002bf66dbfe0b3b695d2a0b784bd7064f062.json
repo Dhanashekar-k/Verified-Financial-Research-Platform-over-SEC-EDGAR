@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fidelity National Information Services, Inc. had the highest net cash provided by operating activities in fiscal 2021 among the four companies, at {c1} [1]. Its total stockholders' equity at the end of fiscal 2021 was {c2} [2]. Airbnb, Inc.'s fiscal 2021 operating cash flow was later restated; as originally filed it was {c3} [3].",
+    "caveats": [
+      "TKO Group Holdings, Inc. has no stockholders' equity fact for FY2021 in the XBRL data, so its equity is not compared.",
+      "Airbnb, Inc.'s FY2021 operating cash flow was later restated; the figure shown is as originally filed and the restated value is not stated here."
+    ],
+    "claims": [
+      {
+        "display": "$4.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5773420898119664835",
+          "fact_ids": [
+            5773420898119664835
+          ],
+          "type": "expr"
+        },
+        "text": "Fidelity National Information Services, Inc. had the highest net cash provided by operating activities in FY2021, at {c1}.",
+        "unit": "USD",
+        "value": "4810000000.0000"
+      },
+      {
+        "display": "$47.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-762837285097887208",
+          "fact_ids": [
+            -762837285097887208
+          ],
+          "type": "expr"
+        },
+        "text": "Its total stockholders' equity at the end of FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "47347000000.0000"
+      },
+      {
+        "display": "$2.2 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6825770500431934206",
+          "fact_ids": [
+            -6825770500431934206
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb, Inc.'s FY2021 net cash provided by operating activities, as originally filed, was {c3}.",
+        "unit": "USD",
+        "value": "2189694000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3e717e5bb93bc8f3377fdf5e38ef002bf66dbfe0b3b695d2a0b784bd7064f062",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000661530",
+    "input_tokens": 1709,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2217
+  }
+}

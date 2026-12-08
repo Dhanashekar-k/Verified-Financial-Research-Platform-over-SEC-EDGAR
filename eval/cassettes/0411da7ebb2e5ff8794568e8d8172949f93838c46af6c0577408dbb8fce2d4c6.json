@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain CF Industries Holdings' operating income for Q1 2024 or Q1 2025, so no percentage change can be stated.",
+    "caveats": [
+      "Read from the filing text, not from XBRL; no operating income figure was found in the passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages are exhibit indexes and section headers from CF Industries Holdings, Inc. filings (Form 10-K and 10-Q exhibit lists), with no operating income figures."
+      ],
+      "missing": [
+        "Q1 fiscal 2024 operating income for CF Industries Holdings, Inc.",
+        "Q1 fiscal 2025 operating income for CF Industries Holdings, Inc.",
+        "Quarterly income statement passages or XBRL facts reporting operating income for those quarters"
+      ],
+      "reason": "None of the passages report operating income for either quarter, so the requested percentage change cannot be computed from the material."
+    }
+  },
+  "request_key": "0411da7ebb2e5ff8794568e8d8172949f93838c46af6c0577408dbb8fce2d4c6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000525230",
+    "input_tokens": 7453,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 523
+  }
+}

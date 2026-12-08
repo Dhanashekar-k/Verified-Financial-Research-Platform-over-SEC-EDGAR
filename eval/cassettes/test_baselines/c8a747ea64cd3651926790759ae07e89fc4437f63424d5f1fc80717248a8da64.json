@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Emerson's fiscal 2023 days sales outstanding was about 57.5 days. Receivables were $2,261 million at September 30, 2022 and $2,518 million at September 30, 2023, an average of $2,389.5 million [60]. Dividing by fiscal 2023 net sales of $15,165 million [55] and multiplying by 365 gives 365 \u00d7 2,389.5 / 15,165 \u2248 57.5 days.",
+    "caveats": [
+      "The 365-day method uses the start and end of fiscal 2023 receivables as specified in the question; the ratio of average receivables to net sales is 0.1576, and multiplying by 365 gives 57.5 days."
+    ],
+    "claims": [
+      {
+        "display": "57.5 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000032604-23-000044#8#0006",
+          "quote": "Receivables, less allowances of $100 in 2022 and $100 in 2023 | 2,261 | 2,518",
+          "type": "chunk"
+        },
+        "text": "Emerson's fiscal 2023 days sales outstanding, computed as 365 times average receivables divided by net sales, was about 57.5 days.",
+        "unit": "ratio",
+        "value": "0.1576"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000032604-23-000044#8#0001",
+          "quote": "Net sales | $12,932 | 13,804 | 15,165",
+          "type": "chunk"
+        },
+        "text": "The DSO calculation uses average receivables of the 2022 and 2023 year-end balances and fiscal 2023 net sales of $15,165 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c8a747ea64cd3651926790759ae07e89fc4437f63424d5f1fc80717248a8da64",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004602185",
+    "input_tokens": 81937,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1952
+  }
+}

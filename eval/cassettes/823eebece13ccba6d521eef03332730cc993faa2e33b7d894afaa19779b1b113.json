@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not explain why Tractor Supply's cost of revenue fell in fiscal 2022, and no passage reports a decrease in that cost for the year.",
+    "caveats": [
+      "The question's measure could not be computed from XBRL facts, so no figure was available for cost of revenue."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filing text reports that net sales rose in fiscal 2022 compared with fiscal 2021.",
+        "The filing text reports gross profit and gross margin for fiscal 2022, and the fiscal 2023 discussion attributes a margin increase to lower transportation costs."
+      ],
+      "missing": [
+        "A cost of revenue figure for fiscal 2022 and fiscal 2021 from XBRL facts.",
+        "A passage from the fiscal 2022 MD&A explaining the change in cost of revenue."
+      ],
+      "reason": "No passage reports a decrease in cost of revenue for fiscal 2022 or explains one, and the only cost-related explanation given concerns fiscal 2023."
+    }
+  },
+  "request_key": "823eebece13ccba6d521eef03332730cc993faa2e33b7d894afaa19779b1b113",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001304230",
+    "input_tokens": 20238,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1082
+  }
+}

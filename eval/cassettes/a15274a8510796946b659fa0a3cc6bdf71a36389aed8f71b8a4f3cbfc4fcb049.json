@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not report Verisk's FY2022 inventory.",
+    "caveats": [
+      "No inventory figure was computed from XBRL; the InventoryNet fact is missing for this company and period."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Verisk's 2022 revenues were $2,497.0 million in the consolidated statements of operations, and the filing text covers the company's business, divestitures, and acquisitions."
+      ],
+      "missing": [
+        "A reported FY2022 inventory balance (InventoryNet) from Verisk's consolidated balance sheet or notes."
+      ],
+      "reason": "No claim in the provided material addresses Verisk's FY2022 inventory, and the XBRL InventoryNet fact is absent."
+    }
+  },
+  "request_key": "a15274a8510796946b659fa0a3cc6bdf71a36389aed8f71b8a4f3cbfc4fcb049",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001381385",
+    "input_tokens": 23402,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 770
+  }
+}

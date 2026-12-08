@@ -1,0 +1,122 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Using the standard quick ratio, (cash and cash equivalents + short-term investments + accounts receivable) / total current liabilities, AMD's FY22 figure is about 1.57x. Quick assets were $4,835M + $1,020M + $4,126M = $9,981M [1], against current liabilities of $6,369M [1], so quick assets cover current liabilities about 1.6 times. Management also states that cash, cash equivalents, short-term investments and cash flows from operations will be sufficient to fund operations over the next 12 months and beyond [2]. The quick ratio is a relevant liquidity measure here, but it is a single snapshot; operating cash flow of $3.6 billion in 2022 [3] adds context but is not part of the ratio.",
+    "caveats": [
+      "The quick ratio is computed from balance sheet items the filing does not label as a quick ratio; it uses the standard definition and excludes inventories and prepaid expenses.",
+      "A single point-in-time ratio does not reflect the timing of cash flows, debt maturities, or purchase commitments of $8.6 billion."
+    ],
+    "claims": [
+      {
+        "display": "$4,835 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p56",
+          "quote": "Cash and cash equivalents",
+          "type": "chunk"
+        },
+        "text": "AMD's cash and cash equivalents were $4,835 million as of December 31, 2022.",
+        "unit": "USD millions",
+        "value": "4835"
+      },
+      {
+        "display": "$1,020 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p56",
+          "quote": "Short-term investments",
+          "type": "chunk"
+        },
+        "text": "AMD's short-term investments were $1,020 million as of December 31, 2022.",
+        "unit": "USD millions",
+        "value": "1020"
+      },
+      {
+        "display": "$4,126 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p56",
+          "quote": "Accounts receivable, net",
+          "type": "chunk"
+        },
+        "text": "AMD's accounts receivable, net were $4,126 million as of December 31, 2022.",
+        "unit": "USD millions",
+        "value": "4126"
+      },
+      {
+        "display": "$6,369 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p56",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "AMD's total current liabilities were $6,369 million as of December 31, 2022.",
+        "unit": "USD millions",
+        "value": "6369"
+      },
+      {
+        "display": "1.57x",
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p56",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "AMD's FY22 quick ratio is about 1.57x: (cash and cash equivalents $4,835M + short-term investments $1,020M + accounts receivable $4,126M) divided by total current liabilities $6,369M.",
+        "unit": "ratio",
+        "value": "1.567"
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p51",
+          "quote": "We believe our cash, cash equivalents, short-term investments and cash flows from operations along with our Revolving Credit Facility and commercial paper",
+          "type": "chunk"
+        },
+        "text": "Management believes cash, cash equivalents, short-term investments and cash flows from operations, along with the Revolving Credit Facility and commercial paper program, will be sufficient to fund operations over the next 12 months and beyond.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$3.6 billion",
+        "id": "c7",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p52",
+          "quote": "Net cash provided by operating activities was $3.6 billion in 2022",
+          "type": "chunk"
+        },
+        "text": "AMD's net cash provided by operating activities was $3.6 billion in 2022.",
+        "unit": "USD billions",
+        "value": "3.6"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f2b5cbef9072fe262df841622b153e81c369f4f05ee616e14508895265485aef",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.039746175",
+    "input_tokens": 143898,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2948
+  }
+}

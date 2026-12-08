@@ -1,0 +1,82 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Boeing's FY2022 filing reports multiple legal actions arising from the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents [1]. Boeing also states it is involved in a number of litigation matters that could have a material impact on its financial position and results of operations [2]. In 2022 the company received $219 under a proposed shareholder derivative lawsuit settlement [3], and it settled an SEC investigation in September 2022 with an earnings charge of $200 [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not state the current status of each Lion Air and Ethiopian Airlines lawsuit, so ongoing status is inferred from the litigation risk disclosures.",
+      "The passages do not declare units for the $219 and $200 amounts.",
+      "The passages do not give a loss estimate for the pending matters."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#8#0187",
+          "quote": "Multiple legal actions have been filed against us as a result of the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302.",
+          "type": "chunk"
+        },
+        "text": "Multiple legal actions have been filed against Boeing as a result of the October 29, 2018 Lion Air Flight 610 accident and the March 10, 2019 Ethiopian Airlines Flight 302 accident.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#1A#0019",
+          "quote": "We are involved in a number of litigation matters. These matters may divert financial and management resources that would otherwise be used to benefit our operations.",
+          "type": "chunk"
+        },
+        "text": "Boeing states it is involved in a number of litigation matters, and an adverse resolution of these lawsuits could have a material impact on its financial position and results of operations.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#8#0187",
+          "quote": "that resulted in the Company receiving $219 in the second quarter of 2022",
+          "type": "chunk"
+        },
+        "text": "A proposed settlement with shareholder derivative lawsuit plaintiffs resulted in Boeing receiving $219 in the second quarter of 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-23-000007#8#0187",
+          "quote": "In September 2022, we settled a previously disclosed investigation by the Securities and Exchange Commission related to the 737 MAX accidents and consented to a civil penalty, which resulted in an earnings charge of $200 that was paid in October 2022.",
+          "type": "chunk"
+        },
+        "text": "In September 2022, Boeing settled an SEC investigation related to the 737 MAX accidents, which resulted in an earnings charge of $200.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "080fc19cad1bfe13980304e704d4e93e8b331052fc46491f431181dc85987c50",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002320480",
+    "input_tokens": 28623,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3470
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not contain the dividend payout ratio for Cognizant's FY2023, and no dividend or net income figures for that year were computed from XBRL.",
+    "caveats": [
+      "The payout ratio could not be computed from XBRL facts, and the passages do not state it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "A five-year cumulative total shareholder return table comparing Cognizant with the S&P 500 and S&P 500 Information Technology indexes",
+        "Disclosure of NextGen program costs incurred in 2023",
+        "Voluntary attrition rates for 2023 and 2022",
+        "Exhibit references to dividend equivalents on deferred stock units, which are not dividend payments"
+      ],
+      "missing": [
+        "Total dividends paid or declared for FY2023",
+        "Dividends per share for FY2023",
+        "Net income attributable to Cognizant for FY2023 (XBRL)"
+      ],
+      "reason": "None of the provided passages or numeric results report dividends paid, dividends per share, or net income for FY2023, so the payout ratio cannot be determined from this material."
+    }
+  },
+  "request_key": "91493d7a0d8b9f47152363e523546ad69d1a2969d1535b5ad22c27317b05d10a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000936730",
+    "input_tokens": 14558,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 748
+  }
+}

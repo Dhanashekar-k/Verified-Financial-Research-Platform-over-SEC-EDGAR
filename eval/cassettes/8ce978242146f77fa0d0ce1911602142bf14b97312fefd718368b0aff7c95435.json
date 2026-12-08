@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES sold its inventory about 12 times in FY2022 (inventory turnover of 12.14x) [1]. The material does not establish whether conventional inventory turnover is meaningful for AES, so this figure is a rough indicator only [1].",
+    "caveats": [
+      "Inventory turnover uses average inventory of the beginning and ending balances for FY2022.",
+      "The material does not state whether conventional inventory turnover is meaningful for AES's business, so no judgment on that point is made."
+    ],
+    "claims": [
+      {
+        "display": "12.14x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8240816130131613382 / ((f:5991480868251654562 + f:4389633666838243610) / 2)",
+          "fact_ids": [
+            -8240816130131613382,
+            5991480868251654562,
+            4389633666838243610
+          ],
+          "type": "expr"
+        },
+        "text": "AES Corporation's inventory turnover for FY2022 was 12.14x, meaning it sold its inventory about 12 times in the year.",
+        "unit": "ratio",
+        "value": "12.13863773357444243520192887"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8ce978242146f77fa0d0ce1911602142bf14b97312fefd718368b0aff7c95435",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002865435",
+    "input_tokens": 49483,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1490
+  }
+}

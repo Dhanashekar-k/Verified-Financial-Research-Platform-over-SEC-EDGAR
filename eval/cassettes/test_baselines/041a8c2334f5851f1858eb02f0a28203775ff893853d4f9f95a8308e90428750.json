@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Verizon's total operating revenues for FY2022, so capital intensity (capex as a share of revenue) cannot be calculated from them. They do show FY2022 capital expenditures of $23.1 billion, including about $6.2 billion related to C-Band [7]. The Business segment's FY2022 operating revenues were $31.1 billion [7], but that is only one segment.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Capital expenditures were $23.1 billion for the year ended December 31, 2022, inclusive of approximately $6.2 billion in C-Band related capital expenditures.",
+        "The Business segment's operating revenues for the year ended December 31, 2022 totaled $31.1 billion."
+      ],
+      "missing": [
+        "Verizon's total consolidated operating revenues for FY2022, to compute capital expenditures as a percentage of revenue."
+      ],
+      "reason": "The passages give FY2022 capital expenditures but not Verizon's total FY2022 operating revenues, which are needed to judge capital intensity."
+    }
+  },
+  "request_key": "041a8c2334f5851f1858eb02f0a28203775ff893853d4f9f95a8308e90428750",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001016935",
+    "input_tokens": 15707,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 857
+  }
+}

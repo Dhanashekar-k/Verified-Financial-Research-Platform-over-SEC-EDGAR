@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AMD's FY2022 quick ratio was 1.77x [1], which is above 1.0 and suggests quick assets exceed current liabilities, but this single figure does not by itself establish overall liquidity health.",
+    "caveats": [
+      "The quick ratio is one period (FY2022) and no prior-year or peer benchmark is in the material, so the trend and industry context are not assessed.",
+      "Whether 1.77x is healthy depends on the industry and on the company's other liquidity measures, which are not in the material.",
+      "The quick ratio is a relevant liquidity measure in general; it excludes inventory and so is a stricter test than the current ratio."
+    ],
+    "claims": [
+      {
+        "display": "1.77x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-7243341501357049660 - f:5670108667934305516) / f:-3087822512921640425",
+          "fact_ids": [
+            -7243341501357049660,
+            5670108667934305516,
+            -3087822512921640425
+          ],
+          "type": "expr"
+        },
+        "text": "AMD's quick ratio for FY2022 was 1.77x.",
+        "unit": "ratio",
+        "value": "1.766054325639817867797142409"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "17541c142b34817fd61dfc2bdab09d2b4ce02c08246194e60fe74ce8449c0681",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000349935",
+    "input_tokens": 323,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1260
+  }
+}

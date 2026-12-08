@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "LabCorp's inventory turnover for FY2022 was {c1} [1]. The cost of revenue used in this figure was later restated, and the figure uses the cost of revenue as originally filed; the restated value is not given here.",
+    "caveats": [
+      "Cost of revenue for FY2022 was later restated; the figure uses the cost of revenue as originally filed, and the restated value is not stated."
+    ],
+    "claims": [
+      {
+        "display": "24.06x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6758084860480603584 / ((f:-3741967020876761057 + f:8685974787634392204) / 2)",
+          "fact_ids": [
+            -6758084860480603584,
+            -3741967020876761057,
+            8685974787634392204
+          ],
+          "type": "expr"
+        },
+        "text": "LabCorp's inventory turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "24.06353211009174311926605505"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca8b3a1b7a31d2a203e58cb5921036061487049c0e7cc4e638aa92397ea6e12b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000239530",
+    "input_tokens": 354,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 800
+  }
+}

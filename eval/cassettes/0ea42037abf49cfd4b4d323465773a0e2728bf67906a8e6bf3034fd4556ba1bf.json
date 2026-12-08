@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AFLAC Inc.'s selling, general and administrative expense fell by 8.3% from FY2021 to FY2022, as originally reported [1]. In dollar terms the decline was $294.0 million [2]. Both years were later restated, so these figures are as originally filed and no restated percentage is given [1][2].",
+    "caveats": [
+      "Growth is measured from FY2021 to FY2022.",
+      "Selling, general and administrative expense for FY2021 and FY2022 was later restated; the figures used are as originally filed and no restated value is stated."
+    ],
+    "claims": [
+      {
+        "display": "-8.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:8484880769581933077 - f:-580396110119137331) / f:-580396110119137331",
+          "fact_ids": [
+            8484880769581933077,
+            -580396110119137331
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC Inc.'s selling, general and administrative expense changed by -8.3% from FY2021 to FY2022, as originally reported.",
+        "unit": "ratio",
+        "value": "-0.08295711060948081264108352144"
+      },
+      {
+        "display": "-$294.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8484880769581933077 - f:-580396110119137331",
+          "fact_ids": [
+            8484880769581933077,
+            -580396110119137331
+          ],
+          "type": "expr"
+        },
+        "text": "AFLAC Inc.'s selling, general and administrative expense changed by -$294.0 million from FY2021 to FY2022, as originally reported.",
+        "unit": "USD",
+        "value": "-294000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0ea42037abf49cfd4b4d323465773a0e2728bf67906a8e6bf3034fd4556ba1bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000423435",
+    "input_tokens": 1078,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1403
+  }
+}

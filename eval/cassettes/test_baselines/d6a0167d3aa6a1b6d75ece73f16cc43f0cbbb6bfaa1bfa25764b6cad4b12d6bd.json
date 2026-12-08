@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. JNJ's FY2022 financials do not look like those of a high-growth company. Full-year 2022 reported sales were $94,943 million, up 1.3% from $93,775 million in 2021 [1]. Full-year net earnings fell 14.1% to $17,941 million, and diluted EPS fell 13.8% to $6.73 [1]. The passages show modest top-line growth and declining earnings.",
+    "caveats": [
+      "Growth is judged only from the reported full-year 2022 figures in the passages; the passages give no industry comparison or multi-year trend."
+    ],
+    "claims": [
+      {
+        "display": "1.3%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0001",
+          "quote": "Reported Sales | $23,706 | $24,804 | (4.4)% | $94,943 | $93,775 | 1.3%",
+          "type": "chunk"
+        },
+        "text": "JNJ's full-year 2022 reported sales grew 1.3% year over year, to $94,943 million.",
+        "unit": "percent",
+        "value": "1.3"
+      },
+      {
+        "display": "(14.1)%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0001",
+          "quote": "Net Earnings | $3,520 | $4,736 | (25.7)% | $17,941 | $20,878 | (14.1)%",
+          "type": "chunk"
+        },
+        "text": "JNJ's full-year 2022 net earnings declined 14.1% year over year, to $17,941 million.",
+        "unit": "percent",
+        "value": "-14.1"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p1#0001",
+          "quote": "EPS (diluted) | $1.33 | $1.77 | (24.9)% | $6.73 | $7.81 | (13.8)%",
+          "type": "chunk"
+        },
+        "text": "Full-year 2022 results show modest sales growth and declining net earnings and EPS, which does not indicate high growth.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d6a0167d3aa6a1b6d75ece73f16cc43f0cbbb6bfaa1bfa25764b6cad4b12d6bd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000982435",
+    "input_tokens": 12547,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1351
+  }
+}

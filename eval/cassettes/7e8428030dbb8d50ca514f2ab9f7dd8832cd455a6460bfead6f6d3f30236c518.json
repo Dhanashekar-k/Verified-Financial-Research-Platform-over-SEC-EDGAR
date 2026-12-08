@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Boeing's FY2022 10-K refers to legal proceedings arising from the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents, with the discussion in Note 21 [1]. It also states that Boeing is involved in a number of litigation matters that could have a material impact on its financial position and results of operations [2]. The material provided does not describe the status, amounts or outcome of these matters.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not give the status, amounts or expected outcome of the Lion Air and Ethiopian Airlines proceedings.",
+      "Note 21 itself was not among the material provided."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p19#0000",
+          "quote": "See Note 21 of the Consolidated Financial Statements for discussion of legal proceedings resulting from the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302.",
+          "type": "chunk"
+        },
+        "text": "Boeing's FY2022 10-K refers to legal proceedings resulting from the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents, discussed in Note 21 of the Consolidated Financial Statements.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p16#0001",
+          "quote": "We are involved in a number of litigation matters.",
+          "type": "chunk"
+        },
+        "text": "Boeing states that it is involved in a number of litigation matters, and an adverse resolution of any of these lawsuits could have a material impact on its financial position and results of operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7e8428030dbb8d50ca514f2ab9f7dd8832cd455a6460bfead6f6d3f30236c518",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001305030",
+    "input_tokens": 16024,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1928
+  }
+}

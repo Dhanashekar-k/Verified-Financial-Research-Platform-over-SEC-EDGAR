@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Target spent more on capital expenditures in FY2021, at $3.5 billion [1], compared with $2.5 billion for CVS Health [2]. The gap between them was $1.0 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7567855541445400620",
+          "fact_ids": [
+            -7567855541445400620
+          ],
+          "type": "expr"
+        },
+        "text": "Target Corp's FY2021 capital expenditures were $3.5 billion.",
+        "unit": "USD",
+        "value": "3544000000.0000"
+      },
+      {
+        "display": "$2.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5436147162034085190",
+          "fact_ids": [
+            5436147162034085190
+          ],
+          "type": "expr"
+        },
+        "text": "CVS Health's FY2021 capital expenditures were $2.5 billion.",
+        "unit": "USD",
+        "value": "2520000000.0000"
+      },
+      {
+        "display": "$1.0 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7567855541445400620 - f:5436147162034085190",
+          "fact_ids": [
+            -7567855541445400620,
+            5436147162034085190
+          ],
+          "type": "expr"
+        },
+        "text": "Target Corp's FY2021 capital expenditures exceeded CVS Health's by $1.0 billion.",
+        "unit": "USD",
+        "value": "1024000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "20aebd94d7858bbe417f8213e96bb0b96c07a784992827b59c5c48ae13dc1720",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000273185",
+    "input_tokens": 643,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 889
+  }
+}

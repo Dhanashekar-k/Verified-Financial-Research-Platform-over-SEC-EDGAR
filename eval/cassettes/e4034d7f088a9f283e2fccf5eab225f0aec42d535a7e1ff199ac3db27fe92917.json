@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show SG&A dropping in fiscal 2022. The decrease they describe is for fiscal 2023, when expenses fell from $2.7 billion in 2022 to $1.8 billion [1]. The filing ties this to profitability initiatives launched in 2022 that continued into 2023, including headcount reductions, real estate and corporate office consolidation, and better advertising targeting [2]. Lower retail unit sales also reduced several SG&A categories [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not describe an SG&A decrease in fiscal 2022; the decrease they describe is for fiscal 2023, and the 2022 SG&A table figures were not used because their scale is not declared in the passage."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "Selling, general and administrative expenses decreased by $940 million to $1.8 billion during the year ended December 31, 2023 compared to $2.7 billion during the year ended December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses decreased by $940 million to $1.8 billion during the year ended December 31, 2023 compared to $2.7 billion during the year ended December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "During 2022, we implemented a number of profitability initiatives to reduce selling, general and administrative expenses, which continued throughout 2023 and included reducing our employee headcount, integrating real estate acquired as part of the ADESA Acquisition and reducing our corporate office footprint, and improving the targeting of our advertising spend.",
+          "type": "chunk"
+        },
+        "text": "During 2022, the company implemented profitability initiatives to reduce SG&A expenses, which continued throughout 2023 and included reducing employee headcount, integrating real estate acquired as part of the ADESA Acquisition and reducing the corporate office footprint, and improving the targeting of advertising spend.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "In addition, the reduction in retail units sold contributed to reductions in several categories of selling, general and administrative expenses.",
+          "type": "chunk"
+        },
+        "text": "The reduction in retail units sold contributed to reductions in several categories of SG&A expenses.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e4034d7f088a9f283e2fccf5eab225f0aec42d535a7e1ff199ac3db27fe92917",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001398280",
+    "input_tokens": 14559,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2594
+  }
+}

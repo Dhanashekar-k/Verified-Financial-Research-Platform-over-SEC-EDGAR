@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report Henry Schein's research and development expense for FY2023. The XBRL measure was not found, and no passage gives an R&D figure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 10-K passages include the consolidated income statement with net sales, cost of sales, selling, general and administrative expenses, depreciation and amortization, and restructuring and integration costs, but no research and development line."
+      ],
+      "missing": [
+        "A ResearchAndDevelopmentExpense XBRL fact for FY2023, or a passage stating Henry Schein's FY2023 research and development expense."
+      ],
+      "reason": "No claim in the material addresses Henry Schein's FY2023 research and development expense."
+    }
+  },
+  "request_key": "488f5114bb70d9d5476619f8d3fb0c0fad140d324552da3d706c8dbfd9714bbf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001489180",
+    "input_tokens": 25722,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 725
+  }
+}

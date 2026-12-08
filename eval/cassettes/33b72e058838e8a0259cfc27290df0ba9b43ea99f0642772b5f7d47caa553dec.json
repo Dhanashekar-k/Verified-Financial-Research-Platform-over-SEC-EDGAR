@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not answer this question. No passage reports a decline in Occidental's 2022 revenue or names its cause.",
+    "caveats": [
+      "No XBRL-computed revenue figures were supplied for fiscal 2022 or 2021.",
+      "The 2022 passages describe rising oil prices, which point in the opposite direction from the question's premise of a revenue decline."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Average annual WTI crude price increased to $94.23 per barrel in 2022 from $67.91 in 2021.",
+        "Average annual Brent price increased to $98.83 per barrel in 2022 from $70.78 in 2021.",
+        "The Midland-to-Gulf-Coast oil spread decreased from an average of $0.48 per barrel in 2021 to $0.36 per barrel in 2022.",
+        "Marketing results in 2022 were impacted by the timing of crude oil sales, partially offset by higher gas marketing margin."
+      ],
+      "missing": [
+        "Consolidated revenue or net sales figures for fiscal 2021 and 2022 (no NUMERIC RESULTS were provided).",
+        "A passage that states the change in revenue for 2022 and attributes it to specific causes."
+      ],
+      "reason": "No passage states a decline in Occidental's fiscal 2022 revenue or its cause; the 2022 passages describe higher benchmark oil prices."
+    }
+  },
+  "request_key": "33b72e058838e8a0259cfc27290df0ba9b43ea99f0642772b5f7d47caa553dec",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001206030",
+    "input_tokens": 15899,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1557
+  }
+}

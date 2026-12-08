@@ -1,0 +1,36 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "contradiction": false,
+    "points": [
+      {
+        "covered": true,
+        "index": 0
+      },
+      {
+        "covered": false,
+        "index": 1
+      },
+      {
+        "covered": false,
+        "index": 2
+      },
+      {
+        "covered": false,
+        "index": 3
+      }
+    ],
+    "reason": "The answer covers the interest rate swap objectives (point 0) but omits the fixed-rate debt policy target, the specific currencies for forward/option hedges, and the four-year hedge horizon; point 3 is only partially stated (cross-currency swaps without the four-year coverage), so it's not covered, and nothing contradicts the gold points."
+  },
+  "request_key": "46906658d8edde5f4789a09a46d50506d054df969afe4246a0da0a5b1bffa961",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 683,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00141315",
+    "input_tokens": 474,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 181
+  }
+}

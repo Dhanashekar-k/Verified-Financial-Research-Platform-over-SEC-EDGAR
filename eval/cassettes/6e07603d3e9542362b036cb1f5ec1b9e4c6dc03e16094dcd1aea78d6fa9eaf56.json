@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Welltower Inc.'s FY2022 gross profit could not be determined. The filing's consolidated statement of comprehensive income reports total revenues and property operating expenses for 2022 but no gross profit line [1]. No gross profit figure was computed from XBRL.",
+    "caveats": [
+      "Gross profit is not reported by the company and was not computed from XBRL facts.",
+      "Revenue XBRL candidates conflict, so no reliable revenue figure was computed.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000766704-23-000010#8#0007",
+          "quote": "Total revenues",
+          "type": "chunk"
+        },
+        "text": "Welltower's consolidated statement of comprehensive income reports total revenues and property operating expenses for 2022 but no gross profit line.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e07603d3e9542362b036cb1f5ec1b9e4c6dc03e16094dcd1aea78d6fa9eaf56",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001822880",
+    "input_tokens": 25186,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2167
+  }
+}

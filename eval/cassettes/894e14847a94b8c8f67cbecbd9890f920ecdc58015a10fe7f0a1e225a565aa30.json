@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain CMS Energy's net income for fiscal year 2026, so this question cannot be answered from it.",
+    "caveats": [
+      "No NetIncomeLoss fact exists for FY2026 for CMS Energy Corp."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages give CMS Energy total net deferred income tax liabilities for December 31, 2020 through 2025.",
+        "Passages list the financial statements filed for fiscal years 2025, 2024, and 2023, but give no net income figure."
+      ],
+      "missing": [
+        "A net income figure for fiscal year 2026 from the income statement or an XBRL NetIncomeLoss fact."
+      ],
+      "reason": "No passage or numeric result in the material gives CMS Energy's net income for fiscal year 2026."
+    }
+  },
+  "request_key": "894e14847a94b8c8f67cbecbd9890f920ecdc58015a10fe7f0a1e225a565aa30",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000644830",
+    "input_tokens": 9485,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 595
+  }
+}

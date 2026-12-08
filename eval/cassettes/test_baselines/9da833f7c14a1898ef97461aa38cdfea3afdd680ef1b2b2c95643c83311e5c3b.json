@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills's FY2020 working capital ratio was 0.68, calculated as total current assets of $5,121.3 million divided by total current liabilities of $7,491.5 million as of May 31, 2020 [50].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.68",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2020_10K#p50",
+          "quote": "7,491.5",
+          "type": "chunk"
+        },
+        "text": "General Mills's FY2020 working capital ratio (total current assets divided by total current liabilities) was 0.68.",
+        "unit": "ratio",
+        "value": "0.68"
+      },
+      {
+        "display": "$5,121.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2020_10K#p50",
+          "quote": "5,121.3",
+          "type": "chunk"
+        },
+        "text": "General Mills's total current assets as of May 31, 2020 were $5,121.3 million.",
+        "unit": "USD millions",
+        "value": "5121.3"
+      },
+      {
+        "display": "$7,491.5 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2020_10K#p50",
+          "quote": "7,491.5",
+          "type": "chunk"
+        },
+        "text": "General Mills's total current liabilities as of May 31, 2020 were $7,491.5 million.",
+        "unit": "USD millions",
+        "value": "7491.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9da833f7c14a1898ef97461aa38cdfea3afdd680ef1b2b2c95643c83311e5c3b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.043298925",
+    "input_tokens": 167059,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1158
+  }
+}

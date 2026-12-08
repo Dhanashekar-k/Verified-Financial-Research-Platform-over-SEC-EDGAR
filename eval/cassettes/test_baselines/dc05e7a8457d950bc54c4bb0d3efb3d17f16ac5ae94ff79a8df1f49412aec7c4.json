@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a full ranking. The only capital expenditure figure for fiscal 2021 that they give is for Yum! Brands: capital spending of $230 million [7]. They contain no fiscal 2021 capital expenditure figures for Ross Stores, Williams-Sonoma or McDonald's, so those companies cannot be placed in the order.",
+    "caveats": [
+      "Ross Stores' passage [24] covers only its business description and accounting policies, with no cash flow data."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Yum! Brands fiscal 2021 capital spending was $230 million (Consolidated Statements of Cash Flows, passage 7)."
+      ],
+      "missing": [
+        "Fiscal 2021 capital expenditures for Ross Stores, Inc.",
+        "Fiscal 2021 capital expenditures for Williams-Sonoma, Inc.",
+        "Fiscal 2021 capital expenditures for McDonald's Corp."
+      ],
+      "reason": "The passages give fiscal 2021 capital spending only for Yum! Brands, so the four companies cannot be ranked."
+    }
+  },
+  "request_key": "dc05e7a8457d950bc54c4bb0d3efb3d17f16ac5ae94ff79a8df1f49412aec7c4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000895835",
+    "input_tokens": 13765,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 761
+  }
+}

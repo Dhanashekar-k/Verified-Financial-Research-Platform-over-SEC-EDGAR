@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Excluding Embedded, Data Center had the largest proportional increase in sales from FY21 to FY22, at {c1} [1]. Client fell over the same period, and Gaming rose by less than Data Center.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Embedded excluded as requested; its FY21 base of $246 million makes its growth far larger",
+      "Figures are the 2021 and 2022 segment net revenue in the 2022 Form 10-K segment table, in millions"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)-1",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMD_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "6,043",
+              "quote": "Data Center | $ | 6,043 | $ | 3,694",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMD_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "3,694",
+              "quote": "Data Center | $ | 6,043 | $ | 3,694",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Data Center sales rose from FY21 to FY22 by {c1}, the largest proportional increase among the Data Center, Client and Gaming segments.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d5b959293f11496022beb51dbceeeb54cc58e003863c9e52cd790e2a9bfc5b71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001192230",
+    "input_tokens": 15183,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1645
+  }
+}

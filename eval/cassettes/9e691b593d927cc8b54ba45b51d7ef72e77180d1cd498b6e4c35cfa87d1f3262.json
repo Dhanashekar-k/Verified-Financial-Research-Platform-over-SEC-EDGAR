@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Excluding Embedded, Data Center sales rose the most proportionally from FY21 to FY22, up 64% [1]. Gaming was the next largest riser, up {c2} [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Gaming growth is computed from the segment net revenue table (2022 vs 2021, in millions) in the filing text; Client revenue declined over the period and is not counted as an increase"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p48#0000",
+          "quote": "Data Center net revenue of $6 billion in 2022 increased by 64%",
+          "type": "chunk"
+        },
+        "text": "Data Center net revenue increased by 64% in 2022 compared with 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMD_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "6,805",
+              "quote": "Gaming | 6,805 | 5,607",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMD_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "5,607",
+              "quote": "Gaming | 6,805 | 5,607",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Gaming net revenue grew by {c2} from 2021 to 2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9e691b593d927cc8b54ba45b51d7ef72e77180d1cd498b6e4c35cfa87d1f3262",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002281480",
+    "input_tokens": 30313,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2976
+  }
+}

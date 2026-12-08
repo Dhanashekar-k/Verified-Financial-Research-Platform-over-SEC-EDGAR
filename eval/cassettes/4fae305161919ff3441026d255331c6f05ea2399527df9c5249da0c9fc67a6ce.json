@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Emerson's days sales outstanding for fiscal 2023 (year ended September 30, 2023) is {c1} days, using the average of receivables at the start and end of the year over net sales [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Receivables are the net balances at September 30, 2022 (2,261) and September 30, 2023 (2,518), as reported on the balance sheet in the FY2023 10-K.",
+      "Revenue is fiscal 2023 net sales as reported in the FY2023 10-K income statement."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "days",
+          "expr": "365*((x1+x2)/2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "0000032604-23-000044#8#0006",
+              "fact_id": null,
+              "number": "2,261",
+              "quote": "Receivables, less allowances of $100 in 2022 and $100 in 2023 | 2,261 | 2,518",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000032604-23-000044#8#0006",
+              "fact_id": null,
+              "number": "2,518",
+              "quote": "Receivables, less allowances of $100 in 2022 and $100 in 2023 | 2,261 | 2,518",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000032604-23-000044#8#0001",
+              "fact_id": null,
+              "number": "15,165",
+              "quote": "Net sales | $12,932 | 13,804 | 15,165",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Days sales outstanding for fiscal 2023 is {c1} days.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4fae305161919ff3441026d255331c6f05ea2399527df9c5249da0c9fc67a6ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001655030",
+    "input_tokens": 17519,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3029
+  }
+}

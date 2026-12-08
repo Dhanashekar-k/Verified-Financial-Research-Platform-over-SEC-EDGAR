@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'D&A % margin' as depreciation and amortization divided by revenue, with depreciation and amortization taken from the cash flow statement."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "AMD"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "depreciation_amortization",
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "ratio",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2015
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "a9f23a110551dc8adc8b7d707972773922990c3b635d7671c5e13e886c7215dc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000162945",
+    "input_tokens": 108,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 509
+  }
+}

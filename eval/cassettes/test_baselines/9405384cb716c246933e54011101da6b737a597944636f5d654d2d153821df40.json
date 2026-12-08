@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not answer this. They give no count of D.R. Horton's common shares outstanding at September 30, 2021, and they give no share count at all for Jacobs Solutions, so no difference can be computed. The passages show D.R. Horton's fiscal 2021 weighted average common shares of 361.1 million [6] and 343,953,023 shares outstanding at September 30, 2022 [19], but neither is the fiscal 2021 year-end figure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "D.R. Horton weighted average common shares for fiscal 2021 were 361.1 million [6].",
+        "D.R. Horton had 343,953,023 shares outstanding at September 30, 2022 [19].",
+        "Jacobs Solutions passages show only stock performance index values, not share counts [1][2][12]."
+      ],
+      "missing": [
+        "D.R. Horton common shares outstanding at September 30, 2021 (the 10-K for fiscal 2021 balance sheet or equity note).",
+        "Jacobs Solutions common shares outstanding at the end of fiscal 2021 (its fiscal 2021 10-K)."
+      ],
+      "reason": "The passages lack the fiscal 2021 year-end share count for D.R. Horton and any share count for Jacobs Solutions."
+    }
+  },
+  "request_key": "9405384cb716c246933e54011101da6b737a597944636f5d654d2d153821df40",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000669285",
+    "input_tokens": 8934,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 821
+  }
+}

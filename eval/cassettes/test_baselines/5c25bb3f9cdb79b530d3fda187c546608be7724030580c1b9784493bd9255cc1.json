@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Verizon's total long-term debt, including current maturities, decreased slightly, from $150.9 billion at December 31, 2021 to $150.5 billion at December 31, 2022 [14].",
+    "caveats": [
+      "Comparison uses total long-term debt including current maturities from the Note 7 table; other debt measures in the passages were not reconciled."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p77#0000",
+          "quote": "Total long-term debt, including current maturities | 150,489 | 150,868",
+          "type": "chunk"
+        },
+        "text": "Verizon's total debt did not increase between 2021 and 2022; it declined slightly.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$150.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p77#0000",
+          "quote": "Total long-term debt, including current maturities | 150,489 | 150,868",
+          "type": "chunk"
+        },
+        "text": "Total long-term debt, including current maturities, was $150,489 million at December 31, 2022.",
+        "unit": "USD millions",
+        "value": "150489"
+      },
+      {
+        "display": "$150.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p77#0000",
+          "quote": "Total long-term debt, including current maturities | 150,489 | 150,868",
+          "type": "chunk"
+        },
+        "text": "Total long-term debt, including current maturities, was $150,868 million at December 31, 2021.",
+        "unit": "USD millions",
+        "value": "150868"
+      },
+      {
+        "display": "$379 million decrease",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p77#0000",
+          "quote": "Total long-term debt, including current maturities | 150,489 | 150,868",
+          "type": "chunk"
+        },
+        "text": "Total long-term debt changed by -$379 million from 2021 to 2022 (a decrease).",
+        "unit": "USD millions",
+        "value": "-379"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5c25bb3f9cdb79b530d3fda187c546608be7724030580c1b9784493bd9255cc1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000760385",
+    "input_tokens": 8106,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1351
+  }
+}

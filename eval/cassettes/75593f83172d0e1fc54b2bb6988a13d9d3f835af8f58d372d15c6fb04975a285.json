@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2018 total revenues were $194,579 million [1]. Property and equipment, net was $11,349 million at December 31, 2018 and $10,292 million at December 31, 2017 [2]. The fixed asset turnover ratio is not stated because no figure for it was computed from XBRL, and the average of the two PP&E balances was not calculated.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Fixed asset turnover ratio not computed: no NUMERIC RESULTS were provided, and the ratio requires arithmetic that was not performed",
+      "Average PP&E between FY2017 and FY2018 not computed; the two year-end balances are stated only as inputs"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CVSHEALTH_2018_10K#p376#0000",
+          "quote": "Total revenues (1) | $ | 194,579 | $ | 184,786",
+          "type": "chunk"
+        },
+        "text": "Total revenues for 2018 were $194,579 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CVSHEALTH_2018_10K#p304#0000",
+          "quote": "Property and equipment, net | 11,349 | 10,292",
+          "type": "chunk"
+        },
+        "text": "Property and equipment, net was $11,349 million at December 31, 2018 and $10,292 million at December 31, 2017.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "75593f83172d0e1fc54b2bb6988a13d9d3f835af8f58d372d15c6fb04975a285",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001305885",
+    "input_tokens": 16772,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1794
+  }
+}

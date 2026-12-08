@@ -1,0 +1,90 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Selling, administrative and other expenses rose by {c1} in dollars [1] and by {c2} as a percentage [2] from fiscal 2022 to fiscal 2023 [1][2]. The percentage is measured from fiscal 2022.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Dollar amounts are reported in thousands in the filing; the change is computed from the fiscal 2023 and fiscal 2022 amounts shown in that table",
+      "The percentage change is measured from fiscal 2022",
+      "The fiscal 2024 10-K shows the same fiscal 2022 and fiscal 2023 amounts for this line, so no restatement is indicated"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000040987-24-000024#7#0005",
+              "fact_id": null,
+              "number": "6,167,143",
+              "quote": "Selling, administrative and other expenses | 6,167,143 | 26.7% | 5,758,295 | 26.1% | 408,848 | 7.1%",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000040987-24-000024#7#0005",
+              "fact_id": null,
+              "number": "5,758,295",
+              "quote": "Selling, administrative and other expenses | 6,167,143 | 26.7% | 5,758,295 | 26.1% | 408,848 | 7.1%",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in selling, administrative and other expenses from fiscal 2022 to fiscal 2023, in dollars: {c1}",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000040987-24-000024#7#0005",
+              "fact_id": null,
+              "number": "6,167,143",
+              "quote": "Selling, administrative and other expenses | 6,167,143 | 26.7% | 5,758,295 | 26.1% | 408,848 | 7.1%",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000040987-24-000024#7#0005",
+              "fact_id": null,
+              "number": "5,758,295",
+              "quote": "Selling, administrative and other expenses | 6,167,143 | 26.7% | 5,758,295 | 26.1% | 408,848 | 7.1%",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Percentage change in selling, administrative and other expenses from fiscal 2022 to fiscal 2023: {c2}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6a63158c9ac5587ff48515d6bfd176f4d72decaf6faa8822fc00519ae66563ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002241380",
+    "input_tokens": 27421,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3394
+  }
+}

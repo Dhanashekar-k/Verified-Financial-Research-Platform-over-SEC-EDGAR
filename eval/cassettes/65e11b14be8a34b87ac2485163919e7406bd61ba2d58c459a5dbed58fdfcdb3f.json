@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2021, Airbnb, Inc. had the higher net cash provided by operating activities: {c2} [2], compared with DaVita Inc.'s {c1} [1]. The difference is {c3} [3]. Airbnb's FY2021 figure was later restated; the figure used here is as originally filed.",
+    "caveats": [
+      "Airbnb's FY2021 net cash from operating activities was later restated; the figure used is as originally filed, so the difference uses the original figure."
+    ],
+    "claims": [
+      {
+        "display": "$1.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3244454578932135443",
+          "fact_ids": [
+            -3244454578932135443
+          ],
+          "type": "expr"
+        },
+        "text": "DaVita Inc.'s net cash provided by operating activities for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "1930876000.0000"
+      },
+      {
+        "display": "$2.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6825770500431934206",
+          "fact_ids": [
+            -6825770500431934206
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb, Inc.'s net cash provided by operating activities for FY2021 was {c2}, as originally filed.",
+        "unit": "USD",
+        "value": "2189694000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -6825770500431934206,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -3244454578932135443,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Airbnb's figure exceeded DaVita's by {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "65e11b14be8a34b87ac2485163919e7406bd61ba2d58c459a5dbed58fdfcdb3f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000462830",
+    "input_tokens": 1020,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1560
+  }
+}

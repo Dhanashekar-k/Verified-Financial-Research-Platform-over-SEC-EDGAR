@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net income (loss) for the three years in the consolidated statements of operations was $6,509 million in 2023, a loss of $(3,507) million in 2022, and $4,267 million in 2021 [1]. This is consolidated net income, before the amount attributable to non-controlling interests.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are for 2021 to 2023, the three years in the 2023 statement of operations; the question's years were not restated in the material",
+      "Consolidated net income includes amounts attributable to non-controlling interests; net income attributable to Apollo Global Management, Inc. is a different figure"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001858681-24-000031#8#0017",
+          "quote": "Net income (loss) | 6,509 | (3,507) | 4,267",
+          "type": "chunk"
+        },
+        "text": "Net income (loss) was 6,509 million in 2023, (3,507) million in 2022 and 4,267 million in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8664d839293444056a544a5cc4d98e48f9f07a537682deb6a8e01e84b934fb8e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001910980",
+    "input_tokens": 28803,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1796
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Of the three companies, ONEOK INC /NEW/ had the lowest inventory at the end of FY2021, at $427.9 million [1]. Its operating income for FY2021 was $2.6 billion [2].",
+    "caveats": [
+      "Inventory was compared across the three named companies only, using FY2021 year-end values."
+    ],
+    "claims": [
+      {
+        "display": "$427.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:612685040386166493",
+          "fact_ids": [
+            612685040386166493
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK INC /NEW/ had inventory of $427.9 million at the end of FY2021, the lowest of the three companies.",
+        "unit": "USD",
+        "value": "427880000.0000"
+      },
+      {
+        "display": "$2.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7732211276126999633",
+          "fact_ids": [
+            -7732211276126999633
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK INC /NEW/ had operating income of $2.6 billion in FY2021.",
+        "unit": "USD",
+        "value": "2596259000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "075baaafb96810f41500636e748ed72d34d87ffc57dacb61c28770018ffe242b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000295235",
+    "input_tokens": 1219,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 862
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net cash provided by operating activities' as net cash from operating activities (operating cash flow).",
+      "Give both the dollar change and the percentage change between the two fiscal years."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "ACTIVISION BLIZZARD, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3ee4d10b8d3c6d9ed7b775e0024d843d3852abf61dc20ce12df5a217ce3d887f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000073895",
+    "input_tokens": 77,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 159
+  }
+}

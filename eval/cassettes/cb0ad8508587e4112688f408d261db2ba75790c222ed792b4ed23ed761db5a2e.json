@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'first and last of them' as Atmos Energy Corp and AES Corp, the first and last companies in the previous list.",
+      "Read the gap as the difference in cost of revenue between the two companies for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "ATMOS ENERGY CORP"
+      },
+      {
+        "cik": null,
+        "mention": "AES CORP"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "cb0ad8508587e4112688f408d261db2ba75790c222ed792b4ed23ed761db5a2e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000183520",
+    "input_tokens": 278,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 553
+  }
+}

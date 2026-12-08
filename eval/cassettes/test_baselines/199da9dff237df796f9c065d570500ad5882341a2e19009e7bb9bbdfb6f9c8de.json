@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages give only one SG&A figure for FY2021: $3,938 million, as reported in this 10-K [17][56]. They contain no restated figure and no earlier filing showing a different original number, so I can't provide the \"as first filed\" versus \"as later restated\" comparison.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Selling, general and administrative expenses for 2021 were $3,938 million, as reported in the FY2021 10-K [17][56]."
+      ],
+      "missing": [
+        "The originally filed FY2021 SG&A figure, if it differs from $3,938 million.",
+        "A restatement note or amended filing (for example a 10-K/A) showing the restated FY2021 SG&A figure."
+      ],
+      "reason": "The passages contain only the FY2021 10-K's reported SG&A figure. They include no restatement and no earlier or amended filing, so the first-filed and restated versions cannot be distinguished."
+    }
+  },
+  "request_key": "199da9dff237df796f9c065d570500ad5882341a2e19009e7bb9bbdfb6f9c8de",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004415685",
+    "input_tokens": 84847,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 624
+  }
+}

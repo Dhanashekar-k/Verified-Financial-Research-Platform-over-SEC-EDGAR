@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show a drop in Union Pacific's revenue in 2021. They point to higher revenue. Fuel surcharge revenue increased in 2021 [1]. Accessorial revenue also increased compared with 2020 [2]. Mexico freight revenue rose from 2020 to 2021 [3]. The passages give no total revenue figure for either year and do not explain any decline.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Total revenue for 2020 and 2021 is not stated in the passages, so no overall revenue change can be confirmed.",
+      "The passages do not explain a revenue decline in 2021; the question's premise is not supported by them."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001437749-22-002494#7#0012",
+          "quote": "Fuel surcharge revenue in 2021 increased $0.7 billion as a result of a 49% increase in fuel price and a 4% increase in carloadings",
+          "type": "chunk"
+        },
+        "text": "Fuel surcharge revenue in 2021 increased $0.7 billion as a result of a 49% increase in fuel price and a 4% increase in carloadings.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001437749-22-002494#7#0012",
+          "quote": "Accessorial revenue increased in 2021 compared to 2020 driven by increased intermodal accessorial charges tied to global supply chain disruptions.",
+          "type": "chunk"
+        },
+        "text": "Accessorial revenue increased in 2021 compared to 2020 driven by increased intermodal accessorial charges tied to global supply chain disruptions.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001437749-22-002494#8#0020",
+          "quote": "freight revenues from our Mexico business which amounted to $2.4 billion in 2021, $2.1 billion in 2020",
+          "type": "chunk"
+        },
+        "text": "Freight revenues from the Mexico business amounted to $2.4 billion in 2021 and $2.1 billion in 2020.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8f2e8d44e309cd66e45427651269e370f7a9ceafffbfd86cf559768f1890839e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002055430",
+    "input_tokens": 24972,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3140
+  }
+}

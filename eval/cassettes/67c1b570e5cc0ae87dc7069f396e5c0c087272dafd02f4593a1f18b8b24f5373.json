@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not give Yum Brands' quarterly dividends paid for Q1 2020 or Q1 2021, so the requested percentage change cannot be computed from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Annual dividends paid on Common Stock appear in the consolidated statements of cash flows for fiscal years 2019 to 2021, in millions of dollars.",
+        "Dividends declared per common share for fiscal years 2019 to 2021 appear in the consolidated statements of income."
+      ],
+      "missing": [
+        "Quarterly dividends paid on Common Stock for Q1 2020 and Q1 2021, from a 10-Q or quarterly XBRL data."
+      ],
+      "reason": "The passages give only annual dividends paid, not the first-quarter figures needed to compare Q1 2020 with Q1 2021."
+    }
+  },
+  "request_key": "67c1b570e5cc0ae87dc7069f396e5c0c087272dafd02f4593a1f18b8b24f5373",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000879930",
+    "input_tokens": 13042,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 824
+  }
+}

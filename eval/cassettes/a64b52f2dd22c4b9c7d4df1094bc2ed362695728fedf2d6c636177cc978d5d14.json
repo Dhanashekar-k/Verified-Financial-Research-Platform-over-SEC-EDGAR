@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ulta Beauty's capital expenditures for fiscal 2021, the year ended January 29, 2022, were $172.2 million [1]. The consolidated statement of cash flows reports them as $172,187 thousand [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The $172.2 million figure comes from the MD&A narrative of the 2023 filing; the 172,187 figure is in thousands from the cash flow statement in the 2022 filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-23-004581#7#0020",
+          "quote": "Investment activities for capital expenditures were $312.1 million during fiscal 2022, compared to $172.2 million during fiscal 2021.",
+          "type": "chunk"
+        },
+        "text": "Capital expenditures for fiscal 2021 were $172.2 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-22-004330#15#0016",
+          "quote": "Capital expenditures | (172,187) | (151,866) | (298,534)",
+          "type": "chunk"
+        },
+        "text": "The consolidated statement of cash flows reports capital expenditures of 172,187 (in thousands) for fiscal 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a64b52f2dd22c4b9c7d4df1094bc2ed362695728fedf2d6c636177cc978d5d14",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001415630",
+    "input_tokens": 18091,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1957
+  }
+}

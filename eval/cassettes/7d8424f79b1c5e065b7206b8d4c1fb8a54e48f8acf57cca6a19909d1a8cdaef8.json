@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'same direction' as ascending order of operating income, so the lowest is listed first."
+    ],
+    "companies": [
+      {
+        "cik": 63908,
+        "mention": "MCDONALDS CORP"
+      },
+      {
+        "cik": 719955,
+        "mention": "WILLIAMS SONOMA INC"
+      },
+      {
+        "cik": 916365,
+        "mention": "TRACTOR SUPPLY CO /DE/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "7d8424f79b1c5e065b7206b8d4c1fb8a54e48f8acf57cca6a19909d1a8cdaef8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000090120",
+    "input_tokens": 315,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 172
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Rollins Inc's net income increased in each year from FY2020 to FY2022, so the trend is increasing. It rose from $260.8 million in FY2020 [1] to $350.7 million in FY2021 [2] and peaked at $368.6 million in FY2022 [3], giving two year-over-year increases. FY2020 net income was later restated to $266.8 million [4], and FY2021 was restated to $356.6 million [5]. The figures in [1] to [3] are as originally filed.",
+    "caveats": [
+      "FY2020 and FY2021 net income were restated after the original filings; the trend uses the originally filed figures."
+    ],
+    "claims": [
+      {
+        "display": "$260.8 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:882289489811089737",
+          "fact_ids": [
+            882289489811089737
+          ],
+          "type": "expr"
+        },
+        "text": "Rollins Inc net income for FY2020 was $260.8 million as originally filed.",
+        "unit": "USD",
+        "value": "260824000.0000"
+      },
+      {
+        "display": "$350.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1592502862860513393",
+          "fact_ids": [
+            1592502862860513393
+          ],
+          "type": "expr"
+        },
+        "text": "Rollins Inc net income for FY2021 was $350.7 million as originally filed.",
+        "unit": "USD",
+        "value": "350687000.0000"
+      },
+      {
+        "display": "$368.6 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2996305345819408332",
+          "fact_ids": [
+            -2996305345819408332
+          ],
+          "type": "expr"
+        },
+        "text": "Rollins Inc net income for FY2022 was $368.6 million, the peak of the three years.",
+        "unit": "USD",
+        "value": "368599000.0000"
+      },
+      {
+        "display": "$266.8 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4871619355033946472",
+          "fact_ids": [
+            -4871619355033946472
+          ],
+          "type": "expr"
+        },
+        "text": "Rollins Inc FY2020 net income as later restated was $266.8 million.",
+        "unit": "USD",
+        "value": "266756000.0000"
+      },
+      {
+        "display": "$356.6 million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-9068551916210765557",
+          "fact_ids": [
+            -9068551916210765557
+          ],
+          "type": "expr"
+        },
+        "text": "Rollins Inc FY2021 net income as later restated was $356.6 million.",
+        "unit": "USD",
+        "value": "356565000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e7d8e98a3033861872241ef19f7fb7a2d2db55206f4452c9e672d5227ccc95f0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000475585",
+    "input_tokens": 936,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1640
+  }
+}

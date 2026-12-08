@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's total net sales (revenue) rose from $135,987 million in FY2016 to $177,866 million in FY2017, a year-over-year change of 30.8% [38].",
+    "caveats": [
+      "Computed from total net sales in USD millions as reported in the Consolidated Statements of Operations; the rounded growth rate is 30.8%."
+    ],
+    "claims": [
+      {
+        "display": "30.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p38",
+          "quote": "Total net sales",
+          "type": "chunk"
+        },
+        "text": "Amazon's year-over-year revenue growth from FY2016 to FY2017 was 30.8%, computed as (177,866 - 135,987) / 135,987.",
+        "unit": "percent",
+        "value": "30.8"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ebc8691e94f543d66088cf414ff0de74de2d67d196b812784b3a7d224eeb2d5e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027066925",
+    "input_tokens": 103091,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 966
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give J.B. Hunt's noncurrent long-term debt balances for fiscal 2021, 2022, or 2023, so I cannot say whether it rose or fell, which year peaked, or how many year-over-year increases occurred.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "J.B. Hunt 2022 10-K: during 2022 debt issuances were $3,972 million (including $853 million of long-term debt issuances) and payments were $4,930 million (including $1,307 million of long-term debt payments).",
+        "J.B. Hunt 2022 10-K: during 2021 debt issuances were $13,094 million (including $9,623 million of long-term debt issuances) and payments were $12,866 million (including $10,509 million of long-term debt payments)."
+      ],
+      "missing": [
+        "The consolidated balance sheet long-term debt, less current maturities, for J.B. Hunt at December 31, 2021, 2022, and 2023.",
+        "The fiscal 2023 J.B. Hunt long-term debt table giving the balance at December 31, 2023 and 2022."
+      ],
+      "reason": "The passages contain J.B. Hunt's debt issuance and payment amounts for 2021 and 2022 but no balance sheet figures for noncurrent long-term debt at the end of fiscal 2021, 2022, or 2023. Several debt tables are cited only by heading, with no values."
+    }
+  },
+  "request_key": "0ca3bfab088306fa7313ff9c0774e862340b4bef23c7b3385d31640e9a5d3c76",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000650885",
+    "input_tokens": 8536,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 827
+  }
+}

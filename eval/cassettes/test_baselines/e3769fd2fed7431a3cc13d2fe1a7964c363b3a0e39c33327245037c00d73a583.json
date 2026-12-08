@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Dominion Energy's total liabilities at December 31, 2022, either as originally filed or as restated. The only related item is a FY2025 filing note that the company revised previously issued consolidated financial statements for income tax misstatements tied to nuclear decommissioning trusts [8]. That note does not provide a 2022 total liabilities figure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "A FY2025 10-K note says the company identified misstatements in previously issued statements, mainly net understated deferred income taxes tied to qualified nuclear decommissioning trust investments, and will revise them [8].",
+        "The FY2022 10-K reports total net deferred income tax liabilities of $6,398 million at December 31, 2022 for Dominion Energy [15]. This is a component of liabilities, not total liabilities."
+      ],
+      "missing": [
+        "The FY2022 Consolidated Balance Sheet total liabilities as originally filed.",
+        "The restated FY2022 total liabilities, with the revision amounts and the filing that presents them."
+      ],
+      "reason": "The passages contain no total liabilities figure for Dominion Energy at year-end 2022, original or restated."
+    }
+  },
+  "request_key": "e3769fd2fed7431a3cc13d2fe1a7964c363b3a0e39c33327245037c00d73a583",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000876035",
+    "input_tokens": 13319,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 771
+  }
+}

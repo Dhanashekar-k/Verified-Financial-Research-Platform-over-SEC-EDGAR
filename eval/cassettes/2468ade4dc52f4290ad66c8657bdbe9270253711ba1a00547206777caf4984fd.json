@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Verisk's FY2022 inventory. No inventory figure was computed from XBRL, and no passage reports one.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Verisk's FY2022 consolidated financial statements are referenced in the filing text, including the balance sheet, but the passages give no inventory line item."
+      ],
+      "missing": [
+        "An inventory line item from the FY2022 consolidated balance sheet (InventoryNet or equivalent)."
+      ],
+      "reason": "None of the passages addresses Verisk's inventory at FY2022, and no XBRL inventory fact exists."
+    }
+  },
+  "request_key": "2468ade4dc52f4290ad66c8657bdbe9270253711ba1a00547206777caf4984fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001316430",
+    "input_tokens": 22967,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 585
+  }
+}

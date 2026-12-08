@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Ulta Beauty's associate (wages) expense amounts for fiscal 2023 or the net sales needed to compute the percentage, so the direction of change cannot be determined from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Footnote (2) to the FY2024 10-K segment expense table defines associate expenses as salaries, wages, bonus, and other forms of compensation related to associates.",
+        "Footnote (2) to the FY2025 10-K segment expense table gives the same definition of associate expenses."
+      ],
+      "missing": [
+        "Associate expense (wages) amounts for fiscal 2023 and fiscal 2022 from a 10-K segment expense table",
+        "Net sales for the same fiscal years to compute associate expenses as a percent of net sales"
+      ],
+      "reason": "The passages define associate expenses (salaries, wages, bonus, and other compensation) in footnotes but do not report the associate expense dollar amounts for fiscal 2023 or the prior year, and they do not give a comparable net sales figure for the same period."
+    }
+  },
+  "request_key": "04acc0b6a32f9623aea868b82e43a52d5ed4149418145ee6a237e50825314c7c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000672035",
+    "input_tokens": 10144,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 590
+  }
+}

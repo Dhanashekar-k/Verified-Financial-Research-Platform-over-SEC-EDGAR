@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a ranking. Only Duke Energy has any FY2023 operating income figure, and Alliant Energy has only 2019 and 2020 data. Nothing covers Pinnacle West, Entergy or Southwest Airlines.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Duke Energy: a quarterly table labeled 2023 [18] shows total operating income of $6,012 million. A table labeled 2022 [15] shows the same $6,012 million total, so the year label is inconsistent.",
+        "Alliant Energy: passages [12] and [22] give only 2019 and 2020 figures, including 2020 consolidated operating income of $740 million, which is not FY2023."
+      ],
+      "missing": [
+        "FY2023 operating income for Alliant Energy",
+        "FY2023 operating income for Pinnacle West Capital",
+        "FY2023 operating income for Entergy Corp",
+        "FY2023 operating income for Southwest Airlines",
+        "Confirmation of which year the Duke Energy $6,012 million operating income figure belongs to"
+      ],
+      "reason": "The passages do not contain FY2023 operating income for four of the five companies, so a ranking cannot be built."
+    }
+  },
+  "request_key": "16e6066849c523d072abefc522c5e726e4a7b15f07d54d321530c93f28ac452b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000708685",
+    "input_tokens": 8932,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 979
+  }
+}

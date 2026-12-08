@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show a decline. WEC Energy Group's consolidated cost of sales rose from $3,311.0 million in 2021 to $4,358.9 million in 2022, an increase of $1,047.9 million [121]. The main driver was higher natural gas costs: the average per-unit cost of natural gas rose about 27% at the Wisconsin segment [25], and rose about 14% at Illinois and about 4.0% at other states, per the segment discussions.",
+    "caveats": [
+      "The question assumes cost of revenue declined in 2022; the consolidated income statement shows it increased."
+    ],
+    "claims": [
+      {
+        "display": "$4,358.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000107815-23-000100#8#0007",
+          "quote": "Cost of sales | 4,358.9 | 3,311.0 | 2,319.5",
+          "type": "chunk"
+        },
+        "text": "Consolidated cost of sales was $4,358.9 million in 2022, compared with $3,311.0 million in 2021.",
+        "unit": "USD millions",
+        "value": "4358.9"
+      },
+      {
+        "display": "$1,047.9 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000107815-23-000100#8#0007",
+          "quote": "Cost of sales | 4,358.9 | 3,311.0 | 2,319.5",
+          "type": "chunk"
+        },
+        "text": "Consolidated cost of sales increased by $1,047.9 million in 2022 compared with 2021, not decreased.",
+        "unit": "USD millions",
+        "value": "1047.9"
+      },
+      {
+        "display": "approximately 27%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000107815-23-000100#7#0024",
+          "quote": "The average per-unit cost of natural gas increased approximately 27% during 2022, compared with 2021.",
+          "type": "chunk"
+        },
+        "text": "The average per-unit cost of natural gas increased approximately 27% during 2022 compared with 2021 (Wisconsin segment).",
+        "unit": "percent",
+        "value": "27"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000107815-23-000100#7#0024",
+          "quote": "Because prudently incurred natural gas costs are passed through to our customers in current rates, the changes are offset by comparable changes in revenues.",
+          "type": "chunk"
+        },
+        "text": "Higher natural gas costs are passed through to customers in current rates, so the increase in natural gas costs is offset by comparable changes in natural gas revenues.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "285581861a33df523bb044143010710d2afed2fc109ba498dd9122440b4c8570",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.044642925",
+    "input_tokens": 169785,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1688
+  }
+}

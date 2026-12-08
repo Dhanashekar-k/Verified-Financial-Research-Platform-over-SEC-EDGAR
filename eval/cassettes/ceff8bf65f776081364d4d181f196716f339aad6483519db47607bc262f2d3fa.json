@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services' capital expenditures went up by {c1} from fiscal 2023 to fiscal 2024 [1], based on the cash flow statement figures of $604,078 and $434,803 (in thousands).",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The quoted cash flow passage does not itself declare its scale; the statement header stating figures are in thousands is in a separate passage. The percentage change is the same at any common scale, since both inputs share one scale.",
+      "The figures are as reported in the 2025 annual filing; no restatement was noted for these capital expenditure amounts."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001050915-25-000005#8#0023",
+              "fact_id": null,
+              "number": "604,078",
+              "quote": "Capital expenditures | (604,078) | (434,803) | (427,630)",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0001050915-25-000005#8#0023",
+              "fact_id": null,
+              "number": "434,803",
+              "quote": "Capital expenditures | (604,078) | (434,803) | (427,630)",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures increased by {c1} from fiscal 2023 to fiscal 2024.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ceff8bf65f776081364d4d181f196716f339aad6483519db47607bc262f2d3fa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002061380",
+    "input_tokens": 27991,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2560
+  }
+}

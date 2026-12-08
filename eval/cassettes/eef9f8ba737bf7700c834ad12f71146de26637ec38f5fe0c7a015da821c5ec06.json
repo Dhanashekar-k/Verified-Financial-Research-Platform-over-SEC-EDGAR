@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Aon plc had a $500 million 2.20% Senior Note classified as short-term debt and current portion of long-term debt at December 31, 2021 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The material does not give a full ranking: no passage reports NASDAQ's current debt at fiscal year-end 2021.",
+      "The material does not give Aon's total current debt at fiscal year-end 2021; the passage covers only one $500 million note.",
+      "The Cigna balance sheet excerpt for 2021 shows long-term debt but no current portion of long-term debt or short-term borrowings line, so Cigna's total current debt cannot be determined.",
+      "The ranking of NASDAQ, Aon plc and Cigna Group by total current debt cannot be established from the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-003180#7#0034",
+          "quote": "In November 2021, the Company\u2019s $500 million 2.20% Senior Notes due November 2022 were classified as Short-term debt and current portion of long-term debt in the Consolidated Statements of Financial Position as the date of maturity is in less than one year as of December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Aon classified a $500 million 2.20% Senior Note due November 2022 as short-term debt and current portion of long-term debt at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eef9f8ba737bf7700c834ad12f71146de26637ec38f5fe0c7a015da821c5ec06",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001226680",
+    "input_tokens": 13992,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2021
+  }
+}

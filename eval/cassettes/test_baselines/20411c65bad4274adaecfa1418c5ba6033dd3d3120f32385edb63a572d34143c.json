@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco's dividends paid were $1.0 billion in both fiscal 2025 and fiscal 2024 [9], so the total dollar change is about 0% at the precision reported. The passages give totals only to the nearest $0.1 billion, so an exact percentage cannot be computed. Dividends per share rose from $2.00 to $2.04, an increase of about 2.0% [9].",
+    "caveats": [
+      "Dividend totals are reported only as $1.0 billion for both years, so the total-dollar percentage change is approximate and could differ from 0% by a few percent."
+    ],
+    "claims": [
+      {
+        "display": "approximately 0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000096021-25-000099#7#0060",
+          "quote": "Dividends paid in fiscal 2025 were $1.0 billion, or $2.04 per share, as compared to $1.0 billion, or $2.00 per share, in fiscal 2024.",
+          "type": "chunk"
+        },
+        "text": "Total dividends paid were about flat year over year, at $1.0 billion in both fiscal 2025 and fiscal 2024, a change of approximately 0% at the reported precision.",
+        "unit": "percent",
+        "value": "0"
+      },
+      {
+        "display": "2.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-25-000099#7#0060",
+          "quote": "Dividends paid in fiscal 2025 were $1.0 billion, or $2.04 per share, as compared to $1.0 billion, or $2.00 per share, in fiscal 2024.",
+          "type": "chunk"
+        },
+        "text": "Dividends paid per share increased from $2.00 in fiscal 2024 to $2.04 in fiscal 2025, a change of about 2.0%.",
+        "unit": "percent",
+        "value": "2"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "20411c65bad4274adaecfa1418c5ba6033dd3d3120f32385edb63a572d34143c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001078485",
+    "input_tokens": 14468,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1351
+  }
+}

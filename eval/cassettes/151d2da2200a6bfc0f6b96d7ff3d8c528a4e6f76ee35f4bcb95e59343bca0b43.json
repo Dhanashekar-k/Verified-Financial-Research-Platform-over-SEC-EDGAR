@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health Inc reported selling, general and administrative expense of {c1} in fiscal year 2023 [1], while TE Connectivity plc reported {c2} [2]. Cardinal Health therefore had more, by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5892834296694400593",
+          "fact_ids": [
+            5892834296694400593
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health SG&A, FY2023: {c1}",
+        "unit": "USD",
+        "value": "4834000000.0000"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8441519553248973420",
+          "fact_ids": [
+            8441519553248973420
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity SG&A, FY2023: {c2}",
+        "unit": "USD",
+        "value": "1670000000.0000"
+      },
+      {
+        "display": "$3.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5892834296694400593 - f:8441519553248973420",
+          "fact_ids": [
+            5892834296694400593,
+            8441519553248973420
+          ],
+          "type": "expr"
+        },
+        "text": "Gap in SG&A between Cardinal Health and TE Connectivity, FY2023 (Cardinal Health minus TE Connectivity): {c3}",
+        "unit": "USD",
+        "value": "3164000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "151d2da2200a6bfc0f6b96d7ff3d8c528a4e6f76ee35f4bcb95e59343bca0b43",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000416980",
+    "input_tokens": 653,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1450
+  }
+}

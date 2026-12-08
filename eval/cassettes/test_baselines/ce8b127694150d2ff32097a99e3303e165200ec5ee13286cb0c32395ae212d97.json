@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At December 31, 2024, Principal Financial Group's total liabilities were about $302.5 billion (derived from total liabilities and stockholders' equity of $313,663.6 million less stockholders' equity of $11,131.3 million) [14]. BXP's total liabilities were $18,137,324 thousand, about $18.1 billion [4]. Principal Financial's total liabilities were therefore roughly $284.4 billion larger.",
+    "caveats": [
+      "Principal Financial's total liabilities are not stated directly in the passages; they are derived by subtracting total stockholders' equity from total liabilities and stockholders' equity. The two companies report in different units (PFG in millions, BXP in thousands), which was converted for the comparison."
+    ],
+    "claims": [
+      {
+        "display": "$18.14 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001656423-25-000009#8#0016",
+          "quote": "Total liabilities | 18,137,324 | 17,833,785",
+          "type": "chunk"
+        },
+        "text": "BXP's total liabilities at December 31, 2024 were $18,137,324 thousand.",
+        "unit": "USD thousands",
+        "value": "18137324"
+      },
+      {
+        "display": "$302.5 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001410578-25-000160#8#0011",
+          "quote": "Total liabilities and stockholders\u2019 equity | $313,663.6 | $305,046.7",
+          "type": "chunk"
+        },
+        "text": "Principal Financial Group's total liabilities at December 31, 2024 were about $302.5 billion, derived as total liabilities and stockholders' equity less total stockholders' equity.",
+        "unit": "USD millions",
+        "value": "302532.3"
+      },
+      {
+        "display": "$284.4 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001410578-25-000160#8#0011",
+          "quote": "Total liabilities and stockholders\u2019 equity | $313,663.6 | $305,046.7",
+          "type": "chunk"
+        },
+        "text": "Principal Financial Group's total liabilities at December 31, 2024 were about $284.4 billion larger than BXP's.",
+        "unit": "USD millions",
+        "value": "284394.976"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ce8b127694150d2ff32097a99e3303e165200ec5ee13286cb0c32395ae212d97",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000972785",
+    "input_tokens": 8989,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2024
+  }
+}

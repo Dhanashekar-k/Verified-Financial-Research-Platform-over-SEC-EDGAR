@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "RTX Corp had cash and cash equivalents of $6,220 million at the end of fiscal 2022 [1]. The Analog Devices figure for the same date is not in the material, so the difference cannot be computed.",
+    "caveats": [
+      "The RTX figure is read from the filing text, not from XBRL.",
+      "The RTX figure is from the table in filing 0000101829-23-000009, which is the filer with CIK 101829.",
+      "Analog Devices' cash and cash equivalents at the end of fiscal 2022 is not in the passages, so the comparison is incomplete."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000101829-23-000009#8#0020",
+          "quote": "Cash and cash equivalents, end of year | $6,220 | $7,832 | $8,802",
+          "type": "chunk"
+        },
+        "text": "RTX Corp had cash and cash equivalents of $6,220 million at the end of fiscal 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a36e6e92428dcceed284780db76ada53b1867628000168bd74097dba1d83cd8f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001098680",
+    "input_tokens": 11112,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2085
+  }
+}

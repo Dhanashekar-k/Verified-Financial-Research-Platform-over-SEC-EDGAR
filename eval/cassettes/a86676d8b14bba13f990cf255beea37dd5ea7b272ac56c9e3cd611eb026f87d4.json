@@ -1,0 +1,103 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total current liabilities rose by {c1} [1], a change of {c2} [2], from the end of fiscal 2021 to the end of fiscal 2022. Both year-end balances are shown in the 2022 balance sheet [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The balance sheet passage does not declare a scale, so the dollar change and percentage are computed on the amounts as printed in the table.",
+      "The figures come from the balance sheet in the 2022 annual report, which shows both year-end balances."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-002852#8#0014",
+              "fact_id": null,
+              "number": "3,105",
+              "quote": "Total current liabilities | 3,105 | 3,087",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000950170-23-002852#8#0014",
+              "fact_id": null,
+              "number": "3,087",
+              "quote": "Total current liabilities | 3,105 | 3,087",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total current liabilities changed by {c1} from December 31, 2021 to December 31, 2022.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-002852#8#0014",
+              "fact_id": null,
+              "number": "3,105",
+              "quote": "Total current liabilities | 3,105 | 3,087",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000950170-23-002852#8#0014",
+              "fact_id": null,
+              "number": "3,087",
+              "quote": "Total current liabilities | 3,105 | 3,087",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The percentage change in total current liabilities over the same period is {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-002852#8#0014",
+          "quote": "Total current liabilities | 3,105 | 3,087",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities were 3,087 at December 31, 2021 and 3,105 at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a86676d8b14bba13f990cf255beea37dd5ea7b272ac56c9e3cd611eb026f87d4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002257230",
+    "input_tokens": 27318,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3478
+  }
+}

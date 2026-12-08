@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "HCA Healthcare's revenue increased in every year from FY2020 to FY2023, so the overall direction is increasing. FY2020 revenue was {c1} [1], FY2021 was {c2} [2], FY2022 was {c3} [3], and FY2023 was {c4} [4]. The peak year is FY2023 at {c4}, and every year-over-year comparison in the period was an increase.",
+    "caveats": [
+      "The count of years with an increase (three year-over-year increases, FY2021 through FY2023) is taken from the four reported annual values and is not a separately computed result."
+    ],
+    "claims": [
+      {
+        "display": "$51.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7329660535532558555",
+          "fact_ids": [
+            -7329660535532558555
+          ],
+          "type": "expr"
+        },
+        "text": "HCA Healthcare FY2020 revenue was {c1}.",
+        "unit": "USD",
+        "value": "51533000000.0000"
+      },
+      {
+        "display": "$58.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5217519882180062582",
+          "fact_ids": [
+            -5217519882180062582
+          ],
+          "type": "expr"
+        },
+        "text": "HCA Healthcare FY2021 revenue was {c2}.",
+        "unit": "USD",
+        "value": "58752000000.0000"
+      },
+      {
+        "display": "$60.2 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9004779012873893612",
+          "fact_ids": [
+            9004779012873893612
+          ],
+          "type": "expr"
+        },
+        "text": "HCA Healthcare FY2022 revenue was {c3}.",
+        "unit": "USD",
+        "value": "60233000000.0000"
+      },
+      {
+        "display": "$65.0 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8257242023481542625",
+          "fact_ids": [
+            8257242023481542625
+          ],
+          "type": "expr"
+        },
+        "text": "HCA Healthcare FY2023 revenue was {c4}, the highest of the four years.",
+        "unit": "USD",
+        "value": "64968000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "416cb559db3b96209a93ef42a5e0753c1fa1176b836754ee2f67faa56f12b3f3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000609780",
+    "input_tokens": 809,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2190
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block's total current assets at December 31, 2021 were 10,520,928 as originally reported in the FY2021 10-K [1]. The FY2022 10-K presents the December 31, 2021 balance differently (it was restated), but no restated value is stated here because no restatement note with a latest value was available.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "FY2021 10-K balance sheet passage does not state its scale; figure is as printed",
+      "Restated December 31, 2021 total current assets appear in the FY2022 10-K, but no restated value is stated here",
+      "The FY2022 10-K reclassified items such as consumer receivables and the bitcoin safeguarding asset, which explains the restatement"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-003825#8#0009",
+          "quote": "Total current assets | 10,520,928 | 7,761,629",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2021 were 10,520,928 as originally reported.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8c11046181dba624d9b5b0aeecd6bd3c4a8700e0e8597e01db9682fc3e9f1b57",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001508830",
+    "input_tokens": 20415,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1865
+  }
+}

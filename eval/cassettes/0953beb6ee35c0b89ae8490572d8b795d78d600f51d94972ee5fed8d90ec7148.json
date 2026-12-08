@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total stockholders' equity at the end of 2021' as stockholders' equity for fiscal 2021.",
+      "Find the company with the highest stockholders' equity, then report its operating income for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Duke Energy"
+      },
+      {
+        "cik": null,
+        "mention": "Pinnacle West Capital"
+      },
+      {
+        "cik": null,
+        "mention": "CenterPoint Energy"
+      },
+      {
+        "cik": null,
+        "mention": "Union Pacific"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "stockholders_equity",
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "0953beb6ee35c0b89ae8490572d8b795d78d600f51d94972ee5fed8d90ec7148",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000155945",
+    "input_tokens": 78,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 487
+  }
+}

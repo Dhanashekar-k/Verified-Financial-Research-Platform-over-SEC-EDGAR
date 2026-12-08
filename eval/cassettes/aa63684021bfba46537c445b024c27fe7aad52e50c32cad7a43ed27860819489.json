@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "IBM's days sales outstanding for fiscal 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "40.6 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(365 * ((f:2943248350954820496 + f:4441198408702373041) / 2)) / f:4637355605049614605",
+          "fact_ids": [
+            2943248350954820496,
+            4441198408702373041,
+            4637355605049614605
+          ],
+          "type": "expr"
+        },
+        "text": "IBM's days sales outstanding for fiscal 2023 was {c1}.",
+        "unit": "ratio",
+        "value": "40.58014064015518913676042677"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aa63684021bfba46537c445b024c27fe7aad52e50c32cad7a43ed27860819489",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170180",
+    "input_tokens": 317,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 530
+  }
+}

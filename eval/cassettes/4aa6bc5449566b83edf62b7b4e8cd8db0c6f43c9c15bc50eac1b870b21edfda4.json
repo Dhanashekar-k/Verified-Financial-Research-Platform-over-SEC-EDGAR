@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Of the four companies, Revvity, Inc. had the lowest noncurrent long-term debt at the end of fiscal 2021, {c1} [1]. Its operating income for fiscal 2021 was {c2} [2].",
+    "caveats": [
+      "Bristol Myers Squibb and Pfizer have no operating income fact for FY2021, so they could not be compared on that measure."
+    ],
+    "claims": [
+      {
+        "display": "$5.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6099524842009067658",
+          "fact_ids": [
+            -6099524842009067658
+          ],
+          "type": "expr"
+        },
+        "text": "Revvity, Inc. long-term debt at the end of FY2021: {c1}",
+        "unit": "USD",
+        "value": "4979737000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6411472796941707336",
+          "fact_ids": [
+            6411472796941707336
+          ],
+          "type": "expr"
+        },
+        "text": "Revvity, Inc. operating income for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "1332378000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4aa6bc5449566b83edf62b7b4e8cd8db0c6f43c9c15bc50eac1b870b21edfda4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000315380",
+    "input_tokens": 1416,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 891
+  }
+}

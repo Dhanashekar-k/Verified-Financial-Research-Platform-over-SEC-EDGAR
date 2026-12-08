@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna Group's FY2022 quick ratio is (current assets $30,120M minus inventories $4,777M) divided by current liabilities $41,229M, or about 0.61 (0.6147) [1]. The FY2023 10-K restates the 2022 figures slightly (current assets $30,122M, current liabilities $41,225M), which gives essentially the same ratio [2].",
+    "caveats": [
+      "The FY2023 10-K restates 2022 figures (current assets 30,122; current liabilities 41,225), giving a ratio of about 0.61 as well.",
+      "Quick ratio here excludes only inventories, as the question defines it; it does not exclude other current assets."
+    ],
+    "claims": [
+      {
+        "display": "0.61",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001739940-23-000008#8#0010",
+          "quote": "Total current assets | 30,120 | 36,134",
+          "type": "chunk"
+        },
+        "text": "Cigna Group's quick ratio for fiscal year 2022 is about 0.61, computed as (30,120 - 4,777) / 41,229.",
+        "unit": "ratio",
+        "value": "0.6147"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d83e0611af8848b8abdf2bb0cfe30765f5666a72c5492e589f4fae4c7061b988",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000838185",
+    "input_tokens": 11097,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1064
+  }
+}

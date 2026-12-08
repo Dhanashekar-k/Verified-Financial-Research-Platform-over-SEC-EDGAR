@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Cigna's operating cash flow for FY2024 or FY2025, so the FY2024-to-FY2025 % change cannot be computed. The passages give Cigna operating cash flow for 2020 through 2023 only [1][2][5].",
+    "caveats": [
+      "The FY2022 operating cash flow differs between filings ($11.3 billion in [2] and $11.2 billion in [5]) and the 2021 figure also differs ($11.2 billion in [2] and $11.1 billion in [5])."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cigna operating cash flow was $10,350 million in 2020, per the consolidated statement of cash flows [1].",
+        "Cigna operating cash flows were $12.6 billion in 2023, compared to $11.3 billion in 2022 and $11.2 billion in 2021 [2].",
+        "A FY2022 filing gives Cigna operating cash flows of $11.2 billion in 2022, compared to $11.1 billion in 2021 and $9.8 billion in 2020 [5]."
+      ],
+      "missing": [
+        "Cigna's operating cash flow for fiscal 2024 and fiscal 2025, from a Cigna 10-K for FY2024 or FY2025 or the equivalent consolidated statement of cash flows."
+      ],
+      "reason": "The passages do not include Cigna's operating cash flow for FY2024 or FY2025. The FY2024 and FY2025 operating cash flow figures in the passages belong to other companies (Healthpeak in [13] and [20], and another filer in [21])."
+    }
+  },
+  "request_key": "81602d166e6fbc4f21f42ddbb89cc554751a6ba1a28ab182a5039df557956a5b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000875135",
+    "input_tokens": 11601,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1111
+  }
+}

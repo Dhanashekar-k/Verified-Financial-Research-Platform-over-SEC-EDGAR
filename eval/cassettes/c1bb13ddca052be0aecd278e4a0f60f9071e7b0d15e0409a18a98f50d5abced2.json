@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ServiceNow's cost of revenue did not fall in fiscal 2023. It rose. Total cost of revenues grew 22.1% from FY2022 [1], an increase of $348.0 million [2]. The filing text attributes the rise mainly to subscription costs, which increased by $419 million [3], partly offset by a $71 million decrease in professional services and other costs [4].",
+    "caveats": [
+      "The question assumes cost of revenue fell in fiscal 2023, but the numeric results show it increased.",
+      "The $419 million and $71 million figures are read from the filing text, not from XBRL.",
+      "Fiscal 2023 is the year ended December 31, 2023."
+    ],
+    "claims": [
+      {
+        "display": "22.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2065868646580010850 - f:9062890523254942412) / f:9062890523254942412",
+          "fact_ids": [
+            -2065868646580010850,
+            9062890523254942412
+          ],
+          "type": "expr"
+        },
+        "text": "Total cost of revenues grew 22.1% in fiscal 2023 compared with FY2022.",
+        "unit": "ratio",
+        "value": "0.2212333121424030514939605849"
+      },
+      {
+        "display": "$348.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2065868646580010850 - f:9062890523254942412",
+          "fact_ids": [
+            -2065868646580010850,
+            9062890523254942412
+          ],
+          "type": "expr"
+        },
+        "text": "Total cost of revenues rose by $348.0 million in fiscal 2023 compared with FY2022.",
+        "unit": "USD",
+        "value": "348000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "Cost of subscription revenues increased by $419 million for the year ended December 31, 2023, compared to the prior year",
+          "type": "chunk"
+        },
+        "text": "Cost of subscription revenues increased by $419 million for the year ended December 31, 2023, compared to the prior year.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "Cost of professional services and other revenues decreased by $71 million for the year ended December 31, 2023 as compared to the prior year.",
+          "type": "chunk"
+        },
+        "text": "Cost of professional services and other revenues decreased by $71 million for the year ended December 31, 2023 as compared to the prior year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c1bb13ddca052be0aecd278e4a0f60f9071e7b0d15e0409a18a98f50d5abced2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001584185",
+    "input_tokens": 19453,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2371
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages cannot settle this. Sysco reported cash flows from operations of $2.9 billion in fiscal 2023 [15], but no passage gives Genuine Parts' or Henry Schein's fiscal 2023 operating cash flow. Sysco's year-end fiscal 2023 total stockholders' equity also does not appear, and the Henry Schein fiscal 2023 balance sheet figures are blank in the extract.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Sysco cash flows from operations were $2.9 billion in fiscal 2023 (passage 15)."
+      ],
+      "missing": [
+        "Genuine Parts net cash provided by operating activities for fiscal 2023",
+        "Henry Schein net cash provided by operating activities for fiscal 2023",
+        "Total stockholders' equity for whichever company had the highest fiscal 2023 operating cash flow, at fiscal year-end 2023"
+      ],
+      "reason": "The passages lack the fiscal 2023 operating cash flow figures for Genuine Parts and Henry Schein, so the highest company cannot be determined. They also lack Sysco's total stockholders' equity at fiscal year-end 2023."
+    }
+  },
+  "request_key": "7cfeb6a4bb52714968403515bc7fc3c287dded7316562198df9ccdbf1de13509",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001022235",
+    "input_tokens": 13228,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1374
+  }
+}

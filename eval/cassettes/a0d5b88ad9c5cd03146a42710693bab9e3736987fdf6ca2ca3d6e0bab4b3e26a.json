@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's year-end FY2018 net property, plant, and equipment was {c1} million USD [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -8342597151519640281,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Boeing's year-end FY2018 net property, plant, and equipment, in USD millions, was {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a0d5b88ad9c5cd03146a42710693bab9e3736987fdf6ca2ca3d6e0bab4b3e26a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000245330",
+    "input_tokens": 265,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 841
+  }
+}

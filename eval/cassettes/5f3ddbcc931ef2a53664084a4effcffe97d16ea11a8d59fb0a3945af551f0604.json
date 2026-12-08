@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Accounts receivable were $1.1 billion at the end of FY2021 [1], rose to $1.4 billion at the end of FY2022 [2], and then fell to $593.0 million at the end of FY2023 [3]. The trend was mixed: there was one year-over-year increase (FY2021 to FY2022) and one decrease (FY2022 to FY2023), so FY2022 was the peak [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8742995131974013649",
+          "fact_ids": [
+            -8742995131974013649
+          ],
+          "type": "expr"
+        },
+        "text": "Accounts receivable at the end of FY2021 were $1.1 billion.",
+        "unit": "USD",
+        "value": "1115000000.0000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8112381646733575261",
+          "fact_ids": [
+            8112381646733575261
+          ],
+          "type": "expr"
+        },
+        "text": "Accounts receivable at the end of FY2022 were $1.4 billion, the peak of the three years.",
+        "unit": "USD",
+        "value": "1438000000.0000"
+      },
+      {
+        "display": "$593.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1580720470583223038",
+          "fact_ids": [
+            -1580720470583223038
+          ],
+          "type": "expr"
+        },
+        "text": "Accounts receivable at the end of FY2023 were $593.0 million.",
+        "unit": "USD",
+        "value": "593000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5f3ddbcc931ef2a53664084a4effcffe97d16ea11a8d59fb0a3945af551f0604",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000330985",
+    "input_tokens": 644,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1120
+  }
+}

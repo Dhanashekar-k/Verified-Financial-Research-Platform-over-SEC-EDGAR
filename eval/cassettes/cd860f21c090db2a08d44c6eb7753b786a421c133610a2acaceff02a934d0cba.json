@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills's FY2020 working capital ratio, total current assets divided by total current liabilities, was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.68x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-9125082958417332813 / f:-7937468106684694833",
+          "fact_ids": [
+            -9125082958417332813,
+            -7937468106684694833
+          ],
+          "type": "expr"
+        },
+        "text": "General Mills's FY2020 working capital ratio was {c1}.",
+        "unit": "ratio",
+        "value": "0.6836147633985183207635320029"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cd860f21c090db2a08d44c6eb7753b786a421c133610a2acaceff02a934d0cba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000217880",
+    "input_tokens": 311,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

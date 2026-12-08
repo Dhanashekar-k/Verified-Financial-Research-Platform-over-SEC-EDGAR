@@ -1,0 +1,109 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. The filings describe several material legal matters from 2020 through 2022, and several remained open at the time of the 2022 annual report. A federal jury in Ohio found CVS liable in November 2021, and the judgment is under appeal with no liability accrued [1]. The Company recorded a $484 million liability for its Florida opioid settlement in the first quarter of 2022 [2]. In December 2022 the Company agreed to a settlement with state Attorneys General that would involve up to approximately $4.3 billion in opioid remediation [3]. A DEA administrative subpoena on opioid and controlled substance practices was served in January 2020 and remains under response [4]. Two ERISA class actions were filed in August and September 2020 over the Aetna 401(k) Plan's investment in company stock [5]. The first federal securities case was dismissed with prejudice in February 2021 [6].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No numeric results were provided; the answer relies only on passages, and the legal outcomes after the passage dates are not covered.",
+      "The DEA subpoena and the ERISA and securities matters are described in the passages without amounts."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0231",
+          "quote": "During the three months ended March 31, 2022, the Company recorded a $484 million liability associated with this legal settlement.",
+          "type": "chunk"
+        },
+        "text": "The Company recorded a $484 million liability associated with the Florida opioid settlement.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0230",
+          "quote": "In November 2021, the Company was among the chain pharmacies found liable by a jury in a trial in federal court in Ohio; in August 2022, the court issued a judgment jointly against the three defendants in the amount of $651 million to be paid over 15 years",
+          "type": "chunk"
+        },
+        "text": "A federal jury in Ohio found the Company liable, and in August 2022 a judgment of $651 million was issued jointly against three defendants; the Company is appealing.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CVSHEALTH_2022_10K#p174#0001",
+          "quote": "The maximum amount payable by the Company under the settlement would be approximately $4.3 billion in opioid remediation",
+          "type": "chunk"
+        },
+        "text": "The maximum amount payable under the December 2022 settlement with state Attorneys General would be approximately $4.3 billion in opioid remediation.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0234",
+          "quote": "In January 2020, the DOJ served the Company with a DEA administrative subpoena.",
+          "type": "chunk"
+        },
+        "text": "The DOJ served the Company with a DEA administrative subpoena in January 2020 concerning opioid and controlled substance practices.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-22-000008#8#0231",
+          "quote": "In August and September 2020, two class actions under the Employee Retirement Income Security Act of 1974 (\u201cERISA\u201d) were filed",
+          "type": "chunk"
+        },
+        "text": "Two ERISA class actions were filed in August and September 2020 against CVS Health, Aetna and several current and former executives, directors and committee members.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-22-000008#8#0231",
+          "quote": "was dismissed with prejudice in February 2021.",
+          "type": "chunk"
+        },
+        "text": "The first-filed federal securities case was dismissed with prejudice in February 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e79093ae8cf11014c3b3c40ee88018739a6e75a369c0b32fb2419e373e2d4b8d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001928780",
+    "input_tokens": 15859,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4456
+  }
+}

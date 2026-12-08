@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing does not report a line labeled R&D. Its closest line item is \"Technology and development\" expense, which was $1.83 billion in 2020 (about 7% of revenues) [18]. This is the closest match, not a confirmed R&D figure.",
+    "caveats": [
+      "The passages do not use the term R&D. The figure is the 'Technology and development' line, which covers technology personnel and improvements to the service, and may not match a separately defined R&D expense.",
+      "The passages give no separate R&D disclosure, so the exact R&D spend cannot be confirmed from them."
+    ],
+    "claims": [
+      {
+        "display": "$1.83 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001065280-21-000040#7#0017",
+          "quote": "Technology and development | $1,829,600",
+          "type": "chunk"
+        },
+        "text": "Netflix's technology and development expense, the closest reported line to R&D, was $1,829,600 thousand (about $1.83 billion) for the year ended December 31, 2020.",
+        "unit": "USD thousands",
+        "value": "1829600"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2453d3c50a214bb6dedfdf38a91044575c0be557509962bde0fcd0aacf918064",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001025985",
+    "input_tokens": 15893,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 856
+  }
+}

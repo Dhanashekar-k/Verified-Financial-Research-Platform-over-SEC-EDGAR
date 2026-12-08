@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy paid the most in dividends among the four in 2023, at $1.4 billion [1]. It had $582.0 million in cash and cash equivalents at the end of 2023 [2].",
+    "caveats": [
+      "The dividend figure is the XBRL dividends-paid measure; it was not separately checked to contain only common stock dividends."
+    ],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8777035554036012709",
+          "fact_ids": [
+            8777035554036012709
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy paid $1.4 billion in dividends in FY2023, the highest of the four companies.",
+        "unit": "USD",
+        "value": "1444000000.0000"
+      },
+      {
+        "display": "$582.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8978894728319789362",
+          "fact_ids": [
+            8978894728319789362
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy had $582.0 million in cash and cash equivalents at the end of FY2023.",
+        "unit": "USD",
+        "value": "582000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2f352769288f1ef9d981218d398e4c26219a44faf1c4d362c0b369c24cff7eae",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000354235",
+    "input_tokens": 1549,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1032
+  }
+}

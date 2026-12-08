@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Robinhood's filings do not report a cost of revenue line. The nearest reported figure is brokerage and transaction expense for 2022, an operating expense, which is stated in the claim [1].",
+    "caveats": [
+      "Robinhood reports no cost of revenue line; brokerage and transaction expense is an operating expense used only as the nearest proxy",
+      "read from the filing text, not from XBRL",
+      "figures are in millions of dollars"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001783879-23-000045#7#0024",
+          "quote": "Brokerage and transaction | 114 | 158 | 179",
+          "type": "chunk"
+        },
+        "text": "Brokerage and transaction operating expense for 2022 was 179 (in millions of dollars), the nearest reported line to cost of revenue.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b32ae0f78142eb5d880e8e86ad2d91099fe67f384474d8d782a14e2eeee10162",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001509880",
+    "input_tokens": 22791,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1394
+  }
+}

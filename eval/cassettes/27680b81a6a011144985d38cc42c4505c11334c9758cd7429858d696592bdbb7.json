@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fifth Third Bancorp's total equity compound annual growth rate from year-end 2020 to year-end 2023 was {c1} [1], a decline. The year-end 2020 starting figure is stated in [2] and the year-end 2023 ending figure in [3]. No XBRL figure was available, so these values are read from the filing text.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The equity figures are from the parent company only condensed balance sheets, not the consolidated balance sheets.",
+      "The period is three years, from year-end 2020 to year-end 2023, as the question asked."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "((x2/x1)**(1/3))-1",
+          "inputs": [
+            {
+              "chunk_id": "0000035527-21-000100#8#0398",
+              "fact_id": null,
+              "number": "23,111",
+              "quote": "Total Equity | $23,111 | 21,203",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000035527-24-000088#8#0384",
+              "fact_id": null,
+              "number": "19,172",
+              "quote": "Total Equity | 19,172 | 17,327",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The compound annual growth rate of total equity from December 31, 2020 to December 31, 2023 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000035527-21-000100#8#0398",
+          "quote": "Total Equity | $23,111 | 21,203",
+          "type": "chunk"
+        },
+        "text": "Total equity at December 31, 2020 was $23,111 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000035527-24-000088#8#0384",
+          "quote": "Total Equity | 19,172 | 17,327",
+          "type": "chunk"
+        },
+        "text": "Total equity at December 31, 2023 was $19,172 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "27680b81a6a011144985d38cc42c4505c11334c9758cd7429858d696592bdbb7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004555280",
+    "input_tokens": 72644,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3605
+  }
+}

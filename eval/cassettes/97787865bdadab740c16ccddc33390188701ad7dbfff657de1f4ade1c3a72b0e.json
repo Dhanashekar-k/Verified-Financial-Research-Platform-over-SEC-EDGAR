@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cash and cash equivalents were mixed over this period. They were $1.9 billion at the end of FY2021 [1], rose to $6.3 billion at the end of FY2022 [2], and then fell to $5.1 billion at the end of FY2023 [3]. The peak was FY2022, and there was one year-over-year increase (FY2022 versus FY2021) and one decrease (FY2023 versus FY2022) [1][2][3].",
+    "caveats": [
+      "The year-over-year direction is read by comparing the three reported year-end values; no growth rates were computed."
+    ],
+    "claims": [
+      {
+        "display": "$1.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4014803194755941276",
+          "fact_ids": [
+            4014803194755941276
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2021 were $1.9 billion.",
+        "unit": "USD",
+        "value": "1854000000.0000"
+      },
+      {
+        "display": "$6.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5826496649705720654",
+          "fact_ids": [
+            -5826496649705720654
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2022 were $6.3 billion, the peak of the three years.",
+        "unit": "USD",
+        "value": "6311000000.0000"
+      },
+      {
+        "display": "$5.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3814125220177351532",
+          "fact_ids": [
+            -3814125220177351532
+          ],
+          "type": "expr"
+        },
+        "text": "Cash and cash equivalents at the end of FY2023 were $5.1 billion.",
+        "unit": "USD",
+        "value": "5105000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "97787865bdadab740c16ccddc33390188701ad7dbfff657de1f4ade1c3a72b0e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000373735",
+    "input_tokens": 654,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1289
+  }
+}

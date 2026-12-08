@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, on a free cash flow to net income basis. I computed FCF as operating cash flow minus purchases of property and equipment: FY2022 is $7,838M - $442M = $7,396M, and FY2021 is $7,230M - $348M = $6,882M [47][57]. Dividing by net income gives a conversion of about 155% in FY2022 ($7,396M / $4,756M) versus about 143% in FY2021 ($6,882M / $4,822M) [57]. FCF as a share of revenue fell slightly (about 42.0% vs 43.6%), so the improvement holds only on the net income measure.",
+    "caveats": [
+      "FCF is not a reported Adobe metric; it is derived here as operating cash flow minus purchases of property and equipment, and conversion is measured against net income. Other definitions could give different results.",
+      "On an FCF-to-revenue basis, conversion declined slightly: about 42.0% in FY2022 ($7,396M / $17,606M) versus about 43.6% in FY2021 ($6,882M / $15,785M). These revenue figures are derived from the filing's income statement and were not included as claims."
+    ],
+    "claims": [
+      {
+        "display": "155%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p47",
+          "quote": "For fiscal 2022, net cash provided by operating activities of $7.84 billion",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2022 free cash flow conversion (FCF / net income) was about 155%, up from about 143% in FY2021.",
+        "unit": "percent",
+        "value": "155.5"
+      },
+      {
+        "display": "143%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p57",
+          "quote": "4,756",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2021 free cash flow conversion (FCF / net income) was about 143%.",
+        "unit": "percent",
+        "value": "142.7"
+      },
+      {
+        "display": "$7.84 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p47",
+          "quote": "For fiscal 2022, net cash provided by operating activities of $7.84 billion",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities in FY2022 was $7,838 million.",
+        "unit": "USD millions",
+        "value": "7838"
+      },
+      {
+        "display": "$442 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p57",
+          "quote": "(442)",
+          "type": "chunk"
+        },
+        "text": "Purchases of property and equipment (capital expenditures) in FY2022 were $442 million.",
+        "unit": "USD millions",
+        "value": "442"
+      },
+      {
+        "display": "$4,756 million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p57",
+          "quote": "4,756",
+          "type": "chunk"
+        },
+        "text": "Net income in FY2022 was $4,756 million.",
+        "unit": "USD millions",
+        "value": "4756"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9ba03ec0f8d0070a5883baaaf8b112515a079436524239b2e85f3036e9a197cb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.036215425",
+    "input_tokens": 131675,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2568
+  }
+}

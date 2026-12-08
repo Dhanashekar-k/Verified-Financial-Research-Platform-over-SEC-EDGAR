@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's FY2018 capital expenditure, reported as purchases of property, plant and equipment (PP&E) in the Consolidated Statement of Cash Flows for the year ended December 31, 2018, was $1,577 million [1]. The cash flow statement shows it as an investing outflow.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Cash flow statement shows the amount as a negative investing outflow of (1,577); reported amount is the absolute value"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2018_10K#p60#0000",
+          "quote": "Purchases of property, plant and equipment (PP&E) | (1,577)",
+          "type": "chunk"
+        },
+        "text": "3M's FY2018 purchases of property, plant and equipment (capital expenditure) were $1,577 million.",
+        "unit": "USD millions",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "65f0430a67b93457e12d387147f314cfff52fcb12d0a63ca9119449e46862830",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001503880",
+    "input_tokens": 23351,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1258
+  }
+}

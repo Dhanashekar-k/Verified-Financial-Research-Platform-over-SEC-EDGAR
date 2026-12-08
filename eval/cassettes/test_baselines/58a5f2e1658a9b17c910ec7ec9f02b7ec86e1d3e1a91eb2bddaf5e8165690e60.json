@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Hubbell's noncurrent long-term debt at the end of Q1 FY2024 (March 31, 2024). The closest figures are long-term debt of $1,437.9 million at December 31, 2022 [2], and a $600 million Term Loan borrowed in December 2023 that was fully repaid in Q4 2024 [8]. Neither is a Q1 FY2024 balance.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "At December 31, 2022 and 2021, Hubbell had $1,437.9 million and $1,435.5 million of long-term debt outstanding, net of unamortized discount and debt issuance costs (chunk 0001628280-23-002875#7#0034).",
+        "Hubbell borrowed $600 million under a Term Loan Agreement in December 2023 to partially finance the Systems Control acquisition; the remainder was repaid in Q4 2024 (chunk 0001628280-25-005311#8#0111).",
+        "The $750 million 2021 Credit Facility had no borrowings outstanding at December 31, 2023 or December 31, 2024 (chunk 0001628280-25-005311#7#0033)."
+      ],
+      "missing": [
+        "Hubbell's Q1 FY2024 Form 10-Q balance sheet showing long-term debt, noncurrent, as of March 31, 2024."
+      ],
+      "reason": "The passages contain no balance sheet figure for Hubbell's long-term debt at March 31, 2024 (end of Q1 FY2024)."
+    }
+  },
+  "request_key": "58a5f2e1658a9b17c910ec7ec9f02b7ec86e1d3e1a91eb2bddaf5e8165690e60",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000989885",
+    "input_tokens": 14986,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 893
+  }
+}

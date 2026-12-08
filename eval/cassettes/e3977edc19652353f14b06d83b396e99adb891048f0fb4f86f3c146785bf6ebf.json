@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the requested debt-to-equity as total debt (current debt plus noncurrent long-term debt) divided by stockholders' equity, as the user defined it."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "WILLIS TOWERS WATSON PLC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_debt",
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "ratio",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e3977edc19652353f14b06d83b396e99adb891048f0fb4f86f3c146785bf6ebf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000167295",
+    "input_tokens": 80,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 532
+  }
+}

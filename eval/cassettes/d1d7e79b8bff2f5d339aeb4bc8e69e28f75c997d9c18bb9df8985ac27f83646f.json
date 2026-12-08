@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Incyte's fiscal 2022 inventory turnover is {c1}, computed as cost of product revenues divided by average inventory (the mean of the December 31, 2021 and December 31, 2022 balances) [1].",
+    "caveats": [
+      "Computed from figures read from the filing text, not from XBRL.",
+      "Turnover uses cost of product revenues over the average of the 2021 and 2022 year-end inventory balances; the statements' '(in thousands)' headers sit in adjacent chunks, and the ratio is the same at any common scale.",
+      "No revenue-based or cost-of-revenue definition other than cost of product revenues was used."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0000879169-23-000008#8#0010",
+              "fact_id": null,
+              "number": "206,997",
+              "quote": "Cost of product revenues (including definite-lived intangible amortization) | 206,997",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000879169-23-000008#8#0060",
+              "fact_id": null,
+              "number": "120,959",
+              "quote": "Total inventory | $120,959 | $56,938",
+              "ref": "x2",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0000879169-23-000008#8#0060",
+              "fact_id": null,
+              "number": "56,938",
+              "quote": "Total inventory | $120,959 | $56,938",
+              "ref": "x3",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Inventory turnover for fiscal 2022 is {c1}: cost of product revenues divided by average inventory.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d1d7e79b8bff2f5d339aeb4bc8e69e28f75c997d9c18bb9df8985ac27f83646f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001711630",
+    "input_tokens": 19486,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2862
+  }
+}

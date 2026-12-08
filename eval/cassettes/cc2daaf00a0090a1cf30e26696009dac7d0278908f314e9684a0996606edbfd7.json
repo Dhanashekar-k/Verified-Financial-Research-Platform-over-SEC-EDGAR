@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CARVANA CO.'s SG&A did not jump in FY2023. It fell by {c2} [2] from FY2022, a growth rate of {c1} [1]. The material does not state the reason for this change.",
+    "caveats": [
+      "The question's premise is incorrect: the numeric results show SG&A decreased in FY2023, not jumped.",
+      "The passages provided do not explain the reason for the change in SG&A in FY2023.",
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "-34.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2566407993492528672 - f:1934514604457502078) / f:1934514604457502078",
+          "fact_ids": [
+            -2566407993492528672,
+            1934514604457502078
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A growth in FY2023 measured from FY2022: {c1}.",
+        "unit": "ratio",
+        "value": "-0.3435672514619883040935672515"
+      },
+      {
+        "display": "-$940.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2566407993492528672 - f:1934514604457502078",
+          "fact_ids": [
+            -2566407993492528672,
+            1934514604457502078
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A change in FY2023 from FY2022: {c2}.",
+        "unit": "USD",
+        "value": "-940000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cc2daaf00a0090a1cf30e26696009dac7d0278908f314e9684a0996606edbfd7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001325330",
+    "input_tokens": 16120,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1990
+  }
+}

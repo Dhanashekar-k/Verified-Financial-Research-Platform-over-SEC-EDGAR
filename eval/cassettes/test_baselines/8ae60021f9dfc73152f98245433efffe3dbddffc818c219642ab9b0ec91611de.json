@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Linde's current ratio at December 31, 2021 was approximately 0.74 (0.74x), calculated as total current assets of $10,159 million divided by total current liabilities of $13,643 million [84].",
+    "caveats": [
+      "The current ratio is derived from the reported balance sheet totals and is not stated directly in the passages."
+    ],
+    "claims": [
+      {
+        "display": "0.74x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-004180#8#0014",
+          "quote": "Total Current Assets | 10,159 | 10,924",
+          "type": "chunk"
+        },
+        "text": "Linde's current ratio for fiscal year 2021 was approximately 0.74 (current assets of $10,159 million divided by current liabilities of $13,643 million).",
+        "unit": "ratio",
+        "value": "0.74"
+      },
+      {
+        "display": "$10,159 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004180#8#0014",
+          "quote": "Total Current Assets | 10,159 | 10,924",
+          "type": "chunk"
+        },
+        "text": "Linde's total current assets at December 31, 2021 were $10,159 million.",
+        "unit": "USD millions",
+        "value": "10159"
+      },
+      {
+        "display": "$13,643 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004180#8#0014",
+          "quote": "Total Current Liabilities | 13,643 | 13,740",
+          "type": "chunk"
+        },
+        "text": "Linde's total current liabilities at December 31, 2021 were $13,643 million.",
+        "unit": "USD millions",
+        "value": "13643"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8ae60021f9dfc73152f98245433efffe3dbddffc818c219642ab9b0ec91611de",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027722925",
+    "input_tokens": 104340,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1241
+  }
+}

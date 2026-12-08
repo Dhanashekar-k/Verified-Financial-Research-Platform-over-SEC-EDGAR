@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'inventory at the end of fiscal 2021' as inventory, net at the fiscal 2021 year end."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Royal Caribbean Cruises"
+      },
+      {
+        "cik": null,
+        "mention": "Edison International"
+      },
+      {
+        "cik": null,
+        "mention": "Ameren"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "637249f5b11c96ac886d33d3fa7520c54e399508f62802a9f19153c9706920d5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000095345",
+    "input_tokens": 56,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 249
+  }
+}

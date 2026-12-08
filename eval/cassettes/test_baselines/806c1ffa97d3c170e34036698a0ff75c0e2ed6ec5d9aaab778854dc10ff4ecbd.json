@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Royal Caribbean's current assets or current liabilities as of December 31, 2021, so its 2021 working capital cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Royal Caribbean's 2021 liquidity was about $3.5 billion, including $2.7 billion of cash and cash equivalents [23].",
+        "Royal Caribbean's 2021 net cash provided by financing activities was $3.0 billion [4]."
+      ],
+      "missing": [
+        "Royal Caribbean's total current assets as of December 31, 2021",
+        "Royal Caribbean's total current liabilities as of December 31, 2021",
+        "The Royal Caribbean consolidated balance sheet for fiscal 2021 (for example, from the FY2021 10-K)"
+      ],
+      "reason": "The passages give no Royal Caribbean balance sheet figures for December 31, 2021. The current-asset and current-liability totals that would be needed are absent. The balance sheets that are present belong to Carnival Corporation (passages 19, 22) or to another company (passage 17), and passage 8 gives a working capital deficit for November 30, 2023 and 2022, not 2021."
+    }
+  },
+  "request_key": "806c1ffa97d3c170e34036698a0ff75c0e2ed6ec5d9aaab778854dc10ff4ecbd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000804035",
+    "input_tokens": 10984,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 950
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services' operating income changed by {c1} from fiscal 2022 to fiscal 2023 [1]. This figure was read from the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating income for fiscal 2023 is $1,127,976 thousand and for fiscal 2022 is $872,058 thousand, as shown in the consolidated statements of operations of the 2024 Form 10-K."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2",
+          "inputs": [
+            {
+              "chunk_id": "0001050915-24-000009#8#0014",
+              "fact_id": null,
+              "number": "1,127,976",
+              "quote": "Operating income | 1,127,976 | 872,058 | 663,521",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001050915-24-000009#8#0014",
+              "fact_id": null,
+              "number": "872,058",
+              "quote": "Operating income | 1,127,976 | 872,058 | 663,521",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Operating income changed by {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7d9506f63db0b3d0855dfe8a43f8e2f973d107c76853fff040d4e27ca2bd3301",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001846480",
+    "input_tokens": 28078,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1683
+  }
+}

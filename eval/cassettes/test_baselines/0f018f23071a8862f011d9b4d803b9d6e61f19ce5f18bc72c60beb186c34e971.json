@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Apollo's consolidated net income for FY2020 through FY2023. The only net income figures are from the parent-company-only condensed financial information, which are not the consolidated figures. On that parent-only basis, net income attributable to Apollo Global Management, Inc. was $157 million in 2020 [2], $1,839 million in 2021 [2], $(1,961) million in 2022 as restated in the FY2023 filing [17], and $5,047 million in 2023 [17]. The FY2022 filing reported 2022 as $(3,213) million [2], so the 2022 figure changed between filings. A consolidated multi-year net income comparison would need the consolidated statements of operations for those years.",
+    "caveats": [
+      "These are parent-company-only figures, not consolidated net income.",
+      "The 2022 figure differs between the FY2022 filing ($(3,213) million) and the FY2023 filing ($(1,961) million)."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#15#0006",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | 157",
+          "type": "chunk"
+        },
+        "text": "The passages do not contain Apollo's consolidated net income for FY2020 through FY2023; the net income figures they contain are parent-company-only amounts.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$5,047 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001858681-24-000031#15#0005",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | 5,047 | (1,961) | 1,839",
+          "type": "chunk"
+        },
+        "text": "Parent-company-only net income attributable to Apollo Global Management, Inc. for 2023 was $5,047 million.",
+        "unit": "USD millions",
+        "value": "5047"
+      },
+      {
+        "display": "$157 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#15#0006",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | 157",
+          "type": "chunk"
+        },
+        "text": "Parent-company-only net income attributable to Apollo Global Management, Inc. for 2020 was $157 million.",
+        "unit": "USD millions",
+        "value": "157"
+      },
+      {
+        "display": "$1,839 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#15#0006",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | 157",
+          "type": "chunk"
+        },
+        "text": "Parent-company-only net income attributable to Apollo Global Management, Inc. for 2021 was $1,839 million.",
+        "unit": "USD millions",
+        "value": "1839"
+      },
+      {
+        "display": "$(1,961) million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-24-000031#15#0005",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | 5,047 | (1,961) | 1,839",
+          "type": "chunk"
+        },
+        "text": "Parent-company-only net income attributable to Apollo Global Management, Inc. for 2022 was $(1,961) million as restated in the FY2023 filing, versus $(3,213) million in the FY2022 filing.",
+        "unit": "USD millions",
+        "value": "-1961"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0f018f23071a8862f011d9b4d803b9d6e61f19ce5f18bc72c60beb186c34e971",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000922885",
+    "input_tokens": 6151,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2392
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM's Adjusted EBIT for FY2022 is not reported in the material provided, so the closest available proxy is operating income divided by interest expense. On that basis, the FY2022 interest coverage ratio is {c1} [1].",
+    "caveats": [
+      "Adjusted EBIT for FY2022 is not reported in the provided material; operating income is used as a proxy and the ratio is not an Adjusted EBIT figure.",
+      "Interest expense is net of amounts capitalized.",
+      "Figures read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:MGMRESORTS_2022_10K#p45#0000",
+              "fact_id": null,
+              "number": "1,439,372",
+              "quote": "Operating income (loss) | 1,439,372",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:MGMRESORTS_2022_10K#p45#0000",
+              "fact_id": null,
+              "number": "594,954",
+              "quote": "Interest expense, net of amounts capitalized | 594,954",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 interest coverage ratio, operating income as proxy for Adjusted EBIT, divided by interest expense: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b099ac1269f17b63a4d7c789c8f2609d9f88a69cacd8e7cf8c1beb8747dc5451",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.002473025",
+    "input_tokens": 31028,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2595
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Seagate's return on assets for fiscal 2023 can be estimated from the filing text as {c1}, calculated as the fiscal 2023 net loss divided by year-end total assets [1]. This is a net loss, so the ratio is negative.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "ROA is not reported in the filings; this figure uses fiscal 2023 net loss over year-end total assets, not average total assets.",
+      "Fiscal 2023 ended June 30, 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001137789-23-000049#8#0005",
+              "fact_id": null,
+              "number": "(529)",
+              "quote": "Net (loss) income | $(529)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001137789-23-000049#8#0002",
+              "fact_id": null,
+              "number": "7,556",
+              "quote": "Total Assets | $7,556",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Return on assets for fiscal 2023 (net loss divided by year-end total assets): {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5fa50b99bd77ec16def93b64caef0e0460cf6d4f4a9813006a7daef18df6f12b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002184930",
+    "input_tokens": 28507,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2951
+  }
+}

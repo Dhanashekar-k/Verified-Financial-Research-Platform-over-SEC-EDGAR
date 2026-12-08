@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material I was given does not state IQVIA Holdings' inventory for fiscal 2023. No inventory figure was computed from XBRL, and the passages do not mention inventory.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "no InventoryNet fact exists for FY2023 in the available data"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The December 31, 2023 consolidated balance sheet lists current assets such as cash and cash equivalents, trade accounts receivable and unbilled services, prepaid expenses, and other current assets, but no inventory line.",
+        "The passages describe the company's debt, guarantor structure, equity compensation and cash flows, but not inventory."
+      ],
+      "missing": [
+        "An inventory balance for IQVIA Holdings as of fiscal year-end 2023, from XBRL InventoryNet or from a filing passage that states it."
+      ],
+      "reason": "None of the provided passages or numeric results address inventory, and no InventoryNet fact was available for FY2023."
+    }
+  },
+  "request_key": "42c3b2779c0e48f14bce5cfc4de12162cc91b481cf864b7d8bc107cb94654dbb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001178285",
+    "input_tokens": 18915,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 855
+  }
+}

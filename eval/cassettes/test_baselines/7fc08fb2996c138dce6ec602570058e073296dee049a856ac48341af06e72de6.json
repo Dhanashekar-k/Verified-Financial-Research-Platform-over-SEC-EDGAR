@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Block's (formerly Square's) total net cash provided by operating activities for FY2020. The cash flow statement excerpt in [13] is cut off before the operating activities subtotal, so I can't give a figure in USD millions.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [13] (FY2020 cash flow statement, in thousands) shows net income of $213,105 thousand for 2020, followed by partial operating adjustments and changes in operating assets and liabilities."
+      ],
+      "missing": [
+        "The FY2020 'Net cash provided by operating activities' total from the Square, Inc. consolidated statement of cash flows, including the remaining operating line items not shown in passage [13]."
+      ],
+      "reason": "The cash flow excerpt in passage [13] stops before the subtotal for net cash provided by operating activities, so the FY2020 total is not in the passages."
+    }
+  },
+  "request_key": "7fc08fb2996c138dce6ec602570058e073296dee049a856ac48341af06e72de6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000849235",
+    "input_tokens": 13708,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 586
+  }
+}

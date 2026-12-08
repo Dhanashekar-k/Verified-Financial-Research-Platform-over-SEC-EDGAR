@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For fiscal year 2025 (the latest fiscal year filed, used because no period was named), Devon Energy's total assets were {c1}.",
+    "caveats": [
+      "The period was not named in the question; FY2025, the latest fiscal year filed by every company asked about, is used."
+    ],
+    "claims": [
+      {
+        "display": "$31.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3630891887775013807",
+          "fact_ids": [
+            3630891887775013807
+          ],
+          "type": "expr"
+        },
+        "text": "Devon Energy's total assets for FY2025 were {c1}.",
+        "unit": "USD",
+        "value": "31599000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "878b137cee7a0d39090aa516120bfed308096918e5a5d4f5e5165ac96de71578",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000091530",
+    "input_tokens": 269,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 225
+  }
+}

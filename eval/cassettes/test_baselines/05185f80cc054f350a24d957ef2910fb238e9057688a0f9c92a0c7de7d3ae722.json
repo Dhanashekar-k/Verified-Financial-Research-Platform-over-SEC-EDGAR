@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Fifth Third Bancorp's total stockholders' equity for fiscal 2020 or 2023, so I cannot compute its compound annual growth rate. The capital tables show regulatory CET1 capital, which is not the same measure: $14,682 million at end-2020 [7] and $16,800 million at end-2023 [4].",
+    "caveats": [
+      "CET1 capital is a regulatory measure and is not the same as total stockholders' equity, so it was not used as a substitute."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "CET1 capital of Fifth Third Bancorp was $14,682 million at December 31, 2020 (regulatory capital table, FY2020 10-K) [7]",
+        "CET1 capital of Fifth Third Bancorp was $16,800 million at December 31, 2023 (regulatory capital table, FY2023 10-K) [4]"
+      ],
+      "missing": [
+        "Total stockholders' equity (total shareholders' equity) from the consolidated balance sheet at December 31, 2020",
+        "Total stockholders' equity from the consolidated balance sheet at December 31, 2023"
+      ],
+      "reason": "The passages do not report total stockholders' equity for Fifth Third Bancorp at the end of fiscal 2020 or fiscal 2023, so the requested growth rate cannot be calculated."
+    }
+  },
+  "request_key": "05185f80cc054f350a24d957ef2910fb238e9057688a0f9c92a0c7de7d3ae722",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000962785",
+    "input_tokens": 15279,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 726
+  }
+}

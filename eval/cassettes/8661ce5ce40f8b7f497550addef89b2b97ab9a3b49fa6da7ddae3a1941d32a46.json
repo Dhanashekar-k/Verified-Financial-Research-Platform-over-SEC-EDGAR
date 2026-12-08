@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TE Connectivity plc's net cash provided by operating activities increased by $664.0 million from FY2022 to FY2023 [1]. Measured from FY2022, that is growth of 26.9% [2].",
+    "caveats": [
+      "Growth of 26.9% is measured from the FY2022 value."
+    ],
+    "claims": [
+      {
+        "display": "$664.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1926526570905595428 - f:3171630676873800467",
+          "fact_ids": [
+            1926526570905595428,
+            3171630676873800467
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities changed by $664.0 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "664000000.0000"
+      },
+      {
+        "display": "26.9%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:1926526570905595428 - f:3171630676873800467) / f:3171630676873800467",
+          "fact_ids": [
+            1926526570905595428,
+            3171630676873800467
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash provided by operating activities grew 26.9% from FY2022 to FY2023.",
+        "unit": "ratio",
+        "value": "0.2690437601296596434359805511"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8661ce5ce40f8b7f497550addef89b2b97ab9a3b49fa6da7ddae3a1941d32a46",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000282135",
+    "input_tokens": 642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 925
+  }
+}

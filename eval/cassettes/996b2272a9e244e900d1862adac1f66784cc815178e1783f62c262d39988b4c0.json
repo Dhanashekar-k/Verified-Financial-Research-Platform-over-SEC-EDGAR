@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "APA Corp's net cash provided by operating activities increased by {c1} from FY2020 to FY2021 [1]. Measured from FY2020, that is growth of {c2} [2].",
+    "caveats": [
+      "The growth rate is measured from FY2020."
+    ],
+    "claims": [
+      {
+        "display": "$2.1 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7715062260125240817 - f:-3061513410685441628",
+          "fact_ids": [
+            7715062260125240817,
+            -3061513410685441628
+          ],
+          "type": "expr"
+        },
+        "text": "APA Corp's net cash provided by operating activities increased by {c1} from FY2020 to FY2021.",
+        "unit": "USD",
+        "value": "2108000000.0000"
+      },
+      {
+        "display": "151.9%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:7715062260125240817 - f:-3061513410685441628) / f:-3061513410685441628",
+          "fact_ids": [
+            7715062260125240817,
+            -3061513410685441628
+          ],
+          "type": "expr"
+        },
+        "text": "Measured from FY2020, the growth in APA Corp's net cash provided by operating activities to FY2021 was {c2}.",
+        "unit": "ratio",
+        "value": "1.518731988472622478386167147"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "996b2272a9e244e900d1862adac1f66784cc815178e1783f62c262d39988b4c0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000334530",
+    "input_tokens": 634,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1124
+  }
+}

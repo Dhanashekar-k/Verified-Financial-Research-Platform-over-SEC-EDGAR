@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services' net profit margin for FY2021 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "3.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1282026117112113739 / f:-9125591802849172285",
+          "fact_ids": [
+            -1282026117112113739,
+            -9125591802849172285
+          ],
+          "type": "expr"
+        },
+        "text": "Quanta Services' FY2021 net profit margin was {c1}.",
+        "unit": "ratio",
+        "value": "0.03743821461173248851925619402"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ec9fbcc5dd79d9d43e0a718602171876f15fb2ae56f8b6d63f65aa577f402ab8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000177980",
+    "input_tokens": 253,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 574
+  }
+}

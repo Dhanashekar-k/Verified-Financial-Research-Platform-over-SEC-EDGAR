@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report Axon Enterprise's income tax expense for the second quarter of fiscal 2024, so this question cannot be answered from it.",
+    "caveats": [
+      "No figure was computed from XBRL for this measure; the question could not be answered from the passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Full-year 2024 net income and a full-year 2024 deferred income tax add-back in the operating cash flow discussion of the original 2024 10-K",
+        "Descriptions of the income tax accounting policy and of interest and penalties recorded within the income tax expense line for 2024"
+      ],
+      "missing": [
+        "Quarterly income tax expense for Q2 2024 as originally reported, e.g. from the Q2 2024 Form 10-Q or a quarterly XBRL fact for IncomeTaxExpenseBenefit"
+      ],
+      "reason": "No passage or numeric result gives Axon's income tax expense for the second quarter of fiscal 2024; the passages cover only full-year 2024 and other periods."
+    }
+  },
+  "request_key": "1056ff1254711a9dff36b307db4fa18405865a4fddc96b801036971ef676ba5f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000934730",
+    "input_tokens": 14463,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 759
+  }
+}

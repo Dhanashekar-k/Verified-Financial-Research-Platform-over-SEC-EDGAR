@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fortive's fiscal 2021 interest coverage ratio, calculated as operating profit divided by interest expense, net, was {c1} [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL: the operating profit and interest expense, net figures come from the fiscal 2021 Consolidated Statements of Earnings in the 2021 annual report.",
+      "Interest expense is the reported 'Interest expense, net' line, which is net of any interest income.",
+      "Figures are as originally reported in the 2021 annual report and were not checked against later restatements."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001659166-22-000054#8#0011",
+              "fact_id": null,
+              "number": "812.8",
+              "quote": "Operating profit | 812.8 | 539.4 | 443.9",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001659166-22-000054#8#0011",
+              "fact_id": null,
+              "number": "103.2",
+              "quote": "Interest expense, net | (103.2)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Fortive's fiscal 2021 interest coverage ratio was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "07501e7aa5d5c344d33970d4897dd3c2385f92ee623054e505c7f912e9874cf5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001642930",
+    "input_tokens": 22452,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1994
+  }
+}

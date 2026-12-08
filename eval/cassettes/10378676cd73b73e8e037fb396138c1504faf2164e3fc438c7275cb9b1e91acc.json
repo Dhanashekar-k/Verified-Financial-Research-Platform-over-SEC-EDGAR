@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Only Diamondback Energy's figure can be read from the passages: its total current liabilities at December 31, 2022 were reported as 1,716 (in millions) [1]. The passages do not give Devon Energy's or Freeport-McMoRan's total current liabilities for fiscal 2022, so the three companies cannot be ranked from this material.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Devon Energy's fiscal 2022 total current liabilities are not in the passages, so it cannot be ranked",
+      "Freeport-McMoRan's fiscal 2022 total current liabilities are not in the passages, so it cannot be ranked",
+      "The ranking from highest to lowest is incomplete"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0008",
+          "quote": "Total current liabilities | 2,108 | 1,716",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's total current liabilities at December 31, 2022 were 1,716 (in millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "10378676cd73b73e8e037fb396138c1504faf2164e3fc438c7275cb9b1e91acc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001153080",
+    "input_tokens": 15120,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1501
+  }
+}

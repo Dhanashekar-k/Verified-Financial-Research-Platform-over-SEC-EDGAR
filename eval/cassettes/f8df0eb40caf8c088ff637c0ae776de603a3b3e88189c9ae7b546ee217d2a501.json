@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not let me compare the two companies' fiscal 2023 SG&A. The passages give only TE Connectivity's change in SG&A for fiscal 2023, not its level, and contain nothing on Cardinal Health.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity's filing for fiscal 2023 states that selling, general, and administrative expenses increased $86 million compared with fiscal 2022, due primarily to gains on the sale of real estate in fiscal 2022 and the impact of cost inflation."
+      ],
+      "missing": [
+        "The fiscal 2023 SG&A expense amount for TE Connectivity Ltd. (fiscal year ended September 29, 2023).",
+        "The fiscal 2023 SG&A expense amount for Cardinal Health Inc.",
+        "Any Cardinal Health filing passage covering SG&A."
+      ],
+      "reason": "None of the passages gives the fiscal 2023 SG&A level for either company, and no passage covers Cardinal Health."
+    }
+  },
+  "request_key": "f8df0eb40caf8c088ff637c0ae776de603a3b3e88189c9ae7b546ee217d2a501",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000982380",
+    "input_tokens": 14611,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 920
+  }
+}

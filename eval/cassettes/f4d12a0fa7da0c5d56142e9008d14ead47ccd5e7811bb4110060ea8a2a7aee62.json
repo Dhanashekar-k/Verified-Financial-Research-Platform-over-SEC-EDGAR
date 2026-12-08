@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Water Works paid {c1} billion in cash dividends in FY2020 [1], as reported in the statement of cash flows.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -3859232671543164792,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Dividends paid in FY2020 were {c1} billion USD.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f4d12a0fa7da0c5d56142e9008d14ead47ccd5e7811bb4110060ea8a2a7aee62",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000214780",
+    "input_tokens": 264,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 719
+  }
+}

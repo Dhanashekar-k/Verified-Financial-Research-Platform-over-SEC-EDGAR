@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. PayPal's FY2022 working capital was $12.4 billion [1], using the current assets and current liabilities as originally filed. Both figures were later restated: restated total current assets were $57.4 billion [2] and restated total current liabilities were $45.0 billion [3].",
+    "caveats": [
+      "Working capital uses the originally filed current assets and current liabilities; the restated figures were later revised.",
+      "Working capital on the restated figures was not computed."
+    ],
+    "claims": [
+      {
+        "display": "$12.4 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1431535013380131339 - f:-1866664770158221383",
+          "fact_ids": [
+            -1431535013380131339,
+            -1866664770158221383
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal's FY2022 working capital was $12.4 billion (originally filed figures).",
+        "unit": "USD",
+        "value": "12416000000.0000"
+      },
+      {
+        "display": "$57.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:528768186293635288",
+          "fact_ids": [
+            528768186293635288
+          ],
+          "type": "expr"
+        },
+        "text": "Restated FY2022 total current assets were $57.4 billion.",
+        "unit": "USD",
+        "value": "57424000000.0000"
+      },
+      {
+        "display": "$45.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2838843296118588367",
+          "fact_ids": [
+            2838843296118588367
+          ],
+          "type": "expr"
+        },
+        "text": "Restated FY2022 total current liabilities were $45.0 billion.",
+        "unit": "USD",
+        "value": "45008000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ec5e963edd68ee8c71a72e9e5150fa54b917098cd0373bf372bd7b151432799d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000395735",
+    "input_tokens": 604,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1387
+  }
+}

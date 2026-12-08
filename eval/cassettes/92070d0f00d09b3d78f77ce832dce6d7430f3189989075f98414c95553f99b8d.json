@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't rank these three companies by 2021 gross profit from the material provided. The passages include Cboe's income statement headers but not its figures, and nothing in the passages gives gross profit or cost of revenues for Nasdaq, Cboe, or Weyerhaeuser for 2021.",
+    "caveats": [
+      "The gross profit measure could not be computed from XBRL facts, and the passages contain no such figures."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages describe the business, segments and listings of Cboe and Nasdaq, and include a Weyerhaeuser performance graph and MD&A introduction.",
+        "The Cboe income statement passages are headers only, without line items."
+      ],
+      "missing": [
+        "2021 gross profit, or revenues less cost of revenues, for Nasdaq, Cboe Global Markets and Weyerhaeuser, from XBRL facts or the consolidated income statements."
+      ],
+      "reason": "None of the passages states 2021 gross profit, or revenues less cost of revenues, for Nasdaq, Cboe Global Markets, or Weyerhaeuser, so no ranking can be supported."
+    }
+  },
+  "request_key": "92070d0f00d09b3d78f77ce832dce6d7430f3189989075f98414c95553f99b8d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000979030",
+    "input_tokens": 13749,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1079
+  }
+}

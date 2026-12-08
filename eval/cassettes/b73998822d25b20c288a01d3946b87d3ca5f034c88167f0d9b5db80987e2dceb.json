@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2015 D&A margin, using cash-flow depreciation and amortization over net revenue: {c1} [1]. This is depreciation and amortization of 167 million dollars [2] against net revenue of 3,991 million dollars [3]. Both figures are read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "D&A taken from the cash flow statement (167 million), not the depreciation expense of 94 million in Note 5",
+      "Figures are in millions; fiscal 2015 ended December 26, 2015"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100*x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMD_2015_10K#p60#0000",
+              "fact_id": null,
+              "number": "167",
+              "quote": "Depreciation and amortization | 167",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMD_2015_10K#p56#0000",
+              "fact_id": null,
+              "number": "3,991",
+              "quote": "Net revenue | $ | 3,991",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2015 depreciation and amortization as a percentage of net revenue was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p60#0000",
+          "quote": "Depreciation and amortization | 167",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization in FY2015 was 167 million dollars.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p56#0000",
+          "quote": "Net revenue | $ | 3,991",
+          "type": "chunk"
+        },
+        "text": "Net revenue in FY2015 was 3,991 million dollars.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b73998822d25b20c288a01d3946b87d3ca5f034c88167f0d9b5db80987e2dceb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001944930",
+    "input_tokens": 22907,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3111
+  }
+}

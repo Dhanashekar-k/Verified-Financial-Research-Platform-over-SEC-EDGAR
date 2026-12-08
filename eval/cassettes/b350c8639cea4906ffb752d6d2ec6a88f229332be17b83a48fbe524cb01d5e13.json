@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Arthur J. Gallagher & Co.'s total liabilities at the end of FY2024, as originally reported, were $44.1 billion [1]. This figure was later restated, and the latest restated value is also $44.1 billion [2].",
+    "caveats": [
+      "Total liabilities for FY2024 were restated after the original filing; the figure given is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$44.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4001467185157957035",
+          "fact_ids": [
+            -4001467185157957035
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities at the end of FY2024, as originally reported, were $44.1 billion.",
+        "unit": "USD",
+        "value": "44075600000.0000"
+      },
+      {
+        "display": "$44.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5161264036543115924",
+          "fact_ids": [
+            -5161264036543115924
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities for FY2024 were later restated to $44.1 billion.",
+        "unit": "USD",
+        "value": "44075000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b350c8639cea4906ffb752d6d2ec6a88f229332be17b83a48fbe524cb01d5e13",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000350685",
+    "input_tokens": 423,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1243
+  }
+}

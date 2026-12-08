@@ -1,0 +1,105 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. On the definition used here (operating cash flow less purchases of property and equipment, divided by net income), conversion improved: it was {c1} in FY2022 [1], up from {c2} in FY2021 [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Free cash flow is assumed to be net cash provided by operating activities less purchases of property and equipment; conversion is assumed to be free cash flow divided by net income.",
+      "Only FY2021 and FY2022 are compared; no company-reported free cash flow conversion figure was provided."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+              "fact_id": null,
+              "number": "7,838",
+              "quote": "Net cash provided by operating activities | 7,838 | 7,230 | 5,727",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+              "fact_id": null,
+              "number": "442",
+              "quote": "Purchases of property and equipment | (442) | (348) | (419)",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+              "fact_id": null,
+              "number": "4,756",
+              "quote": "Net income | $ | 4,756 | $ | 4,822 | $ | 5,260",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Free cash flow conversion in FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+              "fact_id": null,
+              "number": "7,230",
+              "quote": "Net cash provided by operating activities | 7,838 | 7,230 | 5,727",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+              "fact_id": null,
+              "number": "348",
+              "quote": "Purchases of property and equipment | (442) | (348) | (419)",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+              "fact_id": null,
+              "number": "4,822",
+              "quote": "Net income | $ | 4,756 | $ | 4,822 | $ | 5,260",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Free cash flow conversion in FY2021 was {c2}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aa59333e1dd6ef2522699ff2e5d16d3d95d7543ca44ea7772866df7fc3cd439c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002147530",
+    "input_tokens": 22439,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4015
+  }
+}

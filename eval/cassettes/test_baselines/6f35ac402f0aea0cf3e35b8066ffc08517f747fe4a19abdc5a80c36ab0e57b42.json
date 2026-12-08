@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont's common dividend per share rose from $0.30 in 2020 [3] to $0.36 in 2023 [2]. That is a compound annual growth rate of about 6.3% over three years.",
+    "caveats": [
+      "The passages describe the per-share dividend amounts as quarterly dividends. The CAGR treats the stated per-share amounts ($0.30 in 2020, $0.36 in 2023) as the annual figures being compared.",
+      "The 2020 figure comes from the FY2021 filing, which states the $0.30 amount for both 2021 and 2020."
+    ],
+    "claims": [
+      {
+        "display": "$0.30",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-22-000009#5#0000",
+          "quote": "During 2021 and 2020, the Company paid quarterly dividends on its common stock of $0.30 per share",
+          "type": "chunk"
+        },
+        "text": "DuPont paid dividends of $0.30 per share on its common stock in 2020.",
+        "unit": "USD/shares",
+        "value": "0.3"
+      },
+      {
+        "display": "$0.36",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-24-000008#5#0000",
+          "quote": "paid quarterly dividends on its common stock of $0.36 and $0.33 per share",
+          "type": "chunk"
+        },
+        "text": "DuPont paid dividends of $0.36 per share on its common stock in 2023.",
+        "unit": "USD/shares",
+        "value": "0.36"
+      },
+      {
+        "display": "6.3%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001666700-24-000008#5#0000",
+          "quote": "paid quarterly dividends on its common stock of $0.36 and $0.33 per share",
+          "type": "chunk"
+        },
+        "text": "The compound annual growth rate of DuPont's dividends per share from 2020 to 2023 is about 6.3%, computed as (0.36/0.30)^(1/3) - 1.",
+        "unit": "percent",
+        "value": "6.3"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6f35ac402f0aea0cf3e35b8066ffc08517f747fe4a19abdc5a80c36ab0e57b42",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001182885",
+    "input_tokens": 13436,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1975
+  }
+}

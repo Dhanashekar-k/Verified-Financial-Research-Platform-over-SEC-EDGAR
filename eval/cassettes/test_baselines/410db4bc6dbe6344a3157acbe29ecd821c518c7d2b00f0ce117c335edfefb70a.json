@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give NextEra Energy, Inc.'s consolidated total assets or total debt at December 31, 2022, so a debt-to-assets ratio cannot be computed from them. They do include FPL's total long-term debt of $21,002 million at that date [5], but that is a subsidiary figure, not the consolidated total.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FPL total long-term debt of $21,002 million at December 31, 2022 [5]",
+        "Consolidated VIE assets of $19,690 million and liabilities of $2,318 million at December 31, 2022 [1], which are only part of NEE's assets"
+      ],
+      "missing": [
+        "NextEra Energy, Inc. consolidated total assets at December 31, 2022",
+        "NextEra Energy, Inc. consolidated total debt (long-term plus current debt) at December 31, 2022"
+      ],
+      "reason": "The passages lack NextEra Energy, Inc.'s consolidated total assets and total debt as of December 31, 2022, which are needed to compute the ratio."
+    }
+  },
+  "request_key": "410db4bc6dbe6344a3157acbe29ecd821c518c7d2b00f0ce117c335edfefb70a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000803935",
+    "input_tokens": 10822,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 982
+  }
+}

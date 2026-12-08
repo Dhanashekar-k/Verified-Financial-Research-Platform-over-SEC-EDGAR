@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block generated $381.6 million in net cash from operating activities in FY2020 as originally filed [1]. That figure was later restated to $173.1 million [2].",
+    "caveats": [
+      "The FY2020 figure is as originally filed; it was restated later, and the restated value is $173.1 million.",
+      "The figure is in USD, shown as $381.6 million rather than as a value in USD millions with a separate unit conversion."
+    ],
+    "claims": [
+      {
+        "display": "$381.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-544454936959726435",
+          "fact_ids": [
+            -544454936959726435
+          ],
+          "type": "expr"
+        },
+        "text": "Block's net cash from operating activities for FY2020, as originally filed, was $381.6 million.",
+        "unit": "USD",
+        "value": "381603000.0000"
+      },
+      {
+        "display": "$173.1 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2525942488166807492",
+          "fact_ids": [
+            -2525942488166807492
+          ],
+          "type": "expr"
+        },
+        "text": "Block's FY2020 net cash from operating activities was later restated to $173.1 million.",
+        "unit": "USD",
+        "value": "173110000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dfc66b6329015641a251e446765b35cbd6d03b4a1abb7fee1187022b2e80da4a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000275085",
+    "input_tokens": 436,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 938
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not show SG&A falling in fiscal 2022. SG&A rose in 2022 compared with 2021 [2]. The filing ties its SG&A reduction efforts to profitability initiatives it began in 2022 [1], and the reported decrease came in 2023 [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question premise is inaccurate: SG&A increased in fiscal 2022 rather than dropping; the decrease reported in the filing is for fiscal 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "During 2022, we implemented a number of profitability initiatives to reduce selling, general and administrative expenses, which continued throughout 2023 and included reducing our employee headcount, integrating real estate acquired as part of the ADESA Acquisition and reducing our corporate office footprint, and improving the targeting of our advertising spend.",
+          "type": "chunk"
+        },
+        "text": "The filing says the company began profitability initiatives in 2022 to reduce SG&A, including reducing headcount, integrating ADESA real estate, reducing its corporate office footprint, and improving the targeting of advertising spend.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-23-000052#8#0012",
+          "quote": "Selling, general and administrative expenses, including $33, $27, and $19, respectively, to related parties | 2,736 | 2,033 | 1,126",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses, including related-party amounts, were 2,736 in 2022 compared with 2,033 in 2021, in millions.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "Selling, general and administrative expenses decreased by $940 million to $1.8 billion during the year ended December 31, 2023 compared to $2.7 billion during the year ended December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "SG&A decreased by $940 million to $1.8 billion in 2023 from $2.7 billion in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4a46af6455d2105ca10d3b2e6cb07d109b5108468bc7d62ed73ea191d39ea136",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002036580",
+    "input_tokens": 22840,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3491
+  }
+}

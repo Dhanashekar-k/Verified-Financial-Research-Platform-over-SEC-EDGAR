@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2023, TE Connectivity plc had more net cash provided by operating activities: {c1} against {c2} for Sysco Corp. The difference is {c3}. [1] [2] [3]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1926526570905595428",
+          "fact_ids": [
+            1926526570905595428
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity plc net cash provided by operating activities in FY2023 was {c1}.",
+        "unit": "USD",
+        "value": "3132000000.0000"
+      },
+      {
+        "display": "$2.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7237626144651123771",
+          "fact_ids": [
+            -7237626144651123771
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco Corp net cash provided by operating activities in FY2023 was {c2}.",
+        "unit": "USD",
+        "value": "2867602000.0000"
+      },
+      {
+        "display": "$264.4 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1926526570905595428 - f:-7237626144651123771",
+          "fact_ids": [
+            1926526570905595428,
+            -7237626144651123771
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity's FY2023 operating cash flow exceeded Sysco's by {c3}.",
+        "unit": "USD",
+        "value": "264398000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f98465d5642cf7fb186cbcdc75bc6dafa7daef55e7417c54968991a133a3f931",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000341930",
+    "input_tokens": 662,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1148
+  }
+}

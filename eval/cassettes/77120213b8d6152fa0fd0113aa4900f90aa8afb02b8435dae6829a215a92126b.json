@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "APA Corp had more total current liabilities at the end of fiscal 2022, at $2.9 billion [2], compared with $1.7 billion for Diamondback Energy [1]. The gap was $1.2 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5328667647822358061",
+          "fact_ids": [
+            -5328667647822358061
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy, Inc. had total current liabilities of $1.7 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "1716000000.0000"
+      },
+      {
+        "display": "$2.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3563966723189005874",
+          "fact_ids": [
+            -3563966723189005874
+          ],
+          "type": "expr"
+        },
+        "text": "APA Corp had total current liabilities of $2.9 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "2916000000.0000"
+      },
+      {
+        "display": "$1.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3563966723189005874 - f:-5328667647822358061",
+          "fact_ids": [
+            -3563966723189005874,
+            -5328667647822358061
+          ],
+          "type": "expr"
+        },
+        "text": "APA Corp's total current liabilities exceeded Diamondback Energy's by $1.2 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "1200000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "77120213b8d6152fa0fd0113aa4900f90aa8afb02b8435dae6829a215a92126b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000312435",
+    "input_tokens": 668,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1041
+  }
+}

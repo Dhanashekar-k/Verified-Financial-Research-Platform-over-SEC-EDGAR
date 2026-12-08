@@ -1,0 +1,108 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. The passages describe several significant ongoing matters from FY2022 and FY2021. The largest is the opioid litigation: the MDL in the Northern District of Ohio, where a federal judgment of $651 million was entered against the Company and two other defendants and is under appeal [1]. The Company also agreed to a $484 million Florida opioid settlement payable over 18 years [1]. Other matters include the Bassan qui tam under the False Claims Act, in which SDNY intervened, alleging improper dispensing at non-skilled nursing facilities [12]. Stockholder securities class actions over the LTC business remain pending, and the Company is defending them [6]. An ERISA class action from 2020 over the Aetna 401(k) Plan's investment in company stock was consolidated and dismissed without prejudice in October 2021 [16]. The passages contain no specific FY2020 legal matters beyond these, so the 2020 picture is incomplete [1][6][12][16].",
+    "caveats": [
+      "The passages do not describe specific FY2020 legal proceedings, so the answer covers FY2021 and FY2022 matters only.",
+      "The status of several matters may have changed after the filings cited."
+    ],
+    "claims": [
+      {
+        "display": "$651 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0230",
+          "quote": "the court issued a judgment jointly against the three defendants in the amount of $651 million to be paid over 15 years",
+          "type": "chunk"
+        },
+        "text": "A federal court in Ohio entered a judgment jointly against three defendants, including the Company, for $651 million to be paid over 15 years; the Company is appealing and has not accrued a liability.",
+        "unit": "USD millions",
+        "value": "651"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0230",
+          "quote": "The consolidated multidistrict litigation captioned In re National Prescription Opiate Litigation (MDL No. 2804) is pending in the U.S. District Court for the Northern District of Ohio.",
+          "type": "chunk"
+        },
+        "text": "The opioid multidistrict litigation (MDL No. 2804) is pending in the U.S. District Court for the Northern District of Ohio and presumptively includes hundreds of federal cases naming the Company, with many similar cases pending in state courts.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$484 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0230",
+          "quote": "settled all opioid claims against it and its subsidiaries by the State of Florida for $484 million",
+          "type": "chunk"
+        },
+        "text": "CVS Health Corporation settled all opioid claims by the State of Florida for $484 million, payable over 18 years; the Company recorded a $484 million liability in the quarter ended March 31, 2022.",
+        "unit": "USD millions",
+        "value": "484"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0234",
+          "quote": "The complaint alleges that for certain non-skilled nursing facilities, Omnicare improperly filled prescriptions beyond one year where a valid prescription did not exist",
+          "type": "chunk"
+        },
+        "text": "In the Bassan qui tam in the Southern District of New York, the U.S. Attorney's Office intervened in December 2019, alleging that Omnicare improperly filled prescriptions beyond one year at certain non-skilled nursing facilities in violation of the False Claims Act; the Company is defending the claims.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0240",
+          "quote": "The Company and its current and former officers and directors are defending themselves against these claims.",
+          "type": "chunk"
+        },
+        "text": "Stockholder securities class actions and a derivative complaint, filed from February 2019 over the performance of the LTC business unit, remain pending, and the Company and its officers and directors are defending them.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-22-000008#8#0231",
+          "quote": "In October 2021, the consolidated case was dismissed without prejudice.",
+          "type": "chunk"
+        },
+        "text": "ERISA class actions filed in August and September 2020 against CVS Health, Aetna and others over the Aetna 401(k) Plan's investment in company stock were consolidated and dismissed without prejudice in October 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b60a22d80880fdfc04fc957724e8a66d7d01e709a9b5c74a5fd542e3efe809a5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001556435",
+    "input_tokens": 14907,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3175
+  }
+}

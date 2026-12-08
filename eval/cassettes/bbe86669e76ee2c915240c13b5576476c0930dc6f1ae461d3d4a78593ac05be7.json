@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dominion Energy's total liabilities for fiscal year 2022, as originally filed, were {c1} [1]. The figure was later restated to {c2} [2].",
+    "caveats": [
+      "The FY2022 figure was restated after its original filing; the restated value is shown as the latest restated figure."
+    ],
+    "claims": [
+      {
+        "display": "$76.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8123406877044067477",
+          "fact_ids": [
+            -8123406877044067477
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities at the end of FY2022, as originally filed: {c1}.",
+        "unit": "USD",
+        "value": "76362000000.0000"
+      },
+      {
+        "display": "$77.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4357214138587523874",
+          "fact_ids": [
+            -4357214138587523874
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities at the end of FY2022, as later restated: {c2}.",
+        "unit": "USD",
+        "value": "77136000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bbe86669e76ee2c915240c13b5576476c0930dc6f1ae461d3d4a78593ac05be7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002188130",
+    "input_tokens": 38281,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1009
+  }
+}

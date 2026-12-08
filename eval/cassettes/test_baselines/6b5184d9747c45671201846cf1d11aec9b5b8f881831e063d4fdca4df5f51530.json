@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state J.B. Hunt's total debt or total shareholders' equity at December 31, 2023, so a debt-to-equity ratio cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Under the senior credit facility at December 31, 2023, there was a $130.0 million outstanding balance on the revolving line of credit and a $500.0 million outstanding balance of term loans [26].",
+        "Senior notes outstanding include $250 million of 3.85% notes due March 2024 and $700 million of 3.875% notes due March 2026 [27]."
+      ],
+      "missing": [
+        "Total debt (or total long-term debt and current maturities) as of December 31, 2023 from the Consolidated Balance Sheets.",
+        "Total shareholders' equity as of December 31, 2023 from the Consolidated Balance Sheets."
+      ],
+      "reason": "The passages give only components of debt and no shareholders' equity figure, so the debt-to-equity ratio cannot be calculated."
+    }
+  },
+  "request_key": "6b5184d9747c45671201846cf1d11aec9b5b8f881831e063d4fdca4df5f51530",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001007635",
+    "input_tokens": 16926,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 576
+  }
+}

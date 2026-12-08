@@ -1,0 +1,86 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not jump in fiscal 2023. It fell 9.4% from FY2022 [1], a decline of $279.0 million [2]. The filing attributes the lower 2023 operating margin mainly to increased compensation costs from two merit increase cycles, partly offset by rupee depreciation, NextGen savings and a Health Sciences contract [3]. The GAAP operating margin was also reduced by the NextGen charges [4].",
+    "caveats": [
+      "The question assumes operating income jumped in fiscal 2023, but the figures show a decline from FY2022.",
+      "The reasons are read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "-9.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1511759862497336793 - f:5239444549537411628) / f:5239444549537411628",
+          "fact_ids": [
+            -1511759862497336793,
+            5239444549537411628
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income for FY2023 fell 9.4% from FY2022.",
+        "unit": "ratio",
+        "value": "-0.09400269541778975741239892183"
+      },
+      {
+        "display": "-$279.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1511759862497336793 - f:5239444549537411628",
+          "fact_ids": [
+            -1511759862497336793,
+            5239444549537411628
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income for FY2023 was $279.0 million lower than in FY2022.",
+        "unit": "USD",
+        "value": "-279000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "Our 2023 GAAP and Adjusted Operating Margins were negatively impacted by increased compensation costs, primarily as a result of two merit increase cycles for the majority of our employees since October 2022, partially offset by the benefit of the depreciation of the Indian rupee against the U.S. dollar, savings generated from our NextGen program and improvement in profitability of a large contract with a Health Sciences client in 2023.",
+          "type": "chunk"
+        },
+        "text": "The 2023 operating margin was negatively impacted by increased compensation costs from two merit increase cycles, partially offset by rupee depreciation, NextGen savings and a Health Sciences contract.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "In addition, as discussed in Note 4 to our audited consolidated financial statements, our 2023 GAAP operating margin was negatively impacted by the NextGen charges, which were excluded from our Adjusted Operating Margin.",
+          "type": "chunk"
+        },
+        "text": "The 2023 GAAP operating margin was also negatively impacted by the NextGen charges, which were excluded from the Adjusted Operating Margin.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b46d2e5432a21662f370daa65ff1570fd8f07021541525baf4cde5b35efce4e7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001553535",
+    "input_tokens": 15015,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3136
+  }
+}

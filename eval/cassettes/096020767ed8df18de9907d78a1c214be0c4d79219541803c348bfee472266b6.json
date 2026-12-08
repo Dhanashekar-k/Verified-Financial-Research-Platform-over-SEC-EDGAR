@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Hubbell reported long-term debt, net of unamortized discount and debt issuance costs, of $1,435.5 million at December 31, 2021 [1]. The filing states that it had no long-term debt maturing within twelve months, so this balance is the noncurrent portion [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No current portion of long-term debt was reported at December 31, 2021, so the noncurrent portion equals the total long-term debt figure."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-002255#8#0113",
+          "quote": "the carrying value of long-term debt, net of unamortized discount and debt issuance costs, was $1,435.5 million",
+          "type": "chunk"
+        },
+        "text": "Long-term debt, net of unamortized discount and debt issuance costs, was $1,435.5 million at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "096020767ed8df18de9907d78a1c214be0c4d79219541803c348bfee472266b6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001549880",
+    "input_tokens": 20756,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1961
+  }
+}

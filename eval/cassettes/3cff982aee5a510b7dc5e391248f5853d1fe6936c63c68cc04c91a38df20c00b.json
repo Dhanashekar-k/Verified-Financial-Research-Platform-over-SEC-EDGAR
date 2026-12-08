@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income for fiscal 2023 was 1,610 million dollars [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "figures are in millions of dollars as presented in the consolidated statement of operations"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001868275-24-000014#8#0010",
+          "quote": "Operating income (loss) | 1,610 | 495 | (346)",
+          "type": "chunk"
+        },
+        "text": "Operating income (loss) for fiscal 2023 was 1,610 (in millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3cff982aee5a510b7dc5e391248f5853d1fe6936c63c68cc04c91a38df20c00b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002085980",
+    "input_tokens": 36723,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 912
+  }
+}

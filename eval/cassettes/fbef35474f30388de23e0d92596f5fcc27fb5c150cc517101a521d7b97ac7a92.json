@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The question does not name a company or a year, so the passages cannot establish which net income figure is meant.",
+    "caveats": [
+      "Answered from passages only; no XBRL figure was computed for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages include net income results from several different companies and fiscal years, including Baxter, Pfizer, IDEXX Laboratories and Zimmer-related segment filings."
+      ],
+      "missing": [
+        "The company the question refers to and the fiscal year it means, so that its net income can be identified from the passages."
+      ],
+      "reason": "The question names no company or year, and the passages include net income figures for several different companies and years, so no single answer can be identified."
+    }
+  },
+  "request_key": "fbef35474f30388de23e0d92596f5fcc27fb5c150cc517101a521d7b97ac7a92",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000901030",
+    "input_tokens": 13394,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 838
+  }
+}

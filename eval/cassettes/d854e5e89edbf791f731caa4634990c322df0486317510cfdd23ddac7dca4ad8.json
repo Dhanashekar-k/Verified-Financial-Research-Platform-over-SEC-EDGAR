@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not state a research and development expense figure for Henry Schein's fiscal 2023. The consolidated statements of income list operating expenses as selling, general and administrative, depreciation and amortization, and restructuring and integration costs, with no research and development line.",
+    "caveats": [
+      "No XBRL ResearchAndDevelopmentExpense fact exists for Henry Schein for FY2023."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 consolidated statement of income lists operating expenses as selling, general and administrative, depreciation and amortization, and restructuring and integration costs, with no research and development line.",
+        "Amortization of capitalized software costs for fiscal 2023 is included in selling, general and administrative expenses (Note 9)."
+      ],
+      "missing": [
+        "A reported research and development expense amount for fiscal 2023, either as an XBRL fact or in the filing text (for example, a note or MD&A disclosure)."
+      ],
+      "reason": "No passage or numeric result gives Henry Schein's research and development expense for fiscal 2023."
+    }
+  },
+  "request_key": "d854e5e89edbf791f731caa4634990c322df0486317510cfdd23ddac7dca4ad8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001118730",
+    "input_tokens": 18933,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 601
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include Linde's total revenue (sales) for fiscal 2022, which is needed to compute asset turnover. They do give total assets of $79,658 million at December 31, 2022 [6] and $81,605 million at December 31, 2021 [12], so the figures for the denominator are available.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total assets were $79,658 million at December 31, 2022 [6].",
+        "Total assets were $81,605 million at December 31, 2021 [12].",
+        "Net income attributable to Linde plc was $4,147 million for 2022 [18]."
+      ],
+      "missing": [
+        "Linde's consolidated total revenue (sales) for fiscal 2022 from the income statement."
+      ],
+      "reason": "Asset turnover requires total revenue for fiscal 2022, and no passage reports Linde's revenue or sales."
+    }
+  },
+  "request_key": "26ef5be1a434e77a45d921c69717ad88c7de5d36f67dc7afb32931b2476c709d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000767835",
+    "input_tokens": 12615,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 479
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy's net profit margin for fiscal 2023 was about 37.4%, computed as net income attributable to Diamondback Energy, Inc. of $3,143 million [23] divided by total revenues of $8,412 million [6]. The FY2024 and FY2025 filings show restated 2023 figures (revenues $14,618 million and net income $5,668 million [1][2]), which would give about 38.8%.",
+    "caveats": [
+      "The source passages conflict on FY2023 figures: the FY2023 10-K reports total revenues of $8,412 million and net income attributable of $3,143 million, while the FY2024 and FY2025 10-Ks report 2023 revenues of $14,618 million and net income of $5,668 million. This answer uses the FY2023 10-K figures; the restated figures give about 38.8%."
+    ],
+    "claims": [
+      {
+        "display": "37.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0011",
+          "quote": "Net income (loss) attributable to Diamondback Energy, Inc. | $3,143 | $4,386 | $2,182",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's net profit margin for fiscal 2023 was about 37.4% (net income attributable of $3,143 million divided by total revenues of $8,412 million).",
+        "unit": "percent",
+        "value": "37.4"
+      },
+      {
+        "display": "$8,412 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0159",
+          "quote": "Total revenues | $8,344 | $397 | $(329) | $8,412",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's total revenues for fiscal 2023 were $8,412 million.",
+        "unit": "USD millions",
+        "value": "8412"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "13dad0cb31f1187a8598d0317d683eed28f20300858075609768051e7a55d28a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000880385",
+    "input_tokens": 5536,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2345
+  }
+}

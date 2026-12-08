@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages cover Netflix annual revenues, operating income, cost lines, and cash flow discussion for fiscal years 2020 through 2023, including a general statement that net cash used in investing activities increased in 2022 mainly due to purchases of short-term investments."
+      ],
+      "missing": [
+        "A capital expenditures figure (such as purchases of property and equipment) for Q3 2021 and for Q3 2022, from XBRL facts or a passage stating those amounts."
+      ],
+      "reason": "None of the passages reports Netflix capital expenditures or any Q3 2021 or Q3 2022 figure, so the percentage change cannot be computed from the material."
+    }
+  },
+  "request_key": "878732280a5acf71c17506590e60555c37bc48248aad9b48c8882207e251b671",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000639430",
+    "input_tokens": 8517,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 767
+  }
+}

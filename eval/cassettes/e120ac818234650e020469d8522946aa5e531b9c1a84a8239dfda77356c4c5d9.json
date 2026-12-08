@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. American Water Works did not have positive working capital in FY2022. Its working capital was {c1}, a deficit [1].",
+    "caveats": [
+      "The material does not say whether working capital is a useful metric for this company, so this answer does not assess its relevance."
+    ],
+    "claims": [
+      {
+        "display": "-$1.6 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6832162286932104483 - f:1375422922153900889",
+          "fact_ids": [
+            6832162286932104483,
+            1375422922153900889
+          ],
+          "type": "expr"
+        },
+        "text": "American Water Works had working capital of {c1} in FY2022.",
+        "unit": "USD",
+        "value": "-1561000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e120ac818234650e020469d8522946aa5e531b9c1a84a8239dfda77356c4c5d9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000264280",
+    "input_tokens": 279,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 914
+  }
+}

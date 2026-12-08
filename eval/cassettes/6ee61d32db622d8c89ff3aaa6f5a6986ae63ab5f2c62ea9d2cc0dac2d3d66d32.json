@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2021, Freeport-McMoRan's net cash from operating activities was $6.7 billion higher than Vulcan Materials' [1]. Freeport-McMoRan reported $7.7 billion [2] and Vulcan Materials reported $1.0 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$6.7 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5129007788120138498 - f:1325746933249505668",
+          "fact_ids": [
+            -5129007788120138498,
+            1325746933249505668
+          ],
+          "type": "expr"
+        },
+        "text": "Freeport-McMoRan's net cash from operating activities was $6.7 billion higher than Vulcan Materials' in FY2021.",
+        "unit": "USD",
+        "value": "6703100000.0000"
+      },
+      {
+        "display": "$7.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5129007788120138498",
+          "fact_ids": [
+            -5129007788120138498
+          ],
+          "type": "expr"
+        },
+        "text": "Freeport-McMoRan's net cash from operating activities was $7.7 billion in FY2021.",
+        "unit": "USD",
+        "value": "7715000000.0000"
+      },
+      {
+        "display": "$1.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1325746933249505668",
+          "fact_ids": [
+            1325746933249505668
+          ],
+          "type": "expr"
+        },
+        "text": "Vulcan Materials' net cash from operating activities was $1.0 billion in FY2021.",
+        "unit": "USD",
+        "value": "1011900000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6ee61d32db622d8c89ff3aaa6f5a6986ae63ab5f2c62ea9d2cc0dac2d3d66d32",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000312785",
+    "input_tokens": 675,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1041
+  }
+}

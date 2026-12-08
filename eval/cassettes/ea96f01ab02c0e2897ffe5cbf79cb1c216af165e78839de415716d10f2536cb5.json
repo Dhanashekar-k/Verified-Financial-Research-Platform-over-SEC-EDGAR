@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM Resorts' FY2018-FY2020 three-year average of capex as a percent of revenue is 7.9% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "7.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "((f:6505137496377836814 / f:-2133033961800172903) + (f:-7031625426292572593 / f:878670382251393823) + (f:-3913729310776740752 / f:6540099800973106234)) / 3",
+          "fact_ids": [
+            6505137496377836814,
+            -2133033961800172903,
+            -7031625426292572593,
+            878670382251393823,
+            -3913729310776740752,
+            6540099800973106234
+          ],
+          "type": "expr"
+        },
+        "text": "MGM Resorts' FY2018-FY2020 three-year average capex as a percent of revenue is 7.9%.",
+        "unit": "ratio",
+        "value": "0.0787014453635628161681111722"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ea96f01ab02c0e2897ffe5cbf79cb1c216af165e78839de415716d10f2536cb5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000226785",
+    "input_tokens": 440,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 744
+  }
+}

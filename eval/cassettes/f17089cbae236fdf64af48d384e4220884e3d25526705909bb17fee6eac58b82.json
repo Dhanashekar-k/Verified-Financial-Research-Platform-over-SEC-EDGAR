@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give Henry Schein's research and development expense for FY2023.",
+    "caveats": [
+      "No research and development figure was computed from XBRL facts for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 consolidated income statement lists Selling, general and administrative, Depreciation and amortization, and Restructuring and integration costs as operating expense lines, with no research and development line.",
+        "Passages describe the FY2023 cybersecurity incident expenses and restructuring costs but do not mention research and development spending."
+      ],
+      "missing": [
+        "A research and development expense figure for FY2023, such as a disclosed R&D line in the income statement or a notes disclosure of R&D costs."
+      ],
+      "reason": "No passage or numeric result in the material addresses research and development expense for Henry Schein in FY2023."
+    }
+  },
+  "request_key": "f17089cbae236fdf64af48d384e4220884e3d25526705909bb17fee6eac58b82",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001463980",
+    "input_tokens": 25623,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 644
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "DPO is not a catalog metric, so the plan searches the filing text for the user's defined formula inputs: average accounts payable, COGS and change in inventory for FY2017 and FY2018.",
+      "Read 'COGS' as cost of revenue (cost of sales) as reported in the income statement."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Walmart"
+      }
+    ],
+    "intent": "narrative",
+    "metrics": [],
+    "narrative_topics": [
+      "days payable outstanding",
+      "accounts payable",
+      "cost of sales",
+      "inventory change"
+    ],
+    "needs_clarification": null,
+    "operation": null,
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2017
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2018
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "ba05bd99b19269d52ff5cf8fc05e68874c0d6d3e94ebee7b5876408fdc27ea9a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000232695",
+    "input_tokens": 133,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 783
+  }
+}

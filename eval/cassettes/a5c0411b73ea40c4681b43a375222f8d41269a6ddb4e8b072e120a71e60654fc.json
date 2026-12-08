@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's FY2022 10-K refers to legal proceedings arising from two accidents, the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents, and points to Note 21 for discussion of them [1]. The filing also says Boeing is involved in a number of litigation matters, without describing them [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not describe the status, amounts or expected outcome of the Lion Air or Ethiopian Airlines proceedings, and Note 21 itself is not in the material.",
+      "The passages do not identify the other litigation matters, so their importance cannot be assessed."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p19#0000",
+          "quote": "See Note 21 of the Consolidated Financial Statements for discussion of legal proceedings resulting from the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302.",
+          "type": "chunk"
+        },
+        "text": "Boeing's FY2022 10-K refers to legal proceedings resulting from the Lion Air Flight 610 and Ethiopian Airlines Flight 302 accidents and points to Note 21 for discussion of them.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p16#0001",
+          "quote": "We are involved in a number of litigation matters. These matters may divert financial and management resources that would otherwise be used to benefit our operations. No assurances can be given that the results of these matters will be favorable to us. An adverse resolution of any of these lawsuits, or future lawsuits, could have a material impact on our financial position and results of operations.",
+          "type": "chunk"
+        },
+        "text": "Boeing states that it is involved in a number of litigation matters and that an adverse resolution could have a material impact on its financial position and results of operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a5c0411b73ea40c4681b43a375222f8d41269a6ddb4e8b072e120a71e60654fc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001897085",
+    "input_tokens": 28241,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1865
+  }
+}

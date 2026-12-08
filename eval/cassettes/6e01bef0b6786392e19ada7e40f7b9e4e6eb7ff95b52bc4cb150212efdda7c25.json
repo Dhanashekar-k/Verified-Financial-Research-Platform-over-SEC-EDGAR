@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by SG&A expense in fiscal 2022, highest to lowest: Cigna Group $13.2 billion [1], then Humana $12.7 billion [2], then Intercontinental Exchange $226.0 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$13.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-903469889962347872",
+          "fact_ids": [
+            -903469889962347872
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group reported SG&A expense of $13.2 billion in FY2022.",
+        "unit": "USD",
+        "value": "13186000000"
+      },
+      {
+        "display": "$12.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7634158329444850639",
+          "fact_ids": [
+            -7634158329444850639
+          ],
+          "type": "expr"
+        },
+        "text": "Humana reported SG&A expense of $12.7 billion in FY2022.",
+        "unit": "USD",
+        "value": "12671000000"
+      },
+      {
+        "display": "$226.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5682821501354371794",
+          "fact_ids": [
+            5682821501354371794
+          ],
+          "type": "expr"
+        },
+        "text": "Intercontinental Exchange reported SG&A expense of $226.0 million in FY2022.",
+        "unit": "USD",
+        "value": "226000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e01bef0b6786392e19ada7e40f7b9e4e6eb7ff95b52bc4cb150212efdda7c25",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170735",
+    "input_tokens": 614,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 485
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont's per-share dividends were mixed over 2020 to 2022: flat from 2020 to 2021 at $0.30, then up to $0.33 in 2022 [1][3]. The peak was $0.33 in 2022. There was one year-over-year increase (2022 vs. 2021), and the 2021 vs. 2020 change was zero. The passages give per-share amounts only, not total dollars paid.",
+    "caveats": [
+      "Figures are per-share dividend amounts as stated in the filings; total dividends paid in dollars for these years are not given in the passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001666700-23-000008#5#0000",
+          "quote": "the Company paid quarterly dividends on its common stock of $0.33 and $0.30 per share, respectively",
+          "type": "chunk"
+        },
+        "text": "DuPont's dividends per common share were mixed from 2020 to 2022: flat from 2020 to 2021 and then increased in 2022, with 2022 the peak at $0.33 per share.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$0.30 per share",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-22-000009#5#0000",
+          "quote": "the Company paid quarterly dividends on its common stock of $0.30 per share",
+          "type": "chunk"
+        },
+        "text": "DuPont paid quarterly dividends of $0.30 per share in 2020.",
+        "unit": "USD/shares",
+        "value": "0.3"
+      },
+      {
+        "display": "$0.33 per share",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-23-000008#5#0000",
+          "quote": "the Company paid quarterly dividends on its common stock of $0.33 and $0.30 per share, respectively",
+          "type": "chunk"
+        },
+        "text": "DuPont paid quarterly dividends of $0.33 per share in 2022, the peak of the 2020 to 2022 period.",
+        "unit": "USD/shares",
+        "value": "0.33"
+      },
+      {
+        "display": "$0.03 per share",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-23-000008#5#0000",
+          "quote": "the Company paid quarterly dividends on its common stock of $0.33 and $0.30 per share, respectively",
+          "type": "chunk"
+        },
+        "text": "The 2022 dividend per share was $0.03 higher than the 2020 dividend per share.",
+        "unit": "USD/shares",
+        "value": "0.03"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a6e0ebc25c7cb23b5d77e5e00c4f912e2be8f2663128ef15381b65dcaa15b45b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001061235",
+    "input_tokens": 11923,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1791
+  }
+}

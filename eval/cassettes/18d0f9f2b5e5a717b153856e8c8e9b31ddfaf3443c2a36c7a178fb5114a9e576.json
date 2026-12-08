@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AutoZone's asset turnover for fiscal 2023 is {c1} [1], calculated as fiscal 2023 net sales divided by year-end total assets. The filings do not report this ratio directly.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Asset turnover is not stated in the passages; it is computed from fiscal 2023 net sales and year-end total assets at August 26, 2023, not average total assets.",
+      "The figure is shown as a computed ratio and is not an exact reported figure."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001558370-23-016668#8#0009",
+              "fact_id": null,
+              "number": "17,457,209",
+              "quote": "Net sales | $17,457,209",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0001558370-23-016668#8#0013",
+              "fact_id": null,
+              "number": "15,985,878",
+              "quote": "Total assets | $15,985,878",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Asset turnover for fiscal 2023 (net sales divided by year-end total assets) is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "18d0f9f2b5e5a717b153856e8c8e9b31ddfaf3443c2a36c7a178fb5114a9e576",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001526530",
+    "input_tokens": 21004,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1818
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For FY2021, the NUMERIC RESULTS give cost of revenue for four companies. DuPont de Nemours reported $10.8 billion [1], as originally filed. That figure was later restated to $8.0 billion [2]. Nordson reported $1.0 billion [3], ConocoPhillips $18.2 billion [4], and International Paper $13.8 billion [5].",
+    "caveats": [
+      "The question does not name a company, so figures are given for all four companies in the results.",
+      "DuPont de Nemours' FY2021 cost of revenue was restated; the $10.8 billion figure is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$10.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7560652226798334475",
+          "fact_ids": [
+            7560652226798334475
+          ],
+          "type": "expr"
+        },
+        "text": "DuPont de Nemours, Inc. cost of revenue for FY2021 was $10.8 billion, as originally filed.",
+        "unit": "USD",
+        "value": "10803000000.0000"
+      },
+      {
+        "display": "$8.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3113457446431922110",
+          "fact_ids": [
+            3113457446431922110
+          ],
+          "type": "expr"
+        },
+        "text": "DuPont de Nemours, Inc. cost of revenue for FY2021 was later restated to $8.0 billion.",
+        "unit": "USD",
+        "value": "7971000000.0000"
+      },
+      {
+        "display": "$1.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5109880366828286921",
+          "fact_ids": [
+            5109880366828286921
+          ],
+          "type": "expr"
+        },
+        "text": "NORDSON CORP cost of revenue for FY2021 was $1.0 billion.",
+        "unit": "USD",
+        "value": "1038129000.0000"
+      },
+      {
+        "display": "$18.2 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2872513752372092104",
+          "fact_ids": [
+            -2872513752372092104
+          ],
+          "type": "expr"
+        },
+        "text": "CONOCOPHILLIPS cost of revenue for FY2021 was $18.2 billion.",
+        "unit": "USD",
+        "value": "18158000000.0000"
+      },
+      {
+        "display": "$13.8 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:177262235222075018",
+          "fact_ids": [
+            177262235222075018
+          ],
+          "type": "expr"
+        },
+        "text": "INTERNATIONAL PAPER CO /NEW/ cost of revenue for FY2021 was $13.8 billion.",
+        "unit": "USD",
+        "value": "13832000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f43d0710ed86cfc326279f668f943e87bee26c6c64ffd559d7a011e1cfe942ed",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000505385",
+    "input_tokens": 1037,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1739
+  }
+}

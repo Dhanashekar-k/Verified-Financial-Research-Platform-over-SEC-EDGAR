@@ -1,0 +1,60 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support the premise. None of them mention Walmart filing for Chapter 11 bankruptcy or any bankruptcy in fiscal 2022; they are financial statement notes, shareholder return tables, and business descriptions for Walmart Inc. [1][18]. Walmart's fiscal 2022 (year ended January 31, 2022) is described with total revenues of $572.8 billion and net sales of $567.8 billion [18], and its consolidated balance sheet shows total equity of $91,891 million [14].",
+    "caveats": [
+      "The premise is not supported by the provided passages and should be checked against the filings directly."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000104169-22-000012#8#0000",
+          "quote": "Consolidated Financial Statements of Walmart Inc.",
+          "type": "chunk"
+        },
+        "text": "The passages do not mention Walmart filing for Chapter 11 bankruptcy in fiscal 2022 or give any reason for such a filing.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$572.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000104169-22-000012#1#0001",
+          "quote": "During fiscal 2022, we generated total revenues of $572.8 billion",
+          "type": "chunk"
+        },
+        "text": "During fiscal 2022, Walmart generated total revenues of $572.8 billion.",
+        "unit": "USD billions",
+        "value": "572.8"
+      }
+    ],
+    "refusal": {
+      "found": [
+        "Walmart generated total revenues of $572.8 billion in fiscal 2022, comprised primarily of net sales of $567.8 billion.",
+        "Walmart's total equity was $91,891 million as of January 31, 2022."
+      ],
+      "missing": [
+        "Any filing, court document, or 8-K or 10-K legal proceedings disclosure describing a Chapter 11 bankruptcy petition by Walmart in fiscal 2022, and the reasons for it."
+      ],
+      "reason": "The passages contain no information about a Chapter 11 bankruptcy filing by Walmart in fiscal 2022, so the question's premise cannot be verified from them."
+    }
+  },
+  "request_key": "0ddc32e0bf875dbeb9fccc75acb1d2fd84ac3daf1f6fac345de2f878ebd6f3bd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000698485",
+    "input_tokens": 10038,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 717
+  }
+}

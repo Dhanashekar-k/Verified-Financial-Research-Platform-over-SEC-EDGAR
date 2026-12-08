@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amphenol Corp /DE/'s dividend payout ratio for fiscal year 2021 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "21.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6061756140589618032 / f:-533495781188404196",
+          "fact_ids": [
+            -6061756140589618032,
+            -533495781188404196
+          ],
+          "type": "expr"
+        },
+        "text": "Dividend payout ratio for FY2021 was {c1}.",
+        "unit": "ratio",
+        "value": "0.2179406587880311792808649736"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bdc6dbad911fb1a30251eaabd018fdfb5bbc774523e162accbd5e68be8b868ea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000162680",
+    "input_tokens": 272,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 509
+  }
+}

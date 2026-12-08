@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Republic Services' operating margin for fiscal 2021 was {c1}, calculated as operating income divided by revenue from the consolidated statements of income [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating income of $2,076.2 million and revenue of $11,295.0 million for the year ended December 31, 2021 are taken from the consolidated statements of income in the FY2021 10-K."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001060391-22-000007#8#0012",
+              "fact_id": null,
+              "number": "2,076.2",
+              "quote": "Operating income | 2,076.2",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001060391-22-000007#8#0012",
+              "fact_id": null,
+              "number": "11,295.0",
+              "quote": "Revenue | $11,295.0",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Republic Services FY2021 operating margin (operating income divided by revenue) was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "93adbf7085df25c4455f67bf52f459d1acea1395fe3568c4fe2ddf52b5d558ee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001603580",
+    "input_tokens": 21830,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1961
+  }
+}

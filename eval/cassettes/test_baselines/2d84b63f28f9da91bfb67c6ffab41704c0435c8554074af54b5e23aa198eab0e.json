@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Royal Caribbean's total current assets or total current liabilities for 2021, so working capital cannot be computed from them. They do report related liquidity figures, such as cash and cash equivalents of $2.7 billion [27] and customer deposits of approximately $3.2 billion [26].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "As of December 31, 2021, liquidity was approximately $3.5 billion, including cash and cash equivalents of $2.7 billion, $0.1 billion of undrawn revolving credit facility capacity, and a $0.7 billion commitment for a 364-day term loan facility [27].",
+        "As of December 31, 2021, the company had approximately $3.2 billion in customer deposits [26].",
+        "Expected debt maturities for 2022 are $2.2 billion [29]."
+      ],
+      "missing": [
+        "Total current assets as of December 31, 2021 from the consolidated balance sheet.",
+        "Total current liabilities as of December 31, 2021 from the consolidated balance sheet."
+      ],
+      "reason": "The passages do not include the consolidated balance sheet line items needed to compute working capital (total current assets and total current liabilities as of December 31, 2021)."
+    }
+  },
+  "request_key": "2d84b63f28f9da91bfb67c6ffab41704c0435c8554074af54b5e23aa198eab0e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002324935",
+    "input_tokens": 43362,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 558
+  }
+}

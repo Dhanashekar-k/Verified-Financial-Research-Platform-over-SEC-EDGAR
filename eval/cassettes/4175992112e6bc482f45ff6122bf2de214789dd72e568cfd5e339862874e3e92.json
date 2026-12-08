@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Only two of the five companies have a fiscal 2021 operating cash flow figure in the material. Newmont Corp /DE/ is highest [1], followed by APA Corp [2]. Vulcan Materials, Diamondback Energy and Freeport-McMoRan cannot be placed in the order because the passages give no fiscal 2021 operating cash flow figure for them.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Newmont figure is for continuing operations and is stated in millions per the MD&A header (dollars in millions), which is not in the same chunk as the figure",
+      "No fiscal 2021 operating cash flow figure for Vulcan Materials Company, Diamondback Energy, Inc. or Freeport-McMoRan Inc. appears in the passages, so their order is not determined"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001164727-22-000007#6#0067",
+          "quote": "Net cash provided by (used in) operating activities of continuing operations was $4,266 in 2021",
+          "type": "chunk"
+        },
+        "text": "Newmont's net cash provided by operating activities of continuing operations was $4,266 in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-22-000009#7#0003",
+          "quote": "The Company generated $3.5 billion of cash from operating activities in 2021",
+          "type": "chunk"
+        },
+        "text": "APA generated $3.5 billion of cash from operating activities in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4175992112e6bc482f45ff6122bf2de214789dd72e568cfd5e339862874e3e92",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001459980",
+    "input_tokens": 14613,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2830
+  }
+}

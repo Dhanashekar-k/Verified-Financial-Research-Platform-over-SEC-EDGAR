@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo raised its full-year 2023 core constant currency EPS growth guidance to 9 percent from 8 percent [1], an increase of {c2} percentage point [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The increase is the difference between the new guidance (9 percent) and the previous guidance (8 percent) for core constant currency EPS growth."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023Q1_EARNINGS#p3#0000",
+          "quote": "9 percent core constant currency EPS growth (previously 8 percent)",
+          "type": "chunk"
+        },
+        "text": "PepsiCo now expects 9 percent core constant currency EPS growth for 2023, previously 8 percent.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:PEPSICO_2023Q1_EARNINGS#p3#0000",
+              "fact_id": null,
+              "number": "9",
+              "quote": "9 percent core constant currency EPS growth (previously 8 percent)",
+              "ref": "x1",
+              "scale": "percent"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2023Q1_EARNINGS#p3#0000",
+              "fact_id": null,
+              "number": "8",
+              "quote": "9 percent core constant currency EPS growth (previously 8 percent)",
+              "ref": "x2",
+              "scale": "percent"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The raise is {c2} percentage point.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98b3981809e23adf32541de6f7f0b83e3d1630541a501e9f4144a1700efaf05d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001284880",
+    "input_tokens": 13026,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2447
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Baxter International had the highest cash and cash equivalents at the end of FY2022, at $1.7 billion [1], compared with $112.5 million for IDEXX [2] and $416.0 million for Pfizer [3]. Baxter's FY2022 operating income was -$1.9 billion as originally filed [4]. That figure was later restated, and the restated value is not stated here.",
+    "caveats": [
+      "Baxter's FY2022 cash and operating income were later restated; the figures shown are as originally filed.",
+      "Pfizer's FY2022 operating income was not found in the material (no OperatingIncomeLoss fact).",
+      "Cash comparison uses the originally filed FY2022 figure for Baxter."
+    ],
+    "claims": [
+      {
+        "display": "$1.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5110662527465184011",
+          "fact_ids": [
+            5110662527465184011
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International had cash and cash equivalents of $1.7 billion at the end of FY2022.",
+        "unit": "USD",
+        "value": "1718000000.0000"
+      },
+      {
+        "display": "$112.5 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5179360350201509912",
+          "fact_ids": [
+            5179360350201509912
+          ],
+          "type": "expr"
+        },
+        "text": "IDEXX Laboratories had cash and cash equivalents of $112.5 million at the end of FY2022.",
+        "unit": "USD",
+        "value": "112546000.0000"
+      },
+      {
+        "display": "$416.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7748072632566005429",
+          "fact_ids": [
+            7748072632566005429
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer had cash and cash equivalents of $416.0 million at the end of FY2022.",
+        "unit": "USD",
+        "value": "416000000.0000"
+      },
+      {
+        "display": "-$1.9 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5603946964265708376",
+          "fact_ids": [
+            5603946964265708376
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International's operating income for FY2022 was -$1.9 billion as originally filed.",
+        "unit": "USD",
+        "value": "-1943000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0963af4fadf5c36d0f01a758830b7bbeecf145ea544f01db80aa7ea380e08540",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000562085",
+    "input_tokens": 1426,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1888
+  }
+}

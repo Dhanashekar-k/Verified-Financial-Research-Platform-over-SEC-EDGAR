@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Net earnings as a percent of sales rose from 20.0% in Q2 2022 ($4,814 of $24,020 million) [1] to 20.1% in Q2 2023 ($5,144 of $25,530 million) [1], an increase of about 0.1 percentage points.",
+    "caveats": [
+      "The margins are computed from the reported net earnings and sales figures; the rounded percentages differ by only about 0.1 percentage points, so the increase is small."
+    ],
+    "claims": [
+      {
+        "display": "$5,144 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1",
+          "quote": "$5,144",
+          "type": "chunk"
+        },
+        "text": "JNJ's Q2 2023 net earnings were $5,144 million.",
+        "unit": "USD millions",
+        "value": "5144"
+      },
+      {
+        "display": "$25,530 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1",
+          "quote": "$25,530",
+          "type": "chunk"
+        },
+        "text": "JNJ's Q2 2023 sales were $25,530 million.",
+        "unit": "USD millions",
+        "value": "25530"
+      },
+      {
+        "display": "20.1%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1",
+          "quote": "$5,144",
+          "type": "chunk"
+        },
+        "text": "JNJ's Q2 2023 net earnings as a percent of sales were 20.1%.",
+        "unit": "percent",
+        "value": "20.1"
+      },
+      {
+        "display": "20.0%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1",
+          "quote": "$4,814",
+          "type": "chunk"
+        },
+        "text": "JNJ's Q2 2022 net earnings as a percent of sales were 20.0%.",
+        "unit": "percent",
+        "value": "20"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1",
+          "quote": "$5,144",
+          "type": "chunk"
+        },
+        "text": "JNJ's net earnings as a percent of sales increased in Q2 2023 compared to Q2 2022, from about 20.0% to about 20.1%.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3a5fb6718832be3e0e014079166654eccf69b3260863a49306e556f21d9ee9eb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002053235",
+    "input_tokens": 30703,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2003
+  }
+}

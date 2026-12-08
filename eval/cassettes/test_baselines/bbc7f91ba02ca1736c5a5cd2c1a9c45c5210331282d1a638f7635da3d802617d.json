@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain NVR's capex. None of them names NVR; the capex figures are for Chevron (CIK 93410). Chevron's total capex was $11,974 million in 2022 and $15,829 million in 2023 [2], and its 2023 capex was 32 percent higher than 2022 [14]. Those figures cannot be used as NVR's.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Chevron total capex was $11,974 million in 2022 and $15,829 million in 2023 (passage 2).",
+        "Chevron's 2023 capex was $15.8 billion, 32 percent higher than 2022 (passage 14)."
+      ],
+      "missing": [
+        "NVR's 10-K or 10-Q filing passages that report its capital expenditures for 2022 and 2023, with the dollar change and percent change between them."
+      ],
+      "reason": "The passages contain no capex data for NVR. The only capex figures given are for Chevron (CIK 93410), so answering would attribute another company's numbers to NVR."
+    }
+  },
+  "request_key": "bbc7f91ba02ca1736c5a5cd2c1a9c45c5210331282d1a638f7635da3d802617d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000511885",
+    "input_tokens": 6411,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 696
+  }
+}

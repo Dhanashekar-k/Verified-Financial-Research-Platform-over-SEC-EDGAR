@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Working from the filing text, not XBRL: depreciation and amortization in the FY2015 cash flow statement was 167 million [1] against net revenue of 3,991 million [2], giving a D&A margin of {c3} percent [3]. The fiscal year ended December 26, 2015.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Figures are in USD millions as reported in the 10-K for the fiscal year ended December 26, 2015.",
+      "D&A is the cash flow statement figure, which includes amortization of acquired intangibles and is not limited to cost of sales."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p60#0000",
+          "quote": "Depreciation and amortization | 167",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization was 167 million in fiscal 2015.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p56#0000",
+          "quote": "Net revenue | $ | 3,991",
+          "type": "chunk"
+        },
+        "text": "Net revenue was 3,991 million in fiscal 2015.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMD_2015_10K#p60#0000",
+              "fact_id": null,
+              "number": "167",
+              "quote": "Depreciation and amortization | 167",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMD_2015_10K#p56#0000",
+              "fact_id": null,
+              "number": "3,991",
+              "quote": "Net revenue | $ | 3,991",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The FY2015 D&A margin, depreciation and amortization divided by net revenue, was {c3} percent.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "66b90041a95de0393ea15626069eb015ccb6224215bc84d3bc3295116c9c7165",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001761230",
+    "input_tokens": 20698,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2818
+  }
+}

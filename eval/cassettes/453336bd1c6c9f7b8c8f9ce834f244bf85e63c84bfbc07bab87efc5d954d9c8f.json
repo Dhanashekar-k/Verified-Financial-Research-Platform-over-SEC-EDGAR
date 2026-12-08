@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon had higher interest expense in FY2023: $3.2 billion [1], compared with $160.0 million for Costco [2]. The difference is $3.0 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4562231006357025580",
+          "fact_ids": [
+            4562231006357025580
+          ],
+          "type": "expr"
+        },
+        "text": "Amazon's FY2023 interest expense was $3.2 billion.",
+        "unit": "USD",
+        "value": "3182000000.0000"
+      },
+      {
+        "display": "$160.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7577370659336670555",
+          "fact_ids": [
+            7577370659336670555
+          ],
+          "type": "expr"
+        },
+        "text": "Costco's FY2023 interest expense was $160.0 million.",
+        "unit": "USD",
+        "value": "160000000.0000"
+      },
+      {
+        "display": "$3.0 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4562231006357025580 - f:7577370659336670555",
+          "fact_ids": [
+            4562231006357025580,
+            7577370659336670555
+          ],
+          "type": "expr"
+        },
+        "text": "Amazon's FY2023 interest expense was $3.0 billion higher than Costco's.",
+        "unit": "USD",
+        "value": "3022000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "453336bd1c6c9f7b8c8f9ce834f244bf85e63c84bfbc07bab87efc5d954d9c8f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000274285",
+    "input_tokens": 640,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 894
+  }
+}

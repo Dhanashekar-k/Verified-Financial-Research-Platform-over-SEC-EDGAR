@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yum Brands had higher total liabilities at fiscal year-end 2022, at {c1} [1], compared with {c2} [2] for Carvana. The difference was {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$14.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:323969191465383511",
+          "fact_ids": [
+            323969191465383511
+          ],
+          "type": "expr"
+        },
+        "text": "Yum Brands total liabilities at end of FY2022: {c1}",
+        "unit": "USD",
+        "value": "14722000000"
+      },
+      {
+        "display": "$9.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3883070622856576520",
+          "fact_ids": [
+            3883070622856576520
+          ],
+          "type": "expr"
+        },
+        "text": "Carvana total liabilities at end of FY2022: {c2}",
+        "unit": "USD",
+        "value": "9751000000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 323969191465383511,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 3883070622856576520,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Yum Brands' FY2022 total liabilities exceeded Carvana's by {c3}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3104ab05ad6e7477d72f10b2f3e7567fc0099ac03bb40e1dec630ccaaebdba45",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000320380",
+    "input_tokens": 631,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1068
+  }
+}

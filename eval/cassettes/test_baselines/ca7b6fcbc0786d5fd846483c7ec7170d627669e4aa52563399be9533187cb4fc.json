@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Occidental's 2023 net profit margin was about 16.6%, calculated as net income of $4,696 million divided by net sales of $28,257 million [57]. Using total revenues and other income of $28,918 million instead would give about 16.2%.",
+    "caveats": [
+      "Revenue is taken as net sales ($28,257 million). Total revenues and other income of $28,918 million would give a margin of about 16.2%.",
+      "Net income of $4,696 million is before $923 million of preferred stock dividends and redemption premiums; net income attributable to common stockholders was $3,773 million, a margin of about 13.4% on net sales."
+    ],
+    "claims": [
+      {
+        "display": "$4,696 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000797468-24-000034#7#0056",
+          "quote": "Net income | 4,696 | 13,304 | 2,322",
+          "type": "chunk"
+        },
+        "text": "Occidental's 2023 net income was $4,696 million.",
+        "unit": "USD millions",
+        "value": "4696"
+      },
+      {
+        "display": "$28,257 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000797468-24-000034#7#0056",
+          "quote": "Total | $28,257 | $36,634 | $25,956",
+          "type": "chunk"
+        },
+        "text": "Occidental's 2023 net sales were $28,257 million.",
+        "unit": "USD millions",
+        "value": "28257"
+      },
+      {
+        "display": "16.6%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000797468-24-000034#7#0056",
+          "quote": "Total | $28,257 | $36,634 | $25,956",
+          "type": "chunk"
+        },
+        "text": "Occidental's 2023 net profit margin, net income divided by net sales, was about 16.6%.",
+        "unit": "percent",
+        "value": "16.6"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca7b6fcbc0786d5fd846483c7ec7170d627669e4aa52563399be9533187cb4fc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.040209425",
+    "input_tokens": 152526,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1593
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages support only half of this comparison. Sysco reported cash flows from operations of $2.9 billion in fiscal 2023 [8]. The passages do not give TE Connectivity's fiscal 2023 net cash provided by operating activities. The only TE operating cash flow figure is $4,525 million for fiscal 2026 [4], and the fiscal 2023 TE filing [19] is for TE Connectivity Ltd., not plc. So I can't say which company had more or the difference.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Sysco Corporation: cash flows from operations were $2.9 billion in fiscal 2023 [8].",
+        "TE Connectivity: net cash provided by operating activities was $4,525 million in fiscal 2026 [4], which is not fiscal 2023."
+      ],
+      "missing": [
+        "TE Connectivity plc (or Ltd.) net cash provided by operating activities for fiscal 2023, from its fiscal 2023 or fiscal 2024 10-K cash flow statement or liquidity section."
+      ],
+      "reason": "The passages do not include TE Connectivity's fiscal 2023 net cash provided by operating activities, so the comparison cannot be made."
+    }
+  },
+  "request_key": "81978dd62b4d19a509e07ee85c948528cc29106e366f5917b56e1e46a3951a7c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000884485",
+    "input_tokens": 13353,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 798
+  }
+}

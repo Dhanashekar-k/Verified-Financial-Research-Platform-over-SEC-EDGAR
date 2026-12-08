@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fixed asset turnover = FY2019 revenue / average PP&E. FY2019 total net revenues were $6,489 million [70]. Property and equipment, net was $253 million at December 31, 2019 and $282 million at December 31, 2018 [69]. Average PP&E = (253 + 282) / 2 = 267.5 million. Turnover = 6,489 / 267.5 = 24.26.",
+    "caveats": [
+      "PP&E is the net balance (property and equipment, net) from the balance sheet; the ratio uses the simple average of the two year-end balances."
+    ],
+    "claims": [
+      {
+        "display": "$6,489 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p70",
+          "quote": "Total net revenues\n6,489",
+          "type": "chunk"
+        },
+        "text": "FY2019 total net revenues were $6,489 million.",
+        "unit": "USD millions",
+        "value": "6489"
+      },
+      {
+        "display": "$253 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p69",
+          "quote": "Property and equipment, net\n253",
+          "type": "chunk"
+        },
+        "text": "Property and equipment, net was $253 million at December 31, 2019.",
+        "unit": "USD millions",
+        "value": "253"
+      },
+      {
+        "display": "$282 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p69",
+          "quote": "Property and equipment, net\n253",
+          "type": "chunk"
+        },
+        "text": "Property and equipment, net was $282 million at December 31, 2018.",
+        "unit": "USD millions",
+        "value": "282"
+      },
+      {
+        "display": "24.26",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p70",
+          "quote": "Total net revenues\n6,489",
+          "type": "chunk"
+        },
+        "text": "The FY2019 fixed asset turnover ratio is 24.26, computed as FY2019 revenue of $6,489 million divided by average PP&E of $267.5 million (average of $253 million and $282 million).",
+        "unit": "ratio",
+        "value": "24.26"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f4dd33ee3a1678932d663e5bfd652d9c6e817d7cd92dea595b6a366602aa99ff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.056501925",
+    "input_tokens": 221636,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 805
+  }
+}

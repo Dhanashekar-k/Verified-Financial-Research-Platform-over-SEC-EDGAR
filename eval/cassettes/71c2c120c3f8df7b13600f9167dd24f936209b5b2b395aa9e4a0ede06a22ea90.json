@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "T-Mobile US, Inc.'s inventory was higher at the end of fiscal year 2021, at $2.6 billion [1], compared with $498.0 million for NRG ENERGY, INC. [2]. The difference is $2.1 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3748833097694510096",
+          "fact_ids": [
+            3748833097694510096
+          ],
+          "type": "expr"
+        },
+        "text": "T-Mobile US, Inc. inventory at the end of FY2021 was $2.6 billion.",
+        "unit": "USD",
+        "value": "2567000000.0000"
+      },
+      {
+        "display": "$498.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4250510810987342563",
+          "fact_ids": [
+            4250510810987342563
+          ],
+          "type": "expr"
+        },
+        "text": "NRG ENERGY, INC. inventory at the end of FY2021 was $498.0 million.",
+        "unit": "USD",
+        "value": "498000000.0000"
+      },
+      {
+        "display": "$2.1 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3748833097694510096 - f:4250510810987342563",
+          "fact_ids": [
+            3748833097694510096,
+            4250510810987342563
+          ],
+          "type": "expr"
+        },
+        "text": "T-Mobile US, Inc. inventory exceeded NRG ENERGY, INC. inventory by $2.1 billion at the end of FY2021.",
+        "unit": "USD",
+        "value": "2069000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "71c2c120c3f8df7b13600f9167dd24f936209b5b2b395aa9e4a0ede06a22ea90",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000325785",
+    "input_tokens": 650,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1098
+  }
+}

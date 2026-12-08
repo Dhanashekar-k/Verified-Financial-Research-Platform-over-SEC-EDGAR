@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy, Inc.'s net profit margin for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "37.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6941526397656754412 / f:-5024246974341502451",
+          "fact_ids": [
+            -6941526397656754412,
+            -5024246974341502451
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy, Inc.'s net profit margin for fiscal year 2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.3736329053732762719923918212"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0b0ec2a3600400930e073a1e13633126e82cc55d65b2bde1af8ca6e942049fb8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000184730",
+    "input_tokens": 268,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 598
+  }
+}

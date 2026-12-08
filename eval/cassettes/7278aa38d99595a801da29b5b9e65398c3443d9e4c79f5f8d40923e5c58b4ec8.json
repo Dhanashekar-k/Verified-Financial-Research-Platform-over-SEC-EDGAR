@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yum! Brands' capital expenditure intensity for fiscal 2023 was {c1} of total revenues, calculated as capital spending divided by total revenues.[1]",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Capital expenditure is taken as the 'Capital spending' line of the consolidated statements of cash flows for fiscal 2023"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001041061-24-000011#8#0010",
+              "fact_id": null,
+              "number": "285",
+              "quote": "Capital spending | (285) | (279) | (230)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001041061-24-000011#8#0007",
+              "fact_id": null,
+              "number": "7,076",
+              "quote": "Total revenues | 7,076 | 6,842 | 6,584",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditure intensity in fiscal 2023 was {c1} of total revenues.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7278aa38d99595a801da29b5b9e65398c3443d9e4c79f5f8d40923e5c58b4ec8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.001724775",
+    "input_tokens": 20728,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1662
+  }
+}

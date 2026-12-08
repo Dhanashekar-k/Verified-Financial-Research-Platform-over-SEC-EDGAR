@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health's selling, general and administrative expense for fiscal 2023, as originally filed, was $4.8 billion [1]. This figure was later restated; the latest restated value is also $4.8 billion [2].",
+    "caveats": [
+      "The original filed figure is used; the FY2023 SG&A expense was later restated."
+    ],
+    "claims": [
+      {
+        "display": "$4.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5892834296694400593",
+          "fact_ids": [
+            5892834296694400593
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health's selling, general and administrative expense for fiscal 2023, as originally filed, was $4.8 billion.",
+        "unit": "USD",
+        "value": "4834000000.0000"
+      },
+      {
+        "display": "$4.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5239250781496621022",
+          "fact_ids": [
+            -5239250781496621022
+          ],
+          "type": "expr"
+        },
+        "text": "Selling, general and administrative expense for fiscal 2023 was later restated to $4.8 billion.",
+        "unit": "USD",
+        "value": "4800000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ff76bfc55684382fe77b3dbfe88b16cc4f016906349185f24cfbc927cb0289b1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000285235",
+    "input_tokens": 419,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 982
+  }
+}

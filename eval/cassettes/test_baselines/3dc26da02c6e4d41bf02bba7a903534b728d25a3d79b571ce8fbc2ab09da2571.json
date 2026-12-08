@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not allow me to determine whether Corning had positive working capital based on FY2022 data. No Corning FY2022 working capital figure (current assets less current liabilities) appears in them. The only Corning liquidity figures are FY2021 and FY2020 items, such as a current ratio of 1.6:1 at the end of 2021 versus 2.1:1 earlier [5]. The FY2022 working capital passage [6] gives no dollar amount and does not name the company, so I cannot attribute it to Corning. Working capital is a usable metric in principle, since the filer defines it as current assets less current liabilities, but this data set lacks the inputs to compute it for Corning in FY2022.",
+    "caveats": [
+      "The working capital passages [1], [2], [3], [6] and [11] appear to come from a different filer than Corning, so I did not use them for Corning."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Corning FY2021 10-K reports a current ratio of 1.6:1 at the end of 2021 versus 2.1:1 in the comparison year [5].",
+        "A FY2022 working capital passage says working capital remained consistent with the prior year, but it gives no amount and does not name the company [6]."
+      ],
+      "missing": [
+        "Corning's consolidated current assets and current liabilities at December 31, 2022 (or a stated FY2022 working capital amount or current ratio)."
+      ],
+      "reason": "The passages contain no Corning FY2022 balance sheet current assets or current liabilities, and no FY2022 working capital figure for Corning."
+    }
+  },
+  "request_key": "3dc26da02c6e4d41bf02bba7a903534b728d25a3d79b571ce8fbc2ab09da2571",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001048785",
+    "input_tokens": 14589,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1208
+  }
+}

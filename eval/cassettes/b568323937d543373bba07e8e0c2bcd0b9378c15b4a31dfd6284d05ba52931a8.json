@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The fiscal 2020 10-K passages describe the competitive environment generally, not a competitive threat specific to the U.S. supply chain segment. The company says the pizza delivery and carryout segments and the broader QSR sector are highly competitive [1]. It also says it competes for customers, management, hourly employees, drivers, qualified franchisees and real estate sites [2]. The only supply chain consequence in these passages concerns supplier problems, not competition: supplier price increases or failures to deliver could have a material adverse effect on the ability of the supply chain centers to deliver products to stores and on results of operations [3]. The passages do not state what would follow if the company failed to maintain its competitive position.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The fiscal 2020 passages do not describe a competitive threat specific to the U.S. supply chain segment.",
+      "The fiscal 2020 passages do not state consequences that would follow from failing to maintain competitive position; the consequence cited concerns suppliers, not competition.",
+      "The fiscal 2020 risk factor on competition is not among the passages provided."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-21-055734#1#0004",
+          "quote": "The global pizza delivery and carryout segments, as well as the broader QSR sector, are highly competitive.",
+          "type": "chunk"
+        },
+        "text": "The global pizza delivery and carryout segments, as well as the broader QSR sector, are highly competitive.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-21-055734#1#0004",
+          "quote": "We compete not only for customers, but also for management and hourly employees, including store team members, drivers and qualified franchisees, as well as suitable real estate sites.",
+          "type": "chunk"
+        },
+        "text": "The company competes not only for customers, but also for management and hourly employees, including store team members, drivers and qualified franchisees, as well as suitable real estate sites.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-21-055734#1A#0007",
+          "quote": "The occurrence of any of the foregoing could have a material adverse effect on the ability of our supply chain centers to deliver necessary products to our stores and on our results of operations.",
+          "type": "chunk"
+        },
+        "text": "The occurrence of supplier price increases or failures to deliver could have a material adverse effect on the ability of the supply chain centers to deliver necessary products to stores and on results of operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b568323937d543373bba07e8e0c2bcd0b9378c15b4a31dfd6284d05ba52931a8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002042135",
+    "input_tokens": 28467,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2400
+  }
+}

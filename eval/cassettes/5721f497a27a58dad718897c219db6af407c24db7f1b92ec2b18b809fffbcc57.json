@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix's FY2015 unadjusted EBITDA % margin cannot be computed from the material supplied, because no NUMERIC RESULTS were provided and this answer does not perform arithmetic. The inputs appear in the filing text: operating income of 305,826 (in thousands) [1], depreciation and amortization from the cash flow statement of 62,283 (in thousands) [2], and revenues of 6,779,511 (in thousands) [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Unadjusted EBITDA and its margin were not computed: no NUMERIC RESULTS were supplied and no arithmetic was performed.",
+      "All figures are in thousands as reported for the year ended December 31, 2015."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p40#0000",
+          "quote": "Operating income | 305,826 | 402,648 | 228,347",
+          "type": "chunk"
+        },
+        "text": "Operating income for FY2015 was 305,826 (in thousands) per the Consolidated Statements of Operations.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p42#0000",
+          "quote": "Depreciation and amortization of property, equipment and intangibles | 62,283 | 54,028 | 48,374",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization of property, equipment and intangibles for FY2015 was 62,283 (in thousands) per the Consolidated Statements of Cash Flows.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p40#0000",
+          "quote": "Revenues | $ | 6,779,511 | $ | 5,504,656 | $ | 4,374,562",
+          "type": "chunk"
+        },
+        "text": "Revenues for FY2015 were 6,779,511 (in thousands) per the Consolidated Statements of Operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5721f497a27a58dad718897c219db6af407c24db7f1b92ec2b18b809fffbcc57",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001603835",
+    "input_tokens": 19521,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2436
+  }
+}

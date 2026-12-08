@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'its' as the company with the highest fiscal 2023 interest expense among Costco, Target and Carvana, as found in the previous answer.",
+      "Report cost of revenue for fiscal 2023 for that company."
+    ],
+    "companies": [
+      {
+        "cik": 909832,
+        "mention": "COSTCO WHOLESALE CORP /NEW"
+      },
+      {
+        "cik": 27419,
+        "mention": "TARGET CORP"
+      },
+      {
+        "cik": 1690820,
+        "mention": "CARVANA CO."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "ae41de9ba4f0fa04be23aa12200e318228c7e08684bdd84d0da93333c679b689",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000213520",
+    "input_tokens": 308,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 667
+  }
+}

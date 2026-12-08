@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Express's 2022 10-K names the United Kingdom, the European Union, Australia, Japan, Canada and Mexico as the jurisdictions with a significant portion of its billed business outside the United States [1]. Its other principal locations include offices in the U.S. (Phoenix, Sunrise, Sandy), India, England, the Philippines, Japan, Malaysia, Australia, Spain and Mexico [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The billed-business jurisdictions and office locations are described in the filing text; no revenue-by-geography figures were provided, so the answer does not rank the regions by size."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p5#0001",
+          "quote": "Jurisdictions that represent a significant portion of our billed business outside of the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.",
+          "type": "chunk"
+        },
+        "text": "Jurisdictions that represent a significant portion of our billed business outside of the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p40#0000",
+          "quote": "Other owned or leased principal locations include American Express offices in Phoenix, Arizona, Sunrise, Florida, Gurgaon, India, Brighton, England, Manila, Philippines, Tokyo, Japan, Kuala Lumpur, Malaysia and Sydney, Australia",
+          "type": "chunk"
+        },
+        "text": "Other owned or leased principal locations include American Express offices in Phoenix, Arizona, Sunrise, Florida, Gurgaon, India, Brighton, England, Manila, Philippines, Tokyo, Japan, Kuala Lumpur, Malaysia and Sydney, Australia.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "030ce02a9acd8103139eceb6cd7b201010f853dec745796436fe0c15cd5c6122",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002275530",
+    "input_tokens": 36414,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1732
+  }
+}

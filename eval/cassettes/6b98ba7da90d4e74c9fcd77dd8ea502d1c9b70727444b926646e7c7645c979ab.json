@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo's income tax for fiscal year 2020 is reported as $(86) million in the filing's income tax note [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The filing labels this figure as '(provision) benefit', so the sign convention is ambiguous; the reconciliation table lists 2020 as an income tax provision."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#8#0226",
+          "quote": "$(86) million for the years ended December 31, 2022, 2021 and 2020",
+          "type": "chunk"
+        },
+        "text": "The tax note gives the income tax (provision) benefit for 2020 as $(86) million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6b98ba7da90d4e74c9fcd77dd8ea502d1c9b70727444b926646e7c7645c979ab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001125480",
+    "input_tokens": 12188,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1977
+  }
+}

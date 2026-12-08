@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Capital expenditure intensity in 2023 was about 1.92%: purchases of property, plant and equipment of $186 million [66] divided by total net sales of $9,677 million [61].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$186 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-24-004774#8#0016",
+          "quote": "Purchase of property, plant and equipment | (186) | (149) | (130)",
+          "type": "chunk"
+        },
+        "text": "Wabtec's purchase of property, plant and equipment (capital expenditures) in 2023 was $186 million.",
+        "unit": "USD millions",
+        "value": "186"
+      },
+      {
+        "display": "$9,677 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-24-004774#8#0011",
+          "quote": "Total net sales | 9,677 | 8,362 | 7,822",
+          "type": "chunk"
+        },
+        "text": "Wabtec's total net sales in 2023 were $9,677 million.",
+        "unit": "USD millions",
+        "value": "9677"
+      },
+      {
+        "display": "1.92%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-24-004774#8#0016",
+          "quote": "Purchase of property, plant and equipment | (186) | (149) | (130)",
+          "type": "chunk"
+        },
+        "text": "Wabtec's 2023 capital expenditure intensity, capital expenditures divided by net sales, was about 1.92%.",
+        "unit": "percent",
+        "value": "1.92"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "744e6fc4b8706dfc2b1b6998cca7c7f3f9e9e8f7072955e3bcc6d1d4bd5631cc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004067835",
+    "input_tokens": 72935,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1615
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's quick ratio for Q2 FY2023 was {c1} [1], which is below parity, so quick assets alone did not cover current liabilities in that quarter. The filing describes 3M as maintaining a strong liquidity profile [2], with primary short-term needs met through cash on hand and U.S. commercial paper, and $1.8 billion of commercial paper outstanding at June 30, 2023 [3]. The quick ratio is a single-period snapshot, so on its own it does not settle whether liquidity is reasonably healthy; the filing's strong-liquidity statement is qualitative and gives no quick-ratio threshold.",
+    "caveats": [
+      "The quick ratio is computed from XBRL facts for a single quarter and is not a threshold test of liquidity health.",
+      "The strong liquidity statement is management's qualitative wording, not a quantitative measure.",
+      "The commercial paper figure is read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "0.96x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:4174993460748569331 - f:1520618606134687400) / f:929462243010905963",
+          "fact_ids": [
+            4174993460748569331,
+            1520618606134687400,
+            929462243010905963
+          ],
+          "type": "expr"
+        },
+        "text": "The quick ratio for Q2 FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.9577542062911485003657644477"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p70#0000",
+          "quote": "3M maintains a strong liquidity profile.",
+          "type": "chunk"
+        },
+        "text": "The filing states that 3M maintains a strong liquidity profile.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p70#0000",
+          "quote": "The Company had $1.8 billion in commercial paper outstanding at June 30, 2023",
+          "type": "chunk"
+        },
+        "text": "The Company had $1.8 billion in commercial paper outstanding at June 30, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e5abe5e0ce690f5e2a18261337956e89548161c7dfffa70bcafb4c6127f33021",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001395780",
+    "input_tokens": 14094,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2677
+  }
+}

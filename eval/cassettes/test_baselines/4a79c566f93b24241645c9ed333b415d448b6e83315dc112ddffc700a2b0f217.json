@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Excluding Embedded, the Data Center segment saw the largest proportional sales increase, up about 64% from $3,694 million in 2021 to $6,043 million in 2022 [1]. Gaming, the next largest, rose about 21% [2]. Client declined about 10% [3].",
+    "caveats": [
+      "Percentage growth is derived from the segment net revenue figures in millions; the passage states Data Center growth as a rounded 64%."
+    ],
+    "claims": [
+      {
+        "display": "about 64%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p48",
+          "quote": "Data Center net revenue of $6 billion in 2022 increased by 64%, compared to net revenue of $3.7 billion in 2021.",
+          "type": "chunk"
+        },
+        "text": "Data Center segment net revenue grew about 63.6% from FY2021 ($3,694 million) to FY2022 ($6,043 million), the largest proportional increase among the non-Embedded segments.",
+        "unit": "percent",
+        "value": "63.6"
+      },
+      {
+        "display": "21%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p49",
+          "quote": "Gaming net revenue of $6.8 billion in 2022 increased by 21%",
+          "type": "chunk"
+        },
+        "text": "Gaming segment net revenue increased by 21% in 2022.",
+        "unit": "percent",
+        "value": "21"
+      },
+      {
+        "display": "10%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p48",
+          "quote": "Client net revenue of $6.2 billion in 2022 decreased by 10%, compared to net revenue of $6.9 billion in 2021",
+          "type": "chunk"
+        },
+        "text": "Client segment net revenue decreased by 10% in 2022.",
+        "unit": "percent",
+        "value": "10"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4a79c566f93b24241645c9ed333b415d448b6e83315dc112ddffc700a2b0f217",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.037672175",
+    "input_tokens": 143877,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1293
+  }
+}

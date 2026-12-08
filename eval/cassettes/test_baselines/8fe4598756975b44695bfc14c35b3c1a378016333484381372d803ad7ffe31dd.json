@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ameren Corporation's parent-company condensed balance sheet reports total assets of $17,856 million at December 31, 2025 [20]. The same schedule shows $16,741 million at December 31, 2024 [13]. These are parent-only figures from Schedule I, not consolidated totals.",
+    "caveats": [
+      "The question does not name a year; the most recent year in the passages (FY2025) is given. Earlier parent-only totals are also available: $15,431 million (2023), $13,715 million (2022), $12,718 million (2021), $11,203 million (2020) and $9,559 million (2019)."
+    ],
+    "claims": [
+      {
+        "display": "$17,856 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001002910-26-000009#15#0004",
+          "quote": "Total assets | $17,856 | $16,741",
+          "type": "chunk"
+        },
+        "text": "Ameren Corporation (parent-only) reported total assets of $17,856 million at December 31, 2025.",
+        "unit": "USD millions",
+        "value": "17856"
+      },
+      {
+        "display": "$16,741 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001002910-25-000055#15#0004",
+          "quote": "Total assets | $16,741 | $15,431",
+          "type": "chunk"
+        },
+        "text": "Ameren Corporation (parent-only) reported total assets of $16,741 million at December 31, 2024.",
+        "unit": "USD millions",
+        "value": "16741"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8fe4598756975b44695bfc14c35b3c1a378016333484381372d803ad7ffe31dd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000867185",
+    "input_tokens": 10047,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1390
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Norfolk Southern Corporation's capital expenditure intensity (capital expenditures divided by revenue) for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "15.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1680406321843849287 / f:-6636195030093009594",
+          "fact_ids": [
+            -1680406321843849287,
+            -6636195030093009594
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditure intensity for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "0.1528442526480972930561004315"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ecbb1c49908b70fc13f94898b49af267326953a30ed716ba314aacfacc446552",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000208930",
+    "input_tokens": 292,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 690
+  }
+}

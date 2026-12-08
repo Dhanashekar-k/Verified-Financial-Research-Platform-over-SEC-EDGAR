@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Roper Technologies' accounts receivable balance at December 31, 2021.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2021 cash flow statement shows a change in operating assets for 'Accounts receivable' of (100.2) for 2021 (chunk 0000882835-22-000012#8#0020), which is a change in the balance, not the year-end balance.",
+        "The FY2022 and FY2024 filings have no balance sheet figures for accounts receivable in the passages provided."
+      ],
+      "missing": [
+        "The Consolidated Balance Sheet as of December 31, 2021 in the FY2021 10-K (first filed).",
+        "The Consolidated Balance Sheet as of December 31, 2021 as presented in a later filing (restated), with its restatement note."
+      ],
+      "reason": "No passage gives the year-end 2021 accounts receivable balance, either as first filed or as restated; the only receivable figure for 2021 is a cash flow change."
+    }
+  },
+  "request_key": "f51566e77cd9e4165cadde25a16f5058ab320c7bb70e57d05afdaad92a7868e2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001492580",
+    "input_tokens": 24770,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 929
+  }
+}

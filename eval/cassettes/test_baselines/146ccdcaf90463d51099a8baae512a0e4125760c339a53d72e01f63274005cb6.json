@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the inputs needed to compute PPL Corp's fiscal 2022 days sales outstanding. The only PPL material is the statement of equity in [22], which gives share counts, not receivables or revenue.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "[22] PPL Corporation statement of equity: 770,013 shares issued and 736,487 shares outstanding at December 31, 2022 (share data, not receivables or revenue)."
+      ],
+      "missing": [
+        "PPL Corporation accounts receivable balances at December 31, 2021 and December 31, 2022",
+        "PPL Corporation total revenue for fiscal year 2022"
+      ],
+      "reason": "The passages contain no PPL Corporation accounts receivable balances or revenue figures, so the requested days sales outstanding cannot be calculated."
+    }
+  },
+  "request_key": "146ccdcaf90463d51099a8baae512a0e4125760c339a53d72e01f63274005cb6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000528135",
+    "input_tokens": 7376,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 568
+  }
+}

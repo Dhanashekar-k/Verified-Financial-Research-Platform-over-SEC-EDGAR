@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material shows one acquisition agreement, announced in fiscal 2023: on January 16, 2023 Amcor agreed to acquire a medical device packaging company based in Shanghai, China [1]. The passages contain no acquisitions for fiscal 2022 or fiscal 2021.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The January 2023 Shanghai acquisition was subject to regulatory approvals and was expected to close by the end of the third quarter of fiscal year 2023; the passages do not confirm completion.",
+      "No acquisition for fiscal year 2022 or fiscal year 2021 is described in the provided passages.",
+      "The Bemis Company acquisition (completed June 11, 2019) is outside the requested fiscal years; the passages mention the sale of the Russian business, which is a divestiture and not an acquisition."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q2_10Q#p32#0000",
+          "quote": "On January 16, 2023, the Company announced it had entered into an agreement to acquire a medical device packaging company based in Shanghai, China, which generates annual sales of approximately $50 million.",
+          "type": "chunk"
+        },
+        "text": "On January 16, 2023, Amcor announced it had entered into an agreement to acquire a medical device packaging company based in Shanghai, China, which generates annual sales of approximately $50 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3b2b2a64d119b1cc73fe3b10db27facdf66988ed7c08e49dff0b62d089482232",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001200330",
+    "input_tokens": 16065,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1501
+  }
+}

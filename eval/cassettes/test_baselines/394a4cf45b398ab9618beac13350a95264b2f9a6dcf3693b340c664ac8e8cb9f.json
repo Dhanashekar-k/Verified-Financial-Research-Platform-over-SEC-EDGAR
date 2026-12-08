@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain any forecast or current weather information for Chicago tomorrow. They only report historical heating and cooling degree day metrics in SEC filings, so this question cannot be answered from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [1] notes normal weather is a 10-year average for Chicago Midway International Airport in Illinois, based on NOAA data, but gives no current or forecast conditions."
+      ],
+      "missing": [
+        "A current weather forecast or observed conditions for Chicago for tomorrow from a weather service source."
+      ],
+      "reason": "The passages are historical weather metrics from 10-K filings and contain no forecast for Chicago or any other location for tomorrow."
+    }
+  },
+  "request_key": "394a4cf45b398ab9618beac13350a95264b2f9a6dcf3693b340c664ac8e8cb9f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000348685",
+    "input_tokens": 5417,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 242
+  }
+}

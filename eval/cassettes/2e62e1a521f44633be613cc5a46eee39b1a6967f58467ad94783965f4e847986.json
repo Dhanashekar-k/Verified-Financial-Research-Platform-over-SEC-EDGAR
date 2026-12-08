@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Express' FY2022 Form 10-K cover page lists only its common shares as registered under Section 12(b), on the New York Stock Exchange. No debt securities appear there [1]. The cover page also states that no securities are registered under Section 12(g) [2].",
+    "caveats": [
+      "No debt securities are registered to trade on a national securities exchange under American Express' name in the FY2022 10-K cover page.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p1#0000",
+          "quote": "Common Shares (par value $0.20 per Share) | AXP | New York Stock Exchange",
+          "type": "chunk"
+        },
+        "text": "The cover page lists only Common Shares, trading symbol AXP, on the New York Stock Exchange as securities registered under Section 12(b) of the Act, and no debt securities are listed.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p1#0000",
+          "quote": "Securities registered pursuant to section 12(g) of the Act: None",
+          "type": "chunk"
+        },
+        "text": "No securities are registered under Section 12(g) of the Act.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2e62e1a521f44633be613cc5a46eee39b1a6967f58467ad94783965f4e847986",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001100880",
+    "input_tokens": 15226,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1271
+  }
+}

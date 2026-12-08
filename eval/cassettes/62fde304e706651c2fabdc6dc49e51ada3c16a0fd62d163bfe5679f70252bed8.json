@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report a cost of revenue figure for Blackstone for FY2021. Blackstone's consolidated statement of operations has no cost of revenue line, so no figure was computed from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No CostOfRevenue or CostOfGoodsAndServicesSold fact exists for FY2021."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2021 Consolidated Statements of Operations report Total Revenues, Total Compensation and Benefits, General, Administrative and Other expenses, and Total Expenses, none of which is labeled as cost of revenue."
+      ],
+      "missing": [
+        "A CostOfRevenue or CostOfGoodsAndServicesSold fact for Blackstone Inc. for FY2021, or a passage stating a cost of revenue figure for that year."
+      ],
+      "reason": "No passage or numeric result gives a cost of revenue for Blackstone in FY2021, and the statement of operations has no cost of revenue line."
+    }
+  },
+  "request_key": "62fde304e706651c2fabdc6dc49e51ada3c16a0fd62d163bfe5679f70252bed8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001192585",
+    "input_tokens": 19246,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 846
+  }
+}

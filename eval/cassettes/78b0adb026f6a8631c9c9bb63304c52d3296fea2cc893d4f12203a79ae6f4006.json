@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'as originally reported' as the fiscal 2022 value from the original 10-K.",
+      "The most recent restated figure is the comparative value in a later filing, which the code may not separately retrieve."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Marsh & McLennan Companies, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "78b0adb026f6a8631c9c9bb63304c52d3296fea2cc893d4f12203a79ae6f4006",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000126395",
+    "input_tokens": 62,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 372
+  }
+}

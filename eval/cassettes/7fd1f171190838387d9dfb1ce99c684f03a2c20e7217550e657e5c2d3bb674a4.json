@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amcor plc's FY2020 year-end receivables were $1.6 billion [1]. This is the balance sheet receivables figure, shown as $1.6 billion rather than converted to USD millions.",
+    "caveats": [
+      "Figure is stated in billions as shown in the numeric result; not converted to USD millions (the value is USD 1,615,900,000).",
+      "The result uses the receivables metric; it is not confirmed separately as net of allowances."
+    ],
+    "claims": [
+      {
+        "display": "$1.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5544471928536225841",
+          "fact_ids": [
+            -5544471928536225841
+          ],
+          "type": "expr"
+        },
+        "text": "Amcor plc receivables for FY2020 were $1.6 billion.",
+        "unit": "USD",
+        "value": "1615900000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7fd1f171190838387d9dfb1ce99c684f03a2c20e7217550e657e5c2d3bb674a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000250935",
+    "input_tokens": 258,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 877
+  }
+}

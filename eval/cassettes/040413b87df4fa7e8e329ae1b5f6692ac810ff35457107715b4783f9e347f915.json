@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Linde's current ratio for fiscal year 2021 (current assets divided by current liabilities at December 31, 2021) was {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The millions scale is taken from the consolidated balance sheet heading (Dollar amounts in millions); the ratio itself is unitless and does not depend on the scale",
+      "Figures are from the FY2021 Form 10-K balance sheet (December 31, 2021 column)"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001628280-22-004180#8#0014",
+              "fact_id": null,
+              "number": "10,159",
+              "quote": "Total Current Assets | 10,159",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001628280-22-004180#8#0014",
+              "fact_id": null,
+              "number": "13,643",
+              "quote": "Total Current Liabilities | 13,643",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Current ratio at December 31, 2021 (total current assets divided by total current liabilities)",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "040413b87df4fa7e8e329ae1b5f6692ac810ff35457107715b4783f9e347f915",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001788680",
+    "input_tokens": 23517,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2364
+  }
+}

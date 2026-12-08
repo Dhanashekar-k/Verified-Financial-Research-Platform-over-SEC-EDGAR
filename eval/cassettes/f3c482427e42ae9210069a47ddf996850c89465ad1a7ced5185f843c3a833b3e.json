@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser Co had the highest cost of revenue of the three companies in fiscal year 2022, at $6.6 billion [1]. Its total liabilities at the end of fiscal year 2022 were $6.6 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$6.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1080982551510148799",
+          "fact_ids": [
+            1080982551510148799
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co had the highest cost of revenue in FY2022 at $6.6 billion.",
+        "unit": "USD",
+        "value": "6564000000.0000"
+      },
+      {
+        "display": "$6.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3564002542885591045",
+          "fact_ids": [
+            3564002542885591045
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co's total liabilities at the end of FY2022 were $6.6 billion.",
+        "unit": "USD",
+        "value": "6591000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f3c482427e42ae9210069a47ddf996850c89465ad1a7ced5185f843c3a833b3e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000285385",
+    "input_tokens": 1247,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 817
+  }
+}

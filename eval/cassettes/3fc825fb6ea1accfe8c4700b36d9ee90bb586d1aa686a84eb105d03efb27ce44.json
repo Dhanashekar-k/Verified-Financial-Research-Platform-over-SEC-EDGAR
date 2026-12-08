@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings in the material do not give enough to compute LabCorp's inventory turnover for FY2022. Turnover needs an inventory balance, and the passages provide only the change in inventory in the cash flow statement, not the balance sheet inventory amount.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cost of revenues for 2022 in the consolidated statements of operations.",
+        "Change in inventory for 2022 in the consolidated statements of cash flows."
+      ],
+      "missing": [
+        "Inventory balance sheet amounts at December 31, 2022 and 2021 (or at the start and end of the period) to compute average inventory."
+      ],
+      "reason": "No passage gives the inventory balance needed to compute inventory turnover for FY2022."
+    }
+  },
+  "request_key": "3fc825fb6ea1accfe8c4700b36d9ee90bb586d1aa686a84eb105d03efb27ce44",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001297430",
+    "input_tokens": 20927,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 917
+  }
+}

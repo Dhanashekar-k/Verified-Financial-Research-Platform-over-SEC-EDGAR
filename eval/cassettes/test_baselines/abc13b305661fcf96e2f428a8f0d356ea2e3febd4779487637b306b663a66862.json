@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain net income for News Corp or Packaging Corp of America, so the three companies cannot be ranked. The passages do give Hormel's net earnings attributable to Hormel Foods Corporation: $999,987 thousand for fiscal 2022, $908,839 thousand for fiscal 2021, and $908,082 thousand for fiscal 2020 [19], and $793,572 thousand for fiscal 2023 [17].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Hormel Foods net earnings attributable to Hormel Foods Corporation: $999,987 thousand (fiscal 2022), $908,839 thousand (fiscal 2021), $908,082 thousand (fiscal 2020) [19]",
+        "Hormel Foods net earnings attributable to Hormel Foods Corporation: $793,572 thousand (fiscal 2023) [17]"
+      ],
+      "missing": [
+        "Net income for News Corp for the same fiscal year(s)",
+        "Net income for Packaging Corp of America for the same fiscal year(s)"
+      ],
+      "reason": "The passages contain net income only for Hormel Foods. They contain no net income figures for News Corp or Packaging Corp of America, so a full ranking of the three companies is not possible."
+    }
+  },
+  "request_key": "abc13b305661fcf96e2f428a8f0d356ea2e3febd4779487637b306b663a66862",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000881135",
+    "input_tokens": 13816,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 692
+  }
+}

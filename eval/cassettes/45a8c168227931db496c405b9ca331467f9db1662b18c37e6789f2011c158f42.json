@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'that company' as the company with the lowest inventory at the end of fiscal 2021 among the three named companies.",
+      "Report cost of revenue for FY2021 for the company with the lowest inventory."
+    ],
+    "companies": [
+      {
+        "cik": 732712,
+        "mention": "VERIZON COMMUNICATIONS INC"
+      },
+      {
+        "cik": 1039684,
+        "mention": "ONEOK INC /NEW/"
+      },
+      {
+        "cik": 1013871,
+        "mention": "NRG ENERGY, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory",
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "45a8c168227931db496c405b9ca331467f9db1662b18c37e6789f2011c158f42",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000190170",
+    "input_tokens": 356,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 564
+  }
+}

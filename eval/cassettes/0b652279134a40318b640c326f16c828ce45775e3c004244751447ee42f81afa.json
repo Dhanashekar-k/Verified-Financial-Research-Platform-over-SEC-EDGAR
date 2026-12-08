@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's revenue trend from FY2021 to FY2023 was mixed. Revenue was {c1} in FY2021 [1], rose to {c2} in FY2022 [2], the peak of the three years, and then fell to {c3} in FY2023 [3]. FY2022 was the only year-over-year increase in the period.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$12.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2636221127653219523",
+          "fact_ids": [
+            -2636221127653219523
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's FY2021 revenue was {c1}.",
+        "unit": "USD",
+        "value": "12401021000.0000"
+      },
+      {
+        "display": "$12.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2500623947064441882",
+          "fact_ids": [
+            2500623947064441882
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's FY2022 revenue, the peak of the period, was {c2}.",
+        "unit": "USD",
+        "value": "12647000000.0000"
+      },
+      {
+        "display": "$12.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8663524316151064149",
+          "fact_ids": [
+            8663524316151064149
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's FY2023 revenue was {c3}.",
+        "unit": "USD",
+        "value": "12339000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0b652279134a40318b640c326f16c828ce45775e3c004244751447ee42f81afa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000410380",
+    "input_tokens": 631,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1428
+  }
+}

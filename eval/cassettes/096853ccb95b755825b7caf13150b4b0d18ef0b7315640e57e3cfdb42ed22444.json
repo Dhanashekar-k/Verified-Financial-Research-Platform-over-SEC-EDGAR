@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Identify the company with the highest cash and cash equivalents at the end of fiscal 2022, then report that company's operating income for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "IDEXX LABORATORIES INC /DE"
+      },
+      {
+        "cik": null,
+        "mention": "PFIZER INC"
+      },
+      {
+        "cik": null,
+        "mention": "BAXTER INTERNATIONAL INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cash",
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "096853ccb95b755825b7caf13150b4b0d18ef0b7315640e57e3cfdb42ed22444",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166145",
+    "input_tokens": 97,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 524
+  }
+}

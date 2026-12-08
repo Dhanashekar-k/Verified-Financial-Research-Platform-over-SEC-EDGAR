@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Verizon's total debt decreased slightly in 2022: it was $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The XBRL total debt measure could not be computed because no LongTermDebtNoncurrent fact was available, so the figure is the MD&A total debt stated in the 2022 10-K."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0064",
+          "quote": "At December 31, 2022, our total debt decreased to $150.6 billion compared to $150.9 billion at December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Total debt decreased to $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d6e90baaba150ac34f6a800f43d02b2910d43b1f62af45b206590bc6e9561278",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003651985",
+    "input_tokens": 66509,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1231
+  }
+}

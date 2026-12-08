@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block's FY2016 balance sheet reports total current assets of 1,001,425 thousand [1]. It also reports total current liabilities of 577,464 thousand [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The working capital ratio (total current assets divided by total current liabilities) was not computed from XBRL facts, so no ratio is stated.",
+      "Figures are in thousands of US dollars as of December 31, 2016.",
+      "The filing is Square, Inc.'s FY2016 10-K; the company was renamed Block in December 2021."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2016_10K#p68#0000",
+          "quote": "Total current assets | 1,001,425 | 705,563",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2016 were 1,001,425 (in thousands).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2016_10K#p68#0000",
+          "quote": "Total current liabilities | 577,464 | 334,202",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at December 31, 2016 were 577,464 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c03ddf0701c57218d975f3db138abeb207e71f4b690e40e3abcae510873336c0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001319585",
+    "input_tokens": 17621,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1679
+  }
+}

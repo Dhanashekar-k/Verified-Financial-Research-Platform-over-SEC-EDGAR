@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Waste Management's 2023 dividend payout ratio was about 49.3%, calculated as cash dividends declared and paid of $1,136 million [75] divided by net income attributable to Waste Management, Inc. of $2,304 million [12]. The filings do not state this ratio directly, so it is derived from those two figures.",
+    "caveats": [
+      "The payout ratio is derived (dividends declared and paid divided by net income attributable to Waste Management, Inc.), not a figure the filing reports. Using dividends per share ($2.80) against diluted EPS ($5.66) gives about 49.5%, a close alternative."
+    ],
+    "claims": [
+      {
+        "display": "$1,136 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001049#7#0075",
+          "quote": "Cash dividends declared and paid were $1,136 million in 2023, or $2.80 per common share",
+          "type": "chunk"
+        },
+        "text": "Cash dividends declared and paid were $1,136 million in 2023.",
+        "unit": "USD millions",
+        "value": "1136"
+      },
+      {
+        "display": "$2,304 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001049#7#0011",
+          "quote": "Net income attributable to Waste Management, Inc. was $2,304 million, or $5.66 per diluted share",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Waste Management, Inc. was $2,304 million in 2023.",
+        "unit": "USD millions",
+        "value": "2304"
+      },
+      {
+        "display": "49.3%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-24-001049#7#0075",
+          "quote": "Cash dividends declared and paid were $1,136 million in 2023, or $2.80 per common share",
+          "type": "chunk"
+        },
+        "text": "The 2023 dividend payout ratio was about 49.3%, i.e., $1,136 million of dividends divided by $2,304 million of net income attributable to Waste Management, Inc.",
+        "unit": "percent",
+        "value": "49.3"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "16db8746ade9c1be14dd85fda3a10269fe590e2d133abdea4ee65cd49658075d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.034296425",
+    "input_tokens": 128719,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1624
+  }
+}

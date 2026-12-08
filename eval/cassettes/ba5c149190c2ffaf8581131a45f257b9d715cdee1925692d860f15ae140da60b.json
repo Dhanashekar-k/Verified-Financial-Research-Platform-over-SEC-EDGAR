@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Target spent more on capital expenditures in fiscal 2021, by {c3} [3]. It spent {c2} [2] against {c1} [1] for CVS Health.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5436147162034085190",
+          "fact_ids": [
+            5436147162034085190
+          ],
+          "type": "expr"
+        },
+        "text": "CVS Health capital expenditures in FY2021 were {c1}.",
+        "unit": "USD",
+        "value": "2520000000.0000"
+      },
+      {
+        "display": "$3.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7567855541445400620",
+          "fact_ids": [
+            -7567855541445400620
+          ],
+          "type": "expr"
+        },
+        "text": "Target capital expenditures in FY2021 were {c2}.",
+        "unit": "USD",
+        "value": "3544000000.0000"
+      },
+      {
+        "display": "$1.0 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7567855541445400620 - f:5436147162034085190",
+          "fact_ids": [
+            -7567855541445400620,
+            5436147162034085190
+          ],
+          "type": "expr"
+        },
+        "text": "Target spent {c3} more than CVS Health on capital expenditures in FY2021.",
+        "unit": "USD",
+        "value": "1024000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ba5c149190c2ffaf8581131a45f257b9d715cdee1925692d860f15ae140da60b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000579730",
+    "input_tokens": 643,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2103
+  }
+}

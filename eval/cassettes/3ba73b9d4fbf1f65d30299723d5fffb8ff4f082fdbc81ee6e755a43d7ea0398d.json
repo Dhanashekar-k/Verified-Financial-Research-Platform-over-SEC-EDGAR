@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not fall in fiscal 2023. It rose {c1} from FY2022 [1], an increase of {c2} [2]. Revenue also grew over the same period [3].",
+    "caveats": [
+      "The question assumes operating income fell in fiscal 2023, but the XBRL-derived figures show it rose.",
+      "The passages provided do not explain the drivers of the change in operating income.",
+      "The revenue figure is read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "64.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-3398690385481802862 - f:8390072242425477813) / f:8390072242425477813",
+          "fact_ids": [
+            -3398690385481802862,
+            8390072242425477813
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income rose {c1} in fiscal 2023, measured from FY2022.",
+        "unit": "ratio",
+        "value": "0.6481766719585265256116825357"
+      },
+      {
+        "display": "$164.5 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3398690385481802862 - f:8390072242425477813",
+          "fact_ids": [
+            -3398690385481802862,
+            8390072242425477813
+          ],
+          "type": "expr"
+        },
+        "text": "The increase in operating income in fiscal 2023 was {c2}.",
+        "unit": "USD",
+        "value": "164539000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#7#0013",
+          "quote": "Revenue increased $1.07 billion, or 25.8%, to $5.21 billion in 2023 compared to 2022.",
+          "type": "chunk"
+        },
+        "text": "Revenue increased $1.07 billion, or 25.8%, to $5.21 billion in 2023 compared to 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3ba73b9d4fbf1f65d30299723d5fffb8ff4f082fdbc81ee6e755a43d7ea0398d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001352430",
+    "input_tokens": 14782,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2366
+  }
+}

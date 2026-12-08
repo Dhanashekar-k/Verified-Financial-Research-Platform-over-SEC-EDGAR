@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cummins said it manages commodity price risk by using commodity swap and forward contracts with designated banks and other counterparties to fix the cost of certain raw material purchases, aiming to limit changes in inventory cost from market price swings [c1]. At December 31, 2021, realized and unrealized gains and losses on these cash flow hedges were not material to its financial statements [c2]. The company also fixes the price of certain platinum and palladium volumes through physical forward contracts with suppliers, generally for less than two years [c3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No dollar amount for commodity hedge gains or losses is given; the filing states only that they were not material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000026172-22-000008#7A#0002",
+          "quote": "In order to protect ourselves against future price volatility and, consequently, fluctuations in gross margins, we periodically enter into commodity swap and forward contracts with designated banks and other counterparties to fix the cost of certain raw material purchases with the objective of minimizing changes in inventory cost due to market price fluctuations.",
+          "type": "chunk"
+        },
+        "text": "Cummins protects against future commodity price volatility by periodically entering into commodity swap and forward contracts with designated banks and other counterparties to fix the cost of certain raw material purchases, with the objective of minimizing changes in inventory cost due to market price fluctuations.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000026172-22-000008#7A#0002",
+          "quote": "At December 31, 2021, realized and unrealized gains and losses related to these hedges were not material to our financial statements.",
+          "type": "chunk"
+        },
+        "text": "At December 31, 2021, realized and unrealized gains and losses related to the commodity cash flow hedges were not material to the financial statements.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000026172-22-000008#7A#0002",
+          "quote": "We enter into physical forward contracts with suppliers of platinum and palladium to purchase some volumes of the commodities at contractually stated prices for various periods, generally less than two years.",
+          "type": "chunk"
+        },
+        "text": "Cummins fixes the price of certain volumes of platinum and palladium through physical forward contracts with suppliers, generally for periods of less than two years.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3cfcd5ad0b278f59fd1a0353868429c3abdf67c544bb4b07da2b60d5f97381ac",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001608180",
+    "input_tokens": 19987,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2348
+  }
+}

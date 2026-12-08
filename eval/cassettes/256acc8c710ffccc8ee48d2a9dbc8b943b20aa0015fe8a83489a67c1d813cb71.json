@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "W.W. Grainger's FY2023 income tax expense was {c1} higher than Sysco's, as originally filed [1]. Grainger reported {c2} [2] and Sysco reported {c3} [3], both as originally filed.",
+    "caveats": [
+      "Sysco's FY2023 income tax expense was later restated; the figures used are as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$81.8 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7063296610517220637 - f:7264880373626458387",
+          "fact_ids": [
+            -7063296610517220637,
+            7264880373626458387
+          ],
+          "type": "expr"
+        },
+        "text": "Grainger's FY2023 income tax expense was {c1} higher than Sysco's, as originally filed.",
+        "unit": "USD",
+        "value": "81769000.0000"
+      },
+      {
+        "display": "$597.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7063296610517220637",
+          "fact_ids": [
+            -7063296610517220637
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. Grainger's FY2023 income tax expense was {c2}.",
+        "unit": "USD",
+        "value": "597000000.0000"
+      },
+      {
+        "display": "$515.2 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7264880373626458387",
+          "fact_ids": [
+            7264880373626458387
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco Corp's FY2023 income tax expense was {c3}, as originally filed.",
+        "unit": "USD",
+        "value": "515231000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "256acc8c710ffccc8ee48d2a9dbc8b943b20aa0015fe8a83489a67c1d813cb71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000561930",
+    "input_tokens": 1002,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1960
+  }
+}

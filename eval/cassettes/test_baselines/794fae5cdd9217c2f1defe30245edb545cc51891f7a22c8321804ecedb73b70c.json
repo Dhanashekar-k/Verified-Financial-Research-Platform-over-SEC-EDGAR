@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Modestly yes, but gross margin is a weak metric for Boeing. Boeing's statement of operations has no gross profit line. Computed as total revenues less total costs and expenses (cost of sales), gross profit was $3,502 million in 2022, a 5.3% margin, versus $3,017 million in 2021, a 4.8% margin [55][28]. The improvement is about 0.4 percentage points. Gross margin is a poor fit because cost of sales absorbs large reach-forward losses and catch-up adjustments, and the company's own operating margin worsened, from (4.7)% in 2021 to (5.3)% in 2022 [24][25].",
+    "caveats": [
+      "Gross margin here is derived by the analyst from reported totals, not a figure Boeing reports.",
+      "The 2022 improvement is small and occurs alongside larger BDS charges, so it is not clear the underlying profile is improving.",
+      "Boeing's own emphasis is on operating and core operating margins, which declined in 2022."
+    ],
+    "claims": [
+      {
+        "display": "5.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p28",
+          "quote": "Cost of sales increased by $3,837 million in 2022 compared with 2021",
+          "type": "chunk"
+        },
+        "text": "Boeing's 2022 gross margin, computed as revenue less total costs and expenses divided by revenue, was about 5.3%, up from about 4.8% in 2021.",
+        "unit": "percent",
+        "value": "5.3"
+      },
+      {
+        "display": "$3,502 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p28",
+          "quote": "Cost of sales increased by $3,837 million in 2022 compared with 2021",
+          "type": "chunk"
+        },
+        "text": "Boeing's 2022 gross profit, computed as total revenues of $66,608 million less total costs and expenses of $63,106 million, was $3,502 million.",
+        "unit": "USD millions",
+        "value": "3502"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p28",
+          "quote": "Cost of sales increased by $3,837 million in 2022 compared with 2021, primarily due to charges recorded at BDS and higher revenues at BCA.",
+          "type": "chunk"
+        },
+        "text": "Boeing's consolidated statement of operations does not report a gross profit line; cost of sales includes all product and service costs, including large reach-forward loss and catch-up adjustment charges.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p25",
+          "quote": "Loss from operations increased by $645 million in 2022 compared with 2021.",
+          "type": "chunk"
+        },
+        "text": "Boeing's loss from operations increased by $645 million in 2022 compared with 2021, and its operating margin deteriorated from (4.7)% to (5.3)%.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "794fae5cdd9217c2f1defe30245edb545cc51891f7a22c8321804ecedb73b70c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.048550675",
+    "input_tokens": 180766,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2618
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As first filed in the FY2021 10-K, CVS Health's FY2021 net income attributable to CVS Health was $7,910 million [2][5]. The FY2023 10-K shows FY2021 net income attributable to CVS Health as $8,001 million, which is the later figure [3]. The passages do not state the reason for the change.",
+    "caveats": [
+      "The passages do not explicitly label the $8,001 million figure as a restatement or explain why it differs from the $7,910 million originally reported. The FY2022 10-K still shows $7,910 million for 2021 [8]."
+    ],
+    "claims": [
+      {
+        "display": "$7,910 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000064803-22-000008#8#0004",
+          "quote": "Net income attributable to CVS Health | $7,910",
+          "type": "chunk"
+        },
+        "text": "CVS Health's FY2021 net income attributable to CVS Health as first filed was $7,910 million.",
+        "unit": "USD millions",
+        "value": "7910"
+      },
+      {
+        "display": "$8,001 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-24-000007#8#0004",
+          "quote": "Net income attributable to CVS Health | $8,344 | $4,311 | $8,001",
+          "type": "chunk"
+        },
+        "text": "CVS Health's FY2021 net income attributable to CVS Health, as shown in the later FY2023 10-K, is $8,001 million.",
+        "unit": "USD millions",
+        "value": "8001"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fcaf055701a5d4990c3afb2b11d8e3c14a5c81d479adec39bf0d87b8471dd8a3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000792885",
+    "input_tokens": 8666,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1369
+  }
+}

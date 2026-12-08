@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Pfizer's net property, plant and equipment grew 7.1% from FY2020 to FY2021 [1], an increase of $982.0 million [2]. The FY2020 figure was later restated; these figures use the amount as originally filed.",
+    "caveats": [
+      "Growth is measured from FY2020.",
+      "Property, plant and equipment, net for FY2020 was later restated; the figures use the amount as originally filed, and the restated figure is not stated here."
+    ],
+    "claims": [
+      {
+        "display": "7.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6097527448074570017 - f:6847175283973054144) / f:6847175283973054144",
+          "fact_ids": [
+            -6097527448074570017,
+            6847175283973054144
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer's net property, plant and equipment grew 7.1% from FY2020 to FY2021.",
+        "unit": "ratio",
+        "value": "0.07064748201438848920863309353"
+      },
+      {
+        "display": "$982.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6097527448074570017 - f:6847175283973054144",
+          "fact_ids": [
+            -6097527448074570017,
+            6847175283973054144
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer's net property, plant and equipment increased by $982.0 million from FY2020 to FY2021.",
+        "unit": "USD",
+        "value": "982000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0b75e251d7855215dad0bcdb085a3434753d4a2057ffa44e629a34dc23feeeb3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000361785",
+    "input_tokens": 825,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1207
+  }
+}

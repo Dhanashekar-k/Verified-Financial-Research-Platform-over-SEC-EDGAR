@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Activision Blizzard's average capital expenditures as a percentage of total net revenues for FY2017 to FY2019 was {c1} percent, computed from the cash flow statement's capital expenditures line and the income statement's total net revenues.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Capital expenditures are the cash flow statement line for FY2017, FY2018 and FY2019; total net revenues are from the consolidated statements of operations.",
+      "The average is a simple mean of the three annual ratios, not a ratio of three-year totals."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2+x3/x4+x5/x6)/3*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p73#0000",
+              "fact_id": null,
+              "number": "116",
+              "quote": "Capital expenditures | (116) | (131) | (155)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p70#0000",
+              "fact_id": null,
+              "number": "6,489",
+              "quote": "Total net revenues | 6,489 | 7,500 | 7,017",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p73#0000",
+              "fact_id": null,
+              "number": "131",
+              "quote": "Capital expenditures | (116) | (131) | (155)",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p70#0000",
+              "fact_id": null,
+              "number": "7,500",
+              "quote": "Total net revenues | 6,489 | 7,500 | 7,017",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p73#0000",
+              "fact_id": null,
+              "number": "155",
+              "quote": "Capital expenditures | (116) | (131) | (155)",
+              "ref": "x5",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p70#0000",
+              "fact_id": null,
+              "number": "7,017",
+              "quote": "Total net revenues | 6,489 | 7,500 | 7,017",
+              "ref": "x6",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Average of FY2017-FY2019 capital expenditures as a percent of total net revenues: {c1} percent",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9143130daa95d83ef912b7360b9b21700790bc3f35d749b1fe58bb14b1d2f4ba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001475980",
+    "input_tokens": 15583,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2700
+  }
+}

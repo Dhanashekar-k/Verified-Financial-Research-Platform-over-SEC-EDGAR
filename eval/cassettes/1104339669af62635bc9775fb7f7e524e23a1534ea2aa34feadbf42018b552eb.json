@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin is not a useful metric for American Express because its income statement has no cost-of-revenue line; expenses are reported by category instead [1]. Its FY2022 non-interest revenues were 42,967 million [2]. The supplied passages do not explain what drove a FY2022 change in margin.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Gross margin could not be computed because no revenue or cost-of-revenue fact was found for American Express.",
+      "The passages describing margin-related drivers (rewards expense, marketing, Amex Ventures gains) refer to 2021 versus 2020, not FY2022, so they are not used as FY2022 drivers.",
+      "American Express reports revenues net of interest expense and expenses by category, so a conventional gross margin is not defined for this business."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0011",
+          "quote": "Total expenses | 41,095 | 33,110 | 27,061",
+          "type": "chunk"
+        },
+        "text": "American Express's FY2022 consolidated income statement lists expenses by category, with total expenses of 41,095 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0010",
+          "quote": "Total non-interest revenues | 42,967 | 34,630 | 28,102",
+          "type": "chunk"
+        },
+        "text": "Total non-interest revenues were 42,967 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1104339669af62635bc9775fb7f7e524e23a1534ea2aa34feadbf42018b552eb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002909030",
+    "input_tokens": 45474,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2454
+  }
+}

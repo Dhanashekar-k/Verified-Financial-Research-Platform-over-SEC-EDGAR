@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report Verisk's FY2022 inventory.",
+    "caveats": [
+      "No InventoryNet fact exists for FY2022 in the XBRL data."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 cash flow statement lists working-capital changes (accounts receivable, prepaid expenses, accounts payable) but no inventory line."
+      ],
+      "missing": [
+        "The consolidated balance sheet as of December 31, 2022, which would show any inventory line."
+      ],
+      "reason": "No passage or numeric result gives Verisk's FY2022 inventory, and the XBRL lookup found no InventoryNet fact."
+    }
+  },
+  "request_key": "73a4949f613d702318d7248e90d1915f5e5e95598d8428b4e6c8bf8d28353c16",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001348430",
+    "input_tokens": 23402,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 626
+  }
+}

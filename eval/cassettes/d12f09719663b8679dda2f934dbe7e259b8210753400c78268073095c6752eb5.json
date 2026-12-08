@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar General's interest expense rose 54.7% from FY2022 to FY2023 [1], an increase of $115.5 million [2].",
+    "caveats": [
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "54.7%",
+        "id": "r1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:510997718901426480 - f:-7447562493821622308) / f:-7447562493821622308",
+          "fact_ids": [
+            510997718901426480,
+            -7447562493821622308
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar General's interest expense grew 54.7% in FY2023, measured from FY2022.",
+        "unit": "ratio",
+        "value": "0.5467239069829083697396259815"
+      },
+      {
+        "display": "$115.5 million",
+        "id": "r2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:510997718901426480 - f:-7447562493821622308",
+          "fact_ids": [
+            510997718901426480,
+            -7447562493821622308
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar General's interest expense changed by $115.5 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "115508000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d12f09719663b8679dda2f934dbe7e259b8210753400c78268073095c6752eb5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000272485",
+    "input_tokens": 609,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 893
+  }
+}

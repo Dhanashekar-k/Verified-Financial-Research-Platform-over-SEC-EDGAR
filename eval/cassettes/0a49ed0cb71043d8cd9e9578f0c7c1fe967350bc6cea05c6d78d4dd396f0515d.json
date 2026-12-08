@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon's 2022 capital expenditures were $23.1 billion [1], and management describes 2022 as a peak year of capital investment [2]. Consumer segment revenues were $103.5 billion, about 76% of consolidated revenues [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not give total consolidated revenues, so capital expenditures as a share of revenue (the capital intensity ratio) was not computed.",
+      "The capital expenditure figure is the 2022 amount as reported in the 2022 10-K and includes capitalized software per the 2023 filing's definition."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0003",
+          "quote": "these investments included $23.1 billion for capital expenditures",
+          "type": "chunk"
+        },
+        "text": "Verizon's 2022 capital expenditures were $23.1 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p21#0000",
+          "quote": "2022 was a peak year of capital investment for us as we rapidly deployed C-Band spectrum.",
+          "type": "chunk"
+        },
+        "text": "Management describes 2022 as a peak year of capital investment.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#1#0000",
+          "quote": "In 2022, the Consumer segment\u2019s revenues were $103.5 billion, representing approximately 76% of Verizon\u2019s consolidated revenues.",
+          "type": "chunk"
+        },
+        "text": "Consumer segment revenues were $103.5 billion, about 76% of consolidated revenues.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0a49ed0cb71043d8cd9e9578f0c7c1fe967350bc6cea05c6d78d4dd396f0515d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001448830",
+    "input_tokens": 15610,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2586
+  }
+}

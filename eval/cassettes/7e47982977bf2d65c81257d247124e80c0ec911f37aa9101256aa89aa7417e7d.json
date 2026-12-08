@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Expedia Group's FY2022 debt-to-assets ratio, calculated as current debt plus noncurrent long-term debt divided by total assets, is {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "28.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:771862438732540320 + f:2993074541040385339) / f:-6984142312494044269",
+          "fact_ids": [
+            771862438732540320,
+            2993074541040385339,
+            -6984142312494044269
+          ],
+          "type": "expr"
+        },
+        "text": "Expedia Group's FY2022 debt-to-assets ratio, calculated as (current debt plus noncurrent long-term debt) divided by total assets, is {c1}.",
+        "unit": "ratio",
+        "value": "0.2894114373173786002504522054"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7e47982977bf2d65c81257d247124e80c0ec911f37aa9101256aa89aa7417e7d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000254030",
+    "input_tokens": 304,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 868
+  }
+}

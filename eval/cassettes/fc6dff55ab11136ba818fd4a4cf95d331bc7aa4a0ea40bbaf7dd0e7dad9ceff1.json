@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's new five-year unsecured revolving credit agreement, entered May 26, 2023, is for $4,200,000,000 [1]. It replaced a terminated $3,800,000,000 five-year agreement [2]. The passages give both facility sizes but do not state the increase itself, so no difference is given here.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not state the amount of the increase; the difference between the new and terminated facility sizes was not computed."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+          "quote": "PepsiCo entered into a new $4,200,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "On May 26, 2023, PepsiCo entered into a new $4,200,000,000 five year unsecured revolving credit agreement.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+          "quote": "PepsiCo terminated the $3,800,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "Effective May 26, 2023, PepsiCo terminated the $3,800,000,000 five year unsecured revolving credit agreement.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fc6dff55ab11136ba818fd4a4cf95d331bc7aa4a0ea40bbaf7dd0e7dad9ceff1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001116685",
+    "input_tokens": 13693,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1653
+  }
+}

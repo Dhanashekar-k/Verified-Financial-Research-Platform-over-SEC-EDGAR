@@ -1,0 +1,36 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The cash conversion cycle for FY2019 cannot be computed from the material provided. The DIO, DSO and DPO formulas all require average balances that need prior-year inputs the filings data does not contain.",
+    "caveats": [
+      "FY2017 inventory and receivables were also not found, so no prior-year averages can be formed."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2018 and FY2019 revenue for General Mills",
+        "FY2018 and FY2019 cost of revenue for General Mills",
+        "FY2019 inventory for General Mills",
+        "FY2019 accounts payable for General Mills"
+      ],
+      "missing": [
+        "FY2018 inventory (InventoryNet)",
+        "FY2018 accounts receivable (AccountsReceivableNetCurrent)",
+        "FY2019 accounts receivable (AccountsReceivableNetCurrent)",
+        "FY2018 accounts payable (AccountsPayableCurrent)"
+      ],
+      "reason": "The CCC requires average inventory, average receivables and average payables for FY2018 and FY2019, and the material lacks the FY2018 inventory, FY2018 and FY2019 receivables, and FY2018 payables needed to compute them."
+    }
+  },
+  "request_key": "e4c6e3ba4aa0519b3240de09218e0bfd07909ac30ff9855cbca08d05fa5ae648",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000325580",
+    "input_tokens": 2005,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 814
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain SBA Communications' current assets or current liabilities for fiscal 2023, so its current ratio cannot be calculated from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "[21] SBA FY2023 filing: Adjusted EBITDA increased $124.9 million for the year ended December 31, 2023, and the liquidity section describes SBAC as a holding company."
+      ],
+      "missing": [
+        "SBA Communications Corp's total current assets as of December 31, 2023",
+        "SBA Communications Corp's total current liabilities as of December 31, 2023 (balance sheet or a stated current ratio)"
+      ],
+      "reason": "None of the passages give SBA Communications Corp's total current assets or total current liabilities for fiscal 2023. The SBA passages ([21] and [22]) cover Adjusted EBITDA and liquidity narrative without balance-sheet current-asset or current-liability figures."
+    }
+  },
+  "request_key": "e4148ef955c7bbd7f507fd6b45e19fff3fb337b9b27893149bb88e2d77189105",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000592185",
+    "input_tokens": 8982,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 503
+  }
+}

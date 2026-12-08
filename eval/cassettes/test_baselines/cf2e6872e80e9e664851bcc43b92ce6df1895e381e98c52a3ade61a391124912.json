@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's capital expenditure intensity in fiscal 2022 was about 36.1%, calculated as capital expenditures of $4.55 billion [1] divided by total revenue of $12.62 billion [2]. This is a derived ratio, not a figure the filing reports.",
+    "caveats": [
+      "Capital expenditure intensity is not defined in the filing; it is computed here as cash capital expenditures over total revenue.",
+      "Capital expenditures are shown as a cash outflow in the filing and are taken here as a positive figure."
+    ],
+    "claims": [
+      {
+        "display": "$4.55 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0025",
+          "quote": "Capital expenditures | (4,551) | (2,116) | (1,900)",
+          "type": "chunk"
+        },
+        "text": "AES capital expenditures in 2022 were $4,551 million.",
+        "unit": "USD millions",
+        "value": "4551"
+      },
+      {
+        "display": "$12.62 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0011",
+          "quote": "Total revenue | 12,617 | 11,141 | 9,660",
+          "type": "chunk"
+        },
+        "text": "AES total revenue in 2022 was $12,617 million.",
+        "unit": "USD millions",
+        "value": "12617"
+      },
+      {
+        "display": "36.1%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0025",
+          "quote": "Capital expenditures | (4,551) | (2,116) | (1,900)",
+          "type": "chunk"
+        },
+        "text": "AES capital expenditure intensity in 2022 (capital expenditures divided by total revenue) was about 36.1%.",
+        "unit": "percent",
+        "value": "36.07"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cf2e6872e80e9e664851bcc43b92ce6df1895e381e98c52a3ade61a391124912",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.049230425",
+    "input_tokens": 190225,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1270
+  }
+}

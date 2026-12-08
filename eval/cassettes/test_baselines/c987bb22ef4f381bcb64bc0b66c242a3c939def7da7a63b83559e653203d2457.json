@@ -1,0 +1,122 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, the quick ratio is a relevant liquidity measure, and it is computed here. Quick ratio = (cash and cash equivalents + current marketable securities + accounts receivable) / total current liabilities = (4,258 + 56 + 4,947) / 10,936 \u2248 0.85 at June 30, 2023 [5]. A quick ratio below 1.0 means quick assets do not fully cover current liabilities, so on this measure alone the position is not strong. Other passages show substantial additional liquidity: $1.8 billion of commercial paper outstanding [19], an undrawn $4.25 billion revolving credit facility [19], and $2,784 million of operating cash flow in the first six months of 2023 [6]. Taken together, the passages support a reasonable liquidity profile, though the quick ratio alone would not establish that.",
+    "caveats": [
+      "The passages do not define the quick ratio; the calculation uses the standard definition of cash, current marketable securities and receivables over current liabilities.",
+      "Whether liquidity is 'reasonably healthy' is a judgment; the passages do not state a benchmark for the quick ratio."
+    ],
+    "claims": [
+      {
+        "display": "$4,258 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p5",
+          "quote": "Cash and cash equivalents",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents were $4,258 million at June 30, 2023.",
+        "unit": "USD millions",
+        "value": "4258"
+      },
+      {
+        "display": "$4,947 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p5",
+          "quote": "Accounts receivable \u2014 net of allowances of $160 and $174",
+          "type": "chunk"
+        },
+        "text": "Accounts receivable, net, were $4,947 million at June 30, 2023.",
+        "unit": "USD millions",
+        "value": "4947"
+      },
+      {
+        "display": "$56 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p5",
+          "quote": "Marketable securities \u2014 current",
+          "type": "chunk"
+        },
+        "text": "Current marketable securities were $56 million at June 30, 2023.",
+        "unit": "USD millions",
+        "value": "56"
+      },
+      {
+        "display": "$10,936 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p5",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities were $10,936 million at June 30, 2023.",
+        "unit": "USD millions",
+        "value": "10936"
+      },
+      {
+        "display": "0.85",
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p5",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "3M's quick ratio at June 30, 2023 was approximately 0.85, computed as (cash and cash equivalents + current marketable securities + accounts receivable) divided by total current liabilities.",
+        "unit": "ratio",
+        "value": "0.85"
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p19",
+          "quote": "The Company had $1.8 billion in commercial paper outstanding at June 30, 2023, compared to no commercial paper outstanding as of December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "3M had $1.8 billion of commercial paper outstanding at June 30, 2023, compared to none at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p19",
+          "quote": "The credit facility was undrawn at June 30, 2023.",
+          "type": "chunk"
+        },
+        "text": "The $4.25 billion revolving credit facility was undrawn at June 30, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c987bb22ef4f381bcb64bc0b66c242a3c939def7da7a63b83559e653203d2457",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.035467175",
+    "input_tokens": 126512,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3002
+  }
+}

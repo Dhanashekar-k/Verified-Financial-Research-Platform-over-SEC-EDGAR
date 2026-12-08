@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Revenue increased in every year from 2020 to 2023, so the overall direction is increasing [1][2]. The peak year is 2023 [2], and revenue increased in 3 years, 2021, 2022 and 2023 [1][2]. The 2022 and 2023 dollar totals are not stated in the passages, so the peak is inferred from the percentage changes.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The 2022 and 2023 revenue totals are not stated in the passages; only the percentage changes are given",
+      "The count of increases covers the changes from the prior year for 2021, 2022 and 2023"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-22-046707#7#0036",
+          "quote": "Revenues increased 14.0% to $58.752 billion for 2021 from $51.533 billion for 2020.",
+          "type": "chunk"
+        },
+        "text": "Revenues increased 14.0% to $58.752 billion for 2021 from $51.533 billion for 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-25-020134#7#0029",
+          "quote": "Revenues | 8.7% | 7.9% | 2.5%",
+          "type": "chunk"
+        },
+        "text": "Revenues increased 2.5% for 2022 and 7.9% for 2023 compared to the prior year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d1032ccd2b01d0856a61f6d5d00a72a9276278ce01235f0ddd017f7433c02566",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001754030",
+    "input_tokens": 13739,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4181
+  }
+}

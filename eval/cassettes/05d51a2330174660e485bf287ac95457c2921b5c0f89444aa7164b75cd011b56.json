@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Rollins' revenue did not decline in fiscal 2020. It increased from 2019 [1]. Growth came mainly from acquisitions, with organic growth contributing only a small share of the increase [2]. Commercial revenue was weaker, down year over year because COVID-19 government-driven shutdowns hit commercial pest control [3]. The company also chose to forgo its normal mid-year price increase, which historically adds about 1.0% to annual revenue growth [4].",
+    "caveats": [
+      "The question assumes a decline in 2020 revenue, but the filing reports an increase.",
+      "No figure was computed from XBRL for this question; the answer is read from the filing text, not from XBRL.",
+      "The passages do not give a single cause for the 2020 revenue change beyond the acquisition, commercial, and pricing factors described."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Revenues for the year ended December 31, 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+          "type": "chunk"
+        },
+        "text": "Revenues for the year ended December 31, 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Growth accounted for approximately 3.8% of our increase, and our acquisitions contributed the remaining revenue growth.",
+          "type": "chunk"
+        },
+        "text": "Growth accounted for approximately 3.8% of our increase, and our acquisitions contributed the remaining revenue growth.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Year over year commercial revenues were down 0.5% as commercial pest control was negatively impacted by the COVID-19 virus due to various levels of government-driven shutdowns.",
+          "type": "chunk"
+        },
+        "text": "Year over year commercial revenues were down 0.5% as commercial pest control was negatively impacted by the COVID-19 virus due to various levels of government-driven shutdowns.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "During 2020, the Company chose to forgo the normal mid-year price increase, which historically contributes approximately 1.0% to our annual revenue growth.",
+          "type": "chunk"
+        },
+        "text": "During 2020, the Company chose to forgo the normal mid-year price increase, which historically contributes approximately 1.0% to our annual revenue growth.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "05d51a2330174660e485bf287ac95457c2921b5c0f89444aa7164b75cd011b56",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001553280",
+    "input_tokens": 17364,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2653
+  }
+}

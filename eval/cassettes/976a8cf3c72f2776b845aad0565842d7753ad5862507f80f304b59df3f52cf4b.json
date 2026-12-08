@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Jabil Inc.'s return on assets for fiscal 2023 was 4.2% [1], computed as net income divided by the average of total assets at the start and end of the year.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "4.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-349482270964213385 / ((f:-9059424485048989486 + f:7838780567169486112) / 2)",
+          "fact_ids": [
+            -349482270964213385,
+            -9059424485048989486,
+            7838780567169486112
+          ],
+          "type": "expr"
+        },
+        "text": "Jabil Inc.'s return on assets for fiscal 2023 was 4.2%.",
+        "unit": "ratio",
+        "value": "0.04179760353593418665849109629"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "976a8cf3c72f2776b845aad0565842d7753ad5862507f80f304b59df3f52cf4b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000194585",
+    "input_tokens": 311,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 641
+  }
+}

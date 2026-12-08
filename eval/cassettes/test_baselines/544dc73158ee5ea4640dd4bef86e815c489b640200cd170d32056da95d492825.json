@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EMCOR Group, Inc. reported diluted earnings per common share of $7.06 for fiscal year 2021 [1]. Basic earnings per share were $7.09 [13].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$7.06",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000105634-22-000006#7#0004",
+          "quote": "Diluted earnings per common share | $7.06 | $2.40",
+          "type": "chunk"
+        },
+        "text": "EMCOR Group, Inc. reported diluted earnings per common share of $7.06 for fiscal year 2021.",
+        "unit": "USD/shares",
+        "value": "7.06"
+      },
+      {
+        "display": "$7.09",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000105634-22-000006#8#0004",
+          "quote": "Basic earnings per common share | $7.09 | $2.41 | $5.78",
+          "type": "chunk"
+        },
+        "text": "EMCOR Group, Inc. reported basic earnings per common share of $7.09 for fiscal year 2021.",
+        "unit": "USD/shares",
+        "value": "7.09"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "544dc73158ee5ea4640dd4bef86e815c489b640200cd170d32056da95d492825",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000566135",
+    "input_tokens": 7631,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 669
+  }
+}

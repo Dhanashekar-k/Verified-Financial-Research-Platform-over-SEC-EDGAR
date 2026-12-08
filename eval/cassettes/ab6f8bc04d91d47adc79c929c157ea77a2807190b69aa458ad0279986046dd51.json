@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Tower's capital expenditures for Q4 2023 were {c1} [1]. No fourth-quarter figure was reported; this value is derived as the full-year capex minus the first nine months of the year.",
+    "caveats": [
+      "Q4 2023 was not reported directly; the figure is the full-year capital expenditures minus the first nine months."
+    ],
+    "claims": [
+      {
+        "display": "$524.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1201103678151913659",
+          "fact_ids": [
+            1201103678151913659
+          ],
+          "type": "expr"
+        },
+        "text": "American Tower's capital expenditures in Q4 2023 were {c1}.",
+        "unit": "USD",
+        "value": "524600000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ab6f8bc04d91d47adc79c929c157ea77a2807190b69aa458ad0279986046dd51",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000216230",
+    "input_tokens": 318,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 714
+  }
+}

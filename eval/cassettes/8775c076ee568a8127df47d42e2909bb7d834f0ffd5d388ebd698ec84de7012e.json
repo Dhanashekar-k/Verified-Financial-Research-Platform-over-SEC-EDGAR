@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Express's effective tax rate changed by -3.0 percentage points between FY2021 and FY2022, a decrease [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-3.0 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7350370691145646411 / f:3985602195990666482) - (f:-3794568809641361436 / f:-794732208539556020)",
+          "fact_ids": [
+            7350370691145646411,
+            3985602195990666482,
+            -3794568809641361436,
+            -794732208539556020
+          ],
+          "type": "expr"
+        },
+        "text": "The effective tax rate of American Express changed by -3.0 percentage points from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.0298870132678483767335146731"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8775c076ee568a8127df47d42e2909bb7d834f0ffd5d388ebd698ec84de7012e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000171485",
+    "input_tokens": 344,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 542
+  }
+}

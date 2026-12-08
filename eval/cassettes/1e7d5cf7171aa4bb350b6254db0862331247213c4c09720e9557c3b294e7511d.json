@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The earlier turn's company is not named in the material, so figures for all three companies in the results are given. Exelon's total assets for FY2023 were {c1} as originally filed [1]. This figure was later restated to {c2} [2]. Norfolk Southern Corp had {c3} [3], and CMS Energy Corp had {c4} [4].",
+    "caveats": [
+      "The company referred to by 'its' in the earlier turn is not identified in the material, so all three companies are shown.",
+      "Exelon's FY2023 total assets were later restated; the first figure is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$101.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:562799248599545636",
+          "fact_ids": [
+            562799248599545636
+          ],
+          "type": "expr"
+        },
+        "text": "Exelon total assets FY2023, as originally filed: {c1}",
+        "unit": "USD",
+        "value": "101546000000.0000"
+      },
+      {
+        "display": "$101.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4517731263974634836",
+          "fact_ids": [
+            -4517731263974634836
+          ],
+          "type": "expr"
+        },
+        "text": "Exelon total assets FY2023, as later restated: {c2}",
+        "unit": "USD",
+        "value": "101856000000.0000"
+      },
+      {
+        "display": "$41.7 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8074114522344563278",
+          "fact_ids": [
+            -8074114522344563278
+          ],
+          "type": "expr"
+        },
+        "text": "Norfolk Southern Corp total assets FY2023: {c3}",
+        "unit": "USD",
+        "value": "41652000000.0000"
+      },
+      {
+        "display": "$33.5 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6326915390627752800",
+          "fact_ids": [
+            6326915390627752800
+          ],
+          "type": "expr"
+        },
+        "text": "CMS Energy Corp total assets FY2023: {c4}",
+        "unit": "USD",
+        "value": "33517000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1e7d5cf7171aa4bb350b6254db0862331247213c4c09720e9557c3b294e7511d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000465730",
+    "input_tokens": 843,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1607
+  }
+}

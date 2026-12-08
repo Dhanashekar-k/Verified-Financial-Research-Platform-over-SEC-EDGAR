@@ -1,0 +1,100 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating margin fell {c1} in FY2022 [1]. The filing points to higher operating expenses as the main driver: research and development rose to $5,005 million from $2,845 million [2], and amortization of acquisition-related intangibles of $2,100 million sits in operating expenses [3]. Operating income fell to $1,264 million from $3,648 million [4]. Xilinx, acquired in 2022, contributed $2,247 million of operating income [5].",
+    "caveats": [
+      "Claims c2 to c5 are read from the filing text, not from XBRL.",
+      "Operating margin is a limited metric for AMD in FY2022: the Xilinx and Pensando acquisitions brought large acquisition-related amortization into operating expenses, so the margin decline mostly reflects purchase accounting and acquisition costs rather than core operating performance.",
+      "Xilinx operating income is reported only for the period after its February 2022 acquisition date."
+    ],
+    "claims": [
+      {
+        "display": "-16.8 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-963437640886496611 / f:-6726632721678166064) - (f:-6519814778290900249 / f:7517265675616158945)",
+          "fact_ids": [
+            -963437640886496611,
+            -6726632721678166064,
+            -6519814778290900249,
+            7517265675616158945
+          ],
+          "type": "expr"
+        },
+        "text": "Operating margin changed by {c1} from FY2021 to FY2022",
+        "unit": "ratio",
+        "value": "-0.16842177172120307"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Research and development | 5,005 | 2,845 | 1,983",
+          "type": "chunk"
+        },
+        "text": "Research and development expense rose to $5,005 million from $2,845 million",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Amortization of acquisition-related intangibles | 2,100 | \u2014 | \u2014",
+          "type": "chunk"
+        },
+        "text": "Amortization of acquisition-related intangibles was $2,100 million within operating expenses",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Operating income | 1,264 | 3,648 | 1,369",
+          "type": "chunk"
+        },
+        "text": "Operating income was $1,264 million in 2022, against $3,648 million in 2021",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Operating income $2,247",
+          "type": "chunk"
+        },
+        "text": "Xilinx contributed $2,247 million of operating income in 2022",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3e293d478df4705ac917ea9c865e6cb8e329a2376bf681ab687054dcb55c6344",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002922580",
+    "input_tokens": 31985,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5206
+  }
+}

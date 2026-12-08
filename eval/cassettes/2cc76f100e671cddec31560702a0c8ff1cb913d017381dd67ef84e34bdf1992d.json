@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar Tree's net profit margin for fiscal 2022 (the year ended January 28, 2023) was {c3}, calculated as net income [1] divided by consolidated net sales [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "No XBRL-computed net profit margin was available; the margin is net income divided by consolidated net sales as reported in the fiscal 2022 10-K.",
+      "Fiscal 2022 is the 52-week year ended January 28, 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000935703-23-000016#8#0007",
+          "quote": "Net income | $1,615.4 | $1,327.9 | $1,341.9",
+          "type": "chunk"
+        },
+        "text": "Net income for fiscal 2022 was $1,615.4 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000935703-23-000016#8#0081",
+          "quote": "Consolidated Net sales | $28,318.2 | $26,309.8 | $25,508.4",
+          "type": "chunk"
+        },
+        "text": "Consolidated net sales for fiscal 2022 were $28,318.2 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000935703-23-000016#8#0007",
+              "fact_id": null,
+              "number": "1,615.4",
+              "quote": "Net income | $1,615.4 | $1,327.9 | $1,341.9",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000935703-23-000016#8#0081",
+              "fact_id": null,
+              "number": "28,318.2",
+              "quote": "Consolidated Net sales | $28,318.2 | $26,309.8 | $25,508.4",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net profit margin for fiscal 2022 was {c3}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2cc76f100e671cddec31560702a0c8ff1cb913d017381dd67ef84e34bdf1992d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001619530",
+    "input_tokens": 17234,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2944
+  }
+}

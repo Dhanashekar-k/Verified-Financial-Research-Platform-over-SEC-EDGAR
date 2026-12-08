@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'selling, general and administrative expense' as the sga metric for fiscal 2021.",
+      "The catalog holds one figure per period, so the original-filing and restated versions may not both be available; the answer will state which figure it reports."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Fidelity National Information Services, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "sga"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "baf63bca2daf1bd57d486f6152f0617e3376a504a48d1f793b49574f71b3f08e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000156745",
+    "input_tokens": 69,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 492
+  }
+}

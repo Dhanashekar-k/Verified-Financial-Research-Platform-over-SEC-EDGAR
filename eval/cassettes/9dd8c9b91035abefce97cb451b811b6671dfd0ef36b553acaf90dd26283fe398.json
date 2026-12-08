@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not name the company this question refers to, so net income for FY2021 is given for each company in the numeric results. PFIZER INC: {c1} [1]. BRISTOL MYERS SQUIBB CO: {c2} [2]. ALTRIA GROUP, INC.: {c3} [3]. REVVITY, INC.: {c4} [4].",
+    "caveats": [
+      "The company referred to by 'its' is not named in the material, so figures are given for every company with a FY2021 net income result.",
+      "The earlier turn's company is not identified, so no single figure is marked as the answer."
+    ],
+    "claims": [
+      {
+        "display": "$22.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8150156483459482003",
+          "fact_ids": [
+            8150156483459482003
+          ],
+          "type": "expr"
+        },
+        "text": "PFIZER INC net income for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "21979000000.0000"
+      },
+      {
+        "display": "$7.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5497858089040938717",
+          "fact_ids": [
+            5497858089040938717
+          ],
+          "type": "expr"
+        },
+        "text": "BRISTOL MYERS SQUIBB CO net income for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "6994000000.0000"
+      },
+      {
+        "display": "$2.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1893989266987895767",
+          "fact_ids": [
+            1893989266987895767
+          ],
+          "type": "expr"
+        },
+        "text": "ALTRIA GROUP, INC. net income for FY2021 was {c3}.",
+        "unit": "USD",
+        "value": "2475000000.0000"
+      },
+      {
+        "display": "$943.2 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6649522312178088973",
+          "fact_ids": [
+            -6649522312178088973
+          ],
+          "type": "expr"
+        },
+        "text": "REVVITY, INC. net income for FY2021 was {c4}.",
+        "unit": "USD",
+        "value": "943157000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9dd8c9b91035abefce97cb451b811b6671dfd0ef36b553acaf90dd26283fe398",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000414280",
+    "input_tokens": 879,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1394
+  }
+}

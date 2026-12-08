@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer for Quanta Services. Passage [5] reports capital expenditures (excluding acquisitions) of $721 million in 2024 versus $516 million in 2023, a 39.7% increase, but it does not name the company, and its filing identifier does not match Quanta's. The passages give Quanta only accrued capital expenditures, not its total capital expenditures for either year.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [5] reports capital expenditures (excluding acquisitions) of $721 million in 2024 and $516 million in 2023, a 39.7% change, but does not name the company.",
+        "Passages [1] and [3] give Quanta's accrued capital expenditures ($15.7 million at December 31, 2023 and $27.3 million at December 31, 2024), which are non-cash and excluded from capital expenditures."
+      ],
+      "missing": [
+        "Quanta Services' total capital expenditures for fiscal 2023 and fiscal 2024 from its consolidated statements of cash flows or MD&A, with the company named in the source."
+      ],
+      "reason": "The only capital expenditure growth figure in the passages (39.7%, [5]) is not attributed to Quanta Services, and the passages do not give Quanta's total capital expenditures for 2023 or 2024."
+    }
+  },
+  "request_key": "67f2806cc15fdf12b0e8cf1d67c491aa102017aa41bf46373018c08c6d0bdd8d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000712785",
+    "input_tokens": 8964,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 989
+  }
+}

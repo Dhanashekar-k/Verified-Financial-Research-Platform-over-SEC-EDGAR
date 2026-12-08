@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. At December 31, 2022, PayPal had total current assets of $57.5 billion against total current liabilities of $45.1 billion [61], which gives working capital of about $12.4 billion ($57,517M \u2212 $45,101M). Working capital is a meaningful measure here, since the balance sheet classifies current assets and liabilities directly.",
+    "caveats": [
+      "Working capital is computed from the reported current asset and current liability totals. PayPal's funds receivable and customer accounts ($36,357M) and funds payable and amounts due to customers ($40,107M) are included in those totals, so the figure partly reflects customer balances rather than corporate liquidity alone."
+    ],
+    "claims": [
+      {
+        "display": "$57.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p61",
+          "quote": "Total current assets",
+          "type": "chunk"
+        },
+        "text": "PayPal's total current assets as of December 31, 2022 were $57,517 million.",
+        "unit": "USD millions",
+        "value": "57517"
+      },
+      {
+        "display": "$45.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p61",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "PayPal's total current liabilities as of December 31, 2022 were $45,101 million.",
+        "unit": "USD millions",
+        "value": "45101"
+      },
+      {
+        "display": "$12.4 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p61",
+          "quote": "Total current assets",
+          "type": "chunk"
+        },
+        "text": "PayPal's working capital at December 31, 2022 was positive, about $12,416 million (current assets of $57,517 million minus current liabilities of $45,101 million).",
+        "unit": "USD millions",
+        "value": "12416"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p61",
+          "quote": "Total current assets",
+          "type": "chunk"
+        },
+        "text": "Working capital is a relevant metric for PayPal because its balance sheet presents current assets and current liabilities as distinct classified totals.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "983b0379eb54c06a87d108d2bb66cc38ab5438409705ac4aabd21f48faaaa3ea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.043738425",
+    "input_tokens": 167112,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1499
+  }
+}

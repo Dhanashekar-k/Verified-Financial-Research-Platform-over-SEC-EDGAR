@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As of its 2022 10-K, American Express's significant billed business outside the United States is in the United Kingdom, the European Union, Australia, Japan, Canada and Mexico [1]. Its card network also reaches approximately 103 countries and territories through third-party banks and institutions [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages describe billed business and network reach, not a complete list of the geographies where American Express operates; the 103 countries refers to network partner reach rather than direct operations"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p5#0001",
+          "quote": "Jurisdictions that represent a significant portion of our billed business outside of the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.",
+          "type": "chunk"
+        },
+        "text": "Jurisdictions with a significant portion of billed business outside the United States include the United Kingdom, the European Union, Australia, Japan, Canada and Mexico.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p6#0000",
+          "quote": "We operate a payments network through which we establish and maintain relationships with third-party banks and other institutions in approximately 103 countries and territories",
+          "type": "chunk"
+        },
+        "text": "The payments network operates through relationships with third-party banks and other institutions in approximately 103 countries and territories.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4b6d35818bbfec68c193cfd6f0e7b3b3c46c9ae938cfad3060155299ae7ec981",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002230630",
+    "input_tokens": 36516,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1532
+  }
+}

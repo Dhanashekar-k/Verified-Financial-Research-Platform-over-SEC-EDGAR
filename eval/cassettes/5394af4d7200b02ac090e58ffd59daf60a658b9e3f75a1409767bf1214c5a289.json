@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash flows from operating activities rose by {c2} from 2023 to 2024 [2], based on the reported 2024 and 2023 operating cash flows [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Percentage computed from operating cash flow figures stated to one decimal place in billions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001095073-25-000015#7#0074",
+          "quote": "Our net cash flows from operating activities were $5.0 billion and $4.6 billion for the years ended December 31, 2024 and 2023",
+          "type": "chunk"
+        },
+        "text": "Net cash flows from operating activities were $5.0 billion in 2024 and $4.6 billion in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001095073-25-000015#7#0074",
+              "fact_id": null,
+              "number": "5.0",
+              "quote": "Our net cash flows from operating activities were $5.0 billion and $4.6 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0001095073-25-000015#7#0074",
+              "fact_id": null,
+              "number": "4.6",
+              "quote": "Our net cash flows from operating activities were $5.0 billion and $4.6 billion",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Operating cash flow grew {c2} from 2023 to 2024.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5394af4d7200b02ac090e58ffd59daf60a658b9e3f75a1409767bf1214c5a289",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001561630",
+    "input_tokens": 17716,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2616
+  }
+}

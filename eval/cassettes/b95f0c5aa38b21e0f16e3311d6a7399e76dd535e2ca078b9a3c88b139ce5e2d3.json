@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not contain a cost of revenue figure for Blackstone for FY2021.",
+    "caveats": [
+      "No XBRL cost of revenue fact was found for Blackstone Inc. in FY2021."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2021 income statement passage reports a Total Expenses line, which is not the same measure as cost of revenue.",
+        "Blackstone's FY2021 segment, balance sheet and tax disclosures appear in the passages but contain no cost of revenue figure."
+      ],
+      "missing": [
+        "A CostOfRevenue or CostOfGoodsAndServicesSold figure for Blackstone Inc. for fiscal year 2021, from XBRL or the filing text."
+      ],
+      "reason": "No passage or numeric result in the material reports a cost of revenue line for Blackstone in FY2021."
+    }
+  },
+  "request_key": "b95f0c5aa38b21e0f16e3311d6a7399e76dd535e2ca078b9a3c88b139ce5e2d3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000700330",
+    "input_tokens": 9705,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 773
+  }
+}

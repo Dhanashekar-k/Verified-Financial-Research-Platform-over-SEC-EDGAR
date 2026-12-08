@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PulteGroup's capital expenditures fell {c1} from FY2022 to FY2023 [1], a change of {c2} over the same period [2].",
+    "caveats": [
+      "The percentage change is measured from FY2022 to FY2023."
+    ],
+    "claims": [
+      {
+        "display": "-18.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4578201056634945317 - f:-6396334463924179800) / f:-6396334463924179800",
+          "fact_ids": [
+            -4578201056634945317,
+            -6396334463924179800
+          ],
+          "type": "expr"
+        },
+        "text": "PulteGroup's FY2023 capital expenditures changed by {c1} from FY2022.",
+        "unit": "ratio",
+        "value": "-0.1816067672042676702674394866"
+      },
+      {
+        "display": "-$20.5 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4578201056634945317 - f:-6396334463924179800",
+          "fact_ids": [
+            -4578201056634945317,
+            -6396334463924179800
+          ],
+          "type": "expr"
+        },
+        "text": "PulteGroup's FY2023 capital expenditures changed by {c2} from FY2022, in dollars.",
+        "unit": "USD",
+        "value": "-20460000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ae10366b18fac54cd4f748ec91d80ba4b6b42bed6b9d658170b0227511dc427f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000352080",
+    "input_tokens": 615,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1198
+  }
+}

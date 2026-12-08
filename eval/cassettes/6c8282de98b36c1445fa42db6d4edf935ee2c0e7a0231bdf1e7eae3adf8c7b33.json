@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's 2020 10-K reports days payable outstanding of 44 for 2020 [1], calculated on trade payables only. The requested formula could not be computed from the material provided.",
+    "caveats": [
+      "The requested DPO formula could not be computed: FY2020 cost of goods sold and FY2019 accounts payable are not in the material provided.",
+      "The 44-day figure is the company's reported metric, not the requested formula, and is read from the filing text, not from XBRL.",
+      "The reported figure includes trade payables only."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2020_10K#p43#0001",
+          "quote": "Days payable outstanding (1) | 44 | 48",
+          "type": "chunk"
+        },
+        "text": "Corning reported days payable outstanding of 44 for 2020, including trade payables only.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6c8282de98b36c1445fa42db6d4edf935ee2c0e7a0231bdf1e7eae3adf8c7b33",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001124530",
+    "input_tokens": 15489,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1313
+  }
+}

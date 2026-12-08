@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's U.S. trade accounts receivable securitization was priced on the asset-backed commercial paper rate. At December 31, 2022 the commercial paper rate was 4.58% plus a 0.75% spread, for a combined rate of 5.33% [1][2]. During 2022 the average outstanding balance was approximately $166 million [3]. For each hypothetical 25 basis point increase in rates, interest expense on this facility would have increased by $0.4 million [4][5].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The sensitivity is based on the average 2022 outstanding balance of about $166 million, not the $330 million outstanding at December 31, 2022"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "for a combined rate of 5.33%.",
+          "type": "chunk"
+        },
+        "text": "The combined rate on the facility at December 31, 2022 was 5.33%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "the commercial paper rate was 4.58% plus 0.75%,",
+          "type": "chunk"
+        },
+        "text": "The facility priced at the asset-backed commercial paper rate of 4.58% plus a 0.75% spread at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "$166 million.",
+          "type": "chunk"
+        },
+        "text": "The average outstanding balance under the facility during 2022 was approximately $166 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "increase of 25 basis points, our interest expense thereunder would have",
+          "type": "chunk"
+        },
+        "text": "The sensitivity was measured for each hypothetical increase of 25 basis points.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "increased by $0.4 million.",
+          "type": "chunk"
+        },
+        "text": "Based on the average outstanding balance, a 25 basis point increase would have increased interest expense under the facility by $0.4 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "148041d238ae103c0bcbf8e2b342e5327575d0f4a11e6911d9c369b46e60d80e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002434080",
+    "input_tokens": 28410,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3967
+  }
+}

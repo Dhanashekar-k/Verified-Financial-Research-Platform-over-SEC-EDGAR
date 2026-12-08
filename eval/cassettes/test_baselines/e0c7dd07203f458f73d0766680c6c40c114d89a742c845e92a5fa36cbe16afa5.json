@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "WTW's debt-to-assets ratio for FY2021 was about 13.1%, computed as total debt of $4,587 million [1] divided by total assets of $34,970 million [2]. The passages give no debt-to-assets ratio directly, so this is derived.",
+    "caveats": [
+      "Total debt includes current debt of $613 million and long-term debt of $3,974 million; the ratio is derived, not a reported figure."
+    ],
+    "claims": [
+      {
+        "display": "13.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-22-001932#7#0060",
+          "quote": "Total debt | $4,587 | $5,635",
+          "type": "chunk"
+        },
+        "text": "WTW's debt-to-assets ratio at December 31, 2021 was about 13.1% (total debt $4,587 million divided by total assets $34,970 million).",
+        "unit": "percent",
+        "value": "13.1"
+      },
+      {
+        "display": "$4,587 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-22-001932#7#0060",
+          "quote": "Total debt | $4,587 | $5,635",
+          "type": "chunk"
+        },
+        "text": "WTW's total debt at December 31, 2021 was $4,587 million.",
+        "unit": "USD millions",
+        "value": "4587"
+      },
+      {
+        "display": "$34,970 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-22-001932#8#0009",
+          "quote": "TOTAL ASSETS | $34,970 | $38,531",
+          "type": "chunk"
+        },
+        "text": "WTW's total assets at December 31, 2021 were $34,970 million.",
+        "unit": "USD millions",
+        "value": "34970"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e0c7dd07203f458f73d0766680c6c40c114d89a742c845e92a5fa36cbe16afa5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.036560925",
+    "input_tokens": 140732,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1033
+  }
+}

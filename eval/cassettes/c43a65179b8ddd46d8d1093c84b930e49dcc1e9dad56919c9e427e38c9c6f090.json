@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not allow these three companies to be ranked by noncurrent long-term debt at the end of fiscal 2021. PepsiCo's passages show debt issuance and repayment cash flows but no year-end long-term debt balance. Colgate-Palmolive has no passage at all. The only Westinghouse Air Brake Technologies figure is a guarantor-subsidiaries table, which is not the consolidated balance.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Westinghouse Air Brake Technologies guarantor subsidiaries table: long-term debt of $3,483 million at December 31, 2021 (unaudited, guarantor subsidiaries only, not consolidated).",
+        "PepsiCo cash flow statements for fiscal 2021 show proceeds from issuances of long-term debt of $4,122 million and payments of long-term debt of $3,455 million, which are flows, not year-end balances."
+      ],
+      "missing": [
+        "PepsiCo consolidated balance sheet showing noncurrent long-term debt at December 25, 2021.",
+        "Colgate-Palmolive balance sheet or debt note showing long-term debt at December 31, 2021.",
+        "Westinghouse Air Brake Technologies consolidated balance sheet showing long-term debt at December 31, 2021."
+      ],
+      "reason": "No passage gives consolidated noncurrent long-term debt at the end of fiscal 2021 for PepsiCo, Colgate-Palmolive or Westinghouse Air Brake Technologies, so no order can be established."
+    }
+  },
+  "request_key": "c43a65179b8ddd46d8d1093c84b930e49dcc1e9dad56919c9e427e38c9c6f090",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000953380",
+    "input_tokens": 13151,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1096
+  }
+}

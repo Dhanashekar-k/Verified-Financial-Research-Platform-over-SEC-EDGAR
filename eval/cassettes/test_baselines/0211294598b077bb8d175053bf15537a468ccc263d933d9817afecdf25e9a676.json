@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's FY2019 net income was $11,588 million [38]. The income statement reports this as total net income, with no separate line for amount attributable to shareholders, so this is the closest match.",
+    "caveats": [
+      "The income statement reports net income without a separate line attributable to shareholders; the figure is total net income."
+    ],
+    "claims": [
+      {
+        "display": "$11,588 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2019_10K#p38",
+          "quote": "Net income",
+          "type": "chunk"
+        },
+        "text": "Amazon's FY2019 net income was $11,588 million.",
+        "unit": "USD millions",
+        "value": "11588"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0211294598b077bb8d175053bf15537a468ccc263d933d9817afecdf25e9a676",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.025473425",
+    "input_tokens": 97392,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 831
+  }
+}

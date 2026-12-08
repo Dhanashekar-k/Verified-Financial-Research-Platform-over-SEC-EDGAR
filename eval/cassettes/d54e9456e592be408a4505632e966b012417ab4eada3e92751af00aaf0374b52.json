@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Hartford Insurance Group's stockholders' equity at the end of Q3 FY2022 was {c1}, as originally filed [1]. This figure was later restated, and the restated value is not given here.",
+    "caveats": [
+      "The figure is as originally filed; stockholders' equity for Q3 FY2022 was later restated."
+    ],
+    "claims": [
+      {
+        "display": "$13.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1143845038444912632",
+          "fact_ids": [
+            -1143845038444912632
+          ],
+          "type": "expr"
+        },
+        "text": "Stockholders' equity at the end of Q3 FY2022, as originally reported, was {c1}.",
+        "unit": "USD",
+        "value": "12955000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d54e9456e592be408a4505632e966b012417ab4eada3e92751af00aaf0374b52",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000198630",
+    "input_tokens": 446,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 618
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not report a gross profit figure for Welltower in fiscal 2022. The closest derivable measure is total revenues less property operating expenses: $5,860,615 thousand less $3,558,770 thousand, or about $2.30 billion [1]. This is a derived proxy, not a reported GAAP gross profit, and it equals consolidated NOI, a non-GAAP measure.",
+    "caveats": [
+      "Gross profit is not a reported measure in these passages; the figure above is derived from total revenues and property operating expenses and may differ from any definition of gross profit used elsewhere."
+    ],
+    "claims": [
+      {
+        "display": "$2.30 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000766704-23-000010#8#0007",
+          "quote": "Total revenues | 5,860,615 | 4,742,115 | 4,605,967",
+          "type": "chunk"
+        },
+        "text": "Welltower's FY2022 total revenues less property operating expenses (a proxy for gross profit, equal to consolidated NOI) was $2,301,845 thousand.",
+        "unit": "USD thousands",
+        "value": "2301845"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000766704-23-000010#8#0007",
+          "quote": "Property operating expenses | 3,558,770 | 2,774,562 | 2,597,823",
+          "type": "chunk"
+        },
+        "text": "Welltower does not report a gross profit line item; the statement of comprehensive income reports property operating expenses instead.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "068ab11ba1597dc34709f2f2417c796d613a6ab7ec06dcfd35ad9ed430e9b356",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.030124675",
+    "input_tokens": 113512,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1328
+  }
+}

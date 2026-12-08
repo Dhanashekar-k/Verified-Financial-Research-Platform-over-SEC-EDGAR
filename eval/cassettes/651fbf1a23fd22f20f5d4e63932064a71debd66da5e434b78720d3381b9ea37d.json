@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2023, EOG Resources' total assets were {c1} [1], compared with {c2} for Halliburton [2]. EOG's total assets were therefore bigger by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$43.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2576904698803884015",
+          "fact_ids": [
+            -2576904698803884015
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' total assets at the end of FY2023 were {c1}.",
+        "unit": "USD",
+        "value": "43857000000.0000"
+      },
+      {
+        "display": "$24.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1748990873734719529",
+          "fact_ids": [
+            1748990873734719529
+          ],
+          "type": "expr"
+        },
+        "text": "Halliburton's total assets at the end of FY2023 were {c2}.",
+        "unit": "USD",
+        "value": "24683000000.0000"
+      },
+      {
+        "display": "$19.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2576904698803884015 - f:1748990873734719529",
+          "fact_ids": [
+            -2576904698803884015,
+            1748990873734719529
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' total assets exceeded Halliburton's by {c3} at the end of FY2023.",
+        "unit": "USD",
+        "value": "19174000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "651fbf1a23fd22f20f5d4e63932064a71debd66da5e434b78720d3381b9ea37d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000334630",
+    "input_tokens": 636,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1124
+  }
+}

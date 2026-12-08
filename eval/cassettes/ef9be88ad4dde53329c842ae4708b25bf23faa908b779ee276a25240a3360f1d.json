@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'unadjusted EBITDA' as unadjusted operating income plus depreciation and amortization from the cash flow statement.",
+      "Read 'EBITDA % margin' as unadjusted EBITDA divided by total revenue."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Netflix"
+      }
+    ],
+    "intent": "narrative",
+    "metrics": [],
+    "narrative_topics": [
+      "unadjusted EBITDA",
+      "unadjusted EBITDA margin",
+      "operating income",
+      "depreciation and amortization of content and property"
+    ],
+    "needs_clarification": null,
+    "operation": null,
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2015
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "ef9be88ad4dde53329c842ae4708b25bf23faa908b779ee276a25240a3360f1d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000190895",
+    "input_tokens": 117,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 619
+  }
+}

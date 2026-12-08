@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as shown on each balance sheet."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "COMFORT SYSTEMS USA INC"
+      },
+      {
+        "cik": null,
+        "mention": "QUANTA SERVICES, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "efdd10f119219e8b7be44e1fdc568427e9d8da7e9829b53750bfeb4b8e595bfd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000126845",
+    "input_tokens": 121,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 362
+  }
+}

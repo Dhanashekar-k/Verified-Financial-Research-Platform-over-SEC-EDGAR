@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's only acquisitions in the passages were in fiscal 2022: Current Health Ltd., a care-at-home technology platform, for net cash consideration of $389 million [51], and Two Peaks, LLC d/b/a Yardbird Furniture, a direct-to-consumer outdoor furniture company, for net cash consideration of $79 million [51]. The cash flow statement shows no acquisition spending in fiscal 2023 or fiscal 2021 [42].",
+    "caveats": [
+      "The passages give cash consideration only; they do not state the full purchase price or any acquisitions outside the cash flow line item."
+    ],
+    "claims": [
+      {
+        "display": "$389 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2023_10K#p51",
+          "quote": "on November 2, 2021, for net cash consideration of $389 million",
+          "type": "chunk"
+        },
+        "text": "In fiscal 2022, Best Buy acquired Current Health Ltd. for net cash consideration of $389 million.",
+        "unit": "USD millions",
+        "value": "389"
+      },
+      {
+        "display": "$79 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2023_10K#p51",
+          "quote": "on November 4, 2021, for net cash consideration of $79 million",
+          "type": "chunk"
+        },
+        "text": "In fiscal 2022, Best Buy acquired Two Peaks, LLC d/b/a Yardbird Furniture for net cash consideration of $79 million.",
+        "unit": "USD millions",
+        "value": "79"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2023_10K#p42",
+          "quote": "Acquisitions, net of cash acquired",
+          "type": "chunk"
+        },
+        "text": "Best Buy reported no acquisitions in fiscal 2023, as its cash flow statement shows no acquisition spending that year.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BESTBUY_2023_10K#p42",
+          "quote": "Acquisitions, net of cash acquired",
+          "type": "chunk"
+        },
+        "text": "Best Buy reported no acquisitions in fiscal 2021, as its cash flow statement shows no acquisition spending that year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5687327347b8d332df5de3a088957792dd18a6bdeefa5210cb77fa03b2863e72",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.030797675",
+    "input_tokens": 114234,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1722
+  }
+}

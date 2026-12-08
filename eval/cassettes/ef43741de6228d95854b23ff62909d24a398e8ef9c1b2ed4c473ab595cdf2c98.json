@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not give Invesco Ltd.'s capital expenditures for Q1 2023.",
+    "caveats": [
+      "No capital expenditure figure was computed from XBRL facts for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Full-year 2023 common share repurchases of 9.6 million shares for $150.0 million",
+        "Full-year 2023 common dividend payments of $357.9 million",
+        "Purchase obligations of $663.5 million as of December 31, 2023"
+      ],
+      "missing": [
+        "Q1 2023 cash flow statement or capital expenditure figure, such as from the Form 10-Q for the quarter ended March 31, 2023",
+        "A passage stating capital expenditures for any quarter of 2023"
+      ],
+      "reason": "No claim in the provided material addresses Q1 2023 capital expenditures, and the passages cover only full-year 2023 and 2024 figures."
+    }
+  },
+  "request_key": "ef43741de6228d95854b23ff62909d24a398e8ef9c1b2ed4c473ab595cdf2c98",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000859580",
+    "input_tokens": 13530,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 645
+  }
+}

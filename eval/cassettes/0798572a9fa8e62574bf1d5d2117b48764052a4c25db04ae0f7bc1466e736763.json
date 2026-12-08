@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Linde PLC's current ratio for fiscal year 2021 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.74x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8853659419516179061 / f:6721174117575985193",
+          "fact_ids": [
+            -8853659419516179061,
+            6721174117575985193
+          ],
+          "type": "expr"
+        },
+        "text": "Linde PLC current ratio for FY2021 was {c1}",
+        "unit": "ratio",
+        "value": "0.7446309462728138972366781500"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0798572a9fa8e62574bf1d5d2117b48764052a4c25db04ae0f7bc1466e736763",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159580",
+    "input_tokens": 275,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 496
+  }
+}

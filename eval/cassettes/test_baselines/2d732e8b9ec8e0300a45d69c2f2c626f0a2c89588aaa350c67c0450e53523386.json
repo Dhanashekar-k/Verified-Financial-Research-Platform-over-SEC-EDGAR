@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain EQT Corporation capital expenditure figures for Q1 2022 or Q1 2023, so the percentage change cannot be calculated. The only EQT passages cover net income per share for 2021 to 2023 [2] and conversion rate adjustments on convertible notes [11]. The capex tables in [1], [3], [4] and [5] are for a different company's annual figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "EQT Corporation net income (loss) attributable to EQT per share: $4.22 (2023), $4.38 (2022), $(3.54) (2021) [2]",
+        "EQT convertible notes conversion rate adjustments in 2023 [11]"
+      ],
+      "missing": [
+        "EQT Corporation capital expenditures for Q1 2022 and Q1 2023 (for example, from its Q1 2023 10-Q or cash flow statement)"
+      ],
+      "reason": "The passages contain no EQT Corporation capex data for Q1 2022 or Q1 2023; the capex tables present annual figures for another company."
+    }
+  },
+  "request_key": "2d732e8b9ec8e0300a45d69c2f2c626f0a2c89588aaa350c67c0450e53523386",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000518335",
+    "input_tokens": 6985,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 607
+  }
+}

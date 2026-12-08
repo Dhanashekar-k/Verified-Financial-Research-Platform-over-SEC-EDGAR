@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain NextEra Energy's total debt and stockholders' equity for fiscal 2023, so a debt-to-equity ratio cannot be computed from them. Passage [17] shows only FPL's long-term debt at December 31, 2023 ($25,274 million) [17].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total long-term debt of FPL at December 31, 2023: $25,274 million (passage 17, a subsidiary-level figure, not consolidated NextEra Energy)."
+      ],
+      "missing": [
+        "NextEra Energy Inc. consolidated total debt at December 31, 2023",
+        "NextEra Energy Inc. total stockholders' equity at December 31, 2023"
+      ],
+      "reason": "The passages do not give NextEra Energy's total stockholders' equity or total debt for fiscal year 2023, so the debt-to-equity ratio cannot be calculated."
+    }
+  },
+  "request_key": "7f5029cb23f0454c9b8c58eeb63fd29f023948eb4988a5eba9f8445de6d68261",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000582285",
+    "input_tokens": 7004,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 859
+  }
+}

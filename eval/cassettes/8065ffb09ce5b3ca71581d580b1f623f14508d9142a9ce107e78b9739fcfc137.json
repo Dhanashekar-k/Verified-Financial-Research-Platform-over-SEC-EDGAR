@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "International Business Machines (IBM) had days sales outstanding of 40.6 days in fiscal 2023 [1].",
+    "caveats": [
+      "Computed from XBRL facts as 365 times average receivables divided by revenue for the year; the method is not a figure stated in the filing."
+    ],
+    "claims": [
+      {
+        "display": "40.6 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(365 * ((f:2943248350954820496 + f:4441198408702373041) / 2)) / f:4637355605049614605",
+          "fact_ids": [
+            2943248350954820496,
+            4441198408702373041,
+            4637355605049614605
+          ],
+          "type": "expr"
+        },
+        "text": "IBM's days sales outstanding for fiscal 2023 was 40.6 days.",
+        "unit": null,
+        "value": "40.58014064015518913676042677"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8065ffb09ce5b3ca71581d580b1f623f14508d9142a9ce107e78b9739fcfc137",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000249135",
+    "input_tokens": 317,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 858
+  }
+}

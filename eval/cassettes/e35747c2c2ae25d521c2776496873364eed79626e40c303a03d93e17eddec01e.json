@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not give a reason for a rise in Carvana's selling, general and administrative expense in fiscal 2023. The passages describe SG&A's contents and the 2023 unit sales decline, but none explains a 2023 increase in SG&A, and the consolidated statements of operations in the passages show SG&A for 2023 lower than for 2022.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages define what SG&A includes, such as compensation, advertising, depreciation, facilities, technology, logistics and fulfillment, and other administrative expenses.",
+        "The passages describe a decline in retail vehicle unit sales in fiscal 2023 but do not link it to SG&A.",
+        "The consolidated statements of operations in the passages show SG&A for fiscal 2023 below the prior year."
+      ],
+      "missing": [
+        "A management discussion of SG&A changes for fiscal 2023 (the MD&A results of operations section for the 2023 comparison is not in the passages).",
+        "Any XBRL-computed SG&A comparison for fiscal 2023 versus fiscal 2022."
+      ],
+      "reason": "No passage explains a fiscal 2023 increase in Carvana's SG&A expense, and the statements of operations in the passages show SG&A falling in 2023 rather than rising."
+    }
+  },
+  "request_key": "e35747c2c2ae25d521c2776496873364eed79626e40c303a03d93e17eddec01e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001947330",
+    "input_tokens": 32725,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1157
+  }
+}

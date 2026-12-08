@@ -1,0 +1,116 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Inventories went up by {c1} million in dollars [1], which is an increase of {c2} percent [2]. They were $550 million at December 31, 2022 [3] and $566 million at December 31, 2023 [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Percentage change is measured from the December 31, 2022 inventory balance of $550 million, using balance sheet amounts stated in millions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-016434#16#0167",
+              "fact_id": null,
+              "number": "566",
+              "quote": "Inventories (Note 6) | 566 | 550",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-003217#16#0165",
+              "fact_id": null,
+              "number": "550",
+              "quote": "Inventories (Note 6) | 550 | 520",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Inventories increased by {c1} million in dollars between December 31, 2022 and December 31, 2023.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-016434#16#0167",
+              "fact_id": null,
+              "number": "566",
+              "quote": "Inventories (Note 6) | 566 | 550",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-003217#16#0165",
+              "fact_id": null,
+              "number": "550",
+              "quote": "Inventories (Note 6) | 550 | 520",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Inventories increased by {c2} percent between December 31, 2022 and December 31, 2023.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-003217#16#0165",
+          "quote": "Inventories (Note 6) | 550 | 520",
+          "type": "chunk"
+        },
+        "text": "Inventories were $550 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-016434#16#0167",
+          "quote": "Inventories (Note 6) | 566 | 550",
+          "type": "chunk"
+        },
+        "text": "Inventories were $566 million at December 31, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "42c23c974c7d60e2f0b2223c1be1bbcabf2d1afed5e614322e881dfe6721f449",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002060030",
+    "input_tokens": 27449,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2663
+  }
+}

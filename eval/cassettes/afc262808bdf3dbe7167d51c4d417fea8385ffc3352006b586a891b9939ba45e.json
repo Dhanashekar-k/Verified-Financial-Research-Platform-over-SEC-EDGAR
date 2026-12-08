@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's fiscal 2022 10-K says that, because of the quantity and diverse nature of its vendor agreements, estimates decide how much vendor funding to recognize in earnings versus defer as an offset to inventory [1]. Those estimates require analysis of how funding is classified and how the purchases-based portion is recognized in cost of sales each period, considering inventory turn by product category and actual sell-through [2]. A 10% change in the vendor funding deferral as of January 29, 2022 would have affected net earnings by approximately $35 million in fiscal 2022 [3], and the overall deferral level has been relatively stable over three years [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The sensitivity figure is the fiscal 2022 amount stated in the filing text as of January 29, 2022; no computed figure was provided"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "Due to the quantity and diverse nature of our vendor agreements, estimates are made to determine the amount of funding to be recognized in earnings or deferred as an offset to inventory.",
+          "type": "chunk"
+        },
+        "text": "Estimates are made to determine the amount of vendor funding to be recognized in earnings or deferred as an offset to inventory, due to the quantity and diverse nature of vendor agreements.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "These estimates require a detailed analysis of complex factors, including (1) proper classification of the type of funding received; and (2) the methodology to estimate the portion of purchases-based funding that should be recognized in cost of sales in each period, which considers factors such as inventory turn by product category and actual sell-through of inventory.",
+          "type": "chunk"
+        },
+        "text": "The estimates require a detailed analysis of complex factors, including the classification of the type of funding received and the methodology to estimate the portion of purchases-based funding recognized in cost of sales each period, which considers inventory turn by product category and actual sell-through of inventory.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "A 10% change in our vendor funding deferral as of January 29, 2022, would have affected net earnings by approximately $35 million in fiscal 2022.",
+          "type": "chunk"
+        },
+        "text": "A 10% change in the vendor funding deferral as of January 29, 2022 would have affected net earnings by approximately $35 million in fiscal 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "The overall level of vendor funding deferral has remained relatively stable over the last three fiscal years.",
+          "type": "chunk"
+        },
+        "text": "The overall level of vendor funding deferral has remained relatively stable over the last three fiscal years.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "afc262808bdf3dbe7167d51c4d417fea8385ffc3352006b586a891b9939ba45e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001883335",
+    "input_tokens": 24581,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2542
+  }
+}

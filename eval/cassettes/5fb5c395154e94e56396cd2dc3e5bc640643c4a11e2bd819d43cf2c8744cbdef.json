@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not identify any debt security registered on a national securities exchange under American Express' name as of 2022. The FY2022 Form 10-K cover page lists only Common Shares (AXP) on the New York Stock Exchange under Section 12(b) [1]. It also states that no securities are registered under Section 12(g) [2].",
+    "caveats": [
+      "No debt security is named in the passages; the registered-securities description (Exhibit 4.2 or 4.5) is incorporated by reference and its text is not in the material.",
+      "The cover page is for the fiscal year ended December 31, 2022, which is the 2022 period the question asks about."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p1#0000",
+          "quote": "Common Shares (par value $0.20 per Share) | AXP | New York Stock Exchange",
+          "type": "chunk"
+        },
+        "text": "The FY2022 Form 10-K cover page lists only Common Shares (par value $0.20 per Share), trading symbol AXP, on the New York Stock Exchange under Section 12(b).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p1#0000",
+          "quote": "Securities registered pursuant to section 12(g) of the Act: None",
+          "type": "chunk"
+        },
+        "text": "The cover page states that securities registered pursuant to section 12(g) of the Act are none.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5fb5c395154e94e56396cd2dc3e5bc640643c4a11e2bd819d43cf2c8744cbdef",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002197880",
+    "input_tokens": 35956,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1513
+  }
+}

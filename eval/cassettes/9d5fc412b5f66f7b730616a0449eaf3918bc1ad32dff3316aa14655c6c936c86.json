@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EQT Corp spent more on capital expenditures in FY2023: $2.0 billion [1] versus $872.6 million for Vulcan Materials [2], a difference of $1.1 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1035535623867746160",
+          "fact_ids": [
+            -1035535623867746160
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp capital expenditures in FY2023 were $2.0 billion.",
+        "unit": "USD",
+        "value": "2019037000"
+      },
+      {
+        "display": "$872.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7445621544333472377",
+          "fact_ids": [
+            7445621544333472377
+          ],
+          "type": "expr"
+        },
+        "text": "Vulcan Materials capital expenditures in FY2023 were $872.6 million.",
+        "unit": "USD",
+        "value": "872600000"
+      },
+      {
+        "display": "$1.1 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1035535623867746160 - f:7445621544333472377",
+          "fact_ids": [
+            -1035535623867746160,
+            7445621544333472377
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp spent $1.1 billion more on capital expenditures than Vulcan Materials in FY2023.",
+        "unit": "USD",
+        "value": "1146437000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9d5fc412b5f66f7b730616a0449eaf3918bc1ad32dff3316aa14655c6c936c86",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000176735",
+    "input_tokens": 624,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 507
+  }
+}

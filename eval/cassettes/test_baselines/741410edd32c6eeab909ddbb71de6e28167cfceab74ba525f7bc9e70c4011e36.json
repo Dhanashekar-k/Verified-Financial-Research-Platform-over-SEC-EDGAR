@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain EQT's total liabilities at December 31, 2021, either as originally reported or as restated, so I can't give the comparison.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2021 10-K auditor's report [5] refers to EQT's consolidated balance sheets as of December 31, 2021 and 2020 but gives no totals.",
+        "The FY2020 10-K/A [6] describes restated quarterly statements for 2020 without giving liabilities figures."
+      ],
+      "missing": [
+        "EQT's consolidated balance sheet as of December 31, 2021 from the original FY2021 10-K, showing total liabilities.",
+        "Any restated or revised December 31, 2021 balance sheet with total liabilities, such as from a later 10-K or 10-K/A."
+      ],
+      "reason": "None of the passages report EQT's total liabilities at the end of FY2021 or any restated figure for it. Passage [5] is the FY2021 auditor's report that references the December 31, 2021 consolidated balance sheets, and passage [8] is the FY2021 statement of equity heading, but neither gives a liabilities amount. The passages with EQT restatement language concern FY2020 and earlier periods and do not quantify a balance sheet total."
+    }
+  },
+  "request_key": "741410edd32c6eeab909ddbb71de6e28167cfceab74ba525f7bc9e70c4011e36",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000707585",
+    "input_tokens": 10650,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 631
+  }
+}

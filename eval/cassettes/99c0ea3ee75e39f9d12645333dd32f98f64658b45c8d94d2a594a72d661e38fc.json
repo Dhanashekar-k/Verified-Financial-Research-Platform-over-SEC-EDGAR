@@ -1,0 +1,131 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AMD's FY22 operating margin was {c1}, compared with {c2} in FY21 [1][2]. The passages do not include the MD&A explanation of the change in operating income, so the drivers below come from the financial statement notes. Operating margin is still a useful metric for AMD, but the FY22 figure is distorted by acquisition accounting. Xilinx segment operating income excludes amortization of acquisition-related intangibles, employee stock-based compensation and acquisition-related costs [3]. Xilinx acquisition-related costs were recorded in cost of sales, research and development, and marketing, general and administrative expenses [4]. Xilinx contributed operating income of $2,247 million in 2022 [5].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not contain the MD&A explanation of the FY22 change in operating income, so no stated driver of the change is available.",
+      "FY22 operating income includes amortization of acquisition-related intangibles from the Xilinx and Pensando acquisitions, which limits comparison with FY21."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000002488-23-000047#8#0001",
+              "fact_id": null,
+              "number": "1,264",
+              "quote": "Operating income | 1,264 | 3,648 | 1,369",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000002488-23-000047#8#0001",
+              "fact_id": null,
+              "number": "23,601",
+              "quote": "Net revenue | $23,601 | $16,434 | $9,763",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY22 operating margin (operating income divided by net revenue) was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000002488-23-000047#8#0001",
+              "fact_id": null,
+              "number": "3,648",
+              "quote": "Operating income | 1,264 | 3,648 | 1,369",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000002488-23-000047#8#0001",
+              "fact_id": null,
+              "number": "16,434",
+              "quote": "Net revenue | $23,601 | $16,434 | $9,763",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY21 operating margin on the same basis was {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Operating income attributable to Xilinx recorded under the Embedded and Data Center segments does not include $4.2 billion of amortization of acquisition-related intangibles, employee stock-based compensation expense and acquisition-related costs",
+          "type": "chunk"
+        },
+        "text": "Xilinx segment operating income excludes $4.2 billion of amortization of acquisition-related intangibles, employee stock-based compensation expense and acquisition-related costs.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "In 2022, Xilinx acquisition-related costs of $350 million were recorded under Cost of sales, Research and development, and Marketing, general and administrative expenses",
+          "type": "chunk"
+        },
+        "text": "In 2022, Xilinx acquisition-related costs of $350 million were recorded under Cost of sales, Research and development, and Marketing, general and administrative expenses.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Operating income $2,247",
+          "type": "chunk"
+        },
+        "text": "Xilinx operating income was $2,247 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "99c0ea3ee75e39f9d12645333dd32f98f64658b45c8d94d2a594a72d661e38fc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002984530",
+    "input_tokens": 31629,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5525
+  }
+}

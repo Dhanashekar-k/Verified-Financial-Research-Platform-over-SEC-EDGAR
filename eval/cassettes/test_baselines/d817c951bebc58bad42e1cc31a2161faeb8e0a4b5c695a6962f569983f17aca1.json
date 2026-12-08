@@ -1,0 +1,121 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For fiscal 2022, the U.S. trade accounts receivable securitization was priced off the asset-backed commercial paper rate. At December 31, 2022 the commercial paper rate was 4.58% plus a 0.75% spread, for a combined rate of 5.33% [1][9]. The facility had $330 million outstanding at year-end and an average outstanding balance of about $166 million during 2022 [9]. Interest expense was sensitive to rates: based on that average balance, each hypothetical 25 basis point increase would have raised interest expense under the facility by $0.4 million [9].",
+    "caveats": [
+      "The sensitivity figure is hypothetical and based on the average outstanding balance of about $166 million; actual interest expense depends on the balance drawn during the year."
+    ],
+    "claims": [
+      {
+        "display": "5.33%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "for a combined rate of 5.33%.",
+          "type": "chunk"
+        },
+        "text": "The U.S. trade receivable securitization was priced at a combined rate of 5.33% at December 31, 2022.",
+        "unit": "percent",
+        "value": "5.33"
+      },
+      {
+        "display": "4.58%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "the commercial paper rate was 4.58% plus 0.75%,",
+          "type": "chunk"
+        },
+        "text": "The asset-backed commercial paper rate component of the facility's rate was 4.58% at December 31, 2022.",
+        "unit": "percent",
+        "value": "4.58"
+      },
+      {
+        "display": "0.75%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "the commercial paper rate was 4.58% plus 0.75%,",
+          "type": "chunk"
+        },
+        "text": "The spread added to the commercial paper rate was 0.75%.",
+        "unit": "percent",
+        "value": "0.75"
+      },
+      {
+        "display": "$330 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "the outstanding balance was $330 million under",
+          "type": "chunk"
+        },
+        "text": "The outstanding balance under the securitization facility was $330 million at December 31, 2022.",
+        "unit": "USD millions",
+        "value": "330"
+      },
+      {
+        "display": "$166 million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "$166 million.",
+          "type": "chunk"
+        },
+        "text": "The average outstanding balance under the securitization facility during 2022 was approximately $166 million.",
+        "unit": "USD millions",
+        "value": "166"
+      },
+      {
+        "display": "$0.4 million",
+        "id": "c6",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "increased by $0.4 million.",
+          "type": "chunk"
+        },
+        "text": "A hypothetical 25 basis point rate increase would have increased interest expense under the facility by $0.4 million, based on the average outstanding balance.",
+        "unit": "USD millions",
+        "value": "0.4"
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "increased by $0.4 million.",
+          "type": "chunk"
+        },
+        "text": "The sensitivity is a hypothetical analysis based on the average outstanding balance, not an actual rate change.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d817c951bebc58bad42e1cc31a2161faeb8e0a4b5c695a6962f569983f17aca1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001310585",
+    "input_tokens": 14990,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2175
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Lennar's fiscal 2023 common dividends paid, so I can't compute the ratio. The formula is common dividends paid divided by net income. Passage [11] gives Lennar's FY2023 net earnings attributable to Lennar as $3,938,511 thousand [11]. The passages' 2023 dividend payout ratios (e.g., 25% in [5]) belong to other companies and don't apply to Lennar.",
+    "caveats": [
+      "The payout ratio percentages in passages [3], [4], [5], [7], [8], [13] belong to other registrants and were not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Lennar net earnings attributable to Lennar for FY2023 were $3,938,511 thousand [11].",
+        "Lennar cash dividends for 2020, 2019 and 2018 appear in the equity statement [2], but not for 2023."
+      ],
+      "missing": [
+        "Lennar cash dividends paid on common stock (Class A and Class B) for fiscal year ended November 30, 2023, from the FY2023 10-K cash flow statement or equity statement."
+      ],
+      "reason": "The passages do not contain Lennar's cash dividends paid on common stock for fiscal 2023, which is needed for the numerator of the payout ratio."
+    }
+  },
+  "request_key": "58482dafabd7f607d1ddf275d0876d59b2fc3fc15876239840e1460c9eea642b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000623485",
+    "input_tokens": 6948,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1035
+  }
+}

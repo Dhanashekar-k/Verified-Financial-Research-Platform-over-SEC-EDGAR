@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not cover fiscal 2021 or fiscal 2022, so the change in net cash provided by operating activities cannot be computed from it.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filing reports net cash provided by operating activities of $1,831 million for 2019 and $1,790 million for 2018 in the consolidated statements of cash flows.",
+        "The MD&A describes the 2019 figure as $1.83 billion, compared with $1.79 billion for 2018."
+      ],
+      "missing": [
+        "Net cash provided by operating activities for fiscal year 2021.",
+        "Net cash provided by operating activities for fiscal year 2022."
+      ],
+      "reason": "The passages cover only fiscal years 2017 through 2019, so no figure for fiscal 2021 or fiscal 2022 is available to compute the change."
+    }
+  },
+  "request_key": "e16b5b0e82c84516418b34da1728c6ffefb1b02f8e631f64d2106c8407cd6a43",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001028330",
+    "input_tokens": 15830,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 860
+  }
+}

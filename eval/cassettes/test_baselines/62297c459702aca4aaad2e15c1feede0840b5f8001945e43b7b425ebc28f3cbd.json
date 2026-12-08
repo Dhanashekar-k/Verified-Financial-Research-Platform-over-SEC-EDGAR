@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include the fiscal 2022 10-K's risk factor language on quarterly distributions. The closest passage is from the FY2023 10-K [23], which says the board sets the quarterly distribution amount in its sole discretion based on results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity, debt covenant restrictions, future acquisitions and divestitures, any stock repurchase program, and general market demand for space and services. That passage also says distribution levels may fluctuate and the company may not be able to meet its public dividend growth commitments. I cannot confirm that the FY2022 filing says the same, so I am not answering for that year.",
+    "caveats": [
+      "The passage [23] is from the FY2023 10-K, not the FY2022 10-K the question names."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2023 10-K [23]: the board determines quarterly distributions in its sole discretion based on results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity, debt covenant restrictions, future acquisitions and divestitures, any stock repurchase program, and general market demand for space and related services.",
+        "FY2023 10-K [23]: distribution levels may fluctuate and the company may not be able to meet its public commitments with respect to dividend growth."
+      ],
+      "missing": [
+        "The fiscal 2022 10-K's risk factor section on cash distributions and dividend growth commitments, or a passage from that filing covering the same topic."
+      ],
+      "reason": "The passages do not contain the fiscal 2022 10-K's discussion of distribution factors or dividend growth risk. The only relevant risk factor text is from the FY2023 10-K, so answering for FY2022 would require assuming the wording is unchanged."
+    }
+  },
+  "request_key": "62297c459702aca4aaad2e15c1feede0840b5f8001945e43b7b425ebc28f3cbd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000857685",
+    "input_tokens": 12462,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 869
+  }
+}

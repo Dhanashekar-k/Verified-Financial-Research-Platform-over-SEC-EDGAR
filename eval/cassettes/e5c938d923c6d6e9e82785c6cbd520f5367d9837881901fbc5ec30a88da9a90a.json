@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The earlier turn's company is not named in the material, so the FY2022 net income is given for each company in the results: IDEXX Laboratories $679.1 million [1], Pfizer $31.4 billion [2], and Baxter International -$2.4 billion [3].",
+    "caveats": [
+      "The company from the earlier question is not identified in the material, so figures are given for all companies in the results.",
+      "Period is FY2022, as set by the earlier turn."
+    ],
+    "claims": [
+      {
+        "display": "$679.1 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8210931627463469360",
+          "fact_ids": [
+            8210931627463469360
+          ],
+          "type": "expr"
+        },
+        "text": "IDEXX Laboratories net income for FY2022 was $679.1 million.",
+        "unit": "USD",
+        "value": "679089000.0000"
+      },
+      {
+        "display": "$31.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6134680571747304089",
+          "fact_ids": [
+            6134680571747304089
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer net income for FY2022 was $31.4 billion.",
+        "unit": "USD",
+        "value": "31372000000.0000"
+      },
+      {
+        "display": "-$2.4 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4349614531359012549",
+          "fact_ids": [
+            -4349614531359012549
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International net income for FY2022 was -$2.4 billion.",
+        "unit": "USD",
+        "value": "-2433000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e5c938d923c6d6e9e82785c6cbd520f5367d9837881901fbc5ec30a88da9a90a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000321235",
+    "input_tokens": 679,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1074
+  }
+}

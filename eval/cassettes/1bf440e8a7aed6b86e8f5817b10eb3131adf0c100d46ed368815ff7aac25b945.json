@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CDW's capital expenditures changed by {c1} percent from fiscal 2020 to fiscal 2021, a decrease, based on the cash flow statement in the fiscal 2021 10-K [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Capital expenditures are stated in millions of dollars in the cash flow statement; the percentage is the change in the reported amounts, with fiscal 2020 as the base."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001402057-22-000020#8#0018",
+              "fact_id": null,
+              "number": "100.0",
+              "quote": "Capital expenditures | (100.0) | (158.0) | (236.3)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001402057-22-000020#8#0018",
+              "fact_id": null,
+              "number": "158.0",
+              "quote": "Capital expenditures | (100.0) | (158.0) | (236.3)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "CDW capital expenditures changed by {c1} percent from fiscal 2020 ($158.0 million) to fiscal 2021 ($100.0 million).",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1bf440e8a7aed6b86e8f5817b10eb3131adf0c100d46ed368815ff7aac25b945",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001923230",
+    "input_tokens": 24908,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2624
+  }
+}

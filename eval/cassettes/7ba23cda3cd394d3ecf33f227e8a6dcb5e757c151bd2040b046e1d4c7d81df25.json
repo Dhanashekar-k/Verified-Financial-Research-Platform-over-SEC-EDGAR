@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES reported total revenue of 12,617 million for 2022 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages give total revenue only for AES, so the companies cannot be ordered by revenue from this material.",
+      "Revenue totals for the other companies are not in the passages; Republic Services, Atmos Energy and WEC appear only as revenue descriptions, not as totals.",
+      "The earlier company list is not included in this material, so the requested ordering cannot be completed."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AES_2022_10K#p185#0001",
+          "quote": "Total revenue | $ | 5,013 | $ | 3,539 | $ | 2,868 | $ | 1,217 | $ | (20) | $ | 12,617",
+          "type": "chunk"
+        },
+        "text": "AES reported total revenue of 12,617 million for 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7ba23cda3cd394d3ecf33f227e8a6dcb5e757c151bd2040b046e1d4c7d81df25",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001129580",
+    "input_tokens": 13985,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1634
+  }
+}

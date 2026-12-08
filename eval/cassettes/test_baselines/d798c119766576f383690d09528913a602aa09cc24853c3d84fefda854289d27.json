@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Henry Schein's interest expense for Q2 2020 or Q2 2021, so I can't calculate a percentage change. The only Henry Schein interest figures here are tax-related amounts in [1], which are not the interest expense line.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Tax interest expense (credit) of approximately $(0.4) million in 2021, $(3.3) million in 2020 and $2.2 million in 2019 [1]"
+      ],
+      "missing": [
+        "Henry Schein's reported interest expense for Q2 2020 and Q2 2021 (quarterly income statement or MD&A table), which would allow the percentage change to be computed"
+      ],
+      "reason": "None of the passages report Henry Schein's interest expense for any quarter, let alone Q2 2020 or Q2 2021. The Henry Schein passages cover only tax-related interest and accrued interest in [1] and unrelated items."
+    }
+  },
+  "request_key": "d798c119766576f383690d09528913a602aa09cc24853c3d84fefda854289d27",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000587585",
+    "input_tokens": 6760,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 929
+  }
+}

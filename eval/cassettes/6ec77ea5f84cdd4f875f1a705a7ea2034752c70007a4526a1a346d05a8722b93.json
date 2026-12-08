@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FactSet Research had {c1} common shares outstanding at the end of Q1 FY2020, as originally reported [1]. This figure was later restated, and the restated value is not given here.",
+    "caveats": [
+      "Common shares outstanding for Q1 FY2020 was later restated; the figure given is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "37.9 million shares",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2458872966546961542",
+          "fact_ids": [
+            -2458872966546961542
+          ],
+          "type": "expr"
+        },
+        "text": "FactSet Research common shares outstanding at the end of Q1 FY2020, as originally reported: {c1}.",
+        "unit": "shares",
+        "value": "37904178.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6ec77ea5f84cdd4f875f1a705a7ea2034752c70007a4526a1a346d05a8722b93",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000213430",
+    "input_tokens": 422,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 682
+  }
+}

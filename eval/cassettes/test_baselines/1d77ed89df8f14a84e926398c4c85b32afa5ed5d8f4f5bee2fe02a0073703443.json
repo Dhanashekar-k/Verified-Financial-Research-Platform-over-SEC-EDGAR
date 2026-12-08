@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No debt securities are listed as registered under Section 12(b) of the Exchange Act. The only class registered under Section 12(b) on the FY2022 cover page is American Express's common shares (par value $0.20, trading symbol AXP) on the New York Stock Exchange [1]. The cover page also states that no securities are registered under Section 12(g) [1].",
+    "caveats": [
+      "The passages include the FY2022 cover page but no list of the debt securities themselves; the answer rests on the cover page's Section 12(b) and 12(g) disclosures."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p1#0000",
+          "quote": "Common Shares (par value $0.20 per Share) | AXP | New York Stock Exchange",
+          "type": "chunk"
+        },
+        "text": "The only class of American Express securities registered under Section 12(b) and traded on a national exchange as of 2022 is its common shares (par value $0.20, symbol AXP) on the New York Stock Exchange; no debt securities are listed.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p1#0000",
+          "quote": "Securities registered pursuant to section 12(g) of the Act: None",
+          "type": "chunk"
+        },
+        "text": "American Express reported no securities registered under Section 12(g) of the Act.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1d77ed89df8f14a84e926398c4c85b32afa5ed5d8f4f5bee2fe02a0073703443",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000855785",
+    "input_tokens": 12134,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 927
+  }
+}

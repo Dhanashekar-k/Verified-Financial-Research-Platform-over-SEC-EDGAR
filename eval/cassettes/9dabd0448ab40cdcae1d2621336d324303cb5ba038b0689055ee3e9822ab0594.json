@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Baxter International had the highest cash and cash equivalents of the three companies at the end of FY2022, at {c1} [1] (later restated, so the figure shown is as originally filed), against {c2} [2] for IDEXX and {c3} [3] for Pfizer. Baxter's operating income for FY2022 was {c4} [4], also as originally filed after a later restatement.",
+    "caveats": [
+      "Baxter's FY2022 cash and operating income were later restated; the figures used are as originally filed.",
+      "No FY2022 operating income fact was found for Pfizer, so Pfizer's operating income is not given."
+    ],
+    "claims": [
+      {
+        "display": "$1.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5110662527465184011",
+          "fact_ids": [
+            5110662527465184011
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International cash and cash equivalents at the end of FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "1718000000.0000"
+      },
+      {
+        "display": "$112.5 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5179360350201509912",
+          "fact_ids": [
+            5179360350201509912
+          ],
+          "type": "expr"
+        },
+        "text": "IDEXX Laboratories cash and cash equivalents at the end of FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "112546000.0000"
+      },
+      {
+        "display": "$416.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7748072632566005429",
+          "fact_ids": [
+            7748072632566005429
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer cash and cash equivalents at the end of FY2022 was {c3}.",
+        "unit": "USD",
+        "value": "416000000.0000"
+      },
+      {
+        "display": "-$1.9 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5603946964265708376",
+          "fact_ids": [
+            5603946964265708376
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International operating income for FY2022 was {c4}.",
+        "unit": "USD",
+        "value": "-1943000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9dabd0448ab40cdcae1d2621336d324303cb5ba038b0689055ee3e9822ab0594",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000674880",
+    "input_tokens": 1426,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2327
+  }
+}

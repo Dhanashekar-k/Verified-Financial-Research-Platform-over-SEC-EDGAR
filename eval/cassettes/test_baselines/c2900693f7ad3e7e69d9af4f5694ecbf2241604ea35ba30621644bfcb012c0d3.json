@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, the passages indicate MGM paid dividends to common shareholders in 2022. The Board approved a quarterly dividend of $0.0025 per share payable March 15, 2022 [10], and the company said in February 2023 that it was suspending its ongoing dividends [19]. The passages do not give the total 2022 dividend amount.",
+    "caveats": [
+      "The passages do not state the total amount of dividends paid to common shareholders in FY2022, or the exact number of quarterly payments made during the year."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000789570-22-000005#8#0147",
+          "quote": "On February 9, 2022 the Company\u2019s Board of Directors approved a quarterly dividend of $0.0025 per share that will be payable on March 15, 2022 to holders of record on March 10, 2022.",
+          "type": "chunk"
+        },
+        "text": "MGM Resorts paid dividends to common shareholders in FY2022: the Board approved a quarterly dividend payable March 15, 2022, and ongoing dividends were suspended only in February 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$0.0025 per share",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000789570-22-000005#8#0147",
+          "quote": "On February 9, 2022 the Company\u2019s Board of Directors approved a quarterly dividend of $0.0025 per share that will be payable on March 15, 2022 to holders of record on March 10, 2022.",
+          "type": "chunk"
+        },
+        "text": "The quarterly dividend approved for payment on March 15, 2022 was $0.0025 per share.",
+        "unit": "USD/shares",
+        "value": "0.0025"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022_10K#p48#0002",
+          "quote": "On February 8, 2023, we announced that the Board of Directors has determined to suspend the ongoing dividends",
+          "type": "chunk"
+        },
+        "text": "On February 8, 2023, MGM announced that the Board had determined to suspend the ongoing dividends, in favor of share repurchases as its preferred way of returning value to shareholders.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c2900693f7ad3e7e69d9af4f5694ecbf2241604ea35ba30621644bfcb012c0d3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001245485",
+    "input_tokens": 14563,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2000
+  }
+}

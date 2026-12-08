@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AMD's operating margin changed by {c1} from FY2021 to FY2022 [1]. The available filing passages attribute segment operating income increases to higher revenue and improved segment margin, which more than offset higher operating expenses [2].",
+    "caveats": [
+      "No passage explains the drivers of the FY2022 operating margin change; the passage quoted describes Computing and Graphics segment operating income for 2021 compared with 2020",
+      "read from the filing text, not from XBRL",
+      "Operating margin is a useful metric for AMD, so no caveat about its suitability is needed"
+    ],
+    "claims": [
+      {
+        "display": "-16.8 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-963437640886496611 / f:-6726632721678166064) - (f:-6519814778290900249 / f:7517265675616158945)",
+          "fact_ids": [
+            -963437640886496611,
+            -6726632721678166064,
+            -6519814778290900249,
+            7517265675616158945
+          ],
+          "type": "expr"
+        },
+        "text": "AMD's operating margin changed by {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-22-000016#7#0012",
+          "quote": "The increase in operating income was primarily driven by higher revenue and improved margin in the segment which more than offset higher operating expenses.",
+          "type": "chunk"
+        },
+        "text": "The increase in operating income was primarily driven by higher revenue and improved margin in the segment which more than offset higher operating expenses.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "db4817748b5c63e3afca885b88aff8f87d4c902b4358279f68f4f0de0bb8d6e9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001513780",
+    "input_tokens": 15954,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2777
+  }
+}

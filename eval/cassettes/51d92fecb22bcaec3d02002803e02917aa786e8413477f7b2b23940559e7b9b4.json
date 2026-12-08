@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not explain what drove AMD's FY2022 revenue change.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2023 10-K states 2023 net revenue of $22.7 billion, a decrease of 4% compared to 2022 net revenue of $23.6 billion.",
+        "The FY2023 10-K attributes the 2023 decline to lower Client processor sales and lower Gaming semi-custom sales, partly offset by higher Embedded revenue from the Xilinx acquisition and higher Data Center revenue."
+      ],
+      "missing": [
+        "The FY2022 10-K segment discussion of 2022 revenue compared with 2021, including the drivers of the change.",
+        "Numeric results for 2022 and 2021 segment or total net revenue."
+      ],
+      "reason": "No passage explains the drivers of AMD's 2022 net revenue change relative to 2021; the FY2022 10-K passages provided are boilerplate and the revenue-driver passages cover 2023 versus 2022 and 2024 versus 2023."
+    }
+  },
+  "request_key": "51d92fecb22bcaec3d02002803e02917aa786e8413477f7b2b23940559e7b9b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001152030",
+    "input_tokens": 15629,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1395
+  }
+}

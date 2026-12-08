@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report Amcor's full-year fiscal 2023 adjusted EBITDA. The 10-K reconciliation reports fiscal 2023 Adjusted EBIT of 1,608 million dollars [1], which is a different measure.",
+    "caveats": [
+      "Full-year fiscal 2023 adjusted EBITDA was not found in the material; only a three-month June 2023 quarter EBITDA reconciliation was present.",
+      "The figure given is adjusted EBIT, not adjusted EBITDA.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p35#0001",
+          "quote": "Adjusted EBIT | 1,608 | 1,701 | 1,621",
+          "type": "chunk"
+        },
+        "text": "Adjusted EBIT for fiscal 2023 was 1,608 ($ in millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a86191d1f6f2f5e9620085c750a75b4b9941cdf23248e8b23927fdc955bf6654",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002466635",
+    "input_tokens": 40402,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1711
+  }
+}

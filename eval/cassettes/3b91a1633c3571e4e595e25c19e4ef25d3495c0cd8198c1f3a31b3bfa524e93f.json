@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not explain what caused the change in WEC Energy Group's cost of revenue in fiscal 2022. The passages cover revenue by segment and the February 2021 gas cost spike, but not the cost of revenue drivers for 2022.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No cost of revenue figure was computed from XBRL for this question."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Consolidated operating revenues by segment for 2020, 2021, 2022 and 2023 appear in the filing tables.",
+        "The 2023 filing describes operating income drivers at the non-utility energy infrastructure segment for 2023 compared with 2022, including revenue recognized from FERC and PJM settlements.",
+        "The 2022 filing says that extreme Midwest weather in February 2021 temporarily drove the cost of gas purchased for natural gas customers significantly higher, with recovery addressed in Note 26."
+      ],
+      "missing": [
+        "A discussion of cost of revenue, cost of gas, or purchased power for fiscal 2022 compared with fiscal 2021.",
+        "Quantified cost of revenue figures for fiscal 2021 and fiscal 2022 from XBRL or the filing text."
+      ],
+      "reason": "None of the passages explains the drivers of WEC Energy Group's cost of revenue in fiscal 2022, so the question cannot be answered from this material."
+    }
+  },
+  "request_key": "3b91a1633c3571e4e595e25c19e4ef25d3495c0cd8198c1f3a31b3bfa524e93f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001785280",
+    "input_tokens": 30199,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1014
+  }
+}

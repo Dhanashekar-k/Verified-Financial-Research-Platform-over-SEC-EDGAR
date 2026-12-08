@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Welltower's filings do not report a gross profit line for 2022. Computed from the 2022 Consolidated Statements of Comprehensive Income as total revenues less property operating expenses, the figure is {c1} (in thousands of USD) [1].",
+    "caveats": [
+      "Gross profit is not reported by Welltower; this is a proxy computed as total revenues less property operating expenses.",
+      "Read from the filing text, not from XBRL.",
+      "Figures are for the year ended December 31, 2022, as presented in the 2022 Form 10-K, in thousands of USD."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000766704-23-000010#8#0007",
+              "fact_id": null,
+              "number": "5,860,615",
+              "quote": "Total revenues | 5,860,615",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000766704-23-000010#8#0007",
+              "fact_id": null,
+              "number": "3,558,770",
+              "quote": "Property operating expenses | 3,558,770",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total revenues less property operating expenses for the year ended December 31, 2022 was {c1} thousand USD.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "843270ffacab6b8f87d493803cde167e1929353534df71620c0dd741c5c54911",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001649730",
+    "input_tokens": 25338,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1444
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Cigna's working capital for 2022. Computed from the FY2022 balance sheet, total current assets of $30,120 million less total current liabilities of $41,229 million gives working capital of about -$11.1 billion [5]. Passage [20] reports a working capital figure of $10.5 billion, but it comes from a different company's filing, so I did not use it.",
+    "caveats": [
+      "No passage states Cigna's working capital directly; the figure is derived from current assets and current liabilities.",
+      "Passage [20] (working capital of $10.5 billion) belongs to a different company, not The Cigna Group.",
+      "The FY2023 filing restates 2022 current assets as 30,122 and current liabilities as 41,225, which gives about -$11.1 billion as well."
+    ],
+    "claims": [
+      {
+        "display": "-$11.1 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001739940-23-000008#8#0010",
+          "quote": "Total current assets | 30,120 | 36,134",
+          "type": "chunk"
+        },
+        "text": "Cigna Group's working capital at December 31, 2022 was approximately -$11.1 billion (current assets of $30,120 million minus current liabilities of $41,229 million).",
+        "unit": "USD millions",
+        "value": "-11109"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8b3064357ca6711c5a45abe28f8e47ea17fa4f0b04e33a54bb5227a7cf3e1432",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000974935",
+    "input_tokens": 13892,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1052
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Public Service Enterprise Group's operating margin for fiscal 2021 was {c1}, meaning its operating income was negative relative to revenue [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-8.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7779138045358893234 / f:-3894321043253069497",
+          "fact_ids": [
+            7779138045358893234,
+            -3894321043253069497
+          ],
+          "type": "expr"
+        },
+        "text": "Operating margin for PUBLIC SERVICE ENTERPRISE GROUP INC in FY2021 was {c1}.",
+        "unit": "ratio",
+        "value": "-0.08804772680518411849413700885"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ecadb2e30636e7fb19130a5cae3db45f8cced2cfbfa4304dc6b2c3a6efac8de0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000188780",
+    "input_tokens": 314,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 605
+  }
+}

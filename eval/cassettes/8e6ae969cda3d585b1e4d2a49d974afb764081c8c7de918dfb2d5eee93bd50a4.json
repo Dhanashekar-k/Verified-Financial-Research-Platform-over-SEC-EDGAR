@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net income' as the net income figure reported for fiscal 2021.",
+      "The catalog holds one net income figure per year, so the as-first-filed and restated figures may need to be taken from the filing text."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "CVS Health"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [
+      "restatement of net income",
+      "as originally filed versus restated net income"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "8",
+      "7"
+    ]
+  },
+  "request_key": "8e6ae969cda3d585b1e4d2a49d974afb764081c8c7de918dfb2d5eee93bd50a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000151845",
+    "input_tokens": 51,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 476
+  }
+}

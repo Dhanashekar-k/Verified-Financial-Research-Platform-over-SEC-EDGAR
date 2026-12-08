@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read retention ratio as one minus the dividend payout ratio (dividends paid over net income), so the answer is 1 minus the payout ratio.",
+      "Read net income attributable to shareholders as net income."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "General Mills"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "payout_ratio"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e831dcd74e0920ecd9e3b4cbb700cb208efd793fd44a70c5ec55571fd3c13a14",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000244745",
+    "input_tokens": 104,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 837
+  }
+}

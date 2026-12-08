@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Emerson Electric's days sales outstanding for fiscal 2023, using the average of beginning and ending accounts receivable over revenue, was 66.5 days [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "66.5 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(365 * ((f:-7271614882356351017 + f:-7364184484956962435) / 2)) / f:4808707852029567392",
+          "fact_ids": [
+            -7271614882356351017,
+            -7364184484956962435,
+            4808707852029567392
+          ],
+          "type": "expr"
+        },
+        "text": "Emerson Electric's days sales outstanding for FY2023 was 66.5 days.",
+        "unit": "ratio",
+        "value": "66.50148367952522255192878338"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "05bff5a420b43487d2f6b2beebe5659c938de8fc08da102a890e44c26ecf1e10",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000187385",
+    "input_tokens": 342,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 606
+  }
+}

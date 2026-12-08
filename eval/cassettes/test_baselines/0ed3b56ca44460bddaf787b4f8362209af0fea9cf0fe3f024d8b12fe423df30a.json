@@ -1,0 +1,105 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Jacobs said that as of October 2, 2020 it had about $1.2 billion of outstanding borrowings under its Revolving Credit Facility and 2020 Term Loan Facility, which bear variable rates [56]. It entered swap agreements with a notional value of $911.5 million to convert that variable-rate debt to fixed, leaving $267.1 million exposed to variable interest rate risk [56]. A 1.00% rise in floating rates would have increased interest expense for fiscal 2020 by approximately $12.2 million [57]. On foreign currency, Jacobs said it sometimes enters into foreign exchange contracts to limit exposure when contract costs are incurred in currencies other than the functional currency [57]. It had $521.5 million in notional value of exchange rate sensitive instruments at October 2, 2020 [57].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$12.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0001",
+          "quote": "If floating interest rates had increased by 1.00%, our interest expense for the year ended October 2, 2020 would have increased by approximately $12.2 million.",
+          "type": "chunk"
+        },
+        "text": "A 1.00% increase in floating interest rates would have increased fiscal 2020 interest expense by approximately $12.2 million.",
+        "unit": "USD millions",
+        "value": "12.2"
+      },
+      {
+        "display": "$1.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0000",
+          "quote": "As of October 2, 2020, we had an aggregate of $1.2 billion in outstanding borrowings under our Revolving Credit Facility and 2020 Term Loan Facility.",
+          "type": "chunk"
+        },
+        "text": "As of October 2, 2020, Jacobs had about $1.2 billion of outstanding borrowings under its Revolving Credit Facility and 2020 Term Loan Facility, subject to variable interest rates.",
+        "unit": "USD billions",
+        "value": "1.2"
+      },
+      {
+        "display": "$911.5 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0000",
+          "quote": "we have entered into swap agreements with an aggregate notional value of $911.5 million",
+          "type": "chunk"
+        },
+        "text": "Swap agreements with a notional value of $911.5 million converted variable-rate liabilities to fixed-rate liabilities.",
+        "unit": "USD millions",
+        "value": "911.5"
+      },
+      {
+        "display": "$267.1 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0000",
+          "quote": "leaving $267.1 million in principal amount subject to variable interest rate risk",
+          "type": "chunk"
+        },
+        "text": "$267.1 million in principal amount remained subject to variable interest rate risk after the swaps.",
+        "unit": "USD millions",
+        "value": "267.1"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0001",
+          "quote": "In situations where our operations incur contract costs in currencies other than their functional currency, we sometimes enter into foreign exchange contracts to limit our exposure to fluctuating foreign currencies.",
+          "type": "chunk"
+        },
+        "text": "Jacobs sometimes enters into foreign exchange contracts to limit its exposure when contract costs are incurred in currencies other than the functional currency.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$521.5 million",
+        "id": "c6",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0001",
+          "quote": "The Company has $521.5 million in notional value of exchange rate sensitive instruments at October 2, 2020.",
+          "type": "chunk"
+        },
+        "text": "Jacobs had $521.5 million in notional value of exchange rate sensitive instruments at October 2, 2020.",
+        "unit": "USD millions",
+        "value": "521.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0ed3b56ca44460bddaf787b4f8362209af0fea9cf0fe3f024d8b12fe423df30a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002119135",
+    "input_tokens": 30271,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2353
+  }
+}

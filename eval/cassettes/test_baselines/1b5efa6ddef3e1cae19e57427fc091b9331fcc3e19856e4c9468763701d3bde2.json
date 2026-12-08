@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages don't contain capital expenditure figures for CVS Health or Target, so I can't say which company spent more in fiscal 2021 or the size of the gap.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "CVS Health's FY2021 net income attributable to CVS Health was $7,910 million [4]",
+        "CVS Health's FY2021 common stock dividends were $2,644 million [21]"
+      ],
+      "missing": [
+        "CVS Health's fiscal 2021 capital expenditures, from its consolidated statement of cash flows",
+        "Target's fiscal 2021 capital expenditures, from its 10-K",
+        "Confirmation of the fiscal year definition for each company, to compare like periods"
+      ],
+      "reason": "The passages contain no capital expenditure figures for CVS Health in fiscal 2021, and they contain no information about Target at all."
+    }
+  },
+  "request_key": "1b5efa6ddef3e1cae19e57427fc091b9331fcc3e19856e4c9468763701d3bde2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000681385",
+    "input_tokens": 11081,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 440
+  }
+}

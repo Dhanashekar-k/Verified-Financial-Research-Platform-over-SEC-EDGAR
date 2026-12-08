@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as each balance sheet shows them."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "CINTAS CORP"
+      },
+      {
+        "cik": null,
+        "mention": "ALBEMARLE CORP"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "2e8ad1df618a7308ebeae189b5aca1d113a8ff80f3113145907bab6cfd134d71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000140745",
+    "input_tokens": 109,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 420
+  }
+}

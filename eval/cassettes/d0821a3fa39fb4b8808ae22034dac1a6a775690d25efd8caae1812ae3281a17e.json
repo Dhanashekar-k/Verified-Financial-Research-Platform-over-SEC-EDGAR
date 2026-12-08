@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's FY2019 net income attributable to shareholders was {c1} million USD [1].",
+    "caveats": [
+      "Net income is taken from the XBRL net_income fact for FY2019 as the figure attributable to shareholders; the income statement is the stated basis."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -748318219028665597,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Amazon's FY2019 net income attributable to shareholders, in USD millions, is {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d0821a3fa39fb4b8808ae22034dac1a6a775690d25efd8caae1812ae3281a17e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000264530",
+    "input_tokens": 249,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 921
+  }
+}

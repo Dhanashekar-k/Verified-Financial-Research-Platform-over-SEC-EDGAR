@@ -1,0 +1,103 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cash dividends paid on common stock decreased by {c1} from 2022 to 2023 [1], a change of {c2} [2]. The underlying 2022 and 2023 amounts are reported in the cash flow statement [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The percentage change is measured from the 2022 amount.",
+      "The dollar and percentage changes are computed from the cash flow statement figures, which are stated in millions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000831259-24-000011#8#0013",
+              "fact_id": null,
+              "number": "863",
+              "quote": "Common stock | (863) | (866) | (331)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000831259-24-000011#8#0013",
+              "fact_id": null,
+              "number": "866",
+              "quote": "Common stock | (863) | (866) | (331)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The dollar change in cash dividends paid on common stock from 2022 to 2023 was {c1}.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000831259-24-000011#8#0013",
+              "fact_id": null,
+              "number": "863",
+              "quote": "Common stock | (863) | (866) | (331)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000831259-24-000011#8#0013",
+              "fact_id": null,
+              "number": "866",
+              "quote": "Common stock | (863) | (866) | (331)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The percentage change in cash dividends paid on common stock from 2022 to 2023 was {c2}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000831259-24-000011#8#0013",
+          "quote": "Common stock | (863) | (866) | (331)",
+          "type": "chunk"
+        },
+        "text": "Cash dividends paid on common stock were (863) million in 2023 and (866) million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c2a5e344b468aedd2b3c29d66e9ae1c788f51219cd92cef5b70ccce9f8e6a98a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002041830",
+    "input_tokens": 24335,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3213
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's interest expense fell 39.2% from Q2 FY2020 to Q2 FY2021, as originally filed [1]. In dollar terms, that is a decrease of $4.1 million [2]. The Q2 FY2021 figure was later restated to $7.0 million [3]; the change above uses the originally filed figure.",
+    "caveats": [
+      "Q2 FY2021 interest expense was restated; the percentage and dollar change use the figures as originally filed.",
+      "Growth is measured from Q2 FY2020."
+    ],
+    "claims": [
+      {
+        "display": "-39.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:4418439372295142192 - f:8177878582582543612) / f:8177878582582543612",
+          "fact_ids": [
+            4418439372295142192,
+            8177878582582543612
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense for Q2 FY2021 fell 39.2% from Q2 FY2020 as originally filed.",
+        "unit": "ratio",
+        "value": "-0.3919511729925615105855426283"
+      },
+      {
+        "display": "-$4.1 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4418439372295142192 - f:8177878582582543612",
+          "fact_ids": [
+            4418439372295142192,
+            8177878582582543612
+          ],
+          "type": "expr"
+        },
+        "text": "The change in interest expense from Q2 FY2020 to Q2 FY2021 as originally filed was a decrease of $4.1 million.",
+        "unit": "USD",
+        "value": "-4110000.0000"
+      },
+      {
+        "display": "$7.0 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2140144234038597694",
+          "fact_ids": [
+            2140144234038597694
+          ],
+          "type": "expr"
+        },
+        "text": "Restated, Q2 FY2021 interest expense is $7.0 million.",
+        "unit": "USD",
+        "value": "7000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "984de99fd18ec4d627b8aaaa39e44f7ebbb7092e15d7c9834fa7512db4396ba4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000495085",
+    "input_tokens": 886,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1728
+  }
+}

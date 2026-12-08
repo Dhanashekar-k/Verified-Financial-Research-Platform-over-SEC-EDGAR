@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'sort lowest to highest' as ordering the companies by revenue in ascending order."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Vulcan Materials"
+      },
+      {
+        "cik": null,
+        "mention": "Freeport-McMoRan"
+      },
+      {
+        "cik": null,
+        "mention": "Occidental Petroleum"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "34b6574ad573a451c80440ba66e8f171c1ffb3bbd42bf9dfa61f21157a19d48c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000128345",
+    "input_tokens": 76,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 377
+  }
+}

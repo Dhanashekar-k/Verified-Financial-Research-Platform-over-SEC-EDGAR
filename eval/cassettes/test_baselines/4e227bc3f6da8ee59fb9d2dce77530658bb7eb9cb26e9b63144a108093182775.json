@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None of them names Fidelity National Information Services, Inc. (FIS), so I can't tie any selling, general and administrative figure to it. Two passages from different filings (FY2021 and FY2022 10-Ks, chunk 0000063754) both report fiscal 2021 SG&A of $1,404.1 million with the same value, but they don't name the company, and the figure is not shown as restated.",
+    "caveats": [
+      "Passages were matched to the question only by content; no passage names FIS."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages from the FY2021 and FY2022 10-Ks of the filer with chunk_id 0000063754 report fiscal 2021 selling, general & administrative expense of $1,404.1 million, the same value in both filings, with no restatement shown.",
+        "Other passages report fiscal 2021 SG&A figures for other companies, none identified as FIS."
+      ],
+      "missing": [
+        "A passage from FIS's own filings (or a document identifying FIS) giving its fiscal 2021 SG&A as originally filed.",
+        "A passage from a later FIS filing showing the restated fiscal 2021 SG&A figure and the restatement note."
+      ],
+      "reason": "The passages do not identify Fidelity National Information Services, Inc. (FIS), and none gives a restated fiscal 2021 SG&A figure for it."
+    }
+  },
+  "request_key": "4e227bc3f6da8ee59fb9d2dce77530658bb7eb9cb26e9b63144a108093182775",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000564135",
+    "input_tokens": 6391,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 909
+  }
+}

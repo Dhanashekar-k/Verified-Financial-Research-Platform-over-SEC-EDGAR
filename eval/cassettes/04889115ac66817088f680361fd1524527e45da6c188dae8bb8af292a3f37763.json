@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block's total current assets for FY2021 were originally reported at $10.5 billion [1]. That figure was later restated to $11.6 billion [2].",
+    "caveats": [
+      "FY2021 total current assets were restated; the originally reported figure is shown first and the latest restated figure second."
+    ],
+    "claims": [
+      {
+        "display": "$10.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8614881025957141590",
+          "fact_ids": [
+            8614881025957141590
+          ],
+          "type": "expr"
+        },
+        "text": "Block's total current assets for FY2021, as originally reported, were $10.5 billion.",
+        "unit": "USD",
+        "value": "10520928000.0000"
+      },
+      {
+        "display": "$11.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8956022490975129387",
+          "fact_ids": [
+            -8956022490975129387
+          ],
+          "type": "expr"
+        },
+        "text": "Block's total current assets for FY2021, as later restated, were $11.6 billion.",
+        "unit": "USD",
+        "value": "11621524000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "04889115ac66817088f680361fd1524527e45da6c188dae8bb8af292a3f37763",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001313385",
+    "input_tokens": 20717,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1035
+  }
+}

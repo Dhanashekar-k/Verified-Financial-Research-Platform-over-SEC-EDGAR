@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages give noncurrent long-term debt and total stockholders' equity at December 31, 2022, but not a current debt figure, so the requested debt-to-equity ratio cannot be completed. The 2022 long-term debt is in [1] and the 2022 stockholders' equity is in [2]. The current debt line is not in the material, so no ratio is computed.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Current debt is not shown in the passages, so the full (current debt plus long-term debt) / equity ratio is not computed.",
+      "The 2022 figures are the prior-year column of the December 31, 2023 balance sheet."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#8#0007",
+          "quote": "LONG-TERM DEBT | 39,345 | 247,245",
+          "type": "chunk"
+        },
+        "text": "Long-term debt was 247,245 at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#8#0007",
+          "quote": "Total stockholders\u2019 equity | 1,277,829 | 999,923",
+          "type": "chunk"
+        },
+        "text": "Total stockholders\u2019 equity was 999,923 at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "93e14eed37228c495f2b83a3a0e6e3bd296180c4f7c9ab4ab35ee38edae58a24",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001416330",
+    "input_tokens": 15020,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2574
+  }
+}

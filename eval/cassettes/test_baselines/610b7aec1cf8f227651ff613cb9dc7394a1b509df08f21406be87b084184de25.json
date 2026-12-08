@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a full ranking by 2023 capital expenditures. Occidental's 2023 oil and gas capital expenditures were about $5.0 billion [11]. For EQT, the only 2023 figure is a plan from its FY2022 filing, $1.7 to $1.9 billion in total capital expenditures, not an actual [13]. No passage gives Vulcan Materials' 2023 capital expenditures or any figure for Expand Energy.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Occidental: 2023 oil and gas capital expenditures were approximately $5.0 billion [11].",
+        "EQT: its FY2022 filing expected 2023 total capital expenditures of approximately $1.7 to $1.9 billion, excluding noncontrolling interests and acquisitions [13]. This is a plan, not an actual.",
+        "Vulcan Materials: passages give only later guidance (2025 capital spending of $750 to $800 million [7]) and 2022 guidance [3], with no 2023 figure.",
+        "Expand Energy: no passage mentions the company or its capital expenditures."
+      ],
+      "missing": [
+        "Vulcan Materials' actual 2023 capital expenditures (e.g., from its FY2023 10-K).",
+        "Expand Energy's 2023 capital expenditures.",
+        "EQT's actual 2023 capital expenditures (from its FY2023 10-K).",
+        "Occidental's consolidated 2023 capital expenditures, to compare on the same basis as the other companies."
+      ],
+      "reason": "The passages do not give 2023 actual capital expenditures for Vulcan Materials or Expand Energy, and the EQT figure is a forward plan from a prior-year filing, so a reliable ranking of all four companies cannot be made."
+    }
+  },
+  "request_key": "610b7aec1cf8f227651ff613cb9dc7394a1b509df08f21406be87b084184de25",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001060685",
+    "input_tokens": 13837,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1406
+  }
+}

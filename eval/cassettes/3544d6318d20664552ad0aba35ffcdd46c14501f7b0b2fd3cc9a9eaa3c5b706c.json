@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities increased $664 million [1], from $2,468 million in fiscal 2022 to $3,132 million in fiscal 2023, a change of {c2} percent [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The fiscal 2022 figure of $2,468 million is as reported in the fiscal 2023 filing; the fiscal 2022 filing describes it as net cash provided by continuing operating activities."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-23-018833#7#0052",
+          "quote": "Net cash provided by operating activities increased $664 million to $3,132 million in fiscal 2023 as compared to $2,468 million in fiscal 2022",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities increased $664 million from fiscal 2022 to fiscal 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0001558370-23-018833#7#0052",
+              "fact_id": null,
+              "number": "3,132",
+              "quote": "$3,132 million in fiscal 2023",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001558370-23-018833#7#0052",
+              "fact_id": null,
+              "number": "2,468",
+              "quote": "$2,468 million in fiscal 2022",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The percentage change in net cash provided by operating activities from fiscal 2022 to fiscal 2023 is {c2} percent.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3544d6318d20664552ad0aba35ffcdd46c14501f7b0b2fd3cc9a9eaa3c5b706c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001452130",
+    "input_tokens": 17171,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2287
+  }
+}

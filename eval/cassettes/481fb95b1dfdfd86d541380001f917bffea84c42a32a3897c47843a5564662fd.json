@@ -1,0 +1,118 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not give Expand Energy's actual 2022 capital spending. They give a 2022 forecast of $1.5 - $1.8 billion [2] against 2021 capital spending of $746 million [1]. Measured against the low end of the forecast, the projected change is {c3} [3]; against the high end it is {c4} [4]. These are projected changes, not actual ones.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The 2022 figure is a forecast range, not actual 2022 capital spending, so the changes shown are projected.",
+      "Actual 2022 capital expenditures are not in the passages.",
+      "The passages are from Chesapeake Energy Corporation filings; the name Expand Energy does not appear in them."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000895126-22-000029#1A#0012",
+          "quote": "our 2021 capital spending level of $746 million",
+          "type": "chunk"
+        },
+        "text": "Capital spending in 2021 was $746 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000895126-22-000029#1A#0012",
+          "quote": "Our forecasted 2022 capital expenditures, inclusive of capitalized interest, are $1.5 - $1.8 billion",
+          "type": "chunk"
+        },
+        "text": "Forecasted 2022 capital expenditures are $1.5 - $1.8 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2-1",
+          "inputs": [
+            {
+              "chunk_id": "0000895126-22-000029#1A#0012",
+              "fact_id": null,
+              "number": "1.5",
+              "quote": "are $1.5 - $1.8 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000895126-22-000029#1A#0012",
+              "fact_id": null,
+              "number": "746",
+              "quote": "2021 capital spending level of $746 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Projected change from 2021 to the low end of the 2022 forecast: {c3}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2-1",
+          "inputs": [
+            {
+              "chunk_id": "0000895126-22-000029#1A#0012",
+              "fact_id": null,
+              "number": "1.8",
+              "quote": "$1.5 - $1.8 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000895126-22-000029#1A#0012",
+              "fact_id": null,
+              "number": "746",
+              "quote": "2021 capital spending level of $746 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Projected change from 2021 to the high end of the 2022 forecast: {c4}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "481fb95b1dfdfd86d541380001f917bffea84c42a32a3897c47843a5564662fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002191030",
+    "input_tokens": 27759,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3125
+  }
+}

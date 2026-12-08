@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not report whether American Express retained Card Members in 2022. It describes investments aimed at retaining existing Card Members [1], but it gives no outcome for those investments and says there can be no assurance they will continue to be effective [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No 2022 Card Member retention or attrition figure is given in the material",
+      "The passages describe retention efforts and risk, not whether retention was achieved in 2022"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p29#0001",
+          "quote": "We have been investing in a number of growth initiatives, including to attract new Card Members, retain existing Card Members and capture a greater share of customers\u2019 total spending and borrowings.",
+          "type": "chunk"
+        },
+        "text": "American Express has been investing in growth initiatives to retain existing Card Members.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p29#0001",
+          "quote": "There can be no assurance that our investments will continue to be effective, particularly as consumer and business behaviors continue to change.",
+          "type": "chunk"
+        },
+        "text": "The company states there can be no assurance that its investments will continue to be effective.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "26aa586d6b309582bc09a6ac79bd745e04642f25dcb41ebf06cf25c8226e5e8e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002410085",
+    "input_tokens": 37506,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2064
+  }
+}

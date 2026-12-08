@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not state Jacobs Solutions' stockholders' equity for fiscal 2022.",
+    "caveats": [
+      "The question's measure could not be computed from XBRL facts."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages cover fiscal 2022 share repurchases, acquisitions such as StreetLight, BlackLynx and PA Consulting, and the 2022 holding company reorganization, but none gives total stockholders' equity."
+      ],
+      "missing": [
+        "A balance sheet figure for total stockholders' equity as of fiscal year-end 2022 (XBRL StockholdersEquity or the consolidated balance sheet in the Form 10-K for fiscal 2022)."
+      ],
+      "reason": "No NUMERIC RESULTS were computed for equity and no passage reports a fiscal 2022 stockholders' equity balance."
+    }
+  },
+  "request_key": "c104156a17243ea90fdb6b7f52e6e55fc7f90ca8b57c9d6cac45000148245813",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000988530",
+    "input_tokens": 15629,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 741
+  }
+}

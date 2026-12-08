@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages cannot support this ordering. The only FY2022 cost of revenue figure is CBRE's: $24,239 million [19]. The passages give no FY2022 cost of revenue for Cboe Global Markets, Welltower, or Nasdaq, so the four companies cannot be ranked.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "CBRE Group, Inc. FY2022 cost of revenue was 24,239 (USD millions) [19]."
+      ],
+      "missing": [
+        "FY2022 cost of revenue for Cboe Global Markets, Inc.",
+        "FY2022 cost of revenue for Welltower Inc.",
+        "FY2022 cost of revenue for Nasdaq, Inc."
+      ],
+      "reason": "The passages give FY2022 cost of revenue only for CBRE Group, Inc. and contain no FY2022 cost of revenue figures for Cboe Global Markets, Inc., Welltower Inc., or Nasdaq, Inc., so the requested ordering cannot be determined."
+    }
+  },
+  "request_key": "bf430df20c12f3a8dc46e452f24ffb423adea7b23c1e607224a806f86c7aab5d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000705935",
+    "input_tokens": 10737,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 607
+  }
+}

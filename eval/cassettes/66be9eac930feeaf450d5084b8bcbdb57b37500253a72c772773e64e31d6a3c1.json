@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not support ranking these four companies by noncurrent long-term debt at the end of fiscal 2021. The passages give Hasbro's current portion of long-term debt and 3M's total debt, but no noncurrent long-term debt figure for any of the four, and no passage for McCormick or a balance-sheet figure for Aptiv.",
+    "caveats": [
+      "Rule 9 applies: no figure was computed from XBRL for this measure, and the passages do not supply it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Hasbro's long-term debt note and its current portion of long-term debt at the end of fiscal 2021 are referenced, but the noncurrent total is not stated.",
+        "3M's total debt at the end of fiscal 2021 is referenced, but its current portion is not stated.",
+        "Aptiv's 2021 debt redemptions are described, but no balance-sheet debt amount is given.",
+        "No McCormick passage is provided."
+      ],
+      "missing": [
+        "Noncurrent long-term debt at December 31, 2021 for each of the four companies from the balance sheet or XBRL data.",
+        "Current portion of long-term debt for 3M and Aptiv at December 31, 2021.",
+        "Any McCormick & Co debt figures for fiscal 2021."
+      ],
+      "reason": "None of the provided material states noncurrent long-term debt at the end of fiscal 2021 for Hasbro, Aptiv, McCormick or 3M, so no ranking can be made."
+    }
+  },
+  "request_key": "66be9eac930feeaf450d5084b8bcbdb57b37500253a72c772773e64e31d6a3c1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000972780",
+    "input_tokens": 13984,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1007
+  }
+}

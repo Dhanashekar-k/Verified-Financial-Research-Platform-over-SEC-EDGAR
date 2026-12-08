@@ -1,0 +1,121 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "HCA's revenue increased over FY2020 to FY2023, so the overall direction is increasing. Revenue rose from $51.533 billion in 2020 to $58.752 billion in 2021 (up 14.0%) [1][24], then grew 2.5% in 2022 and 7.9% in 2023 [22]. Applying those growth rates gives roughly $64.98 billion for 2023, which is the peak year in this window. Revenue increased in three years: 2021, 2022 and 2023.",
+    "caveats": [
+      "The passages give absolute revenue only for 2020 and 2021. The 2022 and 2023 levels are derived from the reported growth rates, so the peak-year figure is an estimate."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001193125-22-046707#7#0036",
+          "quote": "Revenues increased 14.0% to $58.752 billion for 2021 from $51.533 billion for 2020.",
+          "type": "chunk"
+        },
+        "text": "HCA Healthcare's revenue trended upward from FY2020 to FY2023, so the overall direction is increasing.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$58.752 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-22-046707#7#0036",
+          "quote": "Revenues increased 14.0% to $58.752 billion for 2021 from $51.533 billion for 2020.",
+          "type": "chunk"
+        },
+        "text": "HCA Healthcare's revenue was $58.752 billion for 2021.",
+        "unit": "USD billions",
+        "value": "58.752"
+      },
+      {
+        "display": "2.5%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-016524#7#0028",
+          "quote": "Revenues | 7.9% | 2.5% | 14.0%",
+          "type": "chunk"
+        },
+        "text": "HCA Healthcare's revenue grew 2.5% in 2022 compared to 2021.",
+        "unit": "percent",
+        "value": "2.5"
+      },
+      {
+        "display": "7.9%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-016524#7#0028",
+          "quote": "Revenues | 7.9% | 2.5% | 14.0%",
+          "type": "chunk"
+        },
+        "text": "HCA Healthcare's revenue grew 7.9% in 2023 compared to 2022.",
+        "unit": "percent",
+        "value": "7.9"
+      },
+      {
+        "display": "about $64.98 billion",
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001193125-22-046707#7#0036",
+          "quote": "Revenues increased 14.0% to $58.752 billion for 2021 from $51.533 billion for 2020.",
+          "type": "chunk"
+        },
+        "text": "Applying the 2022 and 2023 growth rates to 2021 revenue gives roughly $64.98 billion for 2023.",
+        "unit": "USD billions",
+        "value": "64.978"
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-016524#7#0028",
+          "quote": "Revenues | 7.9% | 2.5% | 14.0%",
+          "type": "chunk"
+        },
+        "text": "FY2023 is the peak year of revenue in the FY2020 to FY2023 window.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-016524#7#0028",
+          "quote": "Revenues | 7.9% | 2.5% | 14.0%",
+          "type": "chunk"
+        },
+        "text": "Revenue increased in three of the years from FY2020 to FY2023 (2021, 2022 and 2023).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2fba55b26930eb7cb0220e90906c79fd609b0213c39e353aa56f35c5e80ecd29",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001364435",
+    "input_tokens": 11967,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2995
+  }
+}

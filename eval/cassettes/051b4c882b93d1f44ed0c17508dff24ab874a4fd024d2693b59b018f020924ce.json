@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the year before' as fiscal 2021, keeping the same four companies and the net income metric."
+    ],
+    "companies": [
+      {
+        "cik": 900075,
+        "mention": "COPART INC"
+      },
+      {
+        "cik": 64803,
+        "mention": "CVS HEALTH Corp"
+      },
+      {
+        "cik": 60667,
+        "mention": "LOWES COMPANIES INC"
+      },
+      {
+        "cik": 935703,
+        "mention": "DOLLAR TREE, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "051b4c882b93d1f44ed0c17508dff24ab874a4fd024d2693b59b018f020924ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000131170",
+    "input_tokens": 281,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 343
+  }
+}

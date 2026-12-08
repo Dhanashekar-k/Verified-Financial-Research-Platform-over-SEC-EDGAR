@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lennar's dividend payout ratio for fiscal year 2023, calculated as common dividends paid divided by net income, was {c1} [1]. Dividing the common dividends paid by net income gives this ratio.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "10.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5793292538757739683 / f:-517181442040809099",
+          "fact_ids": [
+            5793292538757739683,
+            -517181442040809099
+          ],
+          "type": "expr"
+        },
+        "text": "Lennar's FY2023 dividend payout ratio (common dividends paid divided by net income) is {c1}.",
+        "unit": "ratio",
+        "value": "0.1093205020882257279464244228"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "76f4c7f1c178de537233973dadcb7da5804705bae099f6accf341526795b2153",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000198430",
+    "input_tokens": 282,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 650
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Rollins' net income for fiscal 2021 or 2022, so the three-year trend cannot be determined. They do show 2020 net income of $260.8 million [2][9], up from $203.3 million in 2019 [2][9]. For 2021 and 2022 they give only income before income taxes: $474.8 million in 2021, up 33.9% from $354.7 million [13], and $498.9 million in 2022, up 3.4% from $482.5 million [8]. Pre-tax income is not net income, so no increase count, peak year, or trend direction can be stated.",
+    "caveats": [
+      "Passages 15, 18, 19 and 21 report net income for other companies (different CIK numbers) and were not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Rollins 2020 net income was $260.8 million, an increase of $57.5 million (28.3%) from $203.3 million in 2019 (passage 2; consolidated statement of income, passage 9)",
+        "Rollins 2021 income before income taxes was $474.8 million, up 33.9% from $354.7 million in the prior year (passage 13)",
+        "Rollins 2022 income before income taxes was $498.9 million, up 3.4% from $482.5 million in the prior year (passage 8)"
+      ],
+      "missing": [
+        "Rollins consolidated net income for fiscal 2021 and fiscal 2022 (for example, the FY2021 or FY2022 consolidated statements of income)"
+      ],
+      "reason": "Net income for fiscal 2021 and 2022 is not in the passages, so the 2020-2022 trend, the peak year and the count of year-over-year increases cannot be determined."
+    }
+  },
+  "request_key": "378323a204975d31ad0944899d0f594eddec78e0412960bf03f712ae09f8a0f8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000783285",
+    "input_tokens": 9309,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1202
+  }
+}

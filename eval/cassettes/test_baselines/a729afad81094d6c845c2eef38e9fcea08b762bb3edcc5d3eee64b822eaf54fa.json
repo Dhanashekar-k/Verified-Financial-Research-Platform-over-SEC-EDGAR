@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2020 free cash flow, calculated as net cash provided by operating activities ($3,676.2 million) minus purchases of land, buildings, and equipment ($460.8 million), is $3,215.4 million [52][37].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3,215.4 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2020_10K#p52",
+          "quote": "Net cash provided by operating activities",
+          "type": "chunk"
+        },
+        "text": "General Mills' FY2020 free cash flow (cash from operations minus capex) was $3,215.4 million.",
+        "unit": "USD millions",
+        "value": "3215.4"
+      },
+      {
+        "display": "$3,676.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2020_10K#p52",
+          "quote": "Net cash provided by operating activities \n 3,676.2",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities in fiscal 2020 was $3,676.2 million.",
+        "unit": "USD millions",
+        "value": "3676.2"
+      },
+      {
+        "display": "$460.8 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2020_10K#p52",
+          "quote": "Purchases of land, buildings, and equipment \n (460.8)",
+          "type": "chunk"
+        },
+        "text": "Purchases of land, buildings, and equipment (capex) in fiscal 2020 were $460.8 million.",
+        "unit": "USD millions",
+        "value": "460.8"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a729afad81094d6c845c2eef38e9fcea08b762bb3edcc5d3eee64b822eaf54fa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.042566675",
+    "input_tokens": 167050,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 574
+  }
+}

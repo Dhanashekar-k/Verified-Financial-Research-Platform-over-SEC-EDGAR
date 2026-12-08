@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages cannot support a ranking. None of them gives 2022 SG&A expense for Intercontinental Exchange, Cigna Group, or Humana. The only 2022 SG&A figure is $19,779 million [17], from a filing that does not name its company, so it cannot be attributed to any of the three.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "A 2022 SG&A expense of $19,779 million appears in a filing whose company is not named in the passages [17]."
+      ],
+      "missing": [
+        "2022 SG&A expense for Intercontinental Exchange",
+        "2022 SG&A expense for Cigna Group",
+        "2022 SG&A expense for Humana"
+      ],
+      "reason": "The passages do not give 2022 SG&A expense for Intercontinental Exchange, Cigna Group, or Humana, so the three companies cannot be ranked."
+    }
+  },
+  "request_key": "7bd1722e8288b7972cef88cc2803ac9d56fd6a287ba2fe60da625c432ad76645",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000706335",
+    "input_tokens": 10090,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 738
+  }
+}

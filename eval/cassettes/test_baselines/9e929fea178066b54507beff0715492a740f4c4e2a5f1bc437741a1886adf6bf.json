@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Amcor's gross margin did not improve in FY2023. Gross profit as a percentage of net sales fell to 18.5% from 19.4% in FY2022, a decline of about 0.9 percentage points [33]. Gross profit fell by $95 million, or 3%, and the company attributed the margin decline mainly to the pass-through of higher raw material costs, which inflates net sales, and to the impact of disposed operations [33]. Gross margin is a useful metric for Amcor, since it reports gross profit and cost of sales as a regular line item on its income statement.",
+    "caveats": [
+      "Gross margin is affected by raw material pass-through, so the reported percentage is partly a presentation effect and not only an operating-efficiency signal."
+    ],
+    "claims": [
+      {
+        "display": "18.5%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p33",
+          "quote": "Gross profit as a percentage of sales decreased to 18.5% in fiscal",
+          "type": "chunk"
+        },
+        "text": "Amcor's gross profit as a percentage of net sales was 18.5% in fiscal year 2023.",
+        "unit": "percent",
+        "value": "18.5"
+      },
+      {
+        "display": "-0.9 percentage points",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p33",
+          "quote": "Gross profit as a percentage of sales decreased to 18.5% in fiscal",
+          "type": "chunk"
+        },
+        "text": "Amcor's gross margin declined by about 0.9 percentage points, from 19.4% in FY2022 to 18.5% in FY2023, so it did not improve.",
+        "unit": "percent",
+        "value": "-0.9"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p33",
+          "quote": "Gross profit decreased by $95 million, or 3%, in fiscal year 2023, compared to fiscal year 2022.",
+          "type": "chunk"
+        },
+        "text": "Gross profit decreased by $95 million, or 3%, in fiscal year 2023 compared to fiscal year 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p33",
+          "quote": "mainly from the impact on the calculation from the pass-through of higher raw material costs",
+          "type": "chunk"
+        },
+        "text": "The decline in gross margin was mainly due to the impact on the calculation from the pass-through of higher raw material costs and the impact of disposed operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9e929fea178066b54507beff0715492a740f4c4e2a5f1bc437741a1886adf6bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.045690425",
+    "input_tokens": 170300,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2423
+  }
+}

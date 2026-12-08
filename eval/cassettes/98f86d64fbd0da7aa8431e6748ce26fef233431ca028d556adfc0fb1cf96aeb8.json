@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Phillips 66's income tax expense fell {c1} from Q1 FY2023 to Q1 FY2024 [1], a change of {c2} [2].",
+    "caveats": [
+      "Percentage change is measured from Q1 FY2023 as the base period."
+    ],
+    "claims": [
+      {
+        "display": "-64.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2233338279184729060 - f:6231538105591434986) / f:6231538105591434986",
+          "fact_ids": [
+            2233338279184729060,
+            6231538105591434986
+          ],
+          "type": "expr"
+        },
+        "text": "Phillips 66 income tax expense growth in Q1 FY2024, measured from Q1 FY2023: {c1}",
+        "unit": "ratio",
+        "value": "-0.6463414634146341463414634146"
+      },
+      {
+        "display": "-$371.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2233338279184729060 - f:6231538105591434986",
+          "fact_ids": [
+            2233338279184729060,
+            6231538105591434986
+          ],
+          "type": "expr"
+        },
+        "text": "Phillips 66 income tax expense change from Q1 FY2023 to Q1 FY2024: {c2}",
+        "unit": "USD",
+        "value": "-371000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98f86d64fbd0da7aa8431e6748ce26fef233431ca028d556adfc0fb1cf96aeb8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000356330",
+    "input_tokens": 620,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1214
+  }
+}

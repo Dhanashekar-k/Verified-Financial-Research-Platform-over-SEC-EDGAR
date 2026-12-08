@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Newmont Corp's debt-to-equity ratio for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.29x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1148251805932602337 + f:-7548643920994216367) / f:-3163795193615286964",
+          "fact_ids": [
+            -1148251805932602337,
+            -7548643920994216367,
+            -3163795193615286964
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont Corp's debt-to-equity ratio for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "0.2878474733905135889221866281"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9a66d307437fd5da32352d73ecfa85e7be7bba57f91fdbb04c4cbb3cd5c51f86",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000194430",
+    "input_tokens": 292,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 632
+  }
+}

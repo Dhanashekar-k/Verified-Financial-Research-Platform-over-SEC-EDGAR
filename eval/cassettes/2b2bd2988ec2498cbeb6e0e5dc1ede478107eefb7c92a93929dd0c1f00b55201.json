@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Square, Inc., Block's former name, reported total assets of $1,211,362 thousand at December 31, 2016 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages contain no total assets figure for Block, Inc. for a recent year; the figure given is the December 31, 2016 balance sheet of Square, Inc., Block's former name",
+      "The figure is for December 31, 2016, not the most recent fiscal year"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2016_10K#p68#0000",
+          "quote": "Total assets | $ | 1,211,362 | $ | 894,772",
+          "type": "chunk"
+        },
+        "text": "Square, Inc., Block's former name, reported total assets of $1,211,362 thousand at December 31, 2016.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2b2bd2988ec2498cbeb6e0e5dc1ede478107eefb7c92a93929dd0c1f00b55201",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000869830",
+    "input_tokens": 10145,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1363
+  }
+}

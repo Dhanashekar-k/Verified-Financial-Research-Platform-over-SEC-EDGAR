@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Comfort Systems USA's debt-to-equity ratio for FY2022 is about 0.26 (0.256, or 25.6%). Total debt is $256.2 million [2]: current maturities of $9.0 million plus long-term debt, net of $247.2 million. Stockholders' equity was $999.9 million [1].",
+    "caveats": [
+      "Total debt is the sum of current maturities of long-term debt ($9.0 million) and long-term debt, net ($247.2 million), as requested. Equity is total stockholders' equity."
+    ],
+    "claims": [
+      {
+        "display": "$247.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-23-001757#8#0008",
+          "quote": "LONG-TERM DEBT, NET | 247,245 | 385,242",
+          "type": "chunk"
+        },
+        "text": "Long-term debt, net was $247,245 thousand at December 31, 2022.",
+        "unit": "USD thousands",
+        "value": "247245"
+      },
+      {
+        "display": "$9.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-23-001757#8#0007",
+          "quote": "Current maturities of long-term debt | $9,000 | $2,788",
+          "type": "chunk"
+        },
+        "text": "Current maturities of long-term debt were $9,000 thousand at December 31, 2022.",
+        "unit": "USD thousands",
+        "value": "9000"
+      },
+      {
+        "display": "$999.9 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-23-001757#8#0008",
+          "quote": "Total stockholders\u2019 equity | 999,923 | 805,666",
+          "type": "chunk"
+        },
+        "text": "Total stockholders' equity was $999,923 thousand at December 31, 2022.",
+        "unit": "USD thousands",
+        "value": "999923"
+      },
+      {
+        "display": "0.26",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-23-001757#8#0008",
+          "quote": "LONG-TERM DEBT, NET | 247,245 | 385,242",
+          "type": "chunk"
+        },
+        "text": "Debt-to-equity ratio for FY2022 is (9,000 + 247,245) / 999,923 = 0.256.",
+        "unit": "ratio",
+        "value": "0.256"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98bde23ec46db03a1bdb994e01e208d287a8adf915655fd1600b45f15f8ba8e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003852335",
+    "input_tokens": 69075,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1525
+  }
+}

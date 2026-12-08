@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix reported technology and development expense of $2.68 billion for 2023 ($2,675,758 thousand) [19]. The filing does not use the label R&D; this line is its closest equivalent.",
+    "caveats": [
+      "The filing reports this as \"Technology and development\", not R&D; it is the closest match to R&D spend in these passages."
+    ],
+    "claims": [
+      {
+        "display": "$2.68 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001065280-24-000030#7#0018",
+          "quote": "$2,675,758",
+          "type": "chunk"
+        },
+        "text": "Netflix's technology and development expense for FY2023 was $2,675,758 thousand.",
+        "unit": "USD thousands",
+        "value": "2675758"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b60c079497a7f70ab7d7b2042d9e959244a6d25d2c0d6a90a3f9d518388df97d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001000885",
+    "input_tokens": 16071,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 720
+  }
+}

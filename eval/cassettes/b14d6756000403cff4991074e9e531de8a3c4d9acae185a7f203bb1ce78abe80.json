@@ -1,0 +1,104 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From lowest to highest FY2022 revenue: Corpay had $3.4 billion [1], Airbnb had $8.4 billion [2], S&P Global had $11.2 billion [3], and Fidelity National Information Services had $14.5 billion as originally filed [4]. Fidelity National Information Services' FY2022 revenue was later restated to $9.7 billion [5].",
+    "caveats": [
+      "Fidelity National Information Services' FY2022 revenue was restated; the ranking uses the figure as originally filed.",
+      "The restated FY2022 revenue for Fidelity National Information Services is $9.7 billion, which would change its position relative to the other companies."
+    ],
+    "claims": [
+      {
+        "display": "$3.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5881544285774395662",
+          "fact_ids": [
+            5881544285774395662
+          ],
+          "type": "expr"
+        },
+        "text": "Corpay's FY2022 revenue was $3.4 billion.",
+        "unit": "USD",
+        "value": "3427129000"
+      },
+      {
+        "display": "$8.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3320238196573297656",
+          "fact_ids": [
+            -3320238196573297656
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb's FY2022 revenue was $8.4 billion.",
+        "unit": "USD",
+        "value": "8399000000"
+      },
+      {
+        "display": "$11.2 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8935682825870237123",
+          "fact_ids": [
+            8935682825870237123
+          ],
+          "type": "expr"
+        },
+        "text": "S&P Global's FY2022 revenue was $11.2 billion.",
+        "unit": "USD",
+        "value": "11181000000"
+      },
+      {
+        "display": "$14.5 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3323857776184369941",
+          "fact_ids": [
+            3323857776184369941
+          ],
+          "type": "expr"
+        },
+        "text": "Fidelity National Information Services' FY2022 revenue as originally filed was $14.5 billion.",
+        "unit": "USD",
+        "value": "14528000000"
+      },
+      {
+        "display": "$9.7 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4136949332952850403",
+          "fact_ids": [
+            4136949332952850403
+          ],
+          "type": "expr"
+        },
+        "text": "Fidelity National Information Services' FY2022 revenue was later restated to $9.7 billion.",
+        "unit": "USD",
+        "value": "9720000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b14d6756000403cff4991074e9e531de8a3c4d9acae185a7f203bb1ce78abe80",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000629685",
+    "input_tokens": 973,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2249
+  }
+}

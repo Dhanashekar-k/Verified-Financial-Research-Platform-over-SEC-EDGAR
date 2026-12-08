@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing reports 2022 total revenues of $5,860,615 thousand [1] and property operating expenses of $3,558,770 thousand [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Gross profit is not reported in the filing and was not computed; the revenue XBRL tags conflicted",
+      "Figures are in thousands of US dollars as presented in the 2022 consolidated statement of comprehensive income"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000766704-23-000010#8#0007",
+          "quote": "Total revenues | 5,860,615 | 4,742,115 | 4,605,967",
+          "type": "chunk"
+        },
+        "text": "Total revenues for 2022 were $5,860,615 thousand.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000766704-23-000010#8#0007",
+          "quote": "Property operating expenses | 3,558,770 | 2,774,562 | 2,597,823",
+          "type": "chunk"
+        },
+        "text": "Property operating expenses for 2022 were $3,558,770 thousand.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1fa41e8d125f5e8269d1d1b20d3cbe0072fd2842ab8d007d331d33b0a4f53cb5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001710835",
+    "input_tokens": 25486,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1671
+  }
+}

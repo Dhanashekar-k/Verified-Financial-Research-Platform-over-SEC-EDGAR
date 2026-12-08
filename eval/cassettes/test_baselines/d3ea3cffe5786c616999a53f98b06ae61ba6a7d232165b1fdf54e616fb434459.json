@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report Boeing's cost of sales or gross profit, so gross margin trend cannot be determined from them [6][7]. They show total revenues of $66,608 million in 2022 versus $62,286 million in 2021 and a loss from operations of $(3,547) million versus $(2,902) million [6]. On those figures, operating margin was about -5.3% in 2022 versus about -4.7% in 2021, which is a deterioration, not an improvement, though this is an operating measure rather than gross margin. Boeing's note says it uses program accounting to determine cost of sales [7], so a simple gross margin comparison may be less informative for this company, but the passages do not say that directly.",
+    "caveats": [
+      "Operating margin is not gross margin; the derived operating margin is shown only as context.",
+      "Whether gross margin is a useful metric for Boeing is not addressed explicitly in the passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total revenues were $66,608 million in 2022 and $62,286 million in 2021 [6].",
+        "Loss from operations was $(3,547) million in 2022 and $(2,902) million in 2021 [6].",
+        "Derived operating margin was about -5.3% in 2022 and about -4.7% in 2021, a deterioration rather than an improvement [6].",
+        "Boeing's revenue recognition note says it uses program accounting to determine the amount reported as cost of sales [7]."
+      ],
+      "missing": [
+        "Boeing's consolidated cost of sales or gross profit for 2022 and 2021.",
+        "Boeing's reported gross margin figures or a gross margin reconciliation for FY2022 and FY2021."
+      ],
+      "reason": "The passages do not include Boeing's cost of sales, gross profit, or gross margin for FY2022 or FY2021, so an improving gross margin profile cannot be confirmed."
+    }
+  },
+  "request_key": "d3ea3cffe5786c616999a53f98b06ae61ba6a7d232165b1fdf54e616fb434459",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001024435",
+    "input_tokens": 13287,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1371
+  }
+}

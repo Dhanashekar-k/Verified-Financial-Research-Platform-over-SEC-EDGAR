@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Income tax expense was $305.7 million in FY2021 [1], $209.3 million in FY2022 [2], and $221.1 million in FY2023 [3].",
+    "caveats": [
+      "The trend direction, the peak year and the count of year-over-year increases are not stated as computed results; they follow only from comparing the three values above, which fell from FY2021 to FY2022 and rose from FY2022 to FY2023."
+    ],
+    "claims": [
+      {
+        "display": "$305.7 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2655971370260919756",
+          "fact_ids": [
+            2655971370260919756
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense for UNIVERSAL HEALTH SERVICES INC in FY2021 was $305.7 million.",
+        "unit": "USD",
+        "value": "305681000.0000"
+      },
+      {
+        "display": "$209.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:254676260242143769",
+          "fact_ids": [
+            254676260242143769
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense for UNIVERSAL HEALTH SERVICES INC in FY2022 was $209.3 million.",
+        "unit": "USD",
+        "value": "209278000.0000"
+      },
+      {
+        "display": "$221.1 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6357941478787484803",
+          "fact_ids": [
+            6357941478787484803
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense for UNIVERSAL HEALTH SERVICES INC in FY2023 was $221.1 million.",
+        "unit": "USD",
+        "value": "221119000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b48656f94fe2e70bfe560bfeec89cb9f6f609c42d2562c0444b8845d6015f3bb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000431685",
+    "input_tokens": 658,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1520
+  }
+}

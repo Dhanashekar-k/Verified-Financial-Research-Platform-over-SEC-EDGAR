@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Sysco's income tax expense for Q3 2020.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [19] gives the effective tax rate for fiscal 2026 (22.8%) and its expected range for fiscal 2027, and passage [5] gives the fiscal 2023 effective tax rate (22.55%). Neither covers Q3 2020."
+      ],
+      "missing": [
+        "Sysco's quarterly income statement or income tax provision for the third quarter of fiscal 2020 (quarter ended around March 2020), such as the quarterly data table in the 10-K or 10-Q for that period."
+      ],
+      "reason": "None of the passages report quarterly income tax expense for the third quarter of fiscal 2020, and the question's period is not covered."
+    }
+  },
+  "request_key": "7effcea6071c5549a955213b6e5b0a94d7a1a6691d66d3ad68e71f321b29424e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000747685",
+    "input_tokens": 12622,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 397
+  }
+}

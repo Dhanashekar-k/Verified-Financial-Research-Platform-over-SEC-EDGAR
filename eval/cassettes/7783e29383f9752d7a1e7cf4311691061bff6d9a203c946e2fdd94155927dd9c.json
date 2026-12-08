@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'cash and cash equivalents' as cash.",
+      "Read 'revenue in 2022' as fiscal 2022 revenue for the company with the most cash."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "KLA Corp"
+      },
+      {
+        "cik": null,
+        "mention": "Rockwell Automation"
+      },
+      {
+        "cik": null,
+        "mention": "Revvity"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cash",
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "7783e29383f9752d7a1e7cf4311691061bff6d9a203c946e2fdd94155927dd9c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000123495",
+    "input_tokens": 64,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 360
+  }
+}

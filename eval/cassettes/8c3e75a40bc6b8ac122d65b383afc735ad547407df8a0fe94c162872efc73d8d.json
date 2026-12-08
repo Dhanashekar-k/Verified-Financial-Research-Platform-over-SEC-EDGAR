@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not include the fiscal 2022 10-K's own discussion of dividend factors. The closest passage is a general risk factor from Iron Mountain's fiscal 2023 10-K. Per that passage, the board sets the quarterly cash distribution in its sole discretion, based on several factors [1]. The same passage says that distribution levels may fluctuate and the company may not be able to meet its public dividend growth commitments, even though it has publicly committed to growing dividends [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages are from Iron Mountain's fiscal 2023 10-K (filed 2024), not the fiscal 2022 10-K; the fiscal 2022 passages provided do not contain this discussion.",
+      "The passage does not give a dividend growth rate or target figure."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "Our board of directors, in its sole discretion, will determine, on a quarterly basis, the amount of cash to be distributed to our stockholders based on a number of factors including, but not limited to, our results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors, including debt covenant restrictions that may impose limitations on cash payments, future acquisitions and divestitures, any stock repurchase program and general market demand for our space and related services.",
+          "type": "chunk"
+        },
+        "text": "The board of directors, in its sole discretion, determines the quarterly cash distribution based on results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors, including debt covenant restrictions, future acquisitions and divestitures, any stock repurchase program and general market demand for space and services.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "Consequently, our distribution levels may fluctuate and we may not be able to meet our public commitments with respect to dividend growth.",
+          "type": "chunk"
+        },
+        "text": "The company may fail to meet its public dividend growth commitments because distribution levels may fluctuate.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8c3e75a40bc6b8ac122d65b383afc735ad547407df8a0fe94c162872efc73d8d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002002935",
+    "input_tokens": 29318,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2073
+  }
+}

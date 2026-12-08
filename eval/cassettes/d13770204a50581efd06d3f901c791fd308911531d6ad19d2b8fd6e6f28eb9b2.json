@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'ordered by operating income' as ranking the four companies by FY2021 operating income, highest to lowest."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "ROYAL CARIBBEAN CRUISES LTD"
+      },
+      {
+        "cik": null,
+        "mention": "AMEREN CORP"
+      },
+      {
+        "cik": null,
+        "mention": "PG&E Corp"
+      },
+      {
+        "cik": null,
+        "mention": "NRG ENERGY, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d13770204a50581efd06d3f901c791fd308911531d6ad19d2b8fd6e6f28eb9b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000093520",
+    "input_tokens": 348,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 179
+  }
+}

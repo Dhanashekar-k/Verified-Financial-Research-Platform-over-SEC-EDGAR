@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2023, QUANTA SERVICES, INC.'s total current debt was higher: {c2} [2], against {c1} [1] for COMFORT SYSTEMS USA INC. The difference is {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2367708689278670096",
+          "fact_ids": [
+            -2367708689278670096
+          ],
+          "type": "expr"
+        },
+        "text": "COMFORT SYSTEMS USA INC's total current debt at the end of FY2023 was {c1}.",
+        "unit": "USD",
+        "value": "4867000.0000"
+      },
+      {
+        "display": "$535.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9141644953901552933",
+          "fact_ids": [
+            9141644953901552933
+          ],
+          "type": "expr"
+        },
+        "text": "QUANTA SERVICES, INC.'s total current debt at the end of FY2023 was {c2}.",
+        "unit": "USD",
+        "value": "535202000.0000"
+      },
+      {
+        "display": "$530.3 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:9141644953901552933 - f:-2367708689278670096",
+          "fact_ids": [
+            9141644953901552933,
+            -2367708689278670096
+          ],
+          "type": "expr"
+        },
+        "text": "QUANTA SERVICES, INC.'s total current debt exceeded COMFORT SYSTEMS USA INC's by {c3} at the end of FY2023.",
+        "unit": "USD",
+        "value": "530335000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "01f5c4cf9161eb5efa4bccebd679393ef53927219560dba156f78269957f1bdc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000413830",
+    "input_tokens": 725,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1423
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Westinghouse Air Brake Technologies' capital expenditure intensity in FY2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5621265932620113042 / f:-4631131058712502164",
+          "fact_ids": [
+            -5621265932620113042,
+            -4631131058712502164
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditure intensity in FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.01922083290275911956184768007"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "04788a1035ad26b77e9dddedd25a6a1d3842e6fde5e1d8fbd3bffec367d3f113",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000181030",
+    "input_tokens": 304,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 576
+  }
+}

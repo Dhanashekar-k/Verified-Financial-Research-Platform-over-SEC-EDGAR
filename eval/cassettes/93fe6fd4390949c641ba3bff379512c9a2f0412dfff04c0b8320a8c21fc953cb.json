@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Freeport-McMoRan's SG&A did not drop in 2022. It rose, with growth of {c1} measured from FY2021 [1], an increase of {c2} [2]. The material provided does not explain what drove this increase, so the reason is not covered here.",
+    "caveats": [
+      "The growth figure is measured from FY2021, the prior fiscal year.",
+      "No passage in the provided filings explains the reason for the SG&A change in 2022.",
+      "The premise that SG&A dropped is not supported: the figures show an increase."
+    ],
+    "claims": [
+      {
+        "display": "9.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3783078111723063045 - f:2207245702346739608) / f:2207245702346739608",
+          "fact_ids": [
+            3783078111723063045,
+            2207245702346739608
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A growth in FY2022, measured from FY2021, was {c1}.",
+        "unit": "ratio",
+        "value": "0.09660574412532637075718015666"
+      },
+      {
+        "display": "$37.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3783078111723063045 - f:2207245702346739608",
+          "fact_ids": [
+            3783078111723063045,
+            2207245702346739608
+          ],
+          "type": "expr"
+        },
+        "text": "The change in SG&A from FY2021 to FY2022 was {c2}, an increase.",
+        "unit": "USD",
+        "value": "37000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "93fe6fd4390949c641ba3bff379512c9a2f0412dfff04c0b8320a8c21fc953cb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001304680",
+    "input_tokens": 15602,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2011
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Flex's noncurrent long-term debt at March 31, 2022 (FY2022), so the gap against Dover's December 31, 2021 figure cannot be computed.",
+    "caveats": [
+      "Flex's fiscal year ends March 31 and Dover's ends December 31, so the balance-sheet dates differ by about three months."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Dover long-term debt at December 31, 2021: 3,018,714 (in thousands), from the Dover consolidated balance sheet.",
+        "Flex long-term debt, excluding current portion, at March 31, 2021: 3,515 (in millions), from the Flex selected financial data. This is FY2021, not FY2022."
+      ],
+      "missing": [
+        "Flex long-term debt (noncurrent) at March 31, 2022 from the Flex FY2022 balance sheet."
+      ],
+      "reason": "The passages give Dover's December 31, 2021 long-term debt but not Flex's noncurrent long-term debt at March 31, 2022, so the requested gap cannot be determined."
+    }
+  },
+  "request_key": "a8dcb5636f2e780bcfce2b62331d5d5e9a73dba1295cc6e40d4a6befd52ad3d9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002802080",
+    "input_tokens": 42300,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2661
+  }
+}

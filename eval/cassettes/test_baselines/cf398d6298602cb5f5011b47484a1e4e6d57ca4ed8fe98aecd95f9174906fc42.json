@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. MGM Resorts paid dividends to common shareholders in FY2022 totaling $4 million, at $0.0025 per share in each of March, June, September and December 2022 [47]. The company maintained an annual dividend of $0.01 per share throughout 2022 [32], and announced on February 8, 2023 that it would suspend ongoing dividends [32].",
+    "caveats": [
+      "Dividends declared and paid to common shareholders in the statement of stockholders' equity are shown as $(4,048) thousand for 2022 [64]."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022_10K#p47",
+          "quote": "In March 2022, June 2022, September 2022, and December 2022, we paid dividends of $0.0025 per share, totaling $4 million for 2022.",
+          "type": "chunk"
+        },
+        "text": "MGM Resorts paid dividends to common shareholders in FY2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022_10K#p47",
+          "quote": "totaling $4 million for 2022",
+          "type": "chunk"
+        },
+        "text": "Total dividends paid to common shareholders in 2022 were $4 million.",
+        "unit": "USD millions",
+        "value": "4"
+      },
+      {
+        "display": "$0.0025 per share",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022_10K#p47",
+          "quote": "we paid dividends of $0.0025 per share, totaling $4 million for 2022",
+          "type": "chunk"
+        },
+        "text": "Quarterly dividend per share paid in 2022 was $0.0025.",
+        "unit": "USD/shares",
+        "value": "0.0025"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022_10K#p32",
+          "quote": "We maintained an annual dividend of $0.01 per share throughout 2022.",
+          "type": "chunk"
+        },
+        "text": "The company maintained an annual dividend of $0.01 per share throughout 2022 and suspended ongoing dividends on February 8, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cf398d6298602cb5f5011b47484a1e4e6d57ca4ed8fe98aecd95f9174906fc42",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.063374175",
+    "input_tokens": 249275,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 775
+  }
+}

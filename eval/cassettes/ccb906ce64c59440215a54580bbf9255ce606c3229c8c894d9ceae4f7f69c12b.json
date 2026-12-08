@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain the figures needed to answer this question.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Pfizer's 10-K lists senior unsecured notes due 2023 of $2,550 million at December 31, 2021, but the table is cut off before the total long-term debt.",
+        "Altria's 10-K states its weighted-average coupon on long-term debt was approximately 4.0% at December 31, 2021, and that all of its long-term debt was fixed-rate, with no total given.",
+        "Revvity's 10-K states that operating income increased in fiscal year 2021 compared with fiscal year 2020, with no dollar figure given."
+      ],
+      "missing": [
+        "Noncurrent long-term debt at December 31, 2021 for Bristol Myers Squibb, Pfizer, Altria and Revvity.",
+        "Fiscal year 2021 operating income for the company with the lowest such debt."
+      ],
+      "reason": "No passage gives the noncurrent long-term debt totals at fiscal year-end 2021 for these four companies, or the fiscal year 2021 operating income needed to answer it."
+    }
+  },
+  "request_key": "ccb906ce64c59440215a54580bbf9255ce606c3229c8c894d9ceae4f7f69c12b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000951180",
+    "input_tokens": 13872,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 943
+  }
+}

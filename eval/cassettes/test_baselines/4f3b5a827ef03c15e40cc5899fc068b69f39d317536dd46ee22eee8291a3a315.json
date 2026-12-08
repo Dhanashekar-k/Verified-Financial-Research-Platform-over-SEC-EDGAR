@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages don't contain the balance sheet figures needed for this ratio, so I can't compute it. The formula is (current portion of debt + noncurrent long-term debt) / total assets, using the consolidated balance sheet at December 31, 2022. The passages give the aggregate principal of Expedia Group's senior and convertible notes as $6.3 billion, none payable within 12 months [64][69]. They do not give total assets, the carrying amounts of debt, or the current/noncurrent split on the consolidated balance sheet. The only asset figures are for the summarized Obligor Group, which is not the consolidated company.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Aggregate principal of Senior Notes and Convertible Notes was $6.3 billion at December 31, 2022, none payable within 12 months [64]",
+        "Aggregate principal of debt was $6.3 billion at December 31, 2022 [69]",
+        "Obligor Group summarized balance sheet: current assets $6,720 million and non-current assets $10,458 million at December 31, 2022 (covers only the guarantor group, not consolidated total assets) [67]"
+      ],
+      "missing": [
+        "Consolidated total assets as of December 31, 2022 (balance sheet)",
+        "Current portion of debt (carrying amount) as of December 31, 2022",
+        "Noncurrent long-term debt (carrying amount) as of December 31, 2022",
+        "The consolidated balance sheet or Note 7 (Debt) showing carrying amounts"
+      ],
+      "reason": "The passages do not include Expedia Group's consolidated total assets or the carrying amounts of current and noncurrent debt at December 31, 2022."
+    }
+  },
+  "request_key": "4f3b5a827ef03c15e40cc5899fc068b69f39d317536dd46ee22eee8291a3a315",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001916235",
+    "input_tokens": 32578,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1080
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Target's FY2021 capital expenditures were {c1} [1] and Yum Brands' were {c2} [2], so Target spent {c3} more [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7567855541445400620",
+          "fact_ids": [
+            -7567855541445400620
+          ],
+          "type": "expr"
+        },
+        "text": "Target's FY2021 capital expenditures were {c1}.",
+        "unit": "USD",
+        "value": "3544000000.0000"
+      },
+      {
+        "display": "$230.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3262996577838157047",
+          "fact_ids": [
+            -3262996577838157047
+          ],
+          "type": "expr"
+        },
+        "text": "Yum Brands' FY2021 capital expenditures were {c2}.",
+        "unit": "USD",
+        "value": "230000000.0000"
+      },
+      {
+        "display": "$3.3 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7567855541445400620 - f:-3262996577838157047",
+          "fact_ids": [
+            -7567855541445400620,
+            -3262996577838157047
+          ],
+          "type": "expr"
+        },
+        "text": "Target spent {c3} more on capital expenditures than Yum Brands in FY2021.",
+        "unit": "USD",
+        "value": "3314000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "038d62818189006bd88fac204bebab45a4dd3fb04e4e873edb51eef7e82a44ad",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000408880",
+    "input_tokens": 621,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1424
+  }
+}

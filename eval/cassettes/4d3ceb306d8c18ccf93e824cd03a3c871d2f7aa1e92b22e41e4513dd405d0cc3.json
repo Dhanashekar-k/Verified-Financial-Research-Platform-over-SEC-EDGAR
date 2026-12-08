@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna Group's operating cash flow changed by {c1} from FY2024 to FY2025 [1], which is a change of {c2} [2].",
+    "caveats": [
+      "The percent change is measured from FY2024 as the base period."
+    ],
+    "claims": [
+      {
+        "display": "-7.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6025571131812823561 - f:-5890659102749744689) / f:-5890659102749744689",
+          "fact_ids": [
+            -6025571131812823561,
+            -5890659102749744689
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group operating cash flow growth, FY2025 versus FY2024: {c1}",
+        "unit": "ratio",
+        "value": "-0.07353083084049020553893660137"
+      },
+      {
+        "display": "-$762.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6025571131812823561 - f:-5890659102749744689",
+          "fact_ids": [
+            -6025571131812823561,
+            -5890659102749744689
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group operating cash flow change, FY2024 to FY2025: {c2}",
+        "unit": "USD",
+        "value": "-762000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4d3ceb306d8c18ccf93e824cd03a3c871d2f7aa1e92b22e41e4513dd405d0cc3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000283030",
+    "input_tokens": 589,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 927
+  }
+}

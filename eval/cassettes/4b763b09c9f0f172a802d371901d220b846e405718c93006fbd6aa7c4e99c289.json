@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total current assets at December 31, 2022 were {c1} million as originally reported [1]. The passages contain no restated figure for total current assets, so the most recent restated value cannot be given from this material.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No restated total current assets figure appears in the passages; the most recent restated value could not be determined from the material"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000062709-23-000014#8#0005",
+          "quote": "Total current assets | 8,299 | 8,264",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2022 were 8,299 million as originally reported.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4b763b09c9f0f172a802d371901d220b846e405718c93006fbd6aa7c4e99c289",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001829930",
+    "input_tokens": 30657,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1101
+  }
+}

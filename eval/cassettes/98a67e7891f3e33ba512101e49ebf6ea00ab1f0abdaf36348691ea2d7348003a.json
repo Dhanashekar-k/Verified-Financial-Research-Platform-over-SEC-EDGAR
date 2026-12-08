@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yum! Brands reported capital spending of 230 million dollars in fiscal 2021 [1]. The passages give no fiscal 2021 capital expenditure figure for Target, so the difference cannot be computed from the material provided.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Target's fiscal 2021 capital expenditure amount is not stated in the passages, so the difference between the two companies cannot be calculated",
+      "The Target passage only says capital expenditures increased in 2021 from the prior year, with no figure"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001041061-22-000009#8#0010",
+          "quote": "Capital spending | (230) | (160) | (196)",
+          "type": "chunk"
+        },
+        "text": "Yum! Brands reported capital spending of 230 million dollars in fiscal 2021, shown as an investing outflow.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "98a67e7891f3e33ba512101e49ebf6ea00ab1f0abdaf36348691ea2d7348003a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001087880",
+    "input_tokens": 14406,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1383
+  }
+}

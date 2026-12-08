@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain American Electric Power's total assets for fiscal years 2021, 2022 or 2023, so I can't say whether they rose or fell, which year peaked, or how many year-over-year increases occurred. The asset figures in the passages (for example 169,587 in millions for 2021) belong to a different registrant, Duke Energy (CIK 0001326160), not AEP (CIK 0000004904).",
+    "caveats": [
+      "Passages [1], [7] to [9], [18] to [24] are from Duke Energy filings (CIK 0001326160) and were not used for AEP."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "AEP's auditor's report confirms audited consolidated balance sheets as of December 31, 2021 and 2020, but gives no asset amounts [15]."
+      ],
+      "missing": [
+        "AEP consolidated balance sheets or total assets for year-end 2021, 2022 and 2023 from AEP's own 10-K filings."
+      ],
+      "reason": "The passages do not give American Electric Power's total assets for FY2021, FY2022 or FY2023. The segment asset figures shown are for a different company."
+    }
+  },
+  "request_key": "07d6c964fe624d17e0357600de459358dce14cd58176f40b296181e70de429d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000688285",
+    "input_tokens": 8419,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1000
+  }
+}

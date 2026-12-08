@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Xcel Energy's operating income grew 8.3% from FY2024 to FY2025 [1]. This is an increase of $197.0 million over the same period [2].",
+    "caveats": [
+      "Growth is measured from FY2024."
+    ],
+    "claims": [
+      {
+        "display": "8.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:8750604240151438440 - f:-7571978060938612736) / f:-7571978060938612736",
+          "fact_ids": [
+            8750604240151438440,
+            -7571978060938612736
+          ],
+          "type": "expr"
+        },
+        "text": "Xcel Energy's operating income grew 8.3% from FY2024 to FY2025.",
+        "unit": "ratio",
+        "value": "0.08256496227996647108130762783"
+      },
+      {
+        "display": "$197.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8750604240151438440 - f:-7571978060938612736",
+          "fact_ids": [
+            8750604240151438440,
+            -7571978060938612736
+          ],
+          "type": "expr"
+        },
+        "text": "Xcel Energy's operating income increased by $197.0 million from FY2024 to FY2025.",
+        "unit": "USD",
+        "value": "197000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c9e427bec3b7f8136d4a810c8a15ebcfa6f1fca34eeb0bfde52a6025e789926f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000150585",
+    "input_tokens": 581,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 411
+  }
+}

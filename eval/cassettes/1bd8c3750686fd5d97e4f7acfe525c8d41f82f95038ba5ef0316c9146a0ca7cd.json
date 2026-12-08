@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not show operating income jumping in 2023. The filing reports that the operating margin fell year over year [1]. The stated drivers were higher compensation costs from merit increase cycles, partly offset by rupee depreciation, NextGen savings and a Health Sciences contract [2]. NextGen program costs in 2023 also weighed on GAAP results [3].",
+    "caveats": [
+      "Premise not supported: the passages show the operating margin declining in 2023, not operating income jumping.",
+      "No dollar operating income figure for 2023 or 2022 is in the material; the answer relies on operating margin.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "Our operating margin and Adjusted Operating Margin2 was 13.9% and 15.1%, respectively, for the year ended December 31, 2023. This compares to operating margin and Adjusted Operating Margin of 15.3% for the year ended December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "Operating margin was 13.9% for 2023, versus 15.3% for 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "Our 2023 GAAP and Adjusted Operating Margins were negatively impacted by increased compensation costs, primarily as a result of two merit increase cycles for the majority of our employees since October 2022, partially offset by the benefit of the depreciation of the Indian rupee against the U.S. dollar, savings generated from our NextGen program and improvement in profitability of a large contract with a Health Sciences client in 2023.",
+          "type": "chunk"
+        },
+        "text": "Operating margins were negatively impacted by increased compensation costs, partly offset by the rupee's depreciation, NextGen savings and a Health Sciences contract.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#1#0000",
+          "quote": "In connection with the NextGen program, in 2023 we incurred $115 million of employee separation costs and $114 million of facility exit and other costs totaling $229 million.",
+          "type": "chunk"
+        },
+        "text": "NextGen program costs in 2023 totaled $229 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1bd8c3750686fd5d97e4f7acfe525c8d41f82f95038ba5ef0316c9146a0ca7cd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001673630",
+    "input_tokens": 14486,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3710
+  }
+}

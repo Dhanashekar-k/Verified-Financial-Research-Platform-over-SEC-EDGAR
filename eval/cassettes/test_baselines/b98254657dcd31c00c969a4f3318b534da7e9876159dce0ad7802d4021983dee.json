@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Labcorp's inventory balances, so FY2022 inventory turnover cannot be computed from them. They do report cost of revenues of $10,491.7 million and total revenues of $14,876.8 million for 2022 [9][6], but no inventory figures.",
+    "caveats": [
+      "Inventory turnover is typically cost of goods sold divided by average inventory; the passages supply only the cost-of-revenues numerator."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cost of revenues for 2022 was $10,491.7 (2021: $10,496.6), 70.5% of revenues [9]",
+        "Total revenues for 2022 were $14,876.8 (2021: $16,120.9) [6]"
+      ],
+      "missing": [
+        "Inventory balances at the beginning and end of FY2022 (balance sheet or inventory note)",
+        "Confirmation of the cost base used for turnover (cost of revenues or cost of goods sold)"
+      ],
+      "reason": "The passages give no inventory balance (beginning or ending) for FY2022, which inventory turnover requires. They give cost of revenues and revenues, but not inventory."
+    }
+  },
+  "request_key": "b98254657dcd31c00c969a4f3318b534da7e9876159dce0ad7802d4021983dee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001214635",
+    "input_tokens": 20851,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 619
+  }
+}

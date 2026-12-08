@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Microsoft's quick ratio for fiscal year 2023 (year ended June 30, 2023) is {c1}, computed from the balance sheet in the FY2023 10-K [1]. The filing does not report a quick ratio itself.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Quick ratio computed as (cash and cash equivalents + short-term investments + accounts receivable, net) divided by total current liabilities as of June 30, 2023; the filing does not state this ratio and definitions vary"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2+x3)/x4",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "34,704",
+              "quote": "Cash and cash equivalents | $34,704",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "76,558",
+              "quote": "Short-term investments | 76,558",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "48,688",
+              "quote": "48,688 | 44,261",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-23-035122#8#0005",
+              "fact_id": null,
+              "number": "104,149",
+              "quote": "Total current liabilities | 104,149",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Microsoft's quick ratio for fiscal year 2023 is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4b7f5e1cf326b7d51e4d7263e83f24a777b7763652097d17249ff1053afa7e99",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001559230",
+    "input_tokens": 21848,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1780
+  }
+}

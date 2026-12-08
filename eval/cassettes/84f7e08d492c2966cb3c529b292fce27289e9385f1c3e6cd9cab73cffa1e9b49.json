@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report PG&E's FY2022 research and development expense.",
+    "caveats": [
+      "No ResearchAndDevelopmentExpense fact exists for PG&E Corp FY2022."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages on related-party services, income taxes, the retirement savings plan, and the FY2022 income statement, none of which report research and development expense."
+      ],
+      "missing": [
+        "A research and development expense figure for PG&E Corporation for FY2022, from XBRL or from the filing text."
+      ],
+      "reason": "No claim in the material addresses PG&E's FY2022 research and development expense, and no XBRL fact for it exists."
+    }
+  },
+  "request_key": "84f7e08d492c2966cb3c529b292fce27289e9385f1c3e6cd9cab73cffa1e9b49",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001741780",
+    "input_tokens": 30789,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

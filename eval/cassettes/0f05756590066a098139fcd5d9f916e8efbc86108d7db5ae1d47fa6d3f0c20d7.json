@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Noncurrent long-term debt was $945.3 million at the end of FY2021 [1], $1.3 billion at the end of FY2022 [2], and $1.3 billion at the end of FY2023 [3]. Both year-over-year changes were increases, so the trend was increasing, and the peak was in FY2023 [3].",
+    "caveats": [
+      "The trend, the count of increases and the peak are judged from the three year-end values only; no other periods were assessed."
+    ],
+    "claims": [
+      {
+        "display": "$945.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3089868136209359921",
+          "fact_ids": [
+            3089868136209359921
+          ],
+          "type": "expr"
+        },
+        "text": "Noncurrent long-term debt at the end of FY2021 was $945.3 million.",
+        "unit": "USD",
+        "value": "945257000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1776915769377199600",
+          "fact_ids": [
+            -1776915769377199600
+          ],
+          "type": "expr"
+        },
+        "text": "Noncurrent long-term debt at the end of FY2022 was $1.3 billion.",
+        "unit": "USD",
+        "value": "1261738000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2076594899656952626",
+          "fact_ids": [
+            2076594899656952626
+          ],
+          "type": "expr"
+        },
+        "text": "Noncurrent long-term debt at the end of FY2023 was $1.3 billion, the highest of the three year-end values.",
+        "unit": "USD",
+        "value": "1326107000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0f05756590066a098139fcd5d9f916e8efbc86108d7db5ae1d47fa6d3f0c20d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000428685",
+    "input_tokens": 683,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1503
+  }
+}

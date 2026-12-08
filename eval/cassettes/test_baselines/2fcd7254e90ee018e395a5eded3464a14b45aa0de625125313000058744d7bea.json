@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Loans, net of unearned income, were 60 percent of interest-earning assets at December 31, 2021, down from 64 percent at December 31, 2020, a decline of about 4 percentage points [5]. In fiscal 2021, Regions' lending was organized around three portfolio segments: commercial, investor real estate, and consumer loans [5].",
+    "caveats": [
+      "The share of interest-earning assets change is derived from the two reported percentages (60% and 64%) and is rounded."
+    ],
+    "claims": [
+      {
+        "display": "60 percent",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "Loans, net of unearned income, represented 60 percent of interest-earning assets as of December 31, 2021, compared to 64 percent as of December 31, 2020",
+          "type": "chunk"
+        },
+        "text": "Loans, net of unearned income, were 60 percent of interest-earning assets as of December 31, 2021.",
+        "unit": "percent",
+        "value": "60"
+      },
+      {
+        "display": "64 percent",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "compared to 64 percent as of December 31, 2020",
+          "type": "chunk"
+        },
+        "text": "Loans, net of unearned income, were 64 percent of interest-earning assets as of December 31, 2020.",
+        "unit": "percent",
+        "value": "64"
+      },
+      {
+        "display": "4 percentage points lower",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "Loans, net of unearned income, represented 60 percent of interest-earning assets as of December 31, 2021, compared to 64 percent as of December 31, 2020",
+          "type": "chunk"
+        },
+        "text": "Loans as a share of interest-earning assets fell by about 4 percentage points from 2020 to 2021 (64 percent to 60 percent).",
+        "unit": "percent",
+        "value": "-4"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "Lending at Regions is generally organized along three portfolio segments: commercial loans (including commercial and industrial, and owner-occupied commercial real estate mortgage and construction loans), investor real estate loans (commercial real estate mortgage and construction loans) and consumer loans",
+          "type": "chunk"
+        },
+        "text": "Regions' lending in fiscal 2021 was generally organized along three portfolio segments: commercial loans, investor real estate loans, and consumer loans.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2fcd7254e90ee018e395a5eded3464a14b45aa0de625125313000058744d7bea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001108735",
+    "input_tokens": 14183,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1529
+  }
+}

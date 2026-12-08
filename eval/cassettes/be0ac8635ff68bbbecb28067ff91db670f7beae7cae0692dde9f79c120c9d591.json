@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NEE's debt-to-equity ratio for fiscal year 2023 is {c1}, computed as total debt (long-term debt including the current portion, plus commercial paper and other short-term debt) divided by total equity, using the December 31, 2023 consolidated balance sheet.",
+    "caveats": [
+      "Debt-to-equity is not reported as an XBRL measure; the ratio is computed from balance sheet figures read from the filing text, not from XBRL.",
+      "Debt is defined here as long-term debt plus current portion, commercial paper and other short-term debt; a different debt definition would give a different ratio.",
+      "Equity is total equity including noncontrolling interests; common shareholders' equity alone is $47,468 million, which would give a higher ratio."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2+x3+x4)/x5",
+          "inputs": [
+            {
+              "chunk_id": "0000753308-24-000008#8#0017",
+              "fact_id": null,
+              "number": "61,405",
+              "quote": "Long-term debt ($1,374 and $1,108 related to VIEs, respectively) | 61,405",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000753308-24-000008#8#0016",
+              "fact_id": null,
+              "number": "6,901",
+              "quote": "Current portion of long-term debt ($66 and $61 related to VIEs, respectively) | 6,901",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000753308-24-000008#8#0016",
+              "fact_id": null,
+              "number": "4,650",
+              "quote": "Commercial paper | $4,650",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000753308-24-000008#8#0016",
+              "fact_id": null,
+              "number": "255",
+              "quote": "Other short-term debt | 255",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000753308-24-000008#8#0018",
+              "fact_id": null,
+              "number": "57,768",
+              "quote": "TOTAL EQUITY | 57,768",
+              "ref": "x5",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "NEE debt-to-equity ratio at December 31, 2023: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "be0ac8635ff68bbbecb28067ff91db670f7beae7cae0692dde9f79c120c9d591",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002408780",
+    "input_tokens": 35444,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2459
+  }
+}

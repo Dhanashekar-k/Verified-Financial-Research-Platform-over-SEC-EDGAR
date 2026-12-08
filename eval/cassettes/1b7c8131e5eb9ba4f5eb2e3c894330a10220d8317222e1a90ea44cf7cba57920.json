@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Only 3M's figure can be derived from the material. Its noncurrent long-term debt at December 31, 2021 was {c1} million [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Noncurrent long-term debt derived as total long-term debt including current portion less current portion of long-term debt; 3M fiscal year ended December 31, 2021",
+      "The material gives no fiscal 2021 noncurrent long-term debt figure for IDEXX Laboratories, Advanced Micro Devices or McCormick, so their order relative to 3M and to each other cannot be established"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:3M_2022_10K#p76#0000",
+              "fact_id": null,
+              "number": "17,347",
+              "quote": "Total long-term debt, including current portion | $ | 15,939 | $ | 17,347",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:3M_2022_10K#p76#0000",
+              "fact_id": null,
+              "number": "1,291",
+              "quote": "Current portion of long-term debt | 1.93 % $ | 1,938 $ | 1,291",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "3M noncurrent long-term debt at December 31, 2021 (total long-term debt including current portion less current portion): {c1} million",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1b7c8131e5eb9ba4f5eb2e3c894330a10220d8317222e1a90ea44cf7cba57920",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001430480",
+    "input_tokens": 14433,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2748
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tesla held $16,253 million in cash and cash equivalents at December 31, 2022 [1]. This excludes restricted cash, which brings the total as presented in the cash flow statement to $16,924 million.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "figures are in millions, as declared by the filing's cash reconciliation table",
+      "excludes restricted cash; the MD&A figure of $22.19 billion covers cash, cash equivalents and investments and is not the same measure"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-001409#8#0051",
+          "quote": "Cash and cash equivalents | $16,253 | $17,576",
+          "type": "chunk"
+        },
+        "text": "Cash and cash equivalents at December 31, 2022 were $16,253 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3f82c49a575b348bd1c684289622822981bb090e58c94df08293433bef480c09",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001138630",
+    "input_tokens": 15861,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1295
+  }
+}

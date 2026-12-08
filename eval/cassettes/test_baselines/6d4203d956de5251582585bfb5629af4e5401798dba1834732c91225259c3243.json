@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Alliant Energy's interest expense for 2021, so the interest coverage ratio cannot be calculated. They do show 2021 operating income of $357 million [2].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Alliant Energy operating income for 2021 was 357 (USD millions) [2]."
+      ],
+      "missing": [
+        "Alliant Energy's 2021 interest expense (or interest charges), needed as the denominator of the interest coverage ratio."
+      ],
+      "reason": "Interest coverage requires interest expense for 2021, which does not appear in the passages."
+    }
+  },
+  "request_key": "6d4203d956de5251582585bfb5629af4e5401798dba1834732c91225259c3243",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000448635",
+    "input_tokens": 6341,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 457
+  }
+}

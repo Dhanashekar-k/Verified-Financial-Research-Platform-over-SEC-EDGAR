@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Quanta Services had the highest FY2023 operating income of the four companies, at $1.1 billion [1]. Its accounts receivable at the end of FY2023 were $4.4 billion [2]. Jacobs Solutions' FY2023 operating income was $1.1 billion as originally filed [3], but it was later restated to $676.5 million [4]. Accounts receivable for Jacobs Solutions and Comfort Systems USA were not available from XBRL facts.",
+    "caveats": [
+      "Jacobs Solutions accounts receivable for FY2023 is not available: no AccountsReceivableNetCurrent fact was found.",
+      "Comfort Systems USA accounts receivable for FY2023 is not available: no AccountsReceivableNetCurrent fact was found.",
+      "Jacobs Solutions FY2023 operating income was restated after the original filing; the figure stated as originally filed is $1.1 billion."
+    ],
+    "claims": [
+      {
+        "display": "$1.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3267876705241723260",
+          "fact_ids": [
+            -3267876705241723260
+          ],
+          "type": "expr"
+        },
+        "text": "Quanta Services had the highest FY2023 operating income of the four companies, at $1.1 billion.",
+        "unit": "USD",
+        "value": "1127976000.0000"
+      },
+      {
+        "display": "$4.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4018146476395326837",
+          "fact_ids": [
+            -4018146476395326837
+          ],
+          "type": "expr"
+        },
+        "text": "Quanta Services' accounts receivable at the end of FY2023 were $4.4 billion.",
+        "unit": "USD",
+        "value": "4410829000.0000"
+      },
+      {
+        "display": "$1.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8882288579690922654",
+          "fact_ids": [
+            -8882288579690922654
+          ],
+          "type": "expr"
+        },
+        "text": "Jacobs Solutions' FY2023 operating income was $1.1 billion as originally filed.",
+        "unit": "USD",
+        "value": "1075237000.0000"
+      },
+      {
+        "display": "$676.5 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6241909525706399394",
+          "fact_ids": [
+            6241909525706399394
+          ],
+          "type": "expr"
+        },
+        "text": "Jacobs Solutions' FY2023 operating income was later restated to $676.5 million.",
+        "unit": "USD",
+        "value": "676484000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c1eb7e0a752577a7a3ae4e1e4e74900ec4d79ef943624e56741436593aace488",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000542435",
+    "input_tokens": 1578,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1779
+  }
+}

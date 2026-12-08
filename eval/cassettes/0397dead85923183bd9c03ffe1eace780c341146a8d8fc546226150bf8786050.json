@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yum Brands' dividends paid rose {r1} from Q1 FY2020 to Q1 FY2021 [1], an increase of {r2} in dollar terms [2].",
+    "caveats": [
+      "Percentage growth is measured from Q1 FY2020."
+    ],
+    "claims": [
+      {
+        "display": "6.4%",
+        "id": "r1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5201084152344831129 - f:-954367114777251887) / f:-954367114777251887",
+          "fact_ids": [
+            -5201084152344831129,
+            -954367114777251887
+          ],
+          "type": "expr"
+        },
+        "text": "Dividends paid grew {r1} from Q1 FY2020 to Q1 FY2021.",
+        "unit": "ratio",
+        "value": "0.06382978723404255319148936170"
+      },
+      {
+        "display": "$9.0 million",
+        "id": "r2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5201084152344831129 - f:-954367114777251887",
+          "fact_ids": [
+            -5201084152344831129,
+            -954367114777251887
+          ],
+          "type": "expr"
+        },
+        "text": "The change in dividends paid from Q1 FY2020 to Q1 FY2021 was {r2}.",
+        "unit": "USD",
+        "value": "9000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0397dead85923183bd9c03ffe1eace780c341146a8d8fc546226150bf8786050",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000347480",
+    "input_tokens": 618,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1179
+  }
+}

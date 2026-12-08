@@ -1,0 +1,36 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "contradiction": true,
+    "points": [
+      {
+        "covered": false,
+        "index": 0
+      },
+      {
+        "covered": false,
+        "index": 1
+      },
+      {
+        "covered": true,
+        "index": 2
+      },
+      {
+        "covered": false,
+        "index": 3
+      }
+    ],
+    "reason": "The answer names both the Canadian dollar and Mexican peso as primary exposures, which contradicts the gold point that the Canadian dollar is primary and Mexican activities are mainly in U.S. dollars; it covers the no-hedging point but omits the competitive procurement/foreign sales risk and the forgone-benefits-of-hedging point."
+  },
+  "request_key": "e62db34116c0eada4b3d50df4722736beb38449baf3b7f0ae3f7ba4fb37551af",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 683,
+    "cost_usd": "0.00217475",
+    "input_tokens": 406,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 183
+  }
+}

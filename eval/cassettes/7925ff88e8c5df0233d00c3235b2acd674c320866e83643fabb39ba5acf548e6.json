@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'that company' as the company with the lowest current debt in fiscal 2022 from the previous question.",
+      "Report its cost of revenue for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "DuPont de Nemours, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Nordson Corp"
+      },
+      {
+        "cik": null,
+        "mention": "ConocoPhillips"
+      },
+      {
+        "cik": null,
+        "mention": "International Paper Co /NEW/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "7925ff88e8c5df0233d00c3235b2acd674c320866e83643fabb39ba5acf548e6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000180970",
+    "input_tokens": 382,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 522
+  }
+}

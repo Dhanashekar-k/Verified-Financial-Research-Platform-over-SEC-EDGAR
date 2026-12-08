@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy's net profit margin for fiscal 2023 was about 37.4%, calculated as net income attributable to Diamondback Energy, Inc. of $3,143 million divided by total revenues of $8,412 million [71][70].",
+    "caveats": [
+      "Margin uses net income attributable to Diamondback Energy, Inc. ($3,143 million). Using consolidated net income including non-controlling interest ($3,336 million) would give about 39.7%."
+    ],
+    "claims": [
+      {
+        "display": "$3,143 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0011",
+          "quote": "Net income (loss) attributable to Diamondback Energy, Inc. | $3,143 | $4,386 | $2,182",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Diamondback Energy, Inc. for fiscal 2023 was $3,143 million.",
+        "unit": "USD millions",
+        "value": "3143"
+      },
+      {
+        "display": "$8,412 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0010",
+          "quote": "Total revenues | 8,412 | 9,643 | 6,797",
+          "type": "chunk"
+        },
+        "text": "Total revenues for fiscal 2023 were $8,412 million.",
+        "unit": "USD millions",
+        "value": "8412"
+      },
+      {
+        "display": "37.4%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0011",
+          "quote": "Net income (loss) attributable to Diamondback Energy, Inc. | $3,143 | $4,386 | $2,182",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's net profit margin for fiscal 2023 was 37.4% (net income attributable to Diamondback of $3,143 million divided by total revenues of $8,412 million).",
+        "unit": "percent",
+        "value": "37.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "428863abb4353e70a785f36268554a38dac584d4de2a64597b3949d3bcbc1427",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027929925",
+    "input_tokens": 103758,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1523
+  }
+}

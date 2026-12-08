@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not establish which of the four companies paid the most in common stock dividends in 2023. It gives APA's 2023 dividends of $308 million [1] and Vulcan's 2023 cash dividends of $228.4 million [2], but no 2023 common dividend total for Diamondback Energy or Freeport-McMoRan. For year-end 2023 cash, the material gives Freeport-McMoRan's consolidated cash and cash equivalents of $4.8 billion [3], and no year-end 2023 cash figure for APA, Diamondback Energy or Vulcan.",
+    "caveats": [
+      "The question asks for a ranking, which needs 2023 common dividend totals for all four companies; the material gives no 2023 common dividend total for Diamondback Energy or Freeport-McMoRan, so the top payer cannot be identified.",
+      "No year-end 2023 cash and cash equivalents figure for APA, Diamondback Energy or Vulcan is in the material.",
+      "Vulcan's $228.4 million is read from the filing text, not from XBRL; it comes from a five-year table in the 2024 annual report and is assumed to be common stock dividends.",
+      "Freeport-McMoRan's $4.8 billion is consolidated cash excluding restricted cash; including restricted cash it is $5.8 billion.",
+      "Diamondback's dividends to non-controlling interest are not common stock dividends and are not used here."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-24-000003#7#0004",
+          "quote": "paid $308 million in dividends to APA common stockholders during 2023",
+          "type": "chunk"
+        },
+        "text": "APA paid $308 million in dividends to its common stockholders during 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001396009-25-000005#7A#0178",
+          "quote": "Cash dividends | $244.4 | $228.4 | $212.6",
+          "type": "chunk"
+        },
+        "text": "Vulcan's cash dividends were $228.4 million in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000831259-24-000011#6#0002",
+          "quote": "consolidated cash and cash equivalents of $4.8 billion",
+          "type": "chunk"
+        },
+        "text": "Freeport-McMoRan had consolidated cash and cash equivalents of $4.8 billion at December 31, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "125b5950e2ea4164cb7991541e871fa39fb551d1c2582bc625d6deb5f5c12e57",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001421030",
+    "input_tokens": 13314,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2934
+  }
+}

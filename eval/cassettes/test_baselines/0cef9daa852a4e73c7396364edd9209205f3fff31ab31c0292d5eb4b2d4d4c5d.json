@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fortive's 2021 interest coverage ratio was about 7.88x, calculated as operating profit of $812.8 million divided by net interest expense of $103.2 million [94].",
+    "caveats": [
+      "Operating profit is used as the operating income measure, and interest expense is the net figure reported on the income statement."
+    ],
+    "claims": [
+      {
+        "display": "$812.8 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001659166-22-000054#8#0011",
+          "quote": "Operating profit | 812.8 | 539.4 | 443.9",
+          "type": "chunk"
+        },
+        "text": "Fortive's operating profit for 2021 was $812.8 million.",
+        "unit": "USD millions",
+        "value": "812.8"
+      },
+      {
+        "display": "$103.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001659166-22-000054#8#0011",
+          "quote": "Interest expense, net | (103.2) | (148.5) | (142.6)",
+          "type": "chunk"
+        },
+        "text": "Fortive's net interest expense for 2021 was $103.2 million.",
+        "unit": "USD millions",
+        "value": "103.2"
+      },
+      {
+        "display": "7.88x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001659166-22-000054#8#0011",
+          "quote": "Operating profit | 812.8 | 539.4 | 443.9",
+          "type": "chunk"
+        },
+        "text": "Fortive's 2021 interest coverage ratio, operating profit divided by interest expense, was about 7.88x.",
+        "unit": "ratio",
+        "value": "7.876"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0cef9daa852a4e73c7396364edd9209205f3fff31ab31c0292d5eb4b2d4d4c5d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.032351675",
+    "input_tokens": 121650,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1482
+  }
+}

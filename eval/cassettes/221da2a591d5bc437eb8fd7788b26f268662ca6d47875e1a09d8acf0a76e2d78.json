@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages contain year-end 2022 total current liabilities for only one of the three companies. Freeport-McMoRan reported 6,345 million dollars at December 31, 2022 [1]. The passages do not give this figure for Vulcan Materials or EQT Corp, so the requested lowest-to-highest ranking cannot be established from the material.",
+    "caveats": [
+      "Vulcan Materials total current liabilities at the end of fiscal year 2022 do not appear in the passages",
+      "EQT Corp total current liabilities at the end of fiscal year 2022 do not appear in the passages",
+      "Freeport-McMoRan figure is in millions of dollars",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000831259-23-000013#8#0017",
+          "quote": "Total current liabilities | 6,345 | 5,892",
+          "type": "chunk"
+        },
+        "text": "Freeport-McMoRan reported total current liabilities of 6,345 (in millions) at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "221da2a591d5bc437eb8fd7788b26f268662ca6d47875e1a09d8acf0a76e2d78",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001056280",
+    "input_tokens": 13499,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1438
+  }
+}

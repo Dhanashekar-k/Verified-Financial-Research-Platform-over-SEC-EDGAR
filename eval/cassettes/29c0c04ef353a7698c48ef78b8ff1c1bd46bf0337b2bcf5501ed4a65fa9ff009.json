@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'year-over-year change in revenue' as revenue growth in percent between FY2016 and FY2017."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Amazon"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2016
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2017
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "29c0c04ef353a7698c48ef78b8ff1c1bd46bf0337b2bcf5501ed4a65fa9ff009",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000064745",
+    "input_tokens": 79,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 122
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CVS Health's FY2018 fixed asset turnover ratio is {c1} [1], computed as FY2018 total revenues divided by the average of year-end 2017 and 2018 property and equipment, net.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no XBRL figure was supplied for revenue or property and equipment.",
+      "Average PP&E uses only the FY2017 and FY2018 year-end balance sheet values, both in millions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1 / ((x2 + x3) / 2)",
+          "inputs": [
+            {
+              "chunk_id": "fb:CVSHEALTH_2018_10K#p376#0000",
+              "fact_id": null,
+              "number": "194,579",
+              "quote": "Total revenues (1) | $ | 194,579",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CVSHEALTH_2018_10K#p304#0000",
+              "fact_id": null,
+              "number": "11,349",
+              "quote": "Property and equipment, net | 11,349 | 10,292",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CVSHEALTH_2018_10K#p304#0000",
+              "fact_id": null,
+              "number": "10,292",
+              "quote": "Property and equipment, net | 11,349 | 10,292",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2018 fixed asset turnover ratio: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8632b7ea4b4b3b7e400d23563aadedf97255596cd612cec9818cfa6999848ec3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001353680",
+    "input_tokens": 16772,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1973
+  }
+}

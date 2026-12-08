@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Amcor's gross margin fell by {c1} from FY2022 to FY2023 [1], so the margin profile did not improve over that period. The material contains no passage on whether gross margin suits a packaging company, so this answer gives only the computed figure.",
+    "caveats": [
+      "Gross margin change is measured against FY2022, the period the result compares with.",
+      "Whether gross margin is a useful metric for a packaging company was not addressed in the supplied material."
+    ],
+    "claims": [
+      {
+        "display": "-0.8 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5985723330621796412 / f:1181549432000650413) - (f:6533881760426722458 / f:7744491674810124397)",
+          "fact_ids": [
+            -5985723330621796412,
+            1181549432000650413,
+            6533881760426722458,
+            7744491674810124397
+          ],
+          "type": "expr"
+        },
+        "text": "Amcor's gross margin changed by {c1} from FY2022 to FY2023.",
+        "unit": "ratio",
+        "value": "-0.0084445459654172848889625590"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "66f25db193ea9aa2167d42399966ce845b0a2c90c128ca341e86db1a416de574",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000352330",
+    "input_tokens": 355,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1251
+  }
+}

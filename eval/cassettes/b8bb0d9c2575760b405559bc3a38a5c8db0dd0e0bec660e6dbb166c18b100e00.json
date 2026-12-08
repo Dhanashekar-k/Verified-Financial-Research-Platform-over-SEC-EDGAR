@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For FY2021, the figures are net income of {c1} for IDEXX Laboratories [1], {c2} for Pfizer [2], and {c3} for Baxter International [3].",
+    "caveats": [
+      "The period is FY2021, as set by the earlier question; no other fiscal year was computed."
+    ],
+    "claims": [
+      {
+        "display": "$744.8 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2562948152299723807",
+          "fact_ids": [
+            -2562948152299723807
+          ],
+          "type": "expr"
+        },
+        "text": "IDEXX Laboratories net income for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "744845000.0000"
+      },
+      {
+        "display": "$22.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8150156483459482003",
+          "fact_ids": [
+            8150156483459482003
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer net income for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "21979000000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1687214151560403454",
+          "fact_ids": [
+            -1687214151560403454
+          ],
+          "type": "expr"
+        },
+        "text": "Baxter International net income for FY2021 was {c3}.",
+        "unit": "USD",
+        "value": "1284000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b8bb0d9c2575760b405559bc3a38a5c8db0dd0e0bec660e6dbb166c18b100e00",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000346530",
+    "input_tokens": 674,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1164
+  }
+}

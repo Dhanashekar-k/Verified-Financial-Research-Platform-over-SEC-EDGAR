@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't tell which company or year the question means. The question refers to 'that company' and 'that year', but no earlier context names either one, and no period note specifies one.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages from a DuPont filing report cost of sales for fiscal years 2021 through 2023 in the Item 7 discussion."
+      ],
+      "missing": [
+        "The company name and the fiscal year the question refers to.",
+        "An XBRL-computed cost of revenue figure for that company and year."
+      ],
+      "reason": "The question does not identify the company or fiscal year, so the passages cannot be matched to it."
+    }
+  },
+  "request_key": "4d57a8e079f9c41f462b6b6b18fc3bc57730a1c9f4fba302a3558cd9797944fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000932480",
+    "input_tokens": 13473,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 948
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranking by current portion of debt at the end of fiscal year 2022, highest to lowest: 1. News Corp, $293.0 million [1]; 2. Hormel Foods Corp /DE/, $8.8 million [2]; 3. Packaging Corp of America, $0 [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$293.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:773946462794014621",
+          "fact_ids": [
+            773946462794014621
+          ],
+          "type": "expr"
+        },
+        "text": "News Corp had current portion of debt of $293.0 million at the end of FY2022.",
+        "unit": "USD",
+        "value": "293000000.0000"
+      },
+      {
+        "display": "$8.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8931231025247164557",
+          "fact_ids": [
+            8931231025247164557
+          ],
+          "type": "expr"
+        },
+        "text": "Hormel Foods Corp /DE/ had current portion of debt of $8.8 million at the end of FY2022.",
+        "unit": "USD",
+        "value": "8796000.0000"
+      },
+      {
+        "display": "$0",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1544067786108073807",
+          "fact_ids": [
+            -1544067786108073807
+          ],
+          "type": "expr"
+        },
+        "text": "Packaging Corp of America had current portion of debt of $0 at the end of FY2022.",
+        "unit": "USD",
+        "value": "0.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8f4782eded33481bec23c213ef08a3b6ce59282bf5905ceb608037691b010489",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000175635",
+    "input_tokens": 647,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 498
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Roper Technologies' accounts receivable, net, at the end of fiscal 2021 were {c1} as originally filed [1]. The figure was later restated to {c2} [2].",
+    "caveats": [
+      "The restated value is the latest restatement shown in the filings; the material does not give the date of the restatement."
+    ],
+    "claims": [
+      {
+        "display": "$839.4 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8659256265692727928",
+          "fact_ids": [
+            -8659256265692727928
+          ],
+          "type": "expr"
+        },
+        "text": "Accounts receivable, net at the end of fiscal 2021, as originally filed: {c1}.",
+        "unit": "USD",
+        "value": "839400000.0000"
+      },
+      {
+        "display": "$687.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2362645776747036280",
+          "fact_ids": [
+            -2362645776747036280
+          ],
+          "type": "expr"
+        },
+        "text": "Accounts receivable, net at the end of fiscal 2021, as later restated: {c2}.",
+        "unit": "USD",
+        "value": "687600000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "80989571cb96fe6e92b5bee3dcc93ab52f8db69a4dcc99e4fbed73e84fb1ddf5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001065080",
+    "input_tokens": 15975,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 978
+  }
+}

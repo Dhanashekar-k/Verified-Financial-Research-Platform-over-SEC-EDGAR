@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The largest liability on American Express's consolidated balance sheet at December 31, 2022 was customer deposits, at $110,239 million [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Other liabilities of $37,350 million and long-term debt of $42,573 million are smaller on the same balance sheet, but no claim is made for them here"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0016",
+          "quote": "Customer deposits | $110,239 | $84,382",
+          "type": "chunk"
+        },
+        "text": "Customer deposits were $110,239 million as of December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1788986e4b8986dec485a248980a8688b0806464b586f1fd48dab04889549201",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002051535",
+    "input_tokens": 35240,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1083
+  }
+}

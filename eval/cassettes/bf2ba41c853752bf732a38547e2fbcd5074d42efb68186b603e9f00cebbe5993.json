@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 inventory turnover is {c1}, meaning it sold through its average inventory about that many times in the year [1]. AES is a diversified power generation and utility company [2], so this ratio is only an approximate guide to its inventory management, as the caveats explain.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Turnover uses total cost of sales, which includes costs other than the consumption of inventory, and the average of the 2021 and 2022 year-end inventory balances, so it is approximate.",
+      "The passages do not describe the composition of AES's inventory, so whether conventional inventory management is meaningful for AES cannot be fully determined from the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "-x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0000874761-23-000010#8#0011",
+              "fact_id": null,
+              "number": "10,069",
+              "quote": "Total cost of sales | (10,069)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AES_2022_10K#p130#0000",
+              "fact_id": null,
+              "number": "1,055",
+              "quote": "Inventory | 1,055 | 604",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AES_2022_10K#p130#0000",
+              "fact_id": null,
+              "number": "604",
+              "quote": "Inventory | 1,055 | 604",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "AES inventory turnover for FY2022 (total cost of sales divided by the average of year-end 2021 and 2022 inventory) is {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AES_2022_10K#p199#0001",
+          "quote": "AES is a diversified power generation and utility company organized into four market-oriented SBUs.",
+          "type": "chunk"
+        },
+        "text": "AES is a diversified power generation and utility company organized into four market-oriented SBUs.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bf2ba41c853752bf732a38547e2fbcd5074d42efb68186b603e9f00cebbe5993",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003232480",
+    "input_tokens": 49293,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2984
+  }
+}

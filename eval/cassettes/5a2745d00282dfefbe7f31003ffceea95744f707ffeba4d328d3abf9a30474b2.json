@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "RTX's capital expenditure compound annual growth rate from FY2020 to FY2023 is 10.4% [1].",
+    "caveats": [
+      "Growth is measured from FY2020 to FY2023 over three annual periods."
+    ],
+    "claims": [
+      {
+        "display": "10.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1522496494090527584 / f:4497307610566751193) ** (1 / 3) - 1",
+          "fact_ids": [
+            -1522496494090527584,
+            4497307610566751193
+          ],
+          "type": "expr"
+        },
+        "text": "RTX Corp capex CAGR, FY2020 to FY2023, is 10.4%.",
+        "unit": "ratio",
+        "value": "0.103953788115855747721357829"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5a2745d00282dfefbe7f31003ffceea95744f707ffeba4d328d3abf9a30474b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000097885",
+    "input_tokens": 287,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 259
+  }
+}

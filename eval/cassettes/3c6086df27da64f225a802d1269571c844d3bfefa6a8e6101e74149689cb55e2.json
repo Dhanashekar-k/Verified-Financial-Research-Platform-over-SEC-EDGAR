@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EQT's total liabilities at the end of FY2021 were {c1} as originally reported [1]. The figure was later restated to {c2} [2].",
+    "caveats": [
+      "Total liabilities for FY2021 were restated; the originally filed figure is stated first and the latest restated figure second."
+    ],
+    "claims": [
+      {
+        "display": "$11.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3732670629860475216",
+          "fact_ids": [
+            -3732670629860475216
+          ],
+          "type": "expr"
+        },
+        "text": "EQT total liabilities at FY2021 end, as originally reported: {c1}",
+        "unit": "USD",
+        "value": "11561625000.0000"
+      },
+      {
+        "display": "$11.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2421077069676320021",
+          "fact_ids": [
+            -2421077069676320021
+          ],
+          "type": "expr"
+        },
+        "text": "EQT total liabilities at FY2021 end, latest restated: {c2}",
+        "unit": "USD",
+        "value": "11636389000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3c6086df27da64f225a802d1269571c844d3bfefa6a8e6101e74149689cb55e2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000241480",
+    "input_tokens": 398,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 799
+  }
+}

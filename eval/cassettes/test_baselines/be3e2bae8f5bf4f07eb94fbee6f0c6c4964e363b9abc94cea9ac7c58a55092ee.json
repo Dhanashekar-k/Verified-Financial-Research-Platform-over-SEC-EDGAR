@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Tractor Supply's total assets at the end of fiscal 2022 or fiscal 2023, so asset turnover cannot be calculated. They do give fiscal 2023 net sales of $14.56 billion [1]. The balance sheets in the passages belong to other registrants, so they cannot be used.",
+    "caveats": [
+      "The balance sheet passages (chunks 0000922224-24-000008) are for a different company and were not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net sales were $14.56 billion in fiscal 2023 [1]."
+      ],
+      "missing": [
+        "Tractor Supply's consolidated total assets as of the end of fiscal 2022 and the end of fiscal 2023 (from its FY2023 10-K balance sheet)."
+      ],
+      "reason": "The passages give Tractor Supply's fiscal 2023 net sales but not its total assets at the beginning (end of fiscal 2022) or end of fiscal 2023, which are needed for the average-assets denominator."
+    }
+  },
+  "request_key": "be3e2bae8f5bf4f07eb94fbee6f0c6c4964e363b9abc94cea9ac7c58a55092ee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000761585",
+    "input_tokens": 11470,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 683
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Roper Technologies' cash and cash equivalents at the end of fiscal 2021 and fiscal 2022, so the change cannot be computed. Passage [11] reports cash of $3,520 million (2022) and $2,987 million (2021), but it comes from a filing under a different company identifier (CIK 0001783180) and is not labeled as Roper's. Passage [12] gives only Roper's foreign-subsidiary cash ($310.8 million at December 31, 2021), not its consolidated total.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [12]: Roper's cash and cash equivalents at its foreign subsidiaries were $310.8 at December 31, 2021, versus $259.1 at December 31, 2020.",
+        "Passage [11]: cash and cash equivalents of $3,520 (2022) and $2,987 (2021) in millions, from a filing under CIK 0001783180, which is not identified as Roper."
+      ],
+      "missing": [
+        "Roper Technologies' consolidated balance sheet cash and cash equivalents at December 31, 2021 and December 31, 2022, from its FY2022 10-K."
+      ],
+      "reason": "The passages do not contain Roper Technologies' consolidated cash and cash equivalents for fiscal 2021 and fiscal 2022. The only cash figures for those years come from a filing under a different company identifier, and the passages do not name the company."
+    }
+  },
+  "request_key": "755eccbf3901e18e00b1844bd087d157754c259ac988b490aa0eaee47d55b3d2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000709685",
+    "input_tokens": 9717,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 826
+  }
+}

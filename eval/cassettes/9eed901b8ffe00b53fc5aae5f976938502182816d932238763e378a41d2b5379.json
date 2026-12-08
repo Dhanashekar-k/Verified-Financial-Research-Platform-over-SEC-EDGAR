@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material gives a 2022 total liabilities figure for only one of the five companies. Vistra Corp.'s total liabilities at December 31, 2022 are stated in the 2023 10-K balance sheet comparative column [1]. The passages contain no 2022 total liabilities for NextEra Energy, Royal Caribbean Cruises, CSX or Waste Management, so the requested lowest-to-highest ranking cannot be given.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Total liabilities at end of fiscal 2022 for NextEra Energy, Royal Caribbean Cruises, CSX and Waste Management are not in the passages, so the ranking is incomplete",
+      "Vistra figure is the 2022 comparative column in its 2023 Form 10-K balance sheet"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001692819-24-000012#8#0016",
+          "quote": "Total liabilities | 27,644 | 27,869",
+          "type": "chunk"
+        },
+        "text": "Vistra Corp. total liabilities at December 31, 2022 were 27,869 (millions of dollars).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9eed901b8ffe00b53fc5aae5f976938502182816d932238763e378a41d2b5379",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001108330",
+    "input_tokens": 14585,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1429
+  }
+}

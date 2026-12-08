@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not state McDonald's total assets for fiscal year 2027.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages are table-of-contents entries and Item 9C, Item 15 and Item 16 cross-references to filings dated 2021 through 2026, with no balance sheet or total assets figure.",
+        "The Item 8 Financial Statements page references in the filings are page numbers only, not the amounts."
+      ],
+      "missing": [
+        "A total assets figure for fiscal year 2027 from the XBRL facts or the Item 8 balance sheet of the fiscal 2027 annual report.",
+        "Filings covering fiscal year 2027, since the passages cover filings from 2021 to 2026 only."
+      ],
+      "reason": "No passage in the material gives McDonald's total assets for fiscal year 2027, and no XBRL figure was computed for this measure."
+    }
+  },
+  "request_key": "ec7a6f05aabcc14e68c6c907c69b2718d40a482949b026344100d1d76ca9a857",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000342880",
+    "input_tokens": 3646,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 555
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont's quarterly common dividend per share was flat at $0.30 in 2020 and 2021 [1], then rose to $0.33 in 2022 [2]. Overall the trend is flat then increasing: 2022 is the peak, and there was one year-over-year increase, from 2021 to 2022 [1][2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are quarterly per-share dividend rates as stated in the filings, not total dividends paid in dollars; the dividends declared and paid table was not in the passages",
+      "No year-over-year change in 2021 versus 2020; the only increase is in 2022"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-22-000009#5#0000",
+          "quote": "During 2021 and 2020, the Company paid quarterly dividends on its common stock of $0.30 per share.",
+          "type": "chunk"
+        },
+        "text": "The Company paid quarterly dividends of $0.30 per share in 2020 and in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001666700-23-000008#5#0000",
+          "quote": "During 2022 and 2021, the Company paid quarterly dividends on its common stock of $0.33 and $0.30 per share, respectively.",
+          "type": "chunk"
+        },
+        "text": "The Company paid quarterly dividends of $0.33 per share in 2022, up from $0.30 per share in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b7622f4f02e33e27efd263ee56a0d248ba77f2e70a73cd2eebbc71f43cc2912c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001245280",
+    "input_tokens": 13119,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2270
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NEE's debt-to-assets ratio for fiscal 2022 was {c1} [1], calculated as long-term debt including current portion of $61,889 million [2] divided by total assets of $158,935 million [3] at December 31, 2022. Commercial paper and other short-term debt are excluded from the debt figure. The inputs were read from the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Debt is defined as long-term debt including current portion; commercial paper ($1,709 million) and other short-term debt ($1,368 million) are excluded.",
+      "The ratio is computed from figures stated in the filing, not reported directly as a ratio."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100*x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000753308-23-000019#8#0111",
+              "fact_id": null,
+              "number": "61,889",
+              "quote": "Long-term debt, including current portion | $61,889",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000753308-23-000019#8#0016",
+              "fact_id": null,
+              "number": "158,935",
+              "quote": "TOTAL ASSETS | $158,935",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "NEE's debt-to-assets ratio at December 31, 2022 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-23-000019#8#0111",
+          "quote": "Long-term debt, including current portion | $61,889",
+          "type": "chunk"
+        },
+        "text": "Long-term debt including current portion was $61,889 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-23-000019#8#0016",
+          "quote": "TOTAL ASSETS | $158,935",
+          "type": "chunk"
+        },
+        "text": "Total assets were $158,935 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f4304b74b3108da3ee1d808251de063478862380261b57e8c674a171d0d19a5a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002709580",
+    "input_tokens": 37720,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3207
+  }
+}

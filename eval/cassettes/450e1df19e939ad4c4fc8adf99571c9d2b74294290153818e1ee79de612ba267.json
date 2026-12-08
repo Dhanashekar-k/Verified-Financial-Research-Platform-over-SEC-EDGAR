@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'first and last of them' as PepsiCo and Westinghouse Air Brake Technologies from the previous ranking.",
+      "Read the gap as the difference in noncurrent long-term debt between the two companies for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PEPSICO INC"
+      },
+      {
+        "cik": null,
+        "mention": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "long_term_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "450e1df19e939ad4c4fc8adf99571c9d2b74294290153818e1ee79de612ba267",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000197370",
+    "input_tokens": 230,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 618
+  }
+}

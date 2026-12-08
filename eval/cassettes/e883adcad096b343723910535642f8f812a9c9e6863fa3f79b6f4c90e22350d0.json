@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal's total liabilities for FY2022, as originally reported, were {c1} [1]. The figure was later restated, and the latest restated value is {c2} [2].",
+    "caveats": [
+      "Total liabilities for FY2022 were restated; the originally reported figure is shown first and the latest restated figure second."
+    ],
+    "claims": [
+      {
+        "display": "$58.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3420619247701083097",
+          "fact_ids": [
+            3420619247701083097
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal total liabilities for FY2022, as originally reported: {c1}",
+        "unit": "USD",
+        "value": "58443000000.0000"
+      },
+      {
+        "display": "$58.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3607616086026157300",
+          "fact_ids": [
+            -3607616086026157300
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal total liabilities for FY2022, latest restated value: {c2}",
+        "unit": "USD",
+        "value": "58350000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e883adcad096b343723910535642f8f812a9c9e6863fa3f79b6f4c90e22350d0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000233580",
+    "input_tokens": 405,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 766
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "On the FY2022 filing figures, CVS Health does not look strongly capital-intensive. Purchases of property and equipment were {c1} of total revenues [1], and net property and equipment was {c2} of total assets at December 31, 2022 [2]. Both measures are read from the filing text, and capital intensity has no single standard definition, so this is a judgment from two ratios only.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Capital intensity is judged from two ratios only; no industry benchmark is in the material.",
+      "Goodwill and intangible assets are large parts of the balance sheet and are not capital expenditure."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000064803-23-000009#8#0011",
+              "fact_id": null,
+              "number": "2,727",
+              "quote": "Purchases of property and equipment | (2,727)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000064803-23-000009#8#0003",
+              "fact_id": null,
+              "number": "322,467",
+              "quote": "Total revenues | 322,467",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Purchases of property and equipment were {c1} of total revenues in FY2022.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000064803-23-000009#8#0008",
+              "fact_id": null,
+              "number": "12,873",
+              "quote": "Property and equipment, net | 12,873",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000064803-23-000009#8#0008",
+              "fact_id": null,
+              "number": "228,275",
+              "quote": "Total assets | $228,275",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net property and equipment was {c2} of total assets at December 31, 2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bfe61e41264ff97c3eda8b4731667f2c55013b6ee1522418cd174e546e049e5a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002969980",
+    "input_tokens": 40793,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3634
+  }
+}

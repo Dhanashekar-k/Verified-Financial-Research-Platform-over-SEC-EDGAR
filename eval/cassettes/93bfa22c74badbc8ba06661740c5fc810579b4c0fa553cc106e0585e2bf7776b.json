@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give Q2 2022 net income by business segment. The only Q2 2022 segment table is cut off before its net income line, so I cannot say which segment had the highest net income.",
+    "caveats": [
+      "Total net revenue is not net income, so it cannot be used to rank segments by net income.",
+      "Segment figures for 2022 in the Q2 2023 10-Q are the comparative amounts shown in that filing."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Q2 2022 total net revenue by segment, in millions, from the Q2 2023 10-Q comparatives: Consumer & Community Banking 12,558; Corporate & Investment Bank 12,003; Commercial Banking 2,683; Asset & Wealth Management 4,306.",
+        "Q2 2022 provision for credit losses and noninterest expense by segment are also in that table, but no net income figure."
+      ],
+      "missing": [
+        "Q2 2022 net income for each business segment (for example, the segment income or net income row of the Q2 2022 or Q2 2023 segment results table)."
+      ],
+      "reason": "No passage or numeric result gives Q2 2022 net income by business segment; the segment table in the Q2 2023 10-Q is truncated before its income-before-tax and net income rows."
+    }
+  },
+  "request_key": "93bfa22c74badbc8ba06661740c5fc810579b4c0fa553cc106e0585e2bf7776b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001211880",
+    "input_tokens": 16176,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1525
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give noncurrent long-term debt for Flex at FY2022 year end or for Dover at FY2021 year end, so the gap cannot be computed.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Flex FY2022: uncommitted revolving credit facilities of $317 million in aggregate, with no borrowings outstanding as of March 31, 2023 and 2022 [15]",
+        "Dover: total unamortized debt discounts of $12.7 million and $15.1 million, and deferred debt issuance costs of $10.7 million and $12.5 million, as of December 31, 2022 and 2021 [4]"
+      ],
+      "missing": [
+        "Flex consolidated balance sheet noncurrent (long-term) debt as of March 31, 2023 (FY2022)",
+        "Dover consolidated balance sheet long-term debt, net of current portion, as of December 31, 2021 (FY2021)"
+      ],
+      "reason": "None of the passages report noncurrent long-term debt balances. Flex's FY2022 passage [15] mentions only uncommitted credit facilities of $317 million and a Term Loan interest rate. Dover's FY2022 passage [4] gives unamortized discounts and issuance costs for 2022 and 2021 but not total long-term debt, and no Dover FY2021 balance appears anywhere."
+    }
+  },
+  "request_key": "b788275e992ade9f3fca1a28087b382e95b7a8b9082ae26b36725179a5795f71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000769635",
+    "input_tokens": 11321,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 745
+  }
+}

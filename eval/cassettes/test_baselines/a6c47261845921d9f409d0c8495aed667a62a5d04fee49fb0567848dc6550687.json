@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Roper's accounts receivable, net, at December 31, 2021 was $839.4 million as reported in this 10-K [8]. The passages contain no restated figure, so I cannot state the later restated amount.",
+    "caveats": [
+      "The $839.4 million figure is the amount in the FY2021 10-K balance sheet; it is not confirmed as the original first-filed figure."
+    ],
+    "claims": [
+      {
+        "display": "$839.4 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000882835-22-000012#8#0008",
+          "quote": "Accounts receivable, net | 839.4 | 745.7",
+          "type": "chunk"
+        },
+        "text": "Roper's accounts receivable, net, at December 31, 2021 was $839.4 million as reported in the FY2021 10-K balance sheet.",
+        "unit": "USD millions",
+        "value": "839.4"
+      }
+    ],
+    "refusal": {
+      "found": [
+        "Accounts receivable, net was $839.4 million at December 31, 2021 in the FY2021 10-K balance sheet [8]."
+      ],
+      "missing": [
+        "A later restatement or amended filing (such as a 10-K/A or a restated balance sheet) showing the revised December 31, 2021 accounts receivable figure."
+      ],
+      "reason": "The passages do not mention any restatement of accounts receivable for fiscal 2021, so the restated figure cannot be determined."
+    }
+  },
+  "request_key": "a6c47261845921d9f409d0c8495aed667a62a5d04fee49fb0567848dc6550687",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003537535",
+    "input_tokens": 65224,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1036
+  }
+}

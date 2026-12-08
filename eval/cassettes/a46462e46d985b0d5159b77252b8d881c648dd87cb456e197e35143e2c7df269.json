@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NVR's capex rose by {c1} from FY2022 to FY2023, which is a change of {c2} or {c3}.",
+    "caveats": [
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "$6.4 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6031691572703652622 - f:-94257450846716161",
+          "fact_ids": [
+            6031691572703652622,
+            -94257450846716161
+          ],
+          "type": "expr"
+        },
+        "text": "NVR's capex change from FY2022 to FY2023 in dollars",
+        "unit": "USD",
+        "value": "6449000.0000"
+      },
+      {
+        "display": "35.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:6031691572703652622 - f:-94257450846716161) / f:-94257450846716161",
+          "fact_ids": [
+            6031691572703652622,
+            -94257450846716161
+          ],
+          "type": "expr"
+        },
+        "text": "NVR's capex change from FY2022 to FY2023 as a percent growth rate",
+        "unit": "ratio",
+        "value": "0.3499565878011721293683525071"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a46462e46d985b0d5159b77252b8d881c648dd87cb456e197e35143e2c7df269",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000147430",
+    "input_tokens": 572,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 388
+  }
+}

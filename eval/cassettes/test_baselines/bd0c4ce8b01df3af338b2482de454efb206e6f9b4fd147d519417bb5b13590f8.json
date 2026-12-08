@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Jacobs Solutions' quarterly net income for Q2 of fiscal 2020. Passage [24] has a Q2 net income figure, but it is for a different company (its CIK is not Jacobs'). Passage [17] reports quarterly data for another company as well. The closest Jacobs figure is the full-year fiscal 2020 net earnings attributable to Jacobs from continuing operations of $353,861 thousand [5].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Jacobs' fiscal 2020 net earnings attributable to Jacobs from continuing operations were $353,861 thousand [5].",
+        "Jacobs' fiscal 2020 revenues were $13,566,975 thousand [5]."
+      ],
+      "missing": [
+        "Jacobs Solutions' quarterly income statement for fiscal 2020 (Q2 net income), such as the 10-Q for the quarter ended March 2020 or the quarterly data table in the FY2020 10-K."
+      ],
+      "reason": "The passages contain no quarterly net income for Jacobs Solutions in fiscal 2020. The only Q2 2020 net income figure belongs to a different company (passage [24]), and passage [17] is also not Jacobs' data."
+    }
+  },
+  "request_key": "bd0c4ce8b01df3af338b2482de454efb206e6f9b4fd147d519417bb5b13590f8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000715385",
+    "input_tokens": 10156,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 761
+  }
+}

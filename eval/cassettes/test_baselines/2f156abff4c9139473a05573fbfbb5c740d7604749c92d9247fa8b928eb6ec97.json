@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't produce the full ranking from these passages. The only fiscal 2021 operating cash flow figure for a company in the list is HCA Healthcare's $8.959 billion [9]. The passages give no fiscal 2021 operating cash flow for Activision Blizzard, Cadence Design Systems, or Universal Health Services. The Activision Blizzard figures in [1] are for 2019, 2018 and 2017, and the passages with a 2021 cash figure of $747 million [5] and $1,155.7 million [6] don't name their companies.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "HCA Healthcare cash flows from operating activities were $8.959 billion for 2021 [9]",
+        "Activision Blizzard net cash provided by operating activities was $1,831 million in 2019, $1,790 million in 2018 and $2,213 million in 2017 [1]"
+      ],
+      "missing": [
+        "Activision Blizzard net cash provided by operating activities for fiscal 2021",
+        "Cadence Design Systems net cash provided by operating activities for fiscal 2021",
+        "Universal Health Services net cash provided by operating activities for fiscal 2021"
+      ],
+      "reason": "The passages do not contain fiscal 2021 net cash provided by operating activities for Activision Blizzard, Cadence Design Systems, or Universal Health Services, so the four companies cannot be ranked."
+    }
+  },
+  "request_key": "2f156abff4c9139473a05573fbfbb5c740d7604749c92d9247fa8b928eb6ec97",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001019385",
+    "input_tokens": 14586,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1091
+  }
+}

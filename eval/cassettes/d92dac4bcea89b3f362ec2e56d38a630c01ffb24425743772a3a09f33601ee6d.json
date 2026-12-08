@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The board sets the quarterly cash distribution in its sole discretion, considering results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors [1]. The company has publicly committed to growing its dividends [2]. It may fail to meet that commitment because distribution levels may fluctuate and it may not be able to meet its public commitments on dividend growth [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The risk factor text comes from the FY2023 10-K (0001020569-24-000040); the FY2022 10-K risk factor section was not among the passages, so its wording is assumed to be the same.",
+      "Factors such as debt covenant restrictions, acquisitions and divestitures, stock repurchases and market demand are also listed in the source but are not restated here."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "will determine, on a quarterly basis, the amount of cash to be distributed to our stockholders based on a number of factors including, but not limited to, our results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors",
+          "type": "chunk"
+        },
+        "text": "The board of directors, in its sole discretion, determines the quarterly cash distribution based on a number of factors including results of operations, cash flow and capital requirements, economic conditions, tax considerations, borrowing capacity and other factors.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "we are committed to growing our dividends, and have stated this publicly.",
+          "type": "chunk"
+        },
+        "text": "The company is committed to growing its dividends and has stated this publicly.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001020569-24-000040#1A#0033",
+          "quote": "Consequently, our distribution levels may fluctuate and we may not be able to meet our public commitments with respect to dividend growth.",
+          "type": "chunk"
+        },
+        "text": "Distribution levels may fluctuate, and the company may not be able to meet its public commitments with respect to dividend growth.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d92dac4bcea89b3f362ec2e56d38a630c01ffb24425743772a3a09f33601ee6d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002074230",
+    "input_tokens": 29743,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2261
+  }
+}

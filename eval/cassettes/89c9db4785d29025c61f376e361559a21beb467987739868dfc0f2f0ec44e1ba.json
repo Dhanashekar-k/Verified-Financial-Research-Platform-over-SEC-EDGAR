@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corporate bonds received the largest short-term investment among the debt types at June 30, 2023, at 416,420 (in thousands) [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Period is the six months ended June 30, 2023, as named in the question",
+      "Amounts are in thousands as stated in the filing table"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2023Q2_10Q#p11#0000",
+          "quote": "Corporate bonds | Level 2 | 416,420 | 213,875",
+          "type": "chunk"
+        },
+        "text": "Corporate bonds were the largest short-term investment at June 30, 2023, at 416,420 thousand.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "89c9db4785d29025c61f376e361559a21beb467987739868dfc0f2f0ec44e1ba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001137585",
+    "input_tokens": 15886,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1298
+  }
+}

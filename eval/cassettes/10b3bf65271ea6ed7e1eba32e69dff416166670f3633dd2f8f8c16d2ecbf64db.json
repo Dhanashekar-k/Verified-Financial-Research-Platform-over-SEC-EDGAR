@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco's fiscal 2023 net profit margin, net earnings divided by sales, was {c1} [1]. Both inputs are rounded figures from the filing text, so the margin is approximate.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "net earnings and sales are rounded to one decimal place in billions in the passage, so the margin is approximate",
+      "fiscal 2023 figures as reported in the fiscal 2023 filing"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100 * x1 / x2",
+          "inputs": [
+            {
+              "chunk_id": "0000096021-23-000117#7#0002",
+              "fact_id": null,
+              "number": "1.8",
+              "quote": "to $1.8 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000096021-23-000117#7#0002",
+              "fact_id": null,
+              "number": "76.3",
+              "quote": "to $76.3 billion",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net profit margin for fiscal 2023 (net earnings divided by sales) was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "10b3bf65271ea6ed7e1eba32e69dff416166670f3633dd2f8f8c16d2ecbf64db",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001295580",
+    "input_tokens": 17505,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1594
+  }
+}

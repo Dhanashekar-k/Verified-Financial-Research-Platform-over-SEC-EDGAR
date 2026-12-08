@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lennar's revenue did not drop in fiscal year 2022. It rose {c1} from fiscal 2021 [1], an increase of {c2} [2].",
+    "caveats": [
+      "The question's premise is incorrect: fiscal 2022 revenue increased rather than dropped, measured from fiscal 2021.",
+      "The material gives no reason for a fiscal 2022 revenue decline because none is reported. The revenue decline described in the passages (fiscal 2025 versus fiscal 2024) is for a different year."
+    ],
+    "claims": [
+      {
+        "display": "24.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-7232699339144888995 - f:-6460653050820384337) / f:-6460653050820384337",
+          "fact_ids": [
+            -7232699339144888995,
+            -6460653050820384337
+          ],
+          "type": "expr"
+        },
+        "text": "Lennar's revenue rose {c1} in fiscal 2022, measured from fiscal 2021.",
+        "unit": "ratio",
+        "value": "0.2410678598646049217498303396"
+      },
+      {
+        "display": "$6.5 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7232699339144888995 - f:-6460653050820384337",
+          "fact_ids": [
+            -7232699339144888995,
+            -6460653050820384337
+          ],
+          "type": "expr"
+        },
+        "text": "Lennar's fiscal 2022 revenue was {c2} higher than in fiscal 2021.",
+        "unit": "USD",
+        "value": "6540334000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "90e84c9ff739c9e3b899e03ec7fae4cc6ddfec3154fe743ac3c6669ecf40e248",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002140130",
+    "input_tokens": 31976,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2078
+  }
+}

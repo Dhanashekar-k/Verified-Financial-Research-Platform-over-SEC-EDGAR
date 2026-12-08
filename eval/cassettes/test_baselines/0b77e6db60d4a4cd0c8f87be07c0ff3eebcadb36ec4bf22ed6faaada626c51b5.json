@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings don't show a drop. Freeport-McMoRan's selling, general and administrative expenses rose from $383 million in 2021 to $420 million in 2022 [9]. The passages don't explain what drove that change, so I can't say why it happened.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Selling, general and administrative expenses were $420 million in 2022, $383 million in 2021 and $370 million in 2020 (consolidated statements of income, in millions) [9]."
+      ],
+      "missing": [
+        "Management's discussion of the drivers of the 2022 change in selling, general and administrative expenses (for example, the MD&A section), which is not among the passages."
+      ],
+      "reason": "The premise is incorrect: SG&A increased in 2022, and the passages contain no management explanation of SG&A changes."
+    }
+  },
+  "request_key": "0b77e6db60d4a4cd0c8f87be07c0ff3eebcadb36ec4bf22ed6faaada626c51b5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.025389425",
+    "input_tokens": 97441,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 754
+  }
+}

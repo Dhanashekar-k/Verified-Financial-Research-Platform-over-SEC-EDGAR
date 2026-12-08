@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Target Corp's interest expense. None of them names Target Corp, so I can't give a dollar or percentage change for Target.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [1] reports interest expense, net of $106.8 million for fiscal 2023 versus $125.3 million for fiscal 2022, a change of (14.8)%, for a filer not named as Target.",
+        "Passage [3] reports interest expense of $699,826 thousand for 2023 versus $706,212 thousand for 2022, a change of $(6,386) thousand or (1)%, for a filer not named as Target."
+      ],
+      "missing": [
+        "Target Corp's consolidated income statement or Management's Discussion and Analysis for its fiscal 2023 and fiscal 2022 showing interest expense (net)."
+      ],
+      "reason": "The passages do not identify Target Corp or report its interest expense. The fiscal 2022 to fiscal 2023 interest expense figures in the passages belong to filers that are not named as Target."
+    }
+  },
+  "request_key": "808b2dcb612c2ebb9d533536637765c96714cbce7f39d9a78126a236d07bd402",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000442735",
+    "input_tokens": 4408,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 820
+  }
+}

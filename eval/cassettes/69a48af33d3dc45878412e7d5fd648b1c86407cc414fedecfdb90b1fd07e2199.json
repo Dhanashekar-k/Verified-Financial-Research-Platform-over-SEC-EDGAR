@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AMD's quick ratio at December 31, 2022 is {c1}, computed from cash and cash equivalents, short-term investments and accounts receivable divided by total current liabilities [1]. On this measure, quick assets cover current liabilities, which points to reasonable short-term liquidity, though the ratio alone does not show debt maturities or cash flow timing [1]. Management states that cash, short-term investments, the Revolving Credit Agreement, commercial paper and operating cash flows are expected to fund operations over the next 12 months and beyond [2].",
+    "caveats": [
+      "Quick ratio was computed from balance sheet figures read from the filing text, not from XBRL.",
+      "The quick ratio here excludes inventories and prepaid expenses, and it does not show debt maturities or the timing of cash flows.",
+      "Year-end 2022 balances include assets acquired in the Xilinx acquisition completed February 14, 2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2+x3)/x4",
+          "inputs": [
+            {
+              "chunk_id": "0000002488-23-000047#8#0005",
+              "fact_id": null,
+              "number": "4,835",
+              "quote": "Cash and cash equivalents | $4,835 | $2,535",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000002488-23-000047#8#0005",
+              "fact_id": null,
+              "number": "1,020",
+              "quote": "Short-term investments | 1,020 | 1,073",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000002488-23-000047#8#0005",
+              "fact_id": null,
+              "number": "4,126",
+              "quote": "Accounts receivable, net | 4,126 | 2,706",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000002488-23-000047#8#0005",
+              "fact_id": null,
+              "number": "6,369",
+              "quote": "Total current liabilities | 6,369 | 4,240",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "AMD's quick ratio at December 31, 2022 is {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#1#0001",
+          "quote": "will be sufficient to fund AMD\u2019s operations including capital expenditures and purchase commitments over the next 12 months and beyond",
+          "type": "chunk"
+        },
+        "text": "Management expects cash, cash equivalents and short-term investments, together with the Revolving Credit Agreement, commercial paper and cash flows from operations, to be sufficient to fund AMD\u2019s operations over the next 12 months and beyond.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "69a48af33d3dc45878412e7d5fd648b1c86407cc414fedecfdb90b1fd07e2199",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002291330",
+    "input_tokens": 27065,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3665
+  }
+}

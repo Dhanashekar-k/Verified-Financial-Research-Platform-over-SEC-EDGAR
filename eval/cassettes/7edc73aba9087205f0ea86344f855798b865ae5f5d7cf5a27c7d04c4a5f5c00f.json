@@ -1,0 +1,98 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2022 operating margin was {c1} [1]. The FY2022 operating income and revenue were later restated, so this is the figure as originally filed [1]. The FY2022 income statement records a gain on business divestitures within operating expenses [2]. Selling, general and administrative expenses also rose in 2022 [3]. A goodwill impairment expense was recorded in 2022 [4]. 3M lists operating income margin among the measures it reports and finds useful to investors [5]. Because the FY2022 figure includes items like the divestiture gain and the impairment, it is a limited guide to underlying performance [2][4][5].",
+    "caveats": [
+      "The material does not explain the FY2022 year-on-year change in operating margin in MD&A terms; the drivers shown are income statement line items, read from the filing text, not from XBRL.",
+      "The restated FY2022 operating income and revenue values are not given; only the originally filed margin is stated.",
+      "The change from the FY2021 margin was not computed."
+    ],
+    "claims": [
+      {
+        "display": "19.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5111383894809684293 / f:-8041413208395727654",
+          "fact_ids": [
+            -5111383894809684293,
+            -8041413208395727654
+          ],
+          "type": "expr"
+        },
+        "text": "FY2022 operating margin was {c1}.",
+        "unit": "ratio",
+        "value": "0.1910368401063425750094948728"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Gain on business divestitures | (2,724) | \u2014 | (389)",
+          "type": "chunk"
+        },
+        "text": "A gain on business divestitures of 2,724 (in millions) is shown within operating expenses for 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Selling, general and administrative expenses | 9,049 | 7,197 | 6,929",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses were 9,049 in 2022 versus 7,197 in 2021 (in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Goodwill impairment expense | 271 | \u2014 | \u2014",
+          "type": "chunk"
+        },
+        "text": "A goodwill impairment expense of 271 (in millions) is recorded in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-24-000016#7#0009",
+          "quote": "Operating income (loss), segment operating income (loss) and operating income (loss) margin",
+          "type": "chunk"
+        },
+        "text": "3M lists operating income (loss) margin among the measures it reports and finds useful to investors.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7edc73aba9087205f0ea86344f855798b865ae5f5d7cf5a27c7d04c4a5f5c00f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003358180",
+    "input_tokens": 34762,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 6393
+  }
+}

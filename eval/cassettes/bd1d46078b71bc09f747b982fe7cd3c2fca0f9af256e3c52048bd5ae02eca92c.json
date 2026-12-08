@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Data Center sales rose the most from FY21 to FY22 among the non-Embedded segments, increasing 64% [1]. The passages give no growth rate for Client or Gaming, so they cannot be compared on the same basis.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Client and Gaming segment growth rates are not stated in the passages and were not computed",
+      "Embedded excluded as requested"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p48#0000",
+          "quote": "Data Center net revenue of $6 billion in 2022 increased by 64%, compared to net revenue of $3.7 billion in 2021.",
+          "type": "chunk"
+        },
+        "text": "Data Center net revenue increased by 64% in 2022 compared to 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bd1d46078b71bc09f747b982fe7cd3c2fca0f9af256e3c52048bd5ae02eca92c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001922435",
+    "input_tokens": 30313,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1552
+  }
+}

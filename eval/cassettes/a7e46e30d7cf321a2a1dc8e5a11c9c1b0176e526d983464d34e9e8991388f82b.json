@@ -1,0 +1,102 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tractor Supply's cost of revenue did not fall in fiscal 2022. It rose {c1} from fiscal 2021 [1], an increase of {c2} [2]. The filings excerpts provided do not state the cause of this increase directly. Net sales rose 11.6% in fiscal 2022 [3], and the extra week in the 53-week calendar represented 1.8 percentage points of that growth [4]. The company also acquired 81 Orscheln Farm and Home stores in October 2022 [5].",
+    "caveats": [
+      "The question assumes cost of revenue fell, but the figures show it rose.",
+      "The growth rate is measured from fiscal 2021.",
+      "The passages do not state the drivers of cost of revenue; the context given is sales growth and the acquisition.",
+      "Text claims were read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "11.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5566515202234991249 - f:6302723708504151352) / f:6302723708504151352",
+          "fact_ids": [
+            -5566515202234991249,
+            6302723708504151352
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue rose {c1} in fiscal 2022 compared with fiscal 2021.",
+        "unit": "ratio",
+        "value": "0.1185566623115811674213758452"
+      },
+      {
+        "display": "$978.6 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5566515202234991249 - f:6302723708504151352",
+          "fact_ids": [
+            -5566515202234991249,
+            6302723708504151352
+          ],
+          "type": "expr"
+        },
+        "text": "The increase in cost of revenue in fiscal 2022 was {c2}.",
+        "unit": "USD",
+        "value": "978561000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0003",
+          "quote": "Net sales increased 11.6% to $14.20 billion in fiscal 2022 from $12.73 billion in fiscal 2021.",
+          "type": "chunk"
+        },
+        "text": "Net sales increased 11.6% in fiscal 2022 from fiscal 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0003",
+          "quote": "The fiscal year included an extra sales week as part of the Company's 53-week calendar in 2022, which represented 1.8 percentage points of the 11.6% sales growth.",
+          "type": "chunk"
+        },
+        "text": "The extra sales week in the 53-week 2022 calendar represented 1.8 percentage points of sales growth.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0003",
+          "quote": "In October 2022, we acquired 81 stores from Orscheln Farm and Home that will be rebranded to Tractor Supply by the end of 2023.",
+          "type": "chunk"
+        },
+        "text": "Tractor Supply acquired 81 Orscheln Farm and Home stores in October 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a7e46e30d7cf321a2a1dc8e5a11c9c1b0176e526d983464d34e9e8991388f82b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001865830",
+    "input_tokens": 19605,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3455
+  }
+}

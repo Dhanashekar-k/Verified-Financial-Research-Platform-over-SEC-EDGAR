@@ -1,0 +1,109 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Jacobs said its floating rate exposure came from variable rate borrowings under its Revolving Credit Facility and 2020 Term Loan Facility [1]. A 1.00% rise in floating rates would have increased fiscal 2020 interest expense by approximately $12.2 million, on weighted average floating rate borrowings of about $1.2 billion [2]. Swap agreements with a $911.5 million notional value converted part of that debt to fixed rates, leaving $267.1 million subject to variable interest rate risk [3]. On foreign currency, Jacobs said it sometimes enters into foreign exchange contracts to limit exposure where contract costs are in currencies other than the functional currency [4], and it had $521.5 million in notional value of exchange rate sensitive instruments at October 2, 2020 [5]. It also said it attempts to minimize currency risk through escalation provisions or derivative hedging instruments where exposure is not naturally mitigated by its contracts [6].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The currency risk approach in claim 6 comes from the Item 1A risk factors, not the Item 7A market risk section",
+      "The fiscal 2020 period ended October 2, 2020"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0000",
+          "quote": "Our Revolving Credit Facility, 2020 Term Loan Facility and certain other debt obligations are subject to variable rate interest which could be adversely affected by an increase in interest rates.",
+          "type": "chunk"
+        },
+        "text": "Our Revolving Credit Facility, 2020 Term Loan Facility and certain other debt obligations are subject to variable rate interest which could be adversely affected by an increase in interest rates.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0001",
+          "quote": "If floating interest rates had increased by 1.00%, our interest expense for the year ended October 2, 2020 would have increased by approximately $12.2 million.",
+          "type": "chunk"
+        },
+        "text": "If floating interest rates had increased by 1.00%, interest expense for the year ended October 2, 2020 would have increased by approximately $12.2 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0000",
+          "quote": "we have entered into swap agreements with an aggregate notional value of $911.5 million to convert the variable rate interest based liabilities associated with a corresponding amount of our debt into fixed interest rate liabilities, leaving $267.1 million in principal amount subject to variable interest rate risk.",
+          "type": "chunk"
+        },
+        "text": "Swap agreements with an aggregate notional value of $911.5 million convert variable rate interest based liabilities into fixed rate liabilities, leaving $267.1 million in principal amount subject to variable interest rate risk.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0001",
+          "quote": "In situations where our operations incur contract costs in currencies other than their functional currency, we sometimes enter into foreign exchange contracts to limit our exposure to fluctuating foreign currencies.",
+          "type": "chunk"
+        },
+        "text": "Jacobs sometimes enters into foreign exchange contracts to limit its exposure to fluctuating foreign currencies where its operations incur contract costs in currencies other than their functional currency.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#7A#0001",
+          "quote": "The Company has $521.5 million in notional value of exchange rate sensitive instruments at October 2, 2020.",
+          "type": "chunk"
+        },
+        "text": "The Company has $521.5 million in notional value of exchange rate sensitive instruments at October 2, 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000052988-20-000070#1A#0040",
+          "quote": "We attempt to minimize our exposure from currency risks by obtaining escalation provisions for projects in inflationary economies or entering into derivative (hedging) instruments, when there is currency risk exposure that is not naturally mitigated via our contracts.",
+          "type": "chunk"
+        },
+        "text": "Jacobs attempts to minimize currency risk exposure through escalation provisions for projects in inflationary economies or derivative (hedging) instruments, where the exposure is not naturally mitigated via its contracts.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0ae769dfcebed802f4c25345cffe55c7ec87bc42be7f32fcf73b0d95e6fea975",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001762235",
+    "input_tokens": 15529,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3868
+  }
+}

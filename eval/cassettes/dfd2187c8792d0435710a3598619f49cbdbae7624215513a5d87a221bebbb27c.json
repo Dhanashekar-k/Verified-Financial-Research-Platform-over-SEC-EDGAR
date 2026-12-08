@@ -1,0 +1,108 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gartner's fiscal 2020 10-K describes lease accounting as a critical accounting policy. The company has operating leases but no material financing leases [1]. Lease right-of-use assets and lease liabilities are recognized at lease commencement based on the present value of future minimum lease payments over the lease term [2]. Changes in the lease term assumption could affect the right-of-use assets and lease liabilities recognized on the balance sheet [3]. For revenue, the 10-K describes research revenues as mainly subscription-based and recognized ratably over the contract term [4]. Conferences revenues are deferred and recognized when the conference or meeting is completed [5]. Consulting revenues are principally generated from fixed fee and time and materials engagements, with time and materials revenue recognized as work is delivered [6]. This is read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Revenue policy is described as in the fiscal 2020 10-K critical accounting policies section; no figures were computed."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0012",
+          "quote": "We have operating leases, but do not have material financing leases.",
+          "type": "chunk"
+        },
+        "text": "Gartner has operating leases but does not have material financing leases.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0012",
+          "quote": "These assets and liabilities are recognized at the commencement of the lease based upon the present value of the future minimum lease payments over the lease term.",
+          "type": "chunk"
+        },
+        "text": "Lease right-of-use assets and lease liabilities are recognized at lease commencement based on the present value of future minimum lease payments over the lease term.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0012",
+          "quote": "Changes in the lease term assumption could impact the right-of-use assets and lease liabilities recognized on the balance sheet.",
+          "type": "chunk"
+        },
+        "text": "Changes in the lease term assumption could impact the right-of-use assets and lease liabilities recognized on the balance sheet.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0013",
+          "quote": "Research revenues are mainly derived from subscription contracts for research products. The related revenues are deferred and recognized ratably over the applicable contract term.",
+          "type": "chunk"
+        },
+        "text": "Research revenues are mainly derived from subscription contracts for research products and are deferred and recognized ratably over the applicable contract term.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0013",
+          "quote": "Conferences revenues are deferred and recognized upon the completion of the related conference or meeting.",
+          "type": "chunk"
+        },
+        "text": "Conferences revenues are deferred and recognized upon the completion of the related conference or meeting.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0013",
+          "quote": "Revenues from time and materials engagements are recognized as work is delivered and/or services are provided.",
+          "type": "chunk"
+        },
+        "text": "Consulting revenues are principally generated from fixed fee and time and materials engagements, and time and materials revenues are recognized as work is delivered and/or services are provided.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dfd2187c8792d0435710a3598619f49cbdbae7624215513a5d87a221bebbb27c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002106080",
+    "input_tokens": 25660,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3205
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Wells Fargo's research and development spending for 2022. They only say that Item 7, 7A and 8 information is incorporated by reference from the 2022 Annual Report to Shareholders [1][2][3], and that report's contents are not included here.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000072971-23-000071#8#0000",
+          "quote": "That information is incorporated into this item by reference.",
+          "type": "chunk"
+        },
+        "text": "The provided passages do not contain Wells Fargo's 2022 research and development spending.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": {
+      "found": [
+        "Financial information for FY2022 is incorporated by reference from the 2022 Annual Report to Shareholders under 'Financial Review', 'Financial Statements', and 'Notes to Financial Statements'."
+      ],
+      "missing": [
+        "The 2022 Annual Report to Shareholders text or the notes to financial statements showing research and development expense for 2022."
+      ],
+      "reason": "The passages are cross-references to the 2022 Annual Report to Shareholders and do not state any research and development expense figure."
+    }
+  },
+  "request_key": "6da4727d79f2bacac47b97d7c9f2c8112396a1929332423b19642dd171dd9f99",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000132185",
+    "input_tokens": 382,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 383
+  }
+}

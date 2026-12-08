@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Taking the first and last years with a stated total SG&A figure for the same filer (Henry Schein: fiscal 2019 and fiscal 2020), total SG&A fell by {c1} million between them [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not state which years the question means; fiscal 2019 and fiscal 2020 were chosen as the first and last years with a stated total SG&A figure for one filer.",
+      "Other filers and years in the passages were not compared, and the passages' SG&A series do not form one consistent set."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001000228-21-000019#7#0028",
+              "fact_id": null,
+              "number": "2,372.6",
+              "quote": "to $2,372.6 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001000228-21-000019#7#0022",
+              "fact_id": null,
+              "number": "2,279.0",
+              "quote": "to $2,279.0 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total selling, general and administrative expenses fell by {c1} million from fiscal 2019 to fiscal 2020.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4ebe2b52b31594f6d1ee61f977e7549d21e1c79bdbccea1141c0c48765abb3d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001780280",
+    "input_tokens": 14209,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4192
+  }
+}

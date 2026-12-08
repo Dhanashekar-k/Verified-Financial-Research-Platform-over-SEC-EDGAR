@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Corning had positive working capital in FY2022, at $2.3 billion [1]. This figure is a computed difference between two reported XBRL facts, not a value stated directly in the filings.",
+    "caveats": [
+      "Working capital is derived from two XBRL facts by subtraction; the components are not shown separately."
+    ],
+    "claims": [
+      {
+        "display": "$2.3 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8058274368411702314 - f:5651575595470012823",
+          "fact_ids": [
+            8058274368411702314,
+            5651575595470012823
+          ],
+          "type": "expr"
+        },
+        "text": "Corning's FY2022 working capital was $2.3 billion (USD 2,278,000,000).",
+        "unit": "USD",
+        "value": "2278000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2dae7ed9210bb3ac6bf8816803138177996637ccd6ea7cad488bc0c7ace38595",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000212885",
+    "input_tokens": 272,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

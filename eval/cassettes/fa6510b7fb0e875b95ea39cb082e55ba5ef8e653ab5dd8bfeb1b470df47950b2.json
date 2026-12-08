@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Vulcan Materials' total assets grew by {c1} from the end of fiscal 2022 to the end of fiscal 2023 [1]. In dollars, the increase was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "2.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-778736528148176543 - f:-5439639864999874854) / f:-5439639864999874854",
+          "fact_ids": [
+            -778736528148176543,
+            -5439639864999874854
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets grew {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": "0.02185519789807932783499360713"
+      },
+      {
+        "display": "$311.1 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-778736528148176543 - f:-5439639864999874854",
+          "fact_ids": [
+            -778736528148176543,
+            -5439639864999874854
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets increased by {c2} from fiscal 2022 to fiscal 2023.",
+        "unit": "USD",
+        "value": "311100000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fa6510b7fb0e875b95ea39cb082e55ba5ef8e653ab5dd8bfeb1b470df47950b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000320980",
+    "input_tokens": 608,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1075
+  }
+}

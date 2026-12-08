@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't rank these three companies by year-end 2021 total stockholders' equity because the passages don't give that figure for any of them. The only total equity figure for Dominion Energy is at December 31, 2023 [1]. The AES passages show redeemable stock of subsidiaries at December 31, 2021 ($1,257 million), which is temporary equity rather than total stockholders' equity [5]. The Edison International passages give a 2021 debt to total capitalization ratio of 0.61 to 1 [4] but no equity balance.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Dominion Energy total equity at December 31, 2023 was $27,529 million (millions) [1].",
+        "AES redeemable stock of subsidiaries at December 31, 2021 was $1,257 million (USD millions); this is temporary equity, not total stockholders' equity [5].",
+        "Edison International's consolidated debt to total capitalization ratio at December 31, 2021 was 0.61 to 1 [4]."
+      ],
+      "missing": [
+        "AES Corp total stockholders' equity at December 31, 2021 (balance sheet or statement of equity).",
+        "Edison International total shareholders' equity at December 31, 2021 (balance sheet or statement of equity).",
+        "Dominion Energy total shareholders' equity at December 31, 2021 (statement of equity or balance sheet)."
+      ],
+      "reason": "The passages do not state total stockholders' equity at December 31, 2021 for AES Corp, Edison International, or Dominion Energy, so a ranking cannot be computed."
+    }
+  },
+  "request_key": "65e3c8330f7c12e6f428ffa65b497c34def5efa18907ff15d0f835eb8594716d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000766035",
+    "input_tokens": 10949,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 805
+  }
+}

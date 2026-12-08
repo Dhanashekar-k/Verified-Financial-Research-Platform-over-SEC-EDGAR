@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser had the lowest gross profit of the three in FY2023, at $1.7 billion [1]. Its revenue that year was $7.7 billion [2].",
+    "caveats": [
+      "Cboe Global Markets FY2023 revenue was not found in the XBRL facts, so no revenue is stated for Cboe."
+    ],
+    "claims": [
+      {
+        "display": "$1.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7320928501630581880",
+          "fact_ids": [
+            -7320928501630581880
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser had the lowest gross profit of the three companies in FY2023, at $1.7 billion.",
+        "unit": "USD",
+        "value": "1682000000.0000"
+      },
+      {
+        "display": "$7.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5813248468562551205",
+          "fact_ids": [
+            5813248468562551205
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser's FY2023 revenue was $7.7 billion.",
+        "unit": "USD",
+        "value": "7674000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1850618709671c64e8a09775267ef0c84714aec9bd6c8b6ddd5d9ca96ecf1014",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000313785",
+    "input_tokens": 1075,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 965
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Best Buy's total capital expenditures for fiscal 2022. Passage [17] shows only a table footnote that total capital expenditures exclude $46 million of non-cash capital expenditures in fiscal 2022 [17], and passage [22] repeats that footnote [22]. The table itself with the totals is not included.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total capital expenditures exclude non-cash capital expenditures of $46 million in fiscal 2022 (Best Buy 10-K, FY2021 filing) [17]",
+        "Total capital expenditures exclude non-cash capital expenditures of $46 million in fiscal 2022, $32 million in fiscal 2021 and $35 million in fiscal 2023 (Best Buy 10-K, FY2022 filing) [22]"
+      ],
+      "missing": [
+        "The total capital expenditures figure for fiscal 2022 from Best Buy's consolidated cash flow statement or the capex table in the FY2022 10-K"
+      ],
+      "reason": "The passages do not include Best Buy's reported total capital expenditures for fiscal 2022. The capex table is cut off before its total, and the only fiscal 2022 capex figure is a $46 million non-cash amount that the total excludes."
+    }
+  },
+  "request_key": "c18874116cf092b846782a56d247e501a880082ec51577f8e499f45c58daddb4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000792735",
+    "input_tokens": 11028,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 896
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Bank of America's filings do not report a gross profit figure, so I can't give one for fiscal 2021. The closest measure the passages state is total revenue, net of interest expense, for 2021 [1]. It is a substitute measure, not gross profit, and it is the best available indicator of the year's top-line results.",
+    "caveats": [
+      "Gross profit is not reported by the company and could not be computed from XBRL facts; total revenue, net of interest expense is a substitute measure, not gross profit.",
+      "Figure read from the filing text, not from XBRL.",
+      "Figure is for fiscal year 2021 as stated in the 2022 Form 10-K consolidated statement of income."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#8#0009",
+          "quote": "Total revenue, net of interest expense | 89,113 | 85,528 | 91,244",
+          "type": "chunk"
+        },
+        "text": "Total revenue, net of interest expense for 2021 was $89,113 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "103fb5b8239581e8a6c5142113215add16884314a87ac58f7c68eb0cc90b1e16",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002279930",
+    "input_tokens": 37067,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1619
+  }
+}

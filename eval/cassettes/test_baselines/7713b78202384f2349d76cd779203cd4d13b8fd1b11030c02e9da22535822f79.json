@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided passages do not include IBM's days sales outstanding for fiscal 2023. They only state that the relevant financial information (pages 6 through 40, the Market Risk section on pages 36 and 37, and pages 44 through 121 of the 2023 Annual Report to Stockholders) is incorporated by reference, without giving the DSO figure itself.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "IBM's 2023 Annual Report to Stockholders pages 6 through 40 are incorporated by reference into the 10-K [1].",
+        "The Market Risk section on pages 36 and 37 of the 2023 Annual Report is incorporated by reference [2].",
+        "Pages 44 through 121 of the 2023 Annual Report, plus the Financial Statement Schedule on page S-1, are incorporated by reference [3]."
+      ],
+      "missing": [
+        "The actual accounts receivable, revenue, and days sales outstanding figures for IBM's fiscal 2023, which would be in the referenced Annual Report pages or a passage containing the DSO calculation."
+      ],
+      "reason": "The passages are incorporation-by-reference cross-references to IBM's 2023 Annual Report to Stockholders and do not state any days sales outstanding figure for fiscal 2023."
+    }
+  },
+  "request_key": "7713b78202384f2349d76cd779203cd4d13b8fd1b11030c02e9da22535822f79",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000143435",
+    "input_tokens": 377,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 429
+  }
+}

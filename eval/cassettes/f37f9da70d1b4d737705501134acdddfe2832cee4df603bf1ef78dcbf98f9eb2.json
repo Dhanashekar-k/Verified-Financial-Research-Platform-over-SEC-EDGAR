@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not state Airbnb's total revenue for fiscal year 2012.",
+    "caveats": [
+      "No XBRL revenue fact for FY2012 was found."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filings cover Airbnb fiscal years 2019 through 2025 and describe year-over-year revenue increases for 2023 and 2025 in the filing text.",
+        "The XBRL lookup for FY2012 revenue returned no matching fact."
+      ],
+      "missing": [
+        "Airbnb's FY2012 total revenue, from an XBRL revenue fact or a passage from a filing covering fiscal year 2012."
+      ],
+      "reason": "None of the numeric results or passages gives Airbnb's total revenue for fiscal year 2012, so the question cannot be answered from this material."
+    }
+  },
+  "request_key": "f37f9da70d1b4d737705501134acdddfe2832cee4df603bf1ef78dcbf98f9eb2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000823985",
+    "input_tokens": 12059,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 809
+  }
+}

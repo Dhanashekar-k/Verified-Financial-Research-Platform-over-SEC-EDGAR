@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages give operating income only for 3M, so the companies cannot be ranked by operating income. 3M's consolidated operating income was {c1} million in 2022 [1] and {c2} million in 2021 [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Operating income is given in the passages only for 3M; no operating income figures for Aptiv or the other companies appear, so no ranking is possible",
+      "Only 3M's consolidated figures are stated; segment operating income figures are not used"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Operating income | 6,539 | 7,369 | 7,161",
+          "type": "chunk"
+        },
+        "text": "3M's consolidated operating income was 6,539 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Operating income | 6,539 | 7,369 | 7,161",
+          "type": "chunk"
+        },
+        "text": "3M's consolidated operating income was 7,369 million in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "576675e6e1903ebac20f455b384826926bf2ac8bc2e1ec6db8cb9d6f5c3356ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001204380",
+    "input_tokens": 12711,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2188
+  }
+}

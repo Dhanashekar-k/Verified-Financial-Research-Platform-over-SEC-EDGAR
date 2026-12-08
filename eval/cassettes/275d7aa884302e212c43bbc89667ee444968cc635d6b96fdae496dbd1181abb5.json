@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'GWW' as W.W. Grainger and 'DPZ' as Domino's Pizza.",
+      "Read 'how much higher' as a comparison of capital expenditures between the two companies for fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "GWW"
+      },
+      {
+        "cik": null,
+        "mention": "DPZ"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "capex"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "275d7aa884302e212c43bbc89667ee444968cc635d6b96fdae496dbd1181abb5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000116495",
+    "input_tokens": 29,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 339
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Intuit's operating income grew {c1} from Q1 FY2025 to Q1 FY2026 [1], an increase of {c2} [2].",
+    "caveats": [
+      "Growth is measured from Q1 FY2025."
+    ],
+    "claims": [
+      {
+        "display": "97.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:5693402182815558295 - f:2203275326038432128) / f:2203275326038432128",
+          "fact_ids": [
+            5693402182815558295,
+            2203275326038432128
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income growth from Q1 FY2025 to Q1 FY2026 was {c1}.",
+        "unit": "ratio",
+        "value": "0.9704797047970479704797047970"
+      },
+      {
+        "display": "$263.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5693402182815558295 - f:2203275326038432128",
+          "fact_ids": [
+            5693402182815558295,
+            2203275326038432128
+          ],
+          "type": "expr"
+        },
+        "text": "The change in operating income from Q1 FY2025 to Q1 FY2026 was {c2}.",
+        "unit": "USD",
+        "value": "263000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "542ca9f68464ea0788f9b413956e231d96838e567212ddabe4ae7fabe92bebfc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000286680",
+    "input_tokens": 602,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 939
+  }
+}

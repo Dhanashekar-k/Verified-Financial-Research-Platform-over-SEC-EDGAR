@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's three-year average unadjusted operating income margin for FY2019 to FY2021 was {c1} [1].",
+    "caveats": [
+      "The figure is a simple average of the three annual operating margins for FY2019, FY2020 and FY2021."
+    ],
+    "claims": [
+      {
+        "display": "10.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "((f:-1431933657433174418 / f:-1518152337107081589) + (f:-8446000639681086454 / f:3821520090143851837) + (f:3864078429077192682 / f:-186063615450548313)) / 3",
+          "fact_ids": [
+            -1431933657433174418,
+            -1518152337107081589,
+            -8446000639681086454,
+            3821520090143851837,
+            3864078429077192682,
+            -186063615450548313
+          ],
+          "type": "expr"
+        },
+        "text": "Corning's FY2019-FY2021 three-year average unadjusted operating income margin was {c1}.",
+        "unit": "ratio",
+        "value": "0.10284886264285018"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3e8a108eab4c5686122dc4539f3f914a1242cd6014fe54ed118a066e296198b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000237730",
+    "input_tokens": 428,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 778
+  }
+}

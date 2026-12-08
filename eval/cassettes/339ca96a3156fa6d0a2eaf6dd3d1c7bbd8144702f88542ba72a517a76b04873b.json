@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For fiscal year 2022, Cardinal Health Inc. reported higher capital expenditures, at $387.0 million [1], compared with $339.6 million for Genuine Parts Co. [2]. The difference between the two amounts is $47.4 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$387.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6221097883461744500",
+          "fact_ids": [
+            6221097883461744500
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health Inc. reported FY2022 capital expenditures of $387.0 million.",
+        "unit": "USD",
+        "value": "387000000.0000"
+      },
+      {
+        "display": "$339.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1202011896176290009",
+          "fact_ids": [
+            1202011896176290009
+          ],
+          "type": "expr"
+        },
+        "text": "Genuine Parts Co. reported FY2022 capital expenditures of $339.6 million.",
+        "unit": "USD",
+        "value": "339632000.0000"
+      },
+      {
+        "display": "$47.4 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6221097883461744500 - f:1202011896176290009",
+          "fact_ids": [
+            6221097883461744500,
+            1202011896176290009
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health Inc.'s FY2022 capital expenditures exceeded Genuine Parts Co.'s by $47.4 million.",
+        "unit": "USD",
+        "value": "47368000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "339ca96a3156fa6d0a2eaf6dd3d1c7bbd8144702f88542ba72a517a76b04873b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000313835",
+    "input_tokens": 646,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1051
+  }
+}

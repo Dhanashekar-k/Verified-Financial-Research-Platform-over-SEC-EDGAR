@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NVR's asset turnover for FY2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.83x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4464589047438514014 / ((f:2242005811901028277 + f:-5768796992065628577) / 2)",
+          "fact_ids": [
+            -4464589047438514014,
+            2242005811901028277,
+            -5768796992065628577
+          ],
+          "type": "expr"
+        },
+        "text": "NVR's asset turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "1.831409093408103798999395239"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e270f619a54a91eca58959f70464ed580f169940e4edb49e19b5de51cf35fe17",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000157030",
+    "input_tokens": 269,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 487
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer's inventory turnover for fiscal 2022 was {c1}, computed as 2022 cost of sales divided by the average of year-end 2021 and 2022 inventories [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Inventory turnover is not an XBRL figure; it uses average of the 2021 and 2022 year-end inventories, which is an assumed method",
+      "Cost of sales is the GAAP reported figure, exclusive of amortization of intangible assets"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0000078003-23-000024#7#0058",
+              "fact_id": null,
+              "number": "34,344",
+              "quote": "GAAP Reported | $34,344",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000078003-23-000024#8#0012",
+              "fact_id": null,
+              "number": "8,981",
+              "quote": "Inventories | 8,981 | 9,059",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000078003-23-000024#8#0012",
+              "fact_id": null,
+              "number": "9,059",
+              "quote": "Inventories | 8,981 | 9,059",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Pfizer's fiscal 2022 inventory turnover, cost of sales divided by average inventories, was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "223e8d2b647fc5f29f58defcc7c51d06fdf94d2d88acb630908694f5286f3ee3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001789030",
+    "input_tokens": 24804,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2108
+  }
+}

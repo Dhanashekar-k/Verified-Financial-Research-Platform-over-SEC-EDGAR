@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MOSAIC CO's quick ratio for fiscal year 2021 was 0.54x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.54x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1905586548137945227 - f:-2197172697059079286) / f:-5931669204178974127",
+          "fact_ids": [
+            -1905586548137945227,
+            -2197172697059079286,
+            -5931669204178974127
+          ],
+          "type": "expr"
+        },
+        "text": "MOSAIC CO's quick ratio for FY2021 was 0.54x.",
+        "unit": "ratio",
+        "value": "0.5397292893846346659982453942"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ce6d951ff480fab3e083f432319c10cb093a9915731e69219db6fdadc9dd7c28",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000181935",
+    "input_tokens": 283,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 596
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ulta Beauty's balance sheet liabilities lines for fiscal 2022 (the year ended January 28, 2023) add up to {c1} thousand USD [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not include a total liabilities line, so this is the sum of the liabilities lines shown in the balance sheet, not a reported total.",
+      "Total liabilities are not reported in the passages; the figure excludes any liabilities line not shown in the excerpt.",
+      "Fiscal 2022 ended January 28, 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 + x2 + x3 + x4",
+          "inputs": [
+            {
+              "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p7#0000",
+              "fact_id": null,
+              "number": "1,681,775",
+              "quote": "Total current liabilities | 1,681,775",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p7#0000",
+              "fact_id": null,
+              "number": "1,619,883",
+              "quote": "Non-current operating lease liabilities | 1,619,883",
+              "ref": "x2",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p7#0000",
+              "fact_id": null,
+              "number": "55,346",
+              "quote": "Deferred income taxes | 55,346",
+              "ref": "x3",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "fb:ULTABEAUTY_2023Q4_EARNINGS#p7#0000",
+              "fact_id": null,
+              "number": "53,596",
+              "quote": "Other long-term liabilities | 53,596",
+              "ref": "x4",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Sum of the fiscal 2022 balance sheet liabilities lines (total current liabilities, non-current operating lease liabilities, deferred income taxes, other long-term liabilities), in thousands of USD: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "509350a0b7d8163cc2732d2790bf4eeb5fb2babc7a652f0f3703b1c2b862ab09",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001677830",
+    "input_tokens": 21225,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2379
+  }
+}

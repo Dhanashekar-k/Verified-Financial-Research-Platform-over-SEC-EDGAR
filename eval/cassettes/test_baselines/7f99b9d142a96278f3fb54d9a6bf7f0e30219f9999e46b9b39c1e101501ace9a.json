@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco's FY2023 net profit margin was about 2.3%: net earnings of $1.77 billion [108] divided by sales of $76.3 billion [108], which matches the 2.3% net earnings share of sales in the results table [17].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.77 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#8#0011",
+          "quote": "Net earnings | $1,770,124 | $1,358,768 | $524,209",
+          "type": "chunk"
+        },
+        "text": "Sysco's FY2023 net earnings were $1,770,124 thousand.",
+        "unit": "USD thousands",
+        "value": "1770124"
+      },
+      {
+        "display": "$76.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#8#0011",
+          "quote": "Sales | $76,324,675 | $68,636,146 | $51,297,843",
+          "type": "chunk"
+        },
+        "text": "Sysco's FY2023 sales were $76,324,675 thousand.",
+        "unit": "USD thousands",
+        "value": "76324675"
+      },
+      {
+        "display": "2.3%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#8#0011",
+          "quote": "Net earnings | $1,770,124 | $1,358,768 | $524,209",
+          "type": "chunk"
+        },
+        "text": "Sysco's FY2023 net profit margin (net earnings divided by sales) was about 2.32%.",
+        "unit": "percent",
+        "value": "2.32"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7f99b9d142a96278f3fb54d9a6bf7f0e30219f9999e46b9b39c1e101501ace9a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.032474675",
+    "input_tokens": 123317,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1247
+  }
+}

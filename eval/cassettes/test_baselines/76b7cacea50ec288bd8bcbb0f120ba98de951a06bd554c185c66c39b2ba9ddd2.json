@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain cash and cash equivalents balances for Viatris Inc., First Solar, Inc., or Axon Enterprise at the end of fiscal 2022, so no ranking can be given. Axon's FY2022 cash note [9] names the table but does not show any figures, and the passages for Viatris and First Solar contain no cash data.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Axon's FY2022 10-K Note 3 introduces a table of cash, cash equivalents, marketable securities, and available-for-sale investments at December 31, 2022 (in thousands) [9], but the passage contains no figures.",
+        "Passages [5], [7], [10], and [14] cover Viatris only through stock performance graph data, not cash balances.",
+        "Passage [24] covers First Solar's business description and accounting policies, not its cash balance."
+      ],
+      "missing": [
+        "The consolidated balance sheet or cash note for Viatris Inc. showing cash and cash equivalents at December 31, 2022.",
+        "The consolidated balance sheet or cash note for First Solar, Inc. showing cash and cash equivalents at December 31, 2022.",
+        "The populated cash, cash equivalents, and investments table for Axon Enterprise at December 31, 2022 (the figures behind [9])."
+      ],
+      "reason": "None of the passages state cash and cash equivalents at December 31, 2022 for any of the three companies, so the requested ranking cannot be derived."
+    }
+  },
+  "request_key": "76b7cacea50ec288bd8bcbb0f120ba98de951a06bd554c185c66c39b2ba9ddd2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000696435",
+    "input_tokens": 9952,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 726
+  }
+}

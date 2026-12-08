@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a Newmont R&D expense percent change from FY2023 to FY2024. The only Newmont R&D figure is advanced projects, research and development expense of $200 million for 2023 [7], and no FY2024 figure for it is provided. The R&D table in [5] reports $117,939 vs. $109,585, but it belongs to a different filer (CIK 0000860731), so I did not use it.",
+    "caveats": [
+      "The R&D table in passage [5] (CIK 0000860731) shows $117,939 for 2024 and $109,585 for 2023, but that filer is not Newmont, so it was excluded."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Newmont advanced projects, research and development expense was $200 million in 2023 (FY2023 10-K, MD&A) [7]."
+      ],
+      "missing": [
+        "Newmont's advanced projects, research and development expense for FY2024 (from the FY2024 10-K MD&A), needed to compute the percent change against the $200 million FY2023 figure."
+      ],
+      "reason": "The passages contain no Newmont FY2024 research and development expense figure, so the FY2023 to FY2024 percent change cannot be computed. The only FY2024 R&D-type figure in the passages comes from a different company's filing."
+    }
+  },
+  "request_key": "ad9227c8542158b7abaf2fea7da512c16e05fc2c7550e5796a104258345e26a5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000541235",
+    "input_tokens": 6463,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 803
+  }
+}

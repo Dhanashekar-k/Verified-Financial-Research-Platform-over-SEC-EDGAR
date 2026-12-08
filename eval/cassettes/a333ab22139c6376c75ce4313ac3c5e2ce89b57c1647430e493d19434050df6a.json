@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TE Connectivity plc's net cash provided by operating activities increased by {c1} from fiscal 2022 to fiscal 2023, a growth of {c2} [1][2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$664.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1926526570905595428 - f:3171630676873800467",
+          "fact_ids": [
+            1926526570905595428,
+            3171630676873800467
+          ],
+          "type": "expr"
+        },
+        "text": "Change in net cash provided by operating activities, FY2022 to FY2023: {c1}",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": "26.9%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:1926526570905595428 - f:3171630676873800467) / f:3171630676873800467",
+          "fact_ids": [
+            1926526570905595428,
+            3171630676873800467
+          ],
+          "type": "expr"
+        },
+        "text": "Growth in net cash provided by operating activities from FY2022 to FY2023: {c2}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a333ab22139c6376c75ce4313ac3c5e2ce89b57c1647430e493d19434050df6a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000146430",
+    "input_tokens": 642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 370
+  }
+}

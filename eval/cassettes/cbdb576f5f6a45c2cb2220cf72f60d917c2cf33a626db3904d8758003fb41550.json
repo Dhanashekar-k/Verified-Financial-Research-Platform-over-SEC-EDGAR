@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CMS Energy's days sales outstanding for fiscal 2022 was {c1} days [1]. This is computed from the year-end accounts receivable and accrued revenue balance and the 2022 operating revenue in the filing text, not from XBRL facts.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "DSO uses year-end 2022 accounts receivable and accrued revenue of $1,564 million (current balance sheet line, including accrued revenue) over 2022 operating revenue of $8,596 million, on a 365-day basis; the filing does not state a DSO figure.",
+      "Figure is for CMS Energy Corporation on a consolidated basis."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "days",
+          "expr": "x1/x2*365",
+          "inputs": [
+            {
+              "chunk_id": "0000811156-23-000014#8#0013",
+              "fact_id": null,
+              "number": "1,564",
+              "quote": "Accounts receivable and accrued revenue, less allowance of $27 in 2022 and $20 in 2021 | 1,564 | 931",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000811156-23-000014#8#0003",
+              "fact_id": null,
+              "number": "8,596",
+              "quote": "Operating Revenue | $8,596 | $7,329 | $6,418",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "CMS Energy's days sales outstanding for fiscal 2022 was {c1} days.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cbdb576f5f6a45c2cb2220cf72f60d917c2cf33a626db3904d8758003fb41550",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001614180",
+    "input_tokens": 22362,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1897
+  }
+}

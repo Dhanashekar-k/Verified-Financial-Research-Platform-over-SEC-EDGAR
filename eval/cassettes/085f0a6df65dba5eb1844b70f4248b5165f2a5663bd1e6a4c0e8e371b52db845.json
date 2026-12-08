@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain the figures needed to compute Alliant Energy's interest coverage ratio for fiscal year 2021. No consolidated interest expense for 2021 appears in the passages, so I cannot give an exact figure.",
+    "caveats": [
+      "Parent-company interest expense is not a consolidated figure and was not used"
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Operating income and revenues for 2021 appear in the income summary passages",
+        "Cash paid for interest in 2021 appears in the consolidated cash flow statement, which is not the same measure as interest expense"
+      ],
+      "missing": [
+        "Consolidated interest expense for fiscal year 2021 from the income statement",
+        "A stated definition of the interest coverage ratio (operating income or EBIT divided by interest expense)"
+      ],
+      "reason": "No passage gives Alliant Energy's consolidated interest expense for 2021, which is needed to compute interest coverage."
+    }
+  },
+  "request_key": "085f0a6df65dba5eb1844b70f4248b5165f2a5663bd1e6a4c0e8e371b52db845",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001485580",
+    "input_tokens": 22970,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1261
+  }
+}

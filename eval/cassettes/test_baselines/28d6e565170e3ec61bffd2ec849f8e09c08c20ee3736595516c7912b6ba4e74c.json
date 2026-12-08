@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's three-year average unadjusted operating income margin for FY2019 to FY2021 is 10.3%. Operating income divided by net sales was 15.0% in 2021 ($2,112M / $14,082M), 4.5% in 2020 ($509M / $11,303M) and 11.4% in 2019 ($1,306M / $11,503M) [65].",
+    "caveats": [
+      "Margins are computed from the reported consolidated income statement figures in millions, with no adjustments."
+    ],
+    "claims": [
+      {
+        "display": "10.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2021_10K#p65",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Corning's FY2019-FY2021 three-year average unadjusted operating income margin is 10.3%.",
+        "unit": "percent",
+        "value": "10.3"
+      },
+      {
+        "display": "15.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2021_10K#p65",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Corning's FY2021 unadjusted operating income margin was 15.0% (operating income $2,112M on net sales $14,082M).",
+        "unit": "percent",
+        "value": "15"
+      },
+      {
+        "display": "4.5%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2021_10K#p65",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Corning's FY2020 unadjusted operating income margin was 4.5% (operating income $509M on net sales $11,303M).",
+        "unit": "percent",
+        "value": "4.5"
+      },
+      {
+        "display": "11.4%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2021_10K#p65",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Corning's FY2019 unadjusted operating income margin was 11.4% (operating income $1,306M on net sales $11,503M).",
+        "unit": "percent",
+        "value": "11.4"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "28d6e565170e3ec61bffd2ec849f8e09c08c20ee3736595516c7912b6ba4e74c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.041722925",
+    "input_tokens": 158270,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1655
+  }
+}

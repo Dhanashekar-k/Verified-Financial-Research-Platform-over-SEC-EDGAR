@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont de Nemours, Inc. had the lowest current portion of debt at the end of fiscal 2022, at $300.0 million [1]. Its net income for fiscal 2022 was $5.9 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$300.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6967173573569755760",
+          "fact_ids": [
+            -6967173573569755760
+          ],
+          "type": "expr"
+        },
+        "text": "DuPont de Nemours, Inc. had the lowest current portion of debt at the end of fiscal 2022, at $300.0 million.",
+        "unit": "USD",
+        "value": "300000000.0000"
+      },
+      {
+        "display": "$5.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2821505981701116021",
+          "fact_ids": [
+            -2821505981701116021
+          ],
+          "type": "expr"
+        },
+        "text": "DuPont de Nemours, Inc.'s net income for fiscal 2022 was $5.9 billion.",
+        "unit": "USD",
+        "value": "5868000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9a4f8a31ab03a8d76b8a6062d546d808994c83b073ba1afa854bde96a03f06a9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000294185",
+    "input_tokens": 1538,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 794
+  }
+}

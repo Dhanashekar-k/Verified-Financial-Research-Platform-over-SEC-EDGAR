@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Costco's interest expense for fiscal 2023 was (160) in millions [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The material contains no McDonald's interest expense figure for fiscal 2023, so the difference between the two companies cannot be computed.",
+      "Costco's fiscal 2023 was a 53-week year ended September 3, 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000909832-23-000042#8#0008",
+          "quote": "Interest expense | (160) | (158) | (171)",
+          "type": "chunk"
+        },
+        "text": "Costco's interest expense for fiscal 2023 was (160) in millions.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bbf06e77eba79fac485057797fe2a302452d919359a6573f918331c4fee019b5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001046480",
+    "input_tokens": 15493,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1000
+  }
+}

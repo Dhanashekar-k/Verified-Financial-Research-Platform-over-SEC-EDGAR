@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TJX Companies Inc /DE/ reported capital expenditures of {c1} for the first quarter of fiscal year 2023, as originally filed. This figure was later restated; the latest restated value is {c2}, taken from the restated filing.",
+    "caveats": [
+      "The Q1 FY2023 capital expenditures figure was restated after it was originally filed; the figure above is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$314.4 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8610664366010049780",
+          "fact_ids": [
+            8610664366010049780
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures for Q1 FY2023, as originally reported, were {c1}.",
+        "unit": "USD",
+        "value": "314351000.0000"
+      },
+      {
+        "display": "$314.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6309232080257173664",
+          "fact_ids": [
+            6309232080257173664
+          ],
+          "type": "expr"
+        },
+        "text": "The later restated capital expenditures for Q1 FY2023 were {c2}.",
+        "unit": "USD",
+        "value": "314000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a2be872ef544121d3719d9db642a765ecad569098d22d01cc4fc4e3c46909177",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000139480",
+    "input_tokens": 428,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 385
+  }
+}

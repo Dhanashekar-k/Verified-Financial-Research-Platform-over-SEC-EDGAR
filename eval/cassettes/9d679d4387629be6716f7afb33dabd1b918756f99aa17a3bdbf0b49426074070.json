@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include the FY2022 MD&A explanation of the change from 2021. Net revenue was $23,601 million in 2022 compared with $16,434 million in 2021 [1]. The one driver the filing quantifies is the Xilinx acquisition, completed February 14, 2022, which contributed net revenue of $4,612 million in 2022 [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages do not explain the drivers of the 2022 versus 2021 revenue change; the Xilinx contribution is the only driver quantified in them.",
+      "Xilinx was acquired on February 14, 2022, so its contribution covers a partial comparison period rather than a full year."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Net revenue | $23,601 | $16,434 | $9,763",
+          "type": "chunk"
+        },
+        "text": "Net revenue was $23,601 million in 2022, compared with $16,434 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Net revenue $4,612",
+          "type": "chunk"
+        },
+        "text": "Xilinx contributed net revenue of $4,612 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9d679d4387629be6716f7afb33dabd1b918756f99aa17a3bdbf0b49426074070",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001958530",
+    "input_tokens": 27269,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2293
+  }
+}

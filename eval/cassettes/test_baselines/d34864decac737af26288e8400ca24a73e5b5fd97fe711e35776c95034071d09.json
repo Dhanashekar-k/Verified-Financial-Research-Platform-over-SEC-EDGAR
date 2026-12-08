@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco's net earnings rose from fiscal 2021 to fiscal 2023, so the trend is increasing. Net earnings were about $524 million in fiscal 2021 (derived from the 159.2% increase [5]), $1.4 billion in fiscal 2022 [5], and $1.8 billion in fiscal 2023 [1]. Fiscal 2023 is the peak, and there were 2 year-over-year increases (fiscal 2022 and fiscal 2023).",
+    "caveats": [
+      "The fiscal 2021 figure is derived, not stated directly in the passages, and is approximate."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#7#0002",
+          "quote": "increased 30.3%, or $411.4 million, to $1.8 billion",
+          "type": "chunk"
+        },
+        "text": "Sysco's net earnings increased from fiscal 2021 to fiscal 2023, so the trend is increasing rather than mixed or decreasing.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$1.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#7#0002",
+          "quote": "increased 30.3%, or $411.4 million, to $1.8 billion",
+          "type": "chunk"
+        },
+        "text": "Sysco's fiscal 2023 net earnings were $1.8 billion.",
+        "unit": "USD billions",
+        "value": "1.8"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-22-000151#7#0002",
+          "quote": "increased 159.2%, or $834.6 million, to $1.4 billion",
+          "type": "chunk"
+        },
+        "text": "Sysco's fiscal 2022 net earnings were $1.4 billion.",
+        "unit": "USD billions",
+        "value": "1.4"
+      },
+      {
+        "display": "approximately $524 million",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-22-000151#7#0002",
+          "quote": "increased 159.2%, or $834.6 million, to $1.4 billion",
+          "type": "chunk"
+        },
+        "text": "Sysco's fiscal 2021 net earnings were approximately $524 million, derived from the fiscal 2022 increase of $834.6 million at 159.2%.",
+        "unit": "USD millions",
+        "value": "524"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#7#0002",
+          "quote": "increased 30.3%, or $411.4 million, to $1.8 billion",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2023 was the peak of the three years, and there were 2 year-over-year increases in net earnings (fiscal 2022 and fiscal 2023).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d34864decac737af26288e8400ca24a73e5b5fd97fe711e35776c95034071d09",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001223735",
+    "input_tokens": 14483,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1929
+  }
+}

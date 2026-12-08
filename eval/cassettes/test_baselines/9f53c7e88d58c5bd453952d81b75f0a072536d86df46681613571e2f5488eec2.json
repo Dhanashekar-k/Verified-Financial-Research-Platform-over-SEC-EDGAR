@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Airbnb's fiscal 2021 operating income, either as originally reported or as restated. Passage [23] describes a revision of Airbnb's 2021 cash flow statement (operating cash flows understated by $123.0 million), but it does not revise operating income.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [23] (Airbnb FY2022 10-K) says the 2021 consolidated statement of cash flows was revised: operating cash flows were understated by $123.0 million and financing cash flows overstated by $123.0 million. It states this had no effect on the consolidated statements of operations.",
+        "Passage [24] gives an operating income figure of $1,692,201 (thousands) for 2021, but it is for a company other than Airbnb (the revenue and operating income figures in that table are not labeled as Airbnb's)."
+      ],
+      "missing": [
+        "Airbnb's originally reported fiscal 2021 operating income from its FY2021 10-K consolidated statement of operations.",
+        "Any restated or revised Airbnb operating income figure for fiscal 2021 from a later filing."
+      ],
+      "reason": "None of the passages give Airbnb's operating income for fiscal 2021 or any restated operating income figure. The Airbnb passages cover taxes, restructuring, acquisitions and a cash flow revision, and the operating income tables in passages [5], [9], [10], [13] and [15] belong to a different company."
+    }
+  },
+  "request_key": "9f53c7e88d58c5bd453952d81b75f0a072536d86df46681613571e2f5488eec2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000740935",
+    "input_tokens": 10347,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 825
+  }
+}

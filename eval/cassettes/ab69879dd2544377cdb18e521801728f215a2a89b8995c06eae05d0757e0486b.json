@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not jump in FY2023. It fell {c1} from FY2022 [1], a change of {c2} [2]. Higher compensation costs from two merit increase cycles since October 2022 were the main drag on margins [4]. Restructuring charges for the NextGen program of $229 million in 2023 also weighed on results [3][6]. Partly offsetting this were the benefit of the weaker Indian rupee, NextGen savings and better profitability on a large Health Sciences contract [5].",
+    "caveats": [
+      "The question says operating income jumped in FY2023, but the figures show it fell.",
+      "The operating income figures are computed from XBRL facts; the reasons are read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "-9.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-1511759862497336793 - f:5239444549537411628) / f:5239444549537411628",
+          "fact_ids": [
+            -1511759862497336793,
+            5239444549537411628
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income fell {c1} in FY2023 compared with FY2022.",
+        "unit": "ratio",
+        "value": "-0.09400269541778975741239892183"
+      },
+      {
+        "display": "-$279.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1511759862497336793 - f:5239444549537411628",
+          "fact_ids": [
+            -1511759862497336793,
+            5239444549537411628
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income changed by {c2} from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "-279000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0012",
+          "quote": "Restructuring charges were $229 million or 1.2%, as a percentage of revenues for the year ended December 31, 2023.",
+          "type": "chunk"
+        },
+        "text": "Restructuring charges were $229 million in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "Our 2023 GAAP and Adjusted Operating Margins were negatively impacted by increased compensation costs, primarily as a result of two merit increase cycles for the majority of our employees since October 2022",
+          "type": "chunk"
+        },
+        "text": "Compensation costs, driven by two merit increase cycles since October 2022, negatively impacted the 2023 GAAP and Adjusted Operating Margins.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "partially offset by the benefit of the depreciation of the Indian rupee against the U.S. dollar, savings generated from our NextGen program and improvement in profitability of a large contract with a Health Sciences client in 2023",
+          "type": "chunk"
+        },
+        "text": "Partly offsetting these costs were the benefit of the depreciation of the Indian rupee against the U.S. dollar, savings from the NextGen program and improved profitability of a large Health Sciences contract in 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "our 2023 GAAP operating margin was negatively impacted by the NextGen charges, which were excluded from our Adjusted Operating Margin",
+          "type": "chunk"
+        },
+        "text": "The 2023 GAAP operating margin was negatively impacted by the NextGen charges, which were excluded from the Adjusted Operating Margin.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ab69879dd2544377cdb18e521801728f215a2a89b8995c06eae05d0757e0486b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001875230",
+    "input_tokens": 14843,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4445
+  }
+}

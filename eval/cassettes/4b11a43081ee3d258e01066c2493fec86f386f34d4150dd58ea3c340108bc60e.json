@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the request as ordering the three companies by cost of revenue, lowest first."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "CBRE GROUP, INC."
+      },
+      {
+        "cik": null,
+        "mention": "WELLTOWER INC."
+      },
+      {
+        "cik": null,
+        "mention": "WEYERHAEUSER CO."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "4b11a43081ee3d258e01066c2493fec86f386f34d4150dd58ea3c340108bc60e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000147195",
+    "input_tokens": 73,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 453
+  }
+}

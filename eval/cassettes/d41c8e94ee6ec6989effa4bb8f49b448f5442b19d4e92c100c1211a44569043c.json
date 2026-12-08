@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ONEOK Inc /NEW/ had the highest cost of revenue of the four companies in fiscal year 2022, at $17.9 billion [1]. Its inventory at the end of fiscal year 2022 was $431.7 million as originally filed [2]. That inventory figure was later restated, and the latest restated value is $432.0 million [3]. Inventory for Alliant Energy and Atmos Energy could not be found, so they cannot be compared on inventory.",
+    "caveats": [
+      "Inventory for ALLIANT ENERGY CORP in FY2022 was not found (no InventoryNet fact).",
+      "Inventory for ATMOS ENERGY CORP in FY2022 was not found (no InventoryNet fact).",
+      "ONEOK FY2022 inventory was restated after filing; the originally filed figure is stated as the primary value."
+    ],
+    "claims": [
+      {
+        "display": "$17.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7154215182666872312",
+          "fact_ids": [
+            -7154215182666872312
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc /NEW/ had the highest FY2022 cost of revenue among the four companies, at $17.9 billion.",
+        "unit": "USD",
+        "value": "17909866000.0000"
+      },
+      {
+        "display": "$431.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8958852540960261473",
+          "fact_ids": [
+            8958852540960261473
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc /NEW/ inventory at the end of FY2022 was $431.7 million as originally filed.",
+        "unit": "USD",
+        "value": "431740000.0000"
+      },
+      {
+        "display": "$432.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:206152478616351505",
+          "fact_ids": [
+            206152478616351505
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc /NEW/ FY2022 inventory was later restated to $432.0 million.",
+        "unit": "USD",
+        "value": "432000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d41c8e94ee6ec6989effa4bb8f49b448f5442b19d4e92c100c1211a44569043c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000447585",
+    "input_tokens": 1556,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1404
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2022 unadjusted EBITDA, computed as unadjusted operating profit plus depreciation and amortization from the cash flow statement, was USD {c1} [1]. Dividing that by FY2022 net revenue gives an unadjusted EBITDA margin of {c2} [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Unadjusted operating profit is used as reported, so it includes the Juice Transaction gain and the intangible asset impairment charges in FY2022",
+      "Depreciation and amortization is taken from the consolidated statement of cash flows"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1+x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "11,512",
+              "quote": "Operating Profit | 11,512",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p64#0000",
+              "fact_id": null,
+              "number": "2,763",
+              "quote": "Depreciation and amortization | 2,763",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 unadjusted EBITDA (operating profit plus depreciation and amortization) was USD {c1}.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1+x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "11,512",
+              "quote": "Operating Profit | 11,512",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p64#0000",
+              "fact_id": null,
+              "number": "2,763",
+              "quote": "Depreciation and amortization | 2,763",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "86,392",
+              "quote": "Net Revenue | $ | 86,392",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 unadjusted EBITDA margin on net revenue was {c2}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ae7aef7f8632c289c87673cb6bd8c6d40845dc499df94ca309ec0db2c17864dd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001628780",
+    "input_tokens": 16684,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3091
+  }
+}

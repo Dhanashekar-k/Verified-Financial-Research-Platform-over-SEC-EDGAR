@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ServiceNow's capital expenditure intensity for fiscal 2021 was {c1}, calculated as purchases of property and equipment divided by total revenues [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Capital expenditure is taken as purchases of property and equipment; purchases of intangibles are excluded.",
+      "Both figures are stated in millions per the statement headings, which sit in separate passages; the same scale is applied to both, so the ratio is unaffected."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001373715-22-000024#8#0018",
+              "fact_id": null,
+              "number": "392",
+              "quote": "Purchases of property and equipment | (392)",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0001373715-22-000024#8#0010",
+              "fact_id": null,
+              "number": "5,896",
+              "quote": "Total revenues | 5,896",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "ServiceNow's capital expenditure intensity for fiscal 2021 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "090fe0baaca615a4ecd6fa6628b8ee067d061e3470042bf040c07a0d69d1c442",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001685280",
+    "input_tokens": 17629,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3128
+  }
+}

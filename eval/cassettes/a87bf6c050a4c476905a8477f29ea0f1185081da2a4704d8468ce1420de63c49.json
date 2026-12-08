@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Pfizer's net property, plant and equipment grew {c1} from FY2020 to FY2021 [1], an increase of {c2} [2]. The FY2020 figure was later restated, and these figures use the amount as originally filed.",
+    "caveats": [
+      "Property, plant and equipment, net for FY2020 was later restated; the figure used is as originally filed, and the restated value is not stated here."
+    ],
+    "claims": [
+      {
+        "display": "7.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6097527448074570017 - f:6847175283973054144) / f:6847175283973054144",
+          "fact_ids": [
+            -6097527448074570017,
+            6847175283973054144
+          ],
+          "type": "expr"
+        },
+        "text": "Pfizer's net property, plant and equipment grew {c1} from FY2020 to FY2021.",
+        "unit": "ratio",
+        "value": "0.07064748201438848920863309353"
+      },
+      {
+        "display": "$982.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6097527448074570017 - f:6847175283973054144",
+          "fact_ids": [
+            -6097527448074570017,
+            6847175283973054144
+          ],
+          "type": "expr"
+        },
+        "text": "The change in net property, plant and equipment over that period was {c2}.",
+        "unit": "USD",
+        "value": "982000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a87bf6c050a4c476905a8477f29ea0f1185081da2a4704d8468ce1420de63c49",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000414330",
+    "input_tokens": 825,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1405
+  }
+}

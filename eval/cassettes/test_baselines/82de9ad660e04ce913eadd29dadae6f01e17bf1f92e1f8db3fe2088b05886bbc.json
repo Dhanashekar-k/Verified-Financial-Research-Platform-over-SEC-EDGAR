@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PACCAR's capex intensity in 2023 was about 1.99%: capital investments of $698.3 million [2] divided by worldwide net sales and revenues of $35,127.4 million [5]. Using cash payments for property, plant and equipment of $695.0 million instead gives about 1.98%.",
+    "caveats": [
+      "Capex intensity is not a figure the filing reports; it is derived here as capital investments ($698.3 million) divided by worldwide net sales and revenues ($35,127.4 million). Using payments for property, plant and equipment of $695.0 million from the cash flow statement gives about 1.98%."
+    ],
+    "claims": [
+      {
+        "display": "$698.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-017900#7#0001",
+          "quote": "Capital investments were $698.3 million in 2023 compared to $505.0 million in 2022.",
+          "type": "chunk"
+        },
+        "text": "PACCAR's capital investments were $698.3 million in 2023.",
+        "unit": "USD millions",
+        "value": "698.3"
+      },
+      {
+        "display": "$35,127.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-017900#7#0004",
+          "quote": "$35,127.4",
+          "type": "chunk"
+        },
+        "text": "PACCAR's worldwide net sales and revenues were $35,127.4 million in 2023.",
+        "unit": "USD millions",
+        "value": "35127.4"
+      },
+      {
+        "display": "1.99%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-24-017900#7#0001",
+          "quote": "Capital investments were $698.3 million in 2023 compared to $505.0 million in 2022.",
+          "type": "chunk"
+        },
+        "text": "PACCAR's 2023 capex intensity (capital investments divided by net sales and revenues) was about 1.99%.",
+        "unit": "percent",
+        "value": "1.99"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "82de9ad660e04ce913eadd29dadae6f01e17bf1f92e1f8db3fe2088b05886bbc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004664685",
+    "input_tokens": 85872,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1415
+  }
+}

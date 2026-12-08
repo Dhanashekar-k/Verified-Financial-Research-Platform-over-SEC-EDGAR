@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a 3-year average unadjusted operating margin for Corning for FY2019-FY2021. The only Corning data is net income as a percentage of net sales for 2020 and 2019, which is not operating margin, and nothing covers 2021.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Corning net income attributable to Corning Incorporated as a percent of net sales: 5% in 2020 and 8% in 2019 (passage 22; this is net income, not operating income)."
+      ],
+      "missing": [
+        "Corning operating income and net sales for fiscal 2019, 2020 and 2021 (the FY2021 figures in particular), needed to compute the unadjusted operating margin for each year and their 3-year average."
+      ],
+      "reason": "No Corning operating income or operating margin figures for FY2019-FY2021 appear in the passages; the only Corning margin data is net income as a percent of net sales, and there is no FY2021 data."
+    }
+  },
+  "request_key": "7ad878064962bfef1c1fe34bf6074fc3cbf95fb2bbeb3eccad336969021cfe2e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000500035",
+    "input_tokens": 6914,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 548
+  }
+}
