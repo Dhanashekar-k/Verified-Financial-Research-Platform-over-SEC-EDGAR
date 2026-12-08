@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's total net sales grew {c1} from fiscal 2016 to fiscal 2017 [1]. This is computed from the consolidated statements of operations in the FY2017 10-K, which show total net sales for 2016 and 2017. The FY2016 base is taken from that filing text because no XBRL value was available.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "no XBRL fact was available for FY2016 revenue, so the growth base comes from the statement of operations text",
+      "the growth rate is computed from net sales in millions and rounded to one decimal place by the calculation step"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2-1",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "177,866",
+              "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "135,987",
+              "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total net sales grew {c1} from fiscal 2016 to fiscal 2017.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c90d58658a54860922ffe495199bc063dcb74f18bf2d2876ecf3daf3042e7340",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001427430",
+    "input_tokens": 20347,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1553
+  }
+}

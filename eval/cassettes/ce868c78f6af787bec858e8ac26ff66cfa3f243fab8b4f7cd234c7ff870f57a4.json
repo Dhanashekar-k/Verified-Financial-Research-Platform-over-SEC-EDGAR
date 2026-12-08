@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amcor plc's year-end FY2020 receivables were {c1} million USD, per the balance sheet receivables figure [1].",
+    "caveats": [
+      "The reported figure is in full USD and is converted to millions by calculation.",
+      "The figure is the receivables value from XBRL; the balance sheet line is treated as net accounts receivable for this answer."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1/1000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -5544471928536225841,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Amcor plc receivables at FY2020 year end, in USD millions: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ce868c78f6af787bec858e8ac26ff66cfa3f243fab8b4f7cd234c7ff870f57a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000293480",
+    "input_tokens": 258,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1035
+  }
+}

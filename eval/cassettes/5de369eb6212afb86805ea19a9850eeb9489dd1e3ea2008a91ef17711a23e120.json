@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2022, Newmont Corp /DE/ paid dividends of $1.7 billion [1], while EQT Corp paid $203.6 million [2]. Newmont's dividends exceeded EQT's by $1.5 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2346844124892402504",
+          "fact_ids": [
+            -2346844124892402504
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont Corp /DE/ dividends paid in FY2022 were $1.7 billion.",
+        "unit": "USD",
+        "value": "1746000000"
+      },
+      {
+        "display": "$203.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3273175863716737933",
+          "fact_ids": [
+            -3273175863716737933
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp dividends paid in FY2022 were $203.6 million.",
+        "unit": "USD",
+        "value": "203629000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2346844124892402504 - f:-3273175863716737933",
+          "fact_ids": [
+            -2346844124892402504,
+            -3273175863716737933
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont Corp /DE/ dividends paid exceeded EQT Corp dividends paid by $1.5 billion in FY2022.",
+        "unit": "USD",
+        "value": "1542371000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5de369eb6212afb86805ea19a9850eeb9489dd1e3ea2008a91ef17711a23e120",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000183785",
+    "input_tokens": 645,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 531
+  }
+}

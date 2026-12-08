@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2025, Edison International had {c1} more stockholders' equity than Constellation Energy [1]. Edison's stockholders' equity was {c2} [2], compared with {c3} [3] for Constellation Energy.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.1 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6679112315641435919 - f:-2220383077302384641",
+          "fact_ids": [
+            -6679112315641435919,
+            -2220383077302384641
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International had {c1} more stockholders' equity than Constellation Energy at the end of fiscal 2025.",
+        "unit": "USD",
+        "value": "3062000000.0000"
+      },
+      {
+        "display": "$17.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6679112315641435919",
+          "fact_ids": [
+            -6679112315641435919
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International's stockholders' equity was {c2} at the end of fiscal 2025.",
+        "unit": "USD",
+        "value": "17579000000.0000"
+      },
+      {
+        "display": "$14.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2220383077302384641",
+          "fact_ids": [
+            -2220383077302384641
+          ],
+          "type": "expr"
+        },
+        "text": "Constellation Energy's stockholders' equity was {c3} at the end of fiscal 2025.",
+        "unit": "USD",
+        "value": "14517000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "78a99a8271c533cbdffadc6406da7abcef45790bb4d6ae6fa58d35a8f28c20df",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000354780",
+    "input_tokens": 654,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1201
+  }
+}

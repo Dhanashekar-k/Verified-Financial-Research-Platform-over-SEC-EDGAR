@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Constellation Energy Corp's capital expenditures for fiscal 2020, 2021 or 2022, so I cannot say whether they rose, fell or were mixed, name a peak year, or count year-over-year increases. The Constellation Energy filings in the passages give only forward-looking growth capital commitments [1][2] and note 2021 vs. 2020 capex variances without amounts [20].",
+    "caveats": [
+      "Passages from other companies (Constellation Brands, Tesla, EchoStar, Xcel Energy and others) were not used because they do not concern Constellation Energy Corp."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2022 10-K: committed $1.5 billion of growth capital expenditures over the next three years (passage 2).",
+        "FY2023 10-K: committed $875 million of growth capital expenditures over the next two years (passage 1).",
+        "FY2021 10-K: capex variances for 2021 vs. 2020 were due to the timing of cash expenditures, with no amounts given (passage 20)."
+      ],
+      "missing": [
+        "Reported Constellation Energy Corp capital expenditure amounts for fiscal 2020, 2021 and 2022, such as the consolidated cash flow statement line 'Capital expenditures' or 'Purchases of property, plant and equipment' for each year."
+      ],
+      "reason": "The passages contain no historical annual capital expenditure figures for Constellation Energy Corp for 2020, 2021 or 2022."
+    }
+  },
+  "request_key": "db4146a03973ec354b4249985755029ff8934cc64d87c79fdef2a104488bec00",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000944585",
+    "input_tokens": 13490,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1011
+  }
+}

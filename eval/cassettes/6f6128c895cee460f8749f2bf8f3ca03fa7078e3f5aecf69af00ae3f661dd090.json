@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "MGM Resorts' FY2022 figures show dividends paid of {c1} [1]. The result does not say whether this went to common shareholders, so it does not confirm common dividends specifically.",
+    "caveats": [
+      "The dividends_paid figure does not specify whether the payment was made to common shareholders or to other holders, such as preferred or noncontrolling interests."
+    ],
+    "claims": [
+      {
+        "display": "$4.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3575743776807378770",
+          "fact_ids": [
+            3575743776807378770
+          ],
+          "type": "expr"
+        },
+        "text": "MGM Resorts reported dividends paid of {c1} in FY2022.",
+        "unit": "USD",
+        "value": "4048000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6f6128c895cee460f8749f2bf8f3ca03fa7078e3f5aecf69af00ae3f661dd090",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000267080",
+    "input_tokens": 225,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 936
+  }
+}

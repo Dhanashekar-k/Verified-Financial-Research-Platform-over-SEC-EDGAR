@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The premise is incorrect: Cognizant's operating income fell in 2023. GAAP income from operations declined $279 million (9.4%) to $2,689 million from $2,968 million in 2022 [2][6]. The main drag was $229 million of NextGen restructuring charges [12], and the GAAP operating margin was hit by these charges [3]. Higher compensation costs from two merit increase cycles also weighed on margins, partly offset by the weaker Indian rupee, NextGen savings and improved profitability on a large Health Sciences contract [3].",
+    "caveats": [
+      "The question assumes operating income jumped, but the filing reports a decline."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0001",
+          "quote": "Income from Operations declined $279 million or 9.4% from 2022",
+          "type": "chunk"
+        },
+        "text": "Cognizant's income from operations did not jump in 2023; it declined $279 million (9.4%) from 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$2,689 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0005",
+          "quote": "Income from operations and operating margin | 2,689 | 13.9 | $2,968 | 15.3 | (279) | (9.4)",
+          "type": "chunk"
+        },
+        "text": "GAAP income from operations for 2023 was $2,689 million.",
+        "unit": "USD millions",
+        "value": "2689"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0002",
+          "quote": "our 2023 GAAP operating margin was negatively impacted by the NextGen charges",
+          "type": "chunk"
+        },
+        "text": "The GAAP operating margin in 2023 was negatively impacted by the NextGen charges, which were excluded from Adjusted Operating Margin.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$229 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001058290-24-000017#7#0011",
+          "quote": "Restructuring charges were $229 million or 1.2%, as a percentage of revenues",
+          "type": "chunk"
+        },
+        "text": "Restructuring charges related to the NextGen program were $229 million in 2023.",
+        "unit": "USD millions",
+        "value": "229"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eea066758ea9dbfa78d2ad00fdb04b9125ced1bcb56549ecc1fa50aeb058e08e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001574885",
+    "input_tokens": 19661,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2298
+  }
+}

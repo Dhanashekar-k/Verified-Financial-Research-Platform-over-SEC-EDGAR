@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Cadence's net cash provided by operating activities for fiscal 2021. The FY2021 cash flow statement header [13] appears, but its line items are not included.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cadence's FY2021 10-K includes a consolidated statements of cash flows for the three fiscal years ended January 1, 2022, stated in thousands [13]."
+      ],
+      "missing": [
+        "The net cash provided by operating activities line from the FY2021 10-K consolidated statements of cash flows (fiscal year ended January 1, 2022)."
+      ],
+      "reason": "The passages include the title and headers of Cadence's FY2021 consolidated statements of cash flows [13], but not the operating activities figure or any other line items from that statement."
+    }
+  },
+  "request_key": "d32d0ac8c7d0d55e11b29dd326fec7217279a9dd347f5debd90fb145876b974d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000505885",
+    "input_tokens": 7626,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 429
+  }
+}

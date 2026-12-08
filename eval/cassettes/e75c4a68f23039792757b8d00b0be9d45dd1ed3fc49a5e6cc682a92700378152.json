@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dividends paid on APA common stock rose {c1} from fiscal 2021 to fiscal 2022 [1]. The filing reports $52 million paid in 2021 and $207 million paid in 2022 [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The change is measured from the fiscal 2021 base of $52 million paid to the fiscal 2022 amount of $207 million paid; the passage gives these amounts rounded to the nearest million."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 / x2 - 1) * 100",
+          "inputs": [
+            {
+              "chunk_id": "0001784031-23-000007#7#0048",
+              "fact_id": null,
+              "number": "207",
+              "quote": "The Company paid $207 million and $52 million during the years ended December 31, 2022 and 2021, respectively, for dividends on its common stock.",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001784031-23-000007#7#0048",
+              "fact_id": null,
+              "number": "52",
+              "quote": "The Company paid $207 million and $52 million during the years ended December 31, 2022 and 2021, respectively, for dividends on its common stock.",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Dividends paid on common stock rose {c1} from fiscal 2021 to fiscal 2022.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-23-000007#7#0048",
+          "quote": "The Company paid $207 million and $52 million during the years ended December 31, 2022 and 2021, respectively, for dividends on its common stock.",
+          "type": "chunk"
+        },
+        "text": "The Company paid $207 million and $52 million during the years ended December 31, 2022 and 2021, respectively, for dividends on its common stock.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e75c4a68f23039792757b8d00b0be9d45dd1ed3fc49a5e6cc682a92700378152",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001224430",
+    "input_tokens": 13062,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2198
+  }
+}

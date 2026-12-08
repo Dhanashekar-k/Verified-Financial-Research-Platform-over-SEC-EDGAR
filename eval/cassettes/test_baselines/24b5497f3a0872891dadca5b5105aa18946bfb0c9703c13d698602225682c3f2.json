@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Domino's Pizza interest expense for fiscal 2024, and the Henry Schein FY2024 interest expense figure is not readable in the passages (the table values are blank). I can't compute the difference.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Henry Schein FY2024 income statement lines for interest income and interest expense appear in passage [3] but without numeric values."
+      ],
+      "missing": [
+        "Domino's Pizza, Inc. FY2024 10-K income statement or interest expense figure",
+        "A readable Henry Schein FY2024 interest expense amount"
+      ],
+      "reason": "The passages contain no Domino's Pizza financial data, and the Henry Schein FY2024 income statement in the passages has blank numeric values for interest expense."
+    }
+  },
+  "request_key": "24b5497f3a0872891dadca5b5105aa18946bfb0c9703c13d698602225682c3f2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000919735",
+    "input_tokens": 16123,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 385
+  }
+}

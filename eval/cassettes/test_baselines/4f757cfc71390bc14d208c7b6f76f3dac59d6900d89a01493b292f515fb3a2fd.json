@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Host Hotels' stockholders' equity at the end of Q1 FY2020. The FY2020 10-K passages are annual, and the statement of equity passage [16] contains only its heading and units, with no figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [16] is the FY2020 Consolidated Statements of Equity heading (in millions) with no amounts shown.",
+        "Passage [13] reports 705.4 million Host Inc. common shares outstanding as of December 31, 2020, which is a share count, not a dollar equity figure."
+      ],
+      "missing": [
+        "The Q1 2020 (quarterly) condensed balance sheet or statement of equity showing total stockholders' equity as of March 31, 2020.",
+        "The full FY2020 Consolidated Balance Sheet or equity statement with dollar amounts."
+      ],
+      "reason": "The passages contain no quarterly (Q1 FY2020) balance sheet or stockholders' equity amount. The only FY2020 equity material is an annual statement of equity heading without figures."
+    }
+  },
+  "request_key": "4f757cfc71390bc14d208c7b6f76f3dac59d6900d89a01493b292f515fb3a2fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000854235",
+    "input_tokens": 12868,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 774
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income fell from $1,824,371 thousand in fiscal 2022 to $939,933 thousand in fiscal 2023, a change of {c1}. In percent terms, the change is {c2}.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Source table is stated in thousands of USD; the change is a decrease from fiscal 2022 to fiscal 2023"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-019394#7#0010",
+              "fact_id": null,
+              "number": "939,933",
+              "quote": "Operating income | 939,933 | 1,824,371 | 1,909,326 | (48)%",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000950170-24-019394#7#0010",
+              "fact_id": null,
+              "number": "1,824,371",
+              "quote": "Operating income | 939,933 | 1,824,371 | 1,909,326 | (48)%",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Operating income changed by {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-019394#7#0010",
+              "fact_id": null,
+              "number": "939,933",
+              "quote": "Operating income | 939,933 | 1,824,371 | 1,909,326 | (48)%",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000950170-24-019394#7#0010",
+              "fact_id": null,
+              "number": "1,824,371",
+              "quote": "Operating income | 939,933 | 1,824,371 | 1,909,326 | (48)%",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Operating income changed by {c2} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c3b96b85337365b42045af36a9487fc4ab00e302b59b97d0e69af6fcdc2b50c2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001290380",
+    "input_tokens": 14316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2211
+  }
+}

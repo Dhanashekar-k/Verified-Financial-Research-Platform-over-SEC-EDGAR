@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's FY2017 days payable outstanding is {c1} days [1], using average accounts payable of FY2016 and FY2017 and FY2017 cost of sales plus the change in inventories from the balance sheet.",
+    "caveats": [
+      "Read from the filing text, not from XBRL; no NUMERIC RESULTS were provided.",
+      "Change in inventory is the balance sheet difference between December 31, 2016 and December 31, 2017, not the cash flow statement inventory line.",
+      "Result is rounded to two decimal places as the question requires; the calculation is performed by code."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "days",
+          "expr": "365*((x1+x2)/2)/(x3+(x4-x5))",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+              "fact_id": null,
+              "number": "25,309",
+              "quote": "Accounts payable | $ | 25,309 | $ | 34,616",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+              "fact_id": null,
+              "number": "34,616",
+              "quote": "Accounts payable | $ | 25,309 | $ | 34,616",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "111,934",
+              "quote": "Cost of sales | 71,651 | 88,265 | 111,934",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+              "fact_id": null,
+              "number": "16,047",
+              "quote": "Inventories | 11,461 | 16,047",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+              "fact_id": null,
+              "number": "11,461",
+              "quote": "Inventories | 11,461 | 16,047",
+              "ref": "x5",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Amazon's FY2017 days payable outstanding is {c1} days.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fc248a719387501d2795596e8f8ce4d580e95321771a1a02fd1493d86150e8a3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001808580",
+    "input_tokens": 20855,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2976
+  }
+}

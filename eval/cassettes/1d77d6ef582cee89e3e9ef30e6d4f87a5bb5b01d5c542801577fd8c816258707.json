@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CF Industries Holdings, Inc.'s operating income grew 50.2% from Q1 FY2024 to Q1 FY2025 [1]. In dollar terms, the increase was $152.0 million [2].",
+    "caveats": [
+      "The percentage change is measured from Q1 FY2024 as the base period."
+    ],
+    "claims": [
+      {
+        "display": "50.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:1893775442223825701 - f:-3438696282465787073) / f:-3438696282465787073",
+          "fact_ids": [
+            1893775442223825701,
+            -3438696282465787073
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income grew 50.2% in Q1 FY2025 compared with Q1 FY2024.",
+        "unit": "ratio",
+        "value": "0.5016501650165016501650165017"
+      },
+      {
+        "display": "$152.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1893775442223825701 - f:-3438696282465787073",
+          "fact_ids": [
+            1893775442223825701,
+            -3438696282465787073
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income increased by $152.0 million from Q1 FY2024 to Q1 FY2025.",
+        "unit": "USD",
+        "value": "152000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1d77d6ef582cee89e3e9ef30e6d4f87a5bb5b01d5c542801577fd8c816258707",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000275385",
+    "input_tokens": 642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 898
+  }
+}

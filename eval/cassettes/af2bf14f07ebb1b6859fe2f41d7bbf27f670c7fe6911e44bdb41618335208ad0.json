@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's consolidated net sales increased 31% in 2017 compared with 2016 [1]. Total net sales were $135,987 million in 2016 and $177,866 million in 2017 [2]. The filing reports this growth rate rounded to a whole percent, so a one-decimal figure is not stated.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The growth rate is the filing's reported 31%, rounded to a whole percent; the one-decimal change was not computed from the revenue figures",
+      "Growth is measured from FY2016 total net sales to FY2017 total net sales"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p25#0001",
+          "quote": "Sales increased 27% and 31% in 2016 and 2017 , compared to the comparable prior year periods.",
+          "type": "chunk"
+        },
+        "text": "Consolidated net sales increased 31% in 2017 compared to the prior year.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+          "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+          "type": "chunk"
+        },
+        "text": "Total net sales were $135,987 million in 2016 and $177,866 million in 2017.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "af2bf14f07ebb1b6859fe2f41d7bbf27f670c7fe6911e44bdb41618335208ad0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001382785",
+    "input_tokens": 18455,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1765
+  }
+}

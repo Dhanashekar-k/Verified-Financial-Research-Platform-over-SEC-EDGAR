@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'a year earlier' as fiscal 2022, one year before the fiscal 2023 period in the previous question.",
+      "Compare total assets for all three companies in fiscal 2022, as in the previous plan."
+    ],
+    "companies": [
+      {
+        "cik": 1109357,
+        "mention": "Exelon Corp"
+      },
+      {
+        "cik": 702165,
+        "mention": "Norfolk Southern Corp"
+      },
+      {
+        "cik": 811156,
+        "mention": "CMS Energy Corp"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "6143a005a104514e827123afe7f5ec10fb26b0d17b0177d8cc32c0718972af77",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000148920",
+    "input_tokens": 276,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 415
+  }
+}

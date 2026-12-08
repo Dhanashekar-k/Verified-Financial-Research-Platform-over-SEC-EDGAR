@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's operating profit was 11,512 in 2022 and 11,162 in 2021 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passage does not declare the units of the operating profit figures.",
+      "The material gives operating profit for PepsiCo only. It has no operating income figures for the other companies, so the companies cannot be ranked by operating income.",
+      "The companies in the earlier question are not named in the material, so they cannot be matched to these figures."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2022_10K#p40#0000",
+          "quote": "Operating profit | $ | 11,512 | $ | 11,162 | 3 %",
+          "type": "chunk"
+        },
+        "text": "PepsiCo's operating profit was 11,512 in 2022, compared with 11,162 in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "af9191265326e1af0e15ad602c4fd076fdf082cb56cc1ef060bee31caa0b3ecc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001067680",
+    "input_tokens": 13542,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1475
+  }
+}

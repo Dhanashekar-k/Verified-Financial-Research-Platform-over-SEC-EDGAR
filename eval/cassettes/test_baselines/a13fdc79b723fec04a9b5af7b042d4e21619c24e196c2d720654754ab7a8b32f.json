@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report an inventory figure for Host Hotels & Resorts for fiscal 2022. The consolidated balance sheet lists no inventory line [136]. The accounting policy note says the company capitalizes certain inventory such as china, glass, silver and linen and amortizes it over three years, but gives no dollar amount [175].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The consolidated balance sheet as of December 31, 2022 lists property and equipment, right-of-use assets, due from managers, notes receivable, other assets and cash, with no inventory line.",
+        "The accounting policy note says the company capitalizes certain inventory (such as china, glass, silver, and linen) and amortizes it over an estimated useful life of three years, without disclosing an amount."
+      ],
+      "missing": [
+        "A balance sheet line item or note disclosure stating the dollar amount of inventory as of December 31, 2022."
+      ],
+      "reason": "The passages contain no inventory balance for fiscal year 2022. The balance sheet has no inventory line item, and the policy note on capitalized inventory gives no amount."
+    }
+  },
+  "request_key": "a13fdc79b723fec04a9b5af7b042d4e21619c24e196c2d720654754ab7a8b32f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.030500175",
+    "input_tokens": 118139,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 703
+  }
+}

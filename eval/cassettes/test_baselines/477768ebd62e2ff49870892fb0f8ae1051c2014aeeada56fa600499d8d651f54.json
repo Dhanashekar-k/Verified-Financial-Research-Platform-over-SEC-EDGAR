@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give a year-over-year explanation of the change in PayPal's restructuring and other line, and they do not state its 2022 total. They do show the main 2023 items. The Happy Returns sale, completed November 1, 2023, produced a pre-tax gain of $339 million included in restructuring and other [16]. Restructuring and other also recorded about $74 million of losses in 2023, including losses on sale of loans held for sale and fair value adjustments [1]. The 2023 workforce reduction (1Q 2023 Plan) carried restructuring charges of $122 million [6]. For comparison, 2022 restructuring charges were $121 million [4].",
+    "caveats": [
+      "The passages give 2023 components and the 2022 restructuring charge only; they do not reconcile the total line between years.",
+      "The $122 million 2023 workforce charge is tied to restructuring and other by the note heading, but the passage does not restate that classification for this figure."
+    ],
+    "claims": [
+      {
+        "display": "$339 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001633917-24-000024#15#0059",
+          "quote": "A pre-tax gain of $339 million, net of transaction costs, was included in restructuring and other",
+          "type": "chunk"
+        },
+        "text": "The sale of Happy Returns produced a pre-tax gain of $339 million, net of transaction costs, included in restructuring and other for 2023.",
+        "unit": "USD millions",
+        "value": "339"
+      },
+      {
+        "display": "approximately $74 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001633917-24-000024#15#0212",
+          "quote": "approximately $74 million of losses were recorded in restructuring and other",
+          "type": "chunk"
+        },
+        "text": "Approximately $74 million of losses were recorded in restructuring and other in 2023, including loan sale losses and fair value adjustments.",
+        "unit": "USD millions",
+        "value": "74"
+      },
+      {
+        "display": "$122 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001633917-24-000024#15#0209",
+          "quote": "The associated restructuring charges in 2023 were $122 million.",
+          "type": "chunk"
+        },
+        "text": "The 2023 workforce reduction (1Q 2023 Plan) resulted in restructuring charges of $122 million in 2023.",
+        "unit": "USD millions",
+        "value": "122"
+      },
+      {
+        "display": "$121 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p120#0000",
+          "quote": "The associated restructuring charges in 2022 were $121 million.",
+          "type": "chunk"
+        },
+        "text": "Restructuring charges in 2022 from the strategic workforce reduction were $121 million.",
+        "unit": "USD millions",
+        "value": "121"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001633917-24-000024#15#0212",
+          "quote": "approximately $74 million of losses were recorded in restructuring and other",
+          "type": "chunk"
+        },
+        "text": "The passages do not state PayPal's total restructuring and other amount for 2022 or management's explanation of the year-over-year change in that line.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "477768ebd62e2ff49870892fb0f8ae1051c2014aeeada56fa600499d8d651f54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001293385",
+    "input_tokens": 11946,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2715
+  }
+}

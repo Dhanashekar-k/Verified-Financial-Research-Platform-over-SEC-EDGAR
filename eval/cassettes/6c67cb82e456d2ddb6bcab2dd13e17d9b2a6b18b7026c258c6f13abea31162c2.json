@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not say whether American Express retained Card Members during 2022.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "At December 31, 2022, American Express had 76.7 million proprietary cards-in-force worldwide.",
+        "The 2022 10-K says the company invests in growth initiatives to attract and retain Card Members, and that Card Member attrition could increase if short-term incentive offers are used."
+      ],
+      "missing": [
+        "A Card Member retention or attrition rate for 2022.",
+        "Proprietary cards-in-force at December 31, 2021, to compare with the 2022 count."
+      ],
+      "reason": "The passages give year-end 2022 card counts but no retention, attrition, or prior-year card figures, so they do not answer whether Card Members were retained during 2022."
+    }
+  },
+  "request_key": "6c67cb82e456d2ddb6bcab2dd13e17d9b2a6b18b7026c258c6f13abea31162c2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001003380",
+    "input_tokens": 15656,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 795
+  }
+}

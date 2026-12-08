@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Comfort Systems USA Inc's debt-to-equity ratio for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.26x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2830520795901042853 + f:-1386250582187723949) / f:876107117292218321",
+          "fact_ids": [
+            2830520795901042853,
+            -1386250582187723949,
+            876107117292218321
+          ],
+          "type": "expr"
+        },
+        "text": "Debt-to-equity ratio for FY2022: {c1}",
+        "unit": "ratio",
+        "value": "0.2562647323843935983070696444"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "48e3355e099f08b71f435f3bcb0af07e46d7a548cb409eec5c91271fe7753dc3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000186680",
+    "input_tokens": 332,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 593
+  }
+}

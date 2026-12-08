@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Aon's consolidated net income grew from $2,018 million in FY2020 [2] to $2,628 million in FY2023 [4], a compound annual growth rate of about 9.2% over three years [4].",
+    "caveats": [
+      "This CAGR uses total net income. Net income attributable to Aon shareholders went from $1,969 million in 2020 to $2,564 million in 2023, a CAGR of about 9.2%, computed the same way from [2] and [4]."
+    ],
+    "claims": [
+      {
+        "display": "$2,018 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-21-002574#8#0006",
+          "quote": "Net income | $2,018 | $1,573 | $1,174",
+          "type": "chunk"
+        },
+        "text": "Aon's net income for FY2020 was $2,018 million.",
+        "unit": "USD millions",
+        "value": "2018"
+      },
+      {
+        "display": "$2,628 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-24-005392#8#0006",
+          "quote": "Net income | $2,628 | $2,646 | $1,308",
+          "type": "chunk"
+        },
+        "text": "Aon's net income for FY2023 was $2,628 million.",
+        "unit": "USD millions",
+        "value": "2628"
+      },
+      {
+        "display": "9.2%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-24-005392#8#0006",
+          "quote": "Net income | $2,628 | $2,646 | $1,308",
+          "type": "chunk"
+        },
+        "text": "Aon's net income compound annual growth rate from FY2020 to FY2023 is about 9.2%, computed as (2,628 / 2,018)^(1/3) - 1.",
+        "unit": "percent",
+        "value": "9.2"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "99a760589045e3a547ae9854fe0cc0fcb50be10c5091f8f6c272e34d6ab991a8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000801235",
+    "input_tokens": 8898,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1356
+  }
+}

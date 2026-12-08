@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont's compound annual growth rate for dividends paid to stockholders from 2020 to 2023, over three compounding periods with 2020 as the base year, was {c1} [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The measure is total dividends paid to stockholders in the cash flow statement, not a per-share or common-stock-only figure.",
+      "The 2020 base figure is from the 2020 cash flow statement in the 2021 filing; the 2023 figure is from the 2023 cash flow statement in the 2024 filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x2/x1)**(1/3)-1",
+          "inputs": [
+            {
+              "chunk_id": "0001666700-21-000005#16#0026",
+              "fact_id": null,
+              "number": "(882)",
+              "quote": "Dividends paid to stockholders | (882)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001666700-24-000008#16#0022",
+              "fact_id": null,
+              "number": "(651)",
+              "quote": "Dividends paid to stockholders | (651)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "DuPont's compound annual growth rate for dividends paid to stockholders from 2020 to 2023 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "30afa51fbd7a44074a33694d32e0ec29f1b127c45c983581cad8adf83262dafe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003090130",
+    "input_tokens": 49376,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2398
+  }
+}

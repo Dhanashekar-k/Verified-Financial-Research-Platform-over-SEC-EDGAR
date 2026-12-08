@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer had cash and cash equivalents of $416 million at December 31, 2022 [1]. IDEXX's income from operations for fiscal 2022 was $898,765 thousand [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages give no year-end 2022 cash and cash equivalents figure for IDEXX Laboratories or Baxter International, so it cannot be determined which of the three had the highest balance.",
+      "The Baxter International operating income for fiscal 2022 is not in the passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p10#0000",
+          "quote": "Cash and cash equivalents | $ | 2,632 | $ | 416",
+          "type": "chunk"
+        },
+        "text": "Pfizer had cash and cash equivalents of $416 million at December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874716-23-000006#16#0131",
+          "quote": "Income from operations | $800,949 | $72,519 | $19,809 | $5,488 | $898,765",
+          "type": "chunk"
+        },
+        "text": "IDEXX Laboratories' income from operations for fiscal 2022 was $898,765 thousand.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b3f29c88996a4a9f819662b1c8fde9350460fdf8f3387edd88d6fcef7ec6fe0e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001184380",
+    "input_tokens": 13351,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1980
+  }
+}

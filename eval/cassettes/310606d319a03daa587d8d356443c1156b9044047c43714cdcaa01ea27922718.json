@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin is not a useful measure for American Express as the material presents its results. The 2022 income statement shows total revenues net of interest expense and then expenses by type, with no cost-of-sales line to subtract from revenue. The one 2022 cost movement the filing text gives in figures is Card Member rewards expense, which rose year over year [1]. The filing text gives a driver only for 2021 against 2020: a higher Membership Rewards liability reflecting more redemptions in travel-related categories [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No gross margin figure is reported or computed; the company's income statement has no cost-of-sales line",
+      "The material has no FY2022 management discussion of what drove the change in rewards expense; the driver quoted is for 2021 against 2020 from the FY2021 10-K"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0010",
+          "quote": "Card Member rewards | 14,002 | 11,007 | 8,041",
+          "type": "chunk"
+        },
+        "text": "Card Member rewards expense was 14,002 in 2022 versus 11,007 in 2021, in millions.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000004962-22-000008#7#0005",
+          "quote": "our higher rewards expense versus last year was partially driven by an increase to our Membership Rewards liability to reflect a higher mix of redemptions in travel-related categories",
+          "type": "chunk"
+        },
+        "text": "Management said the higher rewards expense versus the prior year was partially driven by an increase to the Membership Rewards liability to reflect a higher mix of redemptions in travel-related categories.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "310606d319a03daa587d8d356443c1156b9044047c43714cdcaa01ea27922718",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003183780",
+    "input_tokens": 45119,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3624
+  }
+}

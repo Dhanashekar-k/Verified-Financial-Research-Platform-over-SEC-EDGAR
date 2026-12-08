@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2022 unadjusted EBITDA less capital spending was {c1} USD millions [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating profit is unadjusted as reported on the income statement and includes the Juice Transaction gain and the impairment of intangible assets.",
+      "Depreciation and amortization is taken from the cash flow statement, as the question requires.",
+      "The millions scale for capital spending comes from the cash flow statement heading, not from the capital spending line itself.",
+      "Capital spending is taken from the investing section of the cash flow statement."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 + x2 - x3",
+          "inputs": [
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "11,512",
+              "quote": "Operating Profit | 11,512 | 11,162 | 10,080",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p64#0000",
+              "fact_id": null,
+              "number": "2,763",
+              "quote": "Depreciation and amortization | 2,763 | 2,710 | 2,548",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000077476-23-000007#7#0081",
+              "fact_id": null,
+              "number": "5,207",
+              "quote": "Capital spending | (5,207) | (4,625) | (4,240)",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 unadjusted EBITDA (operating profit plus depreciation and amortization) less capital spending, in USD millions: {c1}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dffb55ce1e1a468ef88790971975e642a9b418ce9e8db3f4436eacd074c07f6f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002199080",
+    "input_tokens": 25830,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3543
+  }
+}

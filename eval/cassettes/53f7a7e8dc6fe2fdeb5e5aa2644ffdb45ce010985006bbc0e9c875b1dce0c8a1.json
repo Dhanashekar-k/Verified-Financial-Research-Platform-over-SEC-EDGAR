@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Two events in 2019 fall outside Pfizer's ordinary operations and raised net income. First, Pfizer recorded an $8.2 billion gain on completion of the Consumer Healthcare JV transaction [1]. Second, in the second quarter of 2019 Pfizer recorded a tax benefit of approximately $1.4 billion from settling U.S. tax years 2009-2010 with the IRS Office of Appeals [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The $8.2 billion gain is taken from a footnote and was not reconciled to the income statement line for 2019.",
+      "The figures are for fiscal year 2019, the year named in the question."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000078003-21-000038#8#0027",
+          "quote": "The $8.2 billion Gain on completion of Consumer Healthcare JV transaction, net of cash conveyed",
+          "type": "chunk"
+        },
+        "text": "Pfizer recorded an $8.2 billion gain on completion of the Consumer Healthcare JV transaction, net of cash conveyed.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-21-000038#8#0270",
+          "quote": "we recorded a benefit of approximately $1.4 billion, representing tax and interest",
+          "type": "chunk"
+        },
+        "text": "In the second quarter of 2019 Pfizer recorded a benefit of approximately $1.4 billion, representing tax and interest, from settling its U.S. tax returns for 2009-2010 with the IRS Office of Appeals.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "53f7a7e8dc6fe2fdeb5e5aa2644ffdb45ce010985006bbc0e9c875b1dce0c8a1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001298635",
+    "input_tokens": 12587,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2602
+  }
+}

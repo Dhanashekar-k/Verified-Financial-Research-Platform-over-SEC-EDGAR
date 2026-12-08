@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by total assets for FY2022, highest first: Freeport-McMoRan Inc. is first at $51.1 billion [1], Diamondback Energy, Inc. is second at $26.2 billion [2], and Devon Energy Corp/DE is third at $23.7 billion as originally filed [3]. Devon's FY2022 total assets were later restated to $23.3 billion [4].",
+    "caveats": [
+      "Devon's FY2022 total assets were restated after the original filing; the ranking uses the figure as originally filed.",
+      "Ranking is in descending order by total assets, following the same direction as the earlier question."
+    ],
+    "claims": [
+      {
+        "display": "$51.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4877397871880657701",
+          "fact_ids": [
+            -4877397871880657701
+          ],
+          "type": "expr"
+        },
+        "text": "Freeport-McMoRan Inc. total assets FY2022: $51.1 billion (rank 1)",
+        "unit": "USD",
+        "value": "51093000000.0000"
+      },
+      {
+        "display": "$26.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4663906409496799118",
+          "fact_ids": [
+            4663906409496799118
+          ],
+          "type": "expr"
+        },
+        "text": "Diamondback Energy, Inc. total assets FY2022: $26.2 billion (rank 2)",
+        "unit": "USD",
+        "value": "26209000000.0000"
+      },
+      {
+        "display": "$23.7 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2239067878813830524",
+          "fact_ids": [
+            2239067878813830524
+          ],
+          "type": "expr"
+        },
+        "text": "Devon Energy Corp/DE total assets FY2022 as originally filed: $23.7 billion (rank 3)",
+        "unit": "USD",
+        "value": "23721000000.0000"
+      },
+      {
+        "display": "$23.3 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6000750215530474186",
+          "fact_ids": [
+            -6000750215530474186
+          ],
+          "type": "expr"
+        },
+        "text": "Devon Energy Corp/DE total assets FY2022 as later restated: $23.3 billion",
+        "unit": "USD",
+        "value": "23271000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "99b2bcab4ba7d41a137067eaf3039283c840b5c472b403f910c215360a46092a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000456285",
+    "input_tokens": 885,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1573
+  }
+}

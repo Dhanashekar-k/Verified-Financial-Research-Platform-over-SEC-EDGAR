@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not give NetApp's operating income for Q2 of fiscal 2025. Only full-year fiscal 2025 figures appear in the passages, and the quarterly XBRL value could not be resolved.",
+    "caveats": [
+      "Operating income for Q2 fiscal 2025 was not resolved: two OperatingIncomeLoss facts for that period have different period ends."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filing text gives only full-year fiscal 2025 results, such as income from operations as a percentage of net revenues, and no quarterly operating income figure."
+      ],
+      "missing": [
+        "A single Q2 fiscal 2025 operating income value, since the XBRL OperatingIncomeLoss facts for that period had conflicting period ends."
+      ],
+      "reason": "No passage or numeric result gives NetApp's operating income for the second quarter of fiscal 2025."
+    }
+  },
+  "request_key": "21bfdddb2acf1d506f94657bf9f747d88edc5d007fcaa11ba52f93fc740f529b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000848235",
+    "input_tokens": 12314,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 855
+  }
+}

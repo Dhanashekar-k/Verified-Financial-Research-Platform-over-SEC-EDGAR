@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "DuPont's dividend payout ratio for fiscal 2021, measured as dividends paid to stockholders divided by net income available for DuPont common stockholders, is {c1}. [1]",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Dividends are the cash flow statement amount paid to stockholders in 2021 ($630 million), which is a cash-basis figure.",
+      "Net income is taken as net income available for DuPont common stockholders ($6,467 million), not total net income ($6,515 million)."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100*x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001666700-22-000009#16#0026",
+              "fact_id": null,
+              "number": "630",
+              "quote": "Dividends paid to stockholders | (630)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001666700-22-000009#16#0017",
+              "fact_id": null,
+              "number": "6,467",
+              "quote": "Net income (loss) available for DuPont common stockholders | $6,467",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "DuPont's 2021 dividend payout ratio was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8208a64cae50f02168c8db0760cf1986a9bea469cb1295ae1a1ad71e39e2a3dc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002055230",
+    "input_tokens": 30093,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2115
+  }
+}

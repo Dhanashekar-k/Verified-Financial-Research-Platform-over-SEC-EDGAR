@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's FY2023 selling, general and administrative expense was $3.0 billion [1], and Cardinal Health's was $4.8 billion [2], taking the first and last companies in the order they were listed. The gap between them is not stated, because no difference was computed in the numeric results.",
+    "caveats": [
+      "The gap between the first and last values was not computed, so no difference figure is given.",
+      "'First' and 'last' are taken as the order in which the companies were listed in the numeric results."
+    ],
+    "claims": [
+      {
+        "display": "$3.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4346264472740421256",
+          "fact_ids": [
+            4346264472740421256
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein Inc FY2023 SG&A was $3.0 billion.",
+        "unit": "USD",
+        "value": "2956000000.0000"
+      },
+      {
+        "display": "$4.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5892834296694400593",
+          "fact_ids": [
+            5892834296694400593
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health Inc FY2023 SG&A was $4.8 billion.",
+        "unit": "USD",
+        "value": "4834000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "91f56eb28fafe934ee666951701014dbd7c695a9733bcefb78b63fb9266ad546",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000356485",
+    "input_tokens": 854,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1180
+  }
+}

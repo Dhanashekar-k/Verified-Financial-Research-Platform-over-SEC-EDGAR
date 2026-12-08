@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Chubb Ltd. had the bigger income tax expense in 2020, at $629.0 million [1], compared with $609.1 million for KKR & Co. Inc. [2]. Chubb's figure was higher by $19.9 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$629.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5757873144117331067",
+          "fact_ids": [
+            5757873144117331067
+          ],
+          "type": "expr"
+        },
+        "text": "Chubb Ltd. income tax expense for FY2020 was $629.0 million.",
+        "unit": "USD",
+        "value": "629000000.0000"
+      },
+      {
+        "display": "$609.1 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6061437126733579271",
+          "fact_ids": [
+            -6061437126733579271
+          ],
+          "type": "expr"
+        },
+        "text": "KKR & Co. Inc. income tax expense for FY2020 was $609.1 million.",
+        "unit": "USD",
+        "value": "609097000.0000"
+      },
+      {
+        "display": "$19.9 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5757873144117331067 - f:-6061437126733579271",
+          "fact_ids": [
+            5757873144117331067,
+            -6061437126733579271
+          ],
+          "type": "expr"
+        },
+        "text": "Chubb Ltd. income tax expense exceeded KKR & Co. Inc.'s in FY2020 by $19.9 million.",
+        "unit": "USD",
+        "value": "19903000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b48b0b22f559a64c786f6443e416930f8e592f078badb394462c33563e799a82",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000284035",
+    "input_tokens": 630,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 935
+  }
+}

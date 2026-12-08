@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Alphabet (GOOGL) had the highest FY2022 revenue of {c1} [1], ahead of Equifax at $5.1 billion and GoDaddy at $4.1 billion. Alphabet's inventory at FY2022 end was {c2} [2].",
+    "caveats": [
+      "No FY2022 inventory figure was found for GoDaddy or Equifax (no InventoryNet fact), so only Alphabet's inventory is reported."
+    ],
+    "claims": [
+      {
+        "display": "$282.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3842187955494151495",
+          "fact_ids": [
+            -3842187955494151495
+          ],
+          "type": "expr"
+        },
+        "text": "Alphabet had the highest FY2022 revenue of {c1}",
+        "unit": "USD",
+        "value": "282836000000.0000"
+      },
+      {
+        "display": "$2.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6416412605632968001",
+          "fact_ids": [
+            6416412605632968001
+          ],
+          "type": "expr"
+        },
+        "text": "Alphabet's inventory at FY2022 end was {c2}",
+        "unit": "USD",
+        "value": "2670000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "64faa454994435d655f234d509d79d11d123a5caf03d29e5af5e5a95b9f8dc9d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000282630",
+    "input_tokens": 946,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 854
+  }
+}

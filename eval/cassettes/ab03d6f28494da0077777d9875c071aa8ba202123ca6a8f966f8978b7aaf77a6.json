@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not explain what drove AMD's revenue change from FY2021 to FY2022. The one identified contributor is the Xilinx acquisition, which added net revenue to 2022 results [1]. Client segment revenue decreased in the second half of 2022 because of a decline in the PC market, although this is cited in a risk factor rather than as a full explanation of the change [2]. Total net revenue for 2022 and 2021 is reported in the consolidated statements of operations [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No passage describes the drivers of the FY2022 change in revenue relative to FY2021 in full",
+      "No segment-level breakdown of the FY2022 revenue change is in the material",
+      "The Client segment decline cited in claim 2 is from a risk factor and is not quantified for 2022"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Net revenue $4,612",
+          "type": "chunk"
+        },
+        "text": "Xilinx contributed net revenue of $4,612 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-24-000012#1A#0008",
+          "quote": "Our Client segment revenue decreased due to a decline in the PC market in the second half of 2022 and the first half of 2023.",
+          "type": "chunk"
+        },
+        "text": "Client segment revenue decreased due to a decline in the PC market in the second half of 2022 and the first half of 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Net revenue | $23,601 | $16,434 | $9,763",
+          "type": "chunk"
+        },
+        "text": "Net revenue was $23,601 million in 2022, compared with $16,434 million in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ab03d6f28494da0077777d9875c071aa8ba202123ca6a8f966f8978b7aaf77a6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002318380",
+    "input_tokens": 27341,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3718
+  }
+}

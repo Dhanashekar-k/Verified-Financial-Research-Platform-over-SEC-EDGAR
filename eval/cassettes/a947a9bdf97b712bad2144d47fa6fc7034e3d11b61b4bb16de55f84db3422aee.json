@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's three-year average unadjusted operating income margin for FY2019 to FY2021, computed as operating income divided by net sales for each year and then averaged, was {c1}. [1]",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating income and net sales for FY2019, FY2020 and FY2021 are taken from the Consolidated Statements of Income in the FY2021 10-K as originally reported; no restatement is applied.",
+      "Each year's margin is operating income divided by net sales, and the three margins are averaged with equal weight; the result is rounded to one decimal place."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "100*((x1/x2)+(x3/x4)+(x5/x6))/3",
+          "inputs": [
+            {
+              "chunk_id": "fb:CORNING_2021_10K#p65#0000",
+              "fact_id": null,
+              "number": "1,306",
+              "quote": "1,306",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2021_10K#p65#0000",
+              "fact_id": null,
+              "number": "11,503",
+              "quote": "11,503",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2021_10K#p65#0000",
+              "fact_id": null,
+              "number": "509",
+              "quote": "509",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2021_10K#p65#0000",
+              "fact_id": null,
+              "number": "11,303",
+              "quote": "11,303",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2021_10K#p65#0000",
+              "fact_id": null,
+              "number": "2,112",
+              "quote": "2,112",
+              "ref": "x5",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2021_10K#p65#0000",
+              "fact_id": null,
+              "number": "14,082",
+              "quote": "14,082",
+              "ref": "x6",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Average unadjusted operating income margin, FY2019 to FY2021: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a947a9bdf97b712bad2144d47fa6fc7034e3d11b61b4bb16de55f84db3422aee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001283580",
+    "input_tokens": 12735,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2500
+  }
+}

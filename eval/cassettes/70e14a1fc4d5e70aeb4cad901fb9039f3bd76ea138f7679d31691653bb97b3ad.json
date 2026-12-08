@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not contain Expeditors' diluted EPS for Q3 2025.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filing excerpts describe Expeditors' 2025 operations, revenue mix by service type, tariff effects, and executive changes.",
+        "The excerpts reference the consolidated statements of earnings for the years ended December 31, 2025, 2024 and 2023, but do not reproduce them."
+      ],
+      "missing": [
+        "Diluted earnings per share for the third quarter of fiscal 2025, from the consolidated statements of earnings or a quarterly report (Form 10-Q) for that quarter."
+      ],
+      "reason": "None of the passages gives a quarterly diluted EPS figure, and no XBRL-computed value was available for this measure."
+    }
+  },
+  "request_key": "70e14a1fc4d5e70aeb4cad901fb9039f3bd76ea138f7679d31691653bb97b3ad",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000910430",
+    "input_tokens": 14402,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 674
+  }
+}

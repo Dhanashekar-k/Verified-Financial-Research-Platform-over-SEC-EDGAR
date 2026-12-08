@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Activision Blizzard's FY2017-FY2019 three-year average of capex as a percent of revenue is 1.9% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "((f:1948789878762459274 / f:-1392222560343058833) + (f:-6069631202385563342 / f:5488586579570794228) + (f:2043838520888223499 / f:1883683715103479396)) / 3",
+          "fact_ids": [
+            1948789878762459274,
+            -1392222560343058833,
+            -6069631202385563342,
+            5488586579570794228,
+            2043838520888223499,
+            1883683715103479396
+          ],
+          "type": "expr"
+        },
+        "text": "Activision Blizzard's FY2017-FY2019 three-year average capex as a percent of revenue is 1.9%.",
+        "unit": "ratio",
+        "value": "0.01914409493550359491741793530"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ed08f8067c910f9d8c44a01ea93615fb82c92c8630f841f6f098ba5299ccbb2a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000210835",
+    "input_tokens": 451,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 678
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain NVR's FY2021 revenue or net income, so I cannot compute its net profit margin. The NVR passages are stock performance tables (cumulative total return), which do not include income statement figures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "NVR's 5-year cumulative total return tables appear in passages [7], [9], [11], [17], and [19], showing NVR at $354 for 2021 on a $100 base in 2016 (passage [7]). These are stock performance figures, not revenue or net income."
+      ],
+      "missing": [
+        "NVR's FY2021 total revenue (net sales) and net income from NVR's FY2021 10-K income statement or MD&A"
+      ],
+      "reason": "The passages contain no NVR revenue or net income figures for FY2021, so the net profit margin cannot be computed."
+    }
+  },
+  "request_key": "3e413f36ec1851490c121ec6df05a0f81b982192a48e1804ee6410c39ec1d8a9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000438935",
+    "input_tokens": 5867,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 513
+  }
+}

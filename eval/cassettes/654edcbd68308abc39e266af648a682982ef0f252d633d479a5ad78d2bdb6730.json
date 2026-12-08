@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's U.S. trade accounts receivable securitization is priced on the asset-backed commercial paper rate plus a spread [1]. At December 31, 2022 the combined rate was 5.33% [2]. The average outstanding balance during 2022 was approximately $166 million [3]. For a hypothetical rate increase, interest expense on this facility would have increased by $0.4 million [4].",
+    "caveats": [
+      "Figures read from the filing text, not from XBRL.",
+      "The filing states the sensitivity for a 25 basis point increase in rates.",
+      "The filing gives the 2022 average balance and sensitivity; it does not state the facility's commitment fee or purchase limit for this answer."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "the commercial paper rate was 4.58% plus 0.75%,",
+          "type": "chunk"
+        },
+        "text": "Borrowings priced on the asset-backed commercial paper rate; at December 31, 2022 the commercial paper rate was 4.58% plus 0.75%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "for a combined rate of 5.33%.",
+          "type": "chunk"
+        },
+        "text": "At December 31, 2022 the combined rate on the facility was 5.33%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "$166 million.",
+          "type": "chunk"
+        },
+        "text": "During 2022 the average outstanding balance under the facility was approximately $166 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001000228-23-000011#7A#0003",
+          "quote": "increased by $0.4 million.",
+          "type": "chunk"
+        },
+        "text": "Based on the average outstanding balance, a hypothetical rate increase would have increased interest expense on this facility by $0.4 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "654edcbd68308abc39e266af648a682982ef0f252d633d479a5ad78d2bdb6730",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002336030",
+    "input_tokens": 26979,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3861
+  }
+}

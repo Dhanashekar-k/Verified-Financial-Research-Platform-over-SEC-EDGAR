@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Robinhood's filings do not report a line labeled cost of revenue. The nearest reported figure is brokerage and transaction expenses of $179 million for 2022 [1], which may not match the cost of revenue measure.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No CostOfRevenue or CostOfGoodsAndServicesSold fact was found; brokerage and transaction expenses is the closest reported operating expense line and is not confirmed to be cost of revenue",
+      "Figures are in millions of US dollars"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001783879-23-000045#8#0010",
+          "quote": "Brokerage and transaction | 114 | 158 | 179",
+          "type": "chunk"
+        },
+        "text": "Brokerage and transaction operating expenses were $179 million for the year ended December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1a3b574f9966419efc774c722629a58c733ac8dfb0786433311361ce20f99a62",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001489335",
+    "input_tokens": 22791,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1324
+  }
+}

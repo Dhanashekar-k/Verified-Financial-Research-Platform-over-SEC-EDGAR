@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CVS Health's fiscal 2021 net income as originally filed was {c1} [1]. The figure was later restated, and the latest restated value is {c2} [2].",
+    "caveats": [
+      "Net income for FY2021 was restated after the original filing; the restated figure comes from the latest restated value in the numeric results."
+    ],
+    "claims": [
+      {
+        "display": "$7.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2568135835160098301",
+          "fact_ids": [
+            -2568135835160098301
+          ],
+          "type": "expr"
+        },
+        "text": "CVS Health's fiscal 2021 net income as originally filed was {c1}.",
+        "unit": "USD",
+        "value": "7910000000.0000"
+      },
+      {
+        "display": "$8.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1031421991137644880",
+          "fact_ids": [
+            -1031421991137644880
+          ],
+          "type": "expr"
+        },
+        "text": "The latest restated fiscal 2021 net income is {c2}.",
+        "unit": "USD",
+        "value": "8001000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "888192c6c76d0815550c87ea348968db970f2c8c84caee0a3356eac80a7f6280",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001003530",
+    "input_tokens": 14059,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1115
+  }
+}

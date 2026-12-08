@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give EQT's interest figure for Q1 2024. It gives only full-year 2024 figures. Cash paid for interest, net of amount capitalized, was $401,768 thousand for 2024 [1]. Interest expense, net, the expense line on the income statement, was $454,825 thousand for 2024 [2].",
+    "caveats": [
+      "No Q1 2024 interest figure appears in the material; only full-year 2024 figures are given.",
+      "Figures are for the full year ended December 31, 2024, not the first quarter.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000033213-26-000018#8#0056",
+          "quote": "Interest, net of amount capitalized | $455,091 | $401,768 | $213,141",
+          "type": "chunk"
+        },
+        "text": "Cash paid for interest, net of amount capitalized, for the year ended December 31, 2024 was $401,768 thousand.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000033213-26-000018#8#0010",
+          "quote": "Interest expense, net | 438,695 | 454,825 | 219,660",
+          "type": "chunk"
+        },
+        "text": "Interest expense, net for the year ended December 31, 2024 was $454,825 thousand.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "430768a2362916c7c5fadf05acd2254f4a77d17e01a88de109800eb5af4bf9f2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001093780",
+    "input_tokens": 12419,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1804
+  }
+}

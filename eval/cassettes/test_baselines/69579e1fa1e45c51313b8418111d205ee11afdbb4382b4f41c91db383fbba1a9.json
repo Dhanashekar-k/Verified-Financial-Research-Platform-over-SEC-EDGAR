@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Incyte's FY2022 inventory turnover was about 2.33x, calculated as cost of product revenues of $207.0 million [47] divided by average total inventory of $88.9 million, the mean of $121.0 million at year-end 2022 and $56.9 million at year-end 2021 [97]. Using year-end 2022 inventory alone would give about 1.71x.",
+    "caveats": [
+      "Inventory turnover is not stated in the filing; it is derived as cost of product revenues divided by the average of year-end 2022 and 2021 total inventory. Cost of product revenues includes amortization of intangibles."
+    ],
+    "claims": [
+      {
+        "display": "2.33x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000879169-23-000008#8#0010",
+          "quote": "Cost of product revenues (including definite-lived intangible amortization) | 206,997 | 150,991 | 131,328",
+          "type": "chunk"
+        },
+        "text": "Incyte's FY2022 inventory turnover was about 2.33x (cost of product revenues divided by average total inventory).",
+        "unit": "ratio",
+        "value": "2.33"
+      },
+      {
+        "display": "$207.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000879169-23-000008#8#0010",
+          "quote": "Cost of product revenues (including definite-lived intangible amortization) | 206,997",
+          "type": "chunk"
+        },
+        "text": "Cost of product revenues for FY2022 was $206,997 thousand.",
+        "unit": "USD thousands",
+        "value": "206997"
+      },
+      {
+        "display": "$121.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000879169-23-000008#8#0060",
+          "quote": "Total inventory | $120,959 | $56,938",
+          "type": "chunk"
+        },
+        "text": "Total inventory was $120,959 thousand at December 31, 2022.",
+        "unit": "USD thousands",
+        "value": "120959"
+      },
+      {
+        "display": "$56.9 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000879169-23-000008#8#0060",
+          "quote": "Total inventory | $120,959 | $56,938",
+          "type": "chunk"
+        },
+        "text": "Total inventory was $56,938 thousand at December 31, 2021.",
+        "unit": "USD thousands",
+        "value": "56938"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "69579e1fa1e45c51313b8418111d205ee11afdbb4382b4f41c91db383fbba1a9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004272485",
+    "input_tokens": 76318,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1757
+  }
+}

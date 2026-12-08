@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include Block's (formerly Square's) total current assets for FY2021, either as originally reported or as restated, so I can't give that comparison.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Block restatement table for June 30, 2025: total current assets 1,918,757 as previously reported, 1,918,757 as restated, with no impact of restatement [1].",
+        "Block restatement table for September 30, 2025: total current assets 2,112,745 as previously reported, 2,112,745 as restated, with no impact of restatement [2].",
+        "Square, Inc. consolidated balance sheet at December 31, 2020: total current assets 7,761,629 (USD thousands), not FY2021 [3]."
+      ],
+      "missing": [
+        "Block's consolidated balance sheet as of December 31, 2021, as originally reported in the FY2021 10-K",
+        "Block's restated December 31, 2021 total current assets, or the restatement adjustments that affect that year"
+      ],
+      "reason": "No passage gives Block's December 31, 2021 total current assets. The restatement tables cover June 30, 2025, September 30, 2025, and December 31, 2024, and the Square balance sheets cover 2016, 2019 and 2020."
+    }
+  },
+  "request_key": "78399b7125ab97ef61b1484a530b1f0bf24f26dc6365d588da55dcf54da8b5ea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000802385",
+    "input_tokens": 11946,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 751
+  }
+}

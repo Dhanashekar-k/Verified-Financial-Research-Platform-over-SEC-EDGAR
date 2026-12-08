@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities grew {c1} from fiscal 2020 to fiscal 2021, measured from the 2020 figure, as originally reported [1]. The underlying figures were $8,791 million in 2021 and $5,008 million in 2020 [2]. This is read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures as originally reported in the FY2021 10-K; the growth is measured from fiscal 2020."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000821189-22-000017#7#0035",
+              "fact_id": null,
+              "number": "8,791",
+              "quote": "Net cash provided by operating activities of $8,791 million in 2021 increased $3,783 million from $5,008 million in 2020",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000821189-22-000017#7#0035",
+              "fact_id": null,
+              "number": "5,008",
+              "quote": "Net cash provided by operating activities of $8,791 million in 2021 increased $3,783 million from $5,008 million in 2020",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net cash provided by operating activities grew by {c1} from fiscal 2020 to fiscal 2021.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000821189-22-000017#7#0035",
+          "quote": "Net cash provided by operating activities of $8,791 million in 2021 increased $3,783 million from $5,008 million in 2020",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $8,791 million in 2021, up from $5,008 million in 2020.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "18741da9b4d31630f0852fc3eb28690dfc4c8e2d5375284121f9b23af741f386",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001975680",
+    "input_tokens": 26372,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2541
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Using free cash flow as operating cash flow less purchases of property and equipment (the components are in [5]), Adobe's FCF as a share of net income rose from about 142.7% in FY2021 to about 155.5% in FY2022 [5]. FCF was about $7,396 million in FY2022 versus $6,882 million in FY2021. Adobe's own FCF definition is not in the passages, so this is an approximation.",
+    "caveats": [
+      "Free cash flow is computed as operating cash flow less capital expenditures; Adobe's own FCF definition was not provided in the passages."
+    ],
+    "claims": [
+      {
+        "display": "155.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+          "quote": "Net income | $ | 4,756 | $ | 4,822 | $ | 5,260",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2022 free cash flow conversion (free cash flow as a percentage of net income) was about 155.5%, up from about 142.7% in FY2021.",
+        "unit": "percent",
+        "value": "155.5"
+      },
+      {
+        "display": "$7,396 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+          "quote": "Net cash provided by operating activities | 7,838 | 7,230 | 5,727",
+          "type": "chunk"
+        },
+        "text": "Adobe's FY2022 free cash flow (net cash provided by operating activities of $7,838 million less purchases of property and equipment of $442 million) was about $7,396 million.",
+        "unit": "USD millions",
+        "value": "7396"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2022_10K#p57#0000",
+          "quote": "Net cash provided by operating activities | 7,838 | 7,230 | 5,727",
+          "type": "chunk"
+        },
+        "text": "The improvement in conversion is driven by operating cash flow growing faster than net income, since net income declined slightly in FY2022 while operating cash flow rose.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ab86a92295511b532dbf99da49559513f5c14f0a03507af48c3d84fb5a46838d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000924985",
+    "input_tokens": 9983,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1634
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Income tax expense was mixed from 2021 to 2023. The provision fell in 2022 compared with 2021 [1] and rose in 2023 compared with 2022 [2]. That gives one year-over-year increase (2023). The passages do not give absolute provision levels for each year, so the peak year cannot be identified from them.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Absolute income tax provision amounts for 2021, 2022 and 2023 are not stated in the passages, so the peak year is not identified",
+      "The passages do not state the change in the provision from 2021 to 2023 directly"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-004656#7#0105",
+          "quote": "The provision for income taxes decreased $96 million during 2022, as compared to 2021",
+          "type": "chunk"
+        },
+        "text": "The provision for income taxes decreased $96 million during 2022, as compared to 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-021175#7#0100",
+          "quote": "The provision for income taxes increased $12 million during 2023, as compared to 2022",
+          "type": "chunk"
+        },
+        "text": "The provision for income taxes increased $12 million during 2023, as compared to 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9d3539aca04e5a9b53b18d8c7bf266304766e9345b53ab6ebda688dd227145ee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001210630",
+    "input_tokens": 13906,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1974
+  }
+}

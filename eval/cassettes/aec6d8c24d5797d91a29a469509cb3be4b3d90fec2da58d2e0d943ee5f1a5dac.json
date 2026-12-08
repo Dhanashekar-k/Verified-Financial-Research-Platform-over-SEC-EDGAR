@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Rollins Inc's compound annual growth rate in operating income from FY2020 to FY2023 was {c1} [1]. The FY2020 operating income was later restated; the growth figure uses the originally filed amount, and no restated value is given here [1].",
+    "caveats": [
+      "FY2020 operating income was restated after filing; the figure used is as originally filed, and the restated value is not stated."
+    ],
+    "claims": [
+      {
+        "display": "16.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:330824417933889907 / f:5206361172472753026) ** (1 / 3) - 1",
+          "fact_ids": [
+            330824417933889907,
+            5206361172472753026
+          ],
+          "type": "expr"
+        },
+        "text": "Rollins Inc's operating income compound annual growth rate from FY2020 to FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.165807466781447700146728351"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aec6d8c24d5797d91a29a469509cb3be4b3d90fec2da58d2e0d943ee5f1a5dac",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000281180",
+    "input_tokens": 377,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 962
+  }
+}

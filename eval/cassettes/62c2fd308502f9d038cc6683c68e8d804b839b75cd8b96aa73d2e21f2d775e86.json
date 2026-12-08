@@ -1,0 +1,36 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't rank these three companies by total stockholders' equity at the end of 2021 from the material provided. The passages cover related items such as debt-to-capital covenant ratios, share issuances, and redeemable stock of subsidiaries, but none gives total stockholders' equity for AES, Edison International, or Dominion Energy at December 31, 2021.",
+    "caveats": [
+      "Read from the filing text, not from XBRL: no balance sheet equity figure was computed for any of the three companies."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Dominion Energy's debt-to-capital covenant ratio at December 31, 2021 and 2022",
+        "Edison International's debt-to-capitalization covenant ratio at December 31, 2021",
+        "AES redeemable stock of subsidiaries at December 31, 2021 and 2020",
+        "Equity issuance and share repurchase activity for Dominion Energy, Edison International, and AES"
+      ],
+      "missing": [
+        "Total stockholders' equity at December 31, 2021 for AES Corp",
+        "Total stockholders' equity at December 31, 2021 for Edison International",
+        "Total stockholders' equity at December 31, 2021 for Dominion Energy",
+        "XBRL-derived balance sheet equity values for the three companies"
+      ],
+      "reason": "None of the provided passages or numeric results states total stockholders' equity at the end of 2021 for AES, Edison International, or Dominion Energy."
+    }
+  },
+  "request_key": "62c2fd308502f9d038cc6683c68e8d804b839b75cd8b96aa73d2e21f2d775e86",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000992480",
+    "input_tokens": 15578,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 767
+  }
+}

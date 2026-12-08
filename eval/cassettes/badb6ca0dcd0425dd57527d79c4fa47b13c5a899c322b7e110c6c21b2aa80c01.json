@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amphenol's dividend payout ratio for fiscal 2021 was {c1} [1], computed from the dividends declared per common share and the diluted net income per share reported for 2021.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "ratio uses per-share figures (dividends declared per share over diluted EPS), not total dividends over net income",
+      "per-share figures are split-adjusted as presented in the 2021 Form 10-K"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001558370-22-000961#8#0006",
+              "fact_id": null,
+              "number": "0.635",
+              "quote": "Dividends declared per common share | $0.635",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "0001558370-22-000961#8#0006",
+              "fact_id": null,
+              "number": "2.54",
+              "quote": "Net income attributable to Amphenol Corporation \u2014 Diluted | $2.54",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Dividend payout ratio for fiscal 2021 (dividends declared per share divided by diluted EPS): {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "badb6ca0dcd0425dd57527d79c4fa47b13c5a899c322b7e110c6c21b2aa80c01",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001822980",
+    "input_tokens": 26163,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1972
+  }
+}

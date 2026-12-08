@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt).",
+      "Asked for both the dollar change and the percentage change; the change operation covers the dollar difference and the percentage change is also requested."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Bristol Myers Squibb Co"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e8a746775b894c79e83b9ef9b9a2e14e64ea9bf25581dd5b977240ac9d2d89f8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000145595",
+    "input_tokens": 66,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 448
+  }
+}

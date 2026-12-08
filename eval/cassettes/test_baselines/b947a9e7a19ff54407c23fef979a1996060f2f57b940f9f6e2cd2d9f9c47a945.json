@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net income attributable to Apollo Global Management, Inc. was $157 million in 2020 [22], $1,839 million in 2021 [22], and a loss of $(3,213) million in 2022 [22]. For 2023 it was $5,047 million [13], or $6,468 million including non-controlling interests. The 2022 figure differs in another filing's equity statement, which shows $(1,961) million for Apollo stockholders in 2022 [4], so the series is not fully consistent across filings.",
+    "caveats": [
+      "The FY2022 equity statement in another filing shows a different 2022 net loss for Apollo stockholders, $(1,961) million [4], versus $(3,213) million in the MD&A table [22]."
+    ],
+    "claims": [
+      {
+        "display": "$157 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#7#0034",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | (5,052) | NM | 1,839 | 157 | 1,682 | NM",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Apollo Global Management, Inc. was $157 million in 2020.",
+        "unit": "USD millions",
+        "value": "157"
+      },
+      {
+        "display": "$1,839 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#7#0034",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | (5,052) | NM | 1,839 | 157 | 1,682 | NM",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Apollo Global Management, Inc. was $1,839 million in 2021.",
+        "unit": "USD millions",
+        "value": "1839"
+      },
+      {
+        "display": "$(3,213) million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#7#0034",
+          "quote": "Net income (loss) attributable to Apollo Global Management, Inc. | (3,213) | 1,839 | (5,052) | NM | 1,839 | 157 | 1,682 | NM",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Apollo Global Management, Inc. was a loss of $3,213 million in 2022.",
+        "unit": "USD millions",
+        "value": "-3213"
+      },
+      {
+        "display": "$5,047 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001858681-24-000031#8#0031",
+          "quote": "Net income (loss) | \u2014 | 46 | \u2014 | 5,001 | \u2014 | 5,047 | 1,421 | 6,468",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to Apollo Stockholders was $5,047 million in 2023.",
+        "unit": "USD millions",
+        "value": "5047"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b947a9e7a19ff54407c23fef979a1996060f2f57b940f9f6e2cd2d9f9c47a945",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001338335",
+    "input_tokens": 12635,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2757
+  }
+}

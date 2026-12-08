@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Phillips 66's income tax expense fell 64.6% from Q1 2023 to Q1 2024 [1]. In dollar terms, that is a decrease of $371.0 million over the same period [2].",
+    "caveats": [
+      "The percentage is measured from Q1 FY2023, the base period."
+    ],
+    "claims": [
+      {
+        "display": "-64.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2233338279184729060 - f:6231538105591434986) / f:6231538105591434986",
+          "fact_ids": [
+            2233338279184729060,
+            6231538105591434986
+          ],
+          "type": "expr"
+        },
+        "text": "Phillips 66 income tax expense for Q1 FY2024 changed by -64.6% from Q1 FY2023 (growth from Q1 FY2023).",
+        "unit": "ratio",
+        "value": "-0.6463414634146341463414634146"
+      },
+      {
+        "display": "-$371.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2233338279184729060 - f:6231538105591434986",
+          "fact_ids": [
+            2233338279184729060,
+            6231538105591434986
+          ],
+          "type": "expr"
+        },
+        "text": "Phillips 66 income tax expense for Q1 FY2024 changed by -$371.0 million compared with Q1 FY2023.",
+        "unit": "USD",
+        "value": "-371000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "45ee90e2f476776b5bcd1557cc63287027fcfbfae09ef42b0af552485fbaec6b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000290785",
+    "input_tokens": 620,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 964
+  }
+}

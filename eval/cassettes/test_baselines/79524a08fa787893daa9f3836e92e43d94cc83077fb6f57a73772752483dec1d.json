@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None of them names Bank of America, and none reports a gross profit figure for Bank of America for fiscal 2021. The bank-related passages report segment revenue, net income and noninterest expense for banks that are not named, so I can't attribute any of them to Bank of America.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [10] and [12] report 2021 Consumer Banking, Commercial Banking and Consolidated net income of $2,319 million for an unnamed bank holding company, with no gross profit line.",
+        "Passage [18] reports 2021 total noninterest expense and net income for an unnamed bank by business segment, with no gross profit line."
+      ],
+      "missing": [
+        "A Bank of America filing (10-K) for fiscal 2021 that names the company and reports its gross profit or the income statement lines needed to derive it.",
+        "Confirmation of how Bank of America defines gross profit, since banks typically report net interest income and noninterest income rather than gross profit."
+      ],
+      "reason": "None of the passages names Bank of America or reports its gross profit for fiscal 2021. The bank passages that do appear report segment figures for unnamed companies, and gross profit is not a standard line item for banks."
+    }
+  },
+  "request_key": "79524a08fa787893daa9f3836e92e43d94cc83077fb6f57a73772752483dec1d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000511535",
+    "input_tokens": 6609,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 655
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not include Apple's total assets for fiscal year 2031, so this question cannot be answered from it.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages include Apple's consolidated balance sheets for fiscal years 2019 through 2026, with the latest balance sheet dated September 26, 2026."
+      ],
+      "missing": [
+        "Apple's consolidated balance sheet or Assets fact for the fiscal year ended in September 2031."
+      ],
+      "reason": "No claim in the material addresses Apple's total assets at the end of fiscal year 2031, and the XBRL Assets fact for that period was not found."
+    }
+  },
+  "request_key": "db88857d026bace50b7ceb485ca2a8cc09a78eff52bd7bf3c5eed386c460f6bd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000844835",
+    "input_tokens": 12911,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

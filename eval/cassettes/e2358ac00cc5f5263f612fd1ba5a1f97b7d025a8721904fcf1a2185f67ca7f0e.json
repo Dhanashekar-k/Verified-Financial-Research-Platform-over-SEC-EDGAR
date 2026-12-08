@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "LabCorp Holdings Inc.'s quick ratio for fiscal year 2023 was {c1} [1], computed as (total current assets minus supplies inventory) divided by total current liabilities at December 31, 2023.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are the December 31, 2023 comparative column of the balance sheet in LabCorp Holdings Inc.'s 2024 annual report; supplies inventory is used as the inventory line",
+      "No other quick-asset adjustments were made beyond removing inventory"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1 - x2) / x3",
+          "inputs": [
+            {
+              "chunk_id": "0000920148-25-000032#16#0007",
+              "fact_id": null,
+              "number": "3,765.4",
+              "quote": "Total current assets | 4,806.5 | 3,765.4",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000920148-25-000032#16#0007",
+              "fact_id": null,
+              "number": "474.6",
+              "quote": "Supplies inventory | 493.2 | 474.6",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000920148-25-000032#16#0007",
+              "fact_id": null,
+              "number": "3,225.2",
+              "quote": "Total current liabilities | 3,330.2 | 3,225.2",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The quick ratio at December 31, 2023 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e2358ac00cc5f5263f612fd1ba5a1f97b7d025a8721904fcf1a2185f67ca7f0e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001851380",
+    "input_tokens": 20931,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3132
+  }
+}

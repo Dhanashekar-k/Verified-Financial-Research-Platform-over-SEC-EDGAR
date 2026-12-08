@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amphenol's FY2021 dividend payout ratio was about 25.0%. Dividends declared per common share were $0.635 [2], and diluted net income attributable to Amphenol per share was $2.54 [2]. Dividing $0.635 by $2.54 gives 25.0%.",
+    "caveats": [
+      "The ratio uses dividends declared per share divided by diluted EPS attributable to Amphenol. Using continuing-operations diluted EPS of $2.51 instead would give about 25.3%."
+    ],
+    "claims": [
+      {
+        "display": "25.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-22-000961#8#0006",
+          "quote": "Dividends declared per common share | $0.635 | $0.52 | $0.48",
+          "type": "chunk"
+        },
+        "text": "Amphenol's dividend payout ratio for fiscal year 2021 was about 25.0%, computed as dividends declared per share ($0.635) divided by diluted net income per share ($2.54).",
+        "unit": "percent",
+        "value": "25"
+      },
+      {
+        "display": "$0.635",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-22-000961#8#0006",
+          "quote": "Dividends declared per common share | $0.635 | $0.52 | $0.48",
+          "type": "chunk"
+        },
+        "text": "Amphenol declared dividends of $0.635 per common share in fiscal year 2021.",
+        "unit": "USD/shares",
+        "value": "0.635"
+      },
+      {
+        "display": "$2.54",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-22-000961#8#0006",
+          "quote": "Net income attributable to Amphenol Corporation \u2014 Diluted | $2.54 | $1.96 | $1.88",
+          "type": "chunk"
+        },
+        "text": "Amphenol's diluted net income attributable to Amphenol Corporation per share for fiscal year 2021 was $2.54.",
+        "unit": "USD/shares",
+        "value": "2.54"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e6eac0cc3d6eabfb4d31ac57acbeb4d9774b1227c211d4b6fcf24f44c4bb6ec",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000929885",
+    "input_tokens": 11371,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1376
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From lowest to highest, total current debt at the end of fiscal 2021 is: MSCI Inc. at $0 [1], Universal Health Services Inc. at $48.4 million [2], and HCA Healthcare, Inc. at $237.0 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$0",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-565350801182762875",
+          "fact_ids": [
+            -565350801182762875
+          ],
+          "type": "expr"
+        },
+        "text": "MSCI Inc. had total current debt of $0 at the end of FY2021.",
+        "unit": "USD",
+        "value": "0.0000"
+      },
+      {
+        "display": "$48.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8294768062280546581",
+          "fact_ids": [
+            8294768062280546581
+          ],
+          "type": "expr"
+        },
+        "text": "Universal Health Services Inc. had total current debt of $48.4 million at the end of FY2021.",
+        "unit": "USD",
+        "value": "48409000.0000"
+      },
+      {
+        "display": "$237.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:304870394659048889",
+          "fact_ids": [
+            304870394659048889
+          ],
+          "type": "expr"
+        },
+        "text": "HCA Healthcare, Inc. had total current debt of $237.0 million at the end of FY2021.",
+        "unit": "USD",
+        "value": "237000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "632efa621bf7a17c02ef3f63e25dca2fe918c78e9c185a27a8b1f0d9e64688c0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000300135",
+    "input_tokens": 697,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 986
+  }
+}

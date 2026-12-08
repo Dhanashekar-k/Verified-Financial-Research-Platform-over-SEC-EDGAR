@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2022 10-K groups its reportable segments by geography: the United States and Canada [1], Latin America [2], Europe [3], and Africa, Middle East and South Asia [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The segment list in the passage is cut off after the sixth segment, so the seventh reportable segment is not shown in the material.",
+      "The material gives segments, not revenue or operating results by geography, so 'primarily' is inferred from the segment structure only."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000077476-23-000007#1#0000",
+          "quote": "1)Frito-Lay North America (FLNA), which includes our branded convenient food businesses in the United States and Canada;",
+          "type": "chunk"
+        },
+        "text": "PepsiCo's United States and Canada operations include Frito-Lay North America, which covers branded convenient food businesses in the United States and Canada.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000077476-23-000007#1#0000",
+          "quote": "4)Latin America (LatAm), which includes all of our beverage and convenient food businesses in Latin America;",
+          "type": "chunk"
+        },
+        "text": "Latin America is a reportable segment that includes all of PepsiCo's beverage and convenient food businesses in Latin America.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000077476-23-000007#1#0000",
+          "quote": "5)Europe, which includes all of our beverage and convenient food businesses in Europe;",
+          "type": "chunk"
+        },
+        "text": "Europe is a reportable segment that includes all of PepsiCo's beverage and convenient food businesses in Europe.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000077476-23-000007#1#0000",
+          "quote": "6)Africa, Middle East and South Asia (AMESA), which includes all of our beverage and convenient food businesses in Africa, the Middle East and South Asia; and",
+          "type": "chunk"
+        },
+        "text": "Africa, Middle East and South Asia (AMESA) is a reportable segment that includes all of PepsiCo's beverage and convenient food businesses in Africa, the Middle East and South Asia.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "90793d0bea6525a5b5c0f9f98575be15d5a5b017f473590d3cf46bebc8713615",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002142885",
+    "input_tokens": 28807,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2735
+  }
+}

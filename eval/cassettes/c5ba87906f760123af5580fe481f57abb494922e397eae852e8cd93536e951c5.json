@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verisk Analytics' income tax expense, as originally filed, rose 115.8% from Q1 FY2021 to Q1 FY2022 [1]. That is an increase of $56.4 million [2]. Q1 FY2022 income tax expense was later restated; these figures use the originally filed amount.",
+    "caveats": [
+      "Income tax expense for Q1 FY2022 was later restated; the growth and change are computed from the amount as originally filed, and the restated value is not stated here.",
+      "Growth is measured from Q1 FY2021."
+    ],
+    "claims": [
+      {
+        "display": "115.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8411914856185792011 - f:-6647635489954773339) / f:-6647635489954773339",
+          "fact_ids": [
+            -8411914856185792011,
+            -6647635489954773339
+          ],
+          "type": "expr"
+        },
+        "text": "Verisk Analytics' income tax expense, as originally filed, rose 115.8% from Q1 FY2021 to Q1 FY2022.",
+        "unit": "ratio",
+        "value": "1.158110882956878850102669405"
+      },
+      {
+        "display": "$56.4 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8411914856185792011 - f:-6647635489954773339",
+          "fact_ids": [
+            -8411914856185792011,
+            -6647635489954773339
+          ],
+          "type": "expr"
+        },
+        "text": "Verisk Analytics' income tax expense, as originally filed, increased by $56.4 million from Q1 FY2021 to Q1 FY2022.",
+        "unit": "USD",
+        "value": "56400000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c5ba87906f760123af5580fe481f57abb494922e397eae852e8cd93536e951c5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000375285",
+    "input_tokens": 875,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1251
+  }
+}

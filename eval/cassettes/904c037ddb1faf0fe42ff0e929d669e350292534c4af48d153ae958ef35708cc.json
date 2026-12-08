@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Rollins' net income rose in each year from 2020 to 2022, so the trend was increasing, not mixed. It went from $260.8 million in 2020 [1] to $356.6 million in 2021 [2] to $368.6 million in 2022 [3]. The peak was 2022 [3], and there were two year-over-year increases, one in 2021 and one in 2022 [2][3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The 2021 net income figure is the prior-year comparison given in the FY2022 filing, not a figure from the FY2021 statements in the passages"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "net income of $260.8 million in 2020",
+          "type": "chunk"
+        },
+        "text": "Rollins net income was $260.8 million in 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000084839-23-000006#7#0001",
+          "quote": "compared to $356.6 million, or $0.72 per diluted share for the prior year",
+          "type": "chunk"
+        },
+        "text": "Rollins net income was $356.6 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000084839-23-000006#7#0001",
+          "quote": "Net income increased 3.4% to $368.6 million",
+          "type": "chunk"
+        },
+        "text": "Rollins net income was $368.6 million in 2022, the peak of the three years.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "904c037ddb1faf0fe42ff0e929d669e350292534c4af48d153ae958ef35708cc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001316180",
+    "input_tokens": 12667,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2644
+  }
+}

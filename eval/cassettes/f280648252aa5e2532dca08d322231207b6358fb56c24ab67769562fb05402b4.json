@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal Holdings originally reported net cash provided by operating activities of {c1} for fiscal 2021 [1]. This figure was later restated, and the most recent restated figure is {c2} [2].",
+    "caveats": [
+      "The 2021 figure was restated; the original value is as originally filed and the restated value is the latest restated figure."
+    ],
+    "claims": [
+      {
+        "display": "$6.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5075853910623002560",
+          "fact_ids": [
+            5075853910623002560
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal originally reported net cash provided by operating activities for FY2021 of {c1}.",
+        "unit": "USD",
+        "value": "6340000000.0000"
+      },
+      {
+        "display": "$5.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5932242613009149793",
+          "fact_ids": [
+            5932242613009149793
+          ],
+          "type": "expr"
+        },
+        "text": "The most recent restated figure for net cash provided by operating activities for FY2021 is {c2}.",
+        "unit": "USD",
+        "value": "5797000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f280648252aa5e2532dca08d322231207b6358fb56c24ab67769562fb05402b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001483580",
+    "input_tokens": 23285,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1190
+  }
+}

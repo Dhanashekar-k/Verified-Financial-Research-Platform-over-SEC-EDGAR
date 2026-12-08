@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages cannot support a full ranking. The only fiscal 2021 operating cash flow figure for one of the five companies is APA Corp's $3.5 billion [7]. The passages give no fiscal 2021 operating cash flow for Vulcan Materials, Newmont, Diamondback Energy or Freeport-McMoRan. Passage [19] reports $9,725 million for 2021, but it belongs to Linde, which is not one of the five companies named.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "APA Corp generated $3.5 billion of cash from operating activities in 2021 [7]."
+      ],
+      "missing": [
+        "Vulcan Materials fiscal 2021 net cash provided by operating activities (the cash flow statement passage [14] has no figures)",
+        "Newmont Corp fiscal 2021 net cash provided by operating activities",
+        "Diamondback Energy fiscal 2021 net cash provided by operating activities",
+        "Freeport-McMoRan fiscal 2021 net cash provided by operating activities (passage [3] gives no figure)"
+      ],
+      "reason": "Fiscal 2021 net cash provided by operating activities is stated for only one of the five companies (APA Corp), so the requested ordering cannot be established from the passages."
+    }
+  },
+  "request_key": "1242594d412c1f98ffbaa1656043bd0ad5d67b79ea3ee4fe45101c2a07d0bb3f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000929485",
+    "input_tokens": 12378,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1173
+  }
+}

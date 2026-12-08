@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided material does not contain the balance sheet figures needed to compute Amcor's quick ratio for FY2023 or FY2022, so I cannot say whether it improved or declined. The material also does not address whether a financial analyst would normally use the quick ratio for a company like Amcor.",
+    "caveats": [
+      "Quick ratio not computed: NOT FOUND input inventory (no InventoryNet fact for FY2023).",
+      "Read from the filing text, not from XBRL; no balance sheet figures appear in the passages."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages describe Amcor's fiscal 2023 results, segment performance, non-GAAP reconciliations, and debt guarantor structure."
+      ],
+      "missing": [
+        "Inventory, current assets, and current liabilities as of June 30, 2023 and June 30, 2022, which are needed to compute the quick ratio for both years.",
+        "Any statement in the filings about the quick ratio or whether analysts use it for a company like Amcor."
+      ],
+      "reason": "No claim in the provided material addresses Amcor's quick ratio, because the passages contain no current assets, inventory, or current liabilities figures."
+    }
+  },
+  "request_key": "edb50527ca3a3ee108ac33ca7dbb8dbb2b0df2fe14fdca07ad2edf76662a3cec",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001089730",
+    "input_tokens": 14863,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1299
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total current assets at December 31, 2022 were $8,299 million [1]. The passages do not mention any restatement, so no restated figure is available. The filing's comparative 2021 figure is $8,264 million [1].",
+    "caveats": [
+      "The passages contain no restatement disclosure. The $8,299 million figure is the only 2022 balance-sheet value shown, so it is the most recent figure available, not a confirmed restated amount."
+    ],
+    "claims": [
+      {
+        "display": "$8,299 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000062709-23-000014#8#0005",
+          "quote": "Total current assets | 8,299 | 8,264",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2022 were $8,299 million.",
+        "unit": "USD millions",
+        "value": "8299"
+      },
+      {
+        "display": "$8,264 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000062709-23-000014#8#0005",
+          "quote": "Total current assets | 8,299 | 8,264",
+          "type": "chunk"
+        },
+        "text": "Total current assets at December 31, 2021 were $8,264 million, the comparative figure in the same filing.",
+        "unit": "USD millions",
+        "value": "8264"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000062709-23-000014#8#0005",
+          "quote": "Total current assets | 8,299 | 8,264",
+          "type": "chunk"
+        },
+        "text": "The passages do not disclose any restatement of total current assets, so no restated figure can be identified.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6d91cdb70ece93fe541bc359172ef0eb84e9c79b8a0f048b99fa03cc998175d1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027247925",
+    "input_tokens": 103065,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1116
+  }
+}

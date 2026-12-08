@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CVS Health's net income attributable to CVS Health for fiscal 2021 was first filed as $7,910 million [1]. The FY2022 10-K reports the same 2021 figure, $7,910 million, so the passages show no restatement of it [2]. The passages do not give a separate restated figure.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No restated 2021 net income figure appears in the passages; the later filing shows the same $7,910 million, so the restated value equals the original."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-22-000008#8#0004",
+          "quote": "Net income attributable to CVS Health | $7,910 | $7,179 | $6,634",
+          "type": "chunk"
+        },
+        "text": "Net income attributable to CVS Health for 2021, as first filed, was $7,910 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0004",
+          "quote": "Net income attributable to CVS Health | $4,149 | $7,910 | $7,179",
+          "type": "chunk"
+        },
+        "text": "The later FY2022 filing reports 2021 net income attributable to CVS Health as $7,910 million, unchanged from the original filing.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5f33a50e1721e7d66460977e0729cd0cd32f304dff0e8fe7ab05814c66a93cc5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001730880",
+    "input_tokens": 26756,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1485
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state PulteGroup's 2024 capital expenditures. The capital expenditure table in passage [18] belongs to a different filer (CIK 0000740260), so I did not use it. PulteGroup's cash flow statement passages [3] and [4] are headers without the line items.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [18] reports a 2024 total capital expenditures figure of $2,529,803 thousand, but for a different filer (CIK 0000740260)."
+      ],
+      "missing": [
+        "PulteGroup's consolidated statement of cash flows line for purchases of property and equipment (or equivalent capital expenditure line) for fiscal 2024."
+      ],
+      "reason": "No PulteGroup capital expenditure figure for 2024 appears in the passages. The only capital expenditure tables (passages [18] and [22]) come from filer CIK 0000740260, not PulteGroup, and the PulteGroup cash flow statement passages contain only headers."
+    }
+  },
+  "request_key": "85e45fcd10665b0f4c5fc0f6517188c63d1dea31b0c139be0cb0d2d70d864b14",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000420735",
+    "input_tokens": 4638,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 686
+  }
+}

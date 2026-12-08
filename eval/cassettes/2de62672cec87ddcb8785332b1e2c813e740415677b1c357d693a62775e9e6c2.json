@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SBA Communications Corp's current ratio for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.36x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8859566644133676319 / f:2079797192412380298",
+          "fact_ids": [
+            8859566644133676319,
+            2079797192412380298
+          ],
+          "type": "expr"
+        },
+        "text": "SBA Communications Corp's current ratio for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.3552274366059567550993611632"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2de62672cec87ddcb8785332b1e2c813e740415677b1c357d693a62775e9e6c2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166380",
+    "input_tokens": 286,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 521
+  }
+}

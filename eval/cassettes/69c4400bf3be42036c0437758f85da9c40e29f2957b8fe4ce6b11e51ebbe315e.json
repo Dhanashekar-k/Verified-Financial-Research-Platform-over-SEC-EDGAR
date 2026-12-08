@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages report total current liabilities for only one of the four companies, Diamondback Energy, Inc., at December 31, 2022 [1], so the material cannot confirm which company had the highest figure. Diamondback's net income attributable to Diamondback Energy, Inc. for fiscal 2022 is reported as shown [2], and its total net income before non-controlling interest is also reported [3].",
+    "caveats": [
+      "The passages contain no 2022 total current liabilities for EQT Corp, Occidental Petroleum or Vulcan Materials, so the company with the highest figure cannot be determined from the material.",
+      "Read from the filing text, not from XBRL.",
+      "Net income is shown both attributable to Diamondback Energy, Inc. and before non-controlling interest; the attributable figure is the primary answer."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0008",
+          "quote": "Total current liabilities | 2,108 | 1,716",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's total current liabilities at December 31, 2022 were 1,716 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0011",
+          "quote": "Net income (loss) attributable to Diamondback Energy, Inc. | $3,143 | $4,386 | $2,182",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's net income attributable to Diamondback Energy, Inc. for fiscal 2022 was 4,386 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001539838-24-000019#8#0011",
+          "quote": "Net income (loss) | 3,336 | 4,562 | 2,276",
+          "type": "chunk"
+        },
+        "text": "Diamondback Energy's total net income, before non-controlling interest, for 2022 was 4,562 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "69c4400bf3be42036c0437758f85da9c40e29f2957b8fe4ce6b11e51ebbe315e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001352330",
+    "input_tokens": 12935,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2735
+  }
+}

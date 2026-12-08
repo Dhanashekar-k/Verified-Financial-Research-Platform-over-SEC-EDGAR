@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kraft Heinz's FY2019 inventory turnover ratio is 6.25. This divides FY2019 cost of products sold of $16,830 million [50] by average inventory of $2,694 million, the mean of $2,721 million at FY2019 year-end and $2,667 million at FY2018 year-end [52].",
+    "caveats": [
+      "Average inventory is the simple mean of the FY2019 and FY2018 year-end balances; the balance sheet inventory figures exclude amounts classified as held for sale."
+    ],
+    "claims": [
+      {
+        "display": "$16,830 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p50",
+          "quote": "16,830",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's FY2019 cost of products sold was $16,830 million.",
+        "unit": "USD millions",
+        "value": "16830"
+      },
+      {
+        "display": "$2,721 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p52",
+          "quote": "2,721",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's inventories at December 28, 2019 were $2,721 million.",
+        "unit": "USD millions",
+        "value": "2721"
+      },
+      {
+        "display": "$2,667 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p52",
+          "quote": "2,667",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's inventories at December 29, 2018 were $2,667 million.",
+        "unit": "USD millions",
+        "value": "2667"
+      },
+      {
+        "display": "6.25",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p50",
+          "quote": "16,830",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's FY2019 inventory turnover ratio is cost of products sold divided by average inventory: 16,830 / ((2,721 + 2,667) / 2) = 6.25.",
+        "unit": "ratio",
+        "value": "6.25"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "77e07f95487a6a03c662853d55cdf18e0196f66f00aac30ac625a31a779d674b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.053186425",
+    "input_tokens": 203779,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1724
+  }
+}

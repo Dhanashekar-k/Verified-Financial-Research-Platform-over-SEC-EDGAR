@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'SG&A expense' as selling, general and administrative expense."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Intercontinental Exchange"
+      },
+      {
+        "cik": null,
+        "mention": "Cigna Group"
+      },
+      {
+        "cik": null,
+        "mention": "Humana"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "sga"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "81922472961b772dfd0f558086cea592362cb0cc1ea75a6a33626ec385216bc1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000064895",
+    "input_tokens": 57,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 127
+  }
+}

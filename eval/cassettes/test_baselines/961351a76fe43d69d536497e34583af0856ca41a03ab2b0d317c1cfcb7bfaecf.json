@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "WTW's debt-to-equity ratio for fiscal 2023 is about 0.55x. Total debt was $5,217 million ($650 million current plus $4,567 million long-term) [7], divided by total WTW shareholders' equity of $9,520 million [7], giving 0.548.",
+    "caveats": [
+      "Equity used is total WTW shareholders' equity ($9,520 million). Using total equity including non-controlling interests ($9,593 million) would give about 0.54."
+    ],
+    "claims": [
+      {
+        "display": "0.55x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-24-018575#7#0033",
+          "quote": "Total debt | $5,217 | $4,721",
+          "type": "chunk"
+        },
+        "text": "WTW's debt-to-equity ratio for fiscal year 2023, computed as total debt of $5,217 million divided by total WTW shareholders' equity of $9,520 million, is 0.548 (about 0.55x).",
+        "unit": "ratio",
+        "value": "0.548"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "961351a76fe43d69d536497e34583af0856ca41a03ab2b0d317c1cfcb7bfaecf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.031607675",
+    "input_tokens": 121694,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 878
+  }
+}

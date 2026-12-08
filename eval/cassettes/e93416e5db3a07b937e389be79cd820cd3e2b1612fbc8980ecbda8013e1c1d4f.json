@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of revenue did not decline in FY2022. It rose by {c1} [1], which is growth of {c2} [2] measured from FY2021.",
+    "caveats": [
+      "The question assumes a decline in cost of revenue, but the numeric results show an increase.",
+      "The growth rate is measured from FY2021.",
+      "The passages do not state a cause for the change in cost of revenue."
+    ],
+    "claims": [
+      {
+        "display": "$89.7 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3463875657635456433 - f:2918156309527767783",
+          "fact_ids": [
+            -3463875657635456433,
+            2918156309527767783
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue rose by {c1} in FY2022 compared with FY2021.",
+        "unit": "USD",
+        "value": "89712000.0000"
+      },
+      {
+        "display": "11.6%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:-3463875657635456433 - f:2918156309527767783) / f:2918156309527767783",
+          "fact_ids": [
+            -3463875657635456433,
+            2918156309527767783
+          ],
+          "type": "expr"
+        },
+        "text": "The growth in cost of revenue from FY2021 to FY2022 was {c2}.",
+        "unit": "ratio",
+        "value": "0.1160150476089483873220402985"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e93416e5db3a07b937e389be79cd820cd3e2b1612fbc8980ecbda8013e1c1d4f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002028530",
+    "input_tokens": 29539,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2119
+  }
+}

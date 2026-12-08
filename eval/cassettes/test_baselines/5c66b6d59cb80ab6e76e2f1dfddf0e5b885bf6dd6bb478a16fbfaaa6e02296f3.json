@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The premise is only partly right. Total cost of revenues did not fall; it rose 22%, from $1,573 million to $1,921 million [1][2]. The decline was limited to professional services and other, whose cost fell $71 million (about 18%) to $315 million. That drop was driven by lower contracted third-party partner spend and reduced headcount, which lowered personnel-related costs including stock-based compensation [2]. Subscription cost of revenue rose $419 million, mainly from higher headcount and costs to support subscription growth [2].",
+    "caveats": [
+      "The question assumes total cost of revenue fell, but the filing shows it rose; only the professional services component declined."
+    ],
+    "claims": [
+      {
+        "display": "$1,921 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0023",
+          "quote": "Total cost of revenues | $1,921 | $1,573 | 22%",
+          "type": "chunk"
+        },
+        "text": "Total cost of revenues rose 22% in fiscal 2023, to $1,921 million from $1,573 million.",
+        "unit": "USD millions",
+        "value": "1921"
+      },
+      {
+        "display": "$71 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "Cost of professional services and other revenues decreased by $71 million for the year ended December 31, 2023 as compared to the prior year.",
+          "type": "chunk"
+        },
+        "text": "Cost of professional services and other revenues decreased by $71 million in fiscal 2023 compared with the prior year.",
+        "unit": "USD millions",
+        "value": "71"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "The decrease was primarily due to a decrease in contracted third-party partners spend and decreased headcount resulting in a decrease in personnel-related costs, including stock-based compensation.",
+          "type": "chunk"
+        },
+        "text": "The professional services cost decrease was primarily due to lower contracted third-party partner spend and decreased headcount, which reduced personnel-related costs including stock-based compensation.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$419 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "Cost of subscription revenues increased by $419 million for the year ended December 31, 2023, compared to the prior year",
+          "type": "chunk"
+        },
+        "text": "Cost of subscription revenues increased by $419 million in fiscal 2023, mainly from increased headcount and costs to support subscription growth.",
+        "unit": "USD millions",
+        "value": "419"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5c66b6d59cb80ab6e76e2f1dfddf0e5b885bf6dd6bb478a16fbfaaa6e02296f3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003653085",
+    "input_tokens": 61155,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2312
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by noncurrent long-term debt at the end of fiscal 2021, highest to lowest: 3M CO [1], Aptiv PLC [2], McCormick & Co [3], Hasbro [4].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$16.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3595434410673625867",
+          "fact_ids": [
+            -3595434410673625867
+          ],
+          "type": "expr"
+        },
+        "text": "3M CO had long-term debt of {c1} at the end of FY2021, the highest of the four.",
+        "unit": "USD",
+        "value": "16056000000.0000"
+      },
+      {
+        "display": "$4.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7915345633331785921",
+          "fact_ids": [
+            -7915345633331785921
+          ],
+          "type": "expr"
+        },
+        "text": "Aptiv PLC had long-term debt of {c2} at the end of FY2021.",
+        "unit": "USD",
+        "value": "4059000000.0000"
+      },
+      {
+        "display": "$4.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:598201554793290313",
+          "fact_ids": [
+            598201554793290313
+          ],
+          "type": "expr"
+        },
+        "text": "McCormick & Co Inc had long-term debt of {c3} at the end of FY2021.",
+        "unit": "USD",
+        "value": "3973300000.0000"
+      },
+      {
+        "display": "$3.8 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3610135475860816909",
+          "fact_ids": [
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "Hasbro, Inc. had long-term debt of {c4} at the end of FY2021, the lowest of the four.",
+        "unit": "USD",
+        "value": "3824200000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c468d9539db36e809712804995e6c524722a9af6397582389ab27ac2d2cf59ee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000220280",
+    "input_tokens": 834,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 627
+  }
+}

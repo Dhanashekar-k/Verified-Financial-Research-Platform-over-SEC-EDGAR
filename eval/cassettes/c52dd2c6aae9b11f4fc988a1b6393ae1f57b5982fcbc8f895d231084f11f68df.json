@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Of the three companies, Carvana Co. had the highest interest expense in FY2023, at {c1} [1]. Its net income for FY2023 was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$632.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6949650574550819647",
+          "fact_ids": [
+            -6949650574550819647
+          ],
+          "type": "expr"
+        },
+        "text": "Carvana Co. interest expense in FY2023 was {c1}.",
+        "unit": "USD",
+        "value": "632000000.0000"
+      },
+      {
+        "display": "$450.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:180612721795605283",
+          "fact_ids": [
+            180612721795605283
+          ],
+          "type": "expr"
+        },
+        "text": "Carvana Co. net income in FY2023 was {c2}.",
+        "unit": "USD",
+        "value": "450000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c52dd2c6aae9b11f4fc988a1b6393ae1f57b5982fcbc8f895d231084f11f68df",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000262080",
+    "input_tokens": 1190,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 723
+  }
+}

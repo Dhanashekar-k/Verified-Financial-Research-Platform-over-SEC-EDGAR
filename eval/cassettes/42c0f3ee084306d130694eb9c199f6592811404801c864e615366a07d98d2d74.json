@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not contain Microsoft's FY2016 total cost of revenue, so this question cannot be answered from it.",
+    "caveats": [
+      "The XBRL lookup for CostOfRevenue or CostOfGoodsAndServicesSold returned no fact for FY2016."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2016 MD&A passage describes year-over-year increases in cost of revenue for the Productivity and Business Processes and Intelligent Cloud segments, but gives no total for the company."
+      ],
+      "missing": [
+        "The FY2016 consolidated statement of income line for cost of revenue, expressed in USD millions."
+      ],
+      "reason": "No claim in the material gives Microsoft's total FY2016 cost of revenue, and no statement of income is included in the passages."
+    }
+  },
+  "request_key": "42c0f3ee084306d130694eb9c199f6592811404801c864e615366a07d98d2d74",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4366,
+    "cost_usd": "0.001364825",
+    "input_tokens": 17869,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 794
+  }
+}

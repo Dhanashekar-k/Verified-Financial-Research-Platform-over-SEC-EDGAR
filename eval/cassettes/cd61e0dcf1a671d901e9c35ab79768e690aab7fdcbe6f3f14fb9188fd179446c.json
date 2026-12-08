@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'highest capex' as ranking the four companies by capital expenditures in FY2023.",
+      "Read the follow-up 'total stockholders' equity at FYE 2023' as stockholders' equity at the end of FY2023 for the company with the highest capex."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Jacobs Solutions"
+      },
+      {
+        "cik": null,
+        "mention": "NVR"
+      },
+      {
+        "cik": null,
+        "mention": "Comfort Systems USA"
+      },
+      {
+        "cik": null,
+        "mention": "Lennar"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "capex",
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "cd61e0dcf1a671d901e9c35ab79768e690aab7fdcbe6f3f14fb9188fd179446c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000190395",
+    "input_tokens": 72,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 626
+  }
+}

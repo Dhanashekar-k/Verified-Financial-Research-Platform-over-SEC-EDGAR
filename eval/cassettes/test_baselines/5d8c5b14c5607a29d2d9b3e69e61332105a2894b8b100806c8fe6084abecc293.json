@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Entergy Corporation's working capital for fiscal year 2021. They contain only figures for Entergy subsidiaries. Entergy Texas's balance sheet shows total current liabilities of $456,509 thousand at December 31, 2021 [18], but no current assets, so its working capital cannot be computed, and it is not the parent company's figure anyway.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Entergy Texas total current liabilities were $456,509 thousand at December 31, 2021 [18]. No current assets figure is given, so working capital cannot be derived."
+      ],
+      "missing": [
+        "Entergy Corporation's consolidated current assets and current liabilities at December 31, 2021, or a stated consolidated working capital figure for 2021."
+      ],
+      "reason": "The passages cover Entergy subsidiaries (Entergy Texas, Entergy Louisiana, Entergy Mississippi, Entergy Arkansas) and not Entergy Corporation's consolidated working capital for 2021."
+    }
+  },
+  "request_key": "5d8c5b14c5607a29d2d9b3e69e61332105a2894b8b100806c8fe6084abecc293",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000725785",
+    "input_tokens": 10594,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 715
+  }
+}

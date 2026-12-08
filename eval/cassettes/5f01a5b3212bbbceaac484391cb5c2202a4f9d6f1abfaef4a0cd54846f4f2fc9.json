@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block's FY2022 operating cash flow was not higher than Take-Two's. It was lower: Block reported {c1} [1] against Take-Two's {c2} [2], so Take-Two's was higher by {c3} [3].",
+    "caveats": [
+      "Block's figure is lower than Take-Two's, so there is no amount by which Block's was higher."
+    ],
+    "claims": [
+      {
+        "display": "$175.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6596062437252668885",
+          "fact_ids": [
+            -6596062437252668885
+          ],
+          "type": "expr"
+        },
+        "text": "Block's FY2022 net cash from operating activities was {c1}.",
+        "unit": "USD",
+        "value": "175903000.0000"
+      },
+      {
+        "display": "$258.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2297302451279896947",
+          "fact_ids": [
+            2297302451279896947
+          ],
+          "type": "expr"
+        },
+        "text": "Take-Two's FY2022 net cash from operating activities was {c2}.",
+        "unit": "USD",
+        "value": "257984000.0000"
+      },
+      {
+        "display": "$82.1 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2297302451279896947 - f:-6596062437252668885",
+          "fact_ids": [
+            2297302451279896947,
+            -6596062437252668885
+          ],
+          "type": "expr"
+        },
+        "text": "Take-Two's operating cash flow exceeded Block's by {c3}.",
+        "unit": "USD",
+        "value": "82081000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5f01a5b3212bbbceaac484391cb5c2202a4f9d6f1abfaef4a0cd54846f4f2fc9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000443080",
+    "input_tokens": 660,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1553
+  }
+}

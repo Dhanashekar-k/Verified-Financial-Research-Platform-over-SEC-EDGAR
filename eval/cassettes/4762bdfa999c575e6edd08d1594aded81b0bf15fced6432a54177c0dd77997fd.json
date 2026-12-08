@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Block (formerly Square) reported net cash provided by operating activities of $381.6 million for FY2020 in its original 10-K [1]. A later 10-K restated FY2020 operating cash flow to $173.1 million [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "FY2020 operating cash flow was restated in a later 10-K (fiscal 2021 filing) to $173.1 million; the $381.6 million figure is as originally reported"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001512673-21-000008#7#0065",
+          "quote": "For the year ended December 31, 2020, cash provided by operating activities was $381.6 million",
+          "type": "chunk"
+        },
+        "text": "For FY2020, cash provided by operating activities was $381.6 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-003825#7#0060",
+          "quote": "For the year ended December 31, 2020, cash provided by operating activities was $173.1 million",
+          "type": "chunk"
+        },
+        "text": "The later filing gives FY2020 cash provided by operating activities as $173.1 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4762bdfa999c575e6edd08d1594aded81b0bf15fced6432a54177c0dd77997fd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001889430",
+    "input_tokens": 28792,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1712
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Universal Health Services' free cash flow in 2022 was about $262 million. This is operating cash flow of $996 million [106] less capital expenditures of $734 million [108].",
+    "caveats": [
+      "Free cash flow is not reported as a figure in the passages; it is derived here as operating cash flow minus capital expenditures, a common definition that may differ from the company's own."
+    ],
+    "claims": [
+      {
+        "display": "$262 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-004656#7#0105",
+          "quote": "Net cash provided by operating activities was $996 million during 2022",
+          "type": "chunk"
+        },
+        "text": "Free cash flow in 2022 was approximately $262 million (operating cash flow of $996 million minus capital expenditures of $734 million).",
+        "unit": "USD millions",
+        "value": "262"
+      },
+      {
+        "display": "$996 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-004656#7#0105",
+          "quote": "Net cash provided by operating activities was $996 million during 2022",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $996 million during 2022.",
+        "unit": "USD millions",
+        "value": "996"
+      },
+      {
+        "display": "$734 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-23-004656#7#0107",
+          "quote": "$734 million spent on capital expenditures",
+          "type": "chunk"
+        },
+        "text": "Capital expenditures during 2022 were $734 million.",
+        "unit": "USD millions",
+        "value": "734"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "037e6d91f8da44bd08c48b0f6f81f9f2a149229bcc5b78145689a0a9ef3e7a77",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004361785",
+    "input_tokens": 79039,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1570
+  }
+}

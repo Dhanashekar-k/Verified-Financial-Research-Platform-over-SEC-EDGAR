@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Target's fiscal 2020 research and development expense, so this question cannot be answered from it.",
+    "caveats": [
+      "No ResearchAndDevelopmentExpense fact exists for this company and period, and no passage reports the figure."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages cover Target's fiscal 2020 gross margin rate and SG&A expense rate, and the expense categories listed in Note 4, but none of them states research and development expense."
+      ],
+      "missing": [
+        "A research and development expense figure for fiscal 2020, either as an XBRL ResearchAndDevelopmentExpense fact or as a figure in the filing text."
+      ],
+      "reason": "No passage or numeric result in the material gives Target's research and development expense for fiscal 2020."
+    }
+  },
+  "request_key": "bfbc8f9dbd7b264a5e405ca50cde08f8e559ae0a1eece7ef4573dfbe501ce3e7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001122835",
+    "input_tokens": 18741,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 668
+  }
+}

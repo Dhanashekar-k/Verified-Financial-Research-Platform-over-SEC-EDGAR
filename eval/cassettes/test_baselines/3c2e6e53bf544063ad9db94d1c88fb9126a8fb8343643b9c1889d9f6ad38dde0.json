@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Marsh & McLennan reported total current liabilities of $7,172 million at December 31, 2022 [1]. The passages do not mention any restatement or restated figure, so the most recent restated amount cannot be determined from them.",
+    "caveats": [
+      "The passages give only the originally reported 2022 figure; no restatement is described."
+    ],
+    "claims": [
+      {
+        "display": "$7,172 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000062709-23-000014#8#0005",
+          "quote": "Total current liabilities | 7,172 | 6,654",
+          "type": "chunk"
+        },
+        "text": "Marsh & McLennan reported total current liabilities of $7,172 million at December 31, 2022.",
+        "unit": "USD millions",
+        "value": "7172"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000062709-23-000014#8#0005",
+          "quote": "Total current liabilities | 7,172 | 6,654",
+          "type": "chunk"
+        },
+        "text": "The passages contain no restated figure for total current liabilities, so the most recently restated amount is not available from them.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3c2e6e53bf544063ad9db94d1c88fb9126a8fb8343643b9c1889d9f6ad38dde0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.026856175",
+    "input_tokens": 103058,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 804
+  }
+}

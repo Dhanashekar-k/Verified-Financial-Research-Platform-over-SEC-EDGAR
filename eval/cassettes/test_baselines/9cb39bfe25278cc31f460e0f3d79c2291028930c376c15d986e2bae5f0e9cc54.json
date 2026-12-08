@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Linde's 2022 asset turnover was about 0.41x, calculated as sales divided by average total assets: $33,364 million / (($79,658 million + $81,605 million) / 2) = $33,364 million / $80,631.5 million [81][86]. On year-end 2022 total assets alone, the ratio is about 0.42x.",
+    "caveats": [
+      "Asset turnover is not reported directly in the passages; it is derived. Using year-end total assets instead of average total assets gives about 0.42x."
+    ],
+    "claims": [
+      {
+        "display": "0.41x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-23-005434#8#0009",
+          "quote": "Sales | $33,364 | $30,793 | $27,243",
+          "type": "chunk"
+        },
+        "text": "Linde PLC's 2022 asset turnover (sales divided by average total assets of 2022 and 2021) was about 0.41x.",
+        "unit": "ratio",
+        "value": "0.4138"
+      },
+      {
+        "display": "$33,364 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-005434#8#0009",
+          "quote": "Sales | $33,364 | $30,793 | $27,243",
+          "type": "chunk"
+        },
+        "text": "Linde's 2022 sales were $33,364 million.",
+        "unit": "USD millions",
+        "value": "33364"
+      },
+      {
+        "display": "$79,658 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-005434#8#0014",
+          "quote": "Total Assets | $79,658 | $81,605",
+          "type": "chunk"
+        },
+        "text": "Linde's total assets were $79,658 million at December 31, 2022.",
+        "unit": "USD millions",
+        "value": "79658"
+      },
+      {
+        "display": "$81,605 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-005434#8#0014",
+          "quote": "Total Assets | $79,658 | $81,605",
+          "type": "chunk"
+        },
+        "text": "Linde's total assets were $81,605 million at December 31, 2021.",
+        "unit": "USD millions",
+        "value": "81605"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9cb39bfe25278cc31f460e0f3d79c2291028930c376c15d986e2bae5f0e9cc54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.027657425",
+    "input_tokens": 101878,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1681
+  }
+}

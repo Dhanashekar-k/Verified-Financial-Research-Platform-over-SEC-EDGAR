@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein Inc's quick ratio for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.91x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7939396448646518334 - f:-5208246752150983185) / f:-6049372405827332827",
+          "fact_ids": [
+            7939396448646518334,
+            -5208246752150983185,
+            -6049372405827332827
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein Inc's quick ratio for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "0.9105215827338129496402877698"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a6969e526925432224f7410df4fa40d7bd6e8ca1d42c87395c2c58ad77813fa7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000168280",
+    "input_tokens": 289,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 528
+  }
+}

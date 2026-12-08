@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna's net cash provided by operating activities changed by {c1} from FY2024 to FY2025 [1]. This is read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "FY2024 figure as reported in the FY2025 Form 10-K; the FY2024 Form 10-K shows the same value"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001739940-26-000006#8#0018",
+              "fact_id": null,
+              "number": "9,601",
+              "quote": "NET CASH PROVIDED BY OPERATING ACTIVITIES | 9,601 | 10,363 | 11,813",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001739940-26-000006#8#0018",
+              "fact_id": null,
+              "number": "10,363",
+              "quote": "NET CASH PROVIDED BY OPERATING ACTIVITIES | 9,601 | 10,363 | 11,813",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Percent change in net cash provided by operating activities from FY2024 to FY2025: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "efb81901da073f3450bcd99884de6cba0e02338182d58ad4c9109f7192af983d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002216480",
+    "input_tokens": 35998,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1579
+  }
+}

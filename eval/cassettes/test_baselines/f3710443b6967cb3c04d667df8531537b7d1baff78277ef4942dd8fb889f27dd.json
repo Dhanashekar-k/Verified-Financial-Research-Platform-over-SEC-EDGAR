@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None of them gives fiscal 2021 net cash from operations for all four companies, and none gives any stockholders' equity figure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TKO Group Holdings (passage 2, FY2023 10-K) reports financing activities for 2023 and 2022 but no FY2021 operating cash flow.",
+        "Passage 7 (FY2022 10-K) reports operating cash flow of $2,780.8 million for 2021, but the passage does not name the company.",
+        "Passage 15 (FY2022 10-K) reports operating cash flows decreasing 8% in fiscal 2022 versus fiscal 2021, with no dollar amount and no company named."
+      ],
+      "missing": [
+        "Fiscal 2021 net cash provided by operating activities for Airbnb, Fidelity National Information Services, and Datadog",
+        "Fiscal 2021 net cash provided by operating activities for TKO Group Holdings",
+        "Total stockholders' equity at the end of fiscal 2021 for the company with the highest operating cash flow",
+        "Passages identifying each company by name"
+      ],
+      "reason": "The passages do not contain the fiscal 2021 net cash provided by operating activities for TKO Group Holdings, Airbnb, Fidelity National Information Services, or Datadog, and they contain no total stockholders' equity figures. Several passages also do not name their company, so they cannot be matched to the four companies in the question."
+    }
+  },
+  "request_key": "f3710443b6967cb3c04d667df8531537b7d1baff78277ef4942dd8fb889f27dd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001094035",
+    "input_tokens": 15419,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1223
+  }
+}

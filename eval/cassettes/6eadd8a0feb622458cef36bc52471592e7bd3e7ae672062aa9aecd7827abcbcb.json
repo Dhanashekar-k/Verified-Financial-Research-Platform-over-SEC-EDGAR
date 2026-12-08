@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yum Brands had higher total liabilities at the end of fiscal 2022, at $14.7 billion [1], compared with $9.8 billion for Carvana [2]. The difference was $5.0 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$14.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:323969191465383511",
+          "fact_ids": [
+            323969191465383511
+          ],
+          "type": "expr"
+        },
+        "text": "Yum Brands had total liabilities of $14.7 billion at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "14722000000.0000"
+      },
+      {
+        "display": "$9.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3883070622856576520",
+          "fact_ids": [
+            3883070622856576520
+          ],
+          "type": "expr"
+        },
+        "text": "Carvana had total liabilities of $9.8 billion at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "9751000000.0000"
+      },
+      {
+        "display": "$5.0 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:323969191465383511 - f:3883070622856576520",
+          "fact_ids": [
+            323969191465383511,
+            3883070622856576520
+          ],
+          "type": "expr"
+        },
+        "text": "Yum Brands' total liabilities exceeded Carvana's by $5.0 billion at the end of fiscal 2022.",
+        "unit": "USD",
+        "value": "4971000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6eadd8a0feb622458cef36bc52471592e7bd3e7ae672062aa9aecd7827abcbcb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000265585",
+    "input_tokens": 631,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 861
+  }
+}

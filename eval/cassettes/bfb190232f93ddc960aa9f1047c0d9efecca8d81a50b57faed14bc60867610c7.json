@@ -1,0 +1,84 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities fell from $602 million in 2022 [1] to $500 million in 2023 [2], a change of {c3} percent [3]. This is read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The percentage is computed from figures reported in millions and rounded in the filing"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-24-000011#1C#0029",
+          "quote": "$602 million for the prior year",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities for the prior year (2022) was $602 million",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001000228-24-000011#1C#0029",
+          "quote": "Net cash provided by operating activities was $500 million for the",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities for 2023 was $500 million",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0001000228-24-000011#1C#0029",
+              "fact_id": null,
+              "number": "500",
+              "quote": "Net cash provided by operating activities was $500 million for the",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001000228-24-000011#1C#0029",
+              "fact_id": null,
+              "number": "602",
+              "quote": "$602 million for the prior year",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in net cash provided by operating activities from 2022 to 2023: {c3} percent",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bfb190232f93ddc960aa9f1047c0d9efecca8d81a50b57faed14bc60867610c7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002602380",
+    "input_tokens": 36611,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3000
+  }
+}

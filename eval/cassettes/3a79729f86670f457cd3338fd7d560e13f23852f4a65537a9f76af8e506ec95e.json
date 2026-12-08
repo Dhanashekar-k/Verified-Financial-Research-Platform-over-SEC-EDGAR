@@ -1,0 +1,95 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's accounts payable were 25,309 million at December 31, 2016 and 34,616 million at December 31, 2017 [1][2]. Inventories were 11,461 million at December 31, 2016 and 16,047 million at December 31, 2017 [3]. Cost of sales for 2017 was 111,934 million [4]. The 2017 change in inventories on the cash flow statement was (3,583) million [5].",
+    "caveats": [
+      "DPO is not stated: no computed DPO result was provided, and the DPO arithmetic was not performed here.",
+      "Read from the filing text, not from XBRL.",
+      "The inventory change is taken from the cash flow statement line, not from the difference between balance sheet inventories."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+          "quote": "Accounts payable | $ | 25,309 | $ | 34,616",
+          "type": "chunk"
+        },
+        "text": "Accounts payable was 25,309 million as of December 31, 2016.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+          "quote": "Accounts payable | $ | 25,309 | $ | 34,616",
+          "type": "chunk"
+        },
+        "text": "Accounts payable was 34,616 million as of December 31, 2017.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p40#0000",
+          "quote": "Inventories | 11,461 | 16,047",
+          "type": "chunk"
+        },
+        "text": "Inventories were 11,461 million as of December 31, 2016 and 16,047 million as of December 31, 2017.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+          "quote": "Cost of sales | 71,651 | 88,265 | 111,934",
+          "type": "chunk"
+        },
+        "text": "Cost of sales was 111,934 million for the year ended December 31, 2017.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p37#0000",
+          "quote": "Inventories | (2,187) | (1,426) | (3,583)",
+          "type": "chunk"
+        },
+        "text": "The change in inventories in the 2017 cash flow statement was (3,583) million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3a79729f86670f457cd3338fd7d560e13f23852f4a65537a9f76af8e506ec95e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001829385",
+    "input_tokens": 19682,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3306
+  }
+}

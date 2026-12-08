@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser Co had the smallest inventory at the end of 2023, at $566.0 million [1], compared with $5.6 billion for Cigna Group [2] and $24.2 billion for Berkshire Hathaway [3]. Berkshire's FY2023 inventory was later restated, and the figure shown is as originally filed. Weyerhaeuser's income tax expense for 2023 was $98.0 million [4].",
+    "caveats": [
+      "Berkshire Hathaway FY2023 inventory was restated after filing; the figure used is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$566.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6716411634315232744",
+          "fact_ids": [
+            6716411634315232744
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co inventory at the end of FY2023 was $566.0 million.",
+        "unit": "USD",
+        "value": "566000000.0000"
+      },
+      {
+        "display": "$5.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6167374619356419335",
+          "fact_ids": [
+            6167374619356419335
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group inventory at the end of FY2023 was $5.6 billion.",
+        "unit": "USD",
+        "value": "5645000000.0000"
+      },
+      {
+        "display": "$24.2 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4745591381128157082",
+          "fact_ids": [
+            4745591381128157082
+          ],
+          "type": "expr"
+        },
+        "text": "Berkshire Hathaway inventory at the end of FY2023 was $24.2 billion as originally filed.",
+        "unit": "USD",
+        "value": "24159000000.0000"
+      },
+      {
+        "display": "$98.0 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2985444830586867424",
+          "fact_ids": [
+            2985444830586867424
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co income tax expense for FY2023 was $98.0 million.",
+        "unit": "USD",
+        "value": "98000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f428152d5a62b941b396333a3307843db772164202068ba84a12e8888f4cb76d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000554185",
+    "input_tokens": 1308,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1880
+  }
+}

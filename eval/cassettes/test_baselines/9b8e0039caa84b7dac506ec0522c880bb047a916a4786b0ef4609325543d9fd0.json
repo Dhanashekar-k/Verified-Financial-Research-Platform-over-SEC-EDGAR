@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain AMD's FY2021 or FY2022 net revenue by segment, so I can't determine which non-Embedded segment grew proportionally the most. The FY2022 filing lists the Data Center, Client, Gaming and Embedded segments [11], and says a segment net revenue table follows, but that table's figures are not in the passages [4].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 10-K lists four reportable segments: Data Center, Client, Gaming and Embedded [11].",
+        "The FY2022 10-K says a table summarizes net revenue and operating income by segment for 2022, 2021 and 2020, but the figures are not included in the passages [4]."
+      ],
+      "missing": [
+        "Segment net revenue for Data Center, Client and Gaming for FY2021 and FY2022, for example from the FY2022 10-K segment revenue table."
+      ],
+      "reason": "The passages name AMD's reportable segments for FY2022 but do not include segment net revenue figures for FY2021 or FY2022, so segment growth cannot be computed."
+    }
+  },
+  "request_key": "9b8e0039caa84b7dac506ec0522c880bb047a916a4786b0ef4609325543d9fd0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000935335",
+    "input_tokens": 15115,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 649
+  }
+}

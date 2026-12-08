@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2025, Edison International reported stockholders' equity of $17.6 billion [1], compared with $14.5 billion for Constellation Energy [2]. Edison International's stockholders' equity was therefore $3.1 billion more than Constellation Energy's [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$17.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6679112315641435919",
+          "fact_ids": [
+            -6679112315641435919
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International's stockholders' equity at the end of fiscal 2025 was $17.6 billion.",
+        "unit": "USD",
+        "value": "17579000000"
+      },
+      {
+        "display": "$14.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2220383077302384641",
+          "fact_ids": [
+            -2220383077302384641
+          ],
+          "type": "expr"
+        },
+        "text": "Constellation Energy's stockholders' equity at the end of fiscal 2025 was $14.5 billion.",
+        "unit": "USD",
+        "value": "14517000000"
+      },
+      {
+        "display": "$3.1 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6679112315641435919 - f:-2220383077302384641",
+          "fact_ids": [
+            -6679112315641435919,
+            -2220383077302384641
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International's stockholders' equity exceeded Constellation Energy's by $3.1 billion at the end of fiscal 2025.",
+        "unit": "USD",
+        "value": "3062000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1a76a19251ec083478326094e0c6e8cc58716e2beacff3d55091dcddeb7b72ec",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000189985",
+    "input_tokens": 654,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 554
+  }
+}

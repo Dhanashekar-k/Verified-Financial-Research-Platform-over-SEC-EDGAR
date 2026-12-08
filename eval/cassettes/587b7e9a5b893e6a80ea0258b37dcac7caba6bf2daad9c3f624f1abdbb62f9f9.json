@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Microsoft's quick ratio for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.75x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-900061976019485470 - f:-2947659125390199086) / f:-8015761848005945415",
+          "fact_ids": [
+            -900061976019485470,
+            -2947659125390199086,
+            -8015761848005945415
+          ],
+          "type": "expr"
+        },
+        "text": "Microsoft's quick ratio for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "1.745163179675272926288298495"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "587b7e9a5b893e6a80ea0258b37dcac7caba6bf2daad9c3f624f1abdbb62f9f9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000183830",
+    "input_tokens": 285,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 591
+  }
+}

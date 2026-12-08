@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the year before' as fiscal 2021, one year before the prior fiscal 2022 period."
+    ],
+    "companies": [
+      {
+        "cik": 874716,
+        "mention": "IDEXX LABORATORIES INC /DE"
+      },
+      {
+        "cik": 78003,
+        "mention": "PFIZER INC"
+      },
+      {
+        "cik": 10456,
+        "mention": "BAXTER INTERNATIONAL INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "07e63c70df2459782ace183d3521680c928d0e563beaf4aad64fe6bdcc4c3e05",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000117470",
+    "input_tokens": 247,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 295
+  }
+}

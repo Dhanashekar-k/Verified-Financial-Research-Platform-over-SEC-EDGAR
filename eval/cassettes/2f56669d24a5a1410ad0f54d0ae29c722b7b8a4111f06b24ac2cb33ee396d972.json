@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not state Quanta Services' total liabilities at December 31, 2025. The passages include the auditor's report and the balance sheet index, but not the consolidated balance sheet figures, so I cannot give a total.",
+    "caveats": [
+      "Only component liability items appear in the passages; they do not add up to a reported total."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages give component liability items at December 31, 2025, such as lease liabilities, insurance accruals, contingent consideration and deferred tax liabilities, but no total liabilities figure.",
+        "The passages include the auditor's report and the consolidated balance sheet index, but not the balance sheet itself."
+      ],
+      "missing": [
+        "The consolidated balance sheet as of December 31, 2025, or an XBRL total liabilities value for that date."
+      ],
+      "reason": "None of the passages reports Quanta's total liabilities at the end of fiscal 2025, and no XBRL figure was computed for this measure."
+    }
+  },
+  "request_key": "2f56669d24a5a1410ad0f54d0ae29c722b7b8a4111f06b24ac2cb33ee396d972",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001275480",
+    "input_tokens": 21663,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 682
+  }
+}

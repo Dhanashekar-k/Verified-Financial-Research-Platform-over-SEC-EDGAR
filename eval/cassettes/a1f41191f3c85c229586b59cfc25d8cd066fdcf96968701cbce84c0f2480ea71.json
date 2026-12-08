@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES Corporation's FY2022 inventory turnover was {c1}, computed by dividing the reported cost figure by the average of beginning and ending inventory [1]. Turnover is a usable measure here, though limited: AES is a power utility whose inventory is mainly fuel and spare parts, so the ratio says more about those stocks than about a product business. [1]",
+    "caveats": [
+      "Turnover uses the average of two year-end inventory balances, not a monthly or quarterly average.",
+      "Inventory turnover is a limited indicator for a utility whose inventory is mainly fuel and spare parts."
+    ],
+    "claims": [
+      {
+        "display": "12.14x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8240816130131613382 / ((f:5991480868251654562 + f:4389633666838243610) / 2)",
+          "fact_ids": [
+            -8240816130131613382,
+            5991480868251654562,
+            4389633666838243610
+          ],
+          "type": "expr"
+        },
+        "text": "AES Corporation's FY2022 inventory turnover was {c1}.",
+        "unit": "ratio",
+        "value": "12.13863773357444243520192887"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a1f41191f3c85c229586b59cfc25d8cd066fdcf96968701cbce84c0f2480ea71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000369130",
+    "input_tokens": 326,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1324
+  }
+}

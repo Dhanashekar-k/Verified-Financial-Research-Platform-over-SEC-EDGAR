@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser's quick ratio at December 31, 2021 was {c1} [1], computed from balance-sheet figures in the filing text using (cash and cash equivalents + receivables, net) divided by total current liabilities.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "quick ratio defined here as (cash and cash equivalents + receivables, net) / total current liabilities; other definitions, such as adding receivables for taxes or excluding receivables, would give a different result"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "0001564590-22-005707#16#0164",
+              "fact_id": null,
+              "number": "1,879",
+              "quote": "Cash and cash equivalents | $1,879 | $495",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001564590-22-005707#16#0164",
+              "fact_id": null,
+              "number": "507",
+              "quote": "Receivables, net | 507 | 450",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001564590-22-005707#16#0164",
+              "fact_id": null,
+              "number": "954",
+              "quote": "Total current liabilities | 954 | 950",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Quick ratio at December 31, 2021 was {c1} (cash and cash equivalents plus receivables, net, divided by total current liabilities).",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8d7a514fc52258e343c1c82989bac8b14583a212f5cabdb5226400a7a59a25bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001800180",
+    "input_tokens": 25187,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2076
+  }
+}

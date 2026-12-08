@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's primary customer in its Defense, Space & Security segment is the U.S. Department of Defense [1]. The Commercial Airplanes segment sells principally to the commercial airline industry worldwide [2], and Global Services serves commercial and defense customers worldwide [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The FY2022 filing text does not give the share of BDS revenue from the U.S. DoD; the percentage in the available passages is for 2021 and 2020."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p3#0000",
+          "quote": "BDS' primary customer is the United States Department of Defense ( U.S. DoD ).",
+          "type": "chunk"
+        },
+        "text": "BDS' primary customer is the United States Department of Defense ( U.S. DoD ).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p3#0000",
+          "quote": "This segment develops, produces and markets commercial jet aircraft principally to the commercial airline industry worldwide.",
+          "type": "chunk"
+        },
+        "text": "The Commercial Airplanes segment sells commercial jet aircraft principally to the commercial airline industry worldwide.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p3#0000",
+          "quote": "This segment provides services to our commercial and defense customers worldwide.",
+          "type": "chunk"
+        },
+        "text": "The Global Services segment provides services to commercial and defense customers worldwide.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "14c32ce22a1527792d61b355530e7056fd61cff0a13b5150e0a06eaf5b822831",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001880730",
+    "input_tokens": 28273,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1781
+  }
+}

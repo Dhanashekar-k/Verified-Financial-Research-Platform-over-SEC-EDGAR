@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's FY2022 operating margin was 19.1% on the originally filed figures [1]. The FY2021 margin is not among the numeric results, so the year-over-year change is not quantified, and the drivers below are read from the filing text. Operating income and revenue for FY2022 were later restated, and no restated value is given [1]. Selling, general and administrative expenses rose to 9,049 million in 2022 from 7,197 million in 2021 [2]. The 2022 income statement also shows a gain on business divestitures of (2,724) million within operating expenses [3]. Operating margin is usable here, but special items are reported in Corporate and Unallocated, which limits it as a view of segment performance [4].",
+    "caveats": [
+      "The FY2021 operating margin is not in the numeric results, so the change in operating margin is not quantified.",
+      "FY2022 operating income and revenue were restated later; the 19.1% uses the figures as originally filed and no restated value is given.",
+      "Claims 2 and 3 are read from the filing text, not from XBRL.",
+      "The passages do not attribute the margin change to these items; they only show the amounts reported."
+    ],
+    "claims": [
+      {
+        "display": "19.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5111383894809684293 / f:-8041413208395727654",
+          "fact_ids": [
+            -5111383894809684293,
+            -8041413208395727654
+          ],
+          "type": "expr"
+        },
+        "text": "3M's FY2022 operating margin was 19.1% on the originally filed figures.",
+        "unit": "ratio",
+        "value": "0.1910368401063425750094948728"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Selling, general and administrative expenses | 9,049 | 7,197 | 6,929",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses rose to 9,049 million in 2022 from 7,197 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Gain on business divestitures | (2,724) | \u2014 | (389)",
+          "type": "chunk"
+        },
+        "text": "The 2022 income statement shows a gain on business divestitures of (2,724) million within operating expenses.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-24-000016#7#0009",
+          "quote": "Because 3M provides certain information with respect to business segments, it is noteworthy that special items impacting operating income (loss) are reflected in Corporate and Unallocated, except as described below with respect to net costs for significant litigation and manufactured PFAS products items.",
+          "type": "chunk"
+        },
+        "text": "Special items impacting operating income (loss) are reflected in Corporate and Unallocated, except for certain litigation and PFAS items.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a4453061fa6ff2399009bb2e138dcebeb4453a64777479108982ce466d3ae704",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002820835",
+    "input_tokens": 34731,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4262
+  }
+}

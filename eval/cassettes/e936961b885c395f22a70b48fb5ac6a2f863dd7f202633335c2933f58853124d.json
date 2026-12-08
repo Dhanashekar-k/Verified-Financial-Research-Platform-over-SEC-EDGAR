@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material supports both inputs for Adobe's FY2017 operating cash flow ratio, but not the ratio itself. Net cash provided by operating activities for fiscal 2017 was 2,912.9 (in millions) [1], and total current liabilities at December 1, 2017 were 3,527,457 (in thousands) [2]. The ratio is not stated because no computed figure for it is in the material.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Current liabilities were not available as an XBRL fact, so the operating cash flow ratio was not computed",
+      "Operating cash flow is reported in millions and current liabilities in thousands; the ratio was not calculated"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2017_10K#p49#0001",
+          "quote": "Net cash provided by operating activities | $ | 2,912.9",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities for fiscal 2017 was 2,912.9 (in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2017_10K#p57#0000",
+          "quote": "Total current liabilities | 3,527,457 | 2,811,635",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at December 1, 2017 were 3,527,457 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e936961b885c395f22a70b48fb5ac6a2f863dd7f202633335c2933f58853124d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001730835",
+    "input_tokens": 23816,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2085
+  }
+}

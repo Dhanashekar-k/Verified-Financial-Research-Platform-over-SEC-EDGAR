@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Expeditors International of Washington's operating income rose 7.6% in Q3 FY2022 compared with Q3 FY2021, the period the growth is measured from [1]. In dollar terms, the increase was $37.3 million [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "7.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:1927697370690300407 - f:7787389792475200508) / f:7787389792475200508",
+          "fact_ids": [
+            1927697370690300407,
+            7787389792475200508
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income grew 7.6% from Q3 FY2021 to Q3 FY2022.",
+        "unit": "ratio",
+        "value": "0.07615029092981126834777600549"
+      },
+      {
+        "display": "$37.3 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1927697370690300407 - f:7787389792475200508",
+          "fact_ids": [
+            1927697370690300407,
+            7787389792475200508
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income rose by $37.3 million from Q3 FY2021 to Q3 FY2022.",
+        "unit": "USD",
+        "value": "37286000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "613711715e41ee7ae0b546da30643119b4bc7f77d223985072ecfc336b6e8f1a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000290935",
+    "input_tokens": 648,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 959
+  }
+}

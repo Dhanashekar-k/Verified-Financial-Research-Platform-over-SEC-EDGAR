@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give McKesson's percentage change in interest expense between fiscal 2022 and fiscal 2023. The McKesson passages discuss fiscal 2024 vs. 2023 [19] and fiscal 2025 vs. 2024 [1] without a percentage, and the interest expense tables in the passages belong to other companies.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "McKesson's FY2023 10-K states that interest expense increased in fiscal 2024 compared to fiscal 2023, due to higher interest rates and increased commercial paper borrowings, partly offset by a $9 million gain on debt extinguishment [19]."
+      ],
+      "missing": [
+        "McKesson's FY2023 or FY2022 10-K interest expense table or MD&A discussion showing fiscal 2022 and fiscal 2023 interest expense amounts and the percentage change."
+      ],
+      "reason": "No passage gives McKesson's interest expense for fiscal 2022 and fiscal 2023 or the percentage change between them. The only interest expense percentage changes in the passages belong to other companies."
+    }
+  },
+  "request_key": "1d4ab5ca58a4c39405b40700737aabe646f6ecfa682e63ad48891c802433ae49",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000702235",
+    "input_tokens": 8593,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1021
+  }
+}

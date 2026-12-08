@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'originally report' as the diluted EPS in the fiscal 2021 10-K and 'latest figure' as the most recently filed diluted EPS for fiscal 2021, which may come from a later restated filing."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Diamondback Energy"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "eps_diluted"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "8ce279ebae29dd79bd6dd41348f260955bad5fc8a9e383a20f3ed292a649cce8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000160445",
+    "input_tokens": 48,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 511
+  }
+}

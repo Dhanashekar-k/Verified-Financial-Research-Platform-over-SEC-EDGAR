@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The fiscal 2024 10-K says operating results may be adversely affected by a variety of factors, which could make future results difficult to predict and cause results to fall below investor or analyst expectations [1]. It also states that results have varied from period to period and may fluctuate because of a number of factors, many outside the company's control [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The FY2024 10-K passages provided do not include the statement on why revenue or bookings shortfalls cannot be offset by reducing operating expenses, so that part of the question is not answered.",
+      "Stock price decline and securities litigation consequences appear only in passages from other years' filings and were not used."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001609711-25-000023#1A#0002",
+          "quote": "Our quarterly and annual operating results may be adversely affected due to a variety of factors, which could make our future results difficult to predict and could cause our operating results to fall below investor or analyst expectations.",
+          "type": "chunk"
+        },
+        "text": "The FY2024 10-K says operating results may be adversely affected by a variety of factors, which could make future results difficult to predict and cause operating results to fall below investor or analyst expectations.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001609711-25-000023#1A#0038",
+          "quote": "Our quarterly and annual operating results and key metrics have varied from period to period in the past, and may fluctuate in the future as a result of a number of factors, many of which are outside of our control",
+          "type": "chunk"
+        },
+        "text": "The FY2024 10-K says its quarterly and annual operating results and key metrics have varied from period to period and may fluctuate as a result of a number of factors, many of which are outside its control.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ceefd0f6c8a308640253372334aac76874a6f39d2d61e8eae057e102091b6573",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001574485",
+    "input_tokens": 15324,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3158
+  }
+}

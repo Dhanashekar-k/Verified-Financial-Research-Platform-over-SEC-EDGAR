@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tractor Supply's cost of revenue did not fall in fiscal 2022. It rose {c1} [1], an increase of {c2} [2] over fiscal 2021. The material provided does not explain why cost of revenue rose.",
+    "caveats": [
+      "The question assumes cost of revenue fell in fiscal 2022, but the figures show it rose.",
+      "The material provided gives no explanation for the change in cost of revenue."
+    ],
+    "claims": [
+      {
+        "display": "11.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5566515202234991249 - f:6302723708504151352) / f:6302723708504151352",
+          "fact_ids": [
+            -5566515202234991249,
+            6302723708504151352
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue rose {c1} in fiscal 2022 from fiscal 2021.",
+        "unit": "ratio",
+        "value": "0.1185566623115811674213758452"
+      },
+      {
+        "display": "$978.6 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5566515202234991249 - f:6302723708504151352",
+          "fact_ids": [
+            -5566515202234991249,
+            6302723708504151352
+          ],
+          "type": "expr"
+        },
+        "text": "The increase in cost of revenue in fiscal 2022 was {c2}.",
+        "unit": "USD",
+        "value": "978561000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1e4f9c5c24250b861754e98e59389e03547a59ad2593b578fd91ec624f201d52",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001243030",
+    "input_tokens": 15139,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1857
+  }
+}

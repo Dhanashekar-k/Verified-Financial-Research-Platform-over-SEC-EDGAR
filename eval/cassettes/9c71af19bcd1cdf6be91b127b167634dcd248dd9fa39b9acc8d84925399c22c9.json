@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Among the segments whose Q1 2021 net revenue appears in the material, Corporate had the lowest, at a net loss of $473 million [1]. For comparison, Asset & Wealth Management reported net revenue of $4.1 billion [2] and Consumer & Community Banking reported $12.5 billion [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Q1 2021 net revenue for Corporate & Investment Bank and Commercial Banking is not in the material, so the lowest segment overall cannot be confirmed.",
+      "Corporate is a non-LOB segment and is included here as a segment in the filing's reporting."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p33#0000",
+          "quote": "Net revenue was a loss of $473 million",
+          "type": "chunk"
+        },
+        "text": "Corporate net revenue was a loss of $473 million in Q1 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p30#0000",
+          "quote": "Net revenue was $4.1 billion, up 20%.",
+          "type": "chunk"
+        },
+        "text": "Asset & Wealth Management net revenue was $4.1 billion in Q1 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p20#0000",
+          "quote": "Net revenue was $12.5 billion, a decrease of 6%.",
+          "type": "chunk"
+        },
+        "text": "Consumer & Community Banking net revenue was $12.5 billion in Q1 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9c71af19bcd1cdf6be91b127b167634dcd248dd9fa39b9acc8d84925399c22c9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001240980",
+    "input_tokens": 15633,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1750
+  }
+}

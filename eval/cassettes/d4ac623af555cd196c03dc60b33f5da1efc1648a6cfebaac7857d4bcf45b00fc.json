@@ -1,0 +1,105 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The quick ratio, computed as cash plus trade receivables divided by total current liabilities, improved from {c2} at June 30, 2022 to {c1} at June 30, 2023 [1][2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL: the quick ratio was not computed from XBRL facts.",
+      "Quick ratio is defined here narrowly as (cash and cash equivalents + trade receivables) / total current liabilities; inventories and prepaid expenses are excluded, so other quick-ratio definitions will give different values.",
+      "Both figures are balance sheet values at fiscal year-end June 30."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1 + x2) / x3",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p52#0000",
+              "fact_id": null,
+              "number": "689",
+              "quote": "Cash and cash equivalents | $ | 689 | $ | 775",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p52#0000",
+              "fact_id": null,
+              "number": "1,875",
+              "quote": "Trade receivables, net of allowance for credit losses of $21 and $25, respectively | 1,875 | 1,935",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p52#0000",
+              "fact_id": null,
+              "number": "4,476",
+              "quote": "Total current liabilities | 4,476 | 5,103",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Quick ratio at June 30, 2023 is {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1 + x2) / x3",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p52#0000",
+              "fact_id": null,
+              "number": "775",
+              "quote": "Cash and cash equivalents | $ | 689 | $ | 775",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p52#0000",
+              "fact_id": null,
+              "number": "1,935",
+              "quote": "Trade receivables, net of allowance for credit losses of $21 and $25, respectively | 1,875 | 1,935",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p52#0000",
+              "fact_id": null,
+              "number": "5,103",
+              "quote": "Total current liabilities | 4,476 | 5,103",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Quick ratio at June 30, 2022 is {c2}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d4ac623af555cd196c03dc60b33f5da1efc1648a6cfebaac7857d4bcf45b00fc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003746880",
+    "input_tokens": 53201,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4260
+  }
+}

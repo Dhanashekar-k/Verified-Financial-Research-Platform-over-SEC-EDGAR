@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's interest expense fell by {c1} from Q2 FY2020 to Q2 FY2021, as originally reported [1]. The Q2 FY2021 figure was later restated, so this uses the amount as originally filed. In dollar terms, the change was {c2} [2].",
+    "caveats": [
+      "Interest expense for Q2 FY2021 was later restated; the figures use the amount as originally filed, and the restated value is not given here.",
+      "The percentage change is measured from Q2 FY2020."
+    ],
+    "claims": [
+      {
+        "display": "-39.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:4418439372295142192 - f:8177878582582543612) / f:8177878582582543612",
+          "fact_ids": [
+            4418439372295142192,
+            8177878582582543612
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's interest expense changed by {c1} from Q2 FY2020 to Q2 FY2021 (as originally reported).",
+        "unit": "ratio",
+        "value": "-0.3919511729925615"
+      },
+      {
+        "display": "-$4.1 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4418439372295142192 - f:8177878582582543612",
+          "fact_ids": [
+            4418439372295142192,
+            8177878582582543612
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's interest expense changed by {c2} from Q2 FY2020 to Q2 FY2021 (as originally reported).",
+        "unit": "USD",
+        "value": "-4110000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b3de8e078d6aaa62db6d13403e2b37ce17961bd26911d52963cbb299c4812e06",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000407380",
+    "input_tokens": 886,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1365
+  }
+}

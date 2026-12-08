@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Universal Health Services' free cash flow for FY2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$262.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3372024242975467600 - f:1899768514254749496",
+          "fact_ids": [
+            3372024242975467600,
+            1899768514254749496
+          ],
+          "type": "expr"
+        },
+        "text": "Universal Health Services' free cash flow for FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "262022000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "40aa071798f423fc30cd1839ab3f95e5749f9ffeb416b4ba09d505a6bcafa7ba",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000150630",
+    "input_tokens": 256,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 464
+  }
+}

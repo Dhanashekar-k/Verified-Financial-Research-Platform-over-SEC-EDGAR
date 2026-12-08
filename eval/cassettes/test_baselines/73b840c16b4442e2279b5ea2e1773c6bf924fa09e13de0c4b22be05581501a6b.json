@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Constellation Energy Corporation's interest expense for fiscal 2020 or 2023, so a compound annual growth rate cannot be computed. The only interest expense figures in the passages belong to Constellation Brands, Inc., a different company, and cannot be used.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [4] (Constellation Brands, Inc.) reports interest expense of $428.7 million for FY ended February 29, 2020, $367.1 million for February 28, 2019, and $332.0 million for February 28, 2018, but this is a different company.",
+        "Constellation Energy passages discuss segments, dividends, growth capital expenditures and financial statement indexes but do not give interest expense amounts."
+      ],
+      "missing": [
+        "Constellation Energy Corporation consolidated interest expense for fiscal year 2020",
+        "Constellation Energy Corporation consolidated interest expense for fiscal year 2023 (for example, from the FY2023 consolidated statements of operations)"
+      ],
+      "reason": "No Constellation Energy Corporation interest expense figures for fiscal 2020 or fiscal 2023 appear in the passages. The only interest expense data (passage [4]) is for Constellation Brands, Inc., which is a different company."
+    }
+  },
+  "request_key": "73b840c16b4442e2279b5ea2e1773c6bf924fa09e13de0c4b22be05581501a6b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000826485",
+    "input_tokens": 12063,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 824
+  }
+}

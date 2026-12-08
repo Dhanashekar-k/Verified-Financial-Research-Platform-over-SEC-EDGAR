@@ -1,0 +1,90 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net interest expense rose by {c1} [1], or {c2} [2], from fiscal 2022 to fiscal 2023. The filing text reports net interest expense, not gross interest expense, and fiscal 2023 had 53 weeks against 52 in fiscal 2022.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are net interest expense, not gross interest expense",
+      "Fiscal 2023 consisted of 53 weeks compared with 52 weeks in fiscal 2022",
+      "Dollar change is in millions of dollars"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000027419-24-000032#7#0018",
+              "fact_id": null,
+              "number": "502",
+              "quote": "Net interest expense was $502 million for 2023",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000027419-24-000032#7#0018",
+              "fact_id": null,
+              "number": "478",
+              "quote": "$478 million for 2022",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net interest expense rose by {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000027419-24-000032#7#0018",
+              "fact_id": null,
+              "number": "502",
+              "quote": "Net interest expense was $502 million for 2023",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000027419-24-000032#7#0018",
+              "fact_id": null,
+              "number": "478",
+              "quote": "$478 million for 2022",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net interest expense rose by {c2} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f255f675dc71daf006a83cef40198118366a27dba5cc7feebaf51a47c8860d99",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001731180",
+    "input_tokens": 22252,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2387
+  }
+}

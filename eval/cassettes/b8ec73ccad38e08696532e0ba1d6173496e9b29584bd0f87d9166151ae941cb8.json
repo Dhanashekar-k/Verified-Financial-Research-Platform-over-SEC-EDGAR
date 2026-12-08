@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Working capital at December 31, 2022 was {c1}, in millions of dollars [1]. It is negative: current liabilities exceed current assets.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Working capital is computed as total current assets less total current liabilities at December 31, 2022, from the FY2022 Form 10-K balance sheet; the filing does not state a working capital figure",
+      "The FY2023 Form 10-K restates the December 31, 2022 current asset and current liability totals, so working capital there differs slightly from the figure above"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001739940-23-000008#8#0010",
+              "fact_id": null,
+              "number": "30,120",
+              "quote": "Total current assets | 30,120",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001739940-23-000008#8#0010",
+              "fact_id": null,
+              "number": "41,229",
+              "quote": "Total current liabilities | 41,229",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Working capital at December 31, 2022 was {c1} million.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b8ec73ccad38e08696532e0ba1d6173496e9b29584bd0f87d9166151ae941cb8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001636930",
+    "input_tokens": 22927,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1875
+  }
+}

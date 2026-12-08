@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Nike's FY2021 inventory turnover ratio is about 3.46x. FY2021 cost of sales was $24,576 million [59]. Inventories were $6,854 million at May 31, 2021 and $7,367 million at May 31, 2020 [71], so average inventory is $7,110.5 million. Dividing $24,576 million by $7,110.5 million gives 3.46.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "3.46x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p71",
+          "quote": "Inventory balances of $6,854 million and $7,367 million as of May 31, 2021 and 2020, respectively, were substantially all finished goods.",
+          "type": "chunk"
+        },
+        "text": "Nike's FY2021 inventory turnover ratio (FY2021 cost of sales divided by average inventory of FY2020 and FY2021) is 3.46.",
+        "unit": "ratio",
+        "value": "3.46"
+      },
+      {
+        "display": "$6,854 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p71",
+          "quote": "Inventory balances of $6,854 million and $7,367 million as of May 31, 2021 and 2020, respectively",
+          "type": "chunk"
+        },
+        "text": "Nike's inventories were $6,854 million as of May 31, 2021.",
+        "unit": "USD millions",
+        "value": "6854"
+      },
+      {
+        "display": "$7,367 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p71",
+          "quote": "Inventory balances of $6,854 million and $7,367 million as of May 31, 2021 and 2020, respectively",
+          "type": "chunk"
+        },
+        "text": "Nike's inventories were $7,367 million as of May 31, 2020.",
+        "unit": "USD millions",
+        "value": "7367"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fd8cc9d39c6301d05ea49c186d1709e66df616bf36f2f15ae3b22398f6dbcbf9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.038333175",
+    "input_tokens": 144991,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1599
+  }
+}

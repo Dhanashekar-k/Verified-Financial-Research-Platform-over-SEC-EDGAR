@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's revenue was mixed from FY2021 to FY2023. It was $12.4 billion in FY2021 [1], rose to $12.6 billion in FY2022 [2], and fell to $12.3 billion in FY2023 [3]. FY2022 is the peak, and there was one year-over-year increase (FY2022 over FY2021).",
+    "caveats": [
+      "The trend, the peak year and the count of year-over-year increases are read by comparing the three revenue figures above; no separate figure was computed for them."
+    ],
+    "claims": [
+      {
+        "display": "$12.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2636221127653219523",
+          "fact_ids": [
+            -2636221127653219523
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's FY2021 revenue was $12.4 billion.",
+        "unit": "USD",
+        "value": "12401021000.0000"
+      },
+      {
+        "display": "$12.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2500623947064441882",
+          "fact_ids": [
+            2500623947064441882
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's FY2022 revenue was $12.6 billion, the highest of the three years.",
+        "unit": "USD",
+        "value": "12647000000.0000"
+      },
+      {
+        "display": "$12.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8663524316151064149",
+          "fact_ids": [
+            8663524316151064149
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's FY2023 revenue was $12.3 billion.",
+        "unit": "USD",
+        "value": "12339000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b4c6e53cc43738334236b0958b0134c7635f9a7ef011c964a048bd2f0a0c693e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000329085",
+    "input_tokens": 631,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1115
+  }
+}

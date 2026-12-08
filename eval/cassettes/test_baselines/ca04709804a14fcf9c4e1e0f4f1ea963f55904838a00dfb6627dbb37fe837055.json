@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2017\u2013FY2019 average capex as a % of revenue is about 1.9%. Capex was $155M, $131M and $116M for 2017, 2018 and 2019 [5], and total net revenues were $7,017M, $7,500M and $6,489M for the same years [4]. The yearly ratios are about 2.2%, 1.7% and 1.8%, which average to 1.9%.",
+    "caveats": [
+      "Capex is taken as the 'Capital expenditures' line of the cash flow statement, shown as negative values, and the ratio uses total net revenues from the statement of operations."
+    ],
+    "claims": [
+      {
+        "display": "1.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p73#0000",
+          "quote": "Capital expenditures | (116) | (131) | (155)",
+          "type": "chunk"
+        },
+        "text": "Activision Blizzard's FY2017\u2013FY2019 three-year average of capital expenditures as a percentage of total net revenue is 1.9%.",
+        "unit": "percent",
+        "value": "1.9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca04709804a14fcf9c4e1e0f4f1ea963f55904838a00dfb6627dbb37fe837055",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001048585",
+    "input_tokens": 15000,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1125
+  }
+}

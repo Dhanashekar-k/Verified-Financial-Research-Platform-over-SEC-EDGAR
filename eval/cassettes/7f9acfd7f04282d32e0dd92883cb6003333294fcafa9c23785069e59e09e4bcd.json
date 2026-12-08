@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not state Occidental Petroleum's research and development expense for FY2020.",
+    "caveats": [
+      "R&D expense is not reported as a line item in the provided statement of operations."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The consolidated statements of operations in the passages list other expense lines for 2020, but no research and development line."
+      ],
+      "missing": [
+        "An R&D expense figure for FY2020, from XBRL (ResearchAndDevelopmentExpense) or from a filing passage that states it."
+      ],
+      "reason": "No passage or numeric result in the material gives Occidental's FY2020 research and development expense."
+    }
+  },
+  "request_key": "7f9acfd7f04282d32e0dd92883cb6003333294fcafa9c23785069e59e09e4bcd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001428035",
+    "input_tokens": 25090,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 619
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna Group's working capital for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-$11.1 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6027753922333794296 - f:1252077233846251404",
+          "fact_ids": [
+            6027753922333794296,
+            1252077233846251404
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group working capital for FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "-11109000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a22034e32744811548575db2be21a6890b38d41001bb296f303c96174e762a0d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000187680",
+    "input_tokens": 252,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 613
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2022, Cintas Corp's total current debt was higher. It was $311.6 million [1], compared with $2.1 million for Albemarle Corp [2], a difference of $309.4 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$311.6 million",
+        "id": "r1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7002640889898047923",
+          "fact_ids": [
+            7002640889898047923
+          ],
+          "type": "expr"
+        },
+        "text": "Cintas Corp's total current debt at the end of FY2022 was $311.6 million.",
+        "unit": "USD",
+        "value": "311574000.0000"
+      },
+      {
+        "display": "$2.1 million",
+        "id": "r2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8397307154626590054",
+          "fact_ids": [
+            8397307154626590054
+          ],
+          "type": "expr"
+        },
+        "text": "Albemarle Corp's total current debt at the end of FY2022 was $2.1 million.",
+        "unit": "USD",
+        "value": "2128000.0000"
+      },
+      {
+        "display": "$309.4 million",
+        "id": "r3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7002640889898047923 - f:8397307154626590054",
+          "fact_ids": [
+            7002640889898047923,
+            8397307154626590054
+          ],
+          "type": "expr"
+        },
+        "text": "Cintas Corp's FY2022 total current debt was $309.4 million higher than Albemarle Corp's.",
+        "unit": "USD",
+        "value": "309446000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca148ee62ab4d5ee33c6493624cd1bafce56d8deadc466d440fdfd0539601ec4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000270135",
+    "input_tokens": 687,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 868
+  }
+}

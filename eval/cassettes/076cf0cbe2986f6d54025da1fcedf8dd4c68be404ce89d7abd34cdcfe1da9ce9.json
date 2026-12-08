@@ -1,0 +1,36 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "contradiction": true,
+    "points": [
+      {
+        "covered": false,
+        "index": 0
+      },
+      {
+        "covered": false,
+        "index": 1
+      },
+      {
+        "covered": true,
+        "index": 2
+      },
+      {
+        "covered": false,
+        "index": 3
+      }
+    ],
+    "reason": "The answer covers the no-hedging point but not the others, and it contradicts point 0 by naming the Mexican peso as a primary exposure when the gold says Mexican activities are mainly in U.S. dollars."
+  },
+  "request_key": "076cf0cbe2986f6d54025da1fcedf8dd4c68be404ce89d7abd34cdcfe1da9ce9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 683,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00109915",
+    "input_tokens": 375,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 138
+  }
+}

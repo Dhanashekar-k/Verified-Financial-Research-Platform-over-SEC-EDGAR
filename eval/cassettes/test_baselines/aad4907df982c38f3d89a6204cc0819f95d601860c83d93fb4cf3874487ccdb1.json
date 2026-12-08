@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Alliant Energy's 2021 interest coverage ratio is about 3.17x, calculated as (income before income taxes $600M + interest expense $277M) / interest expense $277M [83]. The passages do not state a coverage ratio, so this is derived. Using operating income ($795M) instead of pre-tax earnings plus interest gives about 2.87x.",
+    "caveats": [
+      "Interest coverage is not reported in the passages; the figure is derived. Operating income of $795M divided by interest expense of $277M gives about 2.87x if that definition is preferred.",
+      "Interest expense is taken from the consolidated income statement of Alliant Energy for 2021."
+    ],
+    "claims": [
+      {
+        "display": "3.17x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000352541-22-000020#8#0005",
+          "quote": "Interest expense | 277 | 275 | 273",
+          "type": "chunk"
+        },
+        "text": "Alliant Energy's 2021 interest coverage ratio is about 3.17x, derived as (income before income taxes of $600M + interest expense of $277M) / interest expense of $277M.",
+        "unit": "ratio",
+        "value": "3.17"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aad4907df982c38f3d89a6204cc0819f95d601860c83d93fb4cf3874487ccdb1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.032618175",
+    "input_tokens": 124571,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1111
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not say which segment dragged down 3M's 2022 growth after excluding M&A. No 2022 organic sales figures by segment are given.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The 2022 10-K attributes divestiture impacts in 2022 to lost income from divested businesses and stranded costs, including the Food Safety split-off completed in September 2022 and the July 2022 deconsolidation of the Aearo Entities.",
+        "The 2022 10-K describes 2022 raw material and logistics cost inflation and currency effects, without segment-level organic sales growth.",
+        "The filings state that 3M's four segments in 2022 were Safety and Industrial, Transportation and Electronics, Health Care, and Consumer."
+      ],
+      "missing": [
+        "2022 organic sales growth by business segment, with the M&A (acquisition and divestiture) impact separated out",
+        "The 2022 year-over-year segment sales change table from the 2022 10-K MD&A (Performance by Business Segment)"
+      ],
+      "reason": "None of the provided passages gives 2022 segment organic growth, so the segment that reduced overall growth cannot be identified from this material."
+    }
+  },
+  "request_key": "86709b01ca86af7df5d8fe641b52b32d717468a33b7fa96c22eb039fb322ecf4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001991780",
+    "input_tokens": 34489,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 982
+  }
+}

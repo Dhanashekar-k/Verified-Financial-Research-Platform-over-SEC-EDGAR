@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the figures needed to calculate TE Connectivity plc's FY2022 debt-to-assets ratio. No passage gives TE's current debt, noncurrent long-term debt, or total assets for fiscal 2022.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity stock performance index tables (passages 1, 2, 3, 4, 5, 6, 9) and a fiscal 2026 performance summary (passage 22), none of which report debt or total assets.",
+        "Passage 24 reports debt and equity figures for Trane Technologies plc, a different company, so it cannot be used."
+      ],
+      "missing": [
+        "TE Connectivity plc's consolidated balance sheet for fiscal 2022 showing current debt (debt maturing within one year), noncurrent long-term debt, and total assets as of the end of fiscal 2022."
+      ],
+      "reason": "The passages lack TE Connectivity plc's fiscal 2022 current debt, long-term debt, and total assets, which are needed to compute debt-to-assets."
+    }
+  },
+  "request_key": "6d504acf59694878fe45a4acd24447e76cf3ccb0081b854e2a64d4ae04fd5072",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000678435",
+    "input_tokens": 9947,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 655
+  }
+}

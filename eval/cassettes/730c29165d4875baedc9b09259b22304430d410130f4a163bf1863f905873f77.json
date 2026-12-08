@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar General's interest expense rose {c1} from FY2022 to FY2023 [1], an increase of {c2} [2].",
+    "caveats": [
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "54.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:510997718901426480 - f:-7447562493821622308) / f:-7447562493821622308",
+          "fact_ids": [
+            510997718901426480,
+            -7447562493821622308
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense grew {c1} from FY2022 to FY2023",
+        "unit": "ratio",
+        "value": "0.5467239069829083697396259815"
+      },
+      {
+        "display": "$115.5 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:510997718901426480 - f:-7447562493821622308",
+          "fact_ids": [
+            510997718901426480,
+            -7447562493821622308
+          ],
+          "type": "expr"
+        },
+        "text": "The change in interest expense from FY2022 to FY2023 was {c2}",
+        "unit": "USD",
+        "value": "115508000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "730c29165d4875baedc9b09259b22304430d410130f4a163bf1863f905873f77",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000286780",
+    "input_tokens": 609,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 938
+  }
+}

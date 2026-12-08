@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PACCAR's capital investments were $698.3 million in 2023 [8]. Against worldwide net sales and revenues of $35.13 billion [1], that gives a capex intensity of about 1.99% (capital investments divided by revenue). The passages define capex only as capital investments, so this uses that figure.",
+    "caveats": [
+      "Capex intensity is derived here as capital investments over revenue; PACCAR does not state this ratio in the passages. Passage 13 reports capex for a different company and was not used."
+    ],
+    "claims": [
+      {
+        "display": "$698.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-25-023145#7#0001",
+          "quote": "Capital investments were $795.8 million in 2024 compared to $698.3 million in 2023.",
+          "type": "chunk"
+        },
+        "text": "PACCAR's capital investments were $698.3 million in 2023.",
+        "unit": "USD millions",
+        "value": "698.3"
+      },
+      {
+        "display": "$35.13 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-017900#7#0000",
+          "quote": "Worldwide net sales and revenues were $35.13 billion in 2023 compared to $28.82 billion in 2022",
+          "type": "chunk"
+        },
+        "text": "PACCAR's worldwide net sales and revenues were $35.13 billion in 2023.",
+        "unit": "USD billions",
+        "value": "35.13"
+      },
+      {
+        "display": "about 1.99%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-25-023145#7#0001",
+          "quote": "Capital investments were $795.8 million in 2024 compared to $698.3 million in 2023.",
+          "type": "chunk"
+        },
+        "text": "PACCAR's 2023 capex intensity, calculated as capital investments of $698.3 million divided by worldwide net sales and revenues of $35.13 billion, was about 1.99%.",
+        "unit": "percent",
+        "value": "1.99"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c97f998436bb776db56e7a43d1c33216509b8e4ce457d106387d623245adb8c3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000947185",
+    "input_tokens": 11302,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1459
+  }
+}

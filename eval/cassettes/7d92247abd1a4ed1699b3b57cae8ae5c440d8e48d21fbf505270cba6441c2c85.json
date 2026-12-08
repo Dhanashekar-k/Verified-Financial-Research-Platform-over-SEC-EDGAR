@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The gap in FY2022 cost of revenue is {c1} [1], with AES Corp at {c3} [2] and Atmos Energy Corp at {c2} [3].",
+    "caveats": [
+      "The question's 'first and last' is taken to mean Atmos Energy Corp and AES Corp, the two companies in the numeric results; the gap is AES Corp minus Atmos Energy Corp."
+    ],
+    "claims": [
+      {
+        "display": "$8.4 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8240816130131613382 - f:8174138809841546080",
+          "fact_ids": [
+            -8240816130131613382,
+            8174138809841546080
+          ],
+          "type": "expr"
+        },
+        "text": "Gap in FY2022 cost of revenue, AES Corp minus Atmos Energy Corp: {c1}.",
+        "unit": "USD",
+        "value": "8386344000.0000"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8174138809841546080",
+          "fact_ids": [
+            8174138809841546080
+          ],
+          "type": "expr"
+        },
+        "text": "Atmos Energy Corp FY2022 cost of revenue: {c2}.",
+        "unit": "USD",
+        "value": "1682656000.0000"
+      },
+      {
+        "display": "$10.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8240816130131613382",
+          "fact_ids": [
+            -8240816130131613382
+          ],
+          "type": "expr"
+        },
+        "text": "AES Corp FY2022 cost of revenue: {c3}.",
+        "unit": "USD",
+        "value": "10069000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7d92247abd1a4ed1699b3b57cae8ae5c440d8e48d21fbf505270cba6441c2c85",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000514930",
+    "input_tokens": 737,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1825
+  }
+}

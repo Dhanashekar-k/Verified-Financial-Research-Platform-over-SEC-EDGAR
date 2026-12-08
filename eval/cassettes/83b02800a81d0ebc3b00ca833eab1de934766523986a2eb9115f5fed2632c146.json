@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Target's interest expense went up by $24.0 million from fiscal 2022 to fiscal 2023 [1]. Measured from fiscal 2022, that is a 5.0% increase [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$24.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7428766433642872122 - f:-9063202514518444608",
+          "fact_ids": [
+            7428766433642872122,
+            -9063202514518444608
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense went up by $24.0 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "24000000.0000"
+      },
+      {
+        "display": "5.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:7428766433642872122 - f:-9063202514518444608) / f:-9063202514518444608",
+          "fact_ids": [
+            7428766433642872122,
+            -9063202514518444608
+          ],
+          "type": "expr"
+        },
+        "text": "Measured from FY2022, interest expense grew 5.0% in FY2023.",
+        "unit": "ratio",
+        "value": "0.05020920502092050209205020921"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "83b02800a81d0ebc3b00ca833eab1de934766523986a2eb9115f5fed2632c146",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000270435",
+    "input_tokens": 633,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 880
+  }
+}

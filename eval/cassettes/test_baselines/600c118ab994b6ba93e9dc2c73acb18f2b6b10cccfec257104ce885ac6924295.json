@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. In 2019, Pfizer's results included a large non-recurring gain from the formation of the Consumer Healthcare JV with GSK: a pre-tax gain of $8.1 billion ($5.4 billion net of tax) recognized in (Gain) on completion of Consumer Healthcare JV transaction [63]. Pfizer's 2019 income statement also shows this (8,107) gain line [57]. Other 2019 items, such as the $2.8 billion of certain asset impairments, reduced earnings rather than increasing net income [78].",
+    "caveats": [
+      "The passages do not state the full effect of the gain on 2019 net income in total dollars; the net-of-tax figure of $5.4 billion is the closest quantified measure. The pre-tax gain is shown as a reconciling item in the non-GAAP table as (8,107) in 2019 [50]."
+    ],
+    "claims": [
+      {
+        "display": "$8.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p73",
+          "quote": "recognized a pre-tax gain of $8.1 billion ($5.4 billion, net of tax) in the third quarter of 2019 in (Gain) on completion of Consumer Healthcare JV transaction",
+          "type": "chunk"
+        },
+        "text": "Pfizer recognized a pre-tax gain of $8.1 billion ($5.4 billion net of tax) in the third quarter of 2019 on completion of the Consumer Healthcare JV transaction with GSK.",
+        "unit": "USD billions",
+        "value": "8.1"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p57",
+          "quote": "(Gain) on completion of Consumer Healthcare JV transaction",
+          "type": "chunk"
+        },
+        "text": "The 2019 gain on completion of the Consumer Healthcare JV transaction was a one-time event outside Pfizer's ordinary business operations, arising from combining its consumer healthcare business with GSK's into a joint venture, and it substantially increased 2019 net income.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "600c118ab994b6ba93e9dc2c73acb18f2b6b10cccfec257104ce885ac6924295",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.063854925",
+    "input_tokens": 251433,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 728
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "contradiction": true,
+    "points": [
+      {
+        "covered": false,
+        "index": 0
+      },
+      {
+        "covered": false,
+        "index": 1
+      },
+      {
+        "covered": true,
+        "index": 2
+      },
+      {
+        "covered": false,
+        "index": 3
+      }
+    ],
+    "reason": "The answer names the Mexican peso as a primary exposure, which contradicts the gold point that Mexican activities are mainly in U.S. dollars; it covers the lack of hedging but omits the competitive procurement/foreign sales risk and the forgone-benefit hedging caveat."
+  },
+  "request_key": "e07ae5035df4340d8bc91e7250991d355456aa273fdd9a5418738df2a560efea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 683,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.00120515",
+    "input_tokens": 361,
+    "latency_ms": 0,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 162
+  }
+}

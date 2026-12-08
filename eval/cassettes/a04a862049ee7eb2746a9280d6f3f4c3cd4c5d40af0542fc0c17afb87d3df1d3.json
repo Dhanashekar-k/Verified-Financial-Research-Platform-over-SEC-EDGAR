@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net cash provided by operating activities' as operating cash flow.",
+      "Apply the stockholders' equity part to whichever company ranks highest on operating cash flow in fiscal 2023, at fiscal year-end 2023."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Sysco"
+      },
+      {
+        "cik": null,
+        "mention": "Genuine Parts"
+      },
+      {
+        "cik": null,
+        "mention": "Henry Schein"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow",
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "a04a862049ee7eb2746a9280d6f3f4c3cd4c5d40af0542fc0c17afb87d3df1d3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159795",
+    "input_tokens": 85,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 501
+  }
+}

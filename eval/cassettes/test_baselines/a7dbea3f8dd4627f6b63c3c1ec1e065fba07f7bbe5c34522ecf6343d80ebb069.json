@@ -1,0 +1,122 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Regions Financial's loans, net of unearned income, totaled $85.3 billion at December 31, 2020, an increase of $2.3 billion from year-end 2019 [1]. Commercial and industrial loans rose $2.9 billion, or 7 percent, since year-end 2019. That growth included $3.6 billion of PPP loans and $1.9 billion of loans from the Ascentium acquisition, and it was partly offset by lower line utilization in the second half of 2020 [22]. Consumer loans declined. The passages attribute the decline to decreases across all consumer categories except residential first mortgage [1]. Regions' 2019 decision to discontinue its indirect auto lending and indirect other businesses also contributed to lower indirect balances [1][4].",
+    "caveats": [
+      "The passages do not quantify the consumer loan decline or break it down by category.",
+      "The passages do not state a specific driver of the consumer decline beyond the category declines and the 2019 indirect lending discontinuation."
+    ],
+    "claims": [
+      {
+        "display": "$85.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0084",
+          "quote": "Loans, net of unearned income, totaled $85.3 billion at December 31, 2020, an increase of $2.3 billion from year-end 2019 levels.",
+          "type": "chunk"
+        },
+        "text": "Regions' loans, net of unearned income, totaled $85.3 billion at December 31, 2020.",
+        "unit": "USD billions",
+        "value": "85.3"
+      },
+      {
+        "display": "$2.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0084",
+          "quote": "Loans, net of unearned income, totaled $85.3 billion at December 31, 2020, an increase of $2.3 billion from year-end 2019 levels.",
+          "type": "chunk"
+        },
+        "text": "Regions' total loans increased by $2.3 billion from year-end 2019 to year-end 2020.",
+        "unit": "USD billions",
+        "value": "2.3"
+      },
+      {
+        "display": "$2.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0085",
+          "quote": "Commercial and industrial loans increased $2.9 billion or 7 percent since year-end 2019.",
+          "type": "chunk"
+        },
+        "text": "Commercial and industrial loans increased $2.9 billion, or 7 percent, since year-end 2019.",
+        "unit": "USD billions",
+        "value": "2.9"
+      },
+      {
+        "display": "$3.6 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0085",
+          "quote": "This balance includes $3.6 billion of PPP loans and the addition of $1.9 billion in loans related to the Ascentium acquisition",
+          "type": "chunk"
+        },
+        "text": "The commercial and industrial loan growth in 2020 included $3.6 billion of PPP loans.",
+        "unit": "USD billions",
+        "value": "3.6"
+      },
+      {
+        "display": "$1.9 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0085",
+          "quote": "the addition of $1.9 billion in loans related to the Ascentium acquisition",
+          "type": "chunk"
+        },
+        "text": "The commercial and industrial loan growth in 2020 included $1.9 billion of loans related to the Ascentium acquisition.",
+        "unit": "USD billions",
+        "value": "1.9"
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0084",
+          "quote": "the year over year balance decline is attributable to declines across all",
+          "type": "chunk"
+        },
+        "text": "Consumer loans declined in 2020 across all categories except residential first mortgage.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0084",
+          "quote": "Regions' decision in 2019 to discontinue its indirect auto lending and indirect other businesses contributed to declines in indirect portfolios.",
+          "type": "chunk"
+        },
+        "text": "Regions' 2019 decision to discontinue indirect auto lending and indirect other businesses contributed to declines in its indirect consumer portfolios.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a7dbea3f8dd4627f6b63c3c1ec1e065fba07f7bbe5c34522ecf6343d80ebb069",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001476485",
+    "input_tokens": 16258,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2585
+  }
+}

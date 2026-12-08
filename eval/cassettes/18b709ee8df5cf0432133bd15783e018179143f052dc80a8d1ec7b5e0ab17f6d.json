@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ameren Corp had the highest inventory at the end of fiscal year 2021 among the three companies, at {c1} [1]. Its accounts receivable at the end of fiscal year 2021 was {c2} [2].",
+    "caveats": [
+      "ONEOK INC /NEW/ has no accounts receivable fact for FY2021, so its receivables could not be compared; the company was chosen on inventory alone."
+    ],
+    "claims": [
+      {
+        "display": "$592.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6601239356016126769",
+          "fact_ids": [
+            -6601239356016126769
+          ],
+          "type": "expr"
+        },
+        "text": "Ameren Corp had the highest year-end FY2021 inventory of the three companies, at {c1}.",
+        "unit": "USD",
+        "value": "592000000.0000"
+      },
+      {
+        "display": "$434.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1160657178455384614",
+          "fact_ids": [
+            1160657178455384614
+          ],
+          "type": "expr"
+        },
+        "text": "Ameren Corp's accounts receivable at the end of fiscal year 2021 was {c2}.",
+        "unit": "USD",
+        "value": "434000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "18b709ee8df5cf0432133bd15783e018179143f052dc80a8d1ec7b5e0ab17f6d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000310680",
+    "input_tokens": 1102,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 935
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2022 unadjusted EBITDA margin, calculated as reported operating profit plus depreciation and amortization divided by net revenue, is {c1} [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating profit is as reported, not adjusted for items affecting comparability; it includes the Juice Transaction gain and the intangible asset impairment for FY2022.",
+      "EBITDA here is operating profit plus depreciation and amortization from the cash flow statement; other non-operating income and expense are excluded."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1+x2)/x3*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "11,512",
+              "quote": "Operating Profit | 11,512 | 11,162 | 10,080",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000077476-23-000007#7#0080",
+              "fact_id": null,
+              "number": "2,763",
+              "quote": "Depreciation and amortization | 2,763 | 2,710 | 2,548",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+              "fact_id": null,
+              "number": "86,392",
+              "quote": "Net Revenue | $ | 86,392",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 unadjusted EBITDA margin: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1700f383685d7f287c40387bda6bfabde974a7f406c135fb479acfa0a376f1aa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002070030",
+    "input_tokens": 26854,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2822
+  }
+}

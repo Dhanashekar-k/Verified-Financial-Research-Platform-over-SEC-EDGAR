@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Verizon's total debt did not increase in 2022. The 2022 10-K reports that total debt decreased to $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021 [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The XBRL long-term debt fact (LongTermDebtNoncurrent) for FY2022 was missing, so the comparison uses total debt as stated in the MD&A, not a balance sheet line item.",
+      "The 2021 figure of $150.9 billion is the total debt stated in the 2021 and 2022 filings."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0064",
+          "quote": "At December 31, 2022, our total debt decreased to $150.6 billion compared to $150.9 billion at December 31, 2021.",
+          "type": "chunk"
+        },
+        "text": "Verizon's total debt decreased to $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2021_10K#p38#0000",
+          "quote": "At December 31, 2021, our total debt increased to $150.9 billion as compared to $129.1 billion at December 31, 2020.",
+          "type": "chunk"
+        },
+        "text": "Total debt was $150.9 billion at December 31, 2021, up from $129.1 billion at December 31, 2020.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "61fd0b58df647e1471f173e2773f60a2b735bfdd4d08e3a40ce0b8d3a00ff0a3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001007830",
+    "input_tokens": 13185,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1307
+  }
+}

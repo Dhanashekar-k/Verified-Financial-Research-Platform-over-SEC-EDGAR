@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Quanta Services' operating income for fiscal 2022 or 2023, so I cannot state the change in amount or percent. The operating income figures that appear belong to other companies [5][12].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [18] is a Quanta Services FY2025 income tax note with no operating income figures.",
+        "Passage [23] is a Quanta Services stock performance table with no operating income figures.",
+        "Passage [5] shows operating income of $3,823,112 and $3,278,700 for 2023 and 2022, but it is from a different filer (CIK 0000006281), not Quanta."
+      ],
+      "missing": [
+        "Quanta Services' consolidated statement of operations (or MD&A table) for fiscal 2023 and fiscal 2022 showing operating income in each year."
+      ],
+      "reason": "None of the passages give Quanta Services' operating income for fiscal 2022 or 2023. The only Quanta passages are a tax-note excerpt and a stock performance table, and the operating income tables belong to other registrants."
+    }
+  },
+  "request_key": "489fdb6db85517c698dbfa1cb1c55b4649d47452c462e0c997ca47816577713b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000524885",
+    "input_tokens": 7041,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 622
+  }
+}

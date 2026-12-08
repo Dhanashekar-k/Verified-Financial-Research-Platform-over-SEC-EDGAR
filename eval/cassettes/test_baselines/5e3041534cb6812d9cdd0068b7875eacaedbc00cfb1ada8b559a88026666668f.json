@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Amazon's planned capital expenditure for fiscal 2029. Passages [10] and [16] mention Amazon only as a customer of UPS, accounting for about 11.8% of UPS consolidated revenue. The fiscal 2029 figures in passage [1] are contractual obligations for an unnamed filer, not Amazon capital expenditures.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Amazon.com, Inc. represented 11.8% of UPS consolidated revenues for 2023 [10]",
+        "Amazon.com, Inc. represented 11.8% of UPS consolidated revenues for 2024 [16]",
+        "A contractual obligations table lists 'Capital expenditure & cloud computing implementation commitments' of $0 for Fiscal 2029 and Beyond [1]"
+      ],
+      "missing": [
+        "Amazon's own capital expenditure plan or guidance for fiscal 2029, such as a capital expenditure outlook from an Amazon 10-K or earnings materials"
+      ],
+      "reason": "The passages contain no planned capital expenditure figure for Amazon for fiscal 2029. Amazon appears only as a UPS customer, and the only fiscal 2029 capital-related figure is a contractual obligations table for a filer that is not named as Amazon."
+    }
+  },
+  "request_key": "5e3041534cb6812d9cdd0068b7875eacaedbc00cfb1ada8b559a88026666668f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000782285",
+    "input_tokens": 11224,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 815
+  }
+}

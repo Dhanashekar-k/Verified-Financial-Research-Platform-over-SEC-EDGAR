@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EMCOR Group reported diluted EPS of {c1} for fiscal 2021 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$7.06 per share",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5651608220590172349",
+          "fact_ids": [
+            5651608220590172349
+          ],
+          "type": "expr"
+        },
+        "text": "EMCOR Group diluted EPS for FY2021 was {c1}.",
+        "unit": "USD/shares",
+        "value": "7.0600"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c7eed757a7ba4c9adfa1c4a622c3c6ca41c51f623e8752cd4338e59c4637c25a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000078930",
+    "input_tokens": 237,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 181
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Con Edison's 2023 dividend payout ratio was about 43.5%: common stock dividends of $1,096 million [115] divided by net income for common stock of $2,519 million [109] (1,096 / 2,519 \u2248 43.5%).",
+    "caveats": [
+      "Net income for common stock ($2,519 million) was used as the denominator; using consolidated net income of $2,516 million would give about 43.6%."
+    ],
+    "claims": [
+      {
+        "display": "$1,096 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001047862-24-000012#8#0014",
+          "quote": "Common stock dividends | (1,096) | (1,089) | (1,030)",
+          "type": "chunk"
+        },
+        "text": "Con Edison paid common stock dividends of $1,096 million in 2023.",
+        "unit": "USD millions",
+        "value": "1096"
+      },
+      {
+        "display": "$2,519 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001047862-24-000012#8#0008",
+          "quote": "NET INCOME FOR COMMON STOCK | $2,519 | $1,660 | $1,346",
+          "type": "chunk"
+        },
+        "text": "Con Edison's net income for common stock in 2023 was $2,519 million.",
+        "unit": "USD millions",
+        "value": "2519"
+      },
+      {
+        "display": "43.5%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001047862-24-000012#8#0014",
+          "quote": "Common stock dividends | (1,096) | (1,089) | (1,030)",
+          "type": "chunk"
+        },
+        "text": "Con Edison's 2023 dividend payout ratio (common dividends paid divided by net income for common stock) was 43.5%.",
+        "unit": "percent",
+        "value": "43.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "349d3d107f1fa9c1be62274c2c5cd197266a9bbe3a1fc04871196ec22527587a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.050582175",
+    "input_tokens": 191617,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2073
+  }
+}

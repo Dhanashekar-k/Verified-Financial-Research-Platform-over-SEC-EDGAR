@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by each company's most recent fiscal year in the passages, highest net income first: News Corp for fiscal year ended June 30, 2025, net income of 1,340 million [1]; then the Dec-year-end company (filing 0000950170-24-022794) for fiscal 2023, net income of 765.2 [2]. Net income for other companies in the passages is not stated in a comparable period, so they are not ranked.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Each company is compared at its most recent fiscal year in the passages, which are different periods (June 30, 2025 versus December 31, 2023).",
+      "The December year-end table does not declare its scale, so its figure is shown as printed and its units are not confirmed.",
+      "Net income for the other companies in the passages is not available in the material, so the ranking covers only these two companies."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001564708-25-000419#7#0022",
+          "quote": "Net income\u2014Net income was $1,340 million for the fiscal year ended June 30, 2025",
+          "type": "chunk"
+        },
+        "text": "News Corp reported net income of 1,340 million for the fiscal year ended June 30, 2025.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-022794#8#0006",
+          "quote": "Net income | $765.2 | $1,029.8 | $841.1",
+          "type": "chunk"
+        },
+        "text": "The company in filing 0000950170-24-022794 reported net income of 765.2 for the fiscal year ended December 31, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a82cd97db47144af64ce4438def70e715facb3eec7c370932947e7c1f6408e9b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001408230",
+    "input_tokens": 12988,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2948
+  }
+}

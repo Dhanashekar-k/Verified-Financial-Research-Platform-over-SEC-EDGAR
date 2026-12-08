@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing text gives the two inputs for asset turnover but not the ratio itself. Sales for 2022 are reported in [1] and total assets at December 31, 2022 in [2]. The ratio was not computed because the balance sheet passage does not declare its scale, so I did not divide one figure by the other.",
+    "caveats": [
+      "Asset turnover was not computed from XBRL facts; the inputs are read from the filing text, not from XBRL.",
+      "The 2022 balance sheet passage quoting total assets does not itself declare its scale (the 'in millions' header sits in a different passage), so no ratio was calculated.",
+      "Average or year-end total assets for the turnover ratio would also need the December 31, 2021 total assets of $81,605 from the same balance sheet."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-005434#7#0006",
+          "quote": "Sales | $33,364 | $30,793 | 8%",
+          "type": "chunk"
+        },
+        "text": "Sales for 2022 were $33,364 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-005434#8#0014",
+          "quote": "Total Assets | $79,658 | $81,605",
+          "type": "chunk"
+        },
+        "text": "Total assets at December 31, 2022 were $79,658.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5837aad0dda2daa10674b93a0fa7efdc2fc659b080e3f6f4f25dd423db1b5689",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001970080",
+    "input_tokens": 23185,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3156
+  }
+}

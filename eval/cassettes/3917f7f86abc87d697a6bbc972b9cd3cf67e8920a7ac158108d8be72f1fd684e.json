@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "IDEX's net income margin for 2023 was 18.2%, as stated in the selected financial results table of its 2023 annual report [1]. The filing reports this figure directly and does not show its calculation.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The margin is taken as labeled in the filing's table ('Net income margin'); the filing text does not define its numerator."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000832101-24-000009#7#0002",
+          "quote": "Net income margin | 18.2% | 18.4% | (20) bps",
+          "type": "chunk"
+        },
+        "text": "IDEX's net income margin for 2023 was 18.2%.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3917f7f86abc87d697a6bbc972b9cd3cf67e8920a7ac158108d8be72f1fd684e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001338980",
+    "input_tokens": 21118,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1045
+  }
+}

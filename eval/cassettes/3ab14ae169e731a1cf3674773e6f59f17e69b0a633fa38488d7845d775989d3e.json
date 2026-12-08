@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar Tree, Inc.'s debt-to-assets ratio for fiscal year 2021 was 15.7% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "15.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5469393646026990989 + f:-4714531918048703520) / f:3470827040001228242",
+          "fact_ids": [
+            -5469393646026990989,
+            -4714531918048703520,
+            3470827040001228242
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar Tree, Inc.'s debt-to-assets ratio for fiscal year 2021 was 15.7%.",
+        "unit": "ratio",
+        "value": "0.1573074054636356103085379665"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3ab14ae169e731a1cf3674773e6f59f17e69b0a633fa38488d7845d775989d3e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000097885",
+    "input_tokens": 297,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 257
+  }
+}

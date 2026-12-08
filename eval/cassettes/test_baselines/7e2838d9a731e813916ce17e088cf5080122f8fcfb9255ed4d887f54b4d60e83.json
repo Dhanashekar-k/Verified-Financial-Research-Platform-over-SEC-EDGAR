@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not say what DuPont originally reported for fiscal 2021 income tax expense, and they do not give a restated or latest figure. The only DuPont 2021 tax figure is a $(21) million benefit from income taxes on discontinued operations [3], which is not total income tax expense. Note 8 in [9] discusses tax matters but gives no amount.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "For 2021, DuPont's discontinued operations show a benefit from income taxes of $(21) million, shown as a line item in the discontinued operations table [3].",
+        "Note 8 (Income Taxes) describes how the consolidated tax liability was apportioned among DuPont, Corteva and Dow under the tax matters agreement, with no amounts [9]."
+      ],
+      "missing": [
+        "DuPont's consolidated income tax expense for fiscal 2021 as originally reported in the prior-year 10-K.",
+        "The restated fiscal 2021 income tax expense figure and the filing or note that describes the restatement.",
+        "The reconciliation between the originally reported and restated amounts."
+      ],
+      "reason": "The passages contain no DuPont total income tax expense figure for fiscal 2021, either as originally reported or as restated."
+    }
+  },
+  "request_key": "7e2838d9a731e813916ce17e088cf5080122f8fcfb9255ed4d887f54b4d60e83",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000591785",
+    "input_tokens": 7734,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 751
+  }
+}

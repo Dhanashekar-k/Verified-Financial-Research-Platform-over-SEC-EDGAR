@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Return on assets for fiscal 2023 was about -7.0%, computed as net loss of $529 million [6] divided by year-end total assets of $7,556 million [46]. The passages don't define ROA, so this is a derived figure. Using average assets of about $8,250 million, the result would be about -6.4%.",
+    "caveats": [
+      "ROA is not reported in the passages. This figure is derived as net loss divided by year-end total assets. Dividing by average total assets of about $8,250 million ((7,556 + 8,944) / 2) gives roughly -6.4%."
+    ],
+    "claims": [
+      {
+        "display": "-7.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001137789-23-000049#7#0005",
+          "quote": "Net (loss) income | $(529) | $1,649",
+          "type": "chunk"
+        },
+        "text": "Seagate's return on assets for fiscal year 2023 was approximately -7.0%, calculated as net loss of $529 million divided by year-end total assets of $7,556 million.",
+        "unit": "percent",
+        "value": "-7"
+      },
+      {
+        "display": "$(529) million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137789-23-000049#7#0005",
+          "quote": "Net (loss) income | $(529) | $1,649",
+          "type": "chunk"
+        },
+        "text": "Net loss for fiscal year 2023 was $529 million.",
+        "unit": "USD millions",
+        "value": "-529"
+      },
+      {
+        "display": "$7,556 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137789-23-000049#8#0002",
+          "quote": "Total Assets | $7,556 | $8,944",
+          "type": "chunk"
+        },
+        "text": "Total assets at June 30, 2023 were $7,556 million.",
+        "unit": "USD millions",
+        "value": "7556"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "12e78eb15bee19834cafc12320be44cdeb46efc156494e0d5aa0c22f5d79077c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004320185",
+    "input_tokens": 78457,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1520
+  }
+}

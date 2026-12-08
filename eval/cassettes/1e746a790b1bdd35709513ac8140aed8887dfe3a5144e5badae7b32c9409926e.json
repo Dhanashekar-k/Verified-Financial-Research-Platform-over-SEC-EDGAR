@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the follow-up as the same fiscal year 2022 ranking, now on revenue, highest to lowest."
+    ],
+    "companies": [
+      {
+        "cik": 731802,
+        "mention": "ATMOS ENERGY CORP"
+      },
+      {
+        "cik": 783325,
+        "mention": "WEC ENERGY GROUP, INC."
+      },
+      {
+        "cik": 1060391,
+        "mention": "REPUBLIC SERVICES, INC."
+      },
+      {
+        "cik": 874761,
+        "mention": "AES CORP"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "1e746a790b1bdd35709513ac8140aed8887dfe3a5144e5badae7b32c9409926e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000096820",
+    "input_tokens": 304,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 201
+  }
+}

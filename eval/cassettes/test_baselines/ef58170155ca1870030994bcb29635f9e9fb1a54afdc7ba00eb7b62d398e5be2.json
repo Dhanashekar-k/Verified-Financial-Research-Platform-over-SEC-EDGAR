@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages don't contain what's needed to compute TE Connectivity plc's fiscal 2023 asset turnover. They have no total assets figures for TE Connectivity at the end of fiscal 2022 or fiscal 2023, and no total net sales figure for fiscal 2023. The TE passages cover stock performance indexes [1][2][3][4][5][6], a fiscal 2026 net sales increase of 15.2% and operating cash flow of $4,525 million in fiscal 2026 [11], and the fiscal calendar [12]. None of these gives the inputs for the requested ratio.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity's fiscal 2026 net sales increased 15.2% from fiscal 2025 [11].",
+        "TE Connectivity's fiscal 2026 net cash provided by operating activities was $4,525 million [11].",
+        "TE Connectivity's fiscal year is 52 or 53 weeks and ends on the last Friday of September; fiscal 2022 was 53 weeks [12]."
+      ],
+      "missing": [
+        "TE Connectivity plc's total net sales (revenue) for fiscal 2023.",
+        "TE Connectivity plc's total assets at the end of fiscal 2022 and at the end of fiscal 2023 (the balance sheet or selected financial data)."
+      ],
+      "reason": "The passages do not provide TE Connectivity plc's fiscal 2023 net sales or its total assets at the beginning and end of fiscal 2023, so asset turnover cannot be computed."
+    }
+  },
+  "request_key": "ef58170155ca1870030994bcb29635f9e9fb1a54afdc7ba00eb7b62d398e5be2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000703185",
+    "input_tokens": 9392,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 865
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "APA Corp's net cash provided by operating activities rose by $2.1 billion, or 152 percent, from fiscal 2020 to fiscal 2021, reaching $3.5 billion in 2021 [1].",
+    "caveats": [
+      "The passage gives the 2021 operating cash flow ($3.5 billion) and the increase, but not the 2020 figure directly."
+    ],
+    "claims": [
+      {
+        "display": "$2.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001784031-22-000009#7#0003",
+          "quote": "The Company generated $3.5 billion of cash from operating activities in 2021, which was $2.1 billion or 152 percent higher than the prior year.",
+          "type": "chunk"
+        },
+        "text": "APA Corp's net cash provided by operating activities increased by $2.1 billion from 2020 to 2021.",
+        "unit": "USD billions",
+        "value": "2.1"
+      },
+      {
+        "display": "152 percent",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-22-000009#7#0003",
+          "quote": "The Company generated $3.5 billion of cash from operating activities in 2021, which was $2.1 billion or 152 percent higher than the prior year.",
+          "type": "chunk"
+        },
+        "text": "APA Corp's net cash provided by operating activities in 2021 was 152 percent higher than the prior year.",
+        "unit": "percent",
+        "value": "152"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0a4e2734a4c230748e9d0002d5e107644fb13ff69781d146963bf8c5d50f46ad",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000632535",
+    "input_tokens": 7834,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 894
+  }
+}

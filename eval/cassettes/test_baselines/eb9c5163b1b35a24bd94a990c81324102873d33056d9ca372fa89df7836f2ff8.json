@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not establish what drove 3M's operating margin change in FY2022. The only FY2022 passage that discusses a change in total company operating margin [22] does not name 3M, and the 3M passage [24] covers 2020 versus 2019.",
+    "caveats": [
+      "Operating margin is a meaningful metric for this company, so the gap is in the passages, not in the metric."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [22] (unnamed company, FY2022): total company operating margin decreased by 2.5 percentage points in 2022 versus 2021, attributed to increased operating expenses and amortization expense that outpaced revenue growth.",
+        "Passage [24] (3M, FY2020): operating income margins increased 3.1 percentage points in 2020 versus 2019, with COVID-19 impacts, restructuring charges of $195 million, and productivity efforts cited as drivers."
+      ],
+      "missing": [
+        "A 3M FY2022 10-K passage whose operating margin discussion explicitly identifies 3M and gives the 2022 versus 2021 margin change and its drivers."
+      ],
+      "reason": "No passage ties a FY2022 operating margin change to 3M. The FY2022 margin discussion in [22] does not name the company, and the 3M passage [24] covers 2020 versus 2019."
+    }
+  },
+  "request_key": "eb9c5163b1b35a24bd94a990c81324102873d33056d9ca372fa89df7836f2ff8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000708285",
+    "input_tokens": 8099,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1144
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "WEC Energy Group's cost of revenue did not decline in FY2022; it rose {c1} from FY2021 [1], an increase of {c2} [2]. ",
+    "caveats": [
+      "The question assumes a decline, but the figures show an increase in cost of revenue from FY2021 to FY2022.",
+      "The material does not state what caused the change in cost of revenue; the passages cover revenues and other items, not cost of revenue drivers."
+    ],
+    "claims": [
+      {
+        "display": "31.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:9055249483189584035 - f:3585019380711086943) / f:3585019380711086943",
+          "fact_ids": [
+            9055249483189584035,
+            3585019380711086943
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue grew {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.3164904862579281183932346723"
+      },
+      {
+        "display": "$1.0 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9055249483189584035 - f:3585019380711086943",
+          "fact_ids": [
+            9055249483189584035,
+            3585019380711086943
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue rose by {c2} between FY2021 and FY2022.",
+        "unit": "USD",
+        "value": "1047900000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f4e8e67c2cde9eada8648c46113e9c977460712084674158970334c5b829dc91",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002120880",
+    "input_tokens": 30906,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2215
+  }
+}

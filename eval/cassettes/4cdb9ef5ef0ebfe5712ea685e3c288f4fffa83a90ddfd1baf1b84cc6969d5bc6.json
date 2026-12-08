@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked by cash and cash equivalents at the end of FY2022, highest to lowest: 1. First Solar, {c1} [1]; 2. Viatris Inc, {c2} [2]; 3. Axon Enterprise, {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3163631164771183515",
+          "fact_ids": [
+            3163631164771183515
+          ],
+          "type": "expr"
+        },
+        "text": "First Solar, FY2022 cash and cash equivalents: {c1}",
+        "unit": "USD",
+        "value": "1481269000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1057875743355763221",
+          "fact_ids": [
+            -1057875743355763221
+          ],
+          "type": "expr"
+        },
+        "text": "Viatris Inc, FY2022 cash and cash equivalents: {c2}",
+        "unit": "USD",
+        "value": "1259900000.0000"
+      },
+      {
+        "display": "$353.7 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-33907040045662607",
+          "fact_ids": [
+            -33907040045662607
+          ],
+          "type": "expr"
+        },
+        "text": "Axon Enterprise, FY2022 cash and cash equivalents: {c3}",
+        "unit": "USD",
+        "value": "353684000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4cdb9ef5ef0ebfe5712ea685e3c288f4fffa83a90ddfd1baf1b84cc6969d5bc6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000319680",
+    "input_tokens": 647,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1062
+  }
+}

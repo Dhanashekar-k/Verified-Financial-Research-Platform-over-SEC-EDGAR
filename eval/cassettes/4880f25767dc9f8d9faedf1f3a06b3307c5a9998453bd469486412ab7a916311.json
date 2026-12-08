@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of revenue did not fall in fiscal 2022. It rose {c1} from fiscal 2021 [1], an increase of {c2} [2]. The filing notes that fiscal 2022 was a 53-week year with an extra sales week [3].",
+    "caveats": [
+      "The question assumes cost of revenue fell in fiscal 2022; the figures show it rose.",
+      "Growth is measured from fiscal 2021.",
+      "The material does not give the reasons cost of revenue rose in fiscal 2022."
+    ],
+    "claims": [
+      {
+        "display": "11.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5566515202234991249 - f:6302723708504151352) / f:6302723708504151352",
+          "fact_ids": [
+            -5566515202234991249,
+            6302723708504151352
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue rose {c1} in fiscal 2022 compared with fiscal 2021.",
+        "unit": "ratio",
+        "value": "0.1185566623115811674213758452"
+      },
+      {
+        "display": "$978.6 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5566515202234991249 - f:6302723708504151352",
+          "fact_ids": [
+            -5566515202234991249,
+            6302723708504151352
+          ],
+          "type": "expr"
+        },
+        "text": "The increase in cost of revenue was {c2} between fiscal 2021 and fiscal 2022.",
+        "unit": "USD",
+        "value": "978561000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0003",
+          "quote": "The fiscal year included an extra sales week as part of the Company's 53-week calendar in 2022",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2022 included an extra sales week as part of the Company's 53-week calendar.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4880f25767dc9f8d9faedf1f3a06b3307c5a9998453bd469486412ab7a916311",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001761480",
+    "input_tokens": 20753,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2808
+  }
+}

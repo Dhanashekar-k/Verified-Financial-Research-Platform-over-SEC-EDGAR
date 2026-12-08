@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Roper Technologies' cash and cash equivalents increased by {c1} from the end of fiscal 2021 to the end of fiscal 2022, a change of {c2} over the fiscal 2021 balance [1][2].",
+    "caveats": [
+      "Growth is measured from the FY2021 year-end balance."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1327743550095118131 - f:-919052682812211213",
+          "fact_ids": [
+            1327743550095118131,
+            -919052682812211213
+          ],
+          "type": "expr"
+        },
+        "text": "Change in cash and cash equivalents, FY2021 to FY2022: {c1}",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:1327743550095118131 - f:-919052682812211213) / f:-919052682812211213",
+          "fact_ids": [
+            1327743550095118131,
+            -919052682812211213
+          ],
+          "type": "expr"
+        },
+        "text": "Percentage change in cash and cash equivalents from FY2021: {c2}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f0cc1cfd67aeb5bd119f06001a7e3c4f7877321f480579d885fee821b68b09a4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000147830",
+    "input_tokens": 655,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 373
+  }
+}

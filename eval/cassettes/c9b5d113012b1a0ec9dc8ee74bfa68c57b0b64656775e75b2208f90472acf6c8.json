@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Archer-Daniels-Midland Co had the highest noncurrent long-term debt of the four companies at the end of FY2021, at $8.0 billion [1]. Its interest expense for FY2021 was $265.0 million [2].",
+    "caveats": [
+      "Albemarle Corp has no InterestExpense fact for FY2021, so its interest expense could not be compared."
+    ],
+    "claims": [
+      {
+        "display": "$8.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3373047197118404863",
+          "fact_ids": [
+            -3373047197118404863
+          ],
+          "type": "expr"
+        },
+        "text": "Archer-Daniels-Midland Co had long-term debt of $8.0 billion at the end of FY2021, the highest of the four companies.",
+        "unit": "USD",
+        "value": "8011000000.0000"
+      },
+      {
+        "display": "$265.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3772490618741659943",
+          "fact_ids": [
+            3772490618741659943
+          ],
+          "type": "expr"
+        },
+        "text": "Archer-Daniels-Midland Co's interest expense for FY2021 was $265.0 million.",
+        "unit": "USD",
+        "value": "265000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c9b5d113012b1a0ec9dc8ee74bfa68c57b0b64656775e75b2208f90472acf6c8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000332935",
+    "input_tokens": 1518,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 953
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Elevance Health's debt-to-equity ratio for fiscal 2023 is {c1} [1]. It uses parent-company-only balance sheet figures, because consolidated debt and equity are not in the material. The filing reports a different measure, a consolidated debt-to-capital ratio, at December 31, 2023 [2].",
+    "caveats": [
+      "Computed from the parent-company-only balance sheet (Schedule II), not the consolidated balance sheet, which is not in the material.",
+      "Consolidated short-term borrowings are not in the material, so total debt may be understated.",
+      "Debt-to-capital ratio is a different measure from debt-to-equity and is shown only for context.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1+x2)/x3",
+          "inputs": [
+            {
+              "chunk_id": "0001156039-24-000015#16#0001",
+              "fact_id": null,
+              "number": "1,649",
+              "quote": "Current portion of long-term debt | 1,649 | 1,500",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001156039-24-000015#16#0001",
+              "fact_id": null,
+              "number": "23,221",
+              "quote": "Long-term debt, less current portion | 23,221 | 22,324",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001156039-24-000015#16#0002",
+              "fact_id": null,
+              "number": "39,306",
+              "quote": "Total shareholders\u2019 equity | 39,306 | 36,243",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Debt-to-equity ratio at December 31, 2023 (parent-company balance sheet): {c1}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001156039-24-000015#7#0059",
+          "quote": "Our consolidated debt-to-capital ratio was 38.9% and 39.9% as of December 31, 2023 and 2022, respectively.",
+          "type": "chunk"
+        },
+        "text": "Elevance's consolidated debt-to-capital ratio was 38.9% at December 31, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1b020379a9f0ad99c4464593fbbd7131b8499ed1d2937f066ee03aad30acdd0b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001983080",
+    "input_tokens": 22655,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3314
+  }
+}

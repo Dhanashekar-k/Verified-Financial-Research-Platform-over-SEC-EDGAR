@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give LabCorp's Q4 2022 operating cash flow, because it has no quarterly breakdown. It does state the full-year 2022 figure from the filing text [1].",
+    "caveats": [
+      "Q4 2022 figure not in the material; only the full-year 2022 figure is given",
+      "read from the filing text, not from XBRL",
+      "The 2022 figure is as originally reported in the FY2022 filing; the FY2023 filing reports 2022 operating cash flow from continuing operations differently"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000920148-23-000017#7#0027",
+          "quote": "the Company's operations provided $1,955.9 of cash",
+          "type": "chunk"
+        },
+        "text": "For the full year 2022, the Company's operations provided $1,955.9 of cash (filing text, not XBRL).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "23ab09119dd9e48de40ee063959bdd0b7774564ad7057da2482978deba26911d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001011480",
+    "input_tokens": 11593,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1640
+  }
+}

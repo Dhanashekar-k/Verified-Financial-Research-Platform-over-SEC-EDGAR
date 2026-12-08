@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Q2 2021 or Q2 2022 interest expense for Travelers Companies. They give only annual figures: after-tax interest expense of $269 million in 2021 and $277 million in 2022 [3][1], which cannot be used to compute a Q2-to-Q2 change.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The primary component of Interest Expense and Other was after-tax interest expense of $269 million in 2021 and $277 million in 2022 (Travelers, FY2021 and FY2022 10-K notes)."
+      ],
+      "missing": [
+        "Quarterly (Q2 2021 and Q2 2022) interest expense figures for Travelers Companies, for example from the 10-Q filings for those quarters."
+      ],
+      "reason": "The passages report only full-year interest expense for Travelers Companies, not quarterly figures, so a Q2 2021 to Q2 2022 percentage change cannot be computed from them."
+    }
+  },
+  "request_key": "a082db6fa1d421cf5aeb0aabb406730f9f02c8688fa6b6b41e92dd31bc7e7949",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000379235",
+    "input_tokens": 4093,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 629
+  }
+}

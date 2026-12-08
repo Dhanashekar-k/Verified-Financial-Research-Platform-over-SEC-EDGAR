@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EOG Resources' net cash from operating activities rose 75.5% from FY2020 to FY2021 [1], an increase of $3.8 billion [2]. FY2020 was later restated; these figures use the originally filed amount.",
+    "caveats": [
+      "FY2020 net cash from operating activities was later restated; the figures used are as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "75.5%",
+        "id": "r1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:6236299812565428814 - f:8974216163613223009) / f:8974216163613223009",
+          "fact_ids": [
+            6236299812565428814,
+            8974216163613223009
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' net cash from operating activities grew 75.5% from FY2020 to FY2021, as originally filed.",
+        "unit": "ratio",
+        "value": "0.7554674393838550911650924171"
+      },
+      {
+        "display": "$3.8 billion",
+        "id": "r2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6236299812565428814 - f:8974216163613223009",
+          "fact_ids": [
+            6236299812565428814,
+            8974216163613223009
+          ],
+          "type": "expr"
+        },
+        "text": "EOG Resources' net cash from operating activities increased by $3.8 billion from FY2020 to FY2021, as originally filed.",
+        "unit": "USD",
+        "value": "3783217000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6099126a23d40cb2edc388146037e3ef2dfeaeab9b79dfaf6dc40824cabc342d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000379435",
+    "input_tokens": 863,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1270
+  }
+}

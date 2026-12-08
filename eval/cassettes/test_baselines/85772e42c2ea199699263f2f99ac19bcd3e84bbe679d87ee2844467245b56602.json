@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. In FY2022 Verizon's capital expenditures (including capitalized software) were $23,087 million, against operating revenues of $136,835 million, so capex was about 16.9% of revenue [54][57]. Gross property, plant and equipment was about $308 billion at December 31, 2022 [19], and the company describes 2022 as a peak year of capital investment [21]. These figures indicate a capital-intensive business, though the passages do not state that classification directly.",
+    "caveats": [
+      "Capital intensity is a judgment; the passages give capex and PP&E figures but no industry benchmark for comparison."
+    ],
+    "claims": [
+      {
+        "display": "$23,087 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p57",
+          "quote": "Capital expenditures (including capitalized software)",
+          "type": "chunk"
+        },
+        "text": "Verizon's capital expenditures (including capitalized software) were $23,087 million in 2022.",
+        "unit": "USD millions",
+        "value": "23087"
+      },
+      {
+        "display": "$136,835 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p54",
+          "quote": "Total Operating Revenues",
+          "type": "chunk"
+        },
+        "text": "Verizon's total operating revenues were $136,835 million in 2022.",
+        "unit": "USD millions",
+        "value": "136835"
+      },
+      {
+        "display": "16.9%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p57",
+          "quote": "(23,087)",
+          "type": "chunk"
+        },
+        "text": "Capital expenditures were about 16.9% of 2022 operating revenues.",
+        "unit": "percent",
+        "value": "16.9"
+      },
+      {
+        "display": "$308 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p19",
+          "quote": "Our total gross investment in property, plant and equipment was approximately $308 billion at December 31, 2022",
+          "type": "chunk"
+        },
+        "text": "Gross property, plant and equipment was approximately $308 billion at December 31, 2022.",
+        "unit": "USD billions",
+        "value": "308"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p21",
+          "quote": "2022 was a peak year of capital investment for us as we rapidly deployed C-Band spectrum.",
+          "type": "chunk"
+        },
+        "text": "Management describes 2022 as a peak year of capital investment as Verizon rapidly deployed C-Band spectrum.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "85772e42c2ea199699263f2f99ac19bcd3e84bbe679d87ee2844467245b56602",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.045271175",
+    "input_tokens": 175948,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 958
+  }
+}

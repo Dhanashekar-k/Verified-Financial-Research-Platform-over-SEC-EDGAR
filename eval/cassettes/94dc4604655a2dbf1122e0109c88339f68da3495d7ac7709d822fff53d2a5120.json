@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For FY2022, ranked by operating income, Viatris Inc. comes first at {c1} [1], followed by AXON ENTERPRISE at {c2} as originally filed [2], and FIRST SOLAR, INC. at {c3} [3]. AXON's FY2022 operating income was later restated to {c4} [4].",
+    "caveats": [
+      "AXON ENTERPRISE, INC. FY2022 operating income was restated after filing; the figure used in the ranking is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$1.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3386244672378730793",
+          "fact_ids": [
+            3386244672378730793
+          ],
+          "type": "expr"
+        },
+        "text": "Viatris Inc operating income for FY2022 is {c1}, the highest of the three companies.",
+        "unit": "USD",
+        "value": "1614900000.0000"
+      },
+      {
+        "display": "$93.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7518402609455801066",
+          "fact_ids": [
+            7518402609455801066
+          ],
+          "type": "expr"
+        },
+        "text": "AXON ENTERPRISE, INC. operating income for FY2022 as originally filed is {c2}.",
+        "unit": "USD",
+        "value": "93253000.0000"
+      },
+      {
+        "display": "-$27.2 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:437499204650691571",
+          "fact_ids": [
+            437499204650691571
+          ],
+          "type": "expr"
+        },
+        "text": "FIRST SOLAR, INC. operating income for FY2022 is {c3}, a loss.",
+        "unit": "USD",
+        "value": "-27236000.0000"
+      },
+      {
+        "display": "$93.0 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7492153640551638463",
+          "fact_ids": [
+            7492153640551638463
+          ],
+          "type": "expr"
+        },
+        "text": "AXON ENTERPRISE, INC. operating income for FY2022 as later restated is {c4}.",
+        "unit": "USD",
+        "value": "92973000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "94dc4604655a2dbf1122e0109c88339f68da3495d7ac7709d822fff53d2a5120",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000437380",
+    "input_tokens": 866,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1489
+  }
+}

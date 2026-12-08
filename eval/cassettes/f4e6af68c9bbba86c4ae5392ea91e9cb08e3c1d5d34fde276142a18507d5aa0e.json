@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The 2021 Form 10-K (filed 2022) reported a provision for income taxes on continuing operations of $392 million for 2021 [1]. The 2022 Form 10-K (filed 2023) shows the 2021 provision on continuing operations as $237 million [2], which is the latest figure in the material I was given.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Figures are in millions of dollars.",
+      "The passages do not describe the change between the two figures as a restatement or explain why it occurred.",
+      "The 2021 pre-tax income column also differs between the two filings, so the later filing may present 2021 on a different basis."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-22-000009#16#0017",
+          "quote": "Provision for (benefit from) income taxes on continuing operations | 392 | 160 | (2)",
+          "type": "chunk"
+        },
+        "text": "The 2021 Form 10-K reported a 2021 provision for income taxes on continuing operations of $392 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001666700-23-000008#16#0014",
+          "quote": "Provision for income taxes on continuing operations | 387 | 237 | 90",
+          "type": "chunk"
+        },
+        "text": "The 2022 Form 10-K shows the 2021 provision for income taxes on continuing operations as $237 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f4e6af68c9bbba86c4ae5392ea91e9cb08e3c1d5d34fde276142a18507d5aa0e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002180380",
+    "input_tokens": 30336,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2567
+  }
+}

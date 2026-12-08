@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PSEG's operating margin for fiscal 2021 was {c1} [1], a negative figure because the company reported an operating loss that year.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Operating income and revenue are taken from the 2021 segment table in the 10-K, stated in millions",
+      "The 2021 operating loss reflects large asset disposition and impairment charges"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001628280-22-003860#8#0323",
+              "fact_id": null,
+              "number": "(856)",
+              "quote": "Operating Income (Loss) | 1,818 | (2,711) | 37 | \u2014 | (856)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001628280-22-003860#8#0323",
+              "fact_id": null,
+              "number": "9,722",
+              "quote": "Operating Revenues | $7,122 | $3,147 | $620 | $(1,167) | $9,722",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "PSEG operating margin for fiscal 2021 (operating income divided by operating revenues) was {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e6887a1f3337469f5af9e1a318eefdaf4cf9b0ce4be9ef2170ae8195b55ed450",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002053730",
+    "input_tokens": 26778,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2772
+  }
+}

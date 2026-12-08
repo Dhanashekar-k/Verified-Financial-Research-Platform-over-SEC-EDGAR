@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating cash flow fell 62.0% from 2021 to 2022, from $3,639.9 million to $1,384.3 million [1]. Passage [1] does not name the company, so this is the table's figure for the filer the question refers to, not something the passage confirms.",
+    "caveats": [
+      "Passage [1] does not name the company; the question's identification of Marsh & McLennan is not confirmed by the cited table.",
+      "The -62.0% is the change as reported in the table; the computed change from $3,639.9 million to $1,384.3 million is also about -62.0%."
+    ],
+    "claims": [
+      {
+        "display": "-62.0%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000875045-23-000009#7#0070",
+          "quote": "Net cash flow provided by (used in) operating activities | $1,384.3 | $3,639.9 | $4,229.8 | (62.0)%",
+          "type": "chunk"
+        },
+        "text": "Net cash flow provided by operating activities changed by (62.0)% from 2021 to 2022.",
+        "unit": "percent",
+        "value": "-62"
+      },
+      {
+        "display": "$1,384.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000875045-23-000009#7#0070",
+          "quote": "Net cash flow provided by (used in) operating activities | $1,384.3 | $3,639.9 | $4,229.8 | (62.0)%",
+          "type": "chunk"
+        },
+        "text": "Net cash flow provided by operating activities was $1,384.3 million in 2022.",
+        "unit": "USD millions",
+        "value": "1384.3"
+      },
+      {
+        "display": "$3,639.9 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000875045-23-000009#7#0070",
+          "quote": "Net cash flow provided by (used in) operating activities | $1,384.3 | $3,639.9 | $4,229.8 | (62.0)%",
+          "type": "chunk"
+        },
+        "text": "Net cash flow provided by operating activities was $3,639.9 million in 2021.",
+        "unit": "USD millions",
+        "value": "3639.9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1cc49a7026e4ef83f54d0c4b95668e8a7cb209f1b5bf8813cb1c00065237046a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000984335",
+    "input_tokens": 8145,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2239
+  }
+}

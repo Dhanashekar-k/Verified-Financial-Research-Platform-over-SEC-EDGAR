@@ -1,0 +1,120 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of revenue was higher in fiscal 2022 than in fiscal 2020, so the overall trend was increasing: it was {c1} in 2020 [1] and {c3} in 2022 [3]. The passages state a 2021 gross margin of 67.5% [2] but give no 2021 gross profit or cost of revenue, so the year-over-year pattern and the number of year-over-year increases cannot be counted. Among the two years measured, 2022 is the peak.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No 2021 gross profit or cost of revenue is stated in the passages, so the 2021 level and the count of year-over-year increases cannot be determined",
+      "The 2022 revenue and gross profit are derived from rounded billion figures in the 2023 filing text, so the 2022 cost is approximate",
+      "Cost of revenue is derived as revenue minus gross profit; the passages do not state cost of revenue directly"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0000097476-21-000006#7#0004",
+              "fact_id": null,
+              "number": "14.46",
+              "quote": "Revenue of $14.46 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000097476-21-000006#7#0004",
+              "fact_id": null,
+              "number": "9.27",
+              "quote": "Gross profit of $9.27 billion",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Cost of revenue for 2020 was {c1}",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000097476-22-000009#7#0002",
+          "quote": "Gross margin of 67.5%",
+          "type": "chunk"
+        },
+        "text": "Gross margin was 67.5% in 2021",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "(x1 + x2) - (x3 + x4)",
+          "inputs": [
+            {
+              "chunk_id": "0000097476-24-000007#7#0003",
+              "fact_id": null,
+              "number": "17.52",
+              "quote": "Revenue of $17.52 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000097476-24-000007#7#0003",
+              "fact_id": null,
+              "number": "2.51",
+              "quote": "decreased $2.51 billion",
+              "ref": "x2",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000097476-24-000007#7#0003",
+              "fact_id": null,
+              "number": "11.02",
+              "quote": "Gross profit of $11.02 billion",
+              "ref": "x3",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000097476-24-000007#7#0003",
+              "fact_id": null,
+              "number": "2.75",
+              "quote": "down $2.75 billion",
+              "ref": "x4",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Cost of revenue for 2022 was {c3}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ab8d8cd868f62594c1fec6a46f562c3a1607734a7c19c6ab824dc19cb1274bff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002202730",
+    "input_tokens": 11508,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 6422
+  }
+}

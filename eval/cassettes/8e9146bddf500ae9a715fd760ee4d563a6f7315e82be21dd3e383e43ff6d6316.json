@@ -1,0 +1,152 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walmart's operating income as reported in the segment table was 20,437 million in fiscal 2018 [1], 21,957 million in fiscal 2019 [2], and 20,568 million in fiscal 2020 [3]. Depreciation and amortization from the cash flow statement was 10,529 million [4], 10,678 million [5], and 10,987 million [6]. Net sales were 495,761 million in fiscal 2018 [7], 510,329 million in fiscal 2019 [8], and 519,926 million in fiscal 2020 [9]. The three-year average unadjusted EBITDA margin is not stated, because the material contains no computed figure for it and calculating it would require arithmetic that is not permitted here.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No NUMERIC RESULTS were provided, so the three-year average EBITDA margin was not computed",
+      "Unadjusted operating income is taken from the consolidated amounts in the segment tables; EBITDA margin would require dividing by net sales, which is not calculated here",
+      "Depreciation and amortization is taken from the cash flow statements"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2018_10K#p86#0001",
+          "quote": "Operating income (loss) | 17,869 | 5,352 | 982 | (3,766) | 20,437",
+          "type": "chunk"
+        },
+        "text": "Operating income for fiscal 2018 was 20,437 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000104169-20-000011#8#0116",
+          "quote": "Operating income (loss) | 17,386 | 4,883 | 1,520 | (1,832) | 21,957",
+          "type": "chunk"
+        },
+        "text": "Operating income for fiscal 2019 was 21,957 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000104169-20-000011#8#0116",
+          "quote": "Operating income (loss) | 17,380 | 3,370 | 1,642 | (1,824) | 20,568",
+          "type": "chunk"
+        },
+        "text": "Operating income for fiscal 2020 was 20,568 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2018_10K#p62#0000",
+          "quote": "Depreciation and amortization | 10,529 | 10,080 | 9,454",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization for fiscal 2018 was 10,529 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2019_10K#p52#0000",
+          "quote": "Depreciation and amortization | 10,678 | 10,529 | 10,080",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization for fiscal 2019 was 10,678 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2020_10K#p56#0000",
+          "quote": "Depreciation and amortization | 10,987 | 10,678 | 10,529",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization for fiscal 2020 was 10,987 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:WALMART_2018_10K#p86#0001",
+          "quote": "Net sales | $ | 318,477 | $ | 118,068 | $ | 59,216 | $ | \u2014 | $ | 495,761",
+          "type": "chunk"
+        },
+        "text": "Net sales for fiscal 2018 were 495,761 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c8",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000104169-20-000011#8#0116",
+          "quote": "Net sales | $331,666 | $120,824 | $57,839 | $\u2014 | $510,329",
+          "type": "chunk"
+        },
+        "text": "Net sales for fiscal 2019 were 510,329 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c9",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000104169-20-000011#8#0116",
+          "quote": "Net sales | $341,004 | $120,130 | $58,792 | $\u2014 | $519,926",
+          "type": "chunk"
+        },
+        "text": "Net sales for fiscal 2020 were 519,926 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8e9146bddf500ae9a715fd760ee4d563a6f7315e82be21dd3e383e43ff6d6316",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001676385",
+    "input_tokens": 14532,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3724
+  }
+}

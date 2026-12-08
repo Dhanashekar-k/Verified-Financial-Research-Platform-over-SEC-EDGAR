@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Marvell Technology's cost of revenue had a compound annual growth rate of {c1} from FY2021 to FY2024 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "29.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:8225883962910264625 / f:5211657850371942299) ** (1 / 3) - 1",
+          "fact_ids": [
+            8225883962910264625,
+            5211657850371942299
+          ],
+          "type": "expr"
+        },
+        "text": "Compound annual growth rate of cost of revenue, FY2021 to FY2024: {c1}",
+        "unit": "ratio",
+        "value": "0.294828059109801553933242456"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "289cee32b96b2457c48265e1e69cb80956a413940217da530ad62661fe13fd0a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000185130",
+    "input_tokens": 331,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 587
+  }
+}

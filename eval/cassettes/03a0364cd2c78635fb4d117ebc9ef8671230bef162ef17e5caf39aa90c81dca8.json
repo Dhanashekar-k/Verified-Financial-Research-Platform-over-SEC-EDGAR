@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PACCAR's fiscal 2023 capital investment intensity was {c1} [1], measured as capital investments of $698.3 million [2] against worldwide net sales and revenues of $35.13 billion [3]. The figures are read from the filing text, not from XBRL, and the capital investments figure is the MD&A measure, not cash payments for property, plant and equipment.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Capex is the MD&A figure 'Capital investments'; the cash flow statement reports payments for property, plant and equipment of $695.0 million in 2023, which would give a slightly different intensity",
+      "Figures are for the fiscal year ended December 31, 2023"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-24-017900#7#0001",
+              "fact_id": null,
+              "number": "698.3",
+              "quote": "Capital investments were $698.3 million in 2023",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-24-017900#7#0000",
+              "fact_id": null,
+              "number": "35.13",
+              "quote": "Worldwide net sales and revenues were $35.13 billion in 2023",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capex intensity in 2023 was {c1} of worldwide net sales and revenues.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-017900#7#0001",
+          "quote": "Capital investments were $698.3 million in 2023",
+          "type": "chunk"
+        },
+        "text": "Capital investments were $698.3 million in 2023",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000950170-24-017900#7#0000",
+          "quote": "Worldwide net sales and revenues were $35.13 billion in 2023",
+          "type": "chunk"
+        },
+        "text": "Worldwide net sales and revenues were $35.13 billion in 2023",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "03a0364cd2c78635fb4d117ebc9ef8671230bef162ef17e5caf39aa90c81dca8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001762980",
+    "input_tokens": 22913,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2382
+  }
+}

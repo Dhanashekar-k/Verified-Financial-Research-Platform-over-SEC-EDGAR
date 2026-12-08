@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EQT Corp spent more on capital expenditures in FY2023: {c1} versus {c2} for Vulcan Materials, a difference of {c3}. [1] [2] [3]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1035535623867746160",
+          "fact_ids": [
+            -1035535623867746160
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp capital expenditures in FY2023 were {c1}.",
+        "unit": "USD",
+        "value": "2019037000"
+      },
+      {
+        "display": "$872.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7445621544333472377",
+          "fact_ids": [
+            7445621544333472377
+          ],
+          "type": "expr"
+        },
+        "text": "Vulcan Materials capital expenditures in FY2023 were {c2}.",
+        "unit": "USD",
+        "value": "872600000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -1035535623867746160,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 7445621544333472377,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "EQT Corp spent {c3} more on capital expenditures than Vulcan Materials in FY2023.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "596e0a2d93e81500cd19c1c2a1e805e90e590a66a11b0340e5edaa8fd5eb12dc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000171780",
+    "input_tokens": 624,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 475
+  }
+}

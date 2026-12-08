@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2021, Airbnb, Inc. had higher net cash provided by operating activities than DaVita Inc. Airbnb's figure was $2.2 billion [1] and DaVita's was $1.9 billion [2], a difference of $258.8 million [3]. Airbnb's FY2021 operating cash flow was later restated to $2.3 billion [4]; the comparison above uses the figure as originally filed.",
+    "caveats": [
+      "Airbnb's FY2021 operating cash flow was restated after filing; the comparison uses the originally filed figure.",
+      "The difference is computed from the originally filed figures, not the restated figure."
+    ],
+    "claims": [
+      {
+        "display": "$2.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6825770500431934206",
+          "fact_ids": [
+            -6825770500431934206
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb, Inc. net cash provided by operating activities for FY2021 was $2.2 billion as originally filed.",
+        "unit": "USD",
+        "value": "2189694000"
+      },
+      {
+        "display": "$1.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3244454578932135443",
+          "fact_ids": [
+            -3244454578932135443
+          ],
+          "type": "expr"
+        },
+        "text": "DaVita Inc. net cash provided by operating activities for FY2021 was $1.9 billion.",
+        "unit": "USD",
+        "value": "1930876000"
+      },
+      {
+        "display": "$258.8 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6825770500431934206 - f:-3244454578932135443",
+          "fact_ids": [
+            -6825770500431934206,
+            -3244454578932135443
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb's FY2021 net cash provided by operating activities was higher than DaVita's by $258.8 million.",
+        "unit": "USD",
+        "value": "258818000"
+      },
+      {
+        "display": "$2.3 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7473244771451872037",
+          "fact_ids": [
+            7473244771451872037
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb's FY2021 net cash provided by operating activities was later restated to $2.3 billion.",
+        "unit": "USD",
+        "value": "2313000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "822876f6fcae88a7f116d9421cc072ed891ca3c8203d45ee4970faa304cdd619",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000472035",
+    "input_tokens": 1020,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1609
+  }
+}

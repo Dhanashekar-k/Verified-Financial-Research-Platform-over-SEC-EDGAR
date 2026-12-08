@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NEE's debt-to-equity ratio for FY2023 is about 1.54x. Total debt of $73,211 million (commercial paper $4,650 million, other short-term debt $255 million, current portion of long-term debt $6,901 million, and long-term debt $61,405 million) [1][2] divided by total common shareholders' equity of $47,468 million [2] gives 1.54. Using total equity including noncontrolling interests ($57,768 million) instead would give about 1.27.",
+    "caveats": [
+      "Debt here includes commercial paper, other short-term debt, current portion of long-term debt and long-term debt; the passages do not define debt for this ratio, so a different definition would change the result.",
+      "Equity used is total common shareholders' equity; using total equity including noncontrolling interests ($57,768 million) gives about 1.27x.",
+      "Lease liabilities and redeemable noncontrolling interests are excluded from debt."
+    ],
+    "claims": [
+      {
+        "display": "1.54x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000753308-24-000008#8#0017",
+          "quote": "Total common shareholders' equity | 47,468 | 39,229",
+          "type": "chunk"
+        },
+        "text": "NEE's debt-to-equity ratio for fiscal 2023 is about 1.54x (total debt of $73,211 million divided by total common shareholders' equity of $47,468 million).",
+        "unit": "ratio",
+        "value": "1.54"
+      },
+      {
+        "display": "$47,468 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-24-000008#8#0017",
+          "quote": "Total common shareholders' equity | 47,468 | 39,229",
+          "type": "chunk"
+        },
+        "text": "NEE's total common shareholders' equity at December 31, 2023 was $47,468 million.",
+        "unit": "USD millions",
+        "value": "47468"
+      },
+      {
+        "display": "$61,405 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-24-000008#8#0017",
+          "quote": "Long-term debt ($1,374 and $1,108 related to VIEs, respectively) | 61,405 | 55,256",
+          "type": "chunk"
+        },
+        "text": "NEE's long-term debt at December 31, 2023 was $61,405 million.",
+        "unit": "USD millions",
+        "value": "61405"
+      },
+      {
+        "display": "$4,650 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000753308-24-000008#8#0016",
+          "quote": "Commercial paper | $4,650 | $1,709",
+          "type": "chunk"
+        },
+        "text": "NEE's commercial paper at December 31, 2023 was $4,650 million.",
+        "unit": "USD millions",
+        "value": "4650"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "06f82f9e591927fe3fbb1b545ac28d44a46331fc9186179d0fcb9423ba2f479e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.036378175",
+    "input_tokens": 133896,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2254
+  }
+}

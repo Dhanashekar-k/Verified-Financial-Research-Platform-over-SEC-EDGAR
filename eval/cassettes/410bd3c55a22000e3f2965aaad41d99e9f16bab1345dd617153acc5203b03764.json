@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apple did not report a net loss in fiscal 2023. The filing reports net income of $97.0 billion for 2023 [1], so the question's premise does not match the material.",
+    "caveats": [
+      "The question assumes a net loss in fiscal 2023, which the passages do not support.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000320193-23-000106#7#0000",
+          "quote": "The Company\u2019s total net sales were $383.3 billion and net income was $97.0 billion during 2023.",
+          "type": "chunk"
+        },
+        "text": "Apple reported net income of $97.0 billion in fiscal 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "410bd3c55a22000e3f2965aaad41d99e9f16bab1345dd617153acc5203b03764",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001375030",
+    "input_tokens": 19524,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1508
+  }
+}

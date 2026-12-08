@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Iron Mountain's currency risk discussion describes one main strategy of financing international subsidiaries with local-currency debt, which provides a natural hedge [1]. The company may also borrow in foreign currencies, either in the United States or through its foreign subsidiaries, to hedge foreign currency risk on its international investments [2]. Its derivative instruments include interest rate swaps designated as cash flow hedges, cross-currency swaps designated as net investment hedges, and foreign exchange forward contracts not designated as hedges [3]. The company enters into foreign currency forward contracts only on occasion and does not designate them as hedges [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages describe the strategies in general terms and do not give the amount of local-currency debt or the notional amounts of the cross-currency swaps.",
+      "The derivative and hedging passages are from the Notes to Consolidated Financial Statements, and the strategy description is from the currency risk section."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#7A#0001",
+          "quote": "One strategy is to finance certain of our international subsidiaries with debt that is denominated in local currencies, thereby providing a natural hedge.",
+          "type": "chunk"
+        },
+        "text": "The company finances certain of its international subsidiaries with debt denominated in local currencies, which provides a natural hedge against currency risk.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0064",
+          "quote": "We may also use borrowings in foreign currencies, either obtained in the United States or by our foreign subsidiaries, to hedge foreign currency risk associated with our international investments.",
+          "type": "chunk"
+        },
+        "text": "The company may use borrowings in foreign currencies, obtained in the United States or by its foreign subsidiaries, to hedge foreign currency risk associated with its international investments.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0122",
+          "quote": "Derivative instruments we are party to include: (i) interest rate swap agreements (which are designated as cash flow hedges), (ii) cross-currency swap agreements (which are designated as net investment hedges) and (iii) foreign exchange currency forward contracts (which are not designated as hedges).",
+          "type": "chunk"
+        },
+        "text": "Derivative instruments include interest rate swap agreements designated as cash flow hedges, cross-currency swap agreements designated as net investment hedges, and foreign exchange currency forward contracts not designated as hedges.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0124",
+          "quote": "On occasion, we enter into forward contracts to hedge our exposures associated with certain foreign currencies. We have not designated any of these forward contracts as hedges.",
+          "type": "chunk"
+        },
+        "text": "The company enters into forward contracts on occasion to hedge exposures associated with certain foreign currencies and has not designated these forward contracts as hedges.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3f54e4ada92c45849dcd51b9a1522b1e0909ed27b840545b38a7b06331c4646d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002140780",
+    "input_tokens": 26484,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3179
+  }
+}

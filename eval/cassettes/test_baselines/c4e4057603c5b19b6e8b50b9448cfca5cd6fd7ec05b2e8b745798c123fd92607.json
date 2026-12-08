@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Net earnings as a percent of reported sales rose slightly, from about 20.04% in Q2 2022 to about 20.15% in Q2 2023, an increase of roughly 0.1 percentage points [1].",
+    "caveats": [
+      "Margins are derived from the reported Q2 net earnings and reported sales figures in the earnings release; the release does not state these margins directly."
+    ],
+    "claims": [
+      {
+        "display": "$5,144 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "Net Earnings/(Loss) | $5,144 | $4,814 | 6.9%",
+          "type": "chunk"
+        },
+        "text": "Johnson & Johnson's Q2 2023 net earnings were $5,144 million.",
+        "unit": "USD millions",
+        "value": "5144"
+      },
+      {
+        "display": "$25,530 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "Reported Sales | $25,530 | $24,020 | 6.3%",
+          "type": "chunk"
+        },
+        "text": "Johnson & Johnson's Q2 2023 reported sales were $25,530 million.",
+        "unit": "USD millions",
+        "value": "25530"
+      },
+      {
+        "display": "20.15%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "Net Earnings/(Loss) | $5,144 | $4,814 | 6.9%",
+          "type": "chunk"
+        },
+        "text": "Q2 2023 net earnings as a percent of sales was about 20.15% (5,144 / 25,530).",
+        "unit": "percent",
+        "value": "20.15"
+      },
+      {
+        "display": "20.04%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "Net Earnings/(Loss) | $5,144 | $4,814 | 6.9%",
+          "type": "chunk"
+        },
+        "text": "Q2 2022 net earnings as a percent of sales was about 20.04% (4,814 / 24,020).",
+        "unit": "percent",
+        "value": "20.04"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p1#0000",
+          "quote": "Reported Sales | $25,530 | $24,020 | 6.3%",
+          "type": "chunk"
+        },
+        "text": "Net earnings as a percent of sales increased from Q2 2022 to Q2 2023, by roughly 0.1 percentage points.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c4e4057603c5b19b6e8b50b9448cfca5cd6fd7ec05b2e8b745798c123fd92607",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001065735",
+    "input_tokens": 11123,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1969
+  }
+}

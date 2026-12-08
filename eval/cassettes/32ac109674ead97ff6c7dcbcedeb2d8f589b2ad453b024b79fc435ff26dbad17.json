@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "D.R. Horton's income tax expense went down {c1} from fiscal 2022 to fiscal 2023 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Fiscal years end September 30; figures are the consolidated statement of operations amounts for fiscal 2023 and fiscal 2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000882184-23-000115#8#0011",
+              "fact_id": null,
+              "number": "1,519.5",
+              "quote": "Income tax expense | 1,519.5 | 1,734.1 | 1,165.1",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000882184-23-000115#8#0011",
+              "fact_id": null,
+              "number": "1,734.1",
+              "quote": "Income tax expense | 1,519.5 | 1,734.1 | 1,165.1",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Percentage change in income tax expense from fiscal 2022 to fiscal 2023 (negative means a decrease): {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "32ac109674ead97ff6c7dcbcedeb2d8f589b2ad453b024b79fc435ff26dbad17",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001619630",
+    "input_tokens": 22761,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1839
+  }
+}

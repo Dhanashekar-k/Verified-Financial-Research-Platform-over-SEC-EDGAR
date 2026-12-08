@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2022 retention ratio is {c1} [1], computed as one minus the payout ratio: (net earnings attributable to General Mills minus dividends paid) divided by net earnings attributable to General Mills.",
+    "caveats": [
+      "No XBRL dividends paid fact exists for FY2022; the dividends figure is read from the filing text as a rounded billions amount, not from XBRL.",
+      "Net earnings attributable to General Mills is read from the earnings statement passage; its millions scale is taken from the statement's in-millions presentation.",
+      "The retention ratio is one minus the payout ratio, so the result is only as precise as the rounded dividends figure."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": null,
+          "expr": "1 - x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:GENERALMILLS_2022_10K#p18#0000",
+              "fact_id": null,
+              "number": "1.2",
+              "quote": "dividends totaling $1.2 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2022_10K#p45#0001",
+              "fact_id": null,
+              "number": "2,707.3",
+              "quote": "Net earnings attributable to General Mills | $ | 2,707.3",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 retention ratio of General Mills: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "196053b91a283c72909adb848a5a4fad2230f7bda41d9508f7e85690d5b8028f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001866130",
+    "input_tokens": 18716,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3634
+  }
+}

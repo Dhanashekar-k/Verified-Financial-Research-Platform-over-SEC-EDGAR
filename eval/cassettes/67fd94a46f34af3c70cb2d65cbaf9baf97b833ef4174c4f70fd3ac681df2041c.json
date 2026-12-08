@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not contain EMCOR's net income for FY2027, so this question cannot be answered from the material.",
+    "caveats": [
+      "The NOT FOUND result for net_income in FY2027 (no NetIncomeLoss fact) is unresolved.",
+      "No FY2027 figure was estimated or inferred from other periods."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net income attributable to EMCOR Group, Inc. appears in the filings for fiscal years 2018 through 2024, and income tax and gain details appear for fiscal 2025."
+      ],
+      "missing": [
+        "An FY2027 net income figure from an XBRL fact or a filing that reports FY2027 results."
+      ],
+      "reason": "No passage or computed result addresses EMCOR's net income for FY2027, and the latest fiscal year in the material is FY2025."
+    }
+  },
+  "request_key": "67fd94a46f34af3c70cb2d65cbaf9baf97b833ef4174c4f70fd3ac681df2041c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000658335",
+    "input_tokens": 9001,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 758
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating margin changed by {c1} from FY2021 to FY2022 [1]. Operating margin is a useful metric for AMD here, but the FY2022 figure is distorted by purchase accounting from the Xilinx and Pensando acquisitions. Operating income fell in dollar terms, from 3,648 million to 1,264 million [2]. The main identifiable driver in the filing is amortization of acquisition-related intangibles, with 2,100 million recorded in operating expenses [3]. Xilinx segment operating income excludes 4.2 billion of such amortization, stock-based compensation and acquisition-related costs, which sit in All Other [4]. Total acquisition-related intangible amortization across cost of sales and operating expenses was {c5} [5]. The filing text does not quantify how much of the margin change each factor explains.",
+    "caveats": [
+      "Operating margin is useful but FY2022 is distorted by purchase accounting and amortization from the Xilinx and Pensando acquisitions",
+      "Driver attribution is read from the filing text and tables, not from XBRL; the filing does not give a quantified bridge of the margin change",
+      "Text claims are read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": "-16.8 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-963437640886496611 / f:-6726632721678166064) - (f:-6519814778290900249 / f:7517265675616158945)",
+          "fact_ids": [
+            -963437640886496611,
+            -6726632721678166064,
+            -6519814778290900249,
+            7517265675616158945
+          ],
+          "type": "expr"
+        },
+        "text": "Operating margin changed by {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.16842177172120307"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Operating income | 1,264 | 3,648 | 1,369",
+          "type": "chunk"
+        },
+        "text": "Operating income fell to 1,264 million in 2022 from 3,648 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Amortization of acquisition-related intangibles | 2,100 | \u2014 | \u2014",
+          "type": "chunk"
+        },
+        "text": "Amortization of acquisition-related intangibles was 2,100 million within operating expenses in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Operating income attributable to Xilinx recorded under the Embedded and Data Center segments does not include $4.2 billion of amortization of acquisition-related intangibles, employee stock-based compensation expense and acquisition-related costs",
+          "type": "chunk"
+        },
+        "text": "Xilinx segment operating income excludes 4.2 billion of amortization, stock-based compensation and acquisition-related costs, which are recorded under All Other.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 + x2",
+          "inputs": [
+            {
+              "chunk_id": "0000002488-23-000047#8#0001",
+              "fact_id": null,
+              "number": "1,448",
+              "quote": "Amortization of acquisition-related intangibles | 1,448 | \u2014 | \u2014",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000002488-23-000047#8#0001",
+              "fact_id": null,
+              "number": "2,100",
+              "quote": "Amortization of acquisition-related intangibles | 2,100 | \u2014 | \u2014",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total acquisition-related intangible amortization in 2022 was {c5}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7759bce61d496ffbe8effbfdb85792127dcb22987e368deb3b33dcc8d708d85d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003379930",
+    "input_tokens": 31882,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 7056
+  }
+}

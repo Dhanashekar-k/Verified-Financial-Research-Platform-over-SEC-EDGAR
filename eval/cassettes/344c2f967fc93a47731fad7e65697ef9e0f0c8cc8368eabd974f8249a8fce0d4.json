@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Devon Energy's total current liabilities for FY2022 were $3.1 billion [1] and Freeport-McMoRan's were $6.3 billion [2], so the gap between them was $3.2 billion, with Freeport higher [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-182510247687373684",
+          "fact_ids": [
+            -182510247687373684
+          ],
+          "type": "expr"
+        },
+        "text": "Devon Energy's total current liabilities for FY2022 were $3.1 billion.",
+        "unit": "USD",
+        "value": "3105000000.0000"
+      },
+      {
+        "display": "$6.3 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8173034610445701428",
+          "fact_ids": [
+            8173034610445701428
+          ],
+          "type": "expr"
+        },
+        "text": "Freeport-McMoRan's total current liabilities for FY2022 were $6.3 billion.",
+        "unit": "USD",
+        "value": "6345000000.0000"
+      },
+      {
+        "display": "$3.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8173034610445701428 - f:-182510247687373684",
+          "fact_ids": [
+            8173034610445701428,
+            -182510247687373684
+          ],
+          "type": "expr"
+        },
+        "text": "The gap in total current liabilities between Devon Energy and Freeport-McMoRan for FY2022 was $3.2 billion.",
+        "unit": "USD",
+        "value": "3240000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "344c2f967fc93a47731fad7e65697ef9e0f0c8cc8368eabd974f8249a8fce0d4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000357585",
+    "input_tokens": 751,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1205
+  }
+}

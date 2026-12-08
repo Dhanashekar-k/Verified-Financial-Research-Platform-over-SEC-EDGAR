@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided passages do not contain Gartner's FY2020 critical accounting policy descriptions for lease accounting or for revenue recognition by the Research, Conferences and Consulting segments. The FY2020 excerpts only show the three segments [4], that the auditor's report notes the adoption of ASC Topic 842 on leases as of January 1, 2019 [22], and that revenue recognition is among the estimates affecting reported amounts [16]. The segment revenue recognition language appears only in a FY2021 filing [17] and a FY2022 filing [23], so it cannot be used for FY2020.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Gartner's FY2020 Note 1 says it delivers products and services through three business segments: Research, Conferences and Consulting [4].",
+        "The FY2020 auditor's report says the company changed its method of accounting for leases as of January 1, 2019 due to adoption of ASC Topic 842, Leases [22].",
+        "The FY2020 Note 1 use-of-estimates text says estimates are used in revenue recognition, among other areas [16]."
+      ],
+      "missing": [
+        "Gartner's FY2020 critical accounting policies section or Note 1 text on lease accounting.",
+        "Gartner's FY2020 Note 1 or MD&A text on revenue recognition for the Research, Conferences and Consulting segments."
+      ],
+      "reason": "The passages do not include Gartner's FY2020 critical accounting policy text on leases or on segment revenue recognition. The segment revenue recognition passages come from other fiscal years."
+    }
+  },
+  "request_key": "aa05e3d483d5835bd4e7e25a708b9b106cdf2d2eb067351b21a8c2ccb90d06b3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001194985",
+    "input_tokens": 16803,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1350
+  }
+}

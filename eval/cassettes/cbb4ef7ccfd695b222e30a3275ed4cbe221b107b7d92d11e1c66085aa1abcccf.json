@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cross currency swaps had the highest notional value among Verizon's derivative instruments at December 31, 2021, at $32,502 million [1]. The table lists interest rate swaps at $19,779 million and forward starting interest rate swaps at $1,000 million for the same date, both lower.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The notional table is headed (dollars in millions), so 32,502 is in millions of dollars",
+      "The table lists only interest rate swaps, cross currency swaps and forward starting interest rate swaps as outstanding at December 31, 2021; foreign exchange forwards and swaptions were reported only as activity during the year, so they are not compared on an outstanding-notional basis"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2021_10K#p85#0001",
+          "quote": "Cross currency swaps | 32,502 | 26,288",
+          "type": "chunk"
+        },
+        "text": "Cross currency swaps had a notional amount of $32,502 million at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cbb4ef7ccfd695b222e30a3275ed4cbe221b107b7d92d11e1c66085aa1abcccf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001233380",
+    "input_tokens": 15316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1783
+  }
+}

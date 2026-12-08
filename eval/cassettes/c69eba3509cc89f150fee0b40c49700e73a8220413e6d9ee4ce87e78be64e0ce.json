@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Travelers Companies' interest expense rose 6.0% from Q2 FY2021 to Q2 FY2022 [1]. In dollar terms, that is an increase of $5.0 million over the same period [2].",
+    "caveats": [
+      "The growth rate is measured from Q2 FY2021, the comparison period named in the question."
+    ],
+    "claims": [
+      {
+        "display": "6.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2180986292219647963 - f:2776182790171222336) / f:2776182790171222336",
+          "fact_ids": [
+            2180986292219647963,
+            2776182790171222336
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense grew 6.0% from Q2 FY2021 to Q2 FY2022.",
+        "unit": "ratio",
+        "value": "0.06024096385542168674698795181"
+      },
+      {
+        "display": "$5.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2180986292219647963 - f:2776182790171222336",
+          "fact_ids": [
+            2180986292219647963,
+            2776182790171222336
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense increased by $5.0 million from Q2 FY2021 to Q2 FY2022.",
+        "unit": "USD",
+        "value": "5000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c69eba3509cc89f150fee0b40c49700e73a8220413e6d9ee4ce87e78be64e0ce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000255185",
+    "input_tokens": 633,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 819
+  }
+}

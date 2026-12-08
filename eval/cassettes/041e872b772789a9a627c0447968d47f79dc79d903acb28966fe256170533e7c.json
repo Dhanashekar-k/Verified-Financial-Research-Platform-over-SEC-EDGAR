@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal year 2023, Pinnacle West Capital's operating income exceeded Southwest Airlines' by {c3} [3]. Pinnacle West reported operating income of {c1} [1], and Southwest Airlines reported {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$824.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2514448646774632286",
+          "fact_ids": [
+            -2514448646774632286
+          ],
+          "type": "expr"
+        },
+        "text": "Pinnacle West Capital operating income, FY2023: {c1}",
+        "unit": "USD",
+        "value": "824640000.0000"
+      },
+      {
+        "display": "$224.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2416498144507079486",
+          "fact_ids": [
+            2416498144507079486
+          ],
+          "type": "expr"
+        },
+        "text": "Southwest Airlines operating income, FY2023: {c2}",
+        "unit": "USD",
+        "value": "224000000.0000"
+      },
+      {
+        "display": "$600.6 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2514448646774632286 - f:2416498144507079486",
+          "fact_ids": [
+            -2514448646774632286,
+            2416498144507079486
+          ],
+          "type": "expr"
+        },
+        "text": "Gap between Pinnacle West Capital and Southwest Airlines operating income, FY2023 (Pinnacle West higher): {c3}",
+        "unit": "USD",
+        "value": "600640000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "041e872b772789a9a627c0447968d47f79dc79d903acb28966fe256170533e7c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000344330",
+    "input_tokens": 675,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1155
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Evergy's 2021 interest coverage ratio was about 3.64x: income from operations of $1,354.9 million divided by interest expense of $372.6 million [1].",
+    "caveats": [
+      "Computed as income from operations ($1,354.9 million) divided by interest expense ($372.6 million), both for Evergy, Inc. in 2021; the passages do not state a coverage ratio directly."
+    ],
+    "claims": [
+      {
+        "display": "3.64x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001711269-22-000008#7#0026",
+          "quote": "Income from operations | 1,354.9 | 211.0 | 1,143.9",
+          "type": "chunk"
+        },
+        "text": "Evergy's interest coverage ratio in fiscal 2021 (operating income divided by interest expense) was approximately 3.64x.",
+        "unit": "ratio",
+        "value": "3.6363"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4ec8330b942e49dcc096442923adb93b503a072b86c8579681e6691351c2f573",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.041775925",
+    "input_tokens": 161857,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 980
+  }
+}

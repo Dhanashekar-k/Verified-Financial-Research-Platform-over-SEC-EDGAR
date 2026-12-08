@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not include MGM's capital expenditures for FY2018-FY2020, so the 3-year average of capex as a percentage of revenue cannot be calculated. Revenue figures for those years are available [3][5].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Net revenues: $5,162,082 thousand (2020), $12,899,672 thousand (2019), $11,763,096 thousand (2018) [3]",
+        "Cash flow statement excerpts for 2018-2020 cover only operating activities, ending before investing activities [10][18]"
+      ],
+      "missing": [
+        "Capital expenditures (purchases of property and equipment) for FY2018, FY2019 and FY2020 from the consolidated statements of cash flows"
+      ],
+      "reason": "Capital expenditures (the investing-activities line of the cash flow statement) for FY2018, FY2019 and FY2020 are not in the passages. The cash flow excerpts [10][18] stop before the investing section."
+    }
+  },
+  "request_key": "8c1a52efb0d0472aab6e1db8d3a4c142d57e9a073506c770f1337a006329edc4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000662185",
+    "input_tokens": 9797,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 620
+  }
+}

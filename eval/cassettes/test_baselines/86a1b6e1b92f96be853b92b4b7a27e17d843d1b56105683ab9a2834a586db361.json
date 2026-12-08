@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give noncurrent long-term debt for any company, so the gap between the first and last companies cannot be computed. The passages cover Wabtec's guarantor-subsidiary net sales, gross profit and net income for FY2020 to FY2022 [1][2][3], and Wabtec's allowance for doubtful accounts [12][14]. None of them report a long-term debt figure, and no passage covers PepsiCo or Colgate-Palmolive's balance sheets.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Wabtec guarantor-subsidiary net sales, gross profit and net income for FY2020 to FY2022 [1][2][3]",
+        "Wabtec allowance for doubtful accounts of $31 million (2023) and $36 million (2024) [12][14]"
+      ],
+      "missing": [
+        "Noncurrent (long-term) debt balance sheet figures for PepsiCo, Colgate-Palmolive and Wabtec at the same balance sheet date",
+        "Passages from PepsiCo and Colgate-Palmolive balance sheets, since no Colgate-Palmolive passage was provided"
+      ],
+      "reason": "No passage reports noncurrent long-term debt for PepsiCo, Colgate-Palmolive or Wabtec, so the gap cannot be calculated."
+    }
+  },
+  "request_key": "86a1b6e1b92f96be853b92b4b7a27e17d843d1b56105683ab9a2834a586db361",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000933985",
+    "input_tokens": 14803,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 706
+  }
+}

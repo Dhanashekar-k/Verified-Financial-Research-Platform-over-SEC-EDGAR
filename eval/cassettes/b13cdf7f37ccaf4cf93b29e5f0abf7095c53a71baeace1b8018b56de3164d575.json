@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "LabCorp Holdings Inc.'s quick ratio for FY2023, calculated as (current assets minus inventory) divided by current liabilities, was 1.02x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.02x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:4088863461208131448 - f:-8018115649307506760) / f:-2192974116708137269",
+          "fact_ids": [
+            4088863461208131448,
+            -8018115649307506760,
+            -2192974116708137269
+          ],
+          "type": "expr"
+        },
+        "text": "LabCorp Holdings Inc.'s quick ratio for FY2023 was 1.02x.",
+        "unit": "ratio",
+        "value": "1.020339823886890735458266154"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b13cdf7f37ccaf4cf93b29e5f0abf7095c53a71baeace1b8018b56de3164d575",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000102585",
+    "input_tokens": 321,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 271
+  }
+}

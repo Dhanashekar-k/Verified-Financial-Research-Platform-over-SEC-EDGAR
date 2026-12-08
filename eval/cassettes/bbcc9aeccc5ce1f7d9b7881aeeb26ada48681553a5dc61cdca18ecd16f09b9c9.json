@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not contain cost of revenue amounts for these companies, so they cannot be ordered by it.",
+    "caveats": [
+      "The cost of revenue figures were not available from XBRL facts, and the passages contain no such amounts."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Henry Schein's cost of sales includes the cost of the product net of purchase discounts, supplier chargebacks and rebates, plus inbound and outbound freight charges.",
+        "Genuine Parts Company treats shipping and handling costs as fulfillment costs included in cost of sales.",
+        "Several passages describe cost of sales policies, but their dollar amounts are blank in the filing text."
+      ],
+      "missing": [
+        "Cost of revenue or cost of goods sold figures for each company and period, from XBRL facts or the income statement."
+      ],
+      "reason": "The passages describe how cost of sales is defined and accounted for, but none gives a cost of revenue amount for any company, so the companies cannot be ordered by it."
+    }
+  },
+  "request_key": "bbcc9aeccc5ce1f7d9b7881aeeb26ada48681553a5dc61cdca18ecd16f09b9c9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001117730",
+    "input_tokens": 16978,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 988
+  }
+}

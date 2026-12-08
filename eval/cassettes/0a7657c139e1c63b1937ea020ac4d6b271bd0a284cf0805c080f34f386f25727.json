@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo Global Management, Inc.'s revenue grew at a compound annual growth rate of {c1} [1] from FY2020 to FY2023.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "140.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-5653783249754472999 / f:7121509865876330273) ** (1 / 3) - 1",
+          "fact_ids": [
+            -5653783249754472999,
+            7121509865876330273
+          ],
+          "type": "expr"
+        },
+        "text": "Apollo Global Management, Inc.'s revenue CAGR from FY2020 to FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "1.402512394675208018977133397"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0a7657c139e1c63b1937ea020ac4d6b271bd0a284cf0805c080f34f386f25727",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000342880",
+    "input_tokens": 321,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1220
+  }
+}

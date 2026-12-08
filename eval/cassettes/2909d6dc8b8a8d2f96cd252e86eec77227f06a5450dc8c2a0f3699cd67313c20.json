@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total assets increased in each year from the end of FY2021 to the end of FY2023, so the trend was increasing rather than decreasing or mixed. They went from {c1} [1] at the end of FY2021 to {c2} [2] at the end of FY2022, then to {c3} [3] at the end of FY2023. The peak was FY2023. There were two year-over-year increases. FY2022 was later restated to {c4} [4], but the trend uses the figure as originally filed.",
+    "caveats": [
+      "FY2022 total assets was later restated; the trend uses the figure as originally filed.",
+      "Figures are year-end values for fiscal years 2021, 2022 and 2023."
+    ],
+    "claims": [
+      {
+        "display": "$87.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-854944549817742638",
+          "fact_ids": [
+            -854944549817742638
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2021 were {c1}.",
+        "unit": "USD",
+        "value": "87668700000.0000"
+      },
+      {
+        "display": "$93.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7313797936689823091",
+          "fact_ids": [
+            -7313797936689823091
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2022, as originally filed, were {c2}.",
+        "unit": "USD",
+        "value": "93469400000.0000"
+      },
+      {
+        "display": "$96.7 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3891510266308395020",
+          "fact_ids": [
+            -3891510266308395020
+          ],
+          "type": "expr"
+        },
+        "text": "Total assets at the end of FY2023 were {c3}, the highest of the three year-ends.",
+        "unit": "USD",
+        "value": "96684000000.0000"
+      },
+      {
+        "display": "$93.4 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:719501468065269598",
+          "fact_ids": [
+            719501468065269598
+          ],
+          "type": "expr"
+        },
+        "text": "The later restated FY2022 total assets were {c4}.",
+        "unit": "USD",
+        "value": "93403300000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2909d6dc8b8a8d2f96cd252e86eec77227f06a5450dc8c2a0f3699cd67313c20",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000555230",
+    "input_tokens": 838,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1966
+  }
+}

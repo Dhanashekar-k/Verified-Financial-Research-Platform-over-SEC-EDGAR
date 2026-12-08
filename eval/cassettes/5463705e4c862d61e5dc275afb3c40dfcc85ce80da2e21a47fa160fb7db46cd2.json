@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal Holdings, Inc.'s revenue was higher in fiscal year 2022, at $27.5 billion [1], compared with $2.7 billion for ROLLINS INC [2]. The difference is $24.8 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$27.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5993105927676714796",
+          "fact_ids": [
+            5993105927676714796
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal Holdings, Inc. revenue in FY2022 was $27.5 billion.",
+        "unit": "USD",
+        "value": "27518000000.0000"
+      },
+      {
+        "display": "$2.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7283320873928512886",
+          "fact_ids": [
+            -7283320873928512886
+          ],
+          "type": "expr"
+        },
+        "text": "ROLLINS INC revenue in FY2022 was $2.7 billion.",
+        "unit": "USD",
+        "value": "2695823000.0000"
+      },
+      {
+        "display": "$24.8 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5993105927676714796 - f:-7283320873928512886",
+          "fact_ids": [
+            5993105927676714796,
+            -7283320873928512886
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal Holdings, Inc. FY2022 revenue exceeded ROLLINS INC FY2022 revenue by $24.8 billion.",
+        "unit": "USD",
+        "value": "24822177000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5463705e4c862d61e5dc275afb3c40dfcc85ce80da2e21a47fa160fb7db46cd2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000256735",
+    "input_tokens": 644,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 823
+  }
+}

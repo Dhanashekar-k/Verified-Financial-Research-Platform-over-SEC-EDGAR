@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the request as wanting both the dollar change and the percentage change in total assets between the two fiscal year ends."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Vulcan Materials"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "growth",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "db60bf959f3f26e99dd43e5598ebd9e217322a446414e5106cbfdbde112be7f7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000157395",
+    "input_tokens": 57,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 497
+  }
+}

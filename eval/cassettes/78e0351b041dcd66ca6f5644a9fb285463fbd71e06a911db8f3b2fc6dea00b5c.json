@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Newmont's debt-to-equity ratio at December 31, 2022 was {c1} [1]. It is computed from long-term debt of 5,571 million [2] divided by total equity of 19,533 million [3], as read from the consolidated balance sheet.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Debt is the long-term debt line only; lease and other financing obligations are excluded and current debt is reported as nil at December 31, 2022",
+      "The ratio is a computed figure, not a value reported by the company"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001164727-23-000011#8#0018",
+              "fact_id": null,
+              "number": "5,571",
+              "quote": "Debt (Note 20) | 5,571 | 5,565",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001164727-23-000011#8#0019",
+              "fact_id": null,
+              "number": "19,533",
+              "quote": "Total equity | 19,533 | 21,813",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Newmont's debt-to-equity ratio at December 31, 2022 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001164727-23-000011#8#0018",
+          "quote": "Debt (Note 20) | 5,571 | 5,565",
+          "type": "chunk"
+        },
+        "text": "Long-term debt at December 31, 2022 was 5,571 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001164727-23-000011#8#0019",
+          "quote": "Total equity | 19,533 | 21,813",
+          "type": "chunk"
+        },
+        "text": "Total equity at December 31, 2022 was 19,533 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "78e0351b041dcd66ca6f5644a9fb285463fbd71e06a911db8f3b2fc6dea00b5c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002034880",
+    "input_tokens": 24701,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3112
+  }
+}

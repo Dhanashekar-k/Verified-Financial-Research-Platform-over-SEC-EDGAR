@@ -1,0 +1,132 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No XBRL-computed operating margin figures were available, so this answer rests on the FY2022 income statement text. Operating margin is computed from operating income and net sales, and it moved from {c2} in 2021 to {c1} in 2022 [1][2]. The filing text attributes the 2022 result mainly to a gain on business divestitures that reduced operating expenses [3]. Operating expenses also included a goodwill impairment charge [4] and a large rise in selling, general and administrative expenses [5]. Operating margin is a usable metric for 3M, but its GAAP figure includes special items, so the drivers above are read directly from the filing rather than from a segment or adjusted analysis.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not state the causes of the margin change in a margin analysis; the drivers are inferred from the line items in the income statement",
+      "The 2022 operating income includes the gain on business divestitures, which lifts the 2022 margin",
+      "Operating margin here uses GAAP operating income, which includes special items such as the goodwill impairment"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:3M_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "6,539",
+              "quote": "Operating income | 6,539 | 7,369 | 7,161",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:3M_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "34,229",
+              "quote": "Net sales | $ | 34,229 $ | 35,355 $ | 32,184",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 operating margin was {c1}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:3M_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "7,369",
+              "quote": "Operating income | 6,539 | 7,369 | 7,161",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:3M_2022_10K#p48#0000",
+              "fact_id": null,
+              "number": "35,355",
+              "quote": "Net sales | $ | 34,229 $ | 35,355 $ | 32,184",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2021 operating margin was {c2}",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Gain on business divestitures | (2,724) | \u2014 | (389)",
+          "type": "chunk"
+        },
+        "text": "The income statement shows a gain on business divestitures of 2,724 million in 2022, recorded as a reduction within operating expenses.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Goodwill impairment expense | 271 | \u2014 | \u2014",
+          "type": "chunk"
+        },
+        "text": "A goodwill impairment expense of 271 million was included in 2022 operating expenses.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2022_10K#p48#0000",
+          "quote": "Selling, general and administrative expenses | 9,049 | 7,197 | 6,929",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses rose to 9,049 million in 2022 from 7,197 million in 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e2519363d7fd85df0839c3095eb4d7687af4a12dd589340fee0b7d47b756fcb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002909530",
+    "input_tokens": 34444,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4662
+  }
+}

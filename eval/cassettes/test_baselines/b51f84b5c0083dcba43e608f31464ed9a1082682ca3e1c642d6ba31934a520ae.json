@@ -1,0 +1,94 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amcor's quick ratio improved slightly, from about 0.53x in FY2022 to about 0.57x in FY2023. Using cash and cash equivalents plus trade receivables over total current liabilities, FY2023 is (689 + 1,875) / 4,476 = 0.57 and FY2022 is (775 + 1,935) / 5,103 = 0.53 [1]. The gain comes mainly from lower current liabilities, which fell from $5,103 million to $4,476 million, while cash and receivables also declined. The passages report no marketable securities, so the ratio excludes them. A financial analyst would ordinarily ask about the quick ratio for a manufacturer like Amcor, so the question is reasonable to answer.",
+    "caveats": [
+      "The quick ratio is calculated as (cash and cash equivalents plus trade receivables) / total current liabilities. The passages report no marketable securities, so none are included.",
+      "The FY2022 and FY2023 figures come from the June 30, 2023 balance sheet, which shows both years."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p52",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Amcor's quick ratio improved from about 0.53x in FY2022 to about 0.57x in FY2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "0.57x",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p52",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Amcor's FY2023 quick ratio, computed as (cash and cash equivalents plus trade receivables) divided by total current liabilities, is about 0.57.",
+        "unit": "ratio",
+        "value": "0.573"
+      },
+      {
+        "display": "0.53x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p52",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Amcor's FY2022 quick ratio, computed the same way, is about 0.53.",
+        "unit": "ratio",
+        "value": "0.531"
+      },
+      {
+        "display": "$689 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p52",
+          "quote": "Cash and cash equivalents",
+          "type": "chunk"
+        },
+        "text": "Amcor's cash and cash equivalents were $689 million as of June 30, 2023.",
+        "unit": "USD millions",
+        "value": "689"
+      },
+      {
+        "display": "$4,476 million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023_10K#p52",
+          "quote": "Total current liabilities",
+          "type": "chunk"
+        },
+        "text": "Amcor's total current liabilities were $4,476 million as of June 30, 2023.",
+        "unit": "USD millions",
+        "value": "4476"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b51f84b5c0083dcba43e608f31464ed9a1082682ca3e1c642d6ba31934a520ae",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.045430175",
+    "input_tokens": 170314,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2212
+  }
+}

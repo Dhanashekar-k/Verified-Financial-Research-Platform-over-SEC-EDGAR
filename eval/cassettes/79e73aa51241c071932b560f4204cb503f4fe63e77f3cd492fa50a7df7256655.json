@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Occidental Petroleum had the highest net cash provided by operating activities in fiscal 2021, at $10.4 billion [1]. Its total assets at the end of fiscal 2021 were $75.0 billion [2].",
+    "caveats": [
+      "Freeport-McMoRan and Devon Energy were compared only on the figures available in the numeric results for fiscal 2021."
+    ],
+    "claims": [
+      {
+        "display": "$10.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6334492264184990725",
+          "fact_ids": [
+            6334492264184990725
+          ],
+          "type": "expr"
+        },
+        "text": "Occidental Petroleum had the highest FY2021 net cash provided by operating activities of the three companies, at $10.4 billion.",
+        "unit": "USD",
+        "value": "10434000000"
+      },
+      {
+        "display": "$75.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8474740727989141514",
+          "fact_ids": [
+            8474740727989141514
+          ],
+          "type": "expr"
+        },
+        "text": "Occidental Petroleum's total assets at the end of fiscal 2021 were $75.0 billion.",
+        "unit": "USD",
+        "value": "75036000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "79e73aa51241c071932b560f4204cb503f4fe63e77f3cd492fa50a7df7256655",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000185285",
+    "input_tokens": 1280,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 410
+  }
+}

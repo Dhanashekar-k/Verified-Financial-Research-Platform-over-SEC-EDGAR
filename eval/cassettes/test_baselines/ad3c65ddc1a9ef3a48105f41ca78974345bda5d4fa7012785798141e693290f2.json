@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Pfizer's property, plant and equipment, net rose from $13,745 million at December 31, 2020 to $14,882 million at December 31, 2021, an increase of about 8.3% [59].",
+    "caveats": [
+      "PP&E is taken as 'Property, plant and equipment' (net) from the consolidated balance sheet; gross PP&E in Note 9 was $29,955 million (2021) versus $28,406 million (2020), which also rose."
+    ],
+    "claims": [
+      {
+        "display": "$14,882 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p59",
+          "quote": "Property, plant and equipment",
+          "type": "chunk"
+        },
+        "text": "Pfizer's property, plant and equipment, net was $14,882 million as of December 31, 2021.",
+        "unit": "USD millions",
+        "value": "14882"
+      },
+      {
+        "display": "$13,745 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p59",
+          "quote": "Property, plant and equipment",
+          "type": "chunk"
+        },
+        "text": "Pfizer's property, plant and equipment, net was $13,745 million as of December 31, 2020.",
+        "unit": "USD millions",
+        "value": "13745"
+      },
+      {
+        "display": "8.3%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PFIZER_2021_10K#p59",
+          "quote": "Property, plant and equipment",
+          "type": "chunk"
+        },
+        "text": "Pfizer's property, plant and equipment, net grew about 8.3% from FY20 to FY21 ((14,882 - 13,745) / 13,745).",
+        "unit": "percent",
+        "value": "8.3"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ad3c65ddc1a9ef3a48105f41ca78974345bda5d4fa7012785798141e693290f2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.064794675",
+    "input_tokens": 251422,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1482
+  }
+}

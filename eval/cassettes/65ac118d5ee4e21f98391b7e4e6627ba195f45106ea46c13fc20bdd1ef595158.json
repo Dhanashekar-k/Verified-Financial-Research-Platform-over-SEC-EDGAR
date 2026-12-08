@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Con Edison's 2023 dividend payout ratio is {c1}, calculated as common stock dividends paid divided by net income [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Net income used is consolidated net income of $2,516 million, which includes the loss attributable to non-controlling interest; Schedule I reports net income for common stock of $2,519 million, which would give a slightly different ratio.",
+      "Common stock dividends are the cash flow statement amount paid in 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001047862-24-000012#8#0014",
+              "fact_id": null,
+              "number": "1,096",
+              "quote": "Common stock dividends | (1,096)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001047862-24-000012#8#0010",
+              "fact_id": null,
+              "number": "2,516",
+              "quote": "NET INCOME | $2,516",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Con Edison's 2023 dividend payout ratio is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "65ac118d5ee4e21f98391b7e4e6627ba195f45106ea46c13fc20bdd1ef595158",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001997930",
+    "input_tokens": 29472,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2010
+  }
+}

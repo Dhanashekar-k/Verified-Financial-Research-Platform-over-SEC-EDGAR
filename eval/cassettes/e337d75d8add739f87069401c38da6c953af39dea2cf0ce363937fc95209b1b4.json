@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna Group's quick ratio for fiscal 2022 is {c1} [1], computed as (total current assets minus inventories) divided by total current liabilities, using the balance sheet in the FY2022 10-K. [1]",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are from the FY2022 10-K balance sheet; the FY2023 10-K shows slightly different 2022 comparative figures, which were not used"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "(x1 - x2) / x3",
+          "inputs": [
+            {
+              "chunk_id": "0001739940-23-000008#8#0010",
+              "fact_id": null,
+              "number": "30,120",
+              "quote": "Total current assets | 30,120",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001739940-23-000008#8#0010",
+              "fact_id": null,
+              "number": "4,777",
+              "quote": "Inventories | 4,777",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001739940-23-000008#8#0010",
+              "fact_id": null,
+              "number": "41,229",
+              "quote": "Total current liabilities | 41,229",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Quick ratio for fiscal 2022 is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e337d75d8add739f87069401c38da6c953af39dea2cf0ce363937fc95209b1b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001625180",
+    "input_tokens": 23272,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1759
+  }
+}

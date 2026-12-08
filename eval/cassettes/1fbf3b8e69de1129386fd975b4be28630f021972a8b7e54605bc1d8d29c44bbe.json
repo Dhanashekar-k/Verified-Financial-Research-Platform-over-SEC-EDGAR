@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fidelity National Information Services, Inc.'s total liabilities changed by {c1} from the end of fiscal year 2021 to the end of fiscal year 2022 [1]. Measured from FY2021, that is a growth of {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$473.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3188714620785679096 - f:-4800230410118528032",
+          "fact_ids": [
+            3188714620785679096,
+            -4800230410118528032
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities changed by {c1} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "473000000.0000"
+      },
+      {
+        "display": "1.3%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:3188714620785679096 - f:-4800230410118528032) / f:-4800230410118528032",
+          "fact_ids": [
+            3188714620785679096,
+            -4800230410118528032
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities grew by {c2} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.01336195937738354190796350179"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1fbf3b8e69de1129386fd975b4be28630f021972a8b7e54605bc1d8d29c44bbe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000338630",
+    "input_tokens": 661,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1135
+  }
+}

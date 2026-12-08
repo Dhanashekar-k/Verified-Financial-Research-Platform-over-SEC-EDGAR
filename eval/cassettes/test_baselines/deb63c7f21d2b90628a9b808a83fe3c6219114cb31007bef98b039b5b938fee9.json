@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not allow a comparison. Rollins' FY2022 revenue was $2.7 billion [11], but the passages give no PayPal Holdings total revenue for FY2022. The PayPal passage [22] covers only transaction revenue growth in 2023 versus 2022, so the answer on which was higher, and by how much, cannot be determined from these passages.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Rollins finished 2022 with record revenue of $2.7 billion [11].",
+        "PayPal's transaction revenues grew $1.7 billion, or 7%, in 2023 compared to 2022 [22]; this is a 2023 growth figure for one revenue category, not FY2022 total revenue."
+      ],
+      "missing": [
+        "PayPal Holdings, Inc.'s total revenue for fiscal year 2022 (from its FY2022 or FY2023 10-K income statement)."
+      ],
+      "reason": "The passages give Rollins' FY2022 revenue but do not give PayPal Holdings' FY2022 total revenue, so the two cannot be compared."
+    }
+  },
+  "request_key": "deb63c7f21d2b90628a9b808a83fe3c6219114cb31007bef98b039b5b938fee9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000791535",
+    "input_tokens": 11664,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 764
+  }
+}

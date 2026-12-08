@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Rank the four companies by noncurrent long-term debt at fiscal year-end 2021, lowest first, then report net income for the lowest-ranked company."
+    ],
+    "companies": [
+      {
+        "cik": 14272,
+        "mention": "BRISTOL MYERS SQUIBB CO"
+      },
+      {
+        "cik": 78003,
+        "mention": "PFIZER INC"
+      },
+      {
+        "cik": 764180,
+        "mention": "ALTRIA GROUP, INC."
+      },
+      {
+        "cik": 31791,
+        "mention": "REVVITY, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "net_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e868f2b2eff2a2623f4a1f901438074509745c9aaa3d886b7d61bb7665d1fdb8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000102970",
+    "input_tokens": 372,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 212
+  }
+}

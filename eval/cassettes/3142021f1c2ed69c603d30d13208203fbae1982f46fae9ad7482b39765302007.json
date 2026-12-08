@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal year 2021, Target spent $3.5 billion on capital expenditures and Yum Brands spent $230.0 million, so Target spent $3.3 billion more [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7567855541445400620",
+          "fact_ids": [
+            -7567855541445400620
+          ],
+          "type": "expr"
+        },
+        "text": "Target's FY2021 capital expenditures were $3.5 billion.",
+        "unit": "USD",
+        "value": "3544000000"
+      },
+      {
+        "display": "$230.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3262996577838157047",
+          "fact_ids": [
+            -3262996577838157047
+          ],
+          "type": "expr"
+        },
+        "text": "Yum Brands' FY2021 capital expenditures were $230.0 million.",
+        "unit": "USD",
+        "value": "230000000"
+      },
+      {
+        "display": "$3.3 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7567855541445400620 - f:-3262996577838157047",
+          "fact_ids": [
+            -7567855541445400620,
+            -3262996577838157047
+          ],
+          "type": "expr"
+        },
+        "text": "Target spent $3.3 billion more on capital expenditures than Yum Brands in FY2021.",
+        "unit": "USD",
+        "value": "3314000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3142021f1c2ed69c603d30d13208203fbae1982f46fae9ad7482b39765302007",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000173085",
+    "input_tokens": 621,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 493
+  }
+}

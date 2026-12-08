@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give Comfort Systems USA's noncurrent long-term debt at the end of Q3 2021.",
+    "caveats": [
+      "The debt figures in the passages are year-end (December 31) figures, not Q3 2021 figures, and were not substituted for the requested quarter."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filing text includes a debt maturity table and a debt balance table at December 31, 2021 and December 31, 2022, showing the total long-term portion of debt, net, at each year-end."
+      ],
+      "missing": [
+        "Balance sheet or debt note figures as of the end of Q3 2021 (September 30, 2021), such as a Form 10-Q or XBRL fact for that quarter-end date."
+      ],
+      "reason": "No passage gives debt figures for the end of Q3 2021, so the question cannot be answered from the material."
+    }
+  },
+  "request_key": "2051080b904ca95b68a113c8d93f22e9df05a869d7c070e5b73317f7795f7313",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000916330",
+    "input_tokens": 13240,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 930
+  }
+}

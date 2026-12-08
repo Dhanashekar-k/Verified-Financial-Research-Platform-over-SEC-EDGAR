@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Nike's FY2021 inventory turnover ratio is {c1}, computed as FY2021 cost of sales divided by the average of the May 31, 2020 and May 31, 2021 inventory balances [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Average inventory is the simple average of the May 31, 2021 and May 31, 2020 inventory balances, as the question defines it"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0000320187-21-000028#8#0008",
+              "fact_id": null,
+              "number": "24,576",
+              "quote": "Cost of sales | 24,576 | 21,162 | 21,643",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000320187-21-000028#8#0012",
+              "fact_id": null,
+              "number": "6,854",
+              "quote": "Inventories | 6,854 | 7,367",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000320187-21-000028#8#0012",
+              "fact_id": null,
+              "number": "7,367",
+              "quote": "Inventories | 6,854 | 7,367",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2021 inventory turnover ratio is {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "12c9221a6a0aa2fa36d91517e1de8ba059c60cd7c3b26f835200880c1f184221",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002244830",
+    "input_tokens": 36525,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1587
+  }
+}

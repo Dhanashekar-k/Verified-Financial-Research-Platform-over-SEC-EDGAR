@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tractor Supply's total liabilities increased by $682.8 million from the end of FY2021 to the end of FY2022 [1]. Measured from FY2021, that is a growth of 11.8% [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$682.8 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:620950792462465419 - f:-477609672117714768",
+          "fact_ids": [
+            620950792462465419,
+            -477609672117714768
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities changed by $682.8 million from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "682772000.0000"
+      },
+      {
+        "display": "11.8%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:620950792462465419 - f:-477609672117714768) / f:-477609672117714768",
+          "fact_ids": [
+            620950792462465419,
+            -477609672117714768
+          ],
+          "type": "expr"
+        },
+        "text": "Total liabilities grew 11.8% from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.1184380660428580201019913607"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "db20e690845b6b6958c951ac4786fb8af4b3b5e5fda55cd1b715ad8a02b41abc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000349835",
+    "input_tokens": 661,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1192
+  }
+}

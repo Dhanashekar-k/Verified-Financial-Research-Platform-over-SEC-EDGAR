@@ -1,0 +1,76 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. Johnson & Johnson's FY2022 revenue grew {c1} over FY2021 [1], a change of {c2} [2]. That is low growth, not high growth. Both years' revenue were restated later, so the figures above are as originally filed. The latest restated FY2022 revenue is {c3} [3].",
+    "caveats": [
+      "No threshold for high growth was given, so the judgment rests on revenue growth alone.",
+      "Growth is measured from FY2021 revenue as originally filed.",
+      "Revenue for FY2021 was also restated; its latest restated figure is not included here.",
+      "Other FY2022 financial measures were not assessed."
+    ],
+    "claims": [
+      {
+        "display": "1.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3634032647140568781 - f:-7460595696868202210) / f:-7460595696868202210",
+          "fact_ids": [
+            3634032647140568781,
+            -7460595696868202210
+          ],
+          "type": "expr"
+        },
+        "text": "Johnson & Johnson's FY2022 revenue growth over FY2021 was {c1}.",
+        "unit": "ratio",
+        "value": "0.01245534524126899493468408424"
+      },
+      {
+        "display": "$1.2 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3634032647140568781 - f:-7460595696868202210",
+          "fact_ids": [
+            3634032647140568781,
+            -7460595696868202210
+          ],
+          "type": "expr"
+        },
+        "text": "Johnson & Johnson's FY2022 revenue rose by {c2} from FY2021.",
+        "unit": "USD",
+        "value": "1168000000.0000"
+      },
+      {
+        "display": "$80.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7133129866998344587",
+          "fact_ids": [
+            7133129866998344587
+          ],
+          "type": "expr"
+        },
+        "text": "Johnson & Johnson's FY2022 revenue as later restated was {c3}.",
+        "unit": "USD",
+        "value": "79990000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "28882b28c910498052fcbdec62fb836e08c88c110aae372f7d0cbc1bc8858e20",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000610430",
+    "input_tokens": 1032,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2148
+  }
+}

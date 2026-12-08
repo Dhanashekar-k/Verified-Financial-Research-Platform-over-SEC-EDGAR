@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CSX Corp had the highest operating income of the four companies in 2023, at {c1} as originally filed [1]. That figure was later restated to {c2} [2]. CSX's net cash provided by operating activities in 2023 was {c3} [3].",
+    "caveats": [
+      "CSX's 2023 operating income was later restated; the figure above is as originally filed and the restated figure is shown separately."
+    ],
+    "claims": [
+      {
+        "display": "$5.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9172034372559396299",
+          "fact_ids": [
+            9172034372559396299
+          ],
+          "type": "expr"
+        },
+        "text": "CSX Corp had 2023 operating income of {c1}, as originally filed.",
+        "unit": "USD",
+        "value": "5561000000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2572110483686403616",
+          "fact_ids": [
+            2572110483686403616
+          ],
+          "type": "expr"
+        },
+        "text": "CSX Corp's restated 2023 operating income is {c2}.",
+        "unit": "USD",
+        "value": "5499000000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2771632983300754067",
+          "fact_ids": [
+            2771632983300754067
+          ],
+          "type": "expr"
+        },
+        "text": "CSX Corp's net cash provided by operating activities in 2023 was {c3}.",
+        "unit": "USD",
+        "value": "5549000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2a5575d96dfaec310cc493b1e9b07adba2af2eb6e0ebcbaec30416bbc76dfc22",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000411030",
+    "input_tokens": 1749,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1207
+  }
+}

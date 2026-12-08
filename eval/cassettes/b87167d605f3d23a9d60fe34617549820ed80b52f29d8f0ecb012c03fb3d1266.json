@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From lowest to highest total liabilities at the end of fiscal 2022: Copart Inc at {c1}, Williams-Sonoma Inc at {c2}, and Home Depot at {c3} [1][2][3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$683.3 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2230374658733455540",
+          "fact_ids": [
+            -2230374658733455540
+          ],
+          "type": "expr"
+        },
+        "text": "Copart Inc total liabilities at the end of fiscal 2022 were {c1}.",
+        "unit": "USD",
+        "value": "683265000"
+      },
+      {
+        "display": "$3.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7730070715411427396",
+          "fact_ids": [
+            7730070715411427396
+          ],
+          "type": "expr"
+        },
+        "text": "Williams-Sonoma Inc total liabilities at the end of fiscal 2022 were {c2}.",
+        "unit": "USD",
+        "value": "2961965000"
+      },
+      {
+        "display": "$74.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8920594076314988807",
+          "fact_ids": [
+            -8920594076314988807
+          ],
+          "type": "expr"
+        },
+        "text": "Home Depot total liabilities at the end of fiscal 2022 were {c3}.",
+        "unit": "USD",
+        "value": "74883000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b87167d605f3d23a9d60fe34617549820ed80b52f29d8f0ecb012c03fb3d1266",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000176080",
+    "input_tokens": 635,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 490
+  }
+}

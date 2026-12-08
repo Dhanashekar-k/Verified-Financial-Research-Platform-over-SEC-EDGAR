@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Only two of the four companies have FY2022 revenue in the material. Airbnb's total revenue for 2022 was $8,399 [1], and S&P Global's revenue for 2022 was $11,181 million [2]. The material has no FY2022 revenue for Corpay or Fidelity National Information Services, so the full ranking from lowest to highest cannot be given.",
+    "caveats": [
+      "Corpay and Fidelity National Information Services FY2022 total revenue are not in the material, so the ranking of all four companies is incomplete.",
+      "Airbnb's table does not state its scale in the passage; the figure is as printed.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001559720-23-000003#8#0141",
+          "quote": "Total revenue | $3,378 | $5,992 | $8,399",
+          "type": "chunk"
+        },
+        "text": "Airbnb's total revenue for 2022 was $8,399, as printed in the filing table.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064040-23-000058#8#0009",
+          "quote": "Revenue | $11,181 | $8,297 | $7,442",
+          "type": "chunk"
+        },
+        "text": "S&P Global's revenue for 2022 was $11,181 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c00f953141182a65ef155fb0593a6099816ecfda36f979492de0994ac63f7d14",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001373630",
+    "input_tokens": 12906,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2826
+  }
+}

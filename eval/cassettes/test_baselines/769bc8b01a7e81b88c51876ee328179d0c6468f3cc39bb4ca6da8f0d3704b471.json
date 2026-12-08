@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Target's net interest expense for fiscal 2023 was $502 million [19]. This is net of interest income, and the passages do not give a separate gross interest expense figure.",
+    "caveats": [
+      "The figure is net interest expense, which nets interest income against interest expense. Gross interest expense is not stated in the passages."
+    ],
+    "claims": [
+      {
+        "display": "$502 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000027419-24-000032#7#0018",
+          "quote": "Net interest expense was $502 million for 2023",
+          "type": "chunk"
+        },
+        "text": "Target's net interest expense was $502 million for fiscal 2023.",
+        "unit": "USD millions",
+        "value": "502"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000027419-24-000032#7#0018",
+          "quote": "partially offset by an increase in interest income",
+          "type": "chunk"
+        },
+        "text": "The $502 million is net interest expense, which is net of interest income; the passages do not report a separate gross interest expense figure.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "769bc8b01a7e81b88c51876ee328179d0c6468f3cc39bb4ca6da8f0d3704b471",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002751735",
+    "input_tokens": 50858,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 766
+  }
+}

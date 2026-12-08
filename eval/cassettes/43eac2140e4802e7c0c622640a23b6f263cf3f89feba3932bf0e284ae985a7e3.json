@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not allow a quick ratio for 3M at June 30, 2023 (Q2 2023) to be computed, so this answer cannot say whether that ratio is healthy. The filing text does describe 3M's liquidity as strong [1]. At June 30, 2023, 3M reported cash, cash equivalents and marketable securities [2] and current liabilities [3]. The quick ratio also needs accounts receivable, which the passages do not report, so no quick ratio is given.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The quick ratio needs accounts receivable at June 30, 2023, which the passages do not report.",
+      "Balances are as of June 30, 2023, the end of Q2 2023.",
+      "The passages show a strong liquidity profile in words but give no quick ratio, so the question is only partly answered."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p70#0000",
+          "quote": "3M maintains a strong liquidity profile.",
+          "type": "chunk"
+        },
+        "text": "3M maintains a strong liquidity profile.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p71#0000",
+          "quote": "At June 30, 2023, 3M had $4.3 billion of cash, cash equivalents and marketable securities",
+          "type": "chunk"
+        },
+        "text": "At June 30, 2023, 3M had $4.3 billion of cash, cash equivalents and marketable securities.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:3M_2023Q2_10Q#p71#0001",
+          "quote": "Less: Current liabilities | 10,936 | 9,523 | 1,413",
+          "type": "chunk"
+        },
+        "text": "Current liabilities at June 30, 2023 were $10,936 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "43eac2140e4802e7c0c622640a23b6f263cf3f89feba3932bf0e284ae985a7e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001391180",
+    "input_tokens": 14702,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2537
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Copart's working capital for fiscal 2023. The only FY2023 working capital figure, $(2,086) million as of May 31, 2023 [2], is not tied to Copart in that passage, and Copart's fiscal year ends July 31.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage 2: working capital of $(2,086) million as of May 31, 2023 (company not named in the passage).",
+        "Passage 1: Copart's fiscal year ends July 31, and it had no material non-cancelable capital expenditure commitments as of July 31, 2025."
+      ],
+      "missing": [
+        "Copart's balance sheet current assets and current liabilities for fiscal year 2023 (year ended July 31, 2023), or a Copart working capital table for that year."
+      ],
+      "reason": "The passages naming Copart (1 and 5) do not report its fiscal 2023 working capital, and passage 2 gives a working capital figure as of May 31, 2023 without naming the company."
+    }
+  },
+  "request_key": "4338d025c698565da12d89a9f7cf44dbf39b8adafc4b75afa48dd5c8ce51e36f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000608585",
+    "input_tokens": 7515,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 862
+  }
+}

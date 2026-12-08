@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not explain why Freeport-McMoRan's SG&A expense changed in 2022. No passage mentions SG&A, and no NUMERIC RESULTS were provided for it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages include the auditor's opinions, the FY2022 consolidated statements of comprehensive income, cash flows and balance sheet, the Schedule II valuation accounts, and the 2023 MD&A overview.",
+        "The 2022 cash flow and balance sheet passages contain no SG&A line."
+      ],
+      "missing": [
+        "The income statement line for SG&A expense for 2022 and 2021.",
+        "The MD&A discussion of operating costs comparing 2022 with 2021, which the FY2023 10-K says is in the FY2022 10-K and is not in the material."
+      ],
+      "reason": "None of the provided passages addresses SG&A expense or explains its 2022 change."
+    }
+  },
+  "request_key": "5f13417e89d63e4501dc71e841a71de2d3677ef9077028f375cbe95da8ba0cdd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001676880",
+    "input_tokens": 29241,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 772
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Union Pacific's revenue did not drop in 2021. It rose by {c1} compared with FY2020 [1], which is growth of {c2} from FY2020 [2]. The filing text attributes part of the increase to fuel surcharges, which rose on higher fuel prices and carloadings [3].",
+    "caveats": [
+      "The question says revenue dropped, but the computed FY2021 change against FY2020 is an increase.",
+      "The growth rate is measured from FY2020.",
+      "The passage explains only the fuel surcharge change and does not fully explain the total revenue change.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": "$2.3 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3740565887352380251 - f:-7484858892873738047",
+          "fact_ids": [
+            -3740565887352380251,
+            -7484858892873738047
+          ],
+          "type": "expr"
+        },
+        "text": "Union Pacific's FY2021 revenue was {c1} higher than FY2020.",
+        "unit": "USD",
+        "value": "2271000000.0000"
+      },
+      {
+        "display": "11.6%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:-3740565887352380251 - f:-7484858892873738047) / f:-7484858892873738047",
+          "fact_ids": [
+            -3740565887352380251,
+            -7484858892873738047
+          ],
+          "type": "expr"
+        },
+        "text": "That is growth of {c2} from FY2020 revenue.",
+        "unit": "ratio",
+        "value": "0.1162647826754722776839195208"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001437749-22-002494#7#0012",
+          "quote": "Fuel surcharge revenue in 2021 increased $0.7 billion as a result of a 49% increase in fuel price and a 4% increase in carloadings",
+          "type": "chunk"
+        },
+        "text": "Fuel surcharge revenue in 2021 increased $0.7 billion as a result of a 49% increase in fuel price and a 4% increase in carloadings.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d975964942a9aca504745e258de2509e83511c493050dfdeb7b2d2d402de2953",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001511430",
+    "input_tokens": 15137,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2931
+  }
+}

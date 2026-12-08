@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix's FY2015 unadjusted EBITDA margin is about 5.43%. Unadjusted EBITDA is operating income of $305.8 million [1] plus depreciation and amortization of $62.3 million from the cash flow statement [2], or about $368.1 million. Divided by revenues of $6.78 billion [3], that gives roughly 5.43%.",
+    "caveats": [
+      "Unadjusted EBITDA uses only the 'Depreciation and amortization of property, equipment and intangibles' line. It excludes the amortization of streaming and DVD content assets, which is much larger and is a cost of revenues for this business."
+    ],
+    "claims": [
+      {
+        "display": "$305.8 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p40",
+          "quote": "Operating income",
+          "type": "chunk"
+        },
+        "text": "Netflix's FY2015 operating income was $305,826 thousand.",
+        "unit": "USD thousands",
+        "value": "305826"
+      },
+      {
+        "display": "$62.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p42",
+          "quote": "Depreciation and amortization of property, equipment and intangibles",
+          "type": "chunk"
+        },
+        "text": "Netflix's FY2015 depreciation and amortization of property, equipment and intangibles, from the cash flow statement, was $62,283 thousand.",
+        "unit": "USD thousands",
+        "value": "62283"
+      },
+      {
+        "display": "$6.78 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p40",
+          "quote": "Revenues",
+          "type": "chunk"
+        },
+        "text": "Netflix's FY2015 revenues were $6,779,511 thousand.",
+        "unit": "USD thousands",
+        "value": "6779511"
+      },
+      {
+        "display": "$368.1 million",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p42",
+          "quote": "Depreciation and amortization of property, equipment and intangibles",
+          "type": "chunk"
+        },
+        "text": "Netflix's FY2015 unadjusted EBITDA was operating income plus depreciation and amortization, $305,826 + $62,283 = $368,109 thousand.",
+        "unit": "USD thousands",
+        "value": "368109"
+      },
+      {
+        "display": "5.43%",
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:NETFLIX_2015_10K#p42",
+          "quote": "Depreciation and amortization of property, equipment and intangibles",
+          "type": "chunk"
+        },
+        "text": "Netflix's FY2015 unadjusted EBITDA margin was unadjusted EBITDA divided by revenues, $368,109 / $6,779,511 = 5.43%.",
+        "unit": "percent",
+        "value": "5.43"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "78b30d5185b2c6f7baf83517f0910e69e51793cfc69b6dcd43fa80f059f7c47d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004566085",
+    "input_tokens": 80065,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2182
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give LabCorp's FY2022 inventory balance or cost of sales, so inventory turnover cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [14] (FY2022 10-K) states revenues of $14,876.8 million and diluted earnings per share of $13.97 for the period ended December 31, 2022.",
+        "Passage [14] also states total operating cash flow of $1,955.9 million for 2022."
+      ],
+      "missing": [
+        "FY2022 inventory balance (beginning and ending, or average) from the balance sheet",
+        "FY2022 cost of sales or cost of revenue from the consolidated statement of operations"
+      ],
+      "reason": "None of the numbered passages report inventory or cost of goods sold for FY2022, which are needed to compute inventory turnover."
+    }
+  },
+  "request_key": "99647ad41b3f32b547bf805435e1290cfe4e5626de5e4ecc7378fd1cb142d46b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000709535",
+    "input_tokens": 11264,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 516
+  }
+}

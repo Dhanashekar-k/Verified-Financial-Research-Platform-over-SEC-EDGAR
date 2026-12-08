@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain a gross profit figure for Bank of America in fiscal 2021, and banks generally do not report one. The closest reported measure is total revenue, net of interest expense, of {c1} million for 2021 [1]. This is a proxy, not gross profit.",
+    "caveats": [
+      "Gross profit is not reported for Bank of America and no cost of revenue fact was found in XBRL, so gross profit could not be computed.",
+      "Total revenue, net of interest expense is a proxy measure and is not equivalent to gross profit.",
+      "read from the filing text, not from XBRL",
+      "Figure is for fiscal 2021 as reported in the 10-K for the year ended December 31, 2021; the figure is in millions."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#8#0009",
+          "quote": "Total revenue, net of interest expense | 89,113 | 85,528 | 91,244",
+          "type": "chunk"
+        },
+        "text": "Total revenue, net of interest expense for 2021 was $89,113 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "13882644c533593047c331a7e47d3f2660bbeb81e5d3804bae674a2c8ace1443",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002175730",
+    "input_tokens": 36048,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1406
+  }
+}

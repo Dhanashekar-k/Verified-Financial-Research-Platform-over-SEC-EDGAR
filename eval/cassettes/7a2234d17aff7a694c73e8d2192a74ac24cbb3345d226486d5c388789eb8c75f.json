@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not contain the figures needed to compute NVR's FY2022 asset turnover, so no turnover value is stated.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages describe NVR's 2022 cash flows from operating, investing and financing activities.",
+        "Passages give NVR's 2022 consolidated effective tax rate and repurchase reserves."
+      ],
+      "missing": [
+        "FY2022 total revenues (net revenue) from XBRL facts",
+        "FY2022 total assets (beginning and ending balances) from XBRL facts"
+      ],
+      "reason": "No claim in the material addresses NVR's FY2022 asset turnover, because the passages give no total revenue or total assets figure for 2022."
+    }
+  },
+  "request_key": "7a2234d17aff7a694c73e8d2192a74ac24cbb3345d226486d5c388789eb8c75f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000932180",
+    "input_tokens": 14412,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 759
+  }
+}

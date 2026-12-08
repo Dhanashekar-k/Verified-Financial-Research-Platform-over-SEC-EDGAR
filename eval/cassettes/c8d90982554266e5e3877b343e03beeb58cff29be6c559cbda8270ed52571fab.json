@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AMD's FY2015 cash flow statement reports depreciation and amortization of 167 (in millions) [1]. Its statement of operations reports FY2015 net revenue of 3,991 (in millions) [2]. The margin itself is not stated because no computed ratio is available in the numeric results.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "D&A to revenue margin was not computed because no XBRL figure was available for either input; the margin is not stated",
+      "FY2015 ended December 26, 2015 (52 weeks)"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p60#0000",
+          "quote": "Depreciation and amortization | 167 | 203 | 236",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization in the FY2015 cash flow statement was 167 (in millions).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2015_10K#p56#0000",
+          "quote": "Net revenue | $ | 3,991  $ | 5,506  $ | 5,299",
+          "type": "chunk"
+        },
+        "text": "Net revenue for FY2015 was 3,991 (in millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c8d90982554266e5e3877b343e03beeb58cff29be6c559cbda8270ed52571fab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001495435",
+    "input_tokens": 20698,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1767
+  }
+}

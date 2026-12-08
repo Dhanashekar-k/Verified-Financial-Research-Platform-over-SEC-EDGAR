@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain the PP&E balances needed for this ratio, so I cannot compute the FY2018 fixed asset turnover.",
+    "caveats": [
+      "Revenue is stated as total revenues; no XBRL-derived PP&E figure was provided."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FY2018 total revenues of $194,579 million appear in the quarterly financial information table (fb:CVSHEALTH_2018_10K#p374#0000)."
+      ],
+      "missing": [
+        "Net property, plant and equipment at December 31, 2017 from the consolidated balance sheet",
+        "Net property, plant and equipment at December 31, 2018 from the consolidated balance sheet"
+      ],
+      "reason": "The passages give FY2018 total revenues but no net property, plant and equipment balances for December 31, 2017 or 2018, so the average PP&E denominator cannot be determined."
+    }
+  },
+  "request_key": "f0c013628d7ef9b9cce946bd3946e716b6519cfe6c0e174767fa9405876cb1ac",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001041330",
+    "input_tokens": 16300,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 818
+  }
+}

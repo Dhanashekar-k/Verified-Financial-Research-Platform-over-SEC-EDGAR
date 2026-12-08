@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None of them names Newmont Corp /DE/ or reports quarterly (Q1) income tax expense for 2022 or 2023. The closest item is an annual figure for an unnamed company in [12], which is not the requested period or company.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [12] reports annual income tax expense of $625,545 thousand for 2023 versus $477,771 thousand for 2022, a 30.9% change, but it is annual, not quarterly, and does not name Newmont."
+      ],
+      "missing": [
+        "Newmont Corp /DE/ quarterly income tax expense for Q1 2022 and Q1 2023, e.g., from its 10-Q filings for those quarters."
+      ],
+      "reason": "The passages contain no Q1 2022 or Q1 2023 income tax expense figures and do not identify Newmont Corp /DE/ as the company reporting any income tax expense."
+    }
+  },
+  "request_key": "855ce47649858ad42feac0cae434e0c841f4c61cfa168194ac8ae95f4325b46c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000411535",
+    "input_tokens": 4609,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 655
+  }
+}

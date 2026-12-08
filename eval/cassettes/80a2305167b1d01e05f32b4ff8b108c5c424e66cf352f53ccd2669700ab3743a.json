@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco had the highest net cash provided by operating activities of the three in fiscal year 2023, at $2.9 billion [1]. Sysco's total stockholders' equity at the end of fiscal year 2023 was $2.0 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7237626144651123771",
+          "fact_ids": [
+            -7237626144651123771
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco's net cash provided by operating activities in FY2023 was $2.9 billion, the highest of Sysco, Genuine Parts, and Henry Schein.",
+        "unit": "USD",
+        "value": "2867602000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1204148044779134244",
+          "fact_ids": [
+            1204148044779134244
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco's total stockholders' equity at the end of FY2023 was $2.0 billion.",
+        "unit": "USD",
+        "value": "2008622000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "80a2305167b1d01e05f32b4ff8b108c5c424e66cf352f53ccd2669700ab3743a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000298385",
+    "input_tokens": 1222,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 874
+  }
+}

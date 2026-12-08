@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Alphabet Inc. had the highest FY2022 revenue of the three companies, at $282.8 billion [1]. Its inventory at FY2022 year end was $2.7 billion [2].",
+    "caveats": [
+      "No FY2022 inventory figure was found for GoDaddy Inc. or Equifax Inc. (no InventoryNet fact), so the comparison covers Alphabet only."
+    ],
+    "claims": [
+      {
+        "display": "$282.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3842187955494151495",
+          "fact_ids": [
+            -3842187955494151495
+          ],
+          "type": "expr"
+        },
+        "text": "Alphabet Inc. FY2022 revenue was $282.8 billion, the highest of GDDY, GOOGL and EFX.",
+        "unit": "USD",
+        "value": "282836000000.0000"
+      },
+      {
+        "display": "$2.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6416412605632968001",
+          "fact_ids": [
+            6416412605632968001
+          ],
+          "type": "expr"
+        },
+        "text": "Alphabet Inc. inventory at FY2022 year end was $2.7 billion.",
+        "unit": "USD",
+        "value": "2670000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "74906029ee641279d8e60cdafa97998df486ad0290b1341724482b4a8d3faf8b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000292835",
+    "input_tokens": 946,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 907
+  }
+}

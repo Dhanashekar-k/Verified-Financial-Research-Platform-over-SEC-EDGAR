@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not support an answer on whether Adobe's free cash flow conversion improved as of FY2022.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages state net cash provided by operating activities of $7.84 billion for fiscal 2022 (chunk fb:ADOBE_2022_10K#p47#0000).",
+        "The cash flow statement shows purchases of property and equipment of $442 million in 2022 and $348 million in 2021 (chunk 0000796343-23-000007#8#0015).",
+        "The income statement shows net income of $4,756 million in 2022 and $4,822 million in 2021 (chunk 0000796343-23-000007#8#0006)."
+      ],
+      "missing": [
+        "Free cash flow (operating cash flow less purchases of property and equipment) and net income for FY2021 and FY2022, computed from XBRL facts, so that conversion can be compared across the two years."
+      ],
+      "reason": "No computed figure or passage addresses free cash flow conversion, and no passage states free cash flow or a conversion ratio for either year."
+    }
+  },
+  "request_key": "6ed0a8ef903dc129aa784bda59fe869d595c5fc9e481553eeb012820eea3e05e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001404235",
+    "input_tokens": 22439,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1054
+  }
+}

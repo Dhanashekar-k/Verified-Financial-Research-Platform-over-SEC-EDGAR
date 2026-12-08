@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of professional services and other revenues fell in fiscal 2023 [1]. The decrease was primarily due to lower contracted third-party partner spend and decreased headcount, which reduced personnel-related costs [2]. Cost of subscription revenues rose over the same year [3], so total cost of revenues did not fall.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The question's premise is not supported: the passages show that total cost of revenues did not fall in fiscal 2023, because the subscription cost increase was larger than the professional services decrease.",
+      "The passages do not state a total cost of revenues figure for fiscal 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "Cost of professional services and other revenues decreased by $71 million for the year ended December 31, 2023 as compared to the prior year",
+          "type": "chunk"
+        },
+        "text": "Cost of professional services and other revenues decreased by $71 million for the year ended December 31, 2023 as compared to the prior year.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0024",
+          "quote": "The decrease was primarily due to a decrease in contracted third-party partners spend and decreased headcount resulting in a decrease in personnel-related costs, including stock-based compensation.",
+          "type": "chunk"
+        },
+        "text": "The decrease was primarily due to a decrease in contracted third-party partners spend and decreased headcount resulting in a decrease in personnel-related costs, including stock-based compensation.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001373715-24-000030#7#0000",
+          "quote": "Cost of subscription revenues increased by $419 million for the year ended December 31, 2023",
+          "type": "chunk"
+        },
+        "text": "Cost of subscription revenues increased by $419 million for the year ended December 31, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "92b72985d284016d08f89f1b71d2ecfc48c6428026b555b8bc374d529f717e9b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001698430",
+    "input_tokens": 18952,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2916
+  }
+}

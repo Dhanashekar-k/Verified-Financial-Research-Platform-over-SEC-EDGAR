@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Iron Mountain's FY2021 10-K describes two foreign-currency hedging tools. First, cross-currency swaps designated as net investment hedges hedge the exchange-rate variability between the U.S. dollar and the Euro, including certain Euro-denominated subsidiaries [8][16]. Second, it uses foreign exchange currency forward contracts on occasion to hedge exposures in certain foreign currencies, but none are designated as hedges, and it had no outstanding forward contracts at December 31, 2021 or 2020 [1]. On local-currency debt, the FY2021 filing shows a 140.0 million British pound sterling revolving facility for UK borrowers [17] and a Canadian dollar subfacility under the Revolving Credit Facility [4]. The passages do not state that these borrowings were used to hedge currency risk in FY2021. The FY2020 10-K describes using foreign-currency borrowings for that purpose, but that filing is not the one asked about [2].",
+    "caveats": [
+      "The FY2021 passages do not explicitly say that local-currency debt was used as a currency hedge; that description appears in the FY2020 10-K passage, not the FY2021 filing.",
+      "The cross-currency swap passage in the FY2021 filing is truncated, so its full terms are not available."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0122",
+          "quote": "cross-currency swap agreements (which are designated as net investment hedges)",
+          "type": "chunk"
+        },
+        "text": "Iron Mountain designated cross-currency swap agreements as net investment hedges to hedge the variability of exchange rates between the U.S. dollar and the Euro, including certain Euro-denominated subsidiaries.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#15#0124",
+          "quote": "We have not designated any of these forward contracts as hedges.",
+          "type": "chunk"
+        },
+        "text": "Iron Mountain entered into foreign exchange currency forward contracts on occasion to hedge exposures in certain foreign currencies, but did not designate them as hedges, and had no outstanding forward contracts at December 31, 2021 or 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001020569-22-000035#7#0076",
+          "quote": "Iron Mountain (UK) PLC and Iron Mountain (UK) Data Centre Limited (collectively, the \"UK Borrowers\") have a 140.0 million British pounds sterling Revolving Credit Facility",
+          "type": "chunk"
+        },
+        "text": "At December 31, 2021, Iron Mountain had foreign-currency borrowings including a 140.0 million British pound sterling revolving credit facility for its UK borrowers; the passages do not state that these were used as a hedge in FY2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "67c3d197cd0e3fc1e4d779e3aec6c2a52e152638c5658438f4a57ad50d717a9c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001590635",
+    "input_tokens": 14451,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3403
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2025 10-K passages name three companies Pfizer acquired: Metsera [1], Seagen [2], and Hospira [3]. The figures are for fiscal year 2025, the period read from 'last year'.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Seagen and Hospira were acquired in earlier periods (December 2023 and September 2015), not in FY2025",
+      "The passages mention other acquired businesses, such as Warner-Lambert and Pharmacia, but these were not chosen as the three main acquisitions"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000078003-26-000026#8#0047",
+          "quote": "we acquired Metsera, a clinical-stage biopharmaceutical company",
+          "type": "chunk"
+        },
+        "text": "Pfizer acquired Metsera, a clinical-stage biopharmaceutical company.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-26-000026#8#0024",
+          "quote": "we completed the acquisition of Seagen",
+          "type": "chunk"
+        },
+        "text": "Pfizer completed the acquisition of Seagen.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-26-000026#8#0206",
+          "quote": "Hospira is a wholly-owned subsidiary that we acquired in September 2015",
+          "type": "chunk"
+        },
+        "text": "Pfizer acquired Hospira, which is a wholly-owned subsidiary.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2368d35a74793cb93523616856be5cb8934c6898ef1b35cbd5dd9ce1883c62d8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001733335",
+    "input_tokens": 24601,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1938
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "RTX's asset turnover for fiscal 2022 was about {c1} [1], calculated as 2022 revenue divided by the average of total assets at December 31, 2021 and December 31, 2022.",
+    "caveats": [
+      "Fiscal 2022 revenue is not reported directly in the passages; it is derived from 2022 selling, general and administrative expenses divided by the stated percentage of net sales (8.4%, rounded), so the result is approximate.",
+      "Average total assets use the December 31, 2021 total of $161,404 million and the December 31, 2022 total of $158,864 million.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2/((x3+x4)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0000101829-23-000009#7#0028",
+              "fact_id": null,
+              "number": "5,663",
+              "quote": "Selling, general and administrative | $5,663 | $5,224 | $5,540",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000101829-23-000009#7#0028",
+              "fact_id": null,
+              "number": "8.4",
+              "quote": "Percentage of net sales | 8.4% | 8.1% | 9.8%",
+              "ref": "x2",
+              "scale": "percent"
+            },
+            {
+              "chunk_id": "0000101829-23-000009#8#0015",
+              "fact_id": null,
+              "number": "158,864",
+              "quote": "Total assets | $158,864 | $161,404",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000101829-23-000009#8#0015",
+              "fact_id": null,
+              "number": "161,404",
+              "quote": "Total assets | $158,864 | $161,404",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "RTX asset turnover for fiscal 2022 is about {c1}, net sales divided by average total assets",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "76b5271656d582f2fc6feb2163bc0925842f267b70b19b5aef6c6508e2f06f4d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001934580",
+    "input_tokens": 22995,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3052
+  }
+}

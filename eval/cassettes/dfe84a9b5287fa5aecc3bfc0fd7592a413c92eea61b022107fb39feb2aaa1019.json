@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'it' as the same company the previous answer identified, now for fiscal 2022, a year earlier than fiscal 2023."
+    ],
+    "companies": [
+      {
+        "cik": 909832,
+        "mention": "COSTCO WHOLESALE CORP /NEW"
+      },
+      {
+        "cik": 27419,
+        "mention": "TARGET CORP"
+      },
+      {
+        "cik": 1690820,
+        "mention": "CARVANA CO."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "dfe84a9b5287fa5aecc3bfc0fd7592a413c92eea61b022107fb39feb2aaa1019",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000170770",
+    "input_tokens": 273,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 503
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ciena had more cash and cash equivalents at the end of fiscal 2022. Ciena reported $994.4 million [1] and Axon Enterprise reported $353.7 million [2], a difference of $640.7 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$994.4 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1156468102999134236",
+          "fact_ids": [
+            -1156468102999134236
+          ],
+          "type": "expr"
+        },
+        "text": "Ciena Corp cash and cash equivalents at the end of fiscal 2022",
+        "unit": "USD",
+        "value": "994352000.0000"
+      },
+      {
+        "display": "$353.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-33907040045662607",
+          "fact_ids": [
+            -33907040045662607
+          ],
+          "type": "expr"
+        },
+        "text": "Axon Enterprise cash and cash equivalents at the end of fiscal 2022",
+        "unit": "USD",
+        "value": "353684000.0000"
+      },
+      {
+        "display": "$640.7 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1156468102999134236 - f:-33907040045662607",
+          "fact_ids": [
+            -1156468102999134236,
+            -33907040045662607
+          ],
+          "type": "expr"
+        },
+        "text": "Ciena had $640.7 million more cash and cash equivalents than Axon Enterprise at the end of fiscal 2022",
+        "unit": "USD",
+        "value": "640668000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "635c9b88f22621a8f41cc371b6e83f6ed98ae19f9a89feb560b6396afd3dc8e4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000270235",
+    "input_tokens": 634,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 879
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's total net sales grew {c1} from FY2016 to FY2017, measured against FY2016 as the base year [1].",
+    "caveats": [
+      "No FY2016 value was available from XBRL facts, so the change was computed from total net sales as printed in the Consolidated Statements of Operations, read from the filing text, not from XBRL.",
+      "Growth is measured from FY2016 total net sales as reported in the FY2017 10-K; no restatement was identified."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "177,866",
+              "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMAZON_2017_10K#p38#0000",
+              "fact_id": null,
+              "number": "135,987",
+              "quote": "Total net sales | 107,006 | 135,987 | 177,866",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Year-over-year change in total net sales from FY2016 to FY2017 was {c1} percent.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9f5f31b8ed4c924155d65cef2aee8c6d3f57335e845cffc97160d640a4dc1818",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001158630",
+    "input_tokens": 15246,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1498
+  }
+}

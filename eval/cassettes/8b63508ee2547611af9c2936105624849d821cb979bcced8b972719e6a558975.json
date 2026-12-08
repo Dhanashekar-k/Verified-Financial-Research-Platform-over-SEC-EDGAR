@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2020 free cash flow, defined as cash from operations minus capex, was $3.2 billion [1].",
+    "caveats": [
+      "The computed result is reported in USD billions; it was not converted to USD millions."
+    ],
+    "claims": [
+      {
+        "display": "$3.2 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:9201844680021019737 - f:-8510932823330057845",
+          "fact_ids": [
+            9201844680021019737,
+            -8510932823330057845
+          ],
+          "type": "expr"
+        },
+        "text": "General Mills' FY2020 free cash flow (cash from operations minus capex) was $3.2 billion.",
+        "unit": "USD",
+        "value": "3215400000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8b63508ee2547611af9c2936105624849d821cb979bcced8b972719e6a558975",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000234485",
+    "input_tokens": 299,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 803
+  }
+}

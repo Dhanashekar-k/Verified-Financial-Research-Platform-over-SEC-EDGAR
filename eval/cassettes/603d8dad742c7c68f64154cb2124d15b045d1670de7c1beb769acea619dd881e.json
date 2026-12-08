@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not give Meta's income tax expense for the fourth quarter of 2022.",
+    "caveats": [
+      "The passages give only full-year 2022 tax figures, not quarterly ones."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Effective tax rate was 19.5% for the year ended December 31, 2022.",
+        "Net income was $23.20 billion for the year ended December 31, 2022.",
+        "The provision for income taxes in 2022 decreased $2.29 billion, or 29%, compared to 2021."
+      ],
+      "missing": [
+        "Income tax expense for the three months ended December 31, 2022 (fourth quarter), from the quarterly results or income statement by quarter."
+      ],
+      "reason": "None of the passages reports a fourth-quarter 2022 income tax expense figure, so the question cannot be answered from the material."
+    }
+  },
+  "request_key": "603d8dad742c7c68f64154cb2124d15b045d1670de7c1beb769acea619dd881e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000657430",
+    "input_tokens": 9667,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 609
+  }
+}

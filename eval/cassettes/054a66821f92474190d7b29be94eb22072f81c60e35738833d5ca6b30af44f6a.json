@@ -1,0 +1,123 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Prudential's FY2024 10-K says changes in equity prices may affect other items beyond the direct value of its equity holdings [1]. Those items include asset-based fees earned on assets under management or contractholder account value [2] and its net exposure to the guarantees provided under certain products [3]. The company manages equity price risk against benchmarks in its respective markets [4]. It estimates equity risk from a hypothetical 10% decline in equity benchmark market levels [5]. That estimate reflects only the direct effect on fair value and excludes changes in asset-based fees recognized as revenue [6]. It also does not capture basis risk between hedging instruments and the living benefit features they hedge [7].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not include the net estimated potential loss table for December 31, 2024 and 2023, so no dollar sensitivity figures are stated",
+      "The passages for the FY2024 filing do not include the opening paragraph describing the sources of equity risk, so this answer relies on the bullet list and benchmark passages only"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "Additionally, changes in equity prices may impact other items including, but not limited to, the following:",
+          "type": "chunk"
+        },
+        "text": "The company says changes in equity prices may impact other items, including the following.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "Asset-based fees earned on assets under management or contractholder account value",
+          "type": "chunk"
+        },
+        "text": "Asset-based fees earned on assets under management or contractholder account value are one item affected by equity prices.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "Net exposure to the guarantees provided under certain products",
+          "type": "chunk"
+        },
+        "text": "Net exposure to the guarantees provided under certain products is another item affected by equity prices.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "We manage equity price risk against benchmarks in respective markets.",
+          "type": "chunk"
+        },
+        "text": "The company manages equity price risk against benchmarks in respective markets.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "We estimate our equity risk from a hypothetical 10% decline in equity benchmark market levels.",
+          "type": "chunk"
+        },
+        "text": "The company estimates its equity risk from a hypothetical 10% decline in equity benchmark market levels.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "These scenarios consider only the direct impact on fair value of declines in equity benchmark market levels and not changes in asset-based fees recognized as revenue",
+          "type": "chunk"
+        },
+        "text": "The scenarios consider only the direct impact on fair value of declines and not changes in asset-based fees recognized as revenue.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001137774-25-000044#7A#0007",
+          "quote": "The impact of basis risk could result in larger differences between the change in fair value of the equity-based derivatives and the related living benefit features in comparison to these scenarios.",
+          "type": "chunk"
+        },
+        "text": "Basis risk could produce larger differences between the change in fair value of the equity-based derivatives and the related living benefit features than the scenarios show.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "054a66821f92474190d7b29be94eb22072f81c60e35738833d5ca6b30af44f6a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002820335",
+    "input_tokens": 34746,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4257
+  }
+}

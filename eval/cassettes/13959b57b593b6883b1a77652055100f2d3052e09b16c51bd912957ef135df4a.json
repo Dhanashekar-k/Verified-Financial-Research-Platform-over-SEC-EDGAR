@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not contain the figures needed to compute TE Connectivity's fiscal 2023 asset turnover.",
+    "caveats": [
+      "The guarantor balance sheet excludes non-guarantor subsidiaries and was not used as a substitute for consolidated total assets."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Fiscal 2023 net sales decreased 1.5% from fiscal 2022 levels, with organic net sales up 1.0%.",
+        "Fiscal 2023 net cash provided by operating activities was $3,132 million.",
+        "Fiscal 2023 capital expenditures were $732 million.",
+        "A summarized balance sheet for fiscal year end 2023 covers only the combined guarantor group (TE Connectivity Ltd., TE Connectivity Switzerland Ltd., and TEGSA), excluding non-guarantor subsidiaries: total current assets $1,632 million and total noncurrent assets $2,857 million. This is not consolidated total assets."
+      ],
+      "missing": [
+        "Consolidated fiscal 2023 net sales in dollars.",
+        "Consolidated total assets at the end of fiscal 2022 and at the end of fiscal 2023."
+      ],
+      "reason": "No passage gives TE Connectivity's consolidated fiscal 2023 revenue in dollars or its total assets at the beginning and end of fiscal 2023, so the asset turnover ratio cannot be calculated."
+    }
+  },
+  "request_key": "13959b57b593b6883b1a77652055100f2d3052e09b16c51bd912957ef135df4a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001069880",
+    "input_tokens": 16126,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 967
+  }
+}

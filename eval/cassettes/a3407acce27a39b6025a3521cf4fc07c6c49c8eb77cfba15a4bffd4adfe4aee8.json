@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cboe Global Markets had the higher cost of revenue in fiscal year 2022, at $2.2 billion [1], compared with $863.0 million for Healthpeak Properties [2]. The difference is $1.4 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:738402256452733026",
+          "fact_ids": [
+            738402256452733026
+          ],
+          "type": "expr"
+        },
+        "text": "Cboe Global Markets, Inc.'s cost of revenue in FY2022 was $2.2 billion.",
+        "unit": "USD",
+        "value": "2216800000.0000"
+      },
+      {
+        "display": "$863.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3463875657635456433",
+          "fact_ids": [
+            -3463875657635456433
+          ],
+          "type": "expr"
+        },
+        "text": "HEALTHPEAK PROPERTIES, INC.'s cost of revenue in FY2022 was $863.0 million.",
+        "unit": "USD",
+        "value": "862991000.0000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:738402256452733026 - f:-3463875657635456433",
+          "fact_ids": [
+            738402256452733026,
+            -3463875657635456433
+          ],
+          "type": "expr"
+        },
+        "text": "Cboe Global Markets' FY2022 cost of revenue was $1.4 billion higher than Healthpeak Properties' FY2022 cost of revenue.",
+        "unit": "USD",
+        "value": "1353809000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a3407acce27a39b6025a3521cf4fc07c6c49c8eb77cfba15a4bffd4adfe4aee8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000300785",
+    "input_tokens": 695,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 989
+  }
+}

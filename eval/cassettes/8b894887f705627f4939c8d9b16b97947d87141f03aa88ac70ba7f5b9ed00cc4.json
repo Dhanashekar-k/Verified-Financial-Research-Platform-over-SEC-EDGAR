@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's FY2022 unadjusted EBITDA (unadjusted operating income plus depreciation and amortization) is {c1} in USD millions [1]. Capex for FY2022 is not available in the provided figures, so EBITDA less capex cannot be stated.",
+    "caveats": [
+      "Capex (PaymentsToAcquirePropertyPlantAndEquipment) for FY2022 was not found, so EBITDA less capex is not computed.",
+      "Unadjusted EBITDA uses operating income and depreciation and amortization from the income statement and cash flow statement only."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 + x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -6135952916673145658,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 6407779380207733126,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Unadjusted EBITDA for PepsiCo in FY2022 is {c1} USD millions, computed as unadjusted operating income plus depreciation and amortization.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8b894887f705627f4939c8d9b16b97947d87141f03aa88ac70ba7f5b9ed00cc4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000309730",
+    "input_tokens": 598,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1032
+  }
+}

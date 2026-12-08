@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'the amount and the percent' as the dollar change in operating income, with the percentage change reported alongside it."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "QUANTA SERVICES, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "f238a3a88dabb95296def360b057421b048283ac0f2cd7a015cbd4969cb3ad20",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000129295",
+    "input_tokens": 60,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 384
+  }
+}

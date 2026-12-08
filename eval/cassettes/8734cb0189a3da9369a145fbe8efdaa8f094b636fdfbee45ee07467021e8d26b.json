@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read unadjusted EBITDA as operating income plus depreciation and amortization from the cash flow statement, in USD millions."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "American Water Works"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income",
+      "depreciation_amortization"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "8734cb0189a3da9369a145fbe8efdaa8f094b636fdfbee45ee07467021e8d26b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000155245",
+    "input_tokens": 84,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 483
+  }
+}

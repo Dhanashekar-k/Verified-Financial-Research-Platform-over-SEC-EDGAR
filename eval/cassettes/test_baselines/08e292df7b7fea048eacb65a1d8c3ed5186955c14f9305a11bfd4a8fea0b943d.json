@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2022 retention ratio for General Mills is about 0.54. Using dividends paid of $1,244.5 million [27][49] and net earnings attributable to General Mills of $2,707.3 million [45], the calculation is 1 \u2212 (1,244.5 / 2,707.3) = 0.54, or about 54%.",
+    "caveats": [
+      "Dividends paid uses the cash flow statement figure of $1,244.5 million; the net earnings figure is $2,707.3 million, the net earnings attributable to General Mills from the income statement."
+    ],
+    "claims": [
+      {
+        "display": "0.54",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2022_10K#p27",
+          "quote": "Dividends paid in fiscal 2022 totaled $1,244 million",
+          "type": "chunk"
+        },
+        "text": "General Mills' FY2022 retention ratio, computed as 1 minus total cash dividends paid divided by net earnings attributable to General Mills, is 0.54.",
+        "unit": "ratio",
+        "value": "0.54"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "08e292df7b7fea048eacb65a1d8c3ed5186955c14f9305a11bfd4a8fea0b943d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.040846675",
+    "input_tokens": 155695,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1469
+  }
+}

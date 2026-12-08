@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's FY2017 operating cash flow ratio, calculated as cash from operations divided by total current liabilities, is {c1} [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating cash flow is the rounded figure of $2.91 billion stated in the fiscal 2017 filing text, so the ratio is approximate.",
+      "Total current liabilities are as of December 1, 2017 (fiscal 2017 year end)."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:ADOBE_2017_10K#p49#0001",
+              "fact_id": null,
+              "number": "2.91",
+              "quote": "net cash provided by operating activities of $2.91 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2017_10K#p57#0000",
+              "fact_id": null,
+              "number": "3,527,457",
+              "quote": "Total current liabilities | 3,527,457",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Operating cash flow ratio for fiscal 2017: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "23f44f5d1af216dc8d4e7c0c58235a83c699e354f9bd3fa7618adbab4649935d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001468130",
+    "input_tokens": 15601,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2665
+  }
+}

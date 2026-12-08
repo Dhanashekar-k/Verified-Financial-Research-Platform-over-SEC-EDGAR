@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2022 retention ratio is {c1} [1], computed as 1 minus total dividends paid divided by net earnings attributable to General Mills. The dividend figure is the rounded $1.2 billion from the MD&A text, not an exact cash flow statement amount.",
+    "caveats": [
+      "Dividends paid are the rounded MD&A figure of $1.2 billion; the exact dividends paid line from the cash flow statement was not in the material, so the two-decimal result is approximate.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": null,
+          "expr": "1 - x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:GENERALMILLS_2022_10K#p18#0000",
+              "fact_id": null,
+              "number": "1.2",
+              "quote": "dividends totaling $1.2 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "fb:GENERALMILLS_2022_10K#p45#0000",
+              "fact_id": null,
+              "number": "2,707.3",
+              "quote": "Net earnings attributable to General Mills | $ | 2,707.3",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2022 retention ratio of General Mills: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "89bf7a464f4c9e6051f04fcb0d6c9c4ab80b5e2b4d0b80c1914b03e544c1eb4d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002583430",
+    "input_tokens": 31127,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4021
+  }
+}

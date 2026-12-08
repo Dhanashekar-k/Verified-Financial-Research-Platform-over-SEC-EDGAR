@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not state an inventory figure for Host Hotels & Resorts for fiscal year 2022, so no inventory amount is given.",
+    "caveats": [
+      "No InventoryNet fact exists for FY2022 for Host Hotels & Resorts, Inc."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The Host Hotels & Resorts, L.P. consolidated balance sheet as of December 31, 2022 lists property and equipment, right-of-use assets, due from managers, notes receivable, other assets and cash, with no inventory line.",
+        "The Host Hotels & Resorts, Inc. consolidated statements of operations and cash flows for 2022 contain no inventory item."
+      ],
+      "missing": [
+        "An inventory balance for December 31, 2022 reported in the consolidated balance sheet or a related note, or an XBRL InventoryNet fact for FY2022."
+      ],
+      "reason": "No passage or numeric result in the material reports an inventory amount for fiscal year 2022, and the XBRL InventoryNet fact is absent."
+    }
+  },
+  "request_key": "c51a8bbf6cdd73a1cba8998e48997794aaec6fbaaa877ad0871eaa29ee25eef5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001352535",
+    "input_tokens": 22975,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 740
+  }
+}

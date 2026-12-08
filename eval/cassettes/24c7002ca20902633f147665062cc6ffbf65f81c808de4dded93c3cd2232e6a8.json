@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give Entergy Corporation's working capital for fiscal year 2021.",
+    "caveats": [
+      "Subsidiary balance sheets were not used as a substitute for the parent company's working capital."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages include balance sheets and cash flow statements for individual Entergy subsidiaries, such as Entergy Texas, Entergy Arkansas, Entergy Louisiana, Entergy Mississippi, Entergy New Orleans and System Energy Resources.",
+        "Passages discuss money pool activity, working capital purposes of fuel and purchased power costs, and changes in working capital accounts in cash flow statements for the subsidiaries."
+      ],
+      "missing": [
+        "Entergy Corporation consolidated balance sheet for fiscal year 2021 with total current assets and total current liabilities.",
+        "Any XBRL-derived working capital figure for Entergy Corporation for fiscal year 2021."
+      ],
+      "reason": "None of the passages gives Entergy Corporation's consolidated current assets or current liabilities, so its fiscal 2021 working capital cannot be computed from the material."
+    }
+  },
+  "request_key": "24c7002ca20902633f147665062cc6ffbf65f81c808de4dded93c3cd2232e6a8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002038130",
+    "input_tokens": 35486,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 968
+  }
+}

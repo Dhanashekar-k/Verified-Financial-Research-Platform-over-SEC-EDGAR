@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain FY2023 interest expense figures for CVS Health, Costco, Target, Tractor Supply, or Home Depot, so a ranking cannot be built from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "CVS Health's FY2023 10-K passage reports a store impairment charge of approximately $1.4 billion in Q4 2021, not interest expense [17].",
+        "Costco's FY2023 and FY2024 Note 1 passages give warehouse counts and fiscal year dates only [8][9].",
+        "The Home Depot passage covers fiscal year definitions and accounting policies only [20]."
+      ],
+      "missing": [
+        "FY2023 interest expense (income statement line item) for CVS Health Corporation",
+        "FY2023 interest expense for Costco Wholesale Corporation",
+        "FY2023 interest expense for Target Corporation",
+        "FY2023 interest expense for Tractor Supply Co",
+        "FY2023 interest expense for The Home Depot, Inc."
+      ],
+      "reason": "None of the passages report interest expense for any of the five companies in fiscal year 2023, and no passage covers Target or Tractor Supply financials at all."
+    }
+  },
+  "request_key": "566e4937d7769bcddef1c42a249273d2f8e710c020f0a6d17c264bea22c8cd3b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000685035",
+    "input_tokens": 10659,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 539
+  }
+}

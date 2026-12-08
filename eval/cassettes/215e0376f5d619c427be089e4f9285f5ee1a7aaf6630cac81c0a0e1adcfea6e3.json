@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix's R&D spend for fiscal 2020 is reported as its 'Technology and development' expense, which was $1,829,600 thousand [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Netflix does not label a separate R&D line; 'Technology and development' is the line treated as R&D spend",
+      "Figure is as reported in thousands of USD"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001065280-21-000040#7#0017",
+          "quote": "Technology and development | $1,829,600 | $1,545,149 | $1,221,814 | $284,451 | 18%",
+          "type": "chunk"
+        },
+        "text": "Technology and development expense for 2020 was $1,829,600 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "215e0376f5d619c427be089e4f9285f5ee1a7aaf6630cac81c0a0e1adcfea6e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001242680",
+    "input_tokens": 17202,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1443
+  }
+}

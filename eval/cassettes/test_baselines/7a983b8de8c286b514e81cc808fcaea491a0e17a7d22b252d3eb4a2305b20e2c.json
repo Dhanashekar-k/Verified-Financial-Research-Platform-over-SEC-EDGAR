@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2023, one filer's SG&A ratio fell 30 basis points to 52.9% from 53.2%, which the filing attributes to operating leverage on higher net revenues [20]. A separate filer reported that SG&A as a percent of net sales decreased in 2023, driven by a gain on the sale of its dental local anesthetic business worth 0.7%, partly offset by restructuring charges of 0.5% [22].",
+    "caveats": [
+      "The two passages come from different filers, and the first passage's metadata lists a FY2022 filing although its text describes fiscal 2023 results. The passages do not name the company, so the two explanations may not describe the same company."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001037038-23-000015#7#0036",
+          "quote": "The 30 basis point decline was driven by operating leverage on higher net revenues.",
+          "type": "chunk"
+        },
+        "text": "In fiscal 2023, SG&A as a percentage of net revenues fell because of operating leverage on higher net revenues.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "52.9%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001037038-23-000015#7#0036",
+          "quote": "SG&A expenses as a percentage of net revenues decreased to 52.9% in Fiscal 2023 from 53.2% in Fiscal 2022.",
+          "type": "chunk"
+        },
+        "text": "SG&A expenses as a percentage of net revenues decreased to 52.9% in fiscal 2023 from 53.2% in fiscal 2022.",
+        "unit": "percent",
+        "value": "52.9"
+      },
+      {
+        "display": "0.7%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001964738-25-000019#7#0013",
+          "quote": "the gain related to the sale of the Company\u2019s dental local anesthetic business of 0.7%",
+          "type": "chunk"
+        },
+        "text": "A gain on the sale of the dental local anesthetic business lowered SG&A as a percent of net sales by 0.7% in 2023.",
+        "unit": "percent",
+        "value": "0.7"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001964738-25-000019#7#0013",
+          "quote": "partially offset by higher expense due to restructuring charges of 0.5%",
+          "type": "chunk"
+        },
+        "text": "Higher restructuring charges partly offset the 2023 decrease in SG&A as a percent of net sales, adding 0.5%.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7a983b8de8c286b514e81cc808fcaea491a0e17a7d22b252d3eb4a2305b20e2c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000909385",
+    "input_tokens": 8026,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1963
+  }
+}

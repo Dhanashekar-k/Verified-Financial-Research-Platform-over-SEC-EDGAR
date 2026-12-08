@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Income tax expense decreased by {c1} from fiscal 2022 to fiscal 2023 [1], based on the income tax table in the filing text.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "no XBRL figure was computed for this measure; the change is calculated from the income tax expense amounts in the filing's rate reconciliation table, which are stated in millions"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1 - x2) / x2",
+          "inputs": [
+            {
+              "chunk_id": "0002011641-24-000005#8#0052",
+              "fact_id": null,
+              "number": "575",
+              "quote": "Income tax expense | $729 | 29.6% | $575 | 23.3% | $609 | 22.5%",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0002011641-24-000005#8#0052",
+              "fact_id": null,
+              "number": "609",
+              "quote": "Income tax expense | $729 | 29.6% | $575 | 23.3% | $609 | 22.5%",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Income tax expense changed by {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a3a6ade5941627b1fa0c42c20bbfda5beb25ca377127d1044f9b2ead827651d9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001198180",
+    "input_tokens": 15622,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1581
+  }
+}

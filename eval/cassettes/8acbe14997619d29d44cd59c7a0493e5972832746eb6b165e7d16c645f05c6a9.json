@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At FY2022, Viatris Inc. held {c1} in cash and cash equivalents and AXON ENTERPRISE, INC. held {c2}, so the gap between the first and last companies listed is {c3} [1][2][3].",
+    "caveats": [
+      "'First' and 'last' are taken as the companies in the order they are listed in the numeric results: Viatris Inc. first and AXON ENTERPRISE, INC. last."
+    ],
+    "claims": [
+      {
+        "display": "$1.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1057875743355763221",
+          "fact_ids": [
+            -1057875743355763221
+          ],
+          "type": "expr"
+        },
+        "text": "Viatris Inc. cash and cash equivalents, FY2022: {c1}",
+        "unit": "USD",
+        "value": "1259900000.0000"
+      },
+      {
+        "display": "$353.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-33907040045662607",
+          "fact_ids": [
+            -33907040045662607
+          ],
+          "type": "expr"
+        },
+        "text": "AXON ENTERPRISE, INC. cash and cash equivalents, FY2022: {c2}",
+        "unit": "USD",
+        "value": "353684000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -1057875743355763221,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -33907040045662607,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Gap in cash and cash equivalents at FY2022 between Viatris Inc. (first) and AXON ENTERPRISE, INC. (last): {c3}",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8acbe14997619d29d44cd59c7a0493e5972832746eb6b165e7d16c645f05c6a9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000477930",
+    "input_tokens": 682,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1688
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'lowest income tax expense' as ranking the three companies by income tax expense, lowest first.",
+      "Report total assets at fiscal year-end 2023 for the company with the lowest income tax expense."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "SYSCO CORP"
+      },
+      {
+        "cik": null,
+        "mention": "CARDINAL HEALTH INC"
+      },
+      {
+        "cik": null,
+        "mention": "TE Connectivity plc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "income_tax",
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "245b09e5b0cae7b559cc72f7d328f8ab6959db31fe3a28d10e2bcea28dccfe5a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159745",
+    "input_tokens": 84,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 501
+  }
+}

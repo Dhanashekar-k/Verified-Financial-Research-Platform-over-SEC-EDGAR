@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Consolidated Edison's dividend payout ratio for FY2023 was 43.5% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "43.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2402352490772946378 / f:6573518001380988420",
+          "fact_ids": [
+            2402352490772946378,
+            6573518001380988420
+          ],
+          "type": "expr"
+        },
+        "text": "Consolidated Edison Inc's FY2023 dividend payout ratio (common dividends paid divided by net income) was 43.5%.",
+        "unit": "ratio",
+        "value": "0.4350932909884874950377133783"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4d59cd563df031d28a6452cd7aff8e6d73f41ba33b14c097d1d4f2b36a089015",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000146485",
+    "input_tokens": 289,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 453
+  }
+}

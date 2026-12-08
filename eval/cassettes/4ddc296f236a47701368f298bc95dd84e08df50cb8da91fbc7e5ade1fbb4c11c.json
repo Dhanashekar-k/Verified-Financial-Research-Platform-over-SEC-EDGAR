@@ -1,0 +1,129 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating margin fell by 16.8 percentage points from FY2021 to FY2022 [1]. The Xilinx acquisition closed on February 14, 2022 [2], and Xilinx contributed $2,247 million of operating income in 2022 [3]. Research and development expense rose to 5,005 million from 2,845 million [4], and a separate amortization of acquisition-related intangibles line of 2,100 million appears in operating expenses [5]. Amortization of acquisition-related intangibles, employee stock-based compensation and acquisition-related costs are excluded from segment operating income and reported under All Other [6]. Xilinx acquisition-related costs of $350 million were recorded in cost of sales, research and development, and marketing, general and administrative expenses [7]. Because these acquisition effects sit outside segment results but inside consolidated operating income, consolidated operating margin is a less clean read of underlying operations for AMD in FY2022 than the segment figures, although it remains a usable headline metric.",
+    "caveats": [
+      "The operating margin change is computed from XBRL facts; the drivers named here are read from the filing text, not from XBRL.",
+      "The filing text does not give a management statement on whether operating margin is a useful metric for AMD.",
+      "The Xilinx acquisition closed on February 14, 2022, so FY2022 includes it only from that date.",
+      "Amounts in the passages are in millions unless stated as billions."
+    ],
+    "claims": [
+      {
+        "display": "-16.8 percentage points",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-963437640886496611 / f:-6726632721678166064) - (f:-6519814778290900249 / f:7517265675616158945)",
+          "fact_ids": [
+            -963437640886496611,
+            -6726632721678166064,
+            -6519814778290900249,
+            7517265675616158945
+          ],
+          "type": "expr"
+        },
+        "text": "Operating margin changed by -16.8 percentage points from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.1684217717212030808095504149"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0053",
+          "quote": "On February 14, 2022, the Company completed the acquisition of all issued and outstanding shares of Xilinx",
+          "type": "chunk"
+        },
+        "text": "The Xilinx acquisition closed on February 14, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Operating income $2,247",
+          "type": "chunk"
+        },
+        "text": "Xilinx contributed $2,247 million of operating income in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Research and development | 5,005 | 2,845 | 1,983",
+          "type": "chunk"
+        },
+        "text": "Research and development expense rose to 5,005 million in 2022 from 2,845 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0001",
+          "quote": "Amortization of acquisition-related intangibles | 2,100 | \u2014 | \u2014",
+          "type": "chunk"
+        },
+        "text": "A separate amortization of acquisition-related intangibles line of 2,100 million appears in operating expenses in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Operating income attributable to Xilinx recorded under the Embedded and Data Center segments does not include $4.2 billion of amortization of acquisition-related intangibles, employee stock-based compensation expense and acquisition-related costs, which are recorded under the \u201cAll Other\u201d segment.",
+          "type": "chunk"
+        },
+        "text": "Operating income attributable to Xilinx in segments does not include $4.2 billion of amortization of acquisition-related intangibles, employee stock-based compensation expense and acquisition-related costs, which are recorded under All Other.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c7",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "In 2022, Xilinx acquisition-related costs of $350 million were recorded under Cost of sales, Research and development, and Marketing, general and administrative expenses on the Company\u2019s Consolidated Statements of Operations.",
+          "type": "chunk"
+        },
+        "text": "Xilinx acquisition-related costs of $350 million were recorded under Cost of sales, Research and development, and Marketing, general and administrative expenses in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4ddc296f236a47701368f298bc95dd84e08df50cb8da91fbc7e5ade1fbb4c11c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003154635",
+    "input_tokens": 31882,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 6167
+  }
+}

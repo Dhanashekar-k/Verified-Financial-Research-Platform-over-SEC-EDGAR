@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo raised its full-year 2023 core constant currency EPS growth guidance by 1 percentage point, from 8 percent to 9 percent [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1 percentage point",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023Q1_EARNINGS#p3",
+          "quote": "9 percent core constant currency EPS growth (previously 8 percent)",
+          "type": "chunk"
+        },
+        "text": "PepsiCo raised its full-year 2023 core constant currency EPS growth guidance by 1 percentage point, from 8 percent to 9 percent.",
+        "unit": "percent",
+        "value": "1"
+      },
+      {
+        "display": "9 percent",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023Q1_EARNINGS#p3",
+          "quote": "9 percent core constant currency EPS growth (previously 8 percent)",
+          "type": "chunk"
+        },
+        "text": "PepsiCo now expects core constant currency EPS growth of 9 percent for fiscal year 2023.",
+        "unit": "percent",
+        "value": "9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c606bd78568f4ffa2ab793da04d4441cc933be50c79159df7bd3e28af56573b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001088685",
+    "input_tokens": 16747,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 936
+  }
+}

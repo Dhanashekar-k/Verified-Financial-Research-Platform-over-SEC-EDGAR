@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "IDEX Corp /DE/'s interest coverage ratio in fiscal year 2021 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "15.54x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1452603011483501478 / f:-6445931658628840143",
+          "fact_ids": [
+            1452603011483501478,
+            -6445931658628840143
+          ],
+          "type": "expr"
+        },
+        "text": "IDEX Corp /DE/ interest coverage ratio, FY2021: {c1}",
+        "unit": "ratio",
+        "value": "15.53658536585365853658536585"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4d2f2871617d9fd27cd4301398c17fced70612d92802d30150ac9a9c7c265b5f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000179330",
+    "input_tokens": 265,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 577
+  }
+}

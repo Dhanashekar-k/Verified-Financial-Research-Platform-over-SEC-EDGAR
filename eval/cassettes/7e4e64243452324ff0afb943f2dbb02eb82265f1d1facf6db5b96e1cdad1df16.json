@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give Host Hotels & Resorts' inventory for fiscal year 2022.",
+    "caveats": [
+      "Inventory for FY2022 was not found in XBRL facts (no InventoryNet fact) or in the passages provided."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages on FY2022 and FY2023 consolidated statements of operations, cash flows, equity, and comprehensive income, and on dispositions and acquisitions in 2022."
+      ],
+      "missing": [
+        "An InventoryNet fact or a balance sheet line for inventory as of December 31, 2022, from the FY2022 or FY2023 filing."
+      ],
+      "reason": "None of the numeric results or passages address inventory, and the XBRL InventoryNet fact for FY2022 is absent."
+    }
+  },
+  "request_key": "7e4e64243452324ff0afb943f2dbb02eb82265f1d1facf6db5b96e1cdad1df16",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000683780",
+    "input_tokens": 10989,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 450
+  }
+}

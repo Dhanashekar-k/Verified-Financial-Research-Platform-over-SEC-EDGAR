@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'gap' as the difference between the two companies' operating income, with Pinnacle West Capital listed first as the higher figure."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Pinnacle West Capital"
+      },
+      {
+        "cik": null,
+        "mention": "Southwest Airlines"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "df3521a6fa8d165b8cad0541f9da7ea6eebb893cf97b47234ddd0eb8669c4277",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000115945",
+    "input_tokens": 63,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 330
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Target's net income for fiscal 2020 or fiscal 2023, so I cannot compute a compound annual growth rate. They do include Target's dividends per share declared and its total-return performance graph data [2][9], but neither is net income.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Target declared dividends per share of $2.70 for fiscal 2020, $3.38 for fiscal 2021, $4.14 for fiscal 2022 and $4.38 for fiscal 2023 [2][9].",
+        "Passages include Target's stockholder return performance graph values against the S&P 500 and peer groups [1][5]."
+      ],
+      "missing": [
+        "Target's consolidated net income (or net earnings) for fiscal 2020 and fiscal 2023 from the income statement or selected financial data."
+      ],
+      "reason": "The passages do not report Target Corporation's net income for fiscal 2020 or fiscal 2023, which is needed to compute a compound annual growth rate."
+    }
+  },
+  "request_key": "d75a3d41597cd2eb59dbf33542b0cb887b0e3425f700abc4f4dff0c06c27a5a2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000692335",
+    "input_tokens": 10920,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 516
+  }
+}

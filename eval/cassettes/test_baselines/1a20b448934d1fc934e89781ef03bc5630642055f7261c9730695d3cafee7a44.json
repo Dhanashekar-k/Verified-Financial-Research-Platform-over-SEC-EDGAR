@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer's inventory turnover for fiscal 2022 was about 3.82x, calculated as 2022 cost of sales of $34,344 million [4] divided by year-end 2022 inventories of $8,981 million [1]. This uses ending inventory; the passages do not give 2021 inventory on the same basis for an average.",
+    "caveats": [
+      "Turnover uses year-end inventory. Using average inventory would require the 2021 year-end inventory figure, which is not in the same comparable table here; the 2021 figure in the passages is $9,059 million, which would give about 3.81x."
+    ],
+    "claims": [
+      {
+        "display": "$34,344 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#7#0058",
+          "quote": "GAAP Reported | $34,344 | $13,677",
+          "type": "chunk"
+        },
+        "text": "Pfizer's 2022 cost of sales (GAAP reported) was $34,344 million.",
+        "unit": "USD millions",
+        "value": "34344"
+      },
+      {
+        "display": "$8,981 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p10#0000",
+          "quote": "Inventories | 10,310 | 8,981",
+          "type": "chunk"
+        },
+        "text": "Pfizer's inventories as of December 31, 2022 were $8,981 million.",
+        "unit": "USD millions",
+        "value": "8981"
+      },
+      {
+        "display": "3.82x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:Pfizer_2023Q2_10Q#p10#0000",
+          "quote": "Inventories | 10,310 | 8,981",
+          "type": "chunk"
+        },
+        "text": "Pfizer's inventory turnover for fiscal 2022 was approximately 3.82x (2022 cost of sales of $34,344 million divided by year-end 2022 inventories of $8,981 million).",
+        "unit": "ratio",
+        "value": "3.82"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1a20b448934d1fc934e89781ef03bc5630642055f7261c9730695d3cafee7a44",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000959635",
+    "input_tokens": 10271,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1715
+  }
+}

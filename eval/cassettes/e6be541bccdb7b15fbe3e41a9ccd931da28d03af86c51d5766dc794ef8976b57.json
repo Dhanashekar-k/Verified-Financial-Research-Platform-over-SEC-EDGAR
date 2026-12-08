@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Humana's FY2022 SG&A was $12.7 billion [1], and SBA Communications' was $261.9 million [2]. Humana's SG&A was $12.4 billion higher than SBA Communications' [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$12.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7634158329444850639",
+          "fact_ids": [
+            -7634158329444850639
+          ],
+          "type": "expr"
+        },
+        "text": "Humana's FY2022 SG&A was $12.7 billion.",
+        "unit": "USD",
+        "value": "12671000000"
+      },
+      {
+        "display": "$261.9 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2281276122206616521",
+          "fact_ids": [
+            -2281276122206616521
+          ],
+          "type": "expr"
+        },
+        "text": "SBA Communications' FY2022 SG&A was $261.9 million.",
+        "unit": "USD",
+        "value": "261853000"
+      },
+      {
+        "display": "$12.4 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7634158329444850639 - f:-2281276122206616521",
+          "fact_ids": [
+            -7634158329444850639,
+            -2281276122206616521
+          ],
+          "type": "expr"
+        },
+        "text": "Humana's FY2022 SG&A was $12.4 billion higher than SBA Communications' FY2022 SG&A.",
+        "unit": "USD",
+        "value": "12409147000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e6be541bccdb7b15fbe3e41a9ccd931da28d03af86c51d5766dc794ef8976b57",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000176085",
+    "input_tokens": 626,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 504
+  }
+}

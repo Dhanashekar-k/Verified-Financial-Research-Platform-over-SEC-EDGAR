@@ -1,0 +1,100 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not decline in fiscal 2023. It increased {c1} [1], which is growth of {c2} [2] measured from FY2022. The filing attributes the rise mainly to lower total operating expenses [3], including lower cost of services [4] and lower depreciation and amortization [5].",
+    "caveats": [
+      "The question assumes operating income declined, but the numeric results and the filing show an increase in fiscal 2023.",
+      "The drivers were read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "$7.7 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7118634599712521615 - f:-1578828992617719400",
+          "fact_ids": [
+            7118634599712521615,
+            -1578828992617719400
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income increased {c1} in FY2023.",
+        "unit": "USD",
+        "value": "7723000000.0000"
+      },
+      {
+        "display": "118.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:7118634599712521615 - f:-1578828992617719400) / f:-1578828992617719400",
+          "fact_ids": [
+            7118634599712521615,
+            -1578828992617719400
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income growth in FY2023 was {c2} from FY2022.",
+        "unit": "ratio",
+        "value": "1.180345407305517346782821336"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0015",
+          "quote": "Total operating expenses decreased $8.7 billion, or 12%.",
+          "type": "chunk"
+        },
+        "text": "Total operating expenses decreased $8.7 billion, or 12%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0015",
+          "quote": "Cost of services, exclusive of depreciation and amortization, decreased $3.0 billion, or 21%, primarily from:",
+          "type": "chunk"
+        },
+        "text": "Cost of services decreased $3.0 billion, or 21%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0018",
+          "quote": "Depreciation and amortization decreased $833 million, or 6%, primarily from:",
+          "type": "chunk"
+        },
+        "text": "Depreciation and amortization decreased $833 million, or 6%.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dbdf6c768f79c4136889dea18a7fd4367c98bbbfa91502def9369995f91768a0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002910130",
+    "input_tokens": 40861,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3381
+  }
+}

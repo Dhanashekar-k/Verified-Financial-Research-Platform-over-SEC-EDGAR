@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kraft Heinz's FY2019 inventory turnover ratio is approximately 6.25 [18][5]. This is FY2019 cost of products sold of $16,830 million [18] divided by average inventory of $2,694 million, where average inventory is ($2,721 million FY2019 + $2,667 million FY2018) / 2 [5].",
+    "caveats": [
+      "Turnover uses the simple average of year-end FY2018 and FY2019 inventory, as specified in the question, rather than the trailing-four-quarter average used in the company's own definition."
+    ],
+    "claims": [
+      {
+        "display": "6.25",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p50#0000",
+          "quote": "Cost of products sold | 16,830 | 17,347 | 17,043",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's FY2019 inventory turnover ratio is approximately 6.25 (FY2019 COGS of 16,830 divided by average inventory of 2,694).",
+        "unit": "ratio",
+        "value": "6.25"
+      },
+      {
+        "display": "$16,830 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p50#0000",
+          "quote": "Cost of products sold | 16,830 | 17,347 | 17,043",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's FY2019 cost of products sold was $16,830 million.",
+        "unit": "USD millions",
+        "value": "16830"
+      },
+      {
+        "display": "$2,721 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p52#0000",
+          "quote": "Inventories | 2,721 | 2,667",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's inventories were $2,721 million at December 28, 2019.",
+        "unit": "USD millions",
+        "value": "2721"
+      },
+      {
+        "display": "$2,667 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:KRAFTHEINZ_2019_10K#p52#0000",
+          "quote": "Inventories | 2,721 | 2,667",
+          "type": "chunk"
+        },
+        "text": "Kraft Heinz's inventories were $2,667 million at December 29, 2018.",
+        "unit": "USD millions",
+        "value": "2667"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b9c5089a5bb938d01f8a4cdc32303d7e761659688973587905b0e1b320f666ea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001109085",
+    "input_tokens": 13710,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1625
+  }
+}

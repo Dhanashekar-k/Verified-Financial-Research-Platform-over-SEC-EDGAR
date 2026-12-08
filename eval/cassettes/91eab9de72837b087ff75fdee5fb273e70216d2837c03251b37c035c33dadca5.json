@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES Corporation's inventory turnover for FY2022 was {c1}, meaning it sold and replaced its inventory roughly 12 times that year [1]. The provided passages do not say whether conventional inventory turnover is meaningful for AES, so this answer does not conclude on that point.",
+    "caveats": [
+      "Turnover is cost of sales divided by the average of beginning and ending inventory, as given in the numeric result's expression.",
+      "The passages provided do not discuss AES inventory management or whether inventory turnover is a meaningful measure for its business."
+    ],
+    "claims": [
+      {
+        "display": "12.14x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8240816130131613382 / ((f:5991480868251654562 + f:4389633666838243610) / 2)",
+          "fact_ids": [
+            -8240816130131613382,
+            5991480868251654562,
+            4389633666838243610
+          ],
+          "type": "expr"
+        },
+        "text": "AES inventory turnover for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "12.13863773357444243520192887"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "91eab9de72837b087ff75fdee5fb273e70216d2837c03251b37c035c33dadca5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001253380",
+    "input_tokens": 17716,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1383
+  }
+}

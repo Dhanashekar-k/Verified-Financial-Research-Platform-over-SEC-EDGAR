@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Express identifies the United Kingdom, the European Union, Australia, Japan, Canada and Mexico as jurisdictions that represent a significant portion of its billed business outside the United States [1]. Its card network also reaches approximately 103 countries and territories through third-party banks and other institutions [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not give a complete ranked list of primary operating geographies, so the list above is the set of jurisdictions the filing names."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p5#0001",
+          "quote": "Jurisdictions that represent a significant portion of our billed business outside of the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.",
+          "type": "chunk"
+        },
+        "text": "Jurisdictions that represent a significant portion of billed business outside the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p6#0000",
+          "quote": "in approximately 103 countries and territories",
+          "type": "chunk"
+        },
+        "text": "The payments network establishes and maintains relationships with third-party banks and other institutions in approximately 103 countries and territories.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ef9c67cba298fb8cd094d3ebaa7d1404d962a207e99efd1b8130ed1de391322c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002148835",
+    "input_tokens": 36516,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1217
+  }
+}

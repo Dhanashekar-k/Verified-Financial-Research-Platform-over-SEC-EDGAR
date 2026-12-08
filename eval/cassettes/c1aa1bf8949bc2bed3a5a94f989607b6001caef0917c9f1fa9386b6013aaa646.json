@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material provided does not contain Royal Caribbean's current assets or current liabilities for 2021, so working capital cannot be computed from it.",
+    "caveats": [
+      "No XBRL figure was computed for this measure, and no passage states it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages report 2021 net loss, EBITDA, adjusted EBITDA and adjusted net loss attributable to Royal Caribbean Cruises Ltd., but none of them are balance sheet items."
+      ],
+      "missing": [
+        "Total current assets at December 31, 2021 from the consolidated balance sheet",
+        "Total current liabilities at December 31, 2021 from the consolidated balance sheet"
+      ],
+      "reason": "No passage or numeric result gives total current assets or total current liabilities for 2021, so working capital cannot be calculated."
+    }
+  },
+  "request_key": "c1aa1bf8949bc2bed3a5a94f989607b6001caef0917c9f1fa9386b6013aaa646",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000912130",
+    "input_tokens": 13971,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 767
+  }
+}

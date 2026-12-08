@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "RTX's capital expenditures grew at a compound annual rate of {c1} from FY2020 to FY2023 [1], computed from the reported capital expenditures for those two years.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "FY2020 capital expenditures are taken from the 2021 Form 10-K (Raytheon Technologies Corporation) and FY2023 from the 2024 Form 10-K (RTX Corporation); the FY2020 figure is as originally reported",
+      "CAGR is computed over three compounding periods (FY2020 to FY2023)"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "((x2/x1)**0.3333333333333333-1)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000101829-21-000008#8#0021",
+              "fact_id": null,
+              "number": "1,795",
+              "quote": "Capital expenditures | (1,795)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000101829-24-000008#8#0015",
+              "fact_id": null,
+              "number": "2,415",
+              "quote": "Capital expenditures | (2,415)",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "RTX capital expenditures compound annual growth rate, FY2020 to FY2023, was {c1} percent.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1fec38a3e1c6caa35620b0036e810cef269713ba39da857f0a25fb136c89619c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002226180",
+    "input_tokens": 34612,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1895
+  }
+}

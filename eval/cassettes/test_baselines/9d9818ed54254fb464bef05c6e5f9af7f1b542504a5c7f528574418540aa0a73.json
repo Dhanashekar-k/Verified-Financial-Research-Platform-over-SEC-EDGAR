@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's FY2017 days payable outstanding is approximately 93.86 days. Average accounts payable was (25,309 + 34,616) / 2 = 29,962.5 million [40]. The denominator is FY2017 cost of sales of 111,934 million [38] plus the increase in inventory from 11,461 to 16,047 million, or 4,586 million [40], giving 116,520 million. DPO = 365 \u00d7 29,962.5 / 116,520 \u2248 93.86 days.",
+    "caveats": [
+      "The formula is applied with balance-sheet inventory change (16,047 minus 11,461 = 4,586). The cash flow statement shows a different inventory change, which was not used. The result is in days, but the allowed units have no days option, so the unit is recorded as ratio.",
+      "Rounding: the result is 93.86 when rounded to two decimal places."
+    ],
+    "claims": [
+      {
+        "display": "93.86 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p40",
+          "quote": "Accounts payable",
+          "type": "chunk"
+        },
+        "text": "Amazon's FY2017 days payable outstanding (DPO) is approximately 93.86 days.",
+        "unit": "ratio",
+        "value": "93.86"
+      },
+      {
+        "display": "$34,616 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p40",
+          "quote": "Accounts payable",
+          "type": "chunk"
+        },
+        "text": "Accounts payable was $34,616 million as of December 31, 2017.",
+        "unit": "USD millions",
+        "value": "34616"
+      },
+      {
+        "display": "$25,309 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p40",
+          "quote": "Accounts payable",
+          "type": "chunk"
+        },
+        "text": "Accounts payable was $25,309 million as of December 31, 2016.",
+        "unit": "USD millions",
+        "value": "25309"
+      },
+      {
+        "display": "$111,934 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2017_10K#p38",
+          "quote": "Total net sales",
+          "type": "chunk"
+        },
+        "text": "Total cost of sales for 2017 was $111,934 million.",
+        "unit": "USD millions",
+        "value": "111934"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9d9818ed54254fb464bef05c6e5f9af7f1b542504a5c7f528574418540aa0a73",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.028525925",
+    "input_tokens": 103142,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2123
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "T-Mobile's operating income did not decline in fiscal 2023. It rose {c1} [1], which is growth of {c2} measured from FY2022 [2]. The filing attributes the increase mainly to lower total operating expenses, which decreased [3]. Within cost of services, the filing cites a decrease in Merger-related costs for network decommissioning and integration [4], higher realized Merger synergies [5], and lower costs from the sale of the Wireline Business [6].",
+    "caveats": [
+      "The question's premise is incorrect: operating income increased in FY2023 and did not decline.",
+      "The operating expense drivers are read from the filing text, not from XBRL.",
+      "The filing text lists these cost components but does not give a complete bridge of the operating income change."
+    ],
+    "claims": [
+      {
+        "display": "$7.7 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7118634599712521615 - f:-1578828992617719400",
+          "fact_ids": [
+            7118634599712521615,
+            -1578828992617719400
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income rose {c1} in FY2023 compared with FY2022.",
+        "unit": "USD",
+        "value": "7723000000.0000"
+      },
+      {
+        "display": "118.0%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:7118634599712521615 - f:-1578828992617719400) / f:-1578828992617719400",
+          "fact_ids": [
+            7118634599712521615,
+            -1578828992617719400
+          ],
+          "type": "expr"
+        },
+        "text": "That is growth of {c2} from FY2022 to FY2023.",
+        "unit": "ratio",
+        "value": "1.180345407305517346782821336"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0015",
+          "quote": "Total operating expenses decreased $8.7 billion, or 12%.",
+          "type": "chunk"
+        },
+        "text": "Total operating expenses decreased $8.7 billion, or 12%.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0015",
+          "quote": "A decrease of $2.0 billion in Merger-related costs related to network decommissioning and integration",
+          "type": "chunk"
+        },
+        "text": "A decrease of $2.0 billion in Merger-related costs related to network decommissioning and integration.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0015",
+          "quote": "Higher realized Merger synergies",
+          "type": "chunk"
+        },
+        "text": "Higher realized Merger synergies.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001283699-24-000008#7#0015",
+          "quote": "Lower costs due to the sale of the Wireline Business on May 1, 2023.",
+          "type": "chunk"
+        },
+        "text": "Lower costs due to the sale of the Wireline Business on May 1, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "409dc06bad043a937911794ae0ae6c3d9717c0f1582362d865499d8487bcccb1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001802430",
+    "input_tokens": 14492,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4224
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not say which company the earlier question was about, so net income for FY2022 is given for each company with a result: Copart Inc. {c1} [1]; CVS Health Corp. {c2} [2]; Lowe's Companies Inc. {c3} [3]; Dollar Tree, Inc. {c4} [4]. CVS Health's FY2022 net income was later restated; the figure above is as originally filed, and the latest restated figure is {c5} [5].",
+    "caveats": [
+      "The company the question refers to is not identified in the material, so results are given for all four companies with FY2022 net income.",
+      "CVS Health's FY2022 net income was restated; the originally filed figure is shown in the claim for CVS Health and the latest restated figure is given separately."
+    ],
+    "claims": [
+      {
+        "display": "$1.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4533295607320512568",
+          "fact_ids": [
+            4533295607320512568
+          ],
+          "type": "expr"
+        },
+        "text": "Copart Inc. net income for FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "1090130000.0000"
+      },
+      {
+        "display": "$4.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:111883466116479190",
+          "fact_ids": [
+            111883466116479190
+          ],
+          "type": "expr"
+        },
+        "text": "CVS Health Corp. net income for FY2022 as originally filed was {c2}.",
+        "unit": "USD",
+        "value": "4149000000.0000"
+      },
+      {
+        "display": "$6.4 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3522575369560649267",
+          "fact_ids": [
+            -3522575369560649267
+          ],
+          "type": "expr"
+        },
+        "text": "Lowe's Companies Inc. net income for FY2022 was {c3}.",
+        "unit": "USD",
+        "value": "6437000000.0000"
+      },
+      {
+        "display": "$1.6 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6646726363556383197",
+          "fact_ids": [
+            -6646726363556383197
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar Tree, Inc. net income for FY2022 was {c4}.",
+        "unit": "USD",
+        "value": "1615400000.0000"
+      },
+      {
+        "display": "$4.3 billion",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6479251243572678730",
+          "fact_ids": [
+            6479251243572678730
+          ],
+          "type": "expr"
+        },
+        "text": "CVS Health Corp. FY2022 net income as later restated was {c5}.",
+        "unit": "USD",
+        "value": "4311000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "69420dd5ae551faa675f328146df543331efeaccc990f60e06311e3a1a59dbf3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000582930",
+    "input_tokens": 1007,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2043
+  }
+}

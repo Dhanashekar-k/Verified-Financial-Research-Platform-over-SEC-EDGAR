@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material gives Duke Energy's stockholders' equity for FY2021 as {c1} [1]. It does not give total equity including noncontrolling interests, so this figure may be lower than total equity.",
+    "caveats": [
+      "The figure is stockholders' equity, not total equity; noncontrolling interests for FY2021 were not provided, so total equity was not found."
+    ],
+    "claims": [
+      {
+        "display": "$49.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:705045198369080807",
+          "fact_ids": [
+            705045198369080807
+          ],
+          "type": "expr"
+        },
+        "text": "Duke Energy's stockholders' equity for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "49296000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "85b14b6269a34f46c906d2e01da640a0e2cd1923aaef04755b8a8435e629c8c0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000213230",
+    "input_tokens": 218,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 722
+  }
+}

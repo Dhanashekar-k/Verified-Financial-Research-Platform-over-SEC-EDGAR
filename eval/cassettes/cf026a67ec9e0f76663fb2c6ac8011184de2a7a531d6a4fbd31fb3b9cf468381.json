@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing projects fiscal 2023 capital expenditures of {c1} [1]. The gap between the low and high ends of that range is {c2} [2]. This is read from the filing text, not from XBRL.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The question does not define 'first and last'; this answer takes them as the low and high ends of the fiscal 2023 projected range.",
+      "These are projections, not reported capital expenditures."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0033",
+          "quote": "approximately $700.0 million to $775.0 million",
+          "type": "chunk"
+        },
+        "text": "Projected fiscal 2023 capital expenditures are approximately $700.0 million to $775.0 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x2 - x1",
+          "inputs": [
+            {
+              "chunk_id": "0000916365-23-000045#7#0033",
+              "fact_id": null,
+              "number": "700.0",
+              "quote": "approximately $700.0 million to $775.0 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000916365-23-000045#7#0033",
+              "fact_id": null,
+              "number": "775.0",
+              "quote": "approximately $700.0 million to $775.0 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The gap between the low and high ends of the fiscal 2023 projected capital expenditures range is {c2}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cf026a67ec9e0f76663fb2c6ac8011184de2a7a531d6a4fbd31fb3b9cf468381",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001362430",
+    "input_tokens": 12792,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2804
+  }
+}

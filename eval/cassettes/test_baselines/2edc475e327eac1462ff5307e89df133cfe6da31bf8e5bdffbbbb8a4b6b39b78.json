@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Align Technology's quick ratio at December 31, 2021 was about 1.18x. Using total current assets of $2,494,075 thousand [57] less inventories of $230,230 thousand [57] gives $2,263,845 thousand, divided by total current liabilities of $1,924,071 thousand [57].",
+    "caveats": [
+      "The quick ratio is computed from the reported balance sheet figures; prepaid expenses and other current assets were not excluded, following the formula given in the question."
+    ],
+    "claims": [
+      {
+        "display": "1.18x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001097149-22-000011#8#0014",
+          "quote": "Total current assets | 2,494,075 | 1,849,538",
+          "type": "chunk"
+        },
+        "text": "Align Technology's quick ratio for fiscal 2021, calculated as (current assets minus inventory) divided by current liabilities, was approximately 1.18.",
+        "unit": "ratio",
+        "value": "1.1766"
+      },
+      {
+        "display": "$2,494,075 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001097149-22-000011#8#0014",
+          "quote": "Total current assets | 2,494,075 | 1,849,538",
+          "type": "chunk"
+        },
+        "text": "Total current assets as of December 31, 2021 were $2,494,075 thousand.",
+        "unit": "USD thousands",
+        "value": "2494075"
+      },
+      {
+        "display": "$230,230 thousand",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001097149-22-000011#8#0014",
+          "quote": "Inventories | 230,230 | 139,237",
+          "type": "chunk"
+        },
+        "text": "Inventories as of December 31, 2021 were $230,230 thousand.",
+        "unit": "USD thousands",
+        "value": "230230"
+      },
+      {
+        "display": "$1,924,071 thousand",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001097149-22-000011#8#0014",
+          "quote": "Total current liabilities | 1,924,071 | 1,325,601",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities as of December 31, 2021 were $1,924,071 thousand.",
+        "unit": "USD thousands",
+        "value": "1924071"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2edc475e327eac1462ff5307e89df133cfe6da31bf8e5bdffbbbb8a4b6b39b78",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004004735",
+    "input_tokens": 72133,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1523
+  }
+}

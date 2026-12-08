@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2021 capital expenditure gap between McDonald's and Tractor Supply, the first and last of the companies in the results, is {c1} [1].",
+    "caveats": [
+      "First and last are taken as the order of the numeric results: McDonald's first, Tractor Supply last; Williams Sonoma sits between them and is not in the gap."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -5754178208741875136,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 8066216763365880090,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The gap in FY2021 capital expenditures between McDonald's and Tractor Supply is {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1113d8388e35addc400a54775d0a9cbec23b6b7340ebc31bf854b7278ccd5dca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000286380",
+    "input_tokens": 686,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 921
+  }
+}

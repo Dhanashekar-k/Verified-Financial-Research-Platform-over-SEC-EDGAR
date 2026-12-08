@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the second part as total liabilities of the company with the highest cost of revenue, at the end of fiscal 2022."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "HEALTHPEAK PROPERTIES, INC."
+      },
+      {
+        "cik": null,
+        "mention": "WELLTOWER INC."
+      },
+      {
+        "cik": null,
+        "mention": "WEYERHAEUSER CO"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "cost_of_revenue",
+      "total_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "2b123dacb0795db7de58964e93c014768de0a5c77e8796c14776ff909c6916df",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000155145",
+    "input_tokens": 97,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 480
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not show SG&A falling in fiscal 2022. Reported SG&A rose to $2,736 million in 2022 from $2,033 million in 2021 [1]. The only reasons given for lower SG&A concern 2023, when SG&A decreased. The filing says profitability initiatives begun in 2022 to reduce SG&A continued through 2023, including headcount reductions, real estate integration, a smaller corporate office footprint, and better targeted advertising [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The material contains no reason for a 2022 decrease in SG&A because SG&A increased in 2022; the stated reasons relate to the 2023 decrease in SG&A."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-23-000052#8#0012",
+          "quote": "Selling, general and administrative expenses, including $33, $27, and $19, respectively, to related parties | 2,736 | 2,033 | 1,126",
+          "type": "chunk"
+        },
+        "text": "Selling, general and administrative expenses were $2,736 million in 2022, up from $2,033 million in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#7#0026",
+          "quote": "During 2022, we implemented a number of profitability initiatives to reduce selling, general and administrative expenses, which continued throughout 2023 and included reducing our employee headcount, integrating real estate acquired as part of the ADESA Acquisition and reducing our corporate office footprint, and improving the targeting of our advertising spend.",
+          "type": "chunk"
+        },
+        "text": "Management implemented profitability initiatives during 2022 to reduce SG&A, which continued through 2023 and included reducing employee headcount, integrating acquired real estate and reducing the corporate office footprint, and improving the targeting of advertising spend.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d14853784349970b0a23a695e715c84449a76a42054047027f697e6402b6f226",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001792285",
+    "input_tokens": 22840,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2526
+  }
+}

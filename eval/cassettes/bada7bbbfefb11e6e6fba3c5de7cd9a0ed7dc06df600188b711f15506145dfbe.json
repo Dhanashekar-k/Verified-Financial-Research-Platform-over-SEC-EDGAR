@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'FY22' as fiscal year 2022.",
+      "Use the quick ratio as the liquidity measure, as the question asks."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "AMD"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "quick_ratio"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "bada7bbbfefb11e6e6fba3c5de7cd9a0ed7dc06df600188b711f15506145dfbe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000116895",
+    "input_tokens": 67,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 333
+  }
+}

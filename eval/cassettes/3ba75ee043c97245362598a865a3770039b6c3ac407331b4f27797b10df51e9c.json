@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total liabilities at December 31, 2022 were first filed in the FY2022 10-K at the amount in [1]. The FY2023 10-K shows that balance adjusted for a change in accounting policy, to the amount in [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The FY2023 10-K presents the 2022 figure as an adjustment under a change in accounting policy in an 'Impact of Change in Accounting Policy' table, not as a labeled restatement; no restatement note with a later provenance was available"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:CVSHEALTH_2022_10K#p110#0001",
+          "quote": "Total liabilities | 156,960 | 157,618",
+          "type": "chunk"
+        },
+        "text": "Total liabilities at December 31, 2022 as first filed in the FY2022 10-K: 156,960 million",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064803-24-000007#8#0090",
+          "quote": "Total liabilities | 156,960 | (454) | 156,506",
+          "type": "chunk"
+        },
+        "text": "Total liabilities at December 31, 2022 as adjusted in the FY2023 10-K: 156,506 million",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3ba75ee043c97245362598a865a3770039b6c3ac407331b4f27797b10df51e9c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002456630",
+    "input_tokens": 38326,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2074
+  }
+}

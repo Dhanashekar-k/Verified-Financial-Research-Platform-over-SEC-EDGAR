@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PayPal Holdings had the higher fiscal 2022 revenue. Its total net revenues were reported as $27,518 million [1], while Rollins' 2022 revenues were stated as $2.7 billion [2]. PayPal's revenue was higher by {c3} [3].",
+    "caveats": [
+      "Both figures were read from the filing text, not from XBRL.",
+      "Rollins' 2022 revenue is given only as a rounded $2.7 billion in the filing text, so the difference is approximate.",
+      "The fiscal year is calendar 2022 (year ended December 31, 2022) for both companies."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p80#0000",
+          "quote": "Total net revenues | (2) | $ | 27,518 | $ | 25,371 | $ | 21,454",
+          "type": "chunk"
+        },
+        "text": "PayPal Holdings reported total net revenues of $27,518 million for the year ended December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000084839-23-000006#7#0006",
+          "quote": "Revenues for the year ended December 31, 2022 were $2.7 billion",
+          "type": "chunk"
+        },
+        "text": "Rollins reported revenues of $2.7 billion for the year ended December 31, 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:PAYPAL_2022_10K#p80#0000",
+              "fact_id": null,
+              "number": "27,518",
+              "quote": "Total net revenues | (2) | $ | 27,518 | $ | 25,371 | $ | 21,454",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000084839-23-000006#7#0006",
+              "fact_id": null,
+              "number": "2.7",
+              "quote": "Revenues for the year ended December 31, 2022 were $2.7 billion",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "PayPal's fiscal 2022 revenue exceeded Rollins' by {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "80ba72bf0f9d89cb91d8404ee3008fdb0b9d6b97bd5a0a0a26eb13aa8638e175",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001433880",
+    "input_tokens": 14221,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2804
+  }
+}

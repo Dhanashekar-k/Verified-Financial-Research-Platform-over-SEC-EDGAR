@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Grainger's FY2023 income tax expense was $597.0 million [1], and Sysco's as originally filed was $515.2 million [2], so Grainger's was $81.8 million higher [3]. Sysco's FY2023 income tax expense was later restated to $515.0 million [4], but the comparison above uses the figure as originally filed.",
+    "caveats": [
+      "Sysco's FY2023 income tax expense was restated after the original filing; the comparison uses the figure as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$597.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7063296610517220637",
+          "fact_ids": [
+            -7063296610517220637
+          ],
+          "type": "expr"
+        },
+        "text": "W.W. Grainger's FY2023 income tax expense was $597.0 million.",
+        "unit": "USD",
+        "value": "597000000.0000"
+      },
+      {
+        "display": "$515.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7264880373626458387",
+          "fact_ids": [
+            7264880373626458387
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco Corp's FY2023 income tax expense, as originally filed, was $515.2 million.",
+        "unit": "USD",
+        "value": "515231000.0000"
+      },
+      {
+        "display": "$81.8 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7063296610517220637 - f:7264880373626458387",
+          "fact_ids": [
+            -7063296610517220637,
+            7264880373626458387
+          ],
+          "type": "expr"
+        },
+        "text": "Grainger's FY2023 income tax expense was $81.8 million higher than Sysco's, as originally filed.",
+        "unit": "USD",
+        "value": "81769000.0000"
+      },
+      {
+        "display": "$515.0 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6673355679088768646",
+          "fact_ids": [
+            6673355679088768646
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco's FY2023 income tax expense was later restated to $515.0 million.",
+        "unit": "USD",
+        "value": "515000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ad7688d21e34bd6be92a769188c1e3e4174071d7d169ae6c2d3d6959860ab363",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000505885",
+    "input_tokens": 1002,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1748
+  }
+}

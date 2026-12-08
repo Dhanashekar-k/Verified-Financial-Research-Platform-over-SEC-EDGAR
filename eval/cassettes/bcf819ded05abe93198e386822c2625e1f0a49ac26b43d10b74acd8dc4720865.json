@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "WEC Energy Group's cost of revenue changed by {c1} from FY2021 to FY2022 [1]. Measured from FY2021, this is a change of {c2} [2].",
+    "caveats": [
+      "The percent change is measured from FY2021."
+    ],
+    "claims": [
+      {
+        "display": "$1.0 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:9055249483189584035 - f:3585019380711086943",
+          "fact_ids": [
+            9055249483189584035,
+            3585019380711086943
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue changed by {c1} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "1047900000.0000"
+      },
+      {
+        "display": "31.6%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:9055249483189584035 - f:3585019380711086943) / f:3585019380711086943",
+          "fact_ids": [
+            9055249483189584035,
+            3585019380711086943
+          ],
+          "type": "expr"
+        },
+        "text": "Cost of revenue grew by {c2} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.3164904862579281183932346723"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bcf819ded05abe93198e386822c2625e1f0a49ac26b43d10b74acd8dc4720865",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000333580",
+    "input_tokens": 665,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1114
+  }
+}

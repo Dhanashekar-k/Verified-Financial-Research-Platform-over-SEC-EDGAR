@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'capital expenditures' as capital expenditures (capex) and report the difference between the two companies' figures."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Teradyne, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "F5, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "capex"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "6c4908afb8d325e066448c55f2054966abecadf780962f3436709ac2e76c8928",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000108795",
+    "input_tokens": 50,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 304
+  }
+}

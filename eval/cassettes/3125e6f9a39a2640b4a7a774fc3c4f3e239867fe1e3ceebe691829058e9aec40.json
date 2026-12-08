@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The fiscal 2022 10-K says that, because of the quantity and diverse nature of its vendor agreements, estimates decide how much vendor funding is recognized in earnings or deferred as an offset to inventory. These estimates require analysis of how the funding is classified and how much purchases-based funding to recognize in cost of sales each period, considering inventory turn by product category and actual sell-through [1]. A 10% change in the vendor funding deferral as of January 29, 2022 would have affected net earnings by approximately $35 million in fiscal 2022 [2]. The overall level of vendor funding deferral has remained relatively stable over the last three fiscal years [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passage gives the sensitivity only for the deferral as of January 29, 2022; it does not describe the deferral amount itself."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "These estimates require a detailed analysis of complex factors, including (1) proper classification of the type of funding received; and (2) the methodology to estimate the portion of purchases-based funding that should be recognized in cost of sales in each period, which considers factors such as inventory turn by product category and actual sell-through of inventory.",
+          "type": "chunk"
+        },
+        "text": "Estimates decide how much vendor funding is recognized in earnings or deferred as an offset to inventory. They require a detailed analysis of (1) the proper classification of the type of funding received and (2) the methodology for the portion of purchases-based funding recognized in cost of sales each period, which considers inventory turn by product category and actual sell-through of inventory.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "A 10% change in our vendor funding deferral as of January 29, 2022, would have affected net earnings by approximately $35 million in fiscal 2022",
+          "type": "chunk"
+        },
+        "text": "A 10% change in the vendor funding deferral as of January 29, 2022 would have affected net earnings by approximately $35 million in fiscal 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "The overall level of vendor funding deferral has remained relatively stable over the last three fiscal years.",
+          "type": "chunk"
+        },
+        "text": "The overall level of vendor funding deferral has remained relatively stable over the last three fiscal years.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3125e6f9a39a2640b4a7a774fc3c4f3e239867fe1e3ceebe691829058e9aec40",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001958630",
+    "input_tokens": 24581,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2831
+  }
+}

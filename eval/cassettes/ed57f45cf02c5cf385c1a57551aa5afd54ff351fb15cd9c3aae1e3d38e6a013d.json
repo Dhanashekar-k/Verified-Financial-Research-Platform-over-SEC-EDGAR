@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "McDonald's reported FY2021 capital expenditures of $2.0 billion [1]. Tractor Supply reported $628.4 million for the same year [2].",
+    "caveats": [
+      "The gap between the first and last companies is not stated because no computed difference is in the numeric results.",
+      "The first and last companies were taken as McDonald's and Tractor Supply, in the order the results were listed."
+    ],
+    "claims": [
+      {
+        "display": "$2.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5754178208741875136",
+          "fact_ids": [
+            -5754178208741875136
+          ],
+          "type": "expr"
+        },
+        "text": "McDonald's FY2021 capital expenditures were $2.0 billion.",
+        "unit": "USD",
+        "value": "2040000000.0000"
+      },
+      {
+        "display": "$628.4 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8066216763365880090",
+          "fact_ids": [
+            8066216763365880090
+          ],
+          "type": "expr"
+        },
+        "text": "Tractor Supply's FY2021 capital expenditures were $628.4 million.",
+        "unit": "USD",
+        "value": "628431000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ed57f45cf02c5cf385c1a57551aa5afd54ff351fb15cd9c3aae1e3d38e6a013d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000398335",
+    "input_tokens": 686,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1381
+  }
+}

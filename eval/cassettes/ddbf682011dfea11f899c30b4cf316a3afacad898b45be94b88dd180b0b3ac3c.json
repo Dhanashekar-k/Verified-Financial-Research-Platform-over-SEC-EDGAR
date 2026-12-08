@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From the FY2021 consolidated balance sheet, Lockheed Martin's net working capital (total current assets less total current liabilities) was {c1} million [1].",
+    "caveats": [
+      "Read from the filing text, not from XBRL",
+      "Figures are the December 31, 2021 balance sheet amounts as reported in the 2021 Form 10-K, in USD millions; no other period was assumed"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:LOCKHEEDMARTIN_2021_10K#p68#0000",
+              "fact_id": null,
+              "number": "19,815",
+              "quote": "Total current assets | 19,815 | 19,378",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:LOCKHEEDMARTIN_2021_10K#p68#0000",
+              "fact_id": null,
+              "number": "13,997",
+              "quote": "Total current liabilities | 13,997 | 13,933",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net working capital at December 31, 2021, computed as total current assets less total current liabilities, in USD millions: {c1}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ddbf682011dfea11f899c30b4cf316a3afacad898b45be94b88dd180b0b3ac3c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001728830",
+    "input_tokens": 24905,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1847
+  }
+}

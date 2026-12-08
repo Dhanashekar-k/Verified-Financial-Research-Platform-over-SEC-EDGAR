@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'end of fiscal year' as the fiscal year-end total assets for each year."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "AMERICAN ELECTRIC POWER CO INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "trend",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "c54a508ac8a7d9adceae1db6807ed2a17f2d362f08ee1809d7834a0f863a88b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000070995",
+    "input_tokens": 99,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 143
+  }
+}

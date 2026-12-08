@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo Global Management's net income compound annual growth rate from FY2020 to FY2023 was {c1} [1].",
+    "caveats": [
+      "The growth rate is measured from FY2020, the base year, to FY2023.",
+      "Both net income values used in the calculation are negative, so the compound rate may not reflect an actual improvement or deterioration in earnings."
+    ],
+    "claims": [
+      {
+        "display": "218.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4189664445290003306 / f:-5441122520661427410) ** (1 / 3) - 1",
+          "fact_ids": [
+            -4189664445290003306,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "Apollo Global Management's net income compound annual growth rate, measured from FY2020 to FY2023, was {c1}.",
+        "unit": "ratio",
+        "value": "2.179639504487677033497743333"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d464ac324b739d91c359502c27579ca13dae155edd718fabff88e45ba173c3d2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000272730",
+    "input_tokens": 413,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 921
+  }
+}

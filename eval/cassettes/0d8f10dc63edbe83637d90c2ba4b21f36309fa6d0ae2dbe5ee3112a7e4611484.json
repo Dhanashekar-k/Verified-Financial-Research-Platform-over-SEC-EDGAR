@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's FY2017 operating cash flow ratio is {c1} [1]. Operating cash flow of $2.91 billion is stated in [2], and total current liabilities at December 1, 2017 are stated in [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Operating cash flow uses the rounded narrative figure of $2.91 billion, so the ratio may differ slightly from one using the exact amount of $2,912.9 million.",
+      "Fiscal 2017 ended December 1, 2017."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:ADOBE_2017_10K#p40#0001",
+              "fact_id": null,
+              "number": "2.91",
+              "quote": "Net cash flow from operations of $2.91 billion during fiscal 2017",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "fb:ADOBE_2017_10K#p57#0000",
+              "fact_id": null,
+              "number": "3,527,457",
+              "quote": "Total current liabilities | 3,527,457",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Adobe's FY2017 operating cash flow ratio is {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2017_10K#p40#0001",
+          "quote": "Net cash flow from operations of $2.91 billion during fiscal 2017",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $2.91 billion in fiscal 2017.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2017_10K#p57#0000",
+          "quote": "Total current liabilities | 3,527,457",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at December 1, 2017 were 3,527,457 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0d8f10dc63edbe83637d90c2ba4b21f36309fa6d0ae2dbe5ee3112a7e4611484",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002201980",
+    "input_tokens": 23718,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3977
+  }
+}

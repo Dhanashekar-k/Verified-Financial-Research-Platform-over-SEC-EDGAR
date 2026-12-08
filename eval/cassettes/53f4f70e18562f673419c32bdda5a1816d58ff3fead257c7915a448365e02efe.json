@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Elevance Health, Inc.'s debt-to-equity ratio for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "0.63x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:843061622578429196 + f:-6178946989145420480) / f:7378004030559469038",
+          "fact_ids": [
+            843061622578429196,
+            -6178946989145420480,
+            7378004030559469038
+          ],
+          "type": "expr"
+        },
+        "text": "Elevance Health, Inc.'s debt-to-equity ratio for FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "0.6333638630234569785783340966"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "53f4f70e18562f673419c32bdda5a1816d58ff3fead257c7915a448365e02efe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000184330",
+    "input_tokens": 330,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 584
+  }
+}

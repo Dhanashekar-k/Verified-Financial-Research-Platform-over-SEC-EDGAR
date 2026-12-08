@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Automatic Data Processing Inc. reported $1.8 billion more net cash from operating activities than Workday, Inc. in fiscal 2021 [1]. That comes from Automatic Data Processing's $3.1 billion [2] and Workday's $1.3 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.8 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3085477402552538250 - f:-5238023371697588877",
+          "fact_ids": [
+            3085477402552538250,
+            -5238023371697588877
+          ],
+          "type": "expr"
+        },
+        "text": "Automatic Data Processing reported $1.8 billion more net cash from operating activities than Workday in fiscal 2021.",
+        "unit": "USD",
+        "value": "1824859000.0000"
+      },
+      {
+        "display": "$3.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3085477402552538250",
+          "fact_ids": [
+            3085477402552538250
+          ],
+          "type": "expr"
+        },
+        "text": "Automatic Data Processing reported net cash from operating activities of $3.1 billion in fiscal 2021.",
+        "unit": "USD",
+        "value": "3093300000.0000"
+      },
+      {
+        "display": "$1.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5238023371697588877",
+          "fact_ids": [
+            -5238023371697588877
+          ],
+          "type": "expr"
+        },
+        "text": "Workday reported net cash from operating activities of $1.3 billion in fiscal 2021.",
+        "unit": "USD",
+        "value": "1268441000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "96880376ca7a42a6bd2969a32500f381af19bdc0bf7fd6fa1f93fa849237948f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000312585",
+    "input_tokens": 671,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1041
+  }
+}

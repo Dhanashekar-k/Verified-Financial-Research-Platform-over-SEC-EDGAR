@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Willis Towers Watson's debt-to-assets ratio for FY2021 was {c1}. [1]",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "13.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2483341218303449260 + f:7495310850040151962) / f:2365649179910587274",
+          "fact_ids": [
+            -2483341218303449260,
+            7495310850040151962,
+            2365649179910587274
+          ],
+          "type": "expr"
+        },
+        "text": "Willis Towers Watson's debt-to-assets ratio for FY2021 was {c1}.",
+        "unit": "ratio",
+        "value": "0.1311695739205032885330283100"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "00b19cc3205977470e314320311f802198ff9209cc82dcd94a9e73cbeae3bbe7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000145680",
+    "input_tokens": 277,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 440
+  }
+}

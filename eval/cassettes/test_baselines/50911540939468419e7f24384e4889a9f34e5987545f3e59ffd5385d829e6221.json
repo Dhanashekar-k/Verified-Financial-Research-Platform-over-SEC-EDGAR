@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Apple's current stock price. The Apple entries are performance-graph values indexed to $100 at the start of each period, not share prices, and none is dated today. The most recent Apple figure is a cumulative return of $238 on a $100 investment from September 2021 to September 2026 [2].",
+    "caveats": [
+      "Today's date is not stated in the passages, so no price can be matched to 'today'."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Apple's FY2026 10-K performance graph shows $100 invested in September 2021 growing to $238 by September 2026 [2].",
+        "Apple's FY2025 10-K performance graph shows $100 invested in September 2020 growing to $234 by September 2025 [1]."
+      ],
+      "missing": [
+        "A dated Apple share price or market quote for the current date, such as a recent closing price from a market data source or a filing reporting Apple's stock price as of a specific date."
+      ],
+      "reason": "The passages contain no current or dated Apple share price. Apple's stock performance graphs show only indexed cumulative values for $100 invested, and no passage gives a closing or trading price for Apple."
+    }
+  },
+  "request_key": "50911540939468419e7f24384e4889a9f34e5987545f3e59ffd5385d829e6221",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000407085",
+    "input_tokens": 4330,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 693
+  }
+}

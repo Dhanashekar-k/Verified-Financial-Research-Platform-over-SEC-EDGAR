@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'current portion of debt' as current debt (short-term borrowings and current maturities of long-term debt)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "NEWS CORP"
+      },
+      {
+        "cik": null,
+        "mention": "PACKAGING CORP OF AMERICA"
+      },
+      {
+        "cik": null,
+        "mention": "HORMEL FOODS CORP /DE/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d2ade650ab947d7a5bb1173042bfc34c48f4d3397435ca9a8407b7f706de62d6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000124795",
+    "input_tokens": 85,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 361
+  }
+}

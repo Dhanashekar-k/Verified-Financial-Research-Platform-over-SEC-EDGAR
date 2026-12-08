@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state Apollo's common stock dividends paid in fiscal 2023. The 2023 equity statement [23] shows total dividends/distributions to Apollo stockholders of $(1,058) million, including $(46) million on the Series A Mandatory Convertible Preferred Stock, but it does not separate out common stock dividends.",
+    "caveats": [
+      "The earlier answer's 2020 and 2021 net income figures were cited to passage [22], which covers only 2024 equity activity, so those citations do not support the figures."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total 2023 dividends/distributions to Apollo stockholders were $(1,058) million, including $(46) million on the Series A Mandatory Convertible Preferred Stock [23]."
+      ],
+      "missing": [
+        "A statement of common stock dividends or distributions paid for fiscal 2023, such as the cash flow statement or the dividends note in the 2023 10-K."
+      ],
+      "reason": "The passages give total 2023 dividends/distributions to Apollo stockholders and the preferred portion, but no line item for dividends paid on common stock."
+    }
+  },
+  "request_key": "312e5ed89855e888a8c963e2bfdffe553a35ae1e034d3db26a60195b6a6129b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000847785",
+    "input_tokens": 11574,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1007
+  }
+}

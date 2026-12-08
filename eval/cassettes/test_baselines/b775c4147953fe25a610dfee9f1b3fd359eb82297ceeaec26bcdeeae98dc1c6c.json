@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Constellation Energy Corporation's operating income for fiscal 2023. The only operating income figures in the passages belong to Constellation Brands, a different company, and cover fiscal years ending February 2020 and February 2019 [6], so I have not used them.",
+    "caveats": [
+      "Constellation Brands and Dominion Energy figures in the passages are different companies and were not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Constellation Brands operating income was 2,154.5 (USD millions) for the year ended February 29, 2020 [6].",
+        "Constellation Brands operating income was 2,412.2 (USD millions) for the year ended February 28, 2019 [6].",
+        "Constellation Energy's FY2023 10-K passages (for example [14]) cover the MD&A executive overview and dividend/capex plans, not operating income."
+      ],
+      "missing": [
+        "Constellation Energy Corporation's consolidated statement of operations for the year ended December 31, 2023 (from the FY2023 or FY2024 10-K), showing operating income."
+      ],
+      "reason": "No passage reports Constellation Energy Corporation's operating income for fiscal 2023. The Constellation Energy cash flow statement passages [8][9] have headers only and no figures, and the income statement passages list only line items and report no amounts."
+    }
+  },
+  "request_key": "b775c4147953fe25a610dfee9f1b3fd359eb82297ceeaec26bcdeeae98dc1c6c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000900735",
+    "input_tokens": 13723,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 789
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ulta Beauty's FY2022 cash flow statement shows no acquisitions in fiscal 2022: the 'Acquisitions, net of cash acquired' line is a dash for that year [1]. The FY2023 investing section has no acquisitions line at all, listing only capital expenditures and other investments [2]. The only acquisition in the passages is Space NK, announced July 10, 2025, which falls outside FY2022 and FY2023 [3].",
+    "caveats": [
+      "No acquisition is shown for fiscal 2022 or fiscal 2023 in the passages; the Space NK acquisition is from fiscal 2025, outside the requested years.",
+      "Read from the filing text, not from XBRL.",
+      "The passages do not describe any acquisition by name in fiscal 2022 or fiscal 2023 beyond the cash flow line items."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-23-004581#15#0016",
+          "quote": "Acquisitions, net of cash acquired | \u2014 | \u2014 | (1,220)",
+          "type": "chunk"
+        },
+        "text": "The fiscal 2022 cash flow statement shows no acquisitions net of cash acquired (a dash for that year).",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-003941#8#0016",
+          "quote": "Capital expenditures | (435,267) | (312,126) | (172,187)",
+          "type": "chunk"
+        },
+        "text": "The FY2023 investing activities section lists capital expenditures and other investments, with no acquisitions line.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001104659-26-035243#1#0011",
+          "quote": "On July 10, 2025, the Company announced the acquisition of Space NK, a leading British beauty retailer.",
+          "type": "chunk"
+        },
+        "text": "The Company announced the acquisition of Space NK, a leading British beauty retailer, on July 10, 2025.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6774ae5559f7e4d575eb28c6118bf5f1b57f8a3c0a8758c97b0112bebbad674b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002488730",
+    "input_tokens": 35158,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2836
+  }
+}

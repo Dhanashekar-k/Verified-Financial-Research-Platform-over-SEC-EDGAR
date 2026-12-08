@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not show a decline in Ares Management's general, administrative and other expenses for 2021. Its FY2021 level was $444.2 million [1]. The 2021 filing text reports an increase of $185.2 million, or 71%, compared with 2020 [2]. The drivers cited were amortization of intangibles from the Landmark and Black Creek acquisitions [3].",
+    "caveats": [
+      "The question assumes a decline; the filing text describes an increase in 2021 compared with 2020.",
+      "The XBRL result gives the FY2021 level only and no prior-year comparison.",
+      "The driver descriptions come from the filing text, not from XBRL.",
+      "The text does not give a full breakdown of the 2021 increase beyond the items quoted."
+    ],
+    "claims": [
+      {
+        "display": "$444.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-9187743500836391193",
+          "fact_ids": [
+            -9187743500836391193
+          ],
+          "type": "expr"
+        },
+        "text": "Ares Management Corp's general, administrative and other expense (SG&A) for FY2021 was $444.2 million.",
+        "unit": "USD",
+        "value": "444178000.0000"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "General, administrative and other expenses increased by $185.2 million, or 71%, for the year ended December 31, 2021 compared to the year ended December 31, 2020.",
+          "type": "chunk"
+        },
+        "text": "General, administrative and other expenses increased by $185.2 million, or 71%, for the year ended December 31, 2021 compared to the year ended December 31, 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "These expenses were driven by amortization expense of $47.1 million for the year ended December 31, 2021 related to the intangible assets recorded in connection with the Landmark Acquisition and the Black Creek Acquisition.",
+          "type": "chunk"
+        },
+        "text": "Amortization expense of $47.1 million for the year ended December 31, 2021 related to intangible assets from the Landmark Acquisition and the Black Creek Acquisition was cited as a driver of these expenses.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "092b6fe0272c8014fe39e0ce6c9f4ee1dc951fa3893730091a3011103229ad23",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001486285",
+    "input_tokens": 16410,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2588
+  }
+}

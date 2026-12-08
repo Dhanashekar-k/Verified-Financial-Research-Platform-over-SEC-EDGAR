@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities rose from $109 million in fiscal 2021 to $1,681 million in fiscal 2022, an increase of $1,572 million, or about 1,442.2% (the filing shows the percent change as NM, not meaningful) [5].",
+    "caveats": [
+      "The passage table does not name the company in its header; the figures are taken from the provided FY2022 10-K passage as the Activision Blizzard operating cash flow line.",
+      "The filing reports the percent change as NM (not meaningful), so the percentage is derived by dividing the dollar change by the fiscal 2021 value."
+    ],
+    "claims": [
+      {
+        "display": "$1,681 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-23-000036#7#0039",
+          "quote": "Net cash provided by operating activities | $1,681 | $109 | NM(1)",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $1,681 million in fiscal 2022.",
+        "unit": "USD millions",
+        "value": "1681"
+      },
+      {
+        "display": "$109 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-23-000036#7#0039",
+          "quote": "Net cash provided by operating activities | $1,681 | $109 | NM(1)",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $109 million in fiscal 2021.",
+        "unit": "USD millions",
+        "value": "109"
+      },
+      {
+        "display": "$1,572 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001585689-23-000036#7#0039",
+          "quote": "Net cash provided by operating activities | $1,681 | $109 | NM(1)",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities increased by $1,572 million from fiscal 2021 to fiscal 2022.",
+        "unit": "USD millions",
+        "value": "1572"
+      },
+      {
+        "display": "1,442.2%",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001585689-23-000036#7#0039",
+          "quote": "Net cash provided by operating activities | $1,681 | $109 | NM(1)",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities increased about 1,442.2% from fiscal 2021 to fiscal 2022, computed as 1,572 divided by 109; the filing itself reports this change as NM.",
+        "unit": "percent",
+        "value": "1442.2"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "60e7cdde93da8217a5c718d03acb8a7478b054b29d8c5f6f659910f6bef9af31",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001202985",
+    "input_tokens": 13818,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1979
+  }
+}

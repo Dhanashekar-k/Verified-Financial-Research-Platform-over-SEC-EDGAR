@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material gives operating income for only one filing, which reports a loss from operations of $62.1 million for 2025 against income from operations of $58.5 million for 2024 [1], so the companies cannot be ordered by operating income.",
+    "caveats": [
+      "Read from the filing text, not from XBRL",
+      "The material has operating income for only one filing, so no ordering of companies is possible",
+      "The companies from the earlier question are not identified in the material",
+      "The filing text does not name the company it belongs to"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-26-011360#7#0020",
+          "quote": "a loss from operations of $62.1 million for the year ended December 31, 2025 compared to income from operations of $58.5 million for the year ended December 31, 2024",
+          "type": "chunk"
+        },
+        "text": "A loss from operations of $62.1 million for the year ended December 31, 2025 compared to income from operations of $58.5 million for the year ended December 31, 2024.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ae3d0960ee88dd15e9ecb11f5341eb0235c299257d2cbfb25b2f1044ad234f90",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001116280",
+    "input_tokens": 13784,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1621
+  }
+}

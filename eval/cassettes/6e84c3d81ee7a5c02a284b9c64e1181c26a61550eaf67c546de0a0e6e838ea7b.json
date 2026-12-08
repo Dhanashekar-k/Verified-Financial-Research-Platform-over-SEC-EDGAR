@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities was mixed over 2020 to 2023: it rose from 2020 to 2021 and again from 2021 to 2022, then fell in 2023 [1][2][3][4]. The peak year was 2022, at $4.9 billion [3]. It increased in two of the three year-over-year changes, in 2021 and 2022 [2][3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The 2020 figure is taken from a financial table in the filing text, not from a narrative sentence",
+      "Narrative figures are stated in rounded billions as printed in the filings"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-22-000009#7#0042",
+          "quote": "Net cash provided by operating activities | $3,496 | $1,388 | $2,867",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $1,388 million in 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-22-000009#7#0043",
+          "quote": "Net cash provided by operating activities for the year ended December 31, 2021 totaled $3.5 billion",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $3.5 billion in 2021, up from 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001784031-23-000007#7#0044",
+          "quote": "Net cash provided by operating activities for the year ended December 31, 2022 totaled $4.9 billion",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $4.9 billion in 2022, the highest of the four years.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-24-000003#7#0041",
+          "quote": "Net cash provided by operating activities for the year ended December 31, 2023 totaled $3.1 billion",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities was $3.1 billion in 2023, down from 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e84c3d81ee7a5c02a284b9c64e1181c26a61550eaf67c546de0a0e6e838ea7b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001354780",
+    "input_tokens": 14039,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2524
+  }
+}

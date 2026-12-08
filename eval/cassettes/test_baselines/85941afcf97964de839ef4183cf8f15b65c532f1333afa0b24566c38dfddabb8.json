@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Jacobs Solutions Inc.'s noncurrent long-term debt at the end of Q2 of fiscal 2020. The closest figure is the fiscal year-end 2020 long-term debt of $1,676,941 thousand in the selected financial data [14], which is a year-end figure, not a Q2 figure.",
+    "caveats": [
+      "The $1,676,941 thousand figure is for fiscal year-end 2020 and should not be read as the Q2 figure."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Long-term debt of $1,676,941 thousand at fiscal year-end 2020 (chunk 0000052988-20-000070#6#0001) [14]",
+        "A $1.0 billion principal balance on the 2020 Term Loan Facility as of October 2, 2020 (chunk 0000052988-20-000070#7#0049) [2]"
+      ],
+      "missing": [
+        "Jacobs' consolidated balance sheet or 10-Q data for the quarter ended in Q2 of fiscal 2020, showing noncurrent long-term debt at that date"
+      ],
+      "reason": "The passages contain no balance-sheet figure for Jacobs at the end of Q2 of fiscal 2020, only fiscal year-end figures."
+    }
+  },
+  "request_key": "85941afcf97964de839ef4183cf8f15b65c532f1333afa0b24566c38dfddabb8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000650135",
+    "input_tokens": 8801,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 771
+  }
+}

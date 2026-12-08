@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report a cost of revenue figure for Robinhood Markets, Inc. for fiscal 2022.",
+    "caveats": [
+      "No cost of revenue fact was found in XBRL for fiscal 2022.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The income statement reports operating expenses by category (brokerage and transaction, technology and development, operations, marketing, and general and administrative) but no cost of revenue line.",
+        "Brokerage and transaction costs are described as the closest operating expense category, consisting mainly of broker-dealer transaction expenses, market data expenses, and related compensation."
+      ],
+      "missing": [
+        "A reported cost of revenue or cost of goods and services sold figure for fiscal 2022, which would be needed to answer the question directly."
+      ],
+      "reason": "None of the provided passages states a cost of revenue line for fiscal 2022, and no XBRL cost of revenue fact was found."
+    }
+  },
+  "request_key": "18afbce66d37388939dc9648bece98e3dd85317c517a195bfae250eb37140b20",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000959330",
+    "input_tokens": 14215,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 907
+  }
+}

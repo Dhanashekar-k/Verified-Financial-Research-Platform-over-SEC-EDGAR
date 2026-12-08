@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Target Corp's research and development expense for fiscal 2020. No XBRL figure was computed for it, and no passage reports it. The passages describe fiscal 2020 as the 52 weeks ended January 30, 2021, but give no R&D amount.",
+    "caveats": [
+      "Fiscal 2020 refers to the year ended January 30, 2021."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Fiscal 2020 is the 52-week year ended January 30, 2021 (10-K filing 0000027419-21-000010, Note 1).",
+        "The filings' Cost of Sales and SG&A note lists the primary expense items but gives no R&D line."
+      ],
+      "missing": [
+        "A reported research and development expense figure for fiscal 2020 (no ResearchAndDevelopmentExpense fact exists in XBRL for this period)."
+      ],
+      "reason": "No passage or numeric result states Target's research and development expense for fiscal 2020, so the question cannot be answered from the material."
+    }
+  },
+  "request_key": "abb5cac3c4774cf81055c5f9344f4883f6b6796541c20df31eb8c9ecbf9a69f1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000963130",
+    "input_tokens": 15676,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 630
+  }
+}

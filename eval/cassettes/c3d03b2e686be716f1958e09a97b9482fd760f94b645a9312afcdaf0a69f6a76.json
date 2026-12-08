@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not report McKesson's interest expense for the second quarter of fiscal 2022. The annual figure for the year ended March 31, 2022 is reported in the income statement summary as (178) million, shown as a deduction [1].",
+    "caveats": [
+      "No quarterly (Q2) interest expense figure for fiscal 2022 is in the material; the figure given is for the full fiscal year.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000927653-22-000051#7#0022",
+          "quote": "Interest expense | (178) | (217) | (18)",
+          "type": "chunk"
+        },
+        "text": "Interest expense for the fiscal year ended March 31, 2022 was (178) in millions, shown as a deduction in the table.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c3d03b2e686be716f1958e09a97b9482fd760f94b645a9312afcdaf0a69f6a76",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001087730",
+    "input_tokens": 14673,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1329
+  }
+}

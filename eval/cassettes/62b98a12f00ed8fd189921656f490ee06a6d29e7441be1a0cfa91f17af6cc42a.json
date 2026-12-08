@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Nike's total current assets at May 31, 2019 were $16,525 million, as stated in the consolidated balance sheet [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2019_10K#p54#0000",
+          "quote": "Total current assets | 16,525 | 15,134",
+          "type": "chunk"
+        },
+        "text": "Total current assets at May 31, 2019 were $16,525 million.",
+        "unit": "USD millions",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "62b98a12f00ed8fd189921656f490ee06a6d29e7441be1a0cfa91f17af6cc42a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001267380",
+    "input_tokens": 20156,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 951
+  }
+}

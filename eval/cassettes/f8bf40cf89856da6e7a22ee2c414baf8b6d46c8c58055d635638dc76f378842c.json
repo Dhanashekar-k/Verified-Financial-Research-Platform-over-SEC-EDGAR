@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'by inventory at the end of fiscal year 2021' as the inventory balance reported for FY2021, ranked from highest to lowest."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "ROYAL CARIBBEAN CRUISES LTD"
+      },
+      {
+        "cik": null,
+        "mention": "AMEREN CORP"
+      },
+      {
+        "cik": null,
+        "mention": "PG&E Corp"
+      },
+      {
+        "cik": null,
+        "mention": "NRG ENERGY, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "f8bf40cf89856da6e7a22ee2c414baf8b6d46c8c58055d635638dc76f378842c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000102545",
+    "input_tokens": 85,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 272
+  }
+}

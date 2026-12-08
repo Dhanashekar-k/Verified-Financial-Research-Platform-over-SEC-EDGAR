@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NVIDIA's long-term debt, which is its noncurrent debt line, was 10,946 (in millions) as of January 30, 2022, the end of fiscal 2022 [1]. Short-term debt was nil on that date, so the long-term line is the full debt balance on the balance sheet.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The figure is the balance sheet line labeled Long-term debt; short-term debt was nil at January 30, 2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001045810-22-000036#15#0010",
+          "quote": "Long-term debt | 10,946 | 5,964",
+          "type": "chunk"
+        },
+        "text": "Long-term debt was 10,946 (in millions) as of January 30, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bc5df6940e8c4622bffe9f87e5ded6062bb9f185ed10dcc49aad6ccd130d1cae",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001325630",
+    "input_tokens": 18746,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1466
+  }
+}

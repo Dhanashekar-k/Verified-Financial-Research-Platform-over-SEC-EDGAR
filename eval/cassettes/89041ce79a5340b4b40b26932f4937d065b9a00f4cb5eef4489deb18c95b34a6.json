@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report wages expense, so the question cannot be answered from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The 10-K income statement reports SG&A expenses and net sales for fiscal 2023 (ended February 3, 2024) and fiscal 2022.",
+        "The accounting policies note says SG&A expenses include payroll, bonus, and benefit costs for retail store and corporate employees, but gives no separate wages figure."
+      ],
+      "missing": [
+        "A wages or payroll expense figure for fiscal 2023 and fiscal 2022, reported separately from other SG&A costs, to compare as a percent of net sales."
+      ],
+      "reason": "No passage or numeric result in the material reports wages or payroll expense as a separate figure, so its change as a percent of net sales in FY2023 cannot be determined."
+    }
+  },
+  "request_key": "89041ce79a5340b4b40b26932f4937d065b9a00f4cb5eef4489deb18c95b34a6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001594980",
+    "input_tokens": 26888,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 915
+  }
+}

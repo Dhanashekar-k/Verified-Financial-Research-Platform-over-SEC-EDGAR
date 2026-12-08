@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Bristol Myers Squibb's current portion of debt decreased by $684.0 million from fiscal year 2021 to fiscal year 2022 [1]. Measured from the FY2021 level, that is a decline of 13.8% [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-$684.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5403843151075483284 - f:-6055939874081550008",
+          "fact_ids": [
+            5403843151075483284,
+            -6055939874081550008
+          ],
+          "type": "expr"
+        },
+        "text": "The current portion of debt changed by -$684.0 million from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "-684000000.0000"
+      },
+      {
+        "display": "-13.8%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:5403843151075483284 - f:-6055939874081550008) / f:-6055939874081550008",
+          "fact_ids": [
+            5403843151075483284,
+            -6055939874081550008
+          ],
+          "type": "expr"
+        },
+        "text": "The current portion of debt changed by -13.8% from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "-0.1382376717865804365400161681"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d9847a168df04e637b0adc13fdfa8d7e8e04f1aab69b4a1b8cf41bd50069c33a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000289485",
+    "input_tokens": 664,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 950
+  }
+}

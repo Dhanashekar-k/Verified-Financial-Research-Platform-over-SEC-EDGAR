@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Edison International reported the highest revenue of the three companies in fiscal year 2021, at $14.9 billion [1]. Its operating income for fiscal year 2021 was $1.5 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$14.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6354072084300683112",
+          "fact_ids": [
+            -6354072084300683112
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International reported FY2021 revenue of $14.9 billion, the highest of the three companies.",
+        "unit": "USD",
+        "value": "14905000000.0000"
+      },
+      {
+        "display": "$1.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2856042066677545275",
+          "fact_ids": [
+            -2856042066677545275
+          ],
+          "type": "expr"
+        },
+        "text": "Edison International's FY2021 operating income was $1.5 billion.",
+        "unit": "USD",
+        "value": "1477000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2b69f93b6d94c5690ead17628ff9dfbf59952954cfcdf25edcdd1e41cd28ca41",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000271835",
+    "input_tokens": 1161,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 780
+  }
+}

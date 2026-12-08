@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Square, Inc. (now Block) had a FY2016 working capital ratio of about 1.73: total current assets of $1,001,425 thousand divided by total current liabilities of $577,464 thousand [1].",
+    "caveats": [
+      "The filing is Square, Inc.'s 10-K for fiscal 2016; the passages do not mention the Block name."
+    ],
+    "claims": [
+      {
+        "display": "1.73",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BLOCK_2016_10K#p68",
+          "quote": "Total current assets 1,001,425",
+          "type": "chunk"
+        },
+        "text": "Square's FY2016 working capital ratio (total current assets divided by total current liabilities) is approximately 1.73.",
+        "unit": "ratio",
+        "value": "1.73418"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0ff41be06b3efe32987c354c9c64d4aed1a12c8efd997dcb2d3a648de24348cb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.034715425",
+    "input_tokens": 133055,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1092
+  }
+}

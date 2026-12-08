@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Expedia Group's 2022 balance sheet, so I cannot compute its debt-to-assets ratio from them. The formula you describe is (current portion of debt + noncurrent long-term debt) / total assets, but the inputs for Expedia are not in the passages.",
+    "caveats": [
+      "Passage 12 is not identified as Expedia Group, so its figures were not used."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage 12 gives 2022 current maturities of debt (1,191), long-term debt excluding current maturities (11,857) and total liabilities and shareholders' equity (36,884), but it does not name the company, so it cannot be attributed to Expedia Group.",
+        "Passage 22 and other passages give debt figures for other companies, not Expedia Group."
+      ],
+      "missing": [
+        "Expedia Group's 10-K for fiscal 2022 with the balance sheet showing current portion of long-term debt, noncurrent long-term debt and total assets as of December 31, 2022."
+      ],
+      "reason": "None of the passages mention Expedia Group or its balance sheet, so the required 2022 inputs for Expedia are unavailable."
+    }
+  },
+  "request_key": "5f56ec4c1807eb056b87bb2e5bef2abfacbca29694f433bcd71ed2573fcac36f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000649885",
+    "input_tokens": 9061,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 718
+  }
+}

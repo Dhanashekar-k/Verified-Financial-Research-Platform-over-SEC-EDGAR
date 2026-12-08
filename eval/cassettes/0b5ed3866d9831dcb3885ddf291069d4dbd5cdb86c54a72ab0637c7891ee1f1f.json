@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boston Scientific had the lowest total current debt of the four companies at fiscal year-end 2022 [1], based on the figures available in the material.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Boston Scientific's net cash provided by operating activities for 2022 is not stated in the material; the filing text only says that operating cash flow decreased $344 million compared to 2021.",
+      "Total current debt for Skyworks Solutions, Nordson and Rockwell Automation at fiscal 2022 year-end is not given in the material, so the comparison covers only the figure available for Boston Scientific."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000885725-23-000008#7#0035",
+          "quote": "Current debt obligations | $20 | $261",
+          "type": "chunk"
+        },
+        "text": "Boston Scientific's current debt obligations were 20 (in millions) at December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0b5ed3866d9831dcb3885ddf291069d4dbd5cdb86c54a72ab0637c7891ee1f1f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001618380",
+    "input_tokens": 13251,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3736
+  }
+}

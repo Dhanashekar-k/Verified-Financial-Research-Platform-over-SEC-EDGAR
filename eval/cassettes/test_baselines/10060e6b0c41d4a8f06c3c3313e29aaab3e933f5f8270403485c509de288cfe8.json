@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. Boeing's FY2022 10-K describes several material ongoing legal matters: multiple lawsuits from the October 2018 Lion Air Flight 610 and March 2019 Ethiopian Airlines Flight 302 accidents, with the company stating it cannot reasonably estimate a range of loss not covered by insurance [21]. It also reports an ongoing arbitration with Embraer, which disputes Boeing's termination of the agreements to form joint ventures; Boeing cannot reasonably estimate a range of loss and expects the arbitration to be completed in late 2023 or early 2024 [21]. Boeing additionally notes it is involved in a number of litigation matters and government inquiries, with an adverse outcome potentially having a material impact [14][17].",
+    "caveats": [
+      "The passages do not give a dollar amount of accrued legal liabilities for these matters beyond the $200 million SEC settlement charge paid in October 2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p113",
+          "quote": "Multiple legal actions have been filed against us as a result of the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302.",
+          "type": "chunk"
+        },
+        "text": "Boeing faces multiple legal actions from the Lion Air Flight 610 (October 29, 2018) and Ethiopian Airlines Flight 302 (March 10, 2019) accidents, and cannot reasonably estimate a range of loss not covered by insurance.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p113",
+          "quote": "Embraer has disputed our right to terminate the agreements, and the dispute is\ncurrently in arbitration.",
+          "type": "chunk"
+        },
+        "text": "Boeing is in arbitration with Embraer, which disputes Boeing's 2020 termination of agreements to establish joint ventures; the arbitration is expected to be completed in late 2023 or early 2024 and a loss cannot be reasonably estimated.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p18",
+          "quote": "We are involved in a number of litigation matters.",
+          "type": "chunk"
+        },
+        "text": "Boeing is involved in a number of litigation matters, and an adverse resolution could have a material impact on its financial position and results of operations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "10060e6b0c41d4a8f06c3c3313e29aaab3e933f5f8270403485c509de288cfe8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.046424925",
+    "input_tokens": 180743,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 922
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Evergy's interest coverage ratio in fiscal 2021, calculated as operating income divided by interest expense, was 3.64x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "3.64x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7572473387504249571 / f:-1485343473261182214",
+          "fact_ids": [
+            7572473387504249571,
+            -1485343473261182214
+          ],
+          "type": "expr"
+        },
+        "text": "Evergy's interest coverage ratio in FY2021 was 3.64x.",
+        "unit": "ratio",
+        "value": "3.636339237788513150831991412"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "91b07d2f3b4f081870ba039372ab976e9f453254ad0e24c9491cbd95512a5ac3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000158735",
+    "input_tokens": 269,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 506
+  }
+}

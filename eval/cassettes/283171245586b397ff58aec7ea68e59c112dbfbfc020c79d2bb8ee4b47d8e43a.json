@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Duke Energy had the highest total stockholders' equity at the end of 2021, at {c1} [1]. Its FY2021 operating income, as originally filed, was {c2} [2]. That operating income figure was later restated to {c3} [3].",
+    "caveats": [
+      "Operating income for FY2021 was restated after the original filing; the figure used for the claim about the original filing is as originally reported."
+    ],
+    "claims": [
+      {
+        "display": "$49.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:705045198369080807",
+          "fact_ids": [
+            705045198369080807
+          ],
+          "type": "expr"
+        },
+        "text": "Duke Energy had the highest total stockholders' equity at the end of 2021, at {c1}.",
+        "unit": "USD",
+        "value": "49296000000.0000"
+      },
+      {
+        "display": "$5.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6819684992974384505",
+          "fact_ids": [
+            -6819684992974384505
+          ],
+          "type": "expr"
+        },
+        "text": "Duke Energy's FY2021 operating income, as originally filed, was {c2}.",
+        "unit": "USD",
+        "value": "5373000000.0000"
+      },
+      {
+        "display": "$5.5 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6214466010544712392",
+          "fact_ids": [
+            6214466010544712392
+          ],
+          "type": "expr"
+        },
+        "text": "Duke Energy's FY2021 operating income was later restated to {c3}.",
+        "unit": "USD",
+        "value": "5500000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "283171245586b397ff58aec7ea68e59c112dbfbfc020c79d2bb8ee4b47d8e43a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000495580",
+    "input_tokens": 1690,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1557
+  }
+}

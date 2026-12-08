@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not report a research and development expense for Royal Caribbean Cruises Ltd. in fiscal year 2023.",
+    "caveats": [
+      "No ResearchAndDevelopmentExpense fact exists for FY2023 in the XBRL data."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages cover 2023 total cruise operating expenses and marketing, selling and administrative expenses, which are not research and development expense.",
+        "The passages cover 2023 EBITDA, Adjusted EBITDA, net income and revenue."
+      ],
+      "missing": [
+        "A research and development expense line or ResearchAndDevelopmentExpense fact for fiscal 2023 from the company's filings."
+      ],
+      "reason": "None of the passages mention research and development expense, and no XBRL fact for it was found for fiscal 2023."
+    }
+  },
+  "request_key": "0cb311ab66d5dc4111e6cb2858b5507b4bfc3a92c9ea126e1f74392f3f75cfd0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000876880",
+    "input_tokens": 13951,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 630
+  }
+}

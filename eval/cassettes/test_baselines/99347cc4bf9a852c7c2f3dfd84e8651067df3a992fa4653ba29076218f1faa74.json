@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None of them names Fastenal, and none gives Q1 2023 or Q1 2024 interest expense. The closest figures are annual, for companies that are not identified.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [7] (FY2024 10-K, company not named) reports annual interest expense of $158.3 million for 2024 versus $179.0 million for 2023, a (12)% change.",
+        "Passage [8] (FY2025 10-K, company not named) reports annual interest expense of $151.0 million for 2025 versus $158.3 million for 2024, a (4.6)% change."
+      ],
+      "missing": [
+        "Fastenal's Q1 2023 and Q1 2024 interest expense figures, from its quarterly filings (10-Q) or a source that identifies Fastenal.",
+        "Confirmation that the requested period is quarterly and not annual."
+      ],
+      "reason": "The passages contain no quarterly (Q1 2023 or Q1 2024) interest expense data, and none identifies Fastenal as the company."
+    }
+  },
+  "request_key": "99347cc4bf9a852c7c2f3dfd84e8651067df3a992fa4653ba29076218f1faa74",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000361535",
+    "input_tokens": 3664,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 644
+  }
+}

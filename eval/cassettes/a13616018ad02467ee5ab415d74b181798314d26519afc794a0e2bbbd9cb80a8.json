@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Working from the filing text, not XBRL, FY2015 depreciation and amortization from the cash flow statement divided by FY2015 net revenue gives a margin of {c1} [1]. Both figures are in millions and the period is the 52 weeks ended December 26, 2015.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Depreciation and amortization is taken from the cash flow statement and includes amortization of acquired intangibles; net revenue is from the statement of operations"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMD_2015_10K#p60#0000",
+              "fact_id": null,
+              "number": "167",
+              "quote": "Depreciation and amortization | 167 | 203 | 236",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMD_2015_10K#p56#0000",
+              "fact_id": null,
+              "number": "3,991",
+              "quote": "Net revenue | $ | 3,991  $ | 5,506  $ | 5,299",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "AMD FY2015 depreciation and amortization (cash flow statement) as a percentage of net revenue: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a13616018ad02467ee5ab415d74b181798314d26519afc794a0e2bbbd9cb80a8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001525730",
+    "input_tokens": 20583,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1899
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Elevance Health's debt-to-equity ratio for FY2023 was about 0.64 (0.639). Current debt is $1,874 million ($225 million short-term borrowings plus $1,649 million current portion of long-term debt) and noncurrent long-term debt is $23,246 million, for total debt of $25,120 million. Divided by total shareholders' equity of $39,306 million, this gives 0.639 [1].",
+    "caveats": [
+      "Equity used is total shareholders' equity of $39,306 million; including noncontrolling interests (total equity $39,405 million) gives about 0.638."
+    ],
+    "claims": [
+      {
+        "display": "0.64",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001156039-24-000015#8#0007",
+          "quote": "Long-term debt, less current portion | 23,246 | 22,349",
+          "type": "chunk"
+        },
+        "text": "Elevance Health's FY2023 debt-to-equity ratio, computed as (current debt plus noncurrent long-term debt) divided by shareholders' equity, was approximately 0.639.",
+        "unit": "ratio",
+        "value": "0.639"
+      },
+      {
+        "display": "$39,306 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001156039-24-000015#8#0007",
+          "quote": "Total shareholders\u2019 equity | 39,306 | 36,243",
+          "type": "chunk"
+        },
+        "text": "Total shareholders' equity at December 31, 2023 was $39,306 million.",
+        "unit": "USD millions",
+        "value": "39306"
+      },
+      {
+        "display": "$23,246 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001156039-24-000015#8#0007",
+          "quote": "Long-term debt, less current portion | 23,246 | 22,349",
+          "type": "chunk"
+        },
+        "text": "Noncurrent long-term debt, less current portion, at December 31, 2023 was $23,246 million.",
+        "unit": "USD millions",
+        "value": "23246"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d2d508706f49cb9bf6b4b4e0fc7af15389ddc5825877cd080e089eb411f0e342",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.035499175",
+    "input_tokens": 133970,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1536
+  }
+}

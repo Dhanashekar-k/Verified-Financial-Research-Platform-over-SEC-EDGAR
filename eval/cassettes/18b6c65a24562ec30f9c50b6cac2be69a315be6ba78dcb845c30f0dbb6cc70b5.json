@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'unadjusted operating income % margin' as the reported operating margin (operating income over revenue)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Corning"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_margin"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "average",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2019
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2020
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "18b6c65a24562ec30f9c50b6cac2be69a315be6ba78dcb845c30f0dbb6cc70b5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000101445",
+    "input_tokens": 73,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 270
+  }
+}

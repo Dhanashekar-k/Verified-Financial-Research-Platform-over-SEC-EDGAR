@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Sysco had the highest net cash provided by operating activities of the three companies in FY2023, at {c1} [1]. Its total stockholders' equity at the end of FY2023 was {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7237626144651123771",
+          "fact_ids": [
+            -7237626144651123771
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco's net cash provided by operating activities in FY2023 was {c1}, the highest of Sysco, Genuine Parts, and Henry Schein.",
+        "unit": "USD",
+        "value": "2867602000.0000"
+      },
+      {
+        "display": "$2.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1204148044779134244",
+          "fact_ids": [
+            1204148044779134244
+          ],
+          "type": "expr"
+        },
+        "text": "Sysco's total stockholders' equity at the end of FY2023 was {c2}.",
+        "unit": "USD",
+        "value": "2008622000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "76f7e825b9fa6ae9cd01d373bad5946d636f3e6897e4e5577fb952d75fca5e95",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000407180",
+    "input_tokens": 1222,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1297
+  }
+}

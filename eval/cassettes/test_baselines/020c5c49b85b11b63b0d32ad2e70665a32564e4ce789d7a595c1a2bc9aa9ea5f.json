@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a DuPont dividend payout ratio for fiscal 2021. They give DuPont's per-share dividends but not its 2021 net income or total common dividends paid, so the ratio cannot be computed. A 25% 2021 payout ratio appears in [7] and [14], but those passages do not name DuPont, so I cannot attribute it to the company.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "DuPont paid quarterly dividends on its common stock of $0.30 per share during 2021 and 2020 [1].",
+        "A 'Common dividend payout ratio' of 25% for 2021 appears in [7] and [14], but these passages do not name the company."
+      ],
+      "missing": [
+        "DuPont's net income for fiscal 2021.",
+        "DuPont's total common dividends paid for fiscal 2021 (dollar amount).",
+        "Confirmation that the 25% payout ratio figures belong to DuPont de Nemours, Inc."
+      ],
+      "reason": "The passages lack DuPont's 2021 net income and total 2021 common dividends paid, which are needed to compute the payout ratio. The only 2021 payout ratio figures (25%) appear in passages that do not identify DuPont as the company."
+    }
+  },
+  "request_key": "020c5c49b85b11b63b0d32ad2e70665a32564e4ce789d7a595c1a2bc9aa9ea5f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000898985",
+    "input_tokens": 11853,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1156
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Marvell Technology's net cash provided by operating activities grew at a compound annual growth rate of {c1} from FY2021 to FY2024 [1]. This is a three-year CAGR measured from FY2021.",
+    "caveats": [
+      "Growth is measured from FY2021, the base period of the requested 2021 to 2024 range."
+    ],
+    "claims": [
+      {
+        "display": "18.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-589591065248639801 / f:3078114448853588303) ** (1 / 3) - 1",
+          "fact_ids": [
+            -589591065248639801,
+            3078114448853588303
+          ],
+          "type": "expr"
+        },
+        "text": "Marvell Technology's operating cash flow compound annual growth rate, FY2021 to FY2024, was {c1}.",
+        "unit": "ratio",
+        "value": "0.188050267148382764348442079"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c0c5ccfb80161b26c9f3da9b336d905a11e435300c7aa20e18b9f2c949ae4074",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000278130",
+    "input_tokens": 346,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 956
+  }
+}

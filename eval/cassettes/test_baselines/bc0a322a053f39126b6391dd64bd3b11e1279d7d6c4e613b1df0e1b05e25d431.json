@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Pfizer's FY2022 inventory turnover was about 3.8x, derived as cost of sales of $34,344 million [80] divided by average inventory of about $9,020 million (($8,981 million + $9,059 million) / 2) [217]. The filing does not report this ratio directly.",
+    "caveats": [
+      "Inventory turnover is not reported in the passages. It is computed as cost of sales divided by average inventory. Using year-end 2022 inventory instead gives about 3.82x."
+    ],
+    "claims": [
+      {
+        "display": "$8,981 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#8#0143",
+          "quote": "Inventories(a) | $8,981 | $9,059",
+          "type": "chunk"
+        },
+        "text": "Pfizer's inventories were $8,981 million as of December 31, 2022.",
+        "unit": "USD millions",
+        "value": "8981"
+      },
+      {
+        "display": "$34,344 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#8#0006",
+          "quote": "Cost of sales(a) | 34,344 | 30,821 | 8,484",
+          "type": "chunk"
+        },
+        "text": "Pfizer's cost of sales was $34,344 million in 2022.",
+        "unit": "USD millions",
+        "value": "34344"
+      },
+      {
+        "display": "3.8x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000078003-23-000024#8#0006",
+          "quote": "Cost of sales(a) | 34,344 | 30,821 | 8,484",
+          "type": "chunk"
+        },
+        "text": "Pfizer's 2022 inventory turnover is about 3.8x, calculated as 2022 cost of sales of $34,344 million divided by average inventory of about $9,020 million (2022 and 2021 inventories of $8,981 million and $9,059 million).",
+        "unit": "ratio",
+        "value": "3.81"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bc0a322a053f39126b6391dd64bd3b11e1279d7d6c4e613b1df0e1b05e25d431",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.042825675",
+    "input_tokens": 162456,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1700
+  }
+}

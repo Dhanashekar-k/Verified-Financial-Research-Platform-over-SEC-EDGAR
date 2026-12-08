@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Lowest to highest total current debt at the end of fiscal 2022: 1. Stanley Black & Decker, {c1} [1]; 2. News Corp, {c2} [2]; 3. Skyworks Solutions, {c3} [3]; 4. Hewlett Packard Enterprise, {c4} [4].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5262106196009349879",
+          "fact_ids": [
+            -5262106196009349879
+          ],
+          "type": "expr"
+        },
+        "text": "Stanley Black & Decker total current debt at end of FY2022 was {c1}, the lowest of the four.",
+        "unit": "USD",
+        "value": "1200000.0000"
+      },
+      {
+        "display": "$293.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:773946462794014621",
+          "fact_ids": [
+            773946462794014621
+          ],
+          "type": "expr"
+        },
+        "text": "News Corp total current debt at end of FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "293000000.0000"
+      },
+      {
+        "display": "$499.2 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7896913777694336494",
+          "fact_ids": [
+            -7896913777694336494
+          ],
+          "type": "expr"
+        },
+        "text": "Skyworks Solutions total current debt at end of FY2022 was {c3}.",
+        "unit": "USD",
+        "value": "499200000.0000"
+      },
+      {
+        "display": "$4.6 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8199895514867302771",
+          "fact_ids": [
+            -8199895514867302771
+          ],
+          "type": "expr"
+        },
+        "text": "Hewlett Packard Enterprise total current debt at end of FY2022 was {c4}, the highest of the four.",
+        "unit": "USD",
+        "value": "4612000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d3e342482ef91e1886df3d84fcb1256961acc038bfc2f687453ce20a1bbf187d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000392030",
+    "input_tokens": 919,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1297
+  }
+}

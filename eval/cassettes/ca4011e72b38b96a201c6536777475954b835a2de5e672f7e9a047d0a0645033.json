@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Microsoft's total cost of revenue (COGS) for fiscal year 2016 was $32,780 million, as reported in the income statements [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "COGS is taken as total cost of revenue from the income statements (product plus service and other), in USD millions"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MICROSOFT_2016_10K#p52#0000",
+          "quote": "Total cost of revenue | 32,780 | 33,038 | 27,078",
+          "type": "chunk"
+        },
+        "text": "Microsoft's total cost of revenue for fiscal year 2016 was 32,780 million USD.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ca4011e72b38b96a201c6536777475954b835a2de5e672f7e9a047d0a0645033",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001141685",
+    "input_tokens": 18303,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 831
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gross margin did not improve in FY2023. Gross margin was {c1} in FY2023 against {c2} in FY2022 [1][2], a change of {c3} percentage points, so the trend is down [3]. Gross margin is a weak guide for Amcor because comparable net sales exclude the pass-through of raw material cost movements [4], and the company's own adjusted EBIT margin of 10.9% carried an approximately 90 basis point adverse impact from passing through higher raw material costs and inflation [5].",
+    "caveats": [
+      "Read from the filing text, not from XBRL: gross margin was computed from the gross profit and net sales lines of the FY2023 Form 10-K consolidated statement of income in the filing text.",
+      "The comparison covers FY2023 against FY2022 only; no restatement of these figures is indicated in the material.",
+      "Gross margin is not reported by Amcor as a headline measure; the passages emphasise adjusted EBIT and comparable constant currency net sales instead."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "2,725",
+              "quote": "Gross profit | 2,725 | 2,820 | 2,732",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "14,694",
+              "quote": "Net sales | $ | 14,694 | $ | 14,544 | $ | 12,861",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Gross margin for FY2023 was {c1}, gross profit divided by net sales.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "2,820",
+              "quote": "Gross profit | 2,725 | 2,820 | 2,732",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "14,544",
+              "quote": "Net sales | $ | 14,694 | $ | 14,544 | $ | 12,861",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Gross margin for FY2022 was {c2}, gross profit divided by net sales.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x2-x3/x4)*100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "2,725",
+              "quote": "Gross profit | 2,725 | 2,820 | 2,732",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "14,694",
+              "quote": "Net sales | $ | 14,694 | $ | 14,544 | $ | 12,861",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "2,820",
+              "quote": "Gross profit | 2,725 | 2,820 | 2,732",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMCOR_2023_10K#p50#0000",
+              "fact_id": null,
+              "number": "14,544",
+              "quote": "Net sales | $ | 14,694 | $ | 14,544 | $ | 12,861",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Gross margin changed by {c3} from FY2022 to FY2023, a decline.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p7#0004",
+          "quote": "Comparable constant currency net sales performance also excludes the impact from passing through movements in raw material costs.",
+          "type": "chunk"
+        },
+        "text": "Comparable constant currency net sales performance excludes the impact from passing through movements in raw material costs.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMCOR_2023Q4_EARNINGS#p2#0002",
+          "quote": "Adjusted EBIT margin of 10.9% includes an adverse impact of approximately 90 basis points related to increased sales dollars associated with passing through higher raw material costs and general inflation.",
+          "type": "chunk"
+        },
+        "text": "Adjusted EBIT margin of 10.9% in FY2023 included an adverse impact of approximately 90 basis points from passing through higher raw material costs and general inflation.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "adc7a1efbc85702b3355db2ea1f1a25137146e26a624b5d7c021db4d46cea922",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003871280",
+    "input_tokens": 51909,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 5016
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings provided do not give Oracle's first-quarter figures for research and development expense, so I cannot state the percentage change between Q1 fiscal 2020 and Q1 fiscal 2021.",
+    "caveats": [
+      "Only annual, fiscal-year figures appear in the passages; no Q1 data was provided."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The MD&A tables give annual research and development expense and its percent change for fiscal 2020 and fiscal 2021, excluding stock-based compensation."
+      ],
+      "missing": [
+        "Quarterly (Q1) research and development expense for fiscal 2020 and fiscal 2021 from Oracle's quarterly filings or XBRL data."
+      ],
+      "reason": "The passages report research and development expense only for full fiscal years ended May 31, not for Q1 of fiscal 2020 or 2021."
+    }
+  },
+  "request_key": "2b90bb3f4a5459a707da31123e8bc8c489bef8675e166df8776a097d3a933860",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000916580",
+    "input_tokens": 12810,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1017
+  }
+}

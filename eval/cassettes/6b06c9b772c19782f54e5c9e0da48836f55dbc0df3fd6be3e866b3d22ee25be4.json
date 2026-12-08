@@ -1,0 +1,99 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Loans, net of unearned income, were 64 percent of interest-earning assets at December 31, 2020 [1] and 60 percent at December 31, 2021 [2], a change of {c3} percentage points [3]. Regions' loans are organized into three portfolio segments: commercial, investor real estate and consumer loans [4].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The 2021 share of 60 percent is the comparative figure given in the FY2022 10-K; the FY2021 10-K passages provided do not state it directly.",
+      "The three segments are named in the FY2021 10-K note; the segment composition (commercial and industrial, owner-occupied CRE, consumer classes) is described in the FY2020 and FY2022 filings and was not restated for FY2021 in the passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-21-000012#7A#0077",
+          "quote": "Loans, net of unearned income represented 64 percent of interest-earning assets as of December 31, 2020",
+          "type": "chunk"
+        },
+        "text": "Loans, net of unearned income, represented 64 percent of interest-earning assets as of December 31, 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-23-000012#7#0052",
+          "quote": "compared to 60 percent as of December 31, 2021",
+          "type": "chunk"
+        },
+        "text": "Loans, net of unearned income, represented 60 percent of interest-earning assets as of December 31, 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "0001281761-23-000012#7#0052",
+              "fact_id": null,
+              "number": "60",
+              "quote": "compared to 60 percent as of December 31, 2021",
+              "ref": "x1",
+              "scale": "percent"
+            },
+            {
+              "chunk_id": "0001281761-21-000012#7A#0077",
+              "fact_id": null,
+              "number": "64",
+              "quote": "represented 64 percent of interest-earning assets as of December 31, 2020",
+              "ref": "x2",
+              "scale": "percent"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Loans as a share of interest-earning assets changed by {c3} percentage points from 2020 to 2021.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#8#0032",
+          "quote": "Regions' loans balance is comprised of commercial, investor real estate and consumer loans.",
+          "type": "chunk"
+        },
+        "text": "Regions' loans balance is comprised of commercial, investor real estate and consumer loans.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6b06c9b772c19782f54e5c9e0da48836f55dbc0df3fd6be3e866b3d22ee25be4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003339980",
+    "input_tokens": 42028,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4867
+  }
+}

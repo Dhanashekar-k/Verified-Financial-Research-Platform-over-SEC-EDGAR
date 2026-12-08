@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Tesla's net income for fiscal 2004.",
+    "caveats": [
+      "No NetIncomeLoss fact exists for FY2004 (no_fact)."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages report Tesla's net income attributable to common stockholders for fiscal years 2018 through 2025 in selected financial data and income statement tables."
+      ],
+      "missing": [
+        "A filing or XBRL net income fact for Tesla's fiscal 2004 period."
+      ],
+      "reason": "No NUMERIC RESULTS or passage in the material reports Tesla's net income for fiscal 2004; the XBRL net income fact for FY2004 is absent and the passages cover only later years."
+    }
+  },
+  "request_key": "879713187083602035d6a19c35952c284e1e5c12aaffad552579cc3770d51933",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000804930",
+    "input_tokens": 12412,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 650
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Diamondback Energy's net profit margin for fiscal year 2023 was {c1} [1], calculated as consolidated net income divided by total revenues.",
+    "caveats": [
+      "Read from the filing text, not from XBRL",
+      "Net income used is total consolidated net income, including the non-controlling interest, not net income attributable to Diamondback Energy, Inc."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "0001539838-24-000019#8#0011",
+              "fact_id": null,
+              "number": "3,336",
+              "quote": "Net income (loss) | 3,336 | 4,562 | 2,276",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001539838-24-000019#8#0010",
+              "fact_id": null,
+              "number": "8,412",
+              "quote": "Total revenues | 8,412 | 9,643 | 6,797",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net profit margin for fiscal year 2023 (net income divided by total revenues): {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c4ef0189fba8e523f1fdcd1cbbcb54b728fa070be4ff500788df8ce7b686bae0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001526180",
+    "input_tokens": 18152,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2387
+  }
+}

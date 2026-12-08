@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state FactSet's common shares outstanding at the end of Q1 FY2020. They contain company background, client counts, and stock performance graph data, but no share count for any period.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "FactSet is dual-listed on the NYSE and NASDAQ under the symbol FDS [13][21]",
+        "FactSet was founded in 1978 and has been publicly held since 1996 [13][21]"
+      ],
+      "missing": [
+        "The cover page or balance sheet of the Q1 FY2020 10-Q (or the FY2020 10-K) stating common shares outstanding as of the period end, as originally reported"
+      ],
+      "reason": "None of the provided passages report common shares outstanding, and none covers a Q1 FY2020 balance sheet date."
+    }
+  },
+  "request_key": "95ecfbb6efb67b7523435f1026f5775eee5bb63aebd9aee39877caa57dfbf0c5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000776285",
+    "input_tokens": 13179,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 400
+  }
+}

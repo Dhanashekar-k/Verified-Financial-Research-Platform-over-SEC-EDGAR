@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's filings don't report an inventory turnover ratio directly, but it can be derived from the reported figures. Using average inventory, fiscal 2023 cost of sales of $304,739 million [1] divided by average inventories of about $33,862 million (the $34,405 million 2022 and $33,318 million 2023 balances [2]) gives roughly 9.0 times. This is my calculation using the standard formula, not a company-reported metric.",
+    "caveats": [
+      "The ratio is derived, not stated in the filing. Using year-end 2023 inventory ($33,318 million) instead of the average would give about 9.1 times.",
+      "Cost of sales is $304,739 million for 2023 and inventories are $34,405 million (2022) and $33,318 million (2023) per the consolidated statements."
+    ],
+    "claims": [
+      {
+        "display": "9.0x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001018724-24-000008#8#0010",
+          "quote": "Cost of sales | 272,344 | 288,831 | 304,739",
+          "type": "chunk"
+        },
+        "text": "Amazon's inventory turnover for fiscal 2023 was about 9.0 times, calculated as 2023 cost of sales divided by average inventories for 2022 and 2023.",
+        "unit": "ratio",
+        "value": "9"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c4167bcf54e42eef63d183c3ec23a5948f99a18a68125d9eb90b324050927e91",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003908085",
+    "input_tokens": 71780,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1207
+  }
+}

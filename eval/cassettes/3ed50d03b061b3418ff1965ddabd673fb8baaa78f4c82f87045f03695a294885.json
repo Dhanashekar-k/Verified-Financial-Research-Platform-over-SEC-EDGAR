@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For FY2021, long-term debt was {c1} for Hasbro, Inc. and {c2} for 3M Co [1][2]. The gap between them, 3M minus Hasbro, was {c3} [3].",
+    "caveats": [
+      "The two companies were taken as the first and last named in the earlier question's material, which were Hasbro and 3M."
+    ],
+    "claims": [
+      {
+        "display": "$3.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3610135475860816909",
+          "fact_ids": [
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "Hasbro, Inc. long-term debt for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "3824200000.0000"
+      },
+      {
+        "display": "$16.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3595434410673625867",
+          "fact_ids": [
+            -3595434410673625867
+          ],
+          "type": "expr"
+        },
+        "text": "3M Co long-term debt for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "16056000000.0000"
+      },
+      {
+        "display": "$12.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3595434410673625867 - f:-3610135475860816909",
+          "fact_ids": [
+            -3595434410673625867,
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "The gap in long-term debt for FY2021 between 3M Co and Hasbro, Inc. was {c3}, with 3M higher.",
+        "unit": "USD",
+        "value": "12231800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3ed50d03b061b3418ff1965ddabd673fb8baaa78f4c82f87045f03695a294885",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000429480",
+    "input_tokens": 728,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1485
+  }
+}

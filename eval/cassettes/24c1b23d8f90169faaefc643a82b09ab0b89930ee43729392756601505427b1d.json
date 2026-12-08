@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Debt-to-assets for FY2021 (total debt over total assets at December 31, 2021) is {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Total debt is the reported total of current debt and long-term debt at December 31, 2021",
+      "The total assets passage does not state its scale; it is taken as millions to match the total debt table, so the ratio is the same either way"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000950170-22-001932#7#0060",
+              "fact_id": null,
+              "number": "4,587",
+              "quote": "Total debt | $4,587 | $5,635",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000950170-22-001932#8#0009",
+              "fact_id": null,
+              "number": "34,970",
+              "quote": "TOTAL ASSETS | $34,970 | $38,531",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Debt-to-assets at December 31, 2021 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "24c1b23d8f90169faaefc643a82b09ab0b89930ee43729392756601505427b1d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002159130",
+    "input_tokens": 27311,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3087
+  }
+}

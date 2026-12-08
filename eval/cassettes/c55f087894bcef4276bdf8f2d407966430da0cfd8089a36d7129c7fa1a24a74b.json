@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Marvell Technology's noncurrent long-term debt at the end of fiscal 2022, as originally reported, was $4.5 billion [1]. This figure was later restated; the latest restated value is also $4.5 billion [2].",
+    "caveats": [
+      "The fiscal 2022 noncurrent long-term debt figure was restated after the original filing; the answer uses the figure as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$4.5 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7232537100525502972",
+          "fact_ids": [
+            7232537100525502972
+          ],
+          "type": "expr"
+        },
+        "text": "Marvell Technology's noncurrent long-term debt at the end of fiscal 2022, as originally reported, was $4.5 billion.",
+        "unit": "USD",
+        "value": "4484811000.0000"
+      },
+      {
+        "display": "$4.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1021179545110929631",
+          "fact_ids": [
+            -1021179545110929631
+          ],
+          "type": "expr"
+        },
+        "text": "The latest restated noncurrent long-term debt for fiscal 2022 is $4.5 billion.",
+        "unit": "USD",
+        "value": "4484800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c55f087894bcef4276bdf8f2d407966430da0cfd8089a36d7129c7fa1a24a74b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000266185",
+    "input_tokens": 418,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 906
+  }
+}

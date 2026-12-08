@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As of the August 30, 2023 8-K, Johnson & Johnson described the gain from the Consumer Health separation as approximately $20 billion in the third quarter of 2023 [1]. A later annual filing reports the gain on the exchange offer as $21.0 billion, recorded in discontinued operations for the same quarter [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The 8-K figure is stated as approximate and was given as of the filing date; the $21.0 billion figure comes from a later annual filing and is the more precise final amount.",
+      "The period is the fiscal third quarter of 2023; the user's August 30, 2023 date is the 8-K date, not a balance sheet date."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p4#0001",
+          "quote": "a gain of approximately $20 billion in the third quarter of",
+          "type": "chunk"
+        },
+        "text": "The gain was approximately $20 billion in the third quarter of 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-25-000038#7#0041",
+          "quote": "This resulted in a gain on the exchange offer of $21.0 billion",
+          "type": "chunk"
+        },
+        "text": "The gain on the exchange offer was $21.0 billion, recorded in the fiscal third quarter of 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d94ced94f700695f90ccf1eca8bfd78c8cdc4b3bef0270d04cd210027e10140f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001302435",
+    "input_tokens": 16068,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1921
+  }
+}

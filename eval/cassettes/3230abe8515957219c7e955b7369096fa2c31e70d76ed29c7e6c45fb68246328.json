@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Rank the three companies by net cash from operating activities in FY2021, then report total assets at the end of FY2021 for the top company."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "FREEPORT-MCMORAN INC"
+      },
+      {
+        "cik": null,
+        "mention": "DEVON ENERGY CORP/DE"
+      },
+      {
+        "cik": null,
+        "mention": "OCCIDENTAL PETROLEUM CORP /DE/"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow",
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3230abe8515957219c7e955b7369096fa2c31e70d76ed29c7e6c45fb68246328",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000172045",
+    "input_tokens": 110,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 545
+  }
+}

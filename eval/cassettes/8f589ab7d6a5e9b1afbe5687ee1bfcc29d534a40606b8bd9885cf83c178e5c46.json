@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fidelity National Information Services, Inc.'s total current assets increased from $10.7 billion at the end of FY2021 [1] to $12.8 billion at the end of FY2022 [2] and $13.8 billion at the end of FY2023 [3]. The trend was increasing, with two year-over-year increases and FY2023 as the peak. The FY2023 figure was later restated to $13.7 billion [4].",
+    "caveats": [
+      "The FY2023 figure used is as originally filed; it was later restated to $13.7 billion."
+    ],
+    "claims": [
+      {
+        "display": "$10.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1719441483788282098",
+          "fact_ids": [
+            -1719441483788282098
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the end of FY2021 were $10.7 billion.",
+        "unit": "USD",
+        "value": "10708000000.0000"
+      },
+      {
+        "display": "$12.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2722123961370317241",
+          "fact_ids": [
+            -2722123961370317241
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the end of FY2022 were $12.8 billion.",
+        "unit": "USD",
+        "value": "12818000000.0000"
+      },
+      {
+        "display": "$13.8 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6506979889955953283",
+          "fact_ids": [
+            6506979889955953283
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the end of FY2023 were $13.8 billion, as originally filed.",
+        "unit": "USD",
+        "value": "13788000000.0000"
+      },
+      {
+        "display": "$13.7 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7200030864408535623",
+          "fact_ids": [
+            7200030864408535623
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets for FY2023 were later restated to $13.7 billion.",
+        "unit": "USD",
+        "value": "13656000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8f589ab7d6a5e9b1afbe5687ee1bfcc29d534a40606b8bd9885cf83c178e5c46",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000451935",
+    "input_tokens": 823,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1568
+  }
+}

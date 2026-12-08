@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Constellation Energy Corp's compound annual growth rate in interest expense, measured from FY2020 to FY2023, was {c1} [1].",
+    "caveats": [
+      "Growth is measured from FY2020 over three annual periods to FY2023."
+    ],
+    "claims": [
+      {
+        "display": "9.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4167199985658722711 / f:-9022500658408050139) ** (1 / 3) - 1",
+          "fact_ids": [
+            -4167199985658722711,
+            -9022500658408050139
+          ],
+          "type": "expr"
+        },
+        "text": "Compound annual growth rate of interest expense from FY2020 to FY2023: {c1}",
+        "unit": "ratio",
+        "value": "0.095303500101333176335389631"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b48c4faf88e202c5b5cbc8b182e4a7a03347989f74e4f2748933c7e3d9fb574e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000251880",
+    "input_tokens": 321,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 856
+  }
+}

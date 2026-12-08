@@ -1,0 +1,84 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo entered into a new five-year unsecured revolving credit agreement on May 26, 2023 for $4,200,000,000 [1], replacing the terminated $3,800,000,000 five-year agreement dated May 27, 2022 [2]. The commitment therefore increased by {c3} [3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The increase is derived as the difference between the new $4,200,000,000 commitment and the terminated $3,800,000,000 commitment; the filing does not state the difference itself."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+          "quote": "entered into a new $4,200,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "On May 26, 2023, PepsiCo entered into a new $4,200,000,000 five year unsecured revolving credit agreement",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+          "quote": "terminated the $3,800,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "PepsiCo terminated the $3,800,000,000 five year unsecured revolving credit agreement dated as of May 27, 2022",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+              "fact_id": null,
+              "number": "4,200,000,000",
+              "quote": "entered into a new $4,200,000,000 five year unsecured revolving credit agreement",
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0001",
+              "fact_id": null,
+              "number": "3,800,000,000",
+              "quote": "terminated the $3,800,000,000 five year unsecured revolving credit agreement",
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The increase in the five-year unsecured revolving credit commitment, computed as the new amount less the terminated amount, is {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bf054857e4049e1b9c4f151b616b3ce127aaac1c8496730a8c33bdd8faf6fc33",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001686980",
+    "input_tokens": 13693,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3922
+  }
+}

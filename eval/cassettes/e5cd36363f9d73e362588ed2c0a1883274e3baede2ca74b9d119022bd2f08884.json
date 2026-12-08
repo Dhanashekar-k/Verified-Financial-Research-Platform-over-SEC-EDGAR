@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's FY2020 days payable outstanding (DPO) is {c1} days [1], computed from the FY2019 and FY2020 year-end accounts payable and inventory balances and FY2020 cost of sales, as defined in the question.",
+    "caveats": [
+      "Figures were read from the filing text, not from XBRL.",
+      "Average accounts payable is the simple average of the FY2019 and FY2020 year-end balances.",
+      "Change in inventory is FY2020 minus FY2019 inventories, net, as given in the question's definition."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "days",
+          "expr": "365*((x1+x2)/2)/(x3+(x4-x5))",
+          "inputs": [
+            {
+              "chunk_id": "fb:CORNING_2020_10K#p72#0000",
+              "fact_id": null,
+              "number": "1,174",
+              "quote": "Accounts payable | 1,174 | 1,587",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2020_10K#p72#0000",
+              "fact_id": null,
+              "number": "1,587",
+              "quote": "Accounts payable | 1,174 | 1,587",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2020_10K#p70#0000",
+              "fact_id": null,
+              "number": "7,772",
+              "quote": "Cost of sales | 7,772 | 7,468 | 6,829",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2020_10K#p72#0000",
+              "fact_id": null,
+              "number": "2,438",
+              "quote": "Inventories, net (Note 6) | 2,438 | 2,320",
+              "ref": "x4",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:CORNING_2020_10K#p72#0000",
+              "fact_id": null,
+              "number": "2,320",
+              "quote": "Inventories, net (Note 6) | 2,438 | 2,320",
+              "ref": "x5",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Corning's FY2020 days payable outstanding is {c1} days.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e5cd36363f9d73e362588ed2c0a1883274e3baede2ca74b9d119022bd2f08884",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001665780",
+    "input_tokens": 19644,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2647
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kinder Morgan's common shares outstanding were 1.9 billion higher than NiSource's at the end of fiscal year 2021 [1]. Kinder Morgan had 2.3 billion shares outstanding [2], and NiSource had 405.3 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.9 billion shares",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4345003174596768812 - f:1078313932856147051",
+          "fact_ids": [
+            -4345003174596768812,
+            1078313932856147051
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan's common shares outstanding exceeded NiSource's by 1.9 billion at the end of FY2021.",
+        "unit": "shares",
+        "value": "1862088504.0000"
+      },
+      {
+        "display": "2.3 billion shares",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4345003174596768812",
+          "fact_ids": [
+            -4345003174596768812
+          ],
+          "type": "expr"
+        },
+        "text": "Kinder Morgan had 2.3 billion common shares outstanding at the end of FY2021.",
+        "unit": "shares",
+        "value": "2267391527.0000"
+      },
+      {
+        "display": "405.3 million shares",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:1078313932856147051",
+          "fact_ids": [
+            1078313932856147051
+          ],
+          "type": "expr"
+        },
+        "text": "NiSource had 405.3 million common shares outstanding at the end of FY2021.",
+        "unit": "shares",
+        "value": "405303023.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a922f7761615e531cfa648a9c63d4e60a352f2eb3e8e92932c1ba93551ba32d3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000317535",
+    "input_tokens": 655,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1064
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not contain year-end current portion of debt balances for fiscal years 2020 through 2023, so the direction, peak year and count of increases cannot be determined from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Consolidated cash flow statements for fiscal years 2018 to 2024 showing repayments and proceeds of long-term debt and short-term borrowings",
+        "Yum! Brands debt note text describing total debt outstanding as of December 31, 2020"
+      ],
+      "missing": [
+        "Consolidated balance sheet figures for the current portion of long-term debt at the end of fiscal years 2020, 2021, 2022 and 2023",
+        "XBRL value for the current portion of debt for each of those year-ends"
+      ],
+      "reason": "None of the supplied passages reports the current portion of debt balance at the end of each fiscal year from 2020 to 2023."
+    }
+  },
+  "request_key": "0a623e04b3567bdaf9596d97d6067fad019a52a8d837350cdfbbb5acca0edd75",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000910480",
+    "input_tokens": 14593,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 636
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ONEOK Inc /NEW/ had the highest cost of revenue among the four companies in fiscal 2022, at {c1} [1]. Its inventory at the end of fiscal 2022 was {c2} as originally filed [2]. That inventory figure was later restated to {c3} [3].",
+    "caveats": [
+      "Inventory was restated after the original filing; the $431.7 million figure is as originally filed.",
+      "No InventoryNet fact was found for Alliant Energy Corp or Atmos Energy Corp for fiscal 2022, so their inventory could not be compared."
+    ],
+    "claims": [
+      {
+        "display": "$17.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7154215182666872312",
+          "fact_ids": [
+            -7154215182666872312
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc /NEW/ had the highest cost of revenue in fiscal 2022 at {c1}.",
+        "unit": "USD",
+        "value": "17909866000.0000"
+      },
+      {
+        "display": "$431.7 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8958852540960261473",
+          "fact_ids": [
+            8958852540960261473
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc /NEW/ had inventory of {c2} at the end of fiscal 2022, as originally filed.",
+        "unit": "USD",
+        "value": "431740000.0000"
+      },
+      {
+        "display": "$432.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:206152478616351505",
+          "fact_ids": [
+            206152478616351505
+          ],
+          "type": "expr"
+        },
+        "text": "Later restated, ONEOK's fiscal 2022 inventory is {c3}.",
+        "unit": "USD",
+        "value": "432000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fa481aea37226efaca230f3622716ef00a1d8cba16ae0a016849c332894999fb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000540380",
+    "input_tokens": 1556,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1763
+  }
+}

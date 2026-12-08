@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'highest to lowest' as ranking by total liabilities in descending order."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PTC Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Global Payments Inc"
+      },
+      {
+        "cik": null,
+        "mention": "S&P Global Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Adobe Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "daae27afa34d330debb9442901033ce4234b86deccfb0d0359b9c3ec4a67ab63",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000071745",
+    "input_tokens": 69,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 152
+  }
+}

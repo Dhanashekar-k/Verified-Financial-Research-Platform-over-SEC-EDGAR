@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Albemarle Corporation's long-term debt at December 31, 2021 was {c1} thousand dollars [1].",
+    "caveats": [
+      "The material gives no December 31, 2021 long-term debt figure for ROCKWELL AUTOMATION, Zoetis or Archer-Daniels-Midland, so the company with the highest noncurrent long-term debt could not be identified.",
+      "No fiscal 2021 interest expense for any of the four companies is stated in the material.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000915913-22-000027#8#0013",
+          "quote": "Long-term debt | 2,004,319 | 2,767,381",
+          "type": "chunk"
+        },
+        "text": "Albemarle's long-term debt at December 31, 2021 was 2,004,319 (in thousands).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "130e703906d2a0d62994b463f3ac7ffec6de9ad3b00d07043e19d0878bc05afa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001173280",
+    "input_tokens": 14049,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1796
+  }
+}

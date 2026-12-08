@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give TE Connectivity plc's income tax expense for fiscal 2022 or 2023, so the dollar and percentage change cannot be computed from them. The only tax-expense table, [13], does not name the company that filed it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [13] has an income tax expense line showing (20) for 2023, 3,025 for 2022 and 2,441 for 2021, in millions, but the passage does not identify the filer as TE Connectivity."
+      ],
+      "missing": [
+        "TE Connectivity plc's income tax expense for fiscal 2022 and fiscal 2023 (from its consolidated income statement or income tax note), which would give the dollar change and the percentage change."
+      ],
+      "reason": "None of the passages report TE Connectivity plc's income tax expense for fiscal 2022 or fiscal 2023. The TE passages are stock performance graph tables and a fiscal 2026 performance summary, none of which include tax expense."
+    }
+  },
+  "request_key": "7ecfb0883043f2c5a03b46d0bda80c1328fb666634833ded1fd9a8a5188f8f3f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000503885",
+    "input_tokens": 5941,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 758
+  }
+}

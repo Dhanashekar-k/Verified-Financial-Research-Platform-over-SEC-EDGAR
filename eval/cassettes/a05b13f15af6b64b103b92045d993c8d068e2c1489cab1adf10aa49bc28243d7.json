@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo's net income did not fall in fiscal 2021; it rose. Net income attributable to Apollo Global Management, Inc. grew {c1} from FY2020 [1], an increase of {c2} [2].",
+    "caveats": [
+      "The question assumes net income fell in fiscal 2021, but the figures show an increase.",
+      "The growth rate is measured from FY2020.",
+      "The numeric results do not explain why net income rose, and the passages provided do not state a cause for the increase."
+    ],
+    "claims": [
+      {
+        "display": "1071.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8953999752382069713 - f:-5441122520661427410) / f:-5441122520661427410",
+          "fact_ids": [
+            -8953999752382069713,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "Net income attributable to Apollo Global Management, Inc. grew {c1} in FY2021, measured from FY2020.",
+        "unit": "ratio",
+        "value": "10.71337579617834394904458599"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8953999752382069713 - f:-5441122520661427410",
+          "fact_ids": [
+            -8953999752382069713,
+            -5441122520661427410
+          ],
+          "type": "expr"
+        },
+        "text": "The FY2021 increase in net income attributable to Apollo Global Management, Inc. over FY2020 was {c2}.",
+        "unit": "USD",
+        "value": "1682000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a05b13f15af6b64b103b92045d993c8d068e2c1489cab1adf10aa49bc28243d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001191130",
+    "input_tokens": 13071,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2063
+  }
+}

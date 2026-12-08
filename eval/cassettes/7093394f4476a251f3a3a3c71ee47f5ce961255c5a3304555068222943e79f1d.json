@@ -1,0 +1,83 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ares's FY2021 selling, general and administrative expense was {c1} [1]. The material does not show a decline. The filing text reports that general, administrative and other expenses increased by $185.2 million, or 71%, for 2021 compared with 2020 [2]. The drivers cited were amortization expense of $47.1 million tied to the Landmark and Black Creek acquisitions [3] and placement fees that increased by $61.9 million on new fund commitments [4].",
+    "caveats": [
+      "The material does not describe a decline in FY2021 expense; the passages describe an increase in general, administrative and other expenses from 2020 to 2021.",
+      "The FY2021 SG&A figure is an XBRL value and is not matched in the passages to the general, administrative and other expense line; no FY2020 comparison value was provided.",
+      "Cited drivers are read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "$444.2 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-9187743500836391193",
+          "fact_ids": [
+            -9187743500836391193
+          ],
+          "type": "expr"
+        },
+        "text": "Ares's selling, general and administrative expense for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "444178000.0000"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "General, administrative and other expenses increased by $185.2 million, or 71%, for the year ended December 31, 2021 compared to the year ended December 31, 2020.",
+          "type": "chunk"
+        },
+        "text": "General, administrative and other expenses increased by $185.2 million, or 71%, for the year ended December 31, 2021 compared to the year ended December 31, 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "These expenses were driven by amortization expense of $47.1 million for the year ended December 31, 2021",
+          "type": "chunk"
+        },
+        "text": "Amortization expense of $47.1 million tied to the Landmark and Black Creek acquisitions drove these expenses in 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-22-004289#7#0050",
+          "quote": "Placement fees for the year ended December 31, 2021 increased by $61.9 million",
+          "type": "chunk"
+        },
+        "text": "Placement fees increased by $61.9 million for the year ended December 31, 2021, mainly from new fund commitments.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7093394f4476a251f3a3a3c71ee47f5ce961255c5a3304555068222943e79f1d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001563930",
+    "input_tokens": 13457,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3477
+  }
+}

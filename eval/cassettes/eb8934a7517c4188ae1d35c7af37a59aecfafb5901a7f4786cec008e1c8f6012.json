@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cost of revenue increased in each year from FY2020 to FY2022, so the trend was increasing. It rose from {c1} in FY2020 [1] to {c2} in FY2021 [2] and {c3} in FY2022 [3], making FY2022 the peak. There were increases in both year-over-year comparisons.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$5.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4737994369566567776",
+          "fact_ids": [
+            -4737994369566567776
+          ],
+          "type": "expr"
+        },
+        "text": "FY2020 cost of revenue: {c1}",
+        "unit": "USD",
+        "value": "5192000000.0000"
+      },
+      {
+        "display": "$6.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6513721436419384064",
+          "fact_ids": [
+            6513721436419384064
+          ],
+          "type": "expr"
+        },
+        "text": "FY2021 cost of revenue: {c2}",
+        "unit": "USD",
+        "value": "5968000000.0000"
+      },
+      {
+        "display": "$6.3 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-4973854026190552923",
+          "fact_ids": [
+            -4973854026190552923
+          ],
+          "type": "expr"
+        },
+        "text": "FY2022 cost of revenue: {c3}, the peak of the three years",
+        "unit": "USD",
+        "value": "6257000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eb8934a7517c4188ae1d35c7af37a59aecfafb5901a7f4786cec008e1c8f6012",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000396430",
+    "input_tokens": 667,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1365
+  }
+}

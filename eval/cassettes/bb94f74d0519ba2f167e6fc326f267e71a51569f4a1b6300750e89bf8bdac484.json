@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Arthur J. Gallagher & Co.'s net cash from operating activities for fiscal year 2024 was $2.6 billion as originally reported [1]. This figure was later restated, and the latest restated value, also displayed as $2.6 billion, is shown for reference [2].",
+    "caveats": [
+      "The figure stated as the answer is as originally filed; the fiscal 2024 operating cash flow was restated later."
+    ],
+    "claims": [
+      {
+        "display": "$2.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3122229520912623735",
+          "fact_ids": [
+            -3122229520912623735
+          ],
+          "type": "expr"
+        },
+        "text": "Arthur J. Gallagher & Co.'s net cash from operating activities for fiscal year 2024, as originally reported, was $2.6 billion.",
+        "unit": "USD",
+        "value": "2582900000.0000"
+      },
+      {
+        "display": "$2.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7945582932261402928",
+          "fact_ids": [
+            7945582932261402928
+          ],
+          "type": "expr"
+        },
+        "text": "Net cash from operating activities for fiscal year 2024 was later restated to $2.6 billion.",
+        "unit": "USD",
+        "value": "2583000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "bb94f74d0519ba2f167e6fc326f267e71a51569f4a1b6300750e89bf8bdac484",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000291135",
+    "input_tokens": 432,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1003
+  }
+}

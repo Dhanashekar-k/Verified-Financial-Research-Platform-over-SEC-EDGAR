@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TJX Companies' capital expenditures for Q1 FY2023 were $314.4 million as originally reported [1]. The figure was later restated, and the latest restated value is $314.0 million [2].",
+    "caveats": [
+      "Q1 FY2023 capital expenditures were restated after the original filing; the originally reported figure is the primary answer."
+    ],
+    "claims": [
+      {
+        "display": "$314.4 million",
+        "id": "r1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8610664366010049780",
+          "fact_ids": [
+            8610664366010049780
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures for Q1 FY2023 were $314.4 million as originally reported.",
+        "unit": "USD",
+        "value": "314351000.0000"
+      },
+      {
+        "display": "$314.0 million",
+        "id": "r1_restated",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6309232080257173664",
+          "fact_ids": [
+            6309232080257173664
+          ],
+          "type": "expr"
+        },
+        "text": "Capital expenditures for Q1 FY2023 were later restated to $314.0 million.",
+        "unit": "USD",
+        "value": "314000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3508c1e1a94acd120abd0cf87368511b17f9b2239be8357c51e52f1994a5d651",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000255435",
+    "input_tokens": 428,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 861
+  }
+}

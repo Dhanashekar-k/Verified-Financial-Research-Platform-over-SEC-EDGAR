@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total liabilities' as the total liabilities catalog metric for fiscal 2022.",
+      "The catalog holds one figure per period, so the as-first-filed and restated versions are not separated; the restatement is searched in the filing text."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Dominion Energy"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "total_liabilities"
+    ],
+    "narrative_topics": [
+      "restatement of total liabilities, originally reported versus restated"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "8"
+    ]
+  },
+  "request_key": "05021e72bf762e206ab094a77ba20fe9f93c805c8b3b25be0e9a4a97323ccbfe",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000176695",
+    "input_tokens": 58,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 574
+  }
+}

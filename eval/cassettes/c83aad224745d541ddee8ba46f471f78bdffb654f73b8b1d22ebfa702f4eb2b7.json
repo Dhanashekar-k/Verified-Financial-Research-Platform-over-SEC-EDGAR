@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As originally reported, Marsh & McLennan's total current liabilities for fiscal 2022 were {c1} [1]. This figure was later restated; the most recently restated figure is {c2} [2].",
+    "caveats": [
+      "Total current liabilities for FY2022 were restated after the original filing; the restated value is taken from the restatement note's latest provenance."
+    ],
+    "claims": [
+      {
+        "display": "$7.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7733795262366000621",
+          "fact_ids": [
+            7733795262366000621
+          ],
+          "type": "expr"
+        },
+        "text": "Total current liabilities for FY2022, as originally reported: {c1}",
+        "unit": "USD",
+        "value": "7172000000.0000"
+      },
+      {
+        "display": "$17.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3552638709697978513",
+          "fact_ids": [
+            -3552638709697978513
+          ],
+          "type": "expr"
+        },
+        "text": "Most recently restated total current liabilities for FY2022: {c2}",
+        "unit": "USD",
+        "value": "17832000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c83aad224745d541ddee8ba46f471f78bdffb654f73b8b1d22ebfa702f4eb2b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000264330",
+    "input_tokens": 435,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 883
+  }
+}

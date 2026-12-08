@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "TE Connectivity plc had the lowest income tax expense of the three companies in FY2023, at $364.0 million [1]. Its total assets at the end of FY2023 were $21.7 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$364.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6126074705453587222",
+          "fact_ids": [
+            -6126074705453587222
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity plc had income tax expense of $364.0 million in FY2023, the lowest of the three companies.",
+        "unit": "USD",
+        "value": "364000000.0000"
+      },
+      {
+        "display": "$21.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3960995864391011516",
+          "fact_ids": [
+            3960995864391011516
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity plc had total assets of $21.7 billion at the end of FY2023.",
+        "unit": "USD",
+        "value": "21712000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "936c797591b6c2898163a41571bdd9d264295e6dc45c082ffb11e2070458831c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000308835",
+    "input_tokens": 1691,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 822
+  }
+}

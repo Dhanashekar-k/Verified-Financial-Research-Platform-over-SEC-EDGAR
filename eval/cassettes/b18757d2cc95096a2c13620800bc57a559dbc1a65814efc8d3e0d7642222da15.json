@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not establish which of the four companies had the highest total liabilities at the end of fiscal 2022, and it does not give any company's fiscal 2022 operating income. The only fiscal 2022 total liabilities figure in the passages is CVS Health's, stated in its balance sheet [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Total liabilities for Copart, Lowe's and Dollar Tree at fiscal 2022 year-end are not in the material, so the highest cannot be confirmed",
+      "Fiscal 2022 operating income for CVS Health is not in the material"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000064803-23-000009#8#0009",
+          "quote": "Total liabilities | 156,960 | 157,618",
+          "type": "chunk"
+        },
+        "text": "CVS Health total liabilities at December 31, 2022 were 156,960 (in millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b18757d2cc95096a2c13620800bc57a559dbc1a65814efc8d3e0d7642222da15",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001100980",
+    "input_tokens": 14848,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1347
+  }
+}

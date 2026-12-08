@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "No. JNJ's FY2022 financials do not look like those of a high-growth company. Worldwide sales rose only 1.3% to $94.9 billion in 2022 [1], far below the 13.6% increase in 2021 [2]. The five-year compound annual growth rate for worldwide sales was 4.4% [3]. Consolidated earnings before taxes fell to $21.7 billion from $22.8 billion [4].",
+    "caveats": [
+      "Growth rates are as reported in the filing; the passages do not give a net earnings growth rate, and the pre-tax figure is used as a proxy."
+    ],
+    "claims": [
+      {
+        "display": "1.3%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p28",
+          "quote": "In 2022, worldwide sales increased 1.3% to $94.9 billion as compared to an increase of 13.6% in 2021.",
+          "type": "chunk"
+        },
+        "text": "Worldwide sales increased 1.3% in 2022.",
+        "unit": "percent",
+        "value": "1.3"
+      },
+      {
+        "display": "4.4%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p28",
+          "quote": "The five-year compound annual growth rates for worldwide, U.S. and international sales were 4.4%, 4.0% and 4.9%, respectively.",
+          "type": "chunk"
+        },
+        "text": "The five-year compound annual growth rate for worldwide sales was 4.4%.",
+        "unit": "percent",
+        "value": "4.4"
+      },
+      {
+        "display": "$21.7 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022_10K#p34",
+          "quote": "Consolidated earnings before provision for taxes on income was $21.7 billion and $22.8 billion for the years 2022 and 2021, respectively.",
+          "type": "chunk"
+        },
+        "text": "Consolidated earnings before provision for taxes on income were $21.7 billion in 2022, down from $22.8 billion in 2021.",
+        "unit": "USD billions",
+        "value": "21.7"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d4db540bfccfa8995d405ac3b8c1794441ec8de160d13c398699a5ecc1d0e56d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.052315175",
+    "input_tokens": 197509,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2281
+  }
+}

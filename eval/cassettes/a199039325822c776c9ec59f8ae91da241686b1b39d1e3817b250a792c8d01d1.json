@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net cash provided by operating activities' as operating cash flow.",
+      "Read 'the first and last of them' as Diamondback Energy and APA Corp from the previous three-company list, for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": 1539838,
+        "mention": "Diamondback Energy, Inc."
+      },
+      {
+        "cik": 1841666,
+        "mention": "APA Corp"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "a199039325822c776c9ec59f8ae91da241686b1b39d1e3817b250a792c8d01d1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000160620",
+    "input_tokens": 260,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 465
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Norfolk Southern's FY2022 capital expenditures or total revenue, so the capex-to-revenue intensity cannot be calculated from them.",
+    "caveats": [
+      "Passage 2, 5, 7 and 8 contain capital expenditure figures for technology spending and for other filings, not Norfolk Southern's 2022 actual capital expenditures."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Norfolk Southern's 2022 revenue growth led to year-over-year improvements in income from operations, net income and diluted earnings per share [1].",
+        "Norfolk Southern operated approximately 19,100 route miles in 22 states and the District of Columbia at December 31, 2022 [12].",
+        "Norfolk Southern's 2022 railway operating revenue mix by commodity group is listed, with intermodal at 29% [21]."
+      ],
+      "missing": [
+        "Norfolk Southern's total capital expenditures for fiscal 2022 (the 10-K cash flow statement or capital expenditure discussion)",
+        "Norfolk Southern's total revenue for fiscal 2022 (the consolidated income statement)"
+      ],
+      "reason": "The passages for Norfolk Southern's FY2022 10-K (chunk 0000702165-23-000010) describe revenue growth qualitatively but give neither the FY2022 capital expenditure total nor the FY2022 revenue figure needed for the ratio."
+    }
+  },
+  "request_key": "916186fe6f92c32db0c13e72eba4078990f79e3cbfb4bc7e791d61720ce54212",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000944085",
+    "input_tokens": 14190,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 869
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal year 2022, Newmont Corp /DE/ dividends paid exceeded those of EQT Corp by {c1} [1]. Newmont paid {c2} [2] and EQT paid {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.5 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-2346844124892402504 - f:-3273175863716737933",
+          "fact_ids": [
+            -2346844124892402504,
+            -3273175863716737933
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont's FY2022 dividends paid exceeded EQT's by {c1}.",
+        "unit": "USD",
+        "value": "1542371000.0000"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2346844124892402504",
+          "fact_ids": [
+            -2346844124892402504
+          ],
+          "type": "expr"
+        },
+        "text": "Newmont Corp /DE/ paid dividends of {c2} in FY2022.",
+        "unit": "USD",
+        "value": "1746000000.0000"
+      },
+      {
+        "display": "$203.6 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3273175863716737933",
+          "fact_ids": [
+            -3273175863716737933
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp paid dividends of {c3} in FY2022.",
+        "unit": "USD",
+        "value": "203629000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "70d58c7e71b35013e344ef609bbefcd0d3ae859b3db865cf954e5f77da3a42d0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000385580",
+    "input_tokens": 645,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1326
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net earnings increased in both fiscal 2022 and fiscal 2023, so the trend from fiscal 2021 to fiscal 2023 was increasing, not decreasing or mixed [1][2]. Fiscal 2022 net earnings increased 159.2%, or $834.6 million, to $1.4 billion [1]. Fiscal 2023 net earnings increased 30.3%, or $411.4 million, to $1.8 billion, the highest level reported in the passages, so fiscal 2023 is the peak year [2]. There were two year-over-year increases in the period [1][2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The passages do not state the fiscal 2021 net earnings level, so the fiscal 2021 starting point is not given directly.",
+      "Fiscal 2021 was a 53-week year, which the filings say makes year-over-year comparisons not directly comparable."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000096021-22-000151#7#0002",
+          "quote": "increased 159.2%, or $834.6 million, to $1.4 billion",
+          "type": "chunk"
+        },
+        "text": "Net earnings increased 159.2%, or $834.6 million, to $1.4 billion in fiscal 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000096021-23-000117#7#0002",
+          "quote": "increased 30.3%, or $411.4 million, to $1.8 billion",
+          "type": "chunk"
+        },
+        "text": "Net earnings increased 30.3%, or $411.4 million, to $1.8 billion in fiscal 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5ec25e075704a7cf29a73e0e937b12696a006370fbb48a668132d906ef54eabb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001376780",
+    "input_tokens": 15469,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2326
+  }
+}

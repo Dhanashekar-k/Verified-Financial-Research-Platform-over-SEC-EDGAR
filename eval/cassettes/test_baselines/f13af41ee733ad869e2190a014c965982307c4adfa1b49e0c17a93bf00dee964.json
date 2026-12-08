@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For fiscal 2022 (twelve months vs. 2021), J&J's U.S. reported sales grew 3.3%, while international reported sales declined 0.2%, so U.S. growth was about 3.5 percentage points stronger [11]. On an operational basis (excluding currency), international sales grew 10.0% and U.S. sales grew 3.3%, so international outgrew the U.S. operationally, with a roughly 10.2-point negative currency effect [11].",
+    "caveats": [
+      "The source is a non-GAAP reconciliation in an 8-K, not the 10-K; the reported figures are from its 'As Reported' and 'Operational' rows for the twelve-month period.",
+      "The passages do not give a dollar amount for U.S. or international sales, so the comparison is in growth rates only."
+    ],
+    "claims": [
+      {
+        "display": "3.3%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p18#0000",
+          "quote": "U.S. | 3.8  % | 3.4  % | 3.6  % | 4.4  % | 3.8  % | 1.7  % | 3.3  %",
+          "type": "chunk"
+        },
+        "text": "U.S. reported sales grew 3.3% in fiscal 2022 versus 2021 (twelve months).",
+        "unit": "percent",
+        "value": "3.3"
+      },
+      {
+        "display": "(0.2)%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p18#0000",
+          "quote": "International | 8.7  % | 4.5  % | 6.6  % | 0.1  % | 4.5  % | (12.7) % | (0.2) %",
+          "type": "chunk"
+        },
+        "text": "International reported sales declined 0.2% in fiscal 2022 versus 2021 (twelve months).",
+        "unit": "percent",
+        "value": "-0.2"
+      },
+      {
+        "display": "10.0%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p18#0000",
+          "quote": "International | 14.5  % | 15.4  % | 15.0  % | 13.6  % | 14.5  % | (1.9) % | 10.0  %",
+          "type": "chunk"
+        },
+        "text": "International operational sales grew 10.0% in fiscal 2022 versus 2021 (twelve months), excluding currency effects.",
+        "unit": "percent",
+        "value": "10"
+      },
+      {
+        "display": "3.5 percentage points",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023_8K_dated-2023-08-30#p18#0000",
+          "quote": "U.S. | 3.8  % | 3.4  % | 3.6  % | 4.4  % | 3.8  % | 1.7  % | 3.3  %",
+          "type": "chunk"
+        },
+        "text": "U.S. reported sales growth exceeded international reported sales growth by about 3.5 percentage points in fiscal 2022 (3.3% minus -0.2%).",
+        "unit": "percent",
+        "value": "3.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f13af41ee733ad869e2190a014c965982307c4adfa1b49e0c17a93bf00dee964",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001335185",
+    "input_tokens": 14287,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2414
+  }
+}

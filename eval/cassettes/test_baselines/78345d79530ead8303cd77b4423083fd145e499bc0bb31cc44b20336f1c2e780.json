@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon expected to pay about $1,959 million to its retirees in 2024: $1,097 million in pension benefits [1] and $862 million in health care and life benefits [1]. The 2024 figures come from the estimated future benefit payments table in the notes.",
+    "caveats": [
+      "The passage gives the pension and health care and life components separately; the total is a sum I derived from them."
+    ],
+    "claims": [
+      {
+        "display": "$1,959 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2021_10K#p94",
+          "quote": "The benefit payments to retirees are expected to be paid as follows:",
+          "type": "chunk"
+        },
+        "text": "Verizon expected total retiree benefit payments of about $1,959 million in 2024 (pension plus health care and life).",
+        "unit": "USD millions",
+        "value": "1959"
+      },
+      {
+        "display": "$1,097 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2021_10K#p94",
+          "quote": "The benefit payments to retirees are expected to be paid as follows:",
+          "type": "chunk"
+        },
+        "text": "Verizon expected pension benefit payments to retirees of $1,097 million in 2024.",
+        "unit": "USD millions",
+        "value": "1097"
+      },
+      {
+        "display": "$862 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2021_10K#p94",
+          "quote": "The benefit payments to retirees are expected to be paid as follows:",
+          "type": "chunk"
+        },
+        "text": "Verizon expected health care and life benefit payments to retirees of $862 million in 2024.",
+        "unit": "USD millions",
+        "value": "862"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "78345d79530ead8303cd77b4423083fd145e499bc0bb31cc44b20336f1c2e780",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.044787175",
+    "input_tokens": 172432,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1274
+  }
+}

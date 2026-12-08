@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "FY2022 operating profit was 11,512 million [1]. FY2022 depreciation and amortization was 2,763 million [2]. FY2022 net revenue was 86,392 million [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No NUMERIC RESULTS were supplied, so unadjusted EBITDA and its margin were not computed and no EBITDA margin percentage is stated.",
+      "The margin calculation requires a computed result (EBITDA from operating profit plus D&A, divided by net revenue) that is not in the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+          "quote": "Operating Profit | 11,512",
+          "type": "chunk"
+        },
+        "text": "FY2022 operating profit was 11,512 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000077476-23-000007#7#0080",
+          "quote": "Depreciation and amortization | 2,763",
+          "type": "chunk"
+        },
+        "text": "FY2022 depreciation and amortization was 2,763 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2022_10K#p62#0000",
+          "quote": "Net Revenue | $ | 86,392",
+          "type": "chunk"
+        },
+        "text": "FY2022 net revenue was 86,392 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fb1e7fdc205cd417a7c36ea217d2aedad6137905340010aafe91b8cdb7ffbbee",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001834735",
+    "input_tokens": 26854,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1893
+  }
+}

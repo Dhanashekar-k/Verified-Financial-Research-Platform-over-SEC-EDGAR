@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give EQT's actual total 2023 capital expenditures, so I cannot say which company spent more or by how much. Vulcan reported $424.5 million of 2023 capex, but only to replace or improve existing property, plant & equipment [1]. EQT's filing gave a 2023 plan of $1.7 to $1.9 billion in total capital expenditures, which is an expectation rather than actual spending [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "EQT's actual 2023 total capital expenditures are not in the passages; the $1.7 to $1.9 billion figure is a plan.",
+      "Vulcan's $424.5 million covers only capital expenditures to replace or improve existing property, plant & equipment, not its total capital expenditures.",
+      "No difference between the two companies' 2023 capital expenditures can be computed from the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001396009-24-000006#1C#0033",
+          "quote": "During 2023, we invested $424.5 million in capital expenditures to replace or improve existing property, plant & equipment.",
+          "type": "chunk"
+        },
+        "text": "During 2023, Vulcan invested $424.5 million in capital expenditures to replace or improve existing property, plant & equipment.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000033213-23-000008#7#0027",
+          "quote": "In 2023, we expect to spend approximately $1.7 to $1.9 billion in total capital expenditures",
+          "type": "chunk"
+        },
+        "text": "EQT expected to spend approximately $1.7 to $1.9 billion in total capital expenditures in 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "34c4b98d3b64b6aec00122b3da4d7a73b59adba81e51d357d092002b66a0c196",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001271330",
+    "input_tokens": 13020,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2394
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EQT's 2023 capital expenditures were about $2,019 million on a total cash basis [21]. The cash flow statement also reports capital expenditures of $2,019,037 thousand for 2023 [59]. Before non-cash items, total capital expenditures were $1,925 million [21].",
+    "caveats": [
+      "The passages give two 2023 figures. Total cash capital expenditures of $2,019 million includes a $94 million non-cash adjustment to the $1,925 million total. Which one counts as 'capital expenditures' depends on definition, and the passages do not say whether any figure was later restated."
+    ],
+    "claims": [
+      {
+        "display": "$2,019 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000033213-24-000008#7#0021",
+          "quote": "Total cash capital expenditures | $2,019",
+          "type": "chunk"
+        },
+        "text": "EQT's total cash capital expenditures for 2023 were $2,019 million.",
+        "unit": "USD millions",
+        "value": "2019"
+      },
+      {
+        "display": "$2,019,037 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000033213-24-000008#8#0018",
+          "quote": "Capital expenditures | (2,019,037)",
+          "type": "chunk"
+        },
+        "text": "EQT's cash flow statement reports capital expenditures of $2,019,037 thousand for 2023.",
+        "unit": "USD thousands",
+        "value": "2019037"
+      },
+      {
+        "display": "$1,925 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000033213-24-000008#7#0021",
+          "quote": "Total capital expenditures | 1,925",
+          "type": "chunk"
+        },
+        "text": "Total capital expenditures before non-cash items for 2023 were $1,925 million.",
+        "unit": "USD millions",
+        "value": "1925"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1a1a38b364894e3178604f05df56677c722c6fa467d7a080e3cf0265b3c2c64a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.004914785",
+    "input_tokens": 90934,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1403
+  }
+}

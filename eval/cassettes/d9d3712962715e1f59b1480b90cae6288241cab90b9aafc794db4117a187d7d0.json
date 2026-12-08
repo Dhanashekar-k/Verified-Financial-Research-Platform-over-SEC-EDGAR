@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'net cash provided by operating activities' as net cash from operating activities (operating cash flow).",
+      "Read 'total stockholders' equity' as stockholders' equity.",
+      "Rank the four companies by FY2021 operating cash flow, then report the top company's stockholders' equity at the end of FY2021."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "TKO Group Holdings, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Airbnb, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Fidelity National Information Services, Inc."
+      },
+      {
+        "cik": null,
+        "mention": "Datadog, Inc."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_cash_flow",
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "d9d3712962715e1f59b1480b90cae6288241cab90b9aafc794db4117a187d7d0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000197445",
+    "input_tokens": 113,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 646
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give DuPont's 2021 net income, so the payout ratio cannot be calculated. They do give 2021 common dividends paid of $630 million [58] and pre-tax income from continuing operations of $2,196 million with a 17.9 percent effective tax rate [23]. Net income including discontinued operations is not stated.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Common dividends paid to common stockholders in 2021: $630 million [58]",
+        "Pre-tax income from continuing operations for 2021: $2,196 million, with an effective tax rate of 17.9 percent [23]"
+      ],
+      "missing": [
+        "DuPont's 2021 net income (or net income attributable to DuPont), including discontinued operations"
+      ],
+      "reason": "Net income for fiscal 2021 is not stated in the passages, so the dividend payout ratio cannot be computed."
+    }
+  },
+  "request_key": "5ece4569ba1fd49083e09a4e3e2bdfa7bd6a01d8db332ec05fd76c1d0f6c40a7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002394935",
+    "input_tokens": 44222,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 666
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'how much more' as a comparison of stockholders' equity at fiscal year-end 2025 across the two companies."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Edison International"
+      },
+      {
+        "cik": null,
+        "mention": "Constellation Energy"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "stockholders_equity"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2025
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "4b2aaeff7d69d8f90d0f1f6ac935786aaeb19c6cedd330270a7b4f37f37ff0c8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000108545",
+    "input_tokens": 45,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 304
+  }
+}

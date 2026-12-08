@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'dollar change' as the difference in total current liabilities between fiscal 2021 and fiscal 2022; the percentage change over the same two years is also wanted."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Devon Energy Corp/DE"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_liabilities"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "68e38d89df78a3a007286fa7a1a99802549e1449cfba62e28f80d04b6c8432c9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000125795",
+    "input_tokens": 65,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 369
+  }
+}

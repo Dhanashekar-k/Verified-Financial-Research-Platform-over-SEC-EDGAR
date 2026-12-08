@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable.",
+      "Pick the company with the highest current debt, then report its cash and cash equivalents for the same year."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "UNIVERSAL HEALTH SERVICES INC"
+      },
+      {
+        "cik": null,
+        "mention": "IQVIA HOLDINGS INC."
+      },
+      {
+        "cik": null,
+        "mention": "WYNN RESORTS LTD"
+      },
+      {
+        "cik": null,
+        "mention": "GARTNER INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt",
+      "cash"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "4a6d0d27b62c967877c2bbc255ea575aa41a174bf815afb3d7a862f153ae325c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000207045",
+    "input_tokens": 170,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 673
+  }
+}

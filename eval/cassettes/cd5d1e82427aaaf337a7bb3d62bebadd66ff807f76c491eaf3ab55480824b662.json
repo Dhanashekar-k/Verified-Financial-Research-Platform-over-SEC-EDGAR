@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Jabil's return on assets for fiscal 2023 was {c1} [1], calculated as net income divided by the average of total assets at August 31, 2022 and August 31, 2023.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Net income attributable to Jabil Inc. ($818 million) is used; it equals consolidated net income for fiscal 2023.",
+      "The 'in millions' scale is taken from the filing's statement headings; the ratio is the same at any common scale.",
+      "Average total assets are the simple average of the August 31, 2022 and August 31, 2023 balances."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/((x2+x3)/2)",
+          "inputs": [
+            {
+              "chunk_id": "0001193125-23-259599#7#0003",
+              "fact_id": null,
+              "number": "818",
+              "quote": "Net income attributable to Jabil Inc. | $818",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001193125-23-259599#15#0017",
+              "fact_id": null,
+              "number": "19,424",
+              "quote": "Total assets | $19,424 | $19,717",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001193125-23-259599#15#0017",
+              "fact_id": null,
+              "number": "19,717",
+              "quote": "Total assets | $19,424 | $19,717",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Return on assets for fiscal 2023 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cd5d1e82427aaaf337a7bb3d62bebadd66ff807f76c491eaf3ab55480824b662",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001754980",
+    "input_tokens": 20238,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2885
+  }
+}

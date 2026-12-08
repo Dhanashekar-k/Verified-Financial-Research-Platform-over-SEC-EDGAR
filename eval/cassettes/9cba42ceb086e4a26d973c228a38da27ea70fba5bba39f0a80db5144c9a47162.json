@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not state Dominion Energy's total liabilities at December 31, 2022, either as first filed or as restated, so I cannot give either figure.",
+    "caveats": [
+      "Total liabilities could not be computed from XBRL facts, so no NUMERIC RESULTS were available."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The consolidated balance sheet passage for December 31, 2022 and 2021 contains asset lines and total assets, but no total liabilities line.",
+        "Passages give only partial liability items, such as other deferred credits and other current liabilities, which do not sum to total liabilities."
+      ],
+      "missing": [
+        "The total liabilities line from the December 31, 2022 consolidated balance sheet as originally filed in the 2022 Form 10-K.",
+        "Any restated total liabilities figure for December 31, 2022 from a later filing."
+      ],
+      "reason": "No passage or numeric result gives Dominion Energy's total liabilities at the end of fiscal 2022, as first filed or restated."
+    }
+  },
+  "request_key": "9cba42ceb086e4a26d973c228a38da27ea70fba5bba39f0a80db5144c9a47162",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002022580",
+    "input_tokens": 36395,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 724
+  }
+}

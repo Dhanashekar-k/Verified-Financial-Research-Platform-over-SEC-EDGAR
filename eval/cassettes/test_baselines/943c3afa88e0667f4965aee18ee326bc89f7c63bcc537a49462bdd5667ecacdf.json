@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer for Vertex Pharmaceuticals. None of them names Vertex, and the inventory figures appear in filings of a company that the passages do not identify. Passages [10] and [17] describe inventory rising from $374.3 million at the end of fiscal 2021 to $1.1 billion at the end of fiscal 2023, then falling to $820.4 million at the end of fiscal 2024 in [10]. Those figures cannot be attributed to Vertex without the company being named.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "An unnamed company's inventory rose from $374.3 million at the end of fiscal 2021 to $1.1 billion at the end of fiscal 2023 [17], and fell to $820.4 million at the end of fiscal 2024 [10]."
+      ],
+      "missing": [
+        "Vertex Pharmaceuticals' own inventory balances for fiscal 2021, 2022, and 2023 from its 10-K filings, with the company identified in the passages."
+      ],
+      "reason": "None of the passages mentions Vertex Pharmaceuticals. The only inventory trend passages describe an unnamed company's filings, which discuss contract manufacturers and cable and multiservice operator customers, so they cannot be attributed to Vertex."
+    }
+  },
+  "request_key": "943c3afa88e0667f4965aee18ee326bc89f7c63bcc537a49462bdd5667ecacdf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000849535",
+    "input_tokens": 10294,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1270
+  }
+}

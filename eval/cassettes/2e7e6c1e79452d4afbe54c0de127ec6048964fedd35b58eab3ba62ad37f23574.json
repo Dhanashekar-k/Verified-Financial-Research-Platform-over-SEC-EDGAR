@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Vertex Pharmaceuticals' inventory rose steadily from $353.1 million at the end of FY2021 to $460.6 million at the end of FY2022 [1], and then to $738.8 million at the end of FY2023 [2]. The trend was increasing, and the peak was FY2023. There were two year-over-year increases [2].",
+    "caveats": [
+      "There were two year-over-year increases: FY2021 to FY2022 and FY2022 to FY2023; no decreases."
+    ],
+    "claims": [
+      {
+        "display": "$353.1 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3120714015645170245",
+          "fact_ids": [
+            -3120714015645170245
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory at the end of FY2021 was $353.1 million.",
+        "unit": "USD",
+        "value": "353100000"
+      },
+      {
+        "display": "$460.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6968763077589919062",
+          "fact_ids": [
+            -6968763077589919062
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory at the end of FY2022 was $460.6 million.",
+        "unit": "USD",
+        "value": "460600000"
+      },
+      {
+        "display": "$738.8 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-45240044789254848",
+          "fact_ids": [
+            -45240044789254848
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory at the end of FY2023 was $738.8 million, the peak of the three years.",
+        "unit": "USD",
+        "value": "738800000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2e7e6c1e79452d4afbe54c0de127ec6048964fedd35b58eab3ba62ad37f23574",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000187735",
+    "input_tokens": 669,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 542
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Occidental's 2023 inventory turnover is about 2.51x, using cost of sales of $5,125 million (chemical and midstream cost of sales $3,116 million plus purchased commodities $2,009 million [7]) divided by average inventory of $2,040.5 million (($2,059 million + $2,022 million) / 2 [8]). Occidental does not report a single cost-of-revenue line, so this definition is my assumption.",
+    "caveats": [
+      "Cost of revenue is taken as chemical and midstream cost of sales ($3,116 million) plus purchased commodities ($2,009 million); excludes oil and gas lease operating expense. A narrower definition gives a different turnover.",
+      "The inventory claim value of 2022 is the 2023 figure's comparison only; the 2023 value of $2,022 million is the year-end figure used in the average.",
+      " Average inventory uses the 2022 year-end ($2,059 million) and 2023 year-end ($2,022 million) balances."
+    ],
+    "claims": [
+      {
+        "display": "2.51x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000797468-24-000034#7#0080",
+          "quote": "Chemical and midstream cost of sales | $3,116 | $3,273 | $2,772",
+          "type": "chunk"
+        },
+        "text": "Occidental's 2023 inventory turnover is about 2.51x: cost of sales of $5,125 million divided by average inventory of $2,040.5 million.",
+        "unit": "ratio",
+        "value": "2.51"
+      },
+      {
+        "display": "$2,022 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000797468-24-000034#8#0008",
+          "quote": "Inventories | 2,022 | 2,059",
+          "type": "chunk"
+        },
+        "text": "Inventories were $2,022 million at December 31, 2023, versus $2,059 million at December 31, 2022.",
+        "unit": "USD millions",
+        "value": "2022"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a612d5a0caa8cf3a4c6f6bb26a95bd5a191b179abf8d67a08473c228f5dd9097",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.040171175",
+    "input_tokens": 152558,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1556
+  }
+}

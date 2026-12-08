@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material I have does not state Ares Management's research and development spending for fiscal 2020.",
+    "caveats": [
+      "No ResearchAndDevelopmentExpense fact was found for FY2020."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2020 10-K passages cover assets under management, fundraising, capital deployment, management fees and fee related earnings, but none mention research and development expense."
+      ],
+      "missing": [
+        "A research and development expense figure for fiscal 2020, from a ResearchAndDevelopmentExpense XBRL fact or a filing passage that states it."
+      ],
+      "reason": "No claim in the material addresses Ares Management's fiscal 2020 research and development spending, and no XBRL fact for it exists."
+    }
+  },
+  "request_key": "396d70e2d231578035048a46b2f390d36d6330cb99f9150e5f03eb6865de907e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001017980",
+    "input_tokens": 16253,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 734
+  }
+}

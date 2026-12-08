@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain PulteGroup's capital expenditures for fiscal 2022 or 2023, so I cannot compute the percentage change. The capital expenditure table in passage [8] belongs to a different filer (CIK 0000079879), not PulteGroup.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "PulteGroup's cash flow statement passages (e.g., [7], [12], [13]) are cited by title only, without capital expenditure line items.",
+        "Passage [8] shows capital expenditures of $549 million in 2023 and $518 million in 2022 (a 6.0% change), but it is from CIK 0000079879, not PulteGroup (CIK 0000822416)."
+      ],
+      "missing": [
+        "PulteGroup's consolidated statement of cash flows showing purchases of property and equipment (capital expenditures) for fiscal 2022 and 2023 (e.g., the FY2023 10-K cash flow statement, chunk 0000822416-24-000010#8#0012, with its figures included)."
+      ],
+      "reason": "None of the passages report PulteGroup, Inc.'s capital expenditures for fiscal 2022 or 2023. The only capital expenditure table (passage [8]) comes from a different company's filing."
+    }
+  },
+  "request_key": "c66a54c80491fa85f488ac97c360da07d4113cbb994b0d7f8d2dd860c63bab01",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000434385",
+    "input_tokens": 5046,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 659
+  }
+}

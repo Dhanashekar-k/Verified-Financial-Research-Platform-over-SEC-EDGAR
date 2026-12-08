@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'as of the FY2022' as the change from fiscal 2021 to fiscal 2022.",
+      "Gross margin may not be a useful measure for American Express, a card issuer and bank that reports no conventional cost of sales; the answer should state whether the filings support it and explain why."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "American Express"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "gross_margin"
+    ],
+    "narrative_topics": [
+      "drivers of gross margin change",
+      "cost of revenue and revenue drivers"
+    ],
+    "needs_clarification": null,
+    "operation": "change",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      },
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "7",
+      "8"
+    ]
+  },
+  "request_key": "81114f755daf0631915cd513cd27dddef6d38b72c4652ff0cc35ea7271266c14",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000201495",
+    "input_tokens": 54,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 674
+  }
+}

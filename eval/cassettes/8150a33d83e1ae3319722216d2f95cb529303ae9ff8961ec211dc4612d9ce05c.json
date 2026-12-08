@@ -1,0 +1,50 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Rank the three companies by total liabilities at the end of fiscal 2022, then report the top company's operating cash flow for 2022.",
+      "Read 'net cash provided by operating activities' as operating cash flow."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Dominion Energy"
+      },
+      {
+        "cik": null,
+        "mention": "J B Hunt Transport Services"
+      },
+      {
+        "cik": null,
+        "mention": "NRG Energy"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_liabilities",
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "8150a33d83e1ae3319722216d2f95cb529303ae9ff8961ec211dc4612d9ce05c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000159495",
+    "input_tokens": 74,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 502
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "3M's operating margin for FY2022 was {c1} [1], as originally filed. The operating income and revenue behind it were later restated, and the restated figures are not given here. The filing text points to a charge in the fourth quarter of 2022 for PFAS manufacturing exit costs, which 3M excluded as a special item from results adjusted for special items [2]. Special items affecting operating income are reflected in Corporate and Unallocated rather than in the business segments [3]. 3M states that its non-GAAP measures are not a substitute for GAAP measures [4].",
+    "caveats": [
+      "No prior-year FY2022 comparison figure was available, so the change in operating margin and its drivers cannot be quantified from the numeric results.",
+      "FY2022 operating income and revenue were later restated; the margin shown uses the figures as originally filed, and no restated margin is given.",
+      "The passages do not quantify the effect of the PFAS charge on operating margin.",
+      "Text claims are read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": "19.1%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-5111383894809684293 / f:-8041413208395727654",
+          "fact_ids": [
+            -5111383894809684293,
+            -8041413208395727654
+          ],
+          "type": "expr"
+        },
+        "text": "3M's operating margin for FY2022 was {c1}.",
+        "unit": "ratio",
+        "value": "0.1910368401063425750094948728"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000066740-24-000016#7#0009",
+          "quote": "In the fourth quarter of 2022, 3M recorded a charge for PFAS manufacturing exit costs and included it as an adjustment in arriving at results, adjusted for special items.",
+          "type": "chunk"
+        },
+        "text": "In the fourth quarter of 2022, 3M recorded a charge for PFAS manufacturing exit costs and included it as an adjustment in arriving at results, adjusted for special items.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-24-000016#7#0009",
+          "quote": "special items impacting operating income (loss) are reflected in Corporate and Unallocated",
+          "type": "chunk"
+        },
+        "text": "Special items impacting operating income (loss) are reflected in Corporate and Unallocated.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000066740-24-000016#7#0009",
+          "quote": "These measures are not in accordance with, nor are they a substitute for GAAP measures",
+          "type": "chunk"
+        },
+        "text": "These measures are not in accordance with, nor are they a substitute for GAAP measures.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "06c526623f0fd6a6682ee93b40a964de9d80e5564c2201e2516b1378dcda98c5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001992830",
+    "input_tokens": 15530,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4778
+  }
+}

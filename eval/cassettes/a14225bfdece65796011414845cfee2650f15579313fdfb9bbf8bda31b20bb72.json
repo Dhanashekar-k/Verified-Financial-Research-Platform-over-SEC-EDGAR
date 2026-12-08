@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material has no Q2 interest expense figures, so this gives the full-year change instead. Interest expense changed by {c1} from 2021 to 2022 [1].",
+    "caveats": [
+      "No quarterly (Q2) interest expense figures are in the material; the change shown is for the full years 2021 and 2022.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000086312-23-000011#7#0015",
+              "fact_id": null,
+              "number": "351",
+              "quote": "Interest expense in 2022 and 2021 was $351 million and $340 million",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000086312-23-000011#7#0015",
+              "fact_id": null,
+              "number": "340",
+              "quote": "Interest expense in 2022 and 2021 was $351 million and $340 million",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Full-year interest expense changed by {c1} from 2021 to 2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a14225bfdece65796011414845cfee2650f15579313fdfb9bbf8bda31b20bb72",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001063780",
+    "input_tokens": 11969,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1774
+  }
+}

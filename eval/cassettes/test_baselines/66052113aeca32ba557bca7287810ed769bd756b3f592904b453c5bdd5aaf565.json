@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Evergy's fiscal 2021 interest coverage ratio was about 3.64x, calculated as income from operations of $1,354.9 million divided by interest expense of $372.6 million [1].",
+    "caveats": [
+      "The ratio is derived from operating income as reported in the income statement, not from a company-reported coverage metric."
+    ],
+    "claims": [
+      {
+        "display": "3.64x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001711269-22-000008#8#0018",
+          "quote": "INCOME FROM OPERATIONS | 1,354.9 | 1,143.9 | 1,185.8",
+          "type": "chunk"
+        },
+        "text": "Evergy's interest coverage ratio in fiscal 2021 (income from operations divided by interest expense) was 3.6363.",
+        "unit": "ratio",
+        "value": "3.6363"
+      },
+      {
+        "display": "$372.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001711269-22-000008#8#0018",
+          "quote": "Interest expense | 372.6 | 383.9 | 374.0",
+          "type": "chunk"
+        },
+        "text": "Evergy's interest expense in fiscal 2021 was $372.6 million.",
+        "unit": "USD millions",
+        "value": "372.6"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "66052113aeca32ba557bca7287810ed769bd756b3f592904b453c5bdd5aaf565",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000963635",
+    "input_tokens": 13981,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 989
+  }
+}

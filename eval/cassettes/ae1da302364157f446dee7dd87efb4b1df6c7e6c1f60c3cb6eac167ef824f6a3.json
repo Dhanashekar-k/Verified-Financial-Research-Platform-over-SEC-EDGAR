@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "AES's FY2022 inventory turnover was about {c1} times, computed as cost of sales divided by average inventory [1]. Conventional inventory management is only partly meaningful for AES: most of its generation fleet sells electricity under contracts [3], and it largely sources pet coke from Mexico and the U.S. [2], so the ratio is a rough gauge of fuel and materials throughput rather than a classic sales-cycle measure.",
+    "caveats": [
+      "Inventory turnover is computed by code from XBRL facts using the average of FY2021 and FY2022 year-end inventory balances.",
+      "The passages do not describe the composition of AES inventory, so the meaningfulness assessment is an interpretation from the sourcing and contracting text."
+    ],
+    "claims": [
+      {
+        "display": "12.14x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8240816130131613382 / ((f:5991480868251654562 + f:4389633666838243610) / 2)",
+          "fact_ids": [
+            -8240816130131613382,
+            5991480868251654562,
+            4389633666838243610
+          ],
+          "type": "expr"
+        },
+        "text": "AES's FY2022 inventory turnover was about {c1} times.",
+        "unit": "ratio",
+        "value": "12.13863773357444243520192887"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874761-24-000011#1#0007",
+          "quote": "We largely source pet coke from Mexico and the U.S.",
+          "type": "chunk"
+        },
+        "text": "AES largely sources pet coke from Mexico and the U.S.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874761-23-000010#8#0046",
+          "quote": "Most of our generation fleet sells electricity under contracts to customers such as utilities, industrial users, and other intermediaries.",
+          "type": "chunk"
+        },
+        "text": "Most of AES's generation fleet sells electricity under contracts to customers such as utilities, industrial users, and other intermediaries.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ae1da302364157f446dee7dd87efb4b1df6c7e6c1f60c3cb6eac167ef824f6a3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003165380",
+    "input_tokens": 48436,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2887
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The Corporate segment had the lowest net revenue in 1Q21, a loss of $473 million [1]. Among the four reportable business segments, Commercial Banking had the lowest revenue at $2.4 billion [2].",
+    "caveats": [
+      "Corporate is not one of the four reportable business segments; it is a separate segment in the filing."
+    ],
+    "claims": [
+      {
+        "display": "$(473) million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p33",
+          "quote": "Net revenue was a loss of $473 million, down $639 million.",
+          "type": "chunk"
+        },
+        "text": "The Corporate segment had a net revenue loss of $473 million in 1Q21, the lowest of any JPMorgan segment.",
+        "unit": "USD millions",
+        "value": "-473"
+      },
+      {
+        "display": "$2.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2021Q1_10Q#p28",
+          "quote": "Net revenue was $2.4 billion, up 11%.",
+          "type": "chunk"
+        },
+        "text": "Commercial Banking had the lowest net revenue among the four reportable business segments in 1Q21, at $2.4 billion.",
+        "unit": "USD millions",
+        "value": "2393"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e304619d509b845d384528d5eee7a6da1678914953c29b2ae7adae980650af46",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.066475675",
+    "input_tokens": 259231,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1265
+  }
+}

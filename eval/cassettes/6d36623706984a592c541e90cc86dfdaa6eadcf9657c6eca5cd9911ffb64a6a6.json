@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Airbnb, Inc.'s research and development expense had a compound annual growth rate of -14.5% from FY2020 through FY2023 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-14.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8139889955352224629 / f:1208739210294872082) ** (1 / 3) - 1",
+          "fact_ids": [
+            -8139889955352224629,
+            1208739210294872082
+          ],
+          "type": "expr"
+        },
+        "text": "Airbnb, Inc.'s research and development expense compound annual growth rate, FY2020 to FY2023, was -14.5%.",
+        "unit": "ratio",
+        "value": "-0.1447710842091549299319609529"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6d36623706984a592c541e90cc86dfdaa6eadcf9657c6eca5cd9911ffb64a6a6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000182185",
+    "input_tokens": 328,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 588
+  }
+}

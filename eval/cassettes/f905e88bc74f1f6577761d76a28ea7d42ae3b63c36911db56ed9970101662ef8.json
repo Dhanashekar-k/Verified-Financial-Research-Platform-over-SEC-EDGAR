@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give FIS's income tax expense for Q3 of fiscal 2022. The passages contain only annual figures and the income tax breakdown table without its amounts.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filings say income tax expense from continuing operations for 2022 is broken down in a note, but that note's amounts are not in the passages.",
+        "Interest expense on unpaid taxes was $3 million for the year ended December 31, 2022, as reported in the annual filing.",
+        "Net income taxes receivable was $170 million as of December 31, 2022, as reported in the balance sheet note."
+      ],
+      "missing": [
+        "Quarterly (Q3 fiscal 2022) income tax expense as originally reported, from a 10-Q or quarterly XBRL fact."
+      ],
+      "reason": "No passage or numeric result gives FIS's income tax expense for the third quarter of fiscal 2022."
+    }
+  },
+  "request_key": "f905e88bc74f1f6577761d76a28ea7d42ae3b63c36911db56ed9970101662ef8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000897680",
+    "input_tokens": 13887,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 726
+  }
+}

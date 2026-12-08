@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon's 2022 capital expenditures were $23.1 billion, including capitalized software [1]. Management describes 2022 as a peak year of capital investment [2]. Total operating revenues for 2022 were $136,835 million [3]. The material does not give a capex-to-revenue ratio, so this answer does not quantify capital intensity.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No capex intensity ratio was computed because the capital expenditure XBRL fact was missing",
+      "The $23.1 billion capex figure includes capitalized software"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p39#0000",
+          "quote": "Capital expenditures, including capitalized software, were $23.1 billion and $20.3 billion for 2022 and 2021, respectively.",
+          "type": "chunk"
+        },
+        "text": "Capital expenditures, including capitalized software, were $23.1 billion in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p21#0000",
+          "quote": "2022 was a peak year of capital investment for us as we rapidly deployed C-Band spectrum.",
+          "type": "chunk"
+        },
+        "text": "Management states that 2022 was a peak year of capital investment for the company.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p54#0000",
+          "quote": "Total Operating Revenues | 136,835 | 133,613 | 128,292",
+          "type": "chunk"
+        },
+        "text": "Total operating revenues were $136,835 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9bea2917203fcfefc99560191d9dae7dabddbd63efa7272af61e667cd15cce79",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002515685",
+    "input_tokens": 39293,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2129
+  }
+}

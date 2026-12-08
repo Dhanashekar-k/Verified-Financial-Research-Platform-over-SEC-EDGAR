@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Devon's total liabilities and equity, which equals total assets, was $23,721 million at December 31, 2022 [13]. The passages do not include a total for December 31, 2025, and the 2021 figure was $21,025 million [16].",
+    "caveats": [
+      "The question does not name a year. The most recent balance sheet total in the passages is for December 31, 2022.",
+      "The passages show only partial balance sheets. The 'Total liabilities and equity' line equals total assets by accounting identity, but this is not labeled 'total assets' in the passages."
+    ],
+    "claims": [
+      {
+        "display": "$23,721 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000950170-23-002852#8#0015",
+          "quote": "Total liabilities and equity | $23,721 | $21,025",
+          "type": "chunk"
+        },
+        "text": "Devon's total liabilities and equity (equal to total assets) were $23,721 million at December 31, 2022.",
+        "unit": "USD millions",
+        "value": "23721"
+      },
+      {
+        "display": "$21,025 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001564590-22-005321#8#0018",
+          "quote": "Total liabilities and equity | $21,025 | $9,912",
+          "type": "chunk"
+        },
+        "text": "Devon's total liabilities and equity (equal to total assets) were $21,025 million at December 31, 2021.",
+        "unit": "USD millions",
+        "value": "21025"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f9b0e21300895f6fbeb1838f7d70b3e8170cac6a80acfb97e16039361432e6ca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001063835",
+    "input_tokens": 13330,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1520
+  }
+}

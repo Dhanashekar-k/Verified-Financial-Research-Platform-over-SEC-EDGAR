@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tractor Supply's FY2022 net profit margin was about 7.66% [1]: net income of $1,088.7 million divided by net sales of $14.20 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1,088.7 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#8#0009",
+          "quote": "Net income | $1,088,712",
+          "type": "chunk"
+        },
+        "text": "Tractor Supply's fiscal 2022 net income was $1,088.7 million.",
+        "unit": "USD thousands",
+        "value": "1088712"
+      },
+      {
+        "display": "$14.20 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#8#0009",
+          "quote": "Net sales | $14,204,717",
+          "type": "chunk"
+        },
+        "text": "Tractor Supply's fiscal 2022 net sales were $14.20 billion.",
+        "unit": "USD thousands",
+        "value": "14204717"
+      },
+      {
+        "display": "7.66%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#8#0009",
+          "quote": "Net income | $1,088,712",
+          "type": "chunk"
+        },
+        "text": "Tractor Supply's fiscal 2022 net profit margin (net income divided by net sales) was 7.66%.",
+        "unit": "percent",
+        "value": "7.66"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0157966f9276c3fab5fd6eb84021156aac56dea271978d727c5193dae11d2fea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003472935",
+    "input_tokens": 63762,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1070
+  }
+}

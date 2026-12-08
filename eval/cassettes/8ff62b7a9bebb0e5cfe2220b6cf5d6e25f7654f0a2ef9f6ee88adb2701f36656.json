@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'its' as the company with the highest operating income in fiscal 2023 among the three named companies, and report that company's total assets for fiscal 2023.",
+      "Compare total assets for all three companies in fiscal 2023 so the company with the highest operating income can be identified."
+    ],
+    "companies": [
+      {
+        "cik": 1109357,
+        "mention": "Exelon Corp"
+      },
+      {
+        "cik": 702165,
+        "mention": "Norfolk Southern Corp"
+      },
+      {
+        "cik": 811156,
+        "mention": "CMS Energy Corp"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "8ff62b7a9bebb0e5cfe2220b6cf5d6e25f7654f0a2ef9f6ee88adb2701f36656",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000198070",
+    "input_tokens": 299,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 607
+  }
+}

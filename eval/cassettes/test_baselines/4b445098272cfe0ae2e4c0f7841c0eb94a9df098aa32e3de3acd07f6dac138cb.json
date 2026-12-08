@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Prudential's FY2024 10-K description of equity price risk or how equity price changes affect its results. The only equity price risk table is in passage [9], which carries a different filer prefix (0000950170), so I cannot attribute it to Prudential's FY2024 10-K. Passage [24] is from Prudential's FY2025 10-K and shows December 31, 2024 comparatives of $1,899 million net exposure and $190 million effect of a -10% change in equity prices.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [9] shows an equity market price risk table with Investments net exposure of $1,899 million and a $190 million effect of a -10% change as of December 31, 2024, but its filer prefix (0000950170) does not match Prudential (0001137774).",
+        "Passage [24], from Prudential's FY2025 10-K, shows Investments net exposure of $1,899 million and a $190 million effect of a -10% change as of December 31, 2024 as comparatives."
+      ],
+      "missing": [
+        "Prudential's FY2024 10-K section 7A (market risk) or equity price risk narrative describing how it measures equity price exposure.",
+        "A statement of how changes in equity prices affect Prudential's results, such as effects on investments, adjusted operating income, or net income."
+      ],
+      "reason": "The FY2024 Prudential 10-K passages provided do not include its equity price risk disclosure. The one equity price risk table (passage 9) is from a filing with a different accession prefix, and the Prudential FY2025 passage only gives comparatives."
+    }
+  },
+  "request_key": "4b445098272cfe0ae2e4c0f7841c0eb94a9df098aa32e3de3acd07f6dac138cb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000706485",
+    "input_tokens": 8563,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1044
+  }
+}

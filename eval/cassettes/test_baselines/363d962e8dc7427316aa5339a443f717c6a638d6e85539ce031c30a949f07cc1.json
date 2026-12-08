@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support this question. None of them report that Microsoft acquired Tesla, and Tesla's filings describe no such deal. The only Microsoft acquisition material is an unnamed pro forma table showing supplemental results \"as if the acquisition had been consummated on July 1, 2022\" [16][17], with no target named and no terms given. Microsoft's exhibit list also appears in the passages [21], but it does not describe any acquisition.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Microsoft's FY2025 and FY2026 10-K excerpts include supplemental unaudited pro forma results of Microsoft Corporation as if an acquisition had been consummated on July 1, 2022, without naming the acquired company.",
+        "Microsoft's FY2025 10-K exhibit index lists an offer letter between Microsoft Corporation and Christopher Young and insider trading policies."
+      ],
+      "missing": [
+        "A passage naming the company Microsoft acquired and describing the transaction.",
+        "Any Microsoft disclosure about an acquisition of Tesla, which the passages do not contain."
+      ],
+      "reason": "The question assumes Microsoft acquired Tesla, which the passages do not state. The only Microsoft acquisition reference is an unnamed target in pro forma financial information. The passages also do not identify the acquired company, the price, or the deal terms."
+    }
+  },
+  "request_key": "363d962e8dc7427316aa5339a443f717c6a638d6e85539ce031c30a949f07cc1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000839885",
+    "input_tokens": 12711,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 748
+  }
+}

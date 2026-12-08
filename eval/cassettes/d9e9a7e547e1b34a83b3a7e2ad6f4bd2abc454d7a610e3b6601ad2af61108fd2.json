@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Marsh & McLennan's operating cash flow fell by {c1} from FY2021 to FY2022 [1]. In dollar terms the change was {c2} [2].",
+    "caveats": [
+      "The percentage change is measured from FY2021."
+    ],
+    "claims": [
+      {
+        "display": "-1.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-4997307140249170794 - f:4086886864837937509) / f:4086886864837937509",
+          "fact_ids": [
+            -4997307140249170794,
+            4086886864837937509
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow growth, FY2022 measured from FY2021: {c1}",
+        "unit": "ratio",
+        "value": "-0.01450511945392491467576791809"
+      },
+      {
+        "display": "-$51.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4997307140249170794 - f:4086886864837937509",
+          "fact_ids": [
+            -4997307140249170794,
+            4086886864837937509
+          ],
+          "type": "expr"
+        },
+        "text": "Change in operating cash flow, FY2022 versus FY2021: {c2}",
+        "unit": "USD",
+        "value": "-51000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "d9e9a7e547e1b34a83b3a7e2ad6f4bd2abc454d7a610e3b6601ad2af61108fd2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000336480",
+    "input_tokens": 628,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1133
+  }
+}

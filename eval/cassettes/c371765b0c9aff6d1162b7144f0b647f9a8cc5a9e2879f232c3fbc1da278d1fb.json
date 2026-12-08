@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Intuit had the largest total liabilities at the end of fiscal 2022, at {c1} [1], compared with {c2} for Akamai Technologies [2] and {c3} for Gartner [3]. Intuit's long-term debt at the end of fiscal 2022 was {c4} [4]. No long-term debt figure for Akamai Technologies was available.",
+    "caveats": [
+      "Akamai Technologies noncurrent long-term debt is not available: no LongTermDebtNoncurrent fact was found.",
+      "The Intuit figure is the reported long-term debt result and may not be strictly the noncurrent line item."
+    ],
+    "claims": [
+      {
+        "display": "$11.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3405744720086369574",
+          "fact_ids": [
+            3405744720086369574
+          ],
+          "type": "expr"
+        },
+        "text": "Intuit's total liabilities at the end of fiscal 2022 were {c1}.",
+        "unit": "USD",
+        "value": "11293000000.0000"
+      },
+      {
+        "display": "$3.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3644055049434014601",
+          "fact_ids": [
+            3644055049434014601
+          ],
+          "type": "expr"
+        },
+        "text": "Akamai Technologies' total liabilities at the end of fiscal 2022 were {c2}.",
+        "unit": "USD",
+        "value": "3943213000.0000"
+      },
+      {
+        "display": "$7.1 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8413277468291583327",
+          "fact_ids": [
+            -8413277468291583327
+          ],
+          "type": "expr"
+        },
+        "text": "Gartner's total liabilities at the end of fiscal 2022 were {c3}.",
+        "unit": "USD",
+        "value": "7071938000.0000"
+      },
+      {
+        "display": "$6.4 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7863388441967026458",
+          "fact_ids": [
+            -7863388441967026458
+          ],
+          "type": "expr"
+        },
+        "text": "Intuit's long-term debt at the end of fiscal 2022 was {c4}.",
+        "unit": "USD",
+        "value": "6415000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c371765b0c9aff6d1162b7144f0b647f9a8cc5a9e2879f232c3fbc1da278d1fb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000482580",
+    "input_tokens": 1080,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1627
+  }
+}

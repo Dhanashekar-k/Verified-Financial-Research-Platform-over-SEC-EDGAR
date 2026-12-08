@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Target Corp's interest expense for fiscal 2023. Passage [4] gives Target's fiscal 2023 dividend, not interest expense.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [4] reports Target's declared dividends of $4.38 per share for the twelve months ended February 3, 2024 (fiscal 2023)."
+      ],
+      "missing": [
+        "Target Corp's consolidated interest expense for fiscal 2023, such as the income statement or the interest expense note of its FY2023 10-K."
+      ],
+      "reason": "No passage reports Target Corp's interest expense for fiscal 2023. The Target passages ([1], [4], [14]) cover dividends per share, and the interest expense rows in the other passages belong to other companies."
+    }
+  },
+  "request_key": "5b9ee35d57478b8f3c7b1a56c51aa4947fb43701285bbadaaf6e55b6592b48b5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000620285",
+    "input_tokens": 8689,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 674
+  }
+}

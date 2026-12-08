@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Consolidated Edison's income tax expense for Q2 2022 or Q2 2023, so no quarterly percentage change can be given.",
+    "caveats": [
+      "The only annual income tax change found is a decrease of $81 million for 2023 versus 2022, which is not a Q2 comparison and cannot be turned into a percentage without the base expense amount."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Income taxes decreased $81 million in 2023 compared with 2022 (annual, from the 2023 Form 10-K MD&A)",
+        "Income taxes increased $136 million in 2022 compared with 2021 (annual, from the 2022 Form 10-K MD&A)",
+        "Effective tax rates were 16% in 2023 and 24% in 2022 (rates, not expense amounts)"
+      ],
+      "missing": [
+        "Consolidated Edison's income tax expense for Q2 2022 and Q2 2023 (quarterly figures)"
+      ],
+      "reason": "No passage gives Consolidated Edison's income tax expense for the second quarter of 2022 or 2023, so the quarterly percentage change cannot be determined."
+    }
+  },
+  "request_key": "520425333fb12f562a97e66019bec038081a162b1ea0d22f57fffcf5a34aad71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000891130",
+    "input_tokens": 13476,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 782
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read the first question as ranking the four companies by operating income for fiscal 2023.",
+      "Read the second question as asking for operating cash flow in fiscal 2023 for the company with the highest operating income."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "PPL Corp"
+      },
+      {
+        "cik": null,
+        "mention": "CSX Corp"
+      },
+      {
+        "cik": null,
+        "mention": "Norfolk Southern Corp"
+      },
+      {
+        "cik": null,
+        "mention": "CenterPoint Energy Inc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income",
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "ce5373832e2ff9c6e938b8e6dc90c135105310374228e21a42fd3fba737c8ade",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000131395",
+    "input_tokens": 82,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 388
+  }
+}

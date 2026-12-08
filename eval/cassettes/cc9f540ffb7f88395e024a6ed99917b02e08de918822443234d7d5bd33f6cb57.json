@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'same direction' as ranking by total assets in descending order, from highest to lowest."
+    ],
+    "companies": [
+      {
+        "cik": 1090012,
+        "mention": "DEVON ENERGY CORP/DE"
+      },
+      {
+        "cik": 1539838,
+        "mention": "Diamondback Energy, Inc."
+      },
+      {
+        "cik": 831259,
+        "mention": "FREEPORT-MCMORAN INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "cc9f540ffb7f88395e024a6ed99917b02e08de918822443234d7d5bd33f6cb57",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000090870",
+    "input_tokens": 310,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 176
+  }
+}

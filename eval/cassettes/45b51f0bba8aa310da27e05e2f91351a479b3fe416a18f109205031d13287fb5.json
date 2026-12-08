@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Verizon looks capital intensive in 2022. The filing describes 2022 as a peak year of capital investment [1], with capital expenditures of $23.1 billion [2]. Capital expenditures equalled {c3} of total operating revenues [3].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Capital intensity is judged from a single year (2022) and the capex-to-revenue ratio; the material contains no peer or industry comparison.",
+      "The ratio uses capital expenditures including capitalized software from the cash flow statement and total operating revenues from the income statement, both read from the filing tables."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:VERIZON_2022_10K#p21#0000",
+          "quote": "2022 was a peak year of capital investment for us as we rapidly deployed C-Band spectrum.",
+          "type": "chunk"
+        },
+        "text": "2022 was a peak year of capital investment for Verizon as it rapidly deployed C-Band spectrum.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000732712-23-000012#7#0003",
+          "quote": "$23.1 billion for capital expenditures",
+          "type": "chunk"
+        },
+        "text": "During 2022, Verizon's investments included $23.1 billion for capital expenditures.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000732712-23-000012#8#0015",
+              "fact_id": null,
+              "number": "23,087",
+              "quote": "Capital expenditures (including capitalized software) | (23,087)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:VERIZON_2022_10K#p54#0000",
+              "fact_id": null,
+              "number": "136,835",
+              "quote": "Total Operating Revenues | 136,835",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures equalled {c3} of total operating revenues in 2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "45b51f0bba8aa310da27e05e2f91351a479b3fe416a18f109205031d13287fb5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002943380",
+    "input_tokens": 39171,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3852
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Expeditors International of Washington's operating income rose by $544.4 million, from $3,278.7 million in FY2022 to $3,823.1 million in FY2023, an increase of 17% [2].",
+    "caveats": [
+      "The passage does not name the company; the figures are taken from the filing identified as Expeditors International of Washington in the question (chunk ID prefix 0000006281). The reported 17% is rounded; computing $544,412 / $3,278,700 gives about 16.6%."
+    ],
+    "claims": [
+      {
+        "display": "$544.4 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000006281-23-000203#7#0019",
+          "quote": "Operating income | $3,823,112 | $3,278,700 | $544,412 | 17%",
+          "type": "chunk"
+        },
+        "text": "Operating income increased by $544,412 thousand (about $544.4 million) from FY2022 to FY2023.",
+        "unit": "USD thousands",
+        "value": "544412"
+      },
+      {
+        "display": "17%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000006281-23-000203#7#0019",
+          "quote": "Operating income | $3,823,112 | $3,278,700 | $544,412 | 17%",
+          "type": "chunk"
+        },
+        "text": "Operating income increased 17% from FY2022 to FY2023.",
+        "unit": "percent",
+        "value": "17"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1c6a8ae19d1f01fce60d95cf9d0d5c8e1a5cf19bb7038e81719e511b8db78519",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000773135",
+    "input_tokens": 8316,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1360
+  }
+}

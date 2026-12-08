@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support calculating Comfort Systems USA's debt-to-equity ratio for fiscal 2022. None of the numbered passages names Comfort Systems USA, and none gives its current debt, noncurrent long-term debt, and stockholders' equity for fiscal 2022. The passages report other companies' debt-to-capital ratios and covenant ratios, which cannot be substituted.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage 24 (FY2022) describes a consolidated debt-to-capital ratio defined as total debt divided by total debt plus total shareholders' equity, but does not state the amounts or name the company.",
+        "Passage 13 (FY2025) reports a debt-to-capital ratio of 46.5% at December 31, 2025, but this is outside fiscal 2022 and not clearly tied to Comfort Systems USA."
+      ],
+      "missing": [
+        "Comfort Systems USA's balance sheet for fiscal year 2022 showing current portion of debt, noncurrent long-term debt, and total stockholders' equity",
+        "Passages from Comfort Systems USA's FY2022 10-K identifying the company by name"
+      ],
+      "reason": "The passages do not identify Comfort Systems USA and do not provide its fiscal 2022 current debt, noncurrent long-term debt, or stockholders' equity needed for the requested ratio."
+    }
+  },
+  "request_key": "71a69c8a20931f3738ffbc241c18adaa65d840712ac1e1ec878306c7c7a057f5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000913485",
+    "input_tokens": 13878,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 809
+  }
+}

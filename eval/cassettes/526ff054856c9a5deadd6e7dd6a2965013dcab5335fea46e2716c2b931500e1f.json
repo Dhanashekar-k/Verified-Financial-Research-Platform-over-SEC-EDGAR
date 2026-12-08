@@ -1,0 +1,117 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon had the highest FY2023 interest expense, at {c1} [1]. Tractor Supply's was {c2} [2] and Home Depot's was {c3} [3]. FY2023 income tax expense was {c4} for Amazon [4], {c5} for Tractor Supply [5], and {c6} for Home Depot [6].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4562231006357025580",
+          "fact_ids": [
+            4562231006357025580
+          ],
+          "type": "expr"
+        },
+        "text": "Amazon.com interest expense FY2023: {c1}",
+        "unit": "USD",
+        "value": "3182000000.0000"
+      },
+      {
+        "display": "$46.5 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5037896036538465411",
+          "fact_ids": [
+            5037896036538465411
+          ],
+          "type": "expr"
+        },
+        "text": "Tractor Supply interest expense FY2023: {c2}",
+        "unit": "USD",
+        "value": "46510000.0000"
+      },
+      {
+        "display": "$1.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2060649561875066432",
+          "fact_ids": [
+            2060649561875066432
+          ],
+          "type": "expr"
+        },
+        "text": "Home Depot interest expense FY2023: {c3}",
+        "unit": "USD",
+        "value": "1943000000.0000"
+      },
+      {
+        "display": "$7.1 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4085265599148133814",
+          "fact_ids": [
+            4085265599148133814
+          ],
+          "type": "expr"
+        },
+        "text": "Amazon.com income tax expense FY2023: {c4}",
+        "unit": "USD",
+        "value": "7120000000.0000"
+      },
+      {
+        "display": "$325.2 million",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6743896553278222946",
+          "fact_ids": [
+            6743896553278222946
+          ],
+          "type": "expr"
+        },
+        "text": "Tractor Supply income tax expense FY2023: {c5}",
+        "unit": "USD",
+        "value": "325176000.0000"
+      },
+      {
+        "display": "$4.8 billion",
+        "id": "c6",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-752728568977858343",
+          "fact_ids": [
+            -752728568977858343
+          ],
+          "type": "expr"
+        },
+        "text": "Home Depot income tax expense FY2023: {c6}",
+        "unit": "USD",
+        "value": "4781000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "526ff054856c9a5deadd6e7dd6a2965013dcab5335fea46e2716c2b931500e1f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000470880",
+    "input_tokens": 1126,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1571
+  }
+}

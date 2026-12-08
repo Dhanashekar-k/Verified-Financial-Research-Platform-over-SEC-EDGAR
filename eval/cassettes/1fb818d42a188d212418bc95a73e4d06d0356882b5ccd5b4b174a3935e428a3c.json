@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Intercontinental Exchange, Inc.'s capital expenditures fell 41.7% from Q1 FY2022 to Q1 FY2023, measured from Q1 FY2022 [1]. In dollar terms, the decline was $15.0 million [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-41.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:5106506160777097432 - f:639050565060870310) / f:639050565060870310",
+          "fact_ids": [
+            5106506160777097432,
+            639050565060870310
+          ],
+          "type": "expr"
+        },
+        "text": "Intercontinental Exchange, Inc.'s capital expenditures changed by -41.7% in Q1 FY2023, measured from Q1 FY2022.",
+        "unit": "ratio",
+        "value": "-0.4166666666666666666666666667"
+      },
+      {
+        "display": "-$15.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5106506160777097432 - f:639050565060870310",
+          "fact_ids": [
+            5106506160777097432,
+            639050565060870310
+          ],
+          "type": "expr"
+        },
+        "text": "Intercontinental Exchange, Inc.'s capital expenditures changed by -$15.0 million between Q1 FY2022 and Q1 FY2023.",
+        "unit": "USD",
+        "value": "-15000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1fb818d42a188d212418bc95a73e4d06d0356882b5ccd5b4b174a3935e428a3c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000290685",
+    "input_tokens": 638,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 960
+  }
+}

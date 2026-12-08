@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "IDEX's own 2021 filing text says its EBITDA covered interest expense by almost 18 times in fiscal year 2021 [1]. This is the company's EBITDA-based coverage figure, not a ratio computed from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The figure is the company's EBITDA-based interest coverage, stated as approximate ('almost 18 times'), not a standard EBIT-based interest coverage ratio"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000832101-22-000008#7#0001",
+          "quote": "covered interest expense by almost 18 times",
+          "type": "chunk"
+        },
+        "text": "IDEX's EBITDA covered interest expense by almost 18 times in fiscal year 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e77d0eae7c63cb8fcc7e0e3635c5a00f42afe6c382436b4546967d688f40691f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001449330",
+    "input_tokens": 22635,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1183
+  }
+}

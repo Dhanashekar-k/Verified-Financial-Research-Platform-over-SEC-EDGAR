@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing passages give a FY2022 cost of revenue for only one of the four companies: CBRE Group, Inc. [1]. They give no FY2022 cost of revenue for Cboe Global Markets, Nasdaq or Welltower, so the four companies cannot be placed in order from lowest to highest.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No FY2022 cost of revenue figure appears in the passages for Cboe Global Markets, Inc.",
+      "No FY2022 cost of revenue figure appears in the passages for NASDAQ, INC.",
+      "No FY2022 cost of revenue figure appears in the passages for WELLTOWER INC.",
+      "The income statement table for CBRE does not state its units in the passage"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001138118-24-000006#8#0014",
+          "quote": "Cost of revenue | 25,675 | 24,239 | 21,580",
+          "type": "chunk"
+        },
+        "text": "CBRE Group's cost of revenue for 2022 is 24,239 as shown in its income statement.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "44881d9d2a4072e0fab78e4ea920a43ec7603c3647c52bf7ec6009d1519d667e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001044880",
+    "input_tokens": 12036,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1685
+  }
+}

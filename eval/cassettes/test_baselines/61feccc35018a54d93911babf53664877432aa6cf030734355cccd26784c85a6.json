@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo's new five-year unsecured revolving credit agreement dated May 26, 2023 provides up to $4,200,000,000, replacing the terminated $3,800,000,000 five-year agreement from May 27, 2022 [2]. The increase is $400,000,000 ($4.2 billion less $3.8 billion) [2].",
+    "caveats": [
+      "The increase is derived by subtracting the terminated $3.8 billion facility from the new $4.2 billion facility; the filing does not state the difference directly."
+    ],
+    "claims": [
+      {
+        "display": "$4,200,000,000",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2",
+          "quote": "enables PepsiCo and its borrowing subsidiaries to borrow up to $4,200,000,000 in U.S. Dollars and/or Euros, including a $750,000,000 swing line",
+          "type": "chunk"
+        },
+        "text": "The 2023 Five Year Credit Agreement enables borrowing of up to $4,200,000,000.",
+        "unit": "USD",
+        "value": "4200000000"
+      },
+      {
+        "display": "$3,800,000,000",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2",
+          "quote": "terminated the $3,800,000,000 five year unsecured revolving credit agreement, dated as of May 27, 2022",
+          "type": "chunk"
+        },
+        "text": "The 2022 Five Year Credit Agreement, terminated effective May 26, 2023, had a size of $3,800,000,000.",
+        "unit": "USD",
+        "value": "3800000000"
+      },
+      {
+        "display": "$400,000,000",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2",
+          "quote": "terminated the $3,800,000,000 five year unsecured revolving credit agreement",
+          "type": "chunk"
+        },
+        "text": "The five-year unsecured revolving credit facility increased by $400,000,000 (from $3.8 billion to $4.2 billion).",
+        "unit": "USD",
+        "value": "400000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "61feccc35018a54d93911babf53664877432aa6cf030734355cccd26784c85a6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.049508425",
+    "input_tokens": 193837,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 770
+  }
+}

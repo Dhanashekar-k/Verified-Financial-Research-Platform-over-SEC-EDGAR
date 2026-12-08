@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Expand Energy Corp's dividends paid on common stock grew by 918.5% in FY2022, measured from FY2021 [1]. In dollar terms, the increase was $1.1 billion between FY2021 and FY2022 [2].",
+    "caveats": [
+      "Growth is measured from FY2021 to FY2022."
+    ],
+    "claims": [
+      {
+        "display": "918.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:7083542109152805140 - f:5885925089809696567) / f:5885925089809696567",
+          "fact_ids": [
+            7083542109152805140,
+            5885925089809696567
+          ],
+          "type": "expr"
+        },
+        "text": "Dividends paid on common stock grew by 918.5% in FY2022, measured from FY2021.",
+        "unit": "ratio",
+        "value": "9.184873949579831932773109244"
+      },
+      {
+        "display": "$1.1 billion",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7083542109152805140 - f:5885925089809696567",
+          "fact_ids": [
+            7083542109152805140,
+            5885925089809696567
+          ],
+          "type": "expr"
+        },
+        "text": "Dividends paid on common stock increased by $1.1 billion between FY2021 and FY2022.",
+        "unit": "USD",
+        "value": "1093000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e59e77ec4ecf3924abe4373b7c596195844d0571a4a63b42fddf5f175ae59fce",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000274785",
+    "input_tokens": 615,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 901
+  }
+}

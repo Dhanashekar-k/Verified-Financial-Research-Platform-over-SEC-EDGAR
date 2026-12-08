@@ -1,0 +1,75 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not report a gross profit figure for PNC in fiscal 2023, and the passages give no cost-of-revenue line from which one could be derived. The closest available figures are total revenue of $21,490 million [6] and net interest income of $13,916 million [6]; because a bank's income statement has no cost of goods sold, these are not a substitute for gross profit.",
+    "caveats": [
+      "Gross profit is not a standard metric for bank holding companies, so this question may not be meaningfully answerable from the filing."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000713676-24-000028#8#0007",
+          "quote": "Total revenue | 21,490 | 21,120 | 19,211",
+          "type": "chunk"
+        },
+        "text": "The passages do not report a gross profit figure for PNC for fiscal 2023, and no cost-of-revenue line exists from which one could be derived.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$21.49 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000713676-24-000028#7#0005",
+          "quote": "Total revenue | 21,490 | 21,120 | 19,211",
+          "type": "chunk"
+        },
+        "text": "PNC's total revenue for 2023 was $21,490 million.",
+        "unit": "USD millions",
+        "value": "21490"
+      },
+      {
+        "display": "$13.92 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000713676-24-000028#7#0005",
+          "quote": "Net interest income | $13,916 | $13,014 | $10,647",
+          "type": "chunk"
+        },
+        "text": "PNC's net interest income for 2023 was $13,916 million.",
+        "unit": "USD millions",
+        "value": "13916"
+      }
+    ],
+    "refusal": {
+      "found": [
+        "Total revenue for 2023 was $21,490 million.",
+        "Net interest income for 2023 was $13,916 million.",
+        "Noninterest income for 2023 was $7,574 million."
+      ],
+      "missing": [
+        "A reported cost of revenue or gross profit line for PNC in fiscal 2023."
+      ],
+      "reason": "Gross profit is not reported and cannot be computed from the passages; a bank income statement has no cost of revenue line."
+    }
+  },
+  "request_key": "9f0176c14924bc19395b6f977e08e1df093d14e44b1c5c2cd8c08e416b7647ae",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.063255675",
+    "input_tokens": 248916,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 752
+  }
+}

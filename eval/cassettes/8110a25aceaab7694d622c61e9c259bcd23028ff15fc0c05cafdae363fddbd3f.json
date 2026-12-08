@@ -1,0 +1,167 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ares Management's SG&A increased in every year from FY2020 to FY2022, so the trend was increasing rather than mixed. FY2020 was {c1} [1], FY2021 was {c2} [2], and FY2022 was {c3} [3], making FY2022 the peak. The overall change from FY2020 to FY2022 was an increase of {c4} [4]. Both year-over-year steps were increases: FY2020 to FY2021 by {c5} [5] and FY2021 to FY2022 by {c6} [6].",
+    "caveats": [
+      "Year-over-year step counts are stated in words from the ordering of the three annual values; no separate count was computed."
+    ],
+    "claims": [
+      {
+        "display": "$259.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-7193787825954657424",
+          "fact_ids": [
+            -7193787825954657424
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A for FY2020 was {c1}.",
+        "unit": "USD",
+        "value": "258999000.0000"
+      },
+      {
+        "display": "$444.2 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-9187743500836391193",
+          "fact_ids": [
+            -9187743500836391193
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "444178000.0000"
+      },
+      {
+        "display": "$695.3 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3437837710131442152",
+          "fact_ids": [
+            3437837710131442152
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A for FY2022 was {c3}, the highest of the three years.",
+        "unit": "USD",
+        "value": "695256000.0000"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 3437837710131442152,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -7193787825954657424,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "SG&A rose by {c4} from FY2020 to FY2022.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -9187743500836391193,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -7193787825954657424,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "SG&A rose by {c5} from FY2020 to FY2021.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c6",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 3437837710131442152,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -9187743500836391193,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "SG&A rose by {c6} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8110a25aceaab7694d622c61e9c259bcd23028ff15fc0c05cafdae363fddbd3f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000664830",
+    "input_tokens": 615,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2449
+  }
+}

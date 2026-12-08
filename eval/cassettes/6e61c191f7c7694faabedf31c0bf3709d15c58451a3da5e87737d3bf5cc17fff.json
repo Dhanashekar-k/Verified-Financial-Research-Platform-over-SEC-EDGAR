@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Costco had total assets of {c1} million USD at the end of FY2021 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 / 1000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -8955140927515158172,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Costco's total assets at the end of FY2021 were {c1} million USD.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e61c191f7c7694faabedf31c0bf3709d15c58451a3da5e87737d3bf5cc17fff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000232480",
+    "input_tokens": 253,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 792
+  }
+}

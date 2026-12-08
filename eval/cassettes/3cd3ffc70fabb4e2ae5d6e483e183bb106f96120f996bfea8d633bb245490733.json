@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo reported noncurrent long-term debt of {c1} for FY2021 [1], and Westinghouse Air Brake Technologies reported {c2} [2]. The gap between the first and last of them, PepsiCo less Westinghouse Air Brake, is {c3} [3].",
+    "caveats": [
+      "The gap is PepsiCo's figure less Westinghouse Air Brake's figure."
+    ],
+    "claims": [
+      {
+        "display": "$36.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5397282687336998454",
+          "fact_ids": [
+            5397282687336998454
+          ],
+          "type": "expr"
+        },
+        "text": "PepsiCo long-term debt for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "36026000000.0000"
+      },
+      {
+        "display": "$4.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6006339829064715602",
+          "fact_ids": [
+            6006339829064715602
+          ],
+          "type": "expr"
+        },
+        "text": "Westinghouse Air Brake Technologies long-term debt for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "4056000000.0000"
+      },
+      {
+        "display": "$32.0 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5397282687336998454 - f:6006339829064715602",
+          "fact_ids": [
+            5397282687336998454,
+            6006339829064715602
+          ],
+          "type": "expr"
+        },
+        "text": "The gap in noncurrent long-term debt between PepsiCo and Westinghouse Air Brake for FY2021 was {c3}.",
+        "unit": "USD",
+        "value": "31970000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3cd3ffc70fabb4e2ae5d6e483e183bb106f96120f996bfea8d633bb245490733",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000517980",
+    "input_tokens": 773,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1830
+  }
+}

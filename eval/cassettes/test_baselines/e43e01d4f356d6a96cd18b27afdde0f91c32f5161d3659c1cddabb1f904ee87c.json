@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills' FY2019 cash conversion cycle is about -3.70 days. Using average inventory of $1,600.75M, average receivables of $1,681.95M, and average accounts payable of $2,800.15M from the balance sheet [55], with FY2019 cost of sales of $11,108.4M and net sales of $16,865.2M from the income statement [53]: DIO is about 52.60 days, DSO about 36.40 days, and DPO about 92.70 days. CCC = 52.60 + 36.40 - 92.70 = -3.70 days.",
+    "caveats": [
+      "The answer-format unit list has no 'days' option, so the day-count values are tagged with unit 'ratio'.",
+      "DPO uses the question's specified denominator (FY2019 COGS plus the change in inventory), which differs from plain COGS."
+    ],
+    "claims": [
+      {
+        "display": "-3.70 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2019_10K#p53",
+          "quote": "Cost of sales",
+          "type": "chunk"
+        },
+        "text": "General Mills' FY2019 cash conversion cycle (DIO + DSO - DPO) is -3.70 days.",
+        "unit": "ratio",
+        "value": "-3.7"
+      },
+      {
+        "display": "52.60 days",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2019_10K#p55",
+          "quote": "Inventories",
+          "type": "chunk"
+        },
+        "text": "Days inventory outstanding (DIO) is about 52.60 days, using average inventory of $1,600.75 million and FY2019 cost of sales of $11,108.4 million.",
+        "unit": "ratio",
+        "value": "52.6"
+      },
+      {
+        "display": "36.40 days",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2019_10K#p55",
+          "quote": "Receivables",
+          "type": "chunk"
+        },
+        "text": "Days sales outstanding (DSO) is about 36.40 days, using average receivables of $1,681.95 million and FY2019 net sales of $16,865.2 million.",
+        "unit": "ratio",
+        "value": "36.4"
+      },
+      {
+        "display": "92.70 days",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2019_10K#p55",
+          "quote": "Accounts payable",
+          "type": "chunk"
+        },
+        "text": "Days payable outstanding (DPO) is about 92.70 days, using average accounts payable of $2,800.15 million and FY2019 cost of sales plus the inventory decrease of $82.9 million (adjusted base of $11,025.5 million).",
+        "unit": "ratio",
+        "value": "92.7"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e43e01d4f356d6a96cd18b27afdde0f91c32f5161d3659c1cddabb1f904ee87c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.047469175",
+    "input_tokens": 176160,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2674
+  }
+}

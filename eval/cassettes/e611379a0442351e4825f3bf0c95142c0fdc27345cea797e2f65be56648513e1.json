@@ -1,0 +1,105 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Expand Energy's fiscal 2021 net profit margin, combining the Predecessor and Successor periods as management does for 2021 results, was {c1} [1]. The Successor period alone (February 10 to December 31, 2021) gives {c2} [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The 2021 figures are split into a Predecessor period (January 1 to February 9, 2021) and a Successor period (February 10 to December 31, 2021); the combined margin uses management's combined presentation, which does not comply with GAAP.",
+      "Revenue base is total revenues and other, as reported in the statement of operations."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "((x1+x2)/(x3+x4))*100",
+          "inputs": [
+            {
+              "chunk_id": "0000895126-23-000022#8#0020",
+              "fact_id": null,
+              "number": "945",
+              "quote": "Net income (loss) | $4,936 | $945 | $5,383 | $(9,750)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000895126-23-000022#8#0020",
+              "fact_id": null,
+              "number": "5,383",
+              "quote": "Net income (loss) | $4,936 | $945 | $5,383 | $(9,750)",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000895126-23-000022#8#0014",
+              "fact_id": null,
+              "number": "5,549",
+              "quote": "Total revenues and other | 11,743 | 5,549 | 260 | 5,240",
+              "ref": "x3",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000895126-23-000022#8#0014",
+              "fact_id": null,
+              "number": "260",
+              "quote": "Total revenues and other | 11,743 | 5,549 | 260 | 5,240",
+              "ref": "x4",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Combined 2021 net profit margin (net income divided by total revenues and other, both combined across the two 2021 periods) was {c1}.",
+        "unit": "ratio",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1/x3)*100",
+          "inputs": [
+            {
+              "chunk_id": "0000895126-23-000022#8#0020",
+              "fact_id": null,
+              "number": "945",
+              "quote": "Net income (loss) | $4,936 | $945 | $5,383 | $(9,750)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000895126-23-000022#8#0014",
+              "fact_id": null,
+              "number": "5,549",
+              "quote": "Total revenues and other | 11,743 | 5,549 | 260 | 5,240",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Successor-period 2021 net profit margin (February 10 to December 31, 2021 net income divided by total revenues and other) was {c2}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e611379a0442351e4825f3bf0c95142c0fdc27345cea797e2f65be56648513e1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001931530",
+    "input_tokens": 19119,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3815
+  }
+}

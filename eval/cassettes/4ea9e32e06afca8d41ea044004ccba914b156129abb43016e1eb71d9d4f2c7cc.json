@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Operating income did not fall in fiscal 2023. The filing shows it rose from 2022 to 2023 [1]. The MD&A reports that revenue grew 25.8% to $5.21 billion in 2023 [2], and it attributes the same-store revenue growth largely to strong market conditions [3]. The passages do not explain the operating income change in more detail.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The premise that operating income fell is not supported: the passages show an increase.",
+      "The statement units (in thousands) are declared in a heading outside the quoted passage.",
+      "The passages do not give a cost-by-cost explanation of the operating income change."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#8#0009",
+          "quote": "Operating income | 418,388 | 253,849 | 188,438",
+          "type": "chunk"
+        },
+        "text": "Operating income rose in 2023 to 418,388 (in thousands) from 253,849 in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#7#0013",
+          "quote": "Revenue increased $1.07 billion, or 25.8%, to $5.21 billion in 2023 compared to 2022.",
+          "type": "chunk"
+        },
+        "text": "Revenue increased 25.8% to $5.21 billion in 2023 compared to 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-24-001529#7#0013",
+          "quote": "The same-store revenue growth was largely driven by strong market conditions.",
+          "type": "chunk"
+        },
+        "text": "The same-store revenue growth was largely driven by strong market conditions.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4ea9e32e06afca8d41ea044004ccba914b156129abb43016e1eb71d9d4f2c7cc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001540180",
+    "input_tokens": 19017,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2270
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Waste Management Inc's dividend payout ratio for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "49.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3084534509491883670 / f:4763261100642574438",
+          "fact_ids": [
+            3084534509491883670,
+            4763261100642574438
+          ],
+          "type": "expr"
+        },
+        "text": "Waste Management Inc's FY2023 dividend payout ratio was {c1}.",
+        "unit": "ratio",
+        "value": "0.4930555555555555555555555556"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "000262ff281d6d593038272ff1411b8ec94769caf0126b3c1c367e7e652990e4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000181530",
+    "input_tokens": 274,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 584
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Walmart's return on assets for fiscal 2024 was {c1} [1].",
+    "caveats": [
+      "Computed from XBRL facts as net income divided by the average of beginning and ending total assets, per the provenance expression."
+    ],
+    "claims": [
+      {
+        "display": "6.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5300207791930243825 / ((f:-2800641310707902602 + f:8367411558788812466) / 2)",
+          "fact_ids": [
+            5300207791930243825,
+            -2800641310707902602,
+            8367411558788812466
+          ],
+          "type": "expr"
+        },
+        "text": "Walmart's return on assets for FY2024 was {c1}.",
+        "unit": "ratio",
+        "value": "0.06259533975254037562853614638"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b872c95858079209025229a038d667b196d889ff74224513b8e5a10e3529f6f8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000215280",
+    "input_tokens": 279,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 718
+  }
+}

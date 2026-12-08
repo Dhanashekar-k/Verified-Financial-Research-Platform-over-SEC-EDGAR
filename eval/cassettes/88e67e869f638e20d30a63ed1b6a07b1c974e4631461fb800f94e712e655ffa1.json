@@ -1,0 +1,73 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "McDonald's FY2023 interest expense was {c1} as originally filed, and Costco's was {c2}. McDonald's interest expense was higher by {c3} [1][2][3]. Both figures are as originally reported; McDonald's FY2023 interest expense was later restated.",
+    "caveats": [
+      "McDonald's FY2023 interest expense was later restated; the figures used are as originally filed.",
+      "The difference is computed from the two as-originally-filed values."
+    ],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3656182690178390609",
+          "fact_ids": [
+            3656182690178390609
+          ],
+          "type": "expr"
+        },
+        "text": "McDonald's FY2023 interest expense, as originally filed, was {c1}.",
+        "unit": "USD",
+        "value": "1360800000"
+      },
+      {
+        "display": "$160.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7577370659336670555",
+          "fact_ids": [
+            7577370659336670555
+          ],
+          "type": "expr"
+        },
+        "text": "Costco's FY2023 interest expense was {c2}.",
+        "unit": "USD",
+        "value": "160000000"
+      },
+      {
+        "display": "$1.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3656182690178390609 - f:7577370659336670555",
+          "fact_ids": [
+            3656182690178390609,
+            7577370659336670555
+          ],
+          "type": "expr"
+        },
+        "text": "McDonald's FY2023 interest expense was higher than Costco's by {c3}.",
+        "unit": "USD",
+        "value": "1200800000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "88e67e869f638e20d30a63ed1b6a07b1c974e4631461fb800f94e712e655ffa1",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000478630",
+    "input_tokens": 1026,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1622
+  }
+}

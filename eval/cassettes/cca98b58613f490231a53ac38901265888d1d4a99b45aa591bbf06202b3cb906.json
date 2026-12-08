@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Gartner's fiscal 2020 10-K lists lease accounting among its critical accounting policies: it describes adopting ASC 842 on January 1, 2019, and how lease terms and incremental borrowing rates drive the lease right-of-use assets and liabilities [1]. For revenue, the filing describes Research revenue as mainly subscription-based and recognized ratably over the contract term [2], Conferences revenue as recognized upon completion of the conference or meeting [3], and Consulting revenue as mainly fixed fee or time and materials, recognized as performance obligations are satisfied [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0012",
+          "quote": "The lease term reflects the non-cancelable period of the lease together with periods covered by an option to extend or terminate the lease when it is reasonably certain that we will exercise such option. Changes in the lease term assumption could impact the right-of-use assets and lease liabilities recognized on the balance sheet.",
+          "type": "chunk"
+        },
+        "text": "The lease term reflects the non-cancelable period of the lease together with periods covered by an option to extend or terminate the lease when it is reasonably certain that we will exercise such option. Changes in the lease term assumption could impact the right-of-use assets and lease liabilities recognized on the balance sheet.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0013",
+          "quote": "Research revenues are mainly derived from subscription contracts for research products. The related revenues are deferred and recognized ratably over the applicable contract term.",
+          "type": "chunk"
+        },
+        "text": "Research revenues are mainly derived from subscription contracts for research products. The related revenues are deferred and recognized ratably over the applicable contract term.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0013",
+          "quote": "Conferences revenues are deferred and recognized upon the completion of the related conference or meeting.",
+          "type": "chunk"
+        },
+        "text": "Conferences revenues are deferred and recognized upon the completion of the related conference or meeting.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000749251-21-000010#7#0013",
+          "quote": "Consulting revenues are principally generated from fixed fee and time and materials engagements. Revenues from fixed fee contracts are recognized as we work to satisfy our performance obligations.",
+          "type": "chunk"
+        },
+        "text": "Consulting revenues are principally generated from fixed fee and time and materials engagements. Revenues from fixed fee contracts are recognized as we work to satisfy our performance obligations.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cca98b58613f490231a53ac38901265888d1d4a99b45aa591bbf06202b3cb906",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001471880",
+    "input_tokens": 15861,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2628
+  }
+}

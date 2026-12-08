@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable, as shown on each balance sheet.",
+      "Ranked lowest to highest as requested."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Hewlett Packard Enterprise Co"
+      },
+      {
+        "cik": null,
+        "mention": "NEWS CORP"
+      },
+      {
+        "cik": null,
+        "mention": "SKYWORKS SOLUTIONS, INC."
+      },
+      {
+        "cik": null,
+        "mention": "STANLEY BLACK & DECKER, INC."
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "81aa25eee5edcff91219310317bb05d70543bde868288b08e472250d77208b55",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000146595",
+    "input_tokens": 156,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 434
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Vulcan Materials paid {c1} in dividends in FY2023 [1], and EQT paid {c2} [2]. Vulcan's dividends were higher by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$228.4 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:25681001643150144",
+          "fact_ids": [
+            25681001643150144
+          ],
+          "type": "expr"
+        },
+        "text": "Vulcan Materials paid {c1} in dividends in FY2023.",
+        "unit": "USD",
+        "value": "228400000.0000"
+      },
+      {
+        "display": "$228.3 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4772640604009300780",
+          "fact_ids": [
+            -4772640604009300780
+          ],
+          "type": "expr"
+        },
+        "text": "EQT paid {c2} in dividends in FY2023.",
+        "unit": "USD",
+        "value": "228339000.0000"
+      },
+      {
+        "display": "$61,000",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:25681001643150144 - f:-4772640604009300780",
+          "fact_ids": [
+            25681001643150144,
+            -4772640604009300780
+          ],
+          "type": "expr"
+        },
+        "text": "Vulcan's FY2023 dividends paid were {c3} higher than EQT's.",
+        "unit": "USD",
+        "value": "61000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2d84d6d477bb03a143e5fc28d9d2204d442336d4a49047584524612651a407bf",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000293930",
+    "input_tokens": 617,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 965
+  }
+}

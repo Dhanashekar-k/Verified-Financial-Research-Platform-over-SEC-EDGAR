@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Amazon's FY2019 net income attributable to shareholders was 11,588 million USD [1]. The consolidated statement of operations has no noncontrolling-interest line, so the reported net income is taken as the amount attributable to shareholders.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No noncontrolling-interest line appears in the income statement, so net income is treated as attributable to shareholders."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMAZON_2019_10K#p38#0000",
+          "quote": "Net income | $ | 3,033 | $ | 10,073 | $ | 11,588",
+          "type": "chunk"
+        },
+        "text": "Amazon's FY2019 net income was 11,588 (USD millions).",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e61bd2a2579a21f13cba651a5a2faf67eeef4f7ba3c20227afd700347185488f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001240730",
+    "input_tokens": 18868,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1102
+  }
+}

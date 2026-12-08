@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Visa describes its pension plan risk as a material adverse decline in pension plan asset values and/or in the discount rate for benefit obligations, which would decrease the funded status of the pension plans, increase pension cost and increase required funding [1]. For the U.S. defined benefit pension plan, a hypothetical 10% decrease in plan asset value and a 1% decrease in the discount rate as of September 30, 2022 would result in an aggregate decrease of approximately $150 million in funded status and an increase of approximately $32 million in pension cost [2]. For the non-U.S. defined benefit pension plans, the same hypothetical scenario as of September 30, 2022 would result in an aggregate decrease of approximately $82 million in funded status and an increase of approximately $11 million in pension cost [3]. The filing does not give a combined figure for the two sets of plans.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "These are hypothetical sensitivities as of September 30, 2022, not actual results",
+      "No combined U.S. and non-U.S. total is stated in the filing"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001403161-22-000081#7A#0004",
+          "quote": "A material adverse decline in the value of pension plan assets and/or in the discount rate for benefit obligations would result in a decrease in the funded status of the pension plans, an increase in pension cost and an increase in required funding.",
+          "type": "chunk"
+        },
+        "text": "A material adverse decline in pension plan asset values and/or in the discount rate for benefit obligations would decrease the funded status of the pension plans, increase pension cost and increase required funding.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001403161-22-000081#7A#0004",
+          "quote": "As of September 30, 2022, a hypothetical 10% decrease in the value of pension plan assets and a 1% decrease in the discount rate would result in an aggregate decrease of approximately $150 million in the funded status and an increase of approximately $32 million in pension cost.",
+          "type": "chunk"
+        },
+        "text": "For the U.S. plans, a hypothetical 10% decrease in asset value and 1% decrease in the discount rate as of September 30, 2022 would decrease funded status by approximately $150 million and increase pension cost by approximately $32 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001403161-22-000081#7A#0004",
+          "quote": "As of September 30, 2022, a hypothetical 10% decrease in the value of pension plan assets and a 1% decrease in the discount rate would result in an aggregate decrease of approximately $82 million in the funded status and an increase of approximately $11 million in pension cost.",
+          "type": "chunk"
+        },
+        "text": "For the non-U.S. plans, the same hypothetical 10% asset decrease and 1% discount rate decrease as of September 30, 2022 would decrease funded status by approximately $82 million and increase pension cost by approximately $11 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cc403915870c96785f455201a85514bdc48e5c4bf3e518b2c0b083b01c2b8034",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001519130",
+    "input_tokens": 14191,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3151
+  }
+}

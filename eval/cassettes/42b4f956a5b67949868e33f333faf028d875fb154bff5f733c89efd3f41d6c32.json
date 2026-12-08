@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Dollar Tree's net profit margin for fiscal 2022 was 5.7% [1]. This figure uses revenue as originally filed; the FY2022 revenue was later restated, and this answer does not give the restated figure.",
+    "caveats": [
+      "FY2022 revenue was restated after filing; the margin uses the figure as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "5.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-6646726363556383197 / f:4252780990993461653",
+          "fact_ids": [
+            -6646726363556383197,
+            4252780990993461653
+          ],
+          "type": "expr"
+        },
+        "text": "Dollar Tree's net profit margin for fiscal 2022 was 5.7%.",
+        "unit": "ratio",
+        "value": "0.05704458616719989264854404588"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "42b4f956a5b67949868e33f333faf028d875fb154bff5f733c89efd3f41d6c32",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000184535",
+    "input_tokens": 360,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 591
+  }
+}

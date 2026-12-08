@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give FY2021 total revenue for UPS, Carnival, ONEOK, Waste Management, or Norfolk Southern, so I can't rank them. The only related figure is that Norfolk Southern's revenues increased $1.4 billion in 2021 [23], which is a change, not a revenue level.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Norfolk Southern revenues increased $1.4 billion in 2021 compared with 2020 [23].",
+        "UPS FY2021 segment revenue changes are described, but no total FY2021 consolidated revenue is given [1][11]."
+      ],
+      "missing": [
+        "FY2021 consolidated total revenue for UPS",
+        "FY2021 total revenue for Carnival",
+        "FY2021 total revenue for ONEOK",
+        "FY2021 total revenue for Waste Management",
+        "FY2021 total revenue for Norfolk Southern (the level, not the change)"
+      ],
+      "reason": "The passages lack FY2021 total revenue for four of the five companies, and the one FY2021 revenue figure they give is for a different company."
+    }
+  },
+  "request_key": "4a6cb374b802eaa869f3848d940b3a4c8338f36ec245124962e0c6b19cb1da4c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000934185",
+    "input_tokens": 13737,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 920
+  }
+}

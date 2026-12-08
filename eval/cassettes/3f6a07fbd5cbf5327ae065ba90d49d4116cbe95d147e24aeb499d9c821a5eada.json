@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'income tax expense' as income tax expense (provision for income taxes)."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "AMZN"
+      },
+      {
+        "cik": null,
+        "mention": "TSCO"
+      },
+      {
+        "cik": null,
+        "mention": "HD"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "interest_expense",
+      "income_tax"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "3f6a07fbd5cbf5327ae065ba90d49d4116cbe95d147e24aeb499d9c821a5eada",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000102495",
+    "input_tokens": 49,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 279
+  }
+}

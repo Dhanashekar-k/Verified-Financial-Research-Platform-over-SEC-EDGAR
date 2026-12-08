@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tractor Supply's fiscal 2023 asset turnover was about 1.65x: net sales of $14.56 billion [1] divided by average total assets of about $8.84 billion (($9.19 billion + $8.49 billion) / 2) [2].",
+    "caveats": [
+      "Average total assets are the simple average of the December 30, 2023 and December 31, 2022 balances."
+    ],
+    "claims": [
+      {
+        "display": "$14.56 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-24-000046#8#0009",
+          "quote": "Net sales | $14,555,741",
+          "type": "chunk"
+        },
+        "text": "Tractor Supply's fiscal 2023 net sales were $14,555,741 thousand.",
+        "unit": "USD thousands",
+        "value": "14555741"
+      },
+      {
+        "display": "$9.19 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-24-000046#8#0013",
+          "quote": "Total assets | $9,188,151 | $8,489,990",
+          "type": "chunk"
+        },
+        "text": "Total assets were $9,188,151 thousand at December 30, 2023 and $8,489,990 thousand at December 31, 2022.",
+        "unit": "USD thousands",
+        "value": "9188151"
+      },
+      {
+        "display": "1.65x",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000916365-24-000046#8#0009",
+          "quote": "Net sales | $14,555,741",
+          "type": "chunk"
+        },
+        "text": "Asset turnover for fiscal 2023 was net sales divided by average total assets, about 1.65x.",
+        "unit": "ratio",
+        "value": "1.65"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e741719dadbf14aa14a9923b5cdf8c0d03f80dd7ed1cbddaa5c770005420f03",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003468035",
+    "input_tokens": 62779,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1247
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing passages do not explain the drivers of the 2022 revenue change from 2021 directly. The one FY22 revenue contributor they quantify is the Xilinx acquisition, which contributed $4,612 million of net revenue in 2022 [1]. Xilinx was acquired on February 14, 2022, and its results are included in the consolidated financial statements from that date [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The passages give no breakdown of the 2022 versus 2021 revenue change by segment or by driver, so the full set of drivers is not established.",
+      "The Xilinx figure is its contribution to 2022 net revenue, not a computed change from 2021."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0058",
+          "quote": "Net revenue $4,612",
+          "type": "chunk"
+        },
+        "text": "Xilinx contributed $4,612 million of net revenue in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000002488-23-000047#8#0053",
+          "quote": "The financial results of Xilinx are included in the Company\u2019s consolidated financial statements from the Xilinx Acquisition Date to December 31, 2022",
+          "type": "chunk"
+        },
+        "text": "Xilinx was acquired on February 14, 2022, and its financial results are included in AMD's consolidated financial statements from the Xilinx Acquisition Date.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4ca8d2972769b14a841671f92525d33dba257aa7524af72018f608d6c8d20bc5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002055085",
+    "input_tokens": 27341,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2677
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EQT Corp's capex rose 69.3% from Q1 FY2022 to Q1 FY2023 [1]. In dollar terms, that is an increase of $202.5 million [2].",
+    "caveats": [
+      "Growth is measured from Q1 FY2022."
+    ],
+    "claims": [
+      {
+        "display": "69.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-8761075957363552642 - f:-2078592421155970099) / f:-2078592421155970099",
+          "fact_ids": [
+            -8761075957363552642,
+            -2078592421155970099
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp capex grew 69.3% from Q1 FY2022 to Q1 FY2023.",
+        "unit": null,
+        "value": "0.6928366879817709669804058423"
+      },
+      {
+        "display": "$202.5 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8761075957363552642 - f:-2078592421155970099",
+          "fact_ids": [
+            -8761075957363552642,
+            -2078592421155970099
+          ],
+          "type": "expr"
+        },
+        "text": "EQT Corp capex increased by $202.5 million from Q1 FY2022 to Q1 FY2023.",
+        "unit": null,
+        "value": "202503000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f0fea8dbe3a6b5e28f0d014db7b6344961200fb3605a3a62698ec64797c22992",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000282935",
+    "input_tokens": 608,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 935
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain AEP's quarterly (10-Q) balance sheet for the end of Q2 2022, so I cannot state the total stockholders' equity at that date.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "AEP's FY2022 10-K contains consolidated balance sheets as of December 31, 2022 (chunk 0000004904-23-000011#8#0188), but the equity total is not shown in the passage."
+      ],
+      "missing": [
+        "AEP's Form 10-Q for the quarter ended June 30, 2022, with its consolidated balance sheet showing total stockholders' equity (or total equity)."
+      ],
+      "reason": "None of the passages is a 10-Q for AEP. The AEP passages are annual 10-K sections (FY2020 to FY2025) whose balance sheet chunks do not show a total equity figure for June 30, 2022. The only equity figures shown belong to other companies (chunk 0000936468-24-000010 and chunk 0001628280-24-005035) and are dated December 31, 2023 and 2022."
+    }
+  },
+  "request_key": "4cec7b2a0fb1cd5a1efea1af0567dd4daa152082a582c5a4c81f6e8d134a88d7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000523835",
+    "input_tokens": 7135,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 599
+  }
+}

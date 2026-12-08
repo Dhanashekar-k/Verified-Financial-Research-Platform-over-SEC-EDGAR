@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the figures needed to compute Microsoft's quick ratio for fiscal year 2023. A quick ratio requires current assets (excluding inventory) and current liabilities from the balance sheet, and none of the Microsoft passages provide those line items. The passages do state that Microsoft Cloud revenue increased 22% to $111.6 billion in fiscal 2023 [1] and that total revenue increased $13.6 billion or 7% [22], but these are not quick ratio inputs.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Microsoft Cloud revenue increased 22% to $111.6 billion in fiscal 2023 [1].",
+        "Revenue increased $13.6 billion or 7% in fiscal 2023 compared with fiscal 2022 [22]."
+      ],
+      "missing": [
+        "Microsoft's consolidated balance sheet as of June 30, 2023, showing total current assets, inventories, and total current liabilities."
+      ],
+      "reason": "The passages lack Microsoft's current assets (cash, short-term investments, receivables) and current liabilities for fiscal 2023, so the quick ratio cannot be calculated."
+    }
+  },
+  "request_key": "ffab75de0dbcd647513d6b14d349fefa1b3fd733aa7a3a79cd8f58adeb71bf4a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000708385",
+    "input_tokens": 10221,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 720
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Roper Technologies' cash and cash equivalents increased by $441.3 million from the end of fiscal year 2021 to the end of fiscal year 2022 [1]. Measured from FY2021, that is growth of 125.5% [2].",
+    "caveats": [
+      "Growth is measured from FY2021 (the base period)."
+    ],
+    "claims": [
+      {
+        "display": "$441.3 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:1327743550095118131 - f:-919052682812211213",
+          "fact_ids": [
+            1327743550095118131,
+            -919052682812211213
+          ],
+          "type": "expr"
+        },
+        "text": "Roper Technologies' cash and cash equivalents changed by $441.3 million from the end of FY2021 to the end of FY2022.",
+        "unit": "USD",
+        "value": "441300000.0000"
+      },
+      {
+        "display": "125.5%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:1327743550095118131 - f:-919052682812211213) / f:-919052682812211213",
+          "fact_ids": [
+            1327743550095118131,
+            -919052682812211213
+          ],
+          "type": "expr"
+        },
+        "text": "Roper Technologies' cash and cash equivalents grew by 125.5% from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "1.255476529160739687055476529"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b6b7bf1562ab9ae85fd056ada182545d94c7849999460b5b52b2e8481fda4cf5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000277535",
+    "input_tokens": 655,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 904
+  }
+}

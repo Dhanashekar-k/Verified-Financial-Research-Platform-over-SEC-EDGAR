@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'inventory' as inventory, net, as reported at fiscal year end 2023."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Cigna Group"
+      },
+      {
+        "cik": null,
+        "mention": "Weyerhaeuser Co"
+      },
+      {
+        "cik": null,
+        "mention": "Berkshire Hathaway Inc"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "inventory"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "001ab5069e75cf8a4bfd65de772a7ac107b72ef29c71bfbfebbb50d05a2a4289",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000119495",
+    "input_tokens": 84,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 340
+  }
+}

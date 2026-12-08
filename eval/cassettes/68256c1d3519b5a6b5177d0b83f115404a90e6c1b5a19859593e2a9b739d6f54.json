@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Flex's FY2022 noncurrent long-term debt is $3.2 billion [1]. Dover's FY2021 noncurrent long-term debt is $3.0 billion [2].",
+    "caveats": [
+      "The gap between Flex FY2022 and Dover FY2021 was not computed, so how much higher Flex's figure is cannot be stated from the material.",
+      "The available differences compare same-year figures only (Flex FY2021 vs Dover FY2021, and Flex FY2022 vs Dover FY2022), so they do not answer the cross-year question."
+    ],
+    "claims": [
+      {
+        "display": "$3.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2592191654412052699",
+          "fact_ids": [
+            -2592191654412052699
+          ],
+          "type": "expr"
+        },
+        "text": "Flex's FY2022 noncurrent long-term debt is $3.2 billion.",
+        "unit": "USD",
+        "value": "3248000000.0000"
+      },
+      {
+        "display": "$3.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4701764934613023697",
+          "fact_ids": [
+            4701764934613023697
+          ],
+          "type": "expr"
+        },
+        "text": "Dover's FY2021 noncurrent long-term debt is $3.0 billion.",
+        "unit": "USD",
+        "value": "3018714000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "68256c1d3519b5a6b5177d0b83f115404a90e6c1b5a19859593e2a9b739d6f54",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000407285",
+    "input_tokens": 1195,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1315
+  }
+}

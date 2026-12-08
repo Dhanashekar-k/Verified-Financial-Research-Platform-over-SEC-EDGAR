@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fastenal's capital expenditures rose 8.6% from Q1 FY2021 to Q1 FY2022 [1]. In dollar terms, the increase was $2.8 million [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "8.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2254956588730836624 - f:653938912434797948) / f:653938912434797948",
+          "fact_ids": [
+            2254956588730836624,
+            653938912434797948
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal's capital expenditures grew 8.6% from Q1 FY2021 to Q1 FY2022, measured from Q1 FY2021.",
+        "unit": "ratio",
+        "value": "0.08562691131498470948012232416"
+      },
+      {
+        "display": "$2.8 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2254956588730836624 - f:653938912434797948",
+          "fact_ids": [
+            2254956588730836624,
+            653938912434797948
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal's capital expenditures increased by $2.8 million from Q1 FY2021 to Q1 FY2022.",
+        "unit": "USD",
+        "value": "2800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fcfb1e396f6566249a9d85b84a4a43531dcc0eb004d663b9709bbb63498c4a3b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000276385",
+    "input_tokens": 597,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 911
+  }
+}

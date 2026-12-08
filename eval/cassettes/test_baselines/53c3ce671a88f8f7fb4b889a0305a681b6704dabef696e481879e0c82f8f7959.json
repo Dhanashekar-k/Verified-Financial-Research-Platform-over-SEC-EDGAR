@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's primary customers are commercial airlines and the U.S. government along with foreign governments. Commercial airlines are its principal commercial customers: the company depends heavily on a limited number of commercial airlines [8], and non-U.S. customers, including foreign military sales, accounted for about 41% of 2022 revenues [12]. Revenues from the U.S. government, including foreign military sales through the U.S. government, were 40% of consolidated 2022 revenues [113]. The Commercial Airplanes segment sells principally to the commercial airline industry worldwide [3].",
+    "caveats": [
+      "The passages do not provide a complete ranked list of Boeing's customers by revenue share; the answer relies on segment descriptions and customer-mix disclosures."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p8",
+          "quote": "We derive a significant portion of our revenues from a limited number of commercial airlines.",
+          "type": "chunk"
+        },
+        "text": "Boeing depends heavily on a limited number of commercial airlines, which are key customers for its commercial aircraft and services.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "41%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p12",
+          "quote": "non-U.S. customers, which includes foreign military sales (FMS), accounted for approximately 41% of our revenues",
+          "type": "chunk"
+        },
+        "text": "In 2022, non-U.S. customers, including foreign military sales, accounted for approximately 41% of Boeing's revenues.",
+        "unit": "percent",
+        "value": "41"
+      },
+      {
+        "display": "40%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p114",
+          "quote": "Revenues from the U.S. government (including foreign military sales through the U.S. government), primarily recorded at BDS and BGS, represented 40%, 49% and 51% of consolidated revenues for 2022, 2021 and 2020, respectively.",
+          "type": "chunk"
+        },
+        "text": "Revenues from the U.S. government, including foreign military sales through the U.S. government, represented 40% of consolidated 2022 revenues.",
+        "unit": "percent",
+        "value": "40"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p3",
+          "quote": "This segment develops, produces and markets commercial jet aircraft principally to the commercial airline industry worldwide.",
+          "type": "chunk"
+        },
+        "text": "The Commercial Airplanes segment develops, produces and markets commercial jet aircraft principally to the commercial airline industry worldwide.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "53c3ce671a88f8f7fb4b889a0305a681b6704dabef696e481879e0c82f8f7959",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.046435925",
+    "input_tokens": 180737,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 932
+  }
+}

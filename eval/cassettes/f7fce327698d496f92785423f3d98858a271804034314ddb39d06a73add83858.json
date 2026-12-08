@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "ONEOK Inc.'s cost of revenue for FY2021 was {c1} [1].",
+    "caveats": [
+      "The question does not name the company; ONEOK is the only company with a FY2021 cost of revenue result, so it is assumed to be the one meant.",
+      "No cost of revenue fact was found for VERIZON COMMUNICATIONS INC or NRG ENERGY, INC. for FY2021."
+    ],
+    "claims": [
+      {
+        "display": "$12.3 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1463470958179415188",
+          "fact_ids": [
+            -1463470958179415188
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc.'s cost of revenue for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "12256655000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f7fce327698d496f92785423f3d98858a271804034314ddb39d06a73add83858",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000281430",
+    "input_tokens": 1107,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 817
+  }
+}

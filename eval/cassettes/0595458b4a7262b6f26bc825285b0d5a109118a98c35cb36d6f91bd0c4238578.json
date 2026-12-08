@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "For FY2022 cost of revenue, ranked highest to lowest: ONEOK at {c1}, AES Corp at {c2}, and Republic Services at {c3} [1][2][3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$17.9 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-7154215182666872312",
+          "fact_ids": [
+            -7154215182666872312
+          ],
+          "type": "expr"
+        },
+        "text": "ONEOK Inc. reported FY2022 cost of revenue of {c1}.",
+        "unit": "USD",
+        "value": "17909866000"
+      },
+      {
+        "display": "$10.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-8240816130131613382",
+          "fact_ids": [
+            -8240816130131613382
+          ],
+          "type": "expr"
+        },
+        "text": "AES Corp reported FY2022 cost of revenue of {c2}.",
+        "unit": "USD",
+        "value": "10069000000"
+      },
+      {
+        "display": "$8.2 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4687025126945267243",
+          "fact_ids": [
+            4687025126945267243
+          ],
+          "type": "expr"
+        },
+        "text": "Republic Services reported FY2022 cost of revenue of {c3}.",
+        "unit": "USD",
+        "value": "8205000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0595458b4a7262b6f26bc825285b0d5a109118a98c35cb36d6f91bd0c4238578",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000165680",
+    "input_tokens": 637,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 448
+  }
+}

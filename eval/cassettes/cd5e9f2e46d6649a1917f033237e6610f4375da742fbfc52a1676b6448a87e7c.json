@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total liabilities at December 31, 2022 were $58,443 million as originally reported in the FY2022 10-K [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No restated figure for FY2022 total liabilities appears in the passages, so the latest restated number is not given; the FY2023 10-K balance sheet is not in the material."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:PAYPAL_2022_10K#p61#0000",
+          "quote": "Total liabilities | 58,443 | 54,076",
+          "type": "chunk"
+        },
+        "text": "Total liabilities at December 31, 2022 were 58,443 million as originally reported in the FY2022 10-K.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cd5e9f2e46d6649a1917f033237e6610f4375da742fbfc52a1676b6448a87e7c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001982580",
+    "input_tokens": 33915,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1060
+  }
+}

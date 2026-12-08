@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not state NVIDIA's noncurrent long-term debt for fiscal 2022. The fiscal 2022 note describes the senior notes issued (a total of $5.00 billion, $5.00 billion and $2.00 billion aggregate principal) and the $1.00 billion repayment of the 2.20% Notes Due 2021 [3], but the carrying-value table that would give the balance is not included.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "In fiscal year 2022, NVIDIA repaid the $1.00 billion of 2.20% Notes Due 2021 [3].",
+        "Senior notes were issued in June 2021, March 2020 and September 2016 for a total of $5.00 billion, $5.00 billion and $2.00 billion aggregate principal [3]."
+      ],
+      "missing": [
+        "The carrying value table or balance sheet line showing NVIDIA's long-term debt at January 29, 2023 (fiscal 2022).",
+        "The current portion of long-term debt at that date, needed to separate out the noncurrent amount."
+      ],
+      "reason": "The passages describe NVIDIA's fiscal 2022 debt issuances and repayments but do not include the balance-sheet carrying value or the noncurrent portion of long-term debt at January 29, 2023."
+    }
+  },
+  "request_key": "cb0981866a681e3f6c63c4aea35c8044effa7e285251732a7ee31ab72ca4bbb7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000462435",
+    "input_tokens": 5257,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 729
+  }
+}

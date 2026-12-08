@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Willis Towers Watson's debt-to-equity ratio for fiscal year 2023, calculated as (current debt plus noncurrent long-term debt) divided by stockholders' equity, is 54.8% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "54.8%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3307069539219869148 + f:-2036510122520422150) / f:-7914833574311416555",
+          "fact_ids": [
+            3307069539219869148,
+            -2036510122520422150,
+            -7914833574311416555
+          ],
+          "type": "expr"
+        },
+        "text": "Willis Towers Watson's FY2023 debt-to-equity ratio, (current debt plus noncurrent long-term debt) divided by stockholders' equity, is 54.8%.",
+        "unit": "ratio",
+        "value": "0.5480042016806722689075630252"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8f4add23e435178b65baee252fc41e665fa00affe0f994b6b1ed3476c18fd49d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000225235",
+    "input_tokens": 354,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 755
+  }
+}

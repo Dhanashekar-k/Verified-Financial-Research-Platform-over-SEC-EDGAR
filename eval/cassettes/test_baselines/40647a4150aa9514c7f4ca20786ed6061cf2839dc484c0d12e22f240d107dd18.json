@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Devon Energy's net cash provided by operating activities in fiscal year 2021 was $2,942 million [17].",
+    "caveats": [
+      "The passage's table header lists the figures in millions; the source of the figure is a table in a filing whose chunk_id prefix (0001478242) differs from Devon's other FY2021 filings, so it is cited as provided."
+    ],
+    "claims": [
+      {
+        "display": "$2,942 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001478242-22-000041#7#0041",
+          "quote": "Net cash provided by operating activities | $2,942 | $1,959 | $1,417",
+          "type": "chunk"
+        },
+        "text": "Devon Energy's net cash provided by operating activities in fiscal year 2021 was $2,942 million.",
+        "unit": "USD millions",
+        "value": "2942"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "40647a4150aa9514c7f4ca20786ed6061cf2839dc484c0d12e22f240d107dd18",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000711385",
+    "input_tokens": 12406,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 295
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Corning's FY2020 days payable outstanding (DPO) is about 63.86 days. Using accounts payable of $1,174 million (2020) and $1,587 million (2019) [72], the average is $1,380.5 million. Using 2020 cost of sales of $7,772 million [70] and an inventory increase of $118 million ($2,438 million less $2,320 million) [72], the denominator is $7,890 million. DPO = 365 \u00d7 1,380.5 / 7,890 \u2248 63.86.",
+    "caveats": [
+      "DPO uses the requested formula: 365 \u00d7 average accounts payable (FY2019 and FY2020) \u00f7 (FY2020 cost of sales + change in inventory). The unit 'ratio' is used only because 'days' is not in the allowed unit list; the value is in days."
+    ],
+    "claims": [
+      {
+        "display": "63.86 days",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2020_10K#p72",
+          "quote": "Accounts payable",
+          "type": "chunk"
+        },
+        "text": "Corning's FY2020 days payable outstanding (DPO) is 63.86 days.",
+        "unit": "ratio",
+        "value": "63.86"
+      },
+      {
+        "display": "$1,174 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2020_10K#p72",
+          "quote": "Accounts payable",
+          "type": "chunk"
+        },
+        "text": "Corning's accounts payable was $1,174 million at December 31, 2020.",
+        "unit": "USD millions",
+        "value": "1174"
+      },
+      {
+        "display": "$7,772 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:CORNING_2020_10K#p70",
+          "quote": "Cost of sales",
+          "type": "chunk"
+        },
+        "text": "Corning's cost of sales for 2020 was $7,772 million.",
+        "unit": "USD millions",
+        "value": "7772"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "20835a0fd5b3b1bcf5e38e9aaf1b8f12517462b2d126934ca2200a408b85251f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.045119425",
+    "input_tokens": 172616,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1503
+  }
+}

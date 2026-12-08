@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "News Corp reported current portion of debt of $293.0 million for FY2022 [1]. Hormel Foods reported $8.8 million for FY2022 [2].",
+    "caveats": [
+      "The first and last companies in the earlier list are taken to be News Corp and Hormel Foods; Packaging Corp of America is in the middle.",
+      "The gap between the two values was not computed, because no difference is among the numeric results."
+    ],
+    "claims": [
+      {
+        "display": "$293.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:773946462794014621",
+          "fact_ids": [
+            773946462794014621
+          ],
+          "type": "expr"
+        },
+        "text": "News Corp reported current portion of debt of $293.0 million for FY2022.",
+        "unit": "USD",
+        "value": "293000000.0000"
+      },
+      {
+        "display": "$8.8 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8931231025247164557",
+          "fact_ids": [
+            8931231025247164557
+          ],
+          "type": "expr"
+        },
+        "text": "Hormel Foods reported current portion of debt of $8.8 million for FY2022.",
+        "unit": "USD",
+        "value": "8796000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "934aa0b2abee536efa584f70fae51feb90197fdafd6598e772cf91277e73d445",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000344385",
+    "input_tokens": 677,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1167
+  }
+}

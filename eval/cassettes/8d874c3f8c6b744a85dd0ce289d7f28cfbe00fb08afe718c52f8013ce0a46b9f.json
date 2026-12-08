@@ -1,0 +1,71 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ranked from highest to lowest by inventory at the end of FY2023: 1. Berkshire Hathaway Inc, {c1} [1]. 2. Cigna Group, {c2} [2]. 3. Weyerhaeuser Co, {c3} [3]. Berkshire's FY2023 inventory was later restated, and the figure shown is as originally filed.",
+    "caveats": [
+      "Berkshire Hathaway's FY2023 inventory was later restated; the figure used is as originally filed."
+    ],
+    "claims": [
+      {
+        "display": "$24.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4745591381128157082",
+          "fact_ids": [
+            4745591381128157082
+          ],
+          "type": "expr"
+        },
+        "text": "Berkshire Hathaway's inventory at the end of FY2023 was {c1}, as originally filed; it was later restated.",
+        "unit": "USD",
+        "value": "24159000000.0000"
+      },
+      {
+        "display": "$5.6 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6167374619356419335",
+          "fact_ids": [
+            6167374619356419335
+          ],
+          "type": "expr"
+        },
+        "text": "Cigna Group's inventory at the end of FY2023 was {c2}.",
+        "unit": "USD",
+        "value": "5645000000.0000"
+      },
+      {
+        "display": "$566.0 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:6716411634315232744",
+          "fact_ids": [
+            6716411634315232744
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co's inventory at the end of FY2023 was {c3}.",
+        "unit": "USD",
+        "value": "566000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8d874c3f8c6b744a85dd0ce289d7f28cfbe00fb08afe718c52f8013ce0a46b9f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000452080",
+    "input_tokens": 820,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1557
+  }
+}

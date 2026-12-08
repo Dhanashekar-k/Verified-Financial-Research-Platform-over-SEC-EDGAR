@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'as first filed' as the original FY2022 10-K figure and 'as later restated' as the FY2022 figure shown in a later filing that restates it.",
+      "Read 'total liabilities' as total liabilities."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "CVS"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "total_liabilities"
+    ],
+    "narrative_topics": [
+      "restatement of FY2022 total liabilities"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": [
+      "8"
+    ]
+  },
+  "request_key": "d8f78976b3b5370bbe7185bdddd182f2de2eb6d243bf60454f66d517ba0513cd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000179245",
+    "input_tokens": 34,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 589
+  }
+}

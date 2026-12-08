@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Costco's working capital at the end of fiscal 2023 (September 3, 2023) was $2,296 million: total current assets of $35,879 million [1] minus total current liabilities of $33,583 million [1].",
+    "caveats": [
+      "Fiscal 2023 was a 53-week year ended September 3, 2023."
+    ],
+    "claims": [
+      {
+        "display": "$2,296 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000909832-23-000042#8#0012",
+          "quote": "Total current assets | 35,879 | 32,696",
+          "type": "chunk"
+        },
+        "text": "Costco's working capital at September 3, 2023 was $2,296 million (total current assets minus total current liabilities).",
+        "unit": "USD millions",
+        "value": "2296"
+      },
+      {
+        "display": "$35,879 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000909832-23-000042#8#0012",
+          "quote": "Total current assets | 35,879 | 32,696",
+          "type": "chunk"
+        },
+        "text": "Total current assets at September 3, 2023 were $35,879 million.",
+        "unit": "USD millions",
+        "value": "35879"
+      },
+      {
+        "display": "$33,583 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000909832-23-000042#8#0012",
+          "quote": "Total current liabilities | 33,583 | 31,998",
+          "type": "chunk"
+        },
+        "text": "Total current liabilities at September 3, 2023 were $33,583 million.",
+        "unit": "USD millions",
+        "value": "33583"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "92468b943f712eec35180103cc89af1d928884f7a7c62712f57d9b21466dd592",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002167735",
+    "input_tokens": 38113,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 979
+  }
+}

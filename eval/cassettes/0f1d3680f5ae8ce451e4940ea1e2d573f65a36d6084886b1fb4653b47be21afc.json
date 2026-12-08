@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fortive Corp's interest coverage ratio for FY2021, computed as operating income divided by interest expense, was 7.88x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "7.88x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5354845468404963893 / f:7430564704078592572",
+          "fact_ids": [
+            5354845468404963893,
+            7430564704078592572
+          ],
+          "type": "expr"
+        },
+        "text": "Fortive Corp's interest coverage ratio for FY2021 (operating income divided by interest expense) was 7.88x.",
+        "unit": "ratio",
+        "value": "7.875968992248062015503875969"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "0f1d3680f5ae8ce451e4940ea1e2d573f65a36d6084886b1fb4653b47be21afc",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166385",
+    "input_tokens": 272,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 536
+  }
+}

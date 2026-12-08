@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Occidental Petroleum's FY2023 inventory turnover, calculated as cost of revenue divided by the average of beginning and ending inventory, is 1.53x [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "1.53x",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:4993623847726972960 / ((f:8890614393381707319 + f:-116919803282645484) / 2)",
+          "fact_ids": [
+            4993623847726972960,
+            8890614393381707319,
+            -116919803282645484
+          ],
+          "type": "expr"
+        },
+        "text": "Occidental Petroleum's FY2023 inventory turnover was 1.53x.",
+        "unit": "ratio",
+        "value": "1.527076696888017642734623867"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "75b3e106179a987cf771306098eea0b5e0480f06754ec1d3925c759792e5362f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000100735",
+    "input_tokens": 344,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 259
+  }
+}

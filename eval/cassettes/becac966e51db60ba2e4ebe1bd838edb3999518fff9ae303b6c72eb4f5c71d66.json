@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Tractor Supply's net profit margin for fiscal 2022 was {c1} [1], computed as net income divided by net sales from the MD&A text.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Net income and net sales are taken from rounded MD&A figures ($1.09 billion and $14.20 billion), so the margin is approximate.",
+      "Fiscal 2022 was a 53-week fiscal year."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1/x2",
+          "inputs": [
+            {
+              "chunk_id": "0000916365-23-000045#7#0004",
+              "fact_id": null,
+              "number": "1.09",
+              "quote": "For fiscal 2022, net income was $1.09 billion",
+              "ref": "x1",
+              "scale": "billions"
+            },
+            {
+              "chunk_id": "0000916365-23-000045#7#0003",
+              "fact_id": null,
+              "number": "14.20",
+              "quote": "Net sales increased 11.6% to $14.20 billion in fiscal 2022",
+              "ref": "x2",
+              "scale": "billions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net profit margin for fiscal 2022 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "becac966e51db60ba2e4ebe1bd838edb3999518fff9ae303b6c72eb4f5c71d66",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001596780",
+    "input_tokens": 19599,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2380
+  }
+}

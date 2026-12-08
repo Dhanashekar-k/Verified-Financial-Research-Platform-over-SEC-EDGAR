@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Apollo's consolidated total revenue for fiscal 2020 or fiscal 2023, so a CAGR cannot be computed from them. The only revenue figures for those years are parent-company-only amounts [14][9], which are not the consolidated revenue the question asks about.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Parent-company-only total revenues (investment income) were $4,646 million in 2023 [14]",
+        "Parent-company-only total revenues were $157 million in 2020 [9]",
+        "Consolidated total revenues were $32,305 million in 2025 and $26,557 million in 2024 [1]"
+      ],
+      "missing": [
+        "Apollo's consolidated total revenues for fiscal year 2020",
+        "Apollo's consolidated total revenues for fiscal year 2023"
+      ],
+      "reason": "Consolidated total revenues for FY2020 and FY2023 are not in the passages. The only FY2020 and FY2023 revenue figures are parent-company-only (condensed financial information of registrant) amounts, which are not comparable to consolidated revenue."
+    }
+  },
+  "request_key": "0e0c08b9e8185c833e274a59124b03a018264a21fb55a302d7c3d549e551fdd0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000721835",
+    "input_tokens": 10265,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 765
+  }
+}

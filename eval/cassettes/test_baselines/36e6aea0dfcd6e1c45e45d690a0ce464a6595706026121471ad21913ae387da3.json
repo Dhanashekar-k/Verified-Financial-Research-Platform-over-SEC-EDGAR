@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support an answer. None of them names Amazon, and none gives Amazon's FY2019 net income attributable to shareholders. The figures in the passages belong to other companies, so I cannot state Amazon's FY2019 figure from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage 24 gives a company's FY2020 and FY2019 revenue ($2,923,951 and $2,661,565 in thousands) and net income attributable to common shareholders (368,800 and 245,423 in thousands), but does not name the company."
+      ],
+      "missing": [
+        "An Amazon income statement or other filing passage showing FY2019 net income attributable to shareholders, in USD millions."
+      ],
+      "reason": "None of the passages identifies Amazon or reports its FY2019 net income attributable to shareholders. The question also asks for a conclusion drawn from an income statement that is not among the passages."
+    }
+  },
+  "request_key": "36e6aea0dfcd6e1c45e45d690a0ce464a6595706026121471ad21913ae387da3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000548485",
+    "input_tokens": 7663,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 592
+  }
+}

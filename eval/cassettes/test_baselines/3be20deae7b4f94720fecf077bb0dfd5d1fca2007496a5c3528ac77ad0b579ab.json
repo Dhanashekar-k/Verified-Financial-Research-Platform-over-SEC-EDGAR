@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show whether AMD reported customer concentration for FY2022. The only AMD FY2022 passage provided is the business overview [14], which covers products and corporate information and says nothing about customers.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "AMD FY2022 10-K overview: the company is a global semiconductor company offering x86 CPUs, GPUs, server and embedded processors, and semi-custom SoC products [14].",
+        "AMD customer concentration disclosures in the passages cover FY2021, FY2023, FY2024 and FY2025 only, and none of them report FY2022 figures [4][5][6][8][9][10][18][19][20][24]."
+      ],
+      "missing": [
+        "AMD's FY2022 10-K customer concentration section, such as the share of net revenue from its largest customers or any single customer above 10%."
+      ],
+      "reason": "No passage provided contains AMD's FY2022 customer concentration disclosure. The FY2022 passage for AMD [14] is an overview of products and company information only. The other customer concentration passages are for other companies or other fiscal years."
+    }
+  },
+  "request_key": "3be20deae7b4f94720fecf077bb0dfd5d1fca2007496a5c3528ac77ad0b579ab",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001032385",
+    "input_tokens": 15516,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 957
+  }
+}

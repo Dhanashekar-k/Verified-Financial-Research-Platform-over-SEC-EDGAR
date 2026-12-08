@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "SBA Communications' selling, general and administrative expense increased from FY2021 to FY2022. The change is {c2} in dollars [2], which is {c1} growth measured from FY2021 [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "19.0%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2281276122206616521 - f:-8478581991587834145) / f:-8478581991587834145",
+          "fact_ids": [
+            -2281276122206616521,
+            -8478581991587834145
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A grew {c1} from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": "0.1900840343772866303987201687"
+      },
+      {
+        "display": "$41.8 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2281276122206616521 - f:-8478581991587834145",
+          "fact_ids": [
+            -2281276122206616521,
+            -8478581991587834145
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A increased by {c2} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "41824000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5ce0225f00302f67591a1f8fda938fe70d0ed567d5af1cc6beca2fdce79038cd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000323730",
+    "input_tokens": 633,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1081
+  }
+}

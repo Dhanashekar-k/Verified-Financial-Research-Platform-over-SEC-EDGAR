@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages support only part of this ranking. Airbnb's FY2022 total revenue was $11,667 million [19]. The passages give no FY2022 revenue for S&P Global, Corpay, or Fidelity National Information Services, so I cannot rank them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Airbnb total revenue for the year ended December 31, 2022 was $11,667 million [19]."
+      ],
+      "missing": [
+        "FY2022 total revenue for S&P Global",
+        "FY2022 total revenue for Corpay",
+        "FY2022 total revenue for Fidelity National Information Services"
+      ],
+      "reason": "The passages give FY2022 revenue for Airbnb only. S&P Global appears only in a tax-rate table and a joint-venture reference, and Corpay and Fidelity National Information Services do not appear with revenue figures."
+    }
+  },
+  "request_key": "f824766bb871c23183694cc809844e840f27ae3cb09c057f7db267f3ee1e6cf5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000701935",
+    "input_tokens": 8632,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1012
+  }
+}

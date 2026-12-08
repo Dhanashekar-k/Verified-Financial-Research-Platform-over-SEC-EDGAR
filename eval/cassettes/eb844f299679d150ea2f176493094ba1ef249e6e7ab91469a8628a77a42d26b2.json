@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Adobe's FY2015 net cash provided by operating activities was ${c1} million [1]. The operating cash flow ratio cannot be computed because FY2015 total current liabilities are not in the material.",
+    "caveats": [
+      "Total current liabilities for FY2015 were not available, so the operating cash flow ratio could not be calculated.",
+      "Operating cash flow figure read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:ADOBE_2016_10K#p53#0000",
+          "quote": "Net cash provided by operating activities | $ | 2,199.7 | $ | 1,469.5 | $ | 1,287.5",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities for fiscal 2015 was $1,469.5 million.",
+        "unit": "USD millions",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "eb844f299679d150ea2f176493094ba1ef249e6e7ab91469a8628a77a42d26b2",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001108880",
+    "input_tokens": 15546,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1239
+  }
+}

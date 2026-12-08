@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. AMD reported customer concentration in FY22. One customer accounted for 16% of consolidated net revenue for the year ended December 31, 2022, with sales from the Gaming segment [12]. The consolidated financial statements show Customer A at 16% of net revenue in 2022 (Gaming segment) [69]. The company also disclosed that a loss of this customer would have a material adverse effect on its business [12].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "16%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p12",
+          "quote": "One customer accounted for 16% of our consolidated net revenue for the year ended December 31, 2022.",
+          "type": "chunk"
+        },
+        "text": "One customer accounted for 16% of AMD's consolidated net revenue for the year ended December 31, 2022.",
+        "unit": "percent",
+        "value": "16"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMD_2022_10K#p12",
+          "quote": "Sales to this customer consisted of sales of products from our Gaming segment. A loss of this customer would have a material adverse effect on our business.",
+          "type": "chunk"
+        },
+        "text": "The customer accounting for 16% of 2022 net revenue bought products from AMD's Gaming segment, and AMD said losing this customer would have a material adverse effect on its business.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f875af80f34c476411b34d8d964c930cd882693339eeb70d6527c06ba06c9a16",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.036663675",
+    "input_tokens": 143853,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 491
+  }
+}

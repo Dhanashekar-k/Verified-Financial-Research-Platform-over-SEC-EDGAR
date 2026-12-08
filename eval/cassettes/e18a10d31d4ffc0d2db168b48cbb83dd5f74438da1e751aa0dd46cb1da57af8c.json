@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Fastenal's capital expenditures grew {c1} from Q1 FY2021 to Q1 FY2022 [1], an increase of {c2} [2].",
+    "caveats": [
+      "Growth is measured from Q1 FY2021."
+    ],
+    "claims": [
+      {
+        "display": "8.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:2254956588730836624 - f:653938912434797948) / f:653938912434797948",
+          "fact_ids": [
+            2254956588730836624,
+            653938912434797948
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal capex growth from Q1 FY2021 to Q1 FY2022: {c1}",
+        "unit": "ratio",
+        "value": "0.08562691131498470948012232416"
+      },
+      {
+        "display": "$2.8 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2254956588730836624 - f:653938912434797948",
+          "fact_ids": [
+            2254956588730836624,
+            653938912434797948
+          ],
+          "type": "expr"
+        },
+        "text": "Fastenal capex change from Q1 FY2021 to Q1 FY2022: {c2}",
+        "unit": "USD",
+        "value": "2800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e18a10d31d4ffc0d2db168b48cbb83dd5f74438da1e751aa0dd46cb1da57af8c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000369680",
+    "input_tokens": 597,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1272
+  }
+}

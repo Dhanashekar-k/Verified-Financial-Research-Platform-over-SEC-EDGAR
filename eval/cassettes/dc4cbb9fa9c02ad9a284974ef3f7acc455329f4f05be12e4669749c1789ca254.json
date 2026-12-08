@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser Co had the highest FY2021 gross profit of {c1} [1] among the three companies. Its dividends paid on common stock in FY2021 were {c2} [2].",
+    "caveats": [
+      "Dividends paid on common stock for FY2021 were not found for Cboe Global Markets, Inc. or NASDAQ, INC., so they were not compared."
+    ],
+    "claims": [
+      {
+        "display": "$4.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:487151008837550600",
+          "fact_ids": [
+            487151008837550600
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co had the highest FY2021 gross profit, at {c1}.",
+        "unit": "USD",
+        "value": "4098000000.0000"
+      },
+      {
+        "display": "$884.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-5910009134153930421",
+          "fact_ids": [
+            -5910009134153930421
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser Co paid {c2} in dividends on common stock in FY2021.",
+        "unit": "USD",
+        "value": "884000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dc4cbb9fa9c02ad9a284974ef3f7acc455329f4f05be12e4669749c1789ca254",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000313630",
+    "input_tokens": 1041,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 959
+  }
+}

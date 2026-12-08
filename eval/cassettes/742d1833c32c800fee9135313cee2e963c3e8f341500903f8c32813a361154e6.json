@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2022 retention ratio cannot be computed from the material provided, because the fiscal 2022 cash dividends paid figure from the cash flow statement is not in the passages. Net earnings attributable to General Mills for fiscal 2022 is reported in [1].",
+    "caveats": [
+      "Dividends paid for fiscal 2022 is not in the passages, so the retention ratio cannot be computed",
+      "read from the filing text, not from XBRL",
+      "The net earnings figure is in millions as printed in the income statement"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2022_10K#p45#0000",
+          "quote": "Net earnings attributable to General Mills | $ | 2,707.3",
+          "type": "chunk"
+        },
+        "text": "Net earnings attributable to General Mills for fiscal 2022 were $2,707.3 million",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "742d1833c32c800fee9135313cee2e963c3e8f341500903f8c32813a361154e6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002088830",
+    "input_tokens": 31905,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1887
+  }
+}

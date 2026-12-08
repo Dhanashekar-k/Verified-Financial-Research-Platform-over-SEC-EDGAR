@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No Assets fact was found for fiscal 2027 (reason: no_fact)."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages are filing index and cross-reference text, including Item 8 Financial Statements page references for several fiscal years, and they contain no total assets figure.",
+        "The most recent filing passages are for fiscal year 2025, not fiscal 2027."
+      ],
+      "missing": [
+        "A total assets value for McDonald's fiscal year 2027 from an Assets XBRL fact or from the Item 8 balance sheet text."
+      ],
+      "reason": "None of the passages states McDonald's total assets for fiscal 2027, and no Assets XBRL fact was found for that period."
+    }
+  },
+  "request_key": "ed94a73b788904a05516b7675839bd77e8bfd8cbbb08feb453a2568868d528f7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000423285",
+    "input_tokens": 3730,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 872
+  }
+}

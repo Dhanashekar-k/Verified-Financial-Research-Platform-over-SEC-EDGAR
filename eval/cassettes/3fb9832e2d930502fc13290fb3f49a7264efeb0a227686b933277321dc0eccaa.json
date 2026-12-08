@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cardinal Health reported SG&A of $4.8 billion in FY2023 [1], compared with $1.7 billion for TE Connectivity [2]. Cardinal Health had more SG&A expense, by $3.2 billion [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$4.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:5892834296694400593",
+          "fact_ids": [
+            5892834296694400593
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health Inc SG&A expense in FY2023 was $4.8 billion.",
+        "unit": "USD",
+        "value": "4834000000.0000"
+      },
+      {
+        "display": "$1.7 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8441519553248973420",
+          "fact_ids": [
+            8441519553248973420
+          ],
+          "type": "expr"
+        },
+        "text": "TE Connectivity plc SG&A expense in FY2023 was $1.7 billion.",
+        "unit": "USD",
+        "value": "1670000000.0000"
+      },
+      {
+        "display": "$3.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5892834296694400593 - f:8441519553248973420",
+          "fact_ids": [
+            5892834296694400593,
+            8441519553248973420
+          ],
+          "type": "expr"
+        },
+        "text": "Cardinal Health's FY2023 SG&A expense exceeded TE Connectivity's by $3.2 billion.",
+        "unit": "USD",
+        "value": "3164000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "3fb9832e2d930502fc13290fb3f49a7264efeb0a227686b933277321dc0eccaa",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000297685",
+    "input_tokens": 653,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 985
+  }
+}

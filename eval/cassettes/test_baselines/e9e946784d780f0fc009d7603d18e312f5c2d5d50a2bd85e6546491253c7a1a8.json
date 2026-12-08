@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain SG&A expense figures for either Cencora or TE Connectivity for fiscal 2020, so the difference cannot be calculated.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity and Cencora appear only in stock performance tables (cumulative total return indexed to $100), not in SG&A figures.",
+        "Passage [6] describes SG&A changes for fiscal 2021 and fiscal 2020 for a company that is not named in the passage.",
+        "Passage [15] reports SG&A expenses of $3,152 million in fiscal 2020, up $216 million from fiscal 2019, for a company that is not named in the passage."
+      ],
+      "missing": [
+        "Cencora's SG&A expense for fiscal 2020.",
+        "TE Connectivity's SG&A expense for fiscal 2020.",
+        "Income statement or MD&A passages from each company's fiscal 2020 10-K that state SG&A expense."
+      ],
+      "reason": "None of the passages report SG&A expense for Cencora or TE Connectivity in fiscal 2020. The TE Connectivity and Cencora passages are stock performance graph tables, and the SG&A passages cover other companies."
+    }
+  },
+  "request_key": "e9e946784d780f0fc009d7603d18e312f5c2d5d50a2bd85e6546491253c7a1a8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000507985",
+    "input_tokens": 6398,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 683
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Costco Wholesale Corp's working capital for fiscal year 2023 is $2.3 billion [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.3 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:978918464736970192 - f:-4147315718230389557",
+          "fact_ids": [
+            978918464736970192,
+            -4147315718230389557
+          ],
+          "type": "expr"
+        },
+        "text": "Costco Wholesale Corp's working capital for fiscal year 2023 was $2.3 billion.",
+        "unit": "USD",
+        "value": "2296000000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b4bb69376fdcba49b024b6a32c48aec77c0062eb9ca54b501702a2cd4bf170b3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000087085",
+    "input_tokens": 286,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 216
+  }
+}

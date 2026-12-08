@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Current portion of debt (short-term debt obligations) changed by {c1} from the end of fiscal 2021 to the end of fiscal 2022 [1], a percentage change of {c2} [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Current portion of debt is taken as the Short-term debt obligations line on the consolidated balance sheets; amounts are in millions as the balance sheet heading states, and the chunk containing the table does not repeat that scale declaration"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000014272-23-000046#8#0005",
+              "fact_id": null,
+              "number": "4,264",
+              "quote": "Short-term debt obligations | $4,264 | $4,948",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000014272-22-000051#8#0005",
+              "fact_id": null,
+              "number": "4,948",
+              "quote": "Short-term debt obligations | $4,948 | $2,340",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Current portion of debt changed by {c1} from December 31, 2021 to December 31, 2022.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000014272-23-000046#8#0005",
+              "fact_id": null,
+              "number": "4,264",
+              "quote": "Short-term debt obligations | $4,264 | $4,948",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0000014272-22-000051#8#0005",
+              "fact_id": null,
+              "number": "4,948",
+              "quote": "Short-term debt obligations | $4,948 | $2,340",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The percentage change in current portion of debt from December 31, 2021 to December 31, 2022 was {c2}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "8d57cad5e7ebbeba440b4f81153ece65288a1ff882ed40423d756f397f315223",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001893730",
+    "input_tokens": 21148,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3258
+  }
+}

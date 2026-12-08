@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Bank of America does not report a \"gross profit\" line, so the closest comparable figure in the filing is total revenue, net of interest expense, which was $89.1 billion in 2021 [13]. That figure is net interest income of $42.9 billion plus noninterest income of $46.2 billion [16][13]. Net income for the year was $32.0 billion, or $3.57 per diluted share [15].",
+    "caveats": [
+      "Gross profit is not a defined term in the filing; total revenue net of interest expense is used as the closest proxy, and it is not directly comparable to a gross profit measure that subtracts cost of revenue."
+    ],
+    "claims": [
+      {
+        "display": "$89.1 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#7#0012",
+          "quote": "Total revenue, net of interest expense | 89,113 | 85,528",
+          "type": "chunk"
+        },
+        "text": "Total revenue, net of interest expense for 2021 was $89,113 million (about $89.1 billion).",
+        "unit": "USD millions",
+        "value": "89113"
+      },
+      {
+        "display": "$42.9 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#7#0012",
+          "quote": "Net interest income | $42,934 | $43,360",
+          "type": "chunk"
+        },
+        "text": "Net interest income for 2021 was $42,934 million.",
+        "unit": "USD millions",
+        "value": "42934"
+      },
+      {
+        "display": "$46.2 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#7#0012",
+          "quote": "Noninterest income | 46,179 | 42,168",
+          "type": "chunk"
+        },
+        "text": "Noninterest income for 2021 was $46,179 million.",
+        "unit": "USD millions",
+        "value": "46179"
+      },
+      {
+        "display": "$32.0 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#7#0014",
+          "quote": "Net income was $32.0 billion or $3.57 per diluted share in 2021",
+          "type": "chunk"
+        },
+        "text": "Net income for 2021 was $31,978 million, or $3.57 per diluted share.",
+        "unit": "USD millions",
+        "value": "31978"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000070858-22-000062#7#0012",
+          "quote": "Total revenue, net of interest expense | 89,113 | 85,528",
+          "type": "chunk"
+        },
+        "text": "The filing does not report a gross profit figure; total revenue net of interest expense is the nearest available measure.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a887ebf6a3571c4a48d0483c66704654ae8a75648a86cc81b7e1e5049bd78a13",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.078651425",
+    "input_tokens": 309729,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 906
+  }
+}

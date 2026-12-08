@@ -1,0 +1,77 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Loans, net of unearned income, were 60 percent of interest-earning assets at December 31, 2021, down from 64 percent at December 31, 2020, a decline of 4 percentage points [2]. Regions organizes its lending into three portfolio segments: commercial, investor real estate, and consumer loans [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "60 percent",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "Loans, net of unearned income, represented 60 percent of interest-earning assets as of December 31, 2021, compared to 64 percent as of December 31, 2020.",
+          "type": "chunk"
+        },
+        "text": "Loans represented 60 percent of interest-earning assets as of December 31, 2021.",
+        "unit": "percent",
+        "value": "60"
+      },
+      {
+        "display": "64 percent",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "compared to 64 percent as of December 31, 2020",
+          "type": "chunk"
+        },
+        "text": "Loans represented 64 percent of interest-earning assets as of December 31, 2020.",
+        "unit": "percent",
+        "value": "64"
+      },
+      {
+        "display": "4 percentage points lower",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "Loans, net of unearned income, represented 60 percent of interest-earning assets as of December 31, 2021, compared to 64 percent as of December 31, 2020.",
+          "type": "chunk"
+        },
+        "text": "The loan share of interest-earning assets fell by 4 percentage points between year-end 2020 and year-end 2021.",
+        "unit": "percent",
+        "value": "-4"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001281761-22-000016#7#0055",
+          "quote": "Lending at Regions is generally organized along three portfolio segments: commercial loans (including commercial and industrial, and owner-occupied commercial real estate mortgage and construction loans), investor real estate loans (commercial real estate mortgage and construction loans) and consumer loans (residential first mortgage, home equity lines and loans, consumer credit card, other consumer\u2014exit portfolios, and other consumer loans).",
+          "type": "chunk"
+        },
+        "text": "Regions organizes its lending along three portfolio segments: commercial, investor real estate, and consumer loans.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f4026c062aa54b4625dea928d877296b9dfe0f79af9afb0b32d77898365ccb57",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001078785",
+    "input_tokens": 14074,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1431
+  }
+}

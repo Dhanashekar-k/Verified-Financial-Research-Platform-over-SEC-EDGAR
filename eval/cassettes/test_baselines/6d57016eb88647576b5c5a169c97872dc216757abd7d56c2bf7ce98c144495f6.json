@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain AMD's FY22 revenue change or its drivers. The closest AMD material covers FY2021 and FY2025 segment results, which I have not used to answer the FY22 question.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "AMD FY2021 (10-K, passage 3): Computing and Graphics net revenue rose 45% to $9.3 billion, driven by a 57% increase in average selling price, partly offset by an 8% decrease in unit shipments. Enterprise, Embedded and Semi-Custom net revenue rose 113% to $7.1 billion, driven by semi-custom products and EPYC server processors.",
+        "AMD FY2025 (10-K, passage 1): Data Center net revenue rose 32% to $16.6 billion, driven by 5th generation EPYC processors and Instinct MI350 Series GPUs."
+      ],
+      "missing": [
+        "An AMD 10-K or 10-K/A covering fiscal 2022 (or its MD&A revenue discussion comparing FY2022 with FY2021)."
+      ],
+      "reason": "No passage covers AMD's fiscal 2022 revenue or what drove its change. The AMD passages cover fiscal 2015, 2019, 2020, 2021, 2024 and 2025 only."
+    }
+  },
+  "request_key": "6d57016eb88647576b5c5a169c97872dc216757abd7d56c2bf7ce98c144495f6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000965685",
+    "input_tokens": 14982,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 797
+  }
+}

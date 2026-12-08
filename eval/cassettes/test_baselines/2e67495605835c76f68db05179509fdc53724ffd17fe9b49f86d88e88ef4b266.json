@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages report full-year 2022 net cash provided by operating activities of $1,955.9 million [27][28], but do not give a Q4 2022 figure, so the Q4 amount cannot be determined from them.",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1,955.9 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000920148-23-000017#7#0026",
+          "quote": "Net cash provided by operating activities | $1,955.9 | $3,109.6",
+          "type": "chunk"
+        },
+        "text": "Net cash provided by operating activities for the year ended December 31, 2022 was $1,955.9 million.",
+        "unit": "USD millions",
+        "value": "1955.9"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000920148-23-000017#7#0027",
+          "quote": "the Company's operations provided $1,955.9 of cash as compared to $3,109.6 in 2021",
+          "type": "chunk"
+        },
+        "text": "The passages do not provide net cash provided by operating activities for Q4 2022 specifically.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": {
+      "found": [
+        "Net cash provided by operating activities for the year ended December 31, 2022 was $1,955.9 million."
+      ],
+      "missing": [
+        "Quarterly cash flow statement or Q4 2022 breakdown of net cash provided by operating activities."
+      ],
+      "reason": "The passages only report full-year 2022 operating cash flow, not fourth-quarter 2022 operating cash flow."
+    }
+  },
+  "request_key": "2e67495605835c76f68db05179509fdc53724ffd17fe9b49f86d88e88ef4b266",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001188135",
+    "input_tokens": 20876,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 508
+  }
+}

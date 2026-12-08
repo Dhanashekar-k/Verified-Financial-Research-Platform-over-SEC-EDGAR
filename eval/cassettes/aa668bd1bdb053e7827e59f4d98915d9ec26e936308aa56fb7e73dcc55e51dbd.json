@@ -1,0 +1,40 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cboe's total assets were $6,998.9 at December 31, 2022, against $6,814.5 at December 31, 2021 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Only Cboe's total assets appear in the passages; the other companies' total assets are not given, so they cannot be ordered by total assets.",
+      "The passage does not state the unit scale of the balance sheet figures.",
+      "The Welltower, Cboe Canada and acquisition-table passages do not report total assets for their filers."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-23-001489#8#0008",
+          "quote": "Total assets | $6,998.9 | $6,814.5",
+          "type": "chunk"
+        },
+        "text": "Total assets were $6,998.9 at December 31, 2022 and $6,814.5 at December 31, 2021.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aa668bd1bdb053e7827e59f4d98915d9ec26e936308aa56fb7e73dcc55e51dbd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001130580",
+    "input_tokens": 14975,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1440
+  }
+}

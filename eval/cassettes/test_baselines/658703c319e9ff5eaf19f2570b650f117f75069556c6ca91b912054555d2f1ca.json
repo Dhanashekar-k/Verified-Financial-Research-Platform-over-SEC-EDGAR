@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Apollo's income tax expense for 2020 was $86 million [2]. The filing presents the income tax (provision) benefit as $(86) million for 2020, so this is a provision (expense), not a benefit.",
+    "caveats": [
+      "The consolidated figure is the total income tax provision; the parent-company-only statement shows no 2020 income tax provision [1][4]."
+    ],
+    "claims": [
+      {
+        "display": "$86 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#8#0226",
+          "quote": "$(86) million for the years ended December 31, 2022, 2021 and 2020",
+          "type": "chunk"
+        },
+        "text": "Apollo Global Management's income tax expense (provision) for fiscal year 2020 was $86 million.",
+        "unit": "USD millions",
+        "value": "86"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001858681-23-000007#8#0226",
+          "quote": "$(86) million for the years ended December 31, 2022, 2021 and 2020",
+          "type": "chunk"
+        },
+        "text": "The filing presents the 2020 income tax (provision) benefit as a negative $(86) million, meaning it is an expense rather than a benefit.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "658703c319e9ff5eaf19f2570b650f117f75069556c6ca91b912054555d2f1ca",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000728835",
+    "input_tokens": 9150,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1016
+  }
+}

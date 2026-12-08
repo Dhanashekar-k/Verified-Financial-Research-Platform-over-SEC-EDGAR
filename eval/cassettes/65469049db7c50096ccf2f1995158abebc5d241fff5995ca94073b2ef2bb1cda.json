@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain Constellation's interest expense for fiscal 2020 or fiscal 2023, so a compound annual growth rate cannot be computed from it. The filing text reports cash paid for interest, which is a different measure, and it has no 2020 figure.",
+    "caveats": [
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filing text includes a cash paid for interest (net of amount capitalized) line for 2021, 2022 and 2023, which is a cash measure rather than interest expense.",
+        "The passages describe interest rates and terms of individual debt instruments but do not state interest expense totals."
+      ],
+      "missing": [
+        "Consolidated interest expense for fiscal year 2020.",
+        "Consolidated interest expense for fiscal year 2023 from the income statement or an XBRL-computed figure."
+      ],
+      "reason": "No passage gives interest expense for fiscal 2020 or fiscal 2023, so the compound annual growth rate cannot be calculated from the material provided."
+    }
+  },
+  "request_key": "65469049db7c50096ccf2f1995158abebc5d241fff5995ca94073b2ef2bb1cda",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002380580",
+    "input_tokens": 42815,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 872
+  }
+}

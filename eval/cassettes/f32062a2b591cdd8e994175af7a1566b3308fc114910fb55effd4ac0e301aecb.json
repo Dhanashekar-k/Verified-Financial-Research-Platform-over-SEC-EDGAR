@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "PepsiCo may borrow up to $4,200,000,000 under its 2023 364 Day unsecured revolving credit agreement [1], and up to $4,200,000,000 under its 2023 Five Year unsecured revolving credit agreement [2], both entered into on May 26, 2023.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The material gives two separate facilities of $4,200,000,000 each and does not state a combined total, so no total was computed.",
+      "These are commitment amounts stated in the 8-K text; the material does not show the amount actually available to borrow on May 26, 2023."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0000",
+          "quote": "enables PepsiCo and its borrowing subsidiaries to borrow up to $4,200,000,000 in U.S. Dollars and/or Euros",
+          "type": "chunk"
+        },
+        "text": "PepsiCo may borrow up to $4,200,000,000 under its 2023 364 Day unsecured revolving credit agreement entered May 26, 2023.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:PEPSICO_2023_8K_dated-2023-05-30#p2#0002",
+          "quote": "The 2023 Five Year Credit Agreement enables PepsiCo and its borrowing subsidiaries to borrow up to $4,200,000,000 in U.S. Dollars and/or Euros",
+          "type": "chunk"
+        },
+        "text": "PepsiCo may borrow up to $4,200,000,000 under its 2023 Five Year unsecured revolving credit agreement entered May 26, 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f32062a2b591cdd8e994175af7a1566b3308fc114910fb55effd4ac0e301aecb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001368535",
+    "input_tokens": 14555,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2488
+  }
+}

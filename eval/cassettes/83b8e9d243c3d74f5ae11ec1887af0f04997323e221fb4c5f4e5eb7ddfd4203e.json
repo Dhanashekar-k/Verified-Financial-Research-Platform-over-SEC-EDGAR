@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Vertex Pharmaceuticals' inventory increased steadily from the end of FY2021 to the end of FY2023, so the trend is increasing, not mixed: {c1} at the end of FY2021, {c2} at the end of FY2022 and {c3} at the end of FY2023 [1][2][3]. There were two year-over-year increases, and the peak was at the end of FY2023 [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$353.1 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3120714015645170245",
+          "fact_ids": [
+            -3120714015645170245
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory at the end of FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "353100000.0000"
+      },
+      {
+        "display": "$460.6 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6968763077589919062",
+          "fact_ids": [
+            -6968763077589919062
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory at the end of FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "460600000.0000"
+      },
+      {
+        "display": "$738.8 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-45240044789254848",
+          "fact_ids": [
+            -45240044789254848
+          ],
+          "type": "expr"
+        },
+        "text": "Inventory at the end of FY2023 was {c3}, the peak of the three years.",
+        "unit": "USD",
+        "value": "738800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "83b8e9d243c3d74f5ae11ec1887af0f04997323e221fb4c5f4e5eb7ddfd4203e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000372780",
+    "input_tokens": 669,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1270
+  }
+}

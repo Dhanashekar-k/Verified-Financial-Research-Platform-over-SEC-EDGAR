@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Verisk Analytics' accounts receivable figure for the end of fiscal 2021, either as originally reported or as restated.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [3] is the table of contents for the FY2021 10-K, listing the consolidated balance sheets and the Schedule II valuation and qualifying accounts, but gives no balance figures.",
+        "Passage [5] is the header of the FY2021 consolidated statements of operations, with no line items or amounts.",
+        "Passage [2] and passage [4] are tables of contents for the FY2022 and FY2023 10-Ks and also contain no receivable figures."
+      ],
+      "missing": [
+        "The FY2021 consolidated balance sheet from the 10-K for fiscal 2021 (or the balance sheet as shown in a later filing) that states accounts receivable at December 31, 2021.",
+        "Any restatement note or revised balance sheet showing the restated accounts receivable for December 31, 2021."
+      ],
+      "reason": "None of the numbered passages state an accounts receivable balance for December 31, 2021, and none mention a restatement of that balance."
+    }
+  },
+  "request_key": "5e3842fa1e49c11752a5f95812a6292c0e286fbe857a2446309e309e7161c72b",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000666235",
+    "input_tokens": 9758,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 644
+  }
+}

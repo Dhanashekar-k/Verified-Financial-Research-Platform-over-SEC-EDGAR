@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "At the end of fiscal 2021, T-Mobile US, Inc. had inventory of {c1} [1], versus {c2} [2] for NRG ENERGY, INC. T-Mobile's inventory was higher by {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$2.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3748833097694510096",
+          "fact_ids": [
+            3748833097694510096
+          ],
+          "type": "expr"
+        },
+        "text": "T-Mobile US, Inc. inventory at the end of FY2021: {c1}",
+        "unit": "USD",
+        "value": "2567000000.0000"
+      },
+      {
+        "display": "$498.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4250510810987342563",
+          "fact_ids": [
+            4250510810987342563
+          ],
+          "type": "expr"
+        },
+        "text": "NRG ENERGY, INC. inventory at the end of FY2021: {c2}",
+        "unit": "USD",
+        "value": "498000000.0000"
+      },
+      {
+        "display": "$2.1 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:3748833097694510096 - f:4250510810987342563",
+          "fact_ids": [
+            3748833097694510096,
+            4250510810987342563
+          ],
+          "type": "expr"
+        },
+        "text": "T-Mobile US, Inc.'s FY2021 inventory exceeded NRG ENERGY, INC.'s by {c3}",
+        "unit": "USD",
+        "value": "2069000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2901d4b9d60760bd4fea866fe7e25000fa3a147e4e4ced62deecca21bb205fc4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000355830",
+    "input_tokens": 650,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1206
+  }
+}

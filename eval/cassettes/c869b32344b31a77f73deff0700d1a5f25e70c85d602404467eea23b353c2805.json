@@ -1,0 +1,67 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cash, cash equivalents and restricted cash rose from the end of 2021 to the end of 2022, then fell in 2023, so the trend was mixed. The peak was the end of 2022 [2]. There was one year-over-year increase, in 2022 over 2021 [1][2][3].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "Figures include restricted cash; the passages do not give cash and cash equivalents alone.",
+      "The end-of-2021 balance includes discontinued operations; the continuing-operations balance is reported separately in the passages."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001300514-24-000048#8#0022",
+          "quote": "Cash, cash equivalents and restricted cash and cash equivalents at end of year | 5,229 | 6,436 | 1,925",
+          "type": "chunk"
+        },
+        "text": "Cash, cash equivalents and restricted cash at end of 2021 was 1,925 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001300514-23-000021#8#0020",
+          "quote": "Cash, cash equivalents and restricted cash and cash equivalents at end of year | 6,436 | 1,925 | 2,137",
+          "type": "chunk"
+        },
+        "text": "Cash, cash equivalents and restricted cash at end of 2022 was 6,436 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001300514-24-000048#8#0022",
+          "quote": "Cash, cash equivalents and restricted cash and cash equivalents at end of year | 5,229 | 6,436 | 1,925",
+          "type": "chunk"
+        },
+        "text": "Cash, cash equivalents and restricted cash at end of 2023 was 5,229 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c869b32344b31a77f73deff0700d1a5f25e70c85d602404467eea23b353c2805",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001330730",
+    "input_tokens": 11343,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2967
+  }
+}

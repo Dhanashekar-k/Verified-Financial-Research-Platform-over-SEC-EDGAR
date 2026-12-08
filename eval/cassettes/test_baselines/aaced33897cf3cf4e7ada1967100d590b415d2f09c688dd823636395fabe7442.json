@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Inventory turnover for FY2022 is about 6.43x: cost of products sold of $93,986 million [44] divided by average inventory of $14,626 million, where inventory was $14,481 million at the start of the year and $14,771 million at the end [48].",
+    "caveats": [
+      "Turnover uses total cost of products sold over the average of year-start and year-end total inventories as defined in the question; no adjustment was made for inventory valuation method."
+    ],
+    "claims": [
+      {
+        "display": "$93,986 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000007084-23-000010#8#0002",
+          "quote": "Cost of products sold | 93,986 | 79,262 | 59,902",
+          "type": "chunk"
+        },
+        "text": "Cost of products sold for FY2022 was $93,986 million.",
+        "unit": "USD millions",
+        "value": "93986"
+      },
+      {
+        "display": "$14,771 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000007084-23-000010#8#0006",
+          "quote": "Inventories | $14,771 | $14,481",
+          "type": "chunk"
+        },
+        "text": "Total inventories at December 31, 2022 were $14,771 million.",
+        "unit": "USD millions",
+        "value": "14771"
+      },
+      {
+        "display": "$14,481 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000007084-23-000010#8#0006",
+          "quote": "Inventories | $14,771 | $14,481",
+          "type": "chunk"
+        },
+        "text": "Total inventories at December 31, 2021 (the start of FY2022) were $14,481 million.",
+        "unit": "USD millions",
+        "value": "14481"
+      },
+      {
+        "display": "6.43x",
+        "id": "c4",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000007084-23-000010#8#0002",
+          "quote": "Cost of products sold | 93,986 | 79,262 | 59,902",
+          "type": "chunk"
+        },
+        "text": "Inventory turnover for FY2022 is cost of products sold ($93,986 million) divided by average inventory ((14,481 + 14,771) / 2 = $14,626 million), or about 6.43x.",
+        "unit": "ratio",
+        "value": "6.426"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aaced33897cf3cf4e7ada1967100d590b415d2f09c688dd823636395fabe7442",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.005111135",
+    "input_tokens": 93106,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1754
+  }
+}

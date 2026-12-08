@@ -1,0 +1,119 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total current assets rose from {c1} [1] at the end of FY2021 to {c2} [2] at the end of FY2022 and {c3} [3] at the end of FY2023, so the trend was increasing. There were two year-over-year increases and no decreases, and the peak was FY2023. FY2023 was later restated to {c4} [4], but the figure used above is as originally filed. The total change from FY2021 to FY2023 was {c5} [5].",
+    "caveats": [
+      "The FY2023 figure is as originally filed; it was later restated."
+    ],
+    "claims": [
+      {
+        "display": "$10.7 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1719441483788282098",
+          "fact_ids": [
+            -1719441483788282098
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the end of FY2021: {c1}.",
+        "unit": "USD",
+        "value": "10708000000.0000"
+      },
+      {
+        "display": "$12.8 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2722123961370317241",
+          "fact_ids": [
+            -2722123961370317241
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the end of FY2022: {c2}.",
+        "unit": "USD",
+        "value": "12818000000.0000"
+      },
+      {
+        "display": "$13.8 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6506979889955953283",
+          "fact_ids": [
+            6506979889955953283
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets at the end of FY2023, as originally filed: {c3}.",
+        "unit": "USD",
+        "value": "13788000000.0000"
+      },
+      {
+        "display": "$13.7 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7200030864408535623",
+          "fact_ids": [
+            7200030864408535623
+          ],
+          "type": "expr"
+        },
+        "text": "Restated total current assets for FY2023: {c4}.",
+        "unit": "USD",
+        "value": "13656000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 6506979889955953283,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -1719441483788282098,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Change in total current assets from FY2021 to FY2023: {c5}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "c4cc6615cc0e3ba44995dc912bb00075eba75988192270219432dec02ccbd56e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000806980",
+    "input_tokens": 823,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2976
+  }
+}

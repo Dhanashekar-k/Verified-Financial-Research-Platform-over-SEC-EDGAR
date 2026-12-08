@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CMS Energy's days sales outstanding for FY2022 is about 66.4 days, derived rather than reported. Using year-end accounts receivable and accrued revenue of $1,564 million [1] over 2022 operating revenue of $8,596 million [2], DSO = 1,564 / 8,596 \u00d7 365 \u2248 66.4 days. The passages do not state DSO directly.",
+    "caveats": [
+      "DSO is not stated in the filing; it is derived here using the standard formula with a 365-day year.",
+      "The calculation uses the current accounts receivable and accrued revenue line only and excludes related-party receivables ($16 million) and non-current receivables ($23 million)."
+    ],
+    "claims": [
+      {
+        "display": "0.182",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000811156-23-000014#8#0013",
+          "quote": "Accounts receivable and accrued revenue, less allowance of $27 in 2022 and $20 in 2021 | 1,564 | 931",
+          "type": "chunk"
+        },
+        "text": "Year-end 2022 accounts receivable and accrued revenue divided by 2022 operating revenue is about 0.182.",
+        "unit": "ratio",
+        "value": "0.182"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000811156-23-000014#8#0003",
+          "quote": "Operating Revenue | $8,596 | $7,329 | $6,418",
+          "type": "chunk"
+        },
+        "text": "CMS Energy's days sales outstanding for fiscal year 2022 is approximately 66.4 days, computed as accounts receivable and accrued revenue of $1,564 million divided by operating revenue of $8,596 million, multiplied by 365.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "87854f7016c9ae5c70251d7b9ddf536625a2cdaea837b12bf318fb7637e505b7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.035698425",
+    "input_tokens": 132627,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1964
+  }
+}

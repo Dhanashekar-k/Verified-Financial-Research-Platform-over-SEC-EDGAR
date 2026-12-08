@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain AFLAC Inc.'s selling, general and administrative expense figures for fiscal 2021 or 2022, so the percentage change cannot be computed from them.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "AFLAC's 2022 adjusted expense ratio increased compared with 2021, mainly due to higher DAC amortization and planned spending [1]"
+      ],
+      "missing": [
+        "AFLAC Inc.'s reported selling, general and administrative expenses for fiscal 2021 and fiscal 2022 (as originally reported), from the income statement or MD&A of AFLAC's FY2022 10-K"
+      ],
+      "reason": "None of the passages report AFLAC Inc.'s selling, general and administrative expenses for fiscal 2021 or 2022. The SG&A figures in the passages belong to other registrants (chunk IDs with different CIKs), and the AFLAC passages discuss benefit and adjusted expense ratios instead."
+    }
+  },
+  "request_key": "6875d4048ed807d60cb9e6e2a35d1ba143534c39c01dab230374aa5ccdaed67f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000469135",
+    "input_tokens": 5506,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 706
+  }
+}

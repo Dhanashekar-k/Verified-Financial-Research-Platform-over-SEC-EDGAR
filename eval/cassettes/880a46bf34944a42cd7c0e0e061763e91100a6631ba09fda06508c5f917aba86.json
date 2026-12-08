@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not contain SBA Communications' current assets or current liabilities for fiscal year 2023, so the current ratio cannot be calculated from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Financial covenant terms of the Senior Credit Agreement (Consolidated Net Debt to Annualized Borrower EBITDA not to exceed 6.5 times; Annualized Borrower EBITDA to Annualized Cash Interest Expense of at least 2.0 times)",
+        "Revolving Credit Facility terms and the 2024 and 2018 Term Loan terms",
+        "Adjusted EBITDA change commentary for 2023 and 2024"
+      ],
+      "missing": [
+        "Total current assets as of December 31, 2023",
+        "Total current liabilities as of December 31, 2023",
+        "Balance sheet figures from the XBRL financial data for fiscal year 2023"
+      ],
+      "reason": "None of the passages report total current assets or total current liabilities for fiscal year 2023, so the current ratio cannot be computed."
+    }
+  },
+  "request_key": "880a46bf34944a42cd7c0e0e061763e91100a6631ba09fda06508c5f917aba86",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000896030",
+    "input_tokens": 14824,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 532
+  }
+}

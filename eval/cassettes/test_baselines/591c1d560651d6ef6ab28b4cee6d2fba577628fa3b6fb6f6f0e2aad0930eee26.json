@@ -1,0 +1,37 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cigna's FY2021 quick ratio was about 0.74. Using total current assets of $36,134 million less inventories of $3,722 million gives $32,412 million, divided by total current liabilities of $43,572 million [2].",
+    "caveats": [
+      "Total current assets for 2021 include $10,057 million of assets of businesses held for sale [2]."
+    ],
+    "claims": [
+      {
+        "display": "0.74",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001739940-22-000007#8#0011",
+          "quote": "Total current liabilities | 43,572 | 36,022",
+          "type": "chunk"
+        },
+        "text": "Cigna Group's quick ratio for fiscal year 2021, calculated as (current assets minus inventory) divided by current liabilities, was approximately 0.74.",
+        "unit": "ratio",
+        "value": "0.7439"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "591c1d560651d6ef6ab28b4cee6d2fba577628fa3b6fb6f6f0e2aad0930eee26",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000865035",
+    "input_tokens": 12559,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 879
+  }
+}

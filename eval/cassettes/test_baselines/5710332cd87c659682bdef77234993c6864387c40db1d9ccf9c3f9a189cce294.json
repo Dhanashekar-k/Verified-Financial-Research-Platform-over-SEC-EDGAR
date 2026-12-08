@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the figures needed to compute ServiceNow's capital expenditure intensity for fiscal 2021. The ServiceNow passages are stock performance tables only, and none gives ServiceNow capital expenditures or revenue.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "ServiceNow, Inc. appears only in cumulative total-return stock performance tables [1][2][4][5][6][7], which contain no capital expenditure or revenue figures."
+      ],
+      "missing": [
+        "ServiceNow, Inc.'s FY2021 total capital expenditures",
+        "ServiceNow, Inc.'s FY2021 total revenue"
+      ],
+      "reason": "No passage gives ServiceNow, Inc.'s FY2021 capital expenditures or total revenue, so intensity (capex divided by revenue) cannot be computed."
+    }
+  },
+  "request_key": "5710332cd87c659682bdef77234993c6864387c40db1d9ccf9c3f9a189cce294",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000532235",
+    "input_tokens": 7633,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 533
+  }
+}

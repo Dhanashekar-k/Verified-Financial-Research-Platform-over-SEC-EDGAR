@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities rose by {c1} from fiscal 2020 to fiscal 2021 [1]. The filing text states that operating cash flow was 152 percent higher than the prior year [2].",
+    "caveats": [
+      "The dollar change is computed from the fiscal 2021 and fiscal 2020 values in the filing's sources and uses table, which are stated in millions; the 152 percent figure is read from the filing text, not from XBRL.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0001784031-22-000009#7#0042",
+              "fact_id": null,
+              "number": "3,496",
+              "quote": "Net cash provided by operating activities | $3,496 | $1,388 | $2,867",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001784031-22-000009#7#0042",
+              "fact_id": null,
+              "number": "1,388",
+              "quote": "Net cash provided by operating activities | $3,496 | $1,388 | $2,867",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Net cash provided by operating activities rose by {c1} from fiscal 2020 to fiscal 2021.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001784031-22-000009#7#0003",
+          "quote": "which was $2.1 billion or 152 percent higher than the prior year",
+          "type": "chunk"
+        },
+        "text": "The filing text states that operating cash flow was 152 percent higher than the prior year.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "108a472478d0a6bceb0cbd86c874d74351b45a7421e88abeaffdc97720ad1eea",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001386130",
+    "input_tokens": 14076,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2642
+  }
+}

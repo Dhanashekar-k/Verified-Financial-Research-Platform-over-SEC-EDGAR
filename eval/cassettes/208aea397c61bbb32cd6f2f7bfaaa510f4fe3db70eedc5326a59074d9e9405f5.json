@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give American Tower's capital expenditures for Q4 2023. The passages report annual figures only.",
+    "caveats": [
+      "The 2023 annual capex figures in the AFFO table were not used because their scale is not declared in the passage and they are not quarterly."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Annual 2023 capital improvement capital expenditures and corporate capital expenditures appear in the AFFO reconciliation table of the 2023 Form 10-K (Year Ended December 31, 2023 vs 2022).",
+        "The 2024 Form 10-K gives 2024 capital expenditures in total, not for Q4 2023."
+      ],
+      "missing": [
+        "Quarterly (Q4 2023) capital expenditure figures from the Q4 2023 filing or quarterly XBRL data."
+      ],
+      "reason": "No passage gives American Tower's capital expenditures for the fourth quarter of 2023; the only 2023 capex figures are annual."
+    }
+  },
+  "request_key": "208aea397c61bbb32cd6f2f7bfaaa510f4fe3db70eedc5326a59074d9e9405f5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000875930",
+    "input_tokens": 12762,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 864
+  }
+}

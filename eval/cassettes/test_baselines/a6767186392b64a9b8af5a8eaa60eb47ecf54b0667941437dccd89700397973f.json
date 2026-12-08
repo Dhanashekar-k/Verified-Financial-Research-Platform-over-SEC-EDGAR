@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Nike's FY2021 inventory turnover is approximately 3.46. This divides FY2021 cost of sales of $24,576 million [5] by average inventory of $7,110.5 million, which is the mean of FY2021 inventories of $6,854 million and FY2020 inventories of $7,367 million [7].",
+    "caveats": [
+      "Average inventory uses only the beginning and end of FY2021 balances, as the question defines it, rather than the quarterly averages Nike uses in its own ratio definitions."
+    ],
+    "claims": [
+      {
+        "display": "3.46",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p59#0000",
+          "quote": "Cost of sales | 24,576 | 21,162 | 21,643",
+          "type": "chunk"
+        },
+        "text": "Nike's FY2021 inventory turnover ratio is approximately 3.46 (FY2021 cost of sales of 24,576 divided by average inventory of 7,110.5).",
+        "unit": "ratio",
+        "value": "3.46"
+      },
+      {
+        "display": "$24,576 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p59#0000",
+          "quote": "Cost of sales | 24,576 | 21,162 | 21,643",
+          "type": "chunk"
+        },
+        "text": "Nike's FY2021 cost of sales was $24,576 million.",
+        "unit": "USD millions",
+        "value": "24576"
+      },
+      {
+        "display": "$6,854 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p61#0000",
+          "quote": "Inventories | 6,854 | 7,367",
+          "type": "chunk"
+        },
+        "text": "Nike's inventories were $6,854 million at May 31, 2021.",
+        "unit": "USD millions",
+        "value": "6854"
+      },
+      {
+        "display": "$7,367 million",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:NIKE_2021_10K#p61#0000",
+          "quote": "Inventories | 6,854 | 7,367",
+          "type": "chunk"
+        },
+        "text": "Nike's inventories were $7,367 million at May 31, 2020.",
+        "unit": "USD millions",
+        "value": "7367"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a6767186392b64a9b8af5a8eaa60eb47ecf54b0667941437dccd89700397973f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001157885",
+    "input_tokens": 14741,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1614
+  }
+}

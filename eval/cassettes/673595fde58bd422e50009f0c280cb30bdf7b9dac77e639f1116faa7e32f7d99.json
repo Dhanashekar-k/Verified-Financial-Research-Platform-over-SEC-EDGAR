@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not contain the figures needed to compute J.B. Hunt's fiscal 2023 debt-to-equity ratio.",
+    "caveats": [
+      "The question's measure could not be computed from XBRL facts; the passages do not supply the balance sheet amounts needed."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The filings describe senior notes, including $700 million of 3.875% notes due March 2026 and $250 million of 3.85% notes that matured in March 2024, but give no total debt balance for 2023.",
+        "The filings give 2023 cash flow totals: operating activities $1.74 billion, investing $1.69 billion, and financing $58 million."
+      ],
+      "missing": [
+        "Total debt (or total liabilities) as of December 31, 2023.",
+        "Total stockholders' equity as of December 31, 2023."
+      ],
+      "reason": "The passages give no 2023 total debt or stockholders' equity figure, so the debt-to-equity ratio cannot be determined from them."
+    }
+  },
+  "request_key": "673595fde58bd422e50009f0c280cb30bdf7b9dac77e639f1116faa7e32f7d99",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000949330",
+    "input_tokens": 14735,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 763
+  }
+}

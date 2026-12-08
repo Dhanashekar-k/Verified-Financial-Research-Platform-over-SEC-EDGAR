@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show a revenue decline in fiscal 2022. Total revenues rose 24.1% to $33.67 billion from $27.13 billion [1][2]. Revenue from home sales increased 25% to $31.8 billion, driven by an 11% increase in home deliveries and a 13% increase in the average sales price [3]. The filings describe a weaker market in the second half of 2022 and expect lower 2023 production, but they do not report a 2022 revenue drop.",
+    "caveats": [
+      "The question assumes a revenue drop, but the passages show revenue increased in fiscal 2022. The passages describe market deterioration in the second half of 2022 and lower expected 2023 production, which are not reported as causes of a 2022 revenue decline."
+    ],
+    "claims": [
+      {
+        "display": "$33.67 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001628280-23-001606#8#0009",
+          "quote": "Total revenues | 33,671,010 | 27,130,676 | 22,488,854",
+          "type": "chunk"
+        },
+        "text": "Lennar's total revenues were $33,671,010 thousand in fiscal 2022, up from $27,130,676 thousand in fiscal 2021.",
+        "unit": "USD thousands",
+        "value": "33671010"
+      },
+      {
+        "display": "24.1%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-001606#8#0009",
+          "quote": "Total revenues | 33,671,010 | 27,130,676 | 22,488,854",
+          "type": "chunk"
+        },
+        "text": "Total revenues grew about 24.1% from fiscal 2021 to fiscal 2022.",
+        "unit": "percent",
+        "value": "24.1"
+      },
+      {
+        "display": "25%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-001606#7#0009",
+          "quote": "Revenues from home sales increased 25% in the year ended November 30, 2022 to $31.8 billion from $25.3 billion in the year ended November 30, 2021.",
+          "type": "chunk"
+        },
+        "text": "Revenues from home sales increased 25% in the year ended November 30, 2022, to $31.8 billion from $25.3 billion.",
+        "unit": "percent",
+        "value": "25"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001628280-23-001606#7#0009",
+          "quote": "Revenues were higher primarily due to an 11% increase in the number of home deliveries and a 13% increase in the average sales price.",
+          "type": "chunk"
+        },
+        "text": "Home sales revenue rose mainly because of an 11% increase in home deliveries and a 13% increase in the average sales price.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "cab9cf3401e1d9710db90d00883ae71450a5e808609f81f3fbd8f9a9e819953a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.028008675",
+    "input_tokens": 100538,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2230
+  }
+}

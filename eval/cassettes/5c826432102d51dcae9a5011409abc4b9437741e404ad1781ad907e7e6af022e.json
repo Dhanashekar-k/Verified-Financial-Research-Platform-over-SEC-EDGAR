@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not state Target Corp's research and development expense for fiscal 2020. No passage gives an R&D figure, and no XBRL fact for it was found.",
+    "caveats": [
+      "No ResearchAndDevelopmentExpense fact exists in the XBRL data for FY2020."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The passages cover stock performance graphs, dividends per share, fiscal year definitions, and the FY2020 consolidated financial statements.",
+        "Note 4 of the FY2020 filing describes how cost of sales and SG&A expenses are classified, but gives no R&D amount.",
+        "The MD&A gives the FY2020 SG&A expense rate (19.9 percent) and gross margin rate (28.4 percent), but no R&D figure."
+      ],
+      "missing": [
+        "A ResearchAndDevelopmentExpense XBRL fact for FY2020, or a passage stating Target's research and development expense for fiscal 2020."
+      ],
+      "reason": "No claim in the material addresses Target's research and development expense for fiscal 2020."
+    }
+  },
+  "request_key": "5c826432102d51dcae9a5011409abc4b9437741e404ad1781ad907e7e6af022e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001099630",
+    "input_tokens": 18741,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 563
+  }
+}

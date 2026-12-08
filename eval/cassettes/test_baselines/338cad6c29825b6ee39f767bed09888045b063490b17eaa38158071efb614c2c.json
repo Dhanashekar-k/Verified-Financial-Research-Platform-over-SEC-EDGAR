@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yum! Brands' capital expenditure intensity in fiscal 2023 was about 4.03%, calculated as capital spending of $285 million [11] divided by total revenues of $7,076 million [5].",
+    "caveats": [
+      "Capital expenditure intensity is computed here as capital spending divided by total revenues; the passages do not state this ratio directly."
+    ],
+    "claims": [
+      {
+        "display": "4.03%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001041061-24-000011#8#0010",
+          "quote": "Capital spending | (285) | (279) | (230)",
+          "type": "chunk"
+        },
+        "text": "Capital expenditure intensity of Yum! Brands in fiscal 2023 was about 4.03% (capital spending divided by total revenues).",
+        "unit": "percent",
+        "value": "4.03"
+      },
+      {
+        "display": "$285 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001041061-24-000011#8#0010",
+          "quote": "Capital spending | (285) | (279) | (230)",
+          "type": "chunk"
+        },
+        "text": "Yum! Brands' capital spending in fiscal 2023 was $285 million.",
+        "unit": "USD millions",
+        "value": "285"
+      },
+      {
+        "display": "$7,076 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001041061-24-000011#8#0007",
+          "quote": "Total revenues | 7,076 | 6,842 | 6,584",
+          "type": "chunk"
+        },
+        "text": "Yum! Brands' total revenues in fiscal 2023 were $7,076 million.",
+        "unit": "USD millions",
+        "value": "7076"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "338cad6c29825b6ee39f767bed09888045b063490b17eaa38158071efb614c2c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000979585",
+    "input_tokens": 13615,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1126
+  }
+}

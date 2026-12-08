@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Cencora's selling, general and administrative expenses for fiscal 2020. The only Cencora passages ([1], [2], [3]) are stock performance graph tables, which contain no SG&A figures. The SG&A figures in the other passages belong to other companies, and none is identified as Cencora.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cencora, Inc. appears only in stock performance graph tables [1][2][3], which report indexed total shareholder returns, not SG&A.",
+        "Other SG&A tables in the passages (for example [10] and [18]) do not name Cencora."
+      ],
+      "missing": [
+        "Cencora's consolidated income statement or MD&A for the fiscal year ended September 30, 2020, showing selling, general and administrative expenses."
+      ],
+      "reason": "The passages contain no Cencora SG&A figure for fiscal 2020. The Cencora passages are stock performance graph tables only, and the SG&A figures in the remaining passages are not attributed to Cencora."
+    }
+  },
+  "request_key": "e54d367a556355bd694e0f5334766377af17076d26f2d149955faf8872cdc4fb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000441735",
+    "input_tokens": 4898,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 718
+  }
+}

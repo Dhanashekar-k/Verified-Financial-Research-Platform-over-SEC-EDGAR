@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Kraft Heinz's FY2019 inventory turnover ratio is {c1} [1], calculated as FY2019 cost of products sold divided by the average of inventories at December 29, 2018 and December 28, 2019 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Inventory figures are year-end balances from the consolidated balance sheet; the average uses December 28, 2019 (FY2019) and December 29, 2018 (FY2018) inventories",
+      "The result is computed from figures in millions and is not rounded by the model"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1 / ((x2 + x3) / 2)",
+          "inputs": [
+            {
+              "chunk_id": "fb:KRAFTHEINZ_2019_10K#p50#0000",
+              "fact_id": null,
+              "number": "16,830",
+              "quote": "Cost of products sold | 16,830",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:KRAFTHEINZ_2019_10K#p52#0000",
+              "fact_id": null,
+              "number": "2,721",
+              "quote": "Inventories | 2,721 | 2,667",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:KRAFTHEINZ_2019_10K#p52#0000",
+              "fact_id": null,
+              "number": "2,667",
+              "quote": "Inventories | 2,721 | 2,667",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2019 inventory turnover ratio: {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "90550f42667a58a52f97d61afca134cd7ac9b46e5960f3cfd8b0d023abc94300",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001712230",
+    "input_tokens": 25213,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1719
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Seagate Technology Holdings plc's return on assets for fiscal year 2023 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-6.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5282787296406975773 / ((f:3752617436919693736 + f:6663522358027204942) / 2)",
+          "fact_ids": [
+            5282787296406975773,
+            3752617436919693736,
+            6663522358027204942
+          ],
+          "type": "expr"
+        },
+        "text": "Return on assets for Seagate Technology Holdings plc in FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "-0.06412121212121212121212121212"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f1702c2d119c4dc191197780c698a68374055997e5c1606b55d7934e582682f9",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000167880",
+    "input_tokens": 296,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 525
+  }
+}

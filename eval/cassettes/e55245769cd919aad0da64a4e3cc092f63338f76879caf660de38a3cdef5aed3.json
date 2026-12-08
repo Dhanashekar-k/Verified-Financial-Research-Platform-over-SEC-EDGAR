@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "NextEra Energy Inc's debt-to-assets ratio for fiscal year 2022 was {c1} [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "38.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:751441746574078875 + f:6226442370157781300) / f:-8147222784705705944",
+          "fact_ids": [
+            751441746574078875,
+            6226442370157781300,
+            -8147222784705705944
+          ],
+          "type": "expr"
+        },
+        "text": "NextEra Energy Inc debt-to-assets ratio, FY2022: {c1}",
+        "unit": "ratio",
+        "value": "0.3893981816465850819517412779"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e55245769cd919aad0da64a4e3cc092f63338f76879caf660de38a3cdef5aed3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000166280",
+    "input_tokens": 299,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 518
+  }
+}

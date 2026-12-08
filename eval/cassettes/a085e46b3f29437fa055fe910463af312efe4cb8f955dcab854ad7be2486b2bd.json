@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Boeing's effective income tax rate for FY2022 is reported in [1], and its FY2021 rate is reported in [2]. The FY2022 rate is negative, while the FY2021 rate was positive, so the rate fell sharply year over year.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The FY2021 rate of 14.8% is the same in the FY2021 and FY2022 filings."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:BOEING_2022_10K#p24#0000",
+          "quote": "Effective income tax rate | (0.6) %",
+          "type": "chunk"
+        },
+        "text": "Effective income tax rate for 2022 was (0.6) %",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000012927-22-000010#7#0006",
+          "quote": "Effective income tax rate | 14.8%",
+          "type": "chunk"
+        },
+        "text": "Effective income tax rate for 2021 was 14.8%",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a085e46b3f29437fa055fe910463af312efe4cb8f955dcab854ad7be2486b2bd",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002035230",
+    "input_tokens": 29623,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2129
+  }
+}

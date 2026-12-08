@@ -1,0 +1,59 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Martin Marietta's income tax expense declined by 13.6% from Q3 FY2023 to Q3 FY2024, as originally reported [1]. In dollar terms, the change was -$14.9 million [2]. Both figures use the values as originally filed, and both quarters were later restated.",
+    "caveats": [
+      "Growth is measured from Q3 FY2023 to Q3 FY2024.",
+      "Income tax expense for Q3 FY2024 was later restated; the figures used are as originally filed and the restated values are not stated here.",
+      "Income tax expense for Q3 FY2023 was later restated; the figures used are as originally filed and the restated values are not stated here."
+    ],
+    "claims": [
+      {
+        "display": "-13.6%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-155792916475853351 - f:1500641659805206596) / f:1500641659805206596",
+          "fact_ids": [
+            -155792916475853351,
+            1500641659805206596
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense changed by -13.6% from Q3 FY2023 to Q3 FY2024 (as originally reported).",
+        "unit": "ratio",
+        "value": "-0.1355777979981801637852593267"
+      },
+      {
+        "display": "-$14.9 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-155792916475853351 - f:1500641659805206596",
+          "fact_ids": [
+            -155792916475853351,
+            1500641659805206596
+          ],
+          "type": "expr"
+        },
+        "text": "Income tax expense changed by -$14.9 million from Q3 FY2023 to Q3 FY2024 (as originally reported).",
+        "unit": "USD",
+        "value": "-14900000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "00ade7d3a37f642ed77f86a50bcfad1402a31783ed329778893be698dd379b31",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000428935",
+    "input_tokens": 1133,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1414
+  }
+}

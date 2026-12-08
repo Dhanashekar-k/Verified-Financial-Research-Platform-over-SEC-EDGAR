@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Ulta Beauty's capital expenditures in fiscal 2021 totaled $172 million, according to the capital expenditure table [24]. The same table lists $73 million for new, remodeled, and relocated stores, $16 million for merchandising and refreshed stores, $37 million for information technology systems, $23 million for supply chain, and $23 million for store maintenance and other.",
+    "caveats": [
+      "The table is titled 'Budget' and is presented in millions; the fiscal 2021 column is the one used here."
+    ],
+    "claims": [
+      {
+        "display": "$172 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001558370-22-004330#7#0023",
+          "quote": "Total | $425 | $172 | $152 | $299",
+          "type": "chunk"
+        },
+        "text": "Ulta Beauty's total capital expenditures in fiscal 2021 were $172 million.",
+        "unit": "USD millions",
+        "value": "172"
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-22-004330#7#0023",
+          "quote": "Merchandising and Refreshed Stores | 30 | 16 | 14 | 29",
+          "type": "chunk"
+        },
+        "text": "Fiscal 2021 capital expenditures were spread across new, remodeled, and relocated stores, merchandising and refreshed stores, information technology systems, supply chain, and store maintenance and other.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ab0bed641f8c52a70bc273a192e570a1451b31f7e29d93d2f3d8f007bd3d1209",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001143035",
+    "input_tokens": 17964,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 910
+  }
+}

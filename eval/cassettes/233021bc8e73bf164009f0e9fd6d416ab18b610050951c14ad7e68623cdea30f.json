@@ -1,0 +1,46 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'accounts receivable' as accounts receivable, net.",
+      "The catalog holds one receivables figure per year, so the as-first-filed and restated amounts are searched in the filing text."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "Roper Technologies"
+      }
+    ],
+    "intent": "hybrid",
+    "metrics": [
+      "receivables"
+    ],
+    "narrative_topics": [
+      "restatement of accounts receivable",
+      "as originally reported versus restated receivables"
+    ],
+    "needs_clarification": null,
+    "operation": "value",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": [
+      "8"
+    ]
+  },
+  "request_key": "233021bc8e73bf164009f0e9fd6d416ab18b610050951c14ad7e68623cdea30f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000207545",
+    "input_tokens": 45,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 700
+  }
+}

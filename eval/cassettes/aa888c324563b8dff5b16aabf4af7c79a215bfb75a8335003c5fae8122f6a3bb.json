@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In fiscal 2022, U.S. sales grew 3.0% [1] while international sales declined 0.6% [2], so U.S. sales growth was positive and international sales growth was negative.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are as reported in the 2022 Form 10-K MD&A; no XBRL-computed growth figure was available for this comparison"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#7#0004",
+          "quote": "This represents increases of 3.0% in 2022 and 9.3% in 2021.",
+          "type": "chunk"
+        },
+        "text": "U.S. sales increased 3.0% in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000200406-23-000016#7#0004",
+          "quote": "This represents a decrease of 0.6% in 2022 and an increase of 18.2% in 2021.",
+          "type": "chunk"
+        },
+        "text": "International sales decreased 0.6% in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aa888c324563b8dff5b16aabf4af7c79a215bfb75a8335003c5fae8122f6a3bb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001294680",
+    "input_tokens": 14177,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2256
+  }
+}

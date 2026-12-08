@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a ranking. They contain no fiscal 2023 SG&A figures for Genuine Parts, TE Connectivity, or Cardinal Health, and the Henry Schein income statement passage [13] has its figures blanked out, so no Henry Schein SG&A number can be read from it.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Henry Schein's FY2023 consolidated statement of income lists a Selling, general and administrative line, but its amounts are not present in passage [13]."
+      ],
+      "missing": [
+        "Fiscal 2023 SG&A expense for Henry Schein, Inc. with its amount stated",
+        "Fiscal 2023 SG&A expense for Genuine Parts Co",
+        "Fiscal 2023 SG&A expense for TE Connectivity plc",
+        "Fiscal 2023 SG&A expense for Cardinal Health, Inc.",
+        "Filings or income statements from these companies for fiscal 2023"
+      ],
+      "reason": "The passages lack fiscal 2023 selling, general and administrative expense figures for all four companies. Henry Schein's FY2023 income statement [13] shows only labels, with no amounts, and no passage covers Genuine Parts, TE Connectivity, or Cardinal Health."
+    }
+  },
+  "request_key": "0e0827e071a44019659b4160a0fc2f2825004eb214117dd680627925f05ba4e6",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001015185",
+    "input_tokens": 17112,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 569
+  }
+}

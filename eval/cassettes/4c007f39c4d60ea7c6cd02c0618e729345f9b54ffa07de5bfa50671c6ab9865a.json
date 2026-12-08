@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "As first filed in the FY2022 10-K, CVS total liabilities at December 31, 2022 were {c1} [1]. As later restated (shown as the 2022 comparative in the FY2023 10-K), they were {c2} [2]. The restatement lowered the figure by about $454 million.",
+    "caveats": [
+      "The restated figure is the latest restated value for FY2022 total liabilities, taken from the restatement note's latest provenance.",
+      "The FY2022 figure as first filed is the one used in the primary result; the restatement is described in the Impact of Change in Accounting Policy table."
+    ],
+    "claims": [
+      {
+        "display": "$157.0 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-8055212299472084244",
+          "fact_ids": [
+            -8055212299472084244
+          ],
+          "type": "expr"
+        },
+        "text": "CVS total liabilities at FY2022 year end, as first filed, were {c1}.",
+        "unit": "USD",
+        "value": "156960000000.0000"
+      },
+      {
+        "display": "$156.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-1258525180568687960",
+          "fact_ids": [
+            -1258525180568687960
+          ],
+          "type": "expr"
+        },
+        "text": "CVS total liabilities at FY2022 year end, as later restated, were {c2}.",
+        "unit": "USD",
+        "value": "156506000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4c007f39c4d60ea7c6cd02c0618e729345f9b54ffa07de5bfa50671c6ab9865a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001067830",
+    "input_tokens": 14070,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1370
+  }
+}

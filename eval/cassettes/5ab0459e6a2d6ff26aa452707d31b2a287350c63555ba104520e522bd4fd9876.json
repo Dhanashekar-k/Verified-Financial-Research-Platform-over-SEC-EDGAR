@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "On the figures in the filing text, AMD's FY2015 depreciation and amortization margin (cash flow statement D&A divided by net revenue, fiscal year ended December 26, 2015) is {c1} [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "D&A of $167 million is from the FY2015 consolidated statement of cash flows; net revenue of $3,991 million is from the Item 6 selected financial data",
+      "no XBRL facts were available for D&A or revenue"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 / x2 * 100",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMD_2015_10K#p60#0000",
+              "fact_id": null,
+              "number": "167",
+              "quote": "Depreciation and amortization | 167",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:AMD_2015_10K#p34#0000",
+              "fact_id": null,
+              "number": "3,991",
+              "quote": "3,991",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2015 D&A margin: cash flow statement depreciation and amortization as a percentage of net revenue, {c1}",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5ab0459e6a2d6ff26aa452707d31b2a287350c63555ba104520e522bd4fd9876",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001284980",
+    "input_tokens": 15933,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1866
+  }
+}

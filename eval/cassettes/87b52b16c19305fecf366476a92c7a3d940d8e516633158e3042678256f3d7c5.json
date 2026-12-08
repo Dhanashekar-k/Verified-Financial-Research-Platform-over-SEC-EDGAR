@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Best Buy's fiscal 2022 10-K says estimating how much vendor funding to recognize in earnings or defer as an offset to inventory requires judgment about classifying the type of funding received and estimating the purchases-based portion to recognize in cost of sales each period, using inventory turn by product category and actual sell-through [1]. A 10% change in the vendor funding deferral as of January 29, 2022 would have affected net earnings by approximately $35 million in fiscal 2022 [2].",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "The sensitivity is stated as approximately $35 million and applies to the deferral as of January 29, 2022."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "These estimates require a detailed analysis of complex factors, including (1) proper classification of the type of funding received; and (2) the methodology to estimate the portion of purchases-based funding that should be recognized in cost of sales in each period, which considers factors such as inventory turn by product category and actual sell-through of inventory.",
+          "type": "chunk"
+        },
+        "text": "The judgments are the classification of the type of funding received, and the methodology to estimate the portion of purchases-based funding to recognize in cost of sales each period, which considers inventory turn by product category and actual sell-through of inventory.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000764478-22-000008#7#0041",
+          "quote": "A 10% change in our vendor funding deferral as of January 29, 2022, would have affected net earnings by approximately $35 million in fiscal 2022",
+          "type": "chunk"
+        },
+        "text": "A 10% change in the vendor funding deferral as of January 29, 2022 would have affected net earnings by approximately $35 million in fiscal 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "87b52b16c19305fecf366476a92c7a3d940d8e516633158e3042678256f3d7c5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001371080",
+    "input_tokens": 16505,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2096
+  }
+}

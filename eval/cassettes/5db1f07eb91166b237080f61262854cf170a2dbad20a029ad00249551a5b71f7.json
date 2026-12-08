@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Jacobs Solutions' interest expense went up by 106.3% from Q1 FY2022 to Q1 FY2023 [1], an increase of $20.7 million [2].",
+    "caveats": [
+      "Growth is measured from Q1 FY2022."
+    ],
+    "claims": [
+      {
+        "display": "106.3%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:9045167778687894014 - f:-4308394484281524527) / f:-4308394484281524527",
+          "fact_ids": [
+            9045167778687894014,
+            -4308394484281524527
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense growth from Q1 FY2022 to Q1 FY2023 was 106.3%.",
+        "unit": "ratio",
+        "value": "1.063059816740450942036446000"
+      },
+      {
+        "display": "$20.7 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:9045167778687894014 - f:-4308394484281524527",
+          "fact_ids": [
+            9045167778687894014,
+            -4308394484281524527
+          ],
+          "type": "expr"
+        },
+        "text": "Interest expense change from Q1 FY2022 to Q1 FY2023 was an increase of $20.7 million.",
+        "unit": "USD",
+        "value": "20651000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "5db1f07eb91166b237080f61262854cf170a2dbad20a029ad00249551a5b71f7",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000253435",
+    "input_tokens": 633,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 812
+  }
+}

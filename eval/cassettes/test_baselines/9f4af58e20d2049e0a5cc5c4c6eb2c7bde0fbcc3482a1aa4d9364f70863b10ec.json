@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not identify Weyerhaeuser Co, so I cannot determine its gross profit trend from fiscal 2021 to fiscal 2023. The passages that include gross profit figures for fiscal 2021 to 2023 belong to other companies.",
+    "caveats": [
+      "Passage numbers and chunk identifiers were not checked against any company name because none is given."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passages [1] and [2] show gross profit of $4,492,340 thousand in 2022 and $3,608,565 thousand in 2021 for a company not named in the passages.",
+        "Passage [5] shows gross profit of $5,609,405 thousand in 2023 for the same unnamed company.",
+        "Passage [19] describes gross profit of $2.1 billion in fiscal 2021, decreasing $33 million from fiscal 2020, for a company not named in the passages."
+      ],
+      "missing": [
+        "Weyerhaeuser Co 10-K or 10-Q passages reporting gross profit (or the figures needed to compute it, such as net sales and cost of sales) for fiscal 2021, 2022 and 2023."
+      ],
+      "reason": "None of the numbered passages name Weyerhaeuser Co or contain its gross profit figures for fiscal 2021, 2022 and 2023, so the requested trend cannot be determined without guessing the company."
+    }
+  },
+  "request_key": "9f4af58e20d2049e0a5cc5c4c6eb2c7bde0fbcc3482a1aa4d9364f70863b10ec",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000553685",
+    "input_tokens": 6447,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 856
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Interest expense, net increased 54.7% from fiscal 2022 to fiscal 2023 [1], according to the filing's results-of-operations table, which is read from the filing text rather than XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "The table reports 'Interest expense, net', which may differ from the XBRL 'Interest expense' line (211,273 thousand in fiscal 2022 and 326,781 thousand in fiscal 2023 in the 10-K financial statements).",
+      "Fiscal 2022 was a 53-week accounting period."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001558370-25-003413#7#0011",
+          "quote": "Interest expense, net | 274.3 | 326.8 | 211.3 | (52.5) | (16.1) | 115.5 | 54.7",
+          "type": "chunk"
+        },
+        "text": "Interest expense, net increased 54.7% from fiscal 2022 to fiscal 2023.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "42682c84fae328dd1d48ed450ac0f8d01424a6d30e5b4154bc956171c69935ff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001739030",
+    "input_tokens": 26839,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1501
+  }
+}

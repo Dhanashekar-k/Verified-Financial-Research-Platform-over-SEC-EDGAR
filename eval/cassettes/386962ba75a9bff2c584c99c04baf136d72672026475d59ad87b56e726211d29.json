@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Water Works' FY2021 unadjusted EBITDA is {c3} USD millions. This is operating income of {c1} [1] plus depreciation and amortization of {c2} [2], computed in code [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$1.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-372678245787358813",
+          "fact_ids": [
+            -372678245787358813
+          ],
+          "type": "expr"
+        },
+        "text": "Operating income for FY2021 was {c1}.",
+        "unit": "USD",
+        "value": "1196000000.0000"
+      },
+      {
+        "display": "$636.0 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-4972603497769852205",
+          "fact_ids": [
+            -4972603497769852205
+          ],
+          "type": "expr"
+        },
+        "text": "Depreciation and amortization for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "636000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "(x1 + x2) / 1000000",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": -372678245787358813,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": -4972603497769852205,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Unadjusted EBITDA for FY2021 (operating income plus depreciation and amortization) was {c3} USD millions.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "386962ba75a9bff2c584c99c04baf136d72672026475d59ad87b56e726211d29",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000413580",
+    "input_tokens": 460,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1475
+  }
+}

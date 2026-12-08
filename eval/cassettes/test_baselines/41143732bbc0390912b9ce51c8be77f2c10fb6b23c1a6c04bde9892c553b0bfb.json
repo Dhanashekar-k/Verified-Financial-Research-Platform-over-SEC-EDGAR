@@ -1,0 +1,107 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "In FY2022, U.S. sales grew 3.0% reported, to $48,580 million, while international sales fell 0.6% reported, to $46,363 million [2]. On an operational basis, excluding currency, international sales grew 9.1%, versus 3.0% for the U.S. [2]. The reported gap was about 3.6 percentage points in favor of the U.S., but operationally international grew faster [2].",
+    "caveats": [
+      "Reported growth for international sales was reduced by unfavorable foreign exchange; the operational figure excludes this effect."
+    ],
+    "claims": [
+      {
+        "display": "$48,580 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p2",
+          "quote": "$48,580",
+          "type": "chunk"
+        },
+        "text": "U.S. full-year 2022 sales were $48,580 million.",
+        "unit": "USD millions",
+        "value": "48580"
+      },
+      {
+        "display": "3.0%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p2",
+          "quote": "3.0%",
+          "type": "chunk"
+        },
+        "text": "U.S. full-year 2022 reported sales grew 3.0% versus 2021.",
+        "unit": "percent",
+        "value": "3"
+      },
+      {
+        "display": "$46,363 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p2",
+          "quote": "46,363",
+          "type": "chunk"
+        },
+        "text": "International full-year 2022 sales were $46,363 million.",
+        "unit": "USD millions",
+        "value": "46363"
+      },
+      {
+        "display": "(0.6)%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p2",
+          "quote": "(0.6)%",
+          "type": "chunk"
+        },
+        "text": "International full-year 2022 reported sales declined 0.6% versus 2021.",
+        "unit": "percent",
+        "value": "-0.6"
+      },
+      {
+        "display": "9.1%",
+        "id": "c5",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p2",
+          "quote": "9.1",
+          "type": "chunk"
+        },
+        "text": "International full-year 2022 operational sales growth (excluding currency) was 9.1%.",
+        "unit": "percent",
+        "value": "9.1"
+      },
+      {
+        "display": "3.6 percentage points",
+        "id": "c6",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2022Q4_EARNINGS#p2",
+          "quote": "3.0%",
+          "type": "chunk"
+        },
+        "text": "The reported growth gap between U.S. (3.0%) and international (-0.6%) full-year 2022 sales was about 3.6 percentage points.",
+        "unit": "percent",
+        "value": "3.6"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "41143732bbc0390912b9ce51c8be77f2c10fb6b23c1a6c04bde9892c553b0bfb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002117335",
+    "input_tokens": 31215,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2157
+  }
+}

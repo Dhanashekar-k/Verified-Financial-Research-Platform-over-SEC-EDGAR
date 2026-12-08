@@ -1,0 +1,58 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Freeport-McMoRan's SG&A did not drop in 2022. The numeric results show it rose, growing {c1} [1] from FY2021, an increase of {c2} [2].",
+    "caveats": [
+      "Growth is measured from FY2021.",
+      "The provided passages do not explain why SG&A changed, so the reason for the movement is not covered by this material."
+    ],
+    "claims": [
+      {
+        "display": "9.7%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:3783078111723063045 - f:2207245702346739608) / f:2207245702346739608",
+          "fact_ids": [
+            3783078111723063045,
+            2207245702346739608
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A grew {c1} in FY2022 measured from FY2021.",
+        "unit": "ratio",
+        "value": "0.09660574412532637075718015666"
+      },
+      {
+        "display": "$37.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:3783078111723063045 - f:2207245702346739608",
+          "fact_ids": [
+            3783078111723063045,
+            2207245702346739608
+          ],
+          "type": "expr"
+        },
+        "text": "SG&A increased by {c2} from FY2021 to FY2022.",
+        "unit": "USD",
+        "value": "37000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "400441d879b8e6a9c68acaf32d86e1bfa0875470454eaaf5f851db97ee853b1a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001915030",
+    "input_tokens": 29734,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1626
+  }
+}

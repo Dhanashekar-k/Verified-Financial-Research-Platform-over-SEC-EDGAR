@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "IQVIA Holdings Inc. had the highest total current debt at the end of fiscal 2021 among the four companies, at $91.0 million [1]. Its cash and cash equivalents at the end of fiscal 2021 were $1.4 billion [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$91.0 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3192032830402804980",
+          "fact_ids": [
+            -3192032830402804980
+          ],
+          "type": "expr"
+        },
+        "text": "IQVIA Holdings Inc. total current debt at the end of FY2021 was $91.0 million, the highest of the four companies.",
+        "unit": "USD",
+        "value": "91000000.0000"
+      },
+      {
+        "display": "$1.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:2751950918771865040",
+          "fact_ids": [
+            2751950918771865040
+          ],
+          "type": "expr"
+        },
+        "text": "IQVIA Holdings Inc. cash and cash equivalents at the end of FY2021 were $1.4 billion.",
+        "unit": "USD",
+        "value": "1366000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f0e32864987ec2f4b5d9d4868f7788954c2720d4baa049c51c8e2d5bb5d95670",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000351885",
+    "input_tokens": 1652,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1002
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain noncurrent long-term debt for fiscal year 2021 for any of the four companies, so I cannot rank them. The IDEXX passage [4] describes a $1 billion revolving credit facility entered December 9, 2021, but gives no balance-sheet debt figure. The 3M passage [19] covers December 31, 2018, not fiscal 2021. Nothing in the passages covers AMD or McCormick.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "IDEXX entered a fourth amended and restated credit agreement on December 9, 2021 for a five-year unsecured revolving credit facility of $1 billion [4].",
+        "3M had approximately $435 million in commercial paper outstanding at December 31, 2018 and a total debt increase of $0.7 billion from December 31, 2017 [19]."
+      ],
+      "missing": [
+        "Fiscal 2021 balance-sheet noncurrent long-term debt for IDEXX Laboratories",
+        "Fiscal 2021 noncurrent long-term debt for Advanced Micro Devices",
+        "Fiscal 2021 noncurrent long-term debt for McCormick & Co",
+        "Fiscal 2021 noncurrent long-term debt for 3M Co"
+      ],
+      "reason": "The passages lack fiscal 2021 noncurrent long-term debt figures for IDEXX, AMD, McCormick and 3M, so the requested ordering cannot be determined."
+    }
+  },
+  "request_key": "1e943382ae897fcfc0cf3b1f33076de8f3c40630ce779c874ba75533d62d429a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000714135",
+    "input_tokens": 10181,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 751
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Coca-Cola's FY2021 cost of goods sold margin is 39.7%, calculated as COGS of $15,357 million divided by net operating revenues of $38,655 million [62].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$15,357 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2021_10K#p62",
+          "quote": "Cost of goods sold\n15,357 \n13,433",
+          "type": "chunk"
+        },
+        "text": "Cost of goods sold for FY2021 was $15,357 million.",
+        "unit": "USD millions",
+        "value": "15357"
+      },
+      {
+        "display": "$38,655 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2021_10K#p62",
+          "quote": "Net Operating Revenues\n$\n38,655",
+          "type": "chunk"
+        },
+        "text": "Net operating revenues for FY2021 were $38,655 million.",
+        "unit": "USD millions",
+        "value": "38655"
+      },
+      {
+        "display": "39.7%",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:COCACOLA_2021_10K#p62",
+          "quote": "Cost of goods sold\n15,357 \n13,433",
+          "type": "chunk"
+        },
+        "text": "Coca-Cola's FY2021 COGS as a percentage of net operating revenues is 39.7%.",
+        "unit": "percent",
+        "value": "39.7"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "40c32470812037bb43993b80eee423dfe1ccb72a5a697096bb513a2994c3a0d0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.060882925",
+    "input_tokens": 240590,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 519
+  }
+}

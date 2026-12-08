@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Henry Schein's operating cash flow decreased by 16.9% from FY2022 to FY2023 [1]. In dollar terms, the change over the same period was -$102.0 million [2].",
+    "caveats": [
+      "The percentage change is measured from FY2022 to FY2023."
+    ],
+    "claims": [
+      {
+        "display": "-16.9%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2581205759568011439 - f:-7918129757467276003) / f:-7918129757467276003",
+          "fact_ids": [
+            -2581205759568011439,
+            -7918129757467276003
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's operating cash flow changed by -16.9% from FY2022 to FY2023.",
+        "unit": "ratio",
+        "value": "-0.1694352159468438538205980066"
+      },
+      {
+        "display": "-$102.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2581205759568011439 - f:-7918129757467276003",
+          "fact_ids": [
+            -2581205759568011439,
+            -7918129757467276003
+          ],
+          "type": "expr"
+        },
+        "text": "Henry Schein's operating cash flow changed by -$102.0 million from FY2022 to FY2023.",
+        "unit": "USD",
+        "value": "-102000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1e8b28995826b1dcd549af7544a00b51832bf96abdc6ed4fd564e3dc0693c67a",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000267535",
+    "input_tokens": 610,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 873
+  }
+}

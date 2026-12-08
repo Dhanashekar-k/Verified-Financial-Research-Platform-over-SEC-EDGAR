@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Total assets rose by {c1} million from December 31, 2022 to December 31, 2023, an increase of {c2} [1][2]. The figures are read from the filing text, as reported in millions.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Total assets are stated in millions in the consolidated balance sheet; the change is computed from the 2023 and 2022 balance sheet figures in the fiscal 2023 Form 10-K."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0001396009-24-000006#7A#0010",
+              "fact_id": null,
+              "number": "14,545.7",
+              "quote": "Total assets | $ 14,545.7 | $ 14,234.6",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001396009-24-000006#7A#0010",
+              "fact_id": null,
+              "number": "14,234.6",
+              "quote": "Total assets | $ 14,545.7 | $ 14,234.6",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total assets increased by ${c1} million from December 31, 2022 to December 31, 2023.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2",
+          "inputs": [
+            {
+              "chunk_id": "0001396009-24-000006#7A#0010",
+              "fact_id": null,
+              "number": "14,545.7",
+              "quote": "Total assets | $ 14,545.7 | $ 14,234.6",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001396009-24-000006#7A#0010",
+              "fact_id": null,
+              "number": "14,234.6",
+              "quote": "Total assets | $ 14,545.7 | $ 14,234.6",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Total assets grew by {c2} from December 31, 2022 to December 31, 2023.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "15e1c7de7f9a7f23ca8715f23be7ced2fa40a370a02efb40884fac68515b01ff",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001920480",
+    "input_tokens": 26923,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2210
+  }
+}

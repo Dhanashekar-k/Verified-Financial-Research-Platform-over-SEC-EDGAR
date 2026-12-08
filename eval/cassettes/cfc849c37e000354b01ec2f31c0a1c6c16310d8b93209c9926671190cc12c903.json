@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not contain EchoStar's research and development expense for the third quarter of fiscal 2022.",
+    "caveats": [
+      "No figure was computed from XBRL for this measure; the question was checked against the passages only."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Full-year 2022 EBITDA and net income attributable to EchoStar common stock appear in the passages.",
+        "Full-year 2022 capital expenditures and total revenue appear in the passages."
+      ],
+      "missing": [
+        "Research and development expense for the third quarter of fiscal 2022, from the income statement or quarterly data in the filings."
+      ],
+      "reason": "No passage gives research and development expense for any period, and none gives a Q3 2022 figure."
+    }
+  },
+  "request_key": "cfc849c37e000354b01ec2f31c0a1c6c16310d8b93209c9926671190cc12c903",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000831830",
+    "input_tokens": 13790,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 482
+  }
+}

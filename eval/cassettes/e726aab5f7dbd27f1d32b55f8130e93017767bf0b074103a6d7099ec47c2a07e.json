@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Realty Income Corp's net cash provided by operating activities in FY2024 was $3.6 billion [1], compared with $3.0 billion for Humana Inc. [2]. Realty Income's figure exceeded Humana's by $607.3 million [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$3.6 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8621914723524498461",
+          "fact_ids": [
+            8621914723524498461
+          ],
+          "type": "expr"
+        },
+        "text": "Realty Income Corp's FY2024 net cash provided by operating activities was $3.6 billion.",
+        "unit": "USD",
+        "value": "3573276000.0000"
+      },
+      {
+        "display": "$3.0 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8013483707867175009",
+          "fact_ids": [
+            8013483707867175009
+          ],
+          "type": "expr"
+        },
+        "text": "Humana Inc's FY2024 net cash provided by operating activities was $3.0 billion.",
+        "unit": "USD",
+        "value": "2966000000.0000"
+      },
+      {
+        "display": "$607.3 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:8621914723524498461 - f:8013483707867175009",
+          "fact_ids": [
+            8621914723524498461,
+            8013483707867175009
+          ],
+          "type": "expr"
+        },
+        "text": "Realty Income Corp's FY2024 net cash provided by operating activities exceeded Humana Inc's by $607.3 million.",
+        "unit": "USD",
+        "value": "607276000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e726aab5f7dbd27f1d32b55f8130e93017767bf0b074103a6d7099ec47c2a07e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000280735",
+    "input_tokens": 644,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 919
+  }
+}

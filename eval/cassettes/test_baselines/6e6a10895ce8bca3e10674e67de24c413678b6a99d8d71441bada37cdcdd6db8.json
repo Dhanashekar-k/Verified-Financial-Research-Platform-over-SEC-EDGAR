@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Based on the passages, the largest 2022 liability shown is long-term debt, at $42,573 million as of December 31, 2022 [7]. The passages do not include the full balance sheet, so this is the largest of the liabilities they report rather than a confirmed balance sheet ranking. For comparison, total air traffic liability was $8,250 million at December 31, 2022 [22].",
+    "caveats": [
+      "The passages do not include the full consolidated balance sheet, so other liability line items may exist that are not shown here."
+    ],
+    "claims": [
+      {
+        "display": "$42,573 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000004962-23-000006#8#0101",
+          "quote": "Total Long-Term Debt | $42,573",
+          "type": "chunk"
+        },
+        "text": "Total long-term debt of American Express was $42,573 million as of December 31, 2022, the largest 2022 liability reported in the passages.",
+        "unit": "USD millions",
+        "value": "42573"
+      },
+      {
+        "display": "$8,250 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000092380-23-000010#8#0053",
+          "quote": "Total Air traffic liability | $8,250",
+          "type": "chunk"
+        },
+        "text": "Total air traffic liability was $8,250 million as of December 31, 2022.",
+        "unit": "USD millions",
+        "value": "8250"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6e6a10895ce8bca3e10674e67de24c413678b6a99d8d71441bada37cdcdd6db8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000734935",
+    "input_tokens": 6942,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1482
+  }
+}

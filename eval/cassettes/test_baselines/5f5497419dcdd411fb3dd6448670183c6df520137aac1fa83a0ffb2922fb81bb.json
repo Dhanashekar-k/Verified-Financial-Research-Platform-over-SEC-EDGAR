@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I can't compute this from the passages. None of them gives MGM's FY2022 Adjusted EBIT or FY2022 interest expense. Passage [8] reports 2022 interest expense of $529,519 thousand and Adjusted EBITDA of $2,122,399 thousand, but it does not name the company, so I can't tie it to MGM.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Passage [8] (FY2023 10-K, filer not named) reports 2022 interest expense of $529,519 thousand and 2022 Adjusted EBITDA of $2,122,399 thousand.",
+        "Passage [14] is MGM Resorts' FY2022 10-K but gives only segment revenue and Adjusted Property EBITDAR, not Adjusted EBIT or interest expense."
+      ],
+      "missing": [
+        "MGM Resorts' FY2022 Adjusted EBIT (or EBITDA) figure, stated for MGM",
+        "MGM Resorts' FY2022 annual interest expense",
+        "Passages from MGM's FY2022 10-K income statement or Adjusted EBITDA reconciliation that name the company"
+      ],
+      "reason": "The passages do not contain MGM's FY2022 Adjusted EBIT or FY2022 annual interest expense, and the only FY2022 interest figures found belong to an unnamed filer."
+    }
+  },
+  "request_key": "5f5497419dcdd411fb3dd6448670183c6df520137aac1fa83a0ffb2922fb81bb",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000975285",
+    "input_tokens": 13424,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1147
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not show a decline in Rollins Inc.'s revenue for fiscal 2020. Rollins' revenue rose 7.2% to $2.161 billion [4]. Residential pest control grew 13.4% and termite and ancillary revenue grew 9.6%, while commercial revenue fell 0.5% because COVID-19 government-driven shutdowns hurt commercial pest control [4]. The company also chose to forgo its normal mid-year price increase, which historically adds about 1.0% to annual revenue growth [4]. The passages contain no decline in Rollins' revenue, so the premise of the question does not match the filing shown.",
+    "caveats": [
+      "The question assumes a revenue decline, but the Rollins FY2020 passages show an increase. Other passages describing revenue declines in fiscal 2020 belong to other companies and were not used."
+    ],
+    "claims": [
+      {
+        "display": "$2.161 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Revenues for the year ended December 31, 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+          "type": "chunk"
+        },
+        "text": "Rollins' revenue for 2020 was $2.161 billion, an increase from $2.015 billion in 2019.",
+        "unit": "USD billions",
+        "value": "2.161"
+      },
+      {
+        "display": "7.2%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+          "type": "chunk"
+        },
+        "text": "Rollins' 2020 revenue increased 7.2% over 2019, so it did not decline.",
+        "unit": "percent",
+        "value": "7.2"
+      },
+      {
+        "display": "0.5%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Year over year commercial revenues were down 0.5% as commercial pest control was negatively impacted by the COVID-19 virus due to various levels of government-driven shutdowns.",
+          "type": "chunk"
+        },
+        "text": "Commercial revenue fell 0.5% year over year in 2020 because COVID-19 government-driven shutdowns hurt commercial pest control.",
+        "unit": "percent",
+        "value": "0.5"
+      },
+      {
+        "display": "13.4%",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "We experienced strong growth in residential pest control, increasing 13.4%, while termite and ancillary revenues grew 9.6%.",
+          "type": "chunk"
+        },
+        "text": "Residential pest control revenue grew 13.4% in 2020.",
+        "unit": "percent",
+        "value": "13.4"
+      },
+      {
+        "display": null,
+        "id": "c5",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "During 2020, the Company chose to forgo the normal mid-year price increase, which historically contributes approximately 1.0% to our annual revenue growth.",
+          "type": "chunk"
+        },
+        "text": "Rollins chose to forgo its normal mid-year price increase in 2020, which historically contributes about 1.0% to annual revenue growth.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4e298f2bb9a331fd2a58643ed76c9ccb9c9d0003ac27feda5c646dea71d3e139",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001208085",
+    "input_tokens": 12510,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2261
+  }
+}

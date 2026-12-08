@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes. PayPal had positive working capital for FY2022, at {c1}. Working capital is a relevant measure here because it compares current assets with current liabilities, although for a payments company the balance sheet also holds customer funds, so read it with care. The FY2022 total current assets were later restated to {c2}, and total current liabilities were later restated to {c3}. The working capital figure above uses the originally filed amounts.[1][2][3]",
+    "caveats": [
+      "Working capital uses total current assets and total current liabilities for FY2022 as originally filed; both were later restated."
+    ],
+    "claims": [
+      {
+        "display": "$12.4 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-1431535013380131339 - f:-1866664770158221383",
+          "fact_ids": [
+            -1431535013380131339,
+            -1866664770158221383
+          ],
+          "type": "expr"
+        },
+        "text": "PayPal's working capital for FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "12416000000.0000"
+      },
+      {
+        "display": "$57.4 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:528768186293635288",
+          "fact_ids": [
+            528768186293635288
+          ],
+          "type": "expr"
+        },
+        "text": "Total current assets for FY2022, as later restated, were {c2}.",
+        "unit": "USD",
+        "value": "57424000000.0000"
+      },
+      {
+        "display": "$45.0 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:2838843296118588367",
+          "fact_ids": [
+            2838843296118588367
+          ],
+          "type": "expr"
+        },
+        "text": "Total current liabilities for FY2022, as later restated, were {c3}.",
+        "unit": "USD",
+        "value": "45008000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "6c247bc8244c9182c72386717bd8c4ecdbe70e9426775e9ddad9e5eb79caf018",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000419780",
+    "input_tokens": 604,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1471
+  }
+}

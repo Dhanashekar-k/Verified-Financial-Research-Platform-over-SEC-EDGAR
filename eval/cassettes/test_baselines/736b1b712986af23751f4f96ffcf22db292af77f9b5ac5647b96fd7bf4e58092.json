@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Assuming the same two companies, FY2021 net income was $21,979 million for Pfizer [4] and $744,845 thousand for IDEXX [14]. Baxter's FY2021 figures are not in the passages.",
+    "caveats": [
+      "The question 'the year before' was read as FY2021, relative to FY2022 in the earlier exchange. The companies are assumed to be the same as before, and Baxter's figures are not in the passages."
+    ],
+    "claims": [
+      {
+        "display": "$21,979 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000078003-24-000039#8#0008",
+          "quote": "Net income attributable to Pfizer Inc. common shareholders | $2,119 | $31,372 | $21,979",
+          "type": "chunk"
+        },
+        "text": "Pfizer's net income attributable to Pfizer Inc. common shareholders for FY2021 was $21,979 million.",
+        "unit": "USD millions",
+        "value": "21979"
+      },
+      {
+        "display": "$744,845 thousand",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874716-22-000007#16#0010",
+          "quote": "Net income attributable to IDEXX Laboratories, Inc. stockholders | $744,845 | $581,776 | $427,720",
+          "type": "chunk"
+        },
+        "text": "IDEXX's net income attributable to IDEXX Laboratories, Inc. stockholders for FY2021 was $744,845 thousand.",
+        "unit": "USD thousands",
+        "value": "744845"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000874716-22-000007#16#0010",
+          "quote": "Net income attributable to IDEXX Laboratories, Inc. stockholders",
+          "type": "chunk"
+        },
+        "text": "Baxter's FY2021 net income is not given in the passages.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "736b1b712986af23751f4f96ffcf22db292af77f9b5ac5647b96fd7bf4e58092",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000932635",
+    "input_tokens": 9831,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1695
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Weyerhaeuser's inventory rose by {c1} from the end of fiscal 2022 to the end of fiscal 2023 [1]. Measured from fiscal 2022, that is growth of {c2} [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$16.0 million",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:6716411634315232744 - f:-8001286110785445976",
+          "fact_ids": [
+            6716411634315232744,
+            -8001286110785445976
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser's inventory rose by {c1} from fiscal 2022 to fiscal 2023.",
+        "unit": "USD",
+        "value": "16000000.0000"
+      },
+      {
+        "display": "2.9%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:6716411634315232744 - f:-8001286110785445976) / f:-8001286110785445976",
+          "fact_ids": [
+            6716411634315232744,
+            -8001286110785445976
+          ],
+          "type": "expr"
+        },
+        "text": "Weyerhaeuser's inventory grew by {c2} from fiscal 2022 to fiscal 2023.",
+        "unit": "ratio",
+        "value": "0.02909090909090909090909090909"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "2449ed89b7a89ad2647c2050b90f83fb86e11867c751de37dd0c2d6a0fd7f4d5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000293880",
+    "input_tokens": 641,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 960
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support a fall in cost of revenue. Cost of merchandise sold rose in fiscal 2022, to $9.23 billion from $8.25 billion [1][2]. As a share of net sales it rose to 65.00% from 64.83% [3]. Gross margin fell 17 basis points to 35.0% of net sales, driven mainly by higher product cost inflation, higher transportation costs, and, to a lesser extent, a shift in product mix toward C.U.E. products, which carry a slightly lower margin rate [4]. Heightened domestic and import freight costs and rising fuel prices added to the pressure, and the price management program and other margin initiatives offset a significant portion of it [4].",
+    "caveats": [
+      "The question assumes cost of revenue fell, but the filing shows cost of merchandise sold rose. The answer explains why margin pressure occurred rather than a cost decline."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#8#0009",
+          "quote": "Cost of merchandise sold | 9,232,513 | 8,253,952 | 6,858,803",
+          "type": "chunk"
+        },
+        "text": "Tractor Supply's cost of merchandise sold did not fall in fiscal 2022; it increased compared with fiscal 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": "$9.23 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#8#0009",
+          "quote": "Cost of merchandise sold | 9,232,513 | 8,253,952 | 6,858,803",
+          "type": "chunk"
+        },
+        "text": "Cost of merchandise sold was $9,232,513 thousand in fiscal 2022.",
+        "unit": "USD thousands",
+        "value": "9232513"
+      },
+      {
+        "display": "65.00%",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0013",
+          "quote": "Cost of merchandise sold (a) | 65.00 | 64.83",
+          "type": "chunk"
+        },
+        "text": "Cost of merchandise sold was 65.00% of net sales in fiscal 2022, up from 64.83% in fiscal 2021.",
+        "unit": "percent",
+        "value": "65"
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000916365-23-000045#7#0019",
+          "quote": "The decrease in gross margin as a percent of net sales was primarily driven by higher product cost inflation, higher transportation costs, and, to a lesser extent, product mix shift towards C.U.E. products, which run at a slightly lower margin rate",
+          "type": "chunk"
+        },
+        "text": "The decline in gross margin as a percent of net sales in fiscal 2022 was primarily driven by higher product cost inflation, higher transportation costs, and, to a lesser extent, a product mix shift towards C.U.E. products, which run at a slightly lower margin rate.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "761b451992c64d9865aab34b86ef200d1e5c5aa11a2248632ca9e065ac0da809",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003680385",
+    "input_tokens": 63741,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1904
+  }
+}

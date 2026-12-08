@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'highest to lowest' as ranking by operating income in descending order."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "EMCOR Group"
+      },
+      {
+        "cik": null,
+        "mention": "Quanta Services"
+      },
+      {
+        "cik": null,
+        "mention": "Comfort Systems USA"
+      },
+      {
+        "cik": null,
+        "mention": "Jacobs Solutions"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "operating_income"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2023
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "f910804ca0316fb67f27931be5089cd41280de3b5e54767baec7e4a646e4a052",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000071095",
+    "input_tokens": 66,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 150
+  }
+}

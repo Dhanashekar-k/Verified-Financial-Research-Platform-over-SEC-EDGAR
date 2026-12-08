@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The provided filing passages do not report Occidental's research and development expense for FY2020.",
+    "caveats": [
+      "The research and development measure could not be computed from XBRL facts, and no passage states it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The 2020 Consolidated Statements of Operations list exploration expense, selling, general and administrative expense and other operating and non-operating expense, but no research and development line."
+      ],
+      "missing": [
+        "A research and development expense line item or disclosure in Occidental's FY2020 financial statements or notes, which the XBRL facts did not provide."
+      ],
+      "reason": "None of the passages report a research and development expense figure for Occidental in FY2020."
+    }
+  },
+  "request_key": "248bd089c4400880e8ee9bdc7b3398045c5142bf5b924d02bf2f58d01b237b42",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001416580",
+    "input_tokens": 24980,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 583
+  }
+}

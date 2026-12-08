@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material gives second-quarter 2022 return on equity (ROE) by segment, not segment net income, so it cannot show which segment had the highest net income. The passage gives CCB ROE of 24% [1], CIB ROE of 14% [2], and CB ROE of 15% [3]. Segment net income for Q2 2022 is not in the material, and the AWM ROE is not stated.",
+    "caveats": [
+      "Read from the filing text, not from XBRL.",
+      "ROE is a return measure, not segment net income.",
+      "Segment net income for Q2 2022 is not in the material.",
+      "AWM ROE is not stated in the passage.",
+      "The passage layout interleaves segment labels, so the ROE-to-segment mapping is read from the text."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2022Q2_10Q#p7#0000",
+          "quote": "24% | ROE",
+          "type": "chunk"
+        },
+        "text": "CCB ROE was 24% in Q2 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2022Q2_10Q#p7#0000",
+          "quote": "14% | with Fixed Income Markets up 15% and Equity",
+          "type": "chunk"
+        },
+        "text": "CIB ROE was 14% in Q2 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JPMORGAN_2022Q2_10Q#p7#0000",
+          "quote": "15% | \u2022 Average loans up 7% YoY",
+          "type": "chunk"
+        },
+        "text": "CB ROE was 15% in Q2 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e4238fae60238a33c43ddaa3e6cf87ead2c0137c4f5e122a3e3e887cd3b2868e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001478035",
+    "input_tokens": 15480,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2741
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filings do not give MGM's FY2022 Adjusted EBIT, so the interest coverage ratio cannot be computed from the material provided. The FY2022 interest expense figure is available [1].",
+    "caveats": [
+      "Adjusted EBIT is not reported in the material provided, so the numerator of the ratio is missing.",
+      "Interest expense was read from the filing text, not from XBRL.",
+      "Adjusted EBITDAR and operating income are reported, but they are not Adjusted EBIT and were not substituted for it."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:MGMRESORTS_2022_10K#p45#0000",
+          "quote": "Interest expense, net of amounts capitalized | 594,954",
+          "type": "chunk"
+        },
+        "text": "Interest expense, net of amounts capitalized was 594,954 (in thousands) for the year ended December 31, 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "4f111352b2d028ae579d14d671fcd659bae63c75bde0c53d6300f00d21cb3c15",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002138230",
+    "input_tokens": 31948,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2076
+  }
+}

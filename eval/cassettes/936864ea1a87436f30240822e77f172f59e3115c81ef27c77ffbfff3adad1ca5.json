@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material provided does not state TE Connectivity's SG&A expenses for Q3 2025.",
+    "caveats": [
+      "The question's measure could not be computed from XBRL facts, and no passage supplies it."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Fiscal 2025 net sales increased 8.9% from fiscal 2024, with 6.4% organic growth (fiscal 2025 performance summary).",
+        "Net cash provided by operating activities was $4,139 million in fiscal 2025 versus $3,477 million in fiscal 2024.",
+        "Capital expenditures were $936 million in fiscal 2025 and $680 million in fiscal 2024."
+      ],
+      "missing": [
+        "SG&A expense figures for fiscal Q3 2025 from the income statement or the quarterly report.",
+        "Any quarterly breakdown of operating expenses for fiscal 2025."
+      ],
+      "reason": "No passage in the material reports selling, general and administrative expenses, and none covers fiscal Q3 2025."
+    }
+  },
+  "request_key": "936864ea1a87436f30240822e77f172f59e3115c81ef27c77ffbfff3adad1ca5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000899430",
+    "input_tokens": 14497,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 611
+  }
+}

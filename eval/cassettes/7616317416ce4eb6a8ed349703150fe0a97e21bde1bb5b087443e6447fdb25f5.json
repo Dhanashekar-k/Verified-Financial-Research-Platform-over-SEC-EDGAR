@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Merck & Co., Inc. reported its long-term debt for fiscal 2021 on the balance sheet [1]. The material does not give Hasbro's noncurrent long-term debt at the end of fiscal 2021, so the comparison and the difference cannot be determined [2].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Hasbro's noncurrent long-term debt at the end of fiscal 2021 is not in the material, so no comparison or difference can be given",
+      "Merck's figure is stated as presented in its balance sheet; the scale heading is not in the passage"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000310158-22-000003#8#0007",
+          "quote": "Long-Term Debt | 30,690 | 25,360",
+          "type": "chunk"
+        },
+        "text": "Merck & Co., Inc. reported Long-Term Debt of 30,690 for 2021 on its consolidated balance sheet.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000046080-22-000023#8#0098",
+          "quote": "Current portion of long-term debt at December 26, 2021 of $200.1 million, as shown on the consolidated balance sheet",
+          "type": "chunk"
+        },
+        "text": "Hasbro's current portion of long-term debt at December 26, 2021 was $200.1 million, which is not the noncurrent amount.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7616317416ce4eb6a8ed349703150fe0a97e21bde1bb5b087443e6447fdb25f5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001200380",
+    "input_tokens": 10771,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2560
+  }
+}

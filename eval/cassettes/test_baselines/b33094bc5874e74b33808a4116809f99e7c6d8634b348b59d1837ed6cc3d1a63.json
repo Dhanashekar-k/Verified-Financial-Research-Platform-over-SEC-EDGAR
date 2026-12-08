@@ -1,0 +1,51 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The most recent federal funds target rate in the passages is 3.75% as of December 31, 2025 (spot rate) [15]. The passages do not state a target range for that date, and they do not show whether the rate has changed since then. For earlier context, the Fed set the range at 4.50% to 4.75% after its November 2024 cut [11].",
+    "caveats": [
+      "The latest passage is dated December 31, 2025. Rate changes after that date are not covered by the passages."
+    ],
+    "claims": [
+      {
+        "display": "3.75%",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000093751-26-000124#7#0143",
+          "quote": "Spot rates | 3.75%",
+          "type": "chunk"
+        },
+        "text": "The Fed funds target rate spot rate was 3.75% as of December 31, 2025.",
+        "unit": "percent",
+        "value": "3.75"
+      },
+      {
+        "display": "4.50% to 4.75%",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000720005-24-000069#7#0020",
+          "quote": "to a range of 4.50% to 4.75%",
+          "type": "chunk"
+        },
+        "text": "The Fed funds target range was 4.50% to 4.75% after the November 2024 cut.",
+        "unit": "percent",
+        "value": "4.5"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "b33094bc5874e74b33808a4116809f99e7c6d8634b348b59d1837ed6cc3d1a63",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000672435",
+    "input_tokens": 8147,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 991
+  }
+}

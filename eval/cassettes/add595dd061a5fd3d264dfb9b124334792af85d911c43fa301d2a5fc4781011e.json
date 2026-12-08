@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Netflix's capital expenditures fell 49.2% from Q3 FY2021 to Q3 FY2022 [1]. In dollar terms, that was a decrease of $82.4 million [2].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-49.2%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-6741612774603473629 - f:-1654681211896100922) / f:-1654681211896100922",
+          "fact_ids": [
+            -6741612774603473629,
+            -1654681211896100922
+          ],
+          "type": "expr"
+        },
+        "text": "Netflix capital expenditures growth in Q3 FY2022, measured from Q3 FY2021, was -49.2%.",
+        "unit": "ratio",
+        "value": "-0.4922516987694753387080387505"
+      },
+      {
+        "display": "-$82.4 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-6741612774603473629 - f:-1654681211896100922",
+          "fact_ids": [
+            -6741612774603473629,
+            -1654681211896100922
+          ],
+          "type": "expr"
+        },
+        "text": "Netflix capital expenditures changed by -$82.4 million from Q3 FY2021 to Q3 FY2022.",
+        "unit": "USD",
+        "value": "-82367000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "add595dd061a5fd3d264dfb9b124334792af85d911c43fa301d2a5fc4781011e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000266785",
+    "input_tokens": 615,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 869
+  }
+}

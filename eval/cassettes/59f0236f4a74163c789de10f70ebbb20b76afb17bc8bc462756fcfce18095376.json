@@ -1,0 +1,89 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Genuine Parts' capital expenditures rose by {c1} from fiscal 2021 to fiscal 2022 [1], a change of {c2} [2] relative to fiscal 2021.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Fiscal 2022 and fiscal 2021 total capital expenditures are taken from the 2024 Form 10-K segment table, stated in thousands; no restatement of these figures is shown",
+      "Percentage change is measured from fiscal 2021 capital expenditures"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1-x2",
+          "inputs": [
+            {
+              "chunk_id": "0000040987-24-000024#8#0045",
+              "fact_id": null,
+              "number": "339,632",
+              "quote": "Total capital expenditures | $512,675 | $339,632 | $266,136",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000040987-24-000024#8#0045",
+              "fact_id": null,
+              "number": "266,136",
+              "quote": "Total capital expenditures | $512,675 | $339,632 | $266,136",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures rose by {c1} in U.S. dollars from fiscal 2021 to fiscal 2022.",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "(x1-x2)/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0000040987-24-000024#8#0045",
+              "fact_id": null,
+              "number": "339,632",
+              "quote": "Total capital expenditures | $512,675 | $339,632 | $266,136",
+              "ref": "x1",
+              "scale": "thousands"
+            },
+            {
+              "chunk_id": "0000040987-24-000024#8#0045",
+              "fact_id": null,
+              "number": "266,136",
+              "quote": "Total capital expenditures | $512,675 | $339,632 | $266,136",
+              "ref": "x2",
+              "scale": "thousands"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditures grew by {c2} percent from fiscal 2021 to fiscal 2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "59f0236f4a74163c789de10f70ebbb20b76afb17bc8bc462756fcfce18095376",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002252230",
+    "input_tokens": 30598,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2802
+  }
+}

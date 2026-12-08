@@ -1,0 +1,7117 @@
+{
+  "runs": [
+    {
+      "arm": "B0",
+      "file": "eval/results/test/2026-12-08T00-36-23Z_b0-0.2.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "b0",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.6711463075"
+    },
+    {
+      "arm": "B1",
+      "file": "eval/results/test/2026-12-08T00-47-24Z_longctx-0.1.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": null,
+      "system": "longctx",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 105,
+      "cost_usd": "3.20150089"
+    },
+    {
+      "arm": "B1",
+      "file": "eval/results/test/2026-12-08T01-10-36Z_b1-0.1.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "b1",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 447,
+      "cost_usd": "3.7311878825"
+    },
+    {
+      "arm": "engine",
+      "file": "eval/results/test/2026-12-08T01-21-56Z_engine-0.7.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.6963198525"
+    },
+    {
+      "arm": "engine+verifier",
+      "file": "eval/results/test/2026-12-08T01-37-36Z_engine-0.7.0_haiku_verifier.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.13829225"
+    },
+    {
+      "arm": "engine_nosql",
+      "file": "eval/results/test/2026-12-08T02-57-01Z_engine_nosql-0.7.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine_nosql",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.90000501"
+    },
+    {
+      "arm": "engine_nocalc",
+      "file": "eval/results/test/2026-12-08T03-35-53Z_engine_nocalc-0.7.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine_nocalc",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.605201935"
+    },
+    {
+      "arm": "engine_noscope",
+      "file": "eval/results/test/2026-12-08T03-58-03Z_engine_noscope-0.7.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine_noscope",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.411367785"
+    },
+    {
+      "arm": "engine_nowide",
+      "file": "eval/results/test/2026-12-08T04-26-12Z_engine_nowide-0.7.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine_nowide",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.278216435"
+    },
+    {
+      "arm": "engine+router@0.7",
+      "file": "eval/results/test/2026-12-08T04-45-34Z_engine-0.7.0_haiku.json",
+      "unpublishable": false,
+      "git_sha": "4321188",
+      "corpus_version": 1,
+      "system": "engine",
+      "composer": "claude-haiku-5-5",
+      "judge": "claude-sonnet-5-5",
+      "mode": "batch",
+      "n": 790,
+      "cost_usd": "0.048765035"
+    }
+  ],
+  "arms": [
+    "B0",
+    "B1",
+    "engine",
+    "engine+verifier",
+    "engine_nosql",
+    "engine_nocalc",
+    "engine_noscope",
+    "engine_nowide",
+    "engine+router@0.7"
+  ],
+  "groups": {
+    "A lookup and period mechanics": {
+      "counts": {
+        "B0": {
+          "correct": 10,
+          "wrong": 0,
+          "abstained": 66,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "B1": {
+          "correct": 29,
+          "wrong": 12,
+          "abstained": 31,
+          "error": 4,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine": {
+          "correct": 73,
+          "wrong": 0,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine+verifier": {
+          "correct": 73,
+          "wrong": 0,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine_nosql": {
+          "correct": 1,
+          "wrong": 52,
+          "abstained": 23,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine_nocalc": {
+          "correct": 73,
+          "wrong": 0,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine_noscope": {
+          "correct": 73,
+          "wrong": 0,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine_nowide": {
+          "correct": 73,
+          "wrong": 0,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        },
+        "engine+router@0.7": {
+          "correct": 73,
+          "wrong": 0,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 76
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": false,
+          "correct": {
+            "n": 76,
+            "a": 29,
+            "b": 10,
+            "diff": 0.25,
+            "ci95": [
+              0.13157894736842105,
+              0.3684210526315789
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 12,
+            "b": 0,
+            "diff": 0.15789473684210525,
+            "ci95": [
+              0.07894736842105263,
+              0.25
+            ]
+          }
+        },
+        "engine": {
+          "passes": true,
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 10,
+            "diff": 0.8289473684210527,
+            "ci95": [
+              0.7368421052631579,
+              0.9210526315789473
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": true,
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 10,
+            "diff": 0.8289473684210527,
+            "ci95": [
+              0.7368421052631579,
+              0.9210526315789473
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 76,
+            "a": 1,
+            "b": 10,
+            "diff": -0.11842105263157894,
+            "ci95": [
+              -0.19736842105263158,
+              -0.05263157894736842
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 52,
+            "b": 0,
+            "diff": 0.6842105263157895,
+            "ci95": [
+              0.5789473684210527,
+              0.7894736842105263
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": true,
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 10,
+            "diff": 0.8289473684210527,
+            "ci95": [
+              0.7368421052631579,
+              0.9210526315789473
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": true,
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 10,
+            "diff": 0.8289473684210527,
+            "ci95": [
+              0.7368421052631579,
+              0.9210526315789473
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": true,
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 10,
+            "diff": 0.8289473684210527,
+            "ci95": [
+              0.7368421052631579,
+              0.9210526315789473
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": true,
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 10,
+            "diff": 0.8289473684210527,
+            "ci95": [
+              0.7368421052631579,
+              0.9210526315789473
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 76,
+            "a": 29,
+            "b": 73,
+            "diff": -0.5789473684210527,
+            "ci95": [
+              -0.6842105263157895,
+              -0.47368421052631576
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 12,
+            "b": 0,
+            "diff": 0.15789473684210525,
+            "ci95": [
+              0.07894736842105263,
+              0.25
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 73,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 76,
+            "a": 1,
+            "b": 73,
+            "diff": -0.9473684210526315,
+            "ci95": [
+              -0.9868421052631579,
+              -0.8947368421052632
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 52,
+            "b": 0,
+            "diff": 0.6842105263157895,
+            "ci95": [
+              0.5789473684210527,
+              0.7894736842105263
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 73,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 73,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 73,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 76,
+            "a": 73,
+            "b": 73,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 76,
+            "a": 0,
+            "b": 0,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "13.2 [6.6, 21.1]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "86.8 [78.9, 93.4]"
+        },
+        "B1": {
+          "correct": "38.2 [27.6, 48.7]",
+          "wrong": "15.8 [7.9, 25.0]",
+          "abstained": "40.8 [30.3, 51.3]"
+        },
+        "engine": {
+          "correct": "96.1 [90.8, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "3.9 [0.0, 9.2]"
+        },
+        "engine+verifier": {
+          "correct": "96.1 [90.8, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "3.9 [0.0, 9.2]"
+        },
+        "engine_nosql": {
+          "correct": "1.3 [0.0, 3.9]",
+          "wrong": "68.4 [57.9, 78.9]",
+          "abstained": "30.3 [19.7, 40.8]"
+        },
+        "engine_nocalc": {
+          "correct": "96.1 [90.8, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "3.9 [0.0, 9.2]"
+        },
+        "engine_noscope": {
+          "correct": "96.1 [90.8, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "3.9 [0.0, 9.2]"
+        },
+        "engine_nowide": {
+          "correct": "96.1 [90.8, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "3.9 [0.0, 9.2]"
+        },
+        "engine+router@0.7": {
+          "correct": "96.1 [90.8, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "3.9 [0.0, 9.2]"
+        }
+      }
+    },
+    "B change over time": {
+      "counts": {
+        "B0": {
+          "correct": 2,
+          "wrong": 7,
+          "abstained": 55,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "B1": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 64,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine": {
+          "correct": 62,
+          "wrong": 1,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine+verifier": {
+          "correct": 62,
+          "wrong": 1,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine_nosql": {
+          "correct": 10,
+          "wrong": 25,
+          "abstained": 29,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine_nocalc": {
+          "correct": 63,
+          "wrong": 0,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine_noscope": {
+          "correct": 62,
+          "wrong": 1,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine_nowide": {
+          "correct": 62,
+          "wrong": 1,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        },
+        "engine+router@0.7": {
+          "correct": 62,
+          "wrong": 1,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 64
+        }
+      },
+      "vs_b0": {
+        "B1": null,
+        "engine": {
+          "passes": true,
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 2,
+            "diff": 0.9375,
+            "ci95": [
+              0.875,
+              0.984375
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 7,
+            "diff": -0.09375,
+            "ci95": [
+              -0.1875,
+              -0.015625
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": true,
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 2,
+            "diff": 0.9375,
+            "ci95": [
+              0.875,
+              0.984375
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 7,
+            "diff": -0.09375,
+            "ci95": [
+              -0.1875,
+              -0.015625
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 64,
+            "a": 10,
+            "b": 2,
+            "diff": 0.125,
+            "ci95": [
+              0.03125,
+              0.21875
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 25,
+            "b": 7,
+            "diff": 0.28125,
+            "ci95": [
+              0.140625,
+              0.40625
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": true,
+          "correct": {
+            "n": 64,
+            "a": 63,
+            "b": 2,
+            "diff": 0.953125,
+            "ci95": [
+              0.890625,
+              1.0
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 0,
+            "b": 7,
+            "diff": -0.109375,
+            "ci95": [
+              -0.1875,
+              -0.046875
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": true,
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 2,
+            "diff": 0.9375,
+            "ci95": [
+              0.875,
+              0.984375
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 7,
+            "diff": -0.09375,
+            "ci95": [
+              -0.1875,
+              -0.015625
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": true,
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 2,
+            "diff": 0.9375,
+            "ci95": [
+              0.875,
+              0.984375
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 7,
+            "diff": -0.09375,
+            "ci95": [
+              -0.1875,
+              -0.015625
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": true,
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 2,
+            "diff": 0.9375,
+            "ci95": [
+              0.875,
+              0.984375
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 7,
+            "diff": -0.09375,
+            "ci95": [
+              -0.1875,
+              -0.015625
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": null,
+          "wrong": null
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 62,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 1,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 64,
+            "a": 10,
+            "b": 62,
+            "diff": -0.8125,
+            "ci95": [
+              -0.90625,
+              -0.71875
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 25,
+            "b": 1,
+            "diff": 0.375,
+            "ci95": [
+              0.25,
+              0.5
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 64,
+            "a": 63,
+            "b": 62,
+            "diff": 0.015625,
+            "ci95": [
+              0.0,
+              0.046875
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 0,
+            "b": 1,
+            "diff": -0.015625,
+            "ci95": [
+              -0.046875,
+              0.0
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 62,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 1,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 62,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 1,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 64,
+            "a": 62,
+            "b": 62,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 64,
+            "a": 1,
+            "b": 1,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "3.1 [0.0, 7.8]",
+          "wrong": "10.9 [4.7, 18.8]",
+          "abstained": "85.9 [76.6, 93.8]"
+        },
+        "B1": {
+          "correct": "-",
+          "wrong": "-",
+          "abstained": "-"
+        },
+        "engine": {
+          "correct": "96.9 [92.2, 100.0]",
+          "wrong": "1.6 [0.0, 4.7]",
+          "abstained": "1.6 [0.0, 4.7]"
+        },
+        "engine+verifier": {
+          "correct": "96.9 [92.2, 100.0]",
+          "wrong": "1.6 [0.0, 4.7]",
+          "abstained": "1.6 [0.0, 4.7]"
+        },
+        "engine_nosql": {
+          "correct": "15.6 [7.8, 25.0]",
+          "wrong": "39.1 [26.6, 51.6]",
+          "abstained": "45.3 [32.8, 57.8]"
+        },
+        "engine_nocalc": {
+          "correct": "98.4 [95.3, 100.0]",
+          "wrong": "0.0 [0.0, 0.0]",
+          "abstained": "1.6 [0.0, 4.7]"
+        },
+        "engine_noscope": {
+          "correct": "96.9 [92.2, 100.0]",
+          "wrong": "1.6 [0.0, 4.7]",
+          "abstained": "1.6 [0.0, 4.7]"
+        },
+        "engine_nowide": {
+          "correct": "96.9 [92.2, 100.0]",
+          "wrong": "1.6 [0.0, 4.7]",
+          "abstained": "1.6 [0.0, 4.7]"
+        },
+        "engine+router@0.7": {
+          "correct": "96.9 [92.2, 100.0]",
+          "wrong": "1.6 [0.0, 4.7]",
+          "abstained": "1.6 [0.0, 4.7]"
+        }
+      }
+    },
+    "C derived ratios": {
+      "counts": {
+        "B0": {
+          "correct": 12,
+          "wrong": 3,
+          "abstained": 65,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "B1": {
+          "correct": 46,
+          "wrong": 14,
+          "abstained": 18,
+          "error": 2,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine": {
+          "correct": 68,
+          "wrong": 12,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine+verifier": {
+          "correct": 67,
+          "wrong": 12,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine_nosql": {
+          "correct": 15,
+          "wrong": 20,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine_nocalc": {
+          "correct": 66,
+          "wrong": 14,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine_noscope": {
+          "correct": 68,
+          "wrong": 12,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine_nowide": {
+          "correct": 68,
+          "wrong": 12,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        },
+        "engine+router@0.7": {
+          "correct": 68,
+          "wrong": 12,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 80
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 46,
+            "b": 12,
+            "diff": 0.425,
+            "ci95": [
+              0.3125,
+              0.5375
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 14,
+            "b": 3,
+            "diff": 0.1375,
+            "ci95": [
+              0.0625,
+              0.225
+            ]
+          }
+        },
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 12,
+            "diff": 0.7,
+            "ci95": [
+              0.6,
+              0.8
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 3,
+            "diff": 0.1125,
+            "ci95": [
+              0.025,
+              0.2
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 67,
+            "b": 12,
+            "diff": 0.6875,
+            "ci95": [
+              0.5875,
+              0.7875
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 3,
+            "diff": 0.1125,
+            "ci95": [
+              0.025,
+              0.2
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 15,
+            "b": 12,
+            "diff": 0.0375,
+            "ci95": [
+              -0.0625,
+              0.1375
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 20,
+            "b": 3,
+            "diff": 0.2125,
+            "ci95": [
+              0.125,
+              0.3125
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 66,
+            "b": 12,
+            "diff": 0.675,
+            "ci95": [
+              0.575,
+              0.775
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 14,
+            "b": 3,
+            "diff": 0.1375,
+            "ci95": [
+              0.0375,
+              0.2375
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 12,
+            "diff": 0.7,
+            "ci95": [
+              0.6,
+              0.8
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 3,
+            "diff": 0.1125,
+            "ci95": [
+              0.025,
+              0.2
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 12,
+            "diff": 0.7,
+            "ci95": [
+              0.6,
+              0.8
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 3,
+            "diff": 0.1125,
+            "ci95": [
+              0.025,
+              0.2
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 12,
+            "diff": 0.7,
+            "ci95": [
+              0.6,
+              0.8
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 3,
+            "diff": 0.1125,
+            "ci95": [
+              0.025,
+              0.2
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 80,
+            "a": 46,
+            "b": 68,
+            "diff": -0.275,
+            "ci95": [
+              -0.3875,
+              -0.1625
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 14,
+            "b": 12,
+            "diff": 0.025,
+            "ci95": [
+              -0.0625,
+              0.1125
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 80,
+            "a": 67,
+            "b": 68,
+            "diff": -0.0125,
+            "ci95": [
+              -0.0375,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 12,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 80,
+            "a": 15,
+            "b": 68,
+            "diff": -0.6625,
+            "ci95": [
+              -0.7625,
+              -0.55
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 20,
+            "b": 12,
+            "diff": 0.1,
+            "ci95": [
+              -0.025,
+              0.225
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 80,
+            "a": 66,
+            "b": 68,
+            "diff": -0.025,
+            "ci95": [
+              -0.0625,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 14,
+            "b": 12,
+            "diff": 0.025,
+            "ci95": [
+              0.0,
+              0.0625
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 68,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 12,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 68,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 12,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 80,
+            "a": 68,
+            "b": 68,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 80,
+            "a": 12,
+            "b": 12,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "15.0 [7.5, 23.8]",
+          "wrong": "3.8 [0.0, 8.8]",
+          "abstained": "81.2 [72.5, 90.0]"
+        },
+        "B1": {
+          "correct": "57.5 [46.2, 67.5]",
+          "wrong": "17.5 [10.0, 26.2]",
+          "abstained": "22.5 [13.8, 31.2]"
+        },
+        "engine": {
+          "correct": "85.0 [76.2, 92.5]",
+          "wrong": "15.0 [7.5, 23.8]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine+verifier": {
+          "correct": "83.8 [75.0, 91.2]",
+          "wrong": "15.0 [7.5, 23.8]",
+          "abstained": "1.2 [0.0, 3.8]"
+        },
+        "engine_nosql": {
+          "correct": "18.8 [11.2, 27.5]",
+          "wrong": "25.0 [16.2, 35.0]",
+          "abstained": "56.2 [45.0, 67.5]"
+        },
+        "engine_nocalc": {
+          "correct": "82.5 [73.8, 90.0]",
+          "wrong": "17.5 [10.0, 26.2]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_noscope": {
+          "correct": "85.0 [76.2, 92.5]",
+          "wrong": "15.0 [7.5, 23.8]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_nowide": {
+          "correct": "85.0 [76.2, 92.5]",
+          "wrong": "15.0 [7.5, 23.8]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine+router@0.7": {
+          "correct": "85.0 [76.2, 92.5]",
+          "wrong": "15.0 [7.5, 23.8]",
+          "abstained": "0.0 [0.0, 0.0]"
+        }
+      }
+    },
+    "D cross-company": {
+      "counts": {
+        "B0": {
+          "correct": 0,
+          "wrong": 1,
+          "abstained": 72,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "B1": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 73,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine": {
+          "correct": 48,
+          "wrong": 24,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine+verifier": {
+          "correct": 39,
+          "wrong": 33,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine_nosql": {
+          "correct": 3,
+          "wrong": 40,
+          "abstained": 30,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine_nocalc": {
+          "correct": 50,
+          "wrong": 22,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine_noscope": {
+          "correct": 48,
+          "wrong": 24,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine_nowide": {
+          "correct": 48,
+          "wrong": 24,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        },
+        "engine+router@0.7": {
+          "correct": 48,
+          "wrong": 24,
+          "abstained": 1,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 73
+        }
+      },
+      "vs_b0": {
+        "B1": null,
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 0,
+            "diff": 0.6575342465753424,
+            "ci95": [
+              0.547945205479452,
+              0.7671232876712328
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 1,
+            "diff": 0.3150684931506849,
+            "ci95": [
+              0.2054794520547945,
+              0.4246575342465753
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 39,
+            "b": 0,
+            "diff": 0.5342465753424658,
+            "ci95": [
+              0.4246575342465753,
+              0.6438356164383562
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 33,
+            "b": 1,
+            "diff": 0.4383561643835616,
+            "ci95": [
+              0.3287671232876712,
+              0.547945205479452
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 3,
+            "b": 0,
+            "diff": 0.0410958904109589,
+            "ci95": [
+              0.0,
+              0.0958904109589041
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 40,
+            "b": 1,
+            "diff": 0.5342465753424658,
+            "ci95": [
+              0.4246575342465753,
+              0.6438356164383562
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 50,
+            "b": 0,
+            "diff": 0.684931506849315,
+            "ci95": [
+              0.5753424657534246,
+              0.7945205479452054
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 22,
+            "b": 1,
+            "diff": 0.2876712328767123,
+            "ci95": [
+              0.1917808219178082,
+              0.3972602739726027
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 0,
+            "diff": 0.6575342465753424,
+            "ci95": [
+              0.547945205479452,
+              0.7671232876712328
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 1,
+            "diff": 0.3150684931506849,
+            "ci95": [
+              0.2054794520547945,
+              0.4246575342465753
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 0,
+            "diff": 0.6575342465753424,
+            "ci95": [
+              0.547945205479452,
+              0.7671232876712328
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 1,
+            "diff": 0.3150684931506849,
+            "ci95": [
+              0.2054794520547945,
+              0.4246575342465753
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 0,
+            "diff": 0.6575342465753424,
+            "ci95": [
+              0.547945205479452,
+              0.7671232876712328
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 1,
+            "diff": 0.3150684931506849,
+            "ci95": [
+              0.2054794520547945,
+              0.4246575342465753
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": null,
+          "wrong": null
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 73,
+            "a": 39,
+            "b": 48,
+            "diff": -0.1232876712328767,
+            "ci95": [
+              -0.2054794520547945,
+              -0.0547945205479452
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 33,
+            "b": 24,
+            "diff": 0.1232876712328767,
+            "ci95": [
+              0.0547945205479452,
+              0.2054794520547945
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 73,
+            "a": 3,
+            "b": 48,
+            "diff": -0.6164383561643836,
+            "ci95": [
+              -0.726027397260274,
+              -0.5068493150684932
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 40,
+            "b": 24,
+            "diff": 0.2191780821917808,
+            "ci95": [
+              0.0684931506849315,
+              0.3698630136986301
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 73,
+            "a": 50,
+            "b": 48,
+            "diff": 0.0273972602739726,
+            "ci95": [
+              -0.0684931506849315,
+              0.136986301369863
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 22,
+            "b": 24,
+            "diff": -0.0273972602739726,
+            "ci95": [
+              -0.136986301369863,
+              0.0684931506849315
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 48,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 24,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 48,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 24,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 73,
+            "a": 48,
+            "b": 48,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 73,
+            "a": 24,
+            "b": 24,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "0.0 [0.0, 0.0]",
+          "wrong": "1.4 [0.0, 4.1]",
+          "abstained": "98.6 [95.9, 100.0]"
+        },
+        "B1": {
+          "correct": "-",
+          "wrong": "-",
+          "abstained": "-"
+        },
+        "engine": {
+          "correct": "65.8 [54.8, 76.7]",
+          "wrong": "32.9 [21.9, 43.8]",
+          "abstained": "1.4 [0.0, 4.1]"
+        },
+        "engine+verifier": {
+          "correct": "53.4 [42.5, 64.4]",
+          "wrong": "45.2 [34.2, 56.2]",
+          "abstained": "1.4 [0.0, 4.1]"
+        },
+        "engine_nosql": {
+          "correct": "4.1 [0.0, 9.6]",
+          "wrong": "54.8 [43.8, 65.8]",
+          "abstained": "41.1 [30.1, 52.1]"
+        },
+        "engine_nocalc": {
+          "correct": "68.5 [57.5, 79.5]",
+          "wrong": "30.1 [20.5, 41.1]",
+          "abstained": "1.4 [0.0, 4.1]"
+        },
+        "engine_noscope": {
+          "correct": "65.8 [54.8, 76.7]",
+          "wrong": "32.9 [21.9, 43.8]",
+          "abstained": "1.4 [0.0, 4.1]"
+        },
+        "engine_nowide": {
+          "correct": "65.8 [54.8, 76.7]",
+          "wrong": "32.9 [21.9, 43.8]",
+          "abstained": "1.4 [0.0, 4.1]"
+        },
+        "engine+router@0.7": {
+          "correct": "65.8 [54.8, 76.7]",
+          "wrong": "32.9 [21.9, 43.8]",
+          "abstained": "1.4 [0.0, 4.1]"
+        }
+      }
+    },
+    "E text and explanation": {
+      "counts": {
+        "B0": {
+          "correct": 9,
+          "wrong": 4,
+          "abstained": 4,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "B1": {
+          "correct": 8,
+          "wrong": 5,
+          "abstained": 4,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine": {
+          "correct": 12,
+          "wrong": 5,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine+verifier": {
+          "correct": 15,
+          "wrong": 2,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine_nosql": {
+          "correct": 12,
+          "wrong": 5,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine_nocalc": {
+          "correct": 15,
+          "wrong": 2,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine_noscope": {
+          "correct": 11,
+          "wrong": 6,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine_nowide": {
+          "correct": 15,
+          "wrong": 2,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        },
+        "engine+router@0.7": {
+          "correct": 12,
+          "wrong": 5,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 17
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": false,
+          "correct": {
+            "n": 17,
+            "a": 8,
+            "b": 9,
+            "diff": -0.058823529411764705,
+            "ci95": [
+              -0.35294117647058826,
+              0.23529411764705882
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 4,
+            "diff": 0.058823529411764705,
+            "ci95": [
+              -0.17647058823529413,
+              0.29411764705882354
+            ]
+          }
+        },
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 17,
+            "a": 12,
+            "b": 9,
+            "diff": 0.17647058823529413,
+            "ci95": [
+              -0.058823529411764705,
+              0.4117647058823529
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 4,
+            "diff": 0.058823529411764705,
+            "ci95": [
+              -0.23529411764705882,
+              0.35294117647058826
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": true,
+          "correct": {
+            "n": 17,
+            "a": 15,
+            "b": 9,
+            "diff": 0.35294117647058826,
+            "ci95": [
+              0.11764705882352941,
+              0.5882352941176471
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 2,
+            "b": 4,
+            "diff": -0.11764705882352941,
+            "ci95": [
+              -0.35294117647058826,
+              0.11764705882352941
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 17,
+            "a": 12,
+            "b": 9,
+            "diff": 0.17647058823529413,
+            "ci95": [
+              -0.058823529411764705,
+              0.4117647058823529
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 4,
+            "diff": 0.058823529411764705,
+            "ci95": [
+              -0.23529411764705882,
+              0.35294117647058826
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": true,
+          "correct": {
+            "n": 17,
+            "a": 15,
+            "b": 9,
+            "diff": 0.35294117647058826,
+            "ci95": [
+              0.058823529411764705,
+              0.6470588235294118
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 2,
+            "b": 4,
+            "diff": -0.11764705882352941,
+            "ci95": [
+              -0.35294117647058826,
+              0.11764705882352941
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 17,
+            "a": 11,
+            "b": 9,
+            "diff": 0.11764705882352941,
+            "ci95": [
+              -0.17647058823529413,
+              0.4117647058823529
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 6,
+            "b": 4,
+            "diff": 0.11764705882352941,
+            "ci95": [
+              -0.17647058823529413,
+              0.4117647058823529
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": true,
+          "correct": {
+            "n": 17,
+            "a": 15,
+            "b": 9,
+            "diff": 0.35294117647058826,
+            "ci95": [
+              0.058823529411764705,
+              0.6470588235294118
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 2,
+            "b": 4,
+            "diff": -0.11764705882352941,
+            "ci95": [
+              -0.35294117647058826,
+              0.11764705882352941
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 17,
+            "a": 12,
+            "b": 9,
+            "diff": 0.17647058823529413,
+            "ci95": [
+              -0.11764705882352941,
+              0.47058823529411764
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 4,
+            "diff": 0.058823529411764705,
+            "ci95": [
+              -0.23529411764705882,
+              0.35294117647058826
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 17,
+            "a": 8,
+            "b": 12,
+            "diff": -0.23529411764705882,
+            "ci95": [
+              -0.5294117647058824,
+              0.058823529411764705
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 5,
+            "diff": 0.0,
+            "ci95": [
+              -0.35294117647058826,
+              0.29411764705882354
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 17,
+            "a": 15,
+            "b": 12,
+            "diff": 0.17647058823529413,
+            "ci95": [
+              0.0,
+              0.35294117647058826
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 2,
+            "b": 5,
+            "diff": -0.17647058823529413,
+            "ci95": [
+              -0.35294117647058826,
+              0.0
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 17,
+            "a": 12,
+            "b": 12,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 5,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 17,
+            "a": 15,
+            "b": 12,
+            "diff": 0.17647058823529413,
+            "ci95": [
+              -0.058823529411764705,
+              0.4117647058823529
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 2,
+            "b": 5,
+            "diff": -0.17647058823529413,
+            "ci95": [
+              -0.4117647058823529,
+              0.058823529411764705
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 17,
+            "a": 11,
+            "b": 12,
+            "diff": -0.058823529411764705,
+            "ci95": [
+              -0.35294117647058826,
+              0.23529411764705882
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 6,
+            "b": 5,
+            "diff": 0.058823529411764705,
+            "ci95": [
+              -0.23529411764705882,
+              0.35294117647058826
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 17,
+            "a": 15,
+            "b": 12,
+            "diff": 0.17647058823529413,
+            "ci95": [
+              -0.058823529411764705,
+              0.4117647058823529
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 2,
+            "b": 5,
+            "diff": -0.17647058823529413,
+            "ci95": [
+              -0.4117647058823529,
+              0.058823529411764705
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 17,
+            "a": 12,
+            "b": 12,
+            "diff": 0.0,
+            "ci95": [
+              -0.17647058823529413,
+              0.17647058823529413
+            ]
+          },
+          "wrong": {
+            "n": 17,
+            "a": 5,
+            "b": 5,
+            "diff": 0.0,
+            "ci95": [
+              -0.17647058823529413,
+              0.17647058823529413
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "52.9 [29.4, 76.5]",
+          "wrong": "23.5 [5.9, 47.1]",
+          "abstained": "23.5 [5.9, 47.1]"
+        },
+        "B1": {
+          "correct": "47.1 [23.5, 70.6]",
+          "wrong": "29.4 [11.8, 52.9]",
+          "abstained": "23.5 [5.9, 47.1]"
+        },
+        "engine": {
+          "correct": "70.6 [47.1, 88.2]",
+          "wrong": "29.4 [11.8, 52.9]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine+verifier": {
+          "correct": "88.2 [70.6, 100.0]",
+          "wrong": "11.8 [0.0, 29.4]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_nosql": {
+          "correct": "70.6 [47.1, 88.2]",
+          "wrong": "29.4 [11.8, 52.9]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_nocalc": {
+          "correct": "88.2 [70.6, 100.0]",
+          "wrong": "11.8 [0.0, 29.4]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_noscope": {
+          "correct": "64.7 [41.2, 88.2]",
+          "wrong": "35.3 [11.8, 58.8]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_nowide": {
+          "correct": "88.2 [70.6, 100.0]",
+          "wrong": "11.8 [0.0, 29.4]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine+router@0.7": {
+          "correct": "70.6 [47.1, 88.2]",
+          "wrong": "29.4 [11.8, 52.9]",
+          "abstained": "0.0 [0.0, 0.0]"
+        }
+      }
+    },
+    "F robustness": {
+      "counts": {
+        "B0": {
+          "correct": 5,
+          "wrong": 4,
+          "abstained": 68,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "B1": {
+          "correct": 29,
+          "wrong": 4,
+          "abstained": 18,
+          "error": 4,
+          "n/a": 22,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine": {
+          "correct": 31,
+          "wrong": 6,
+          "abstained": 40,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine+verifier": {
+          "correct": 32,
+          "wrong": 5,
+          "abstained": 40,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine_nosql": {
+          "correct": 13,
+          "wrong": 14,
+          "abstained": 50,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine_nocalc": {
+          "correct": 32,
+          "wrong": 6,
+          "abstained": 39,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine_noscope": {
+          "correct": 31,
+          "wrong": 6,
+          "abstained": 40,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine_nowide": {
+          "correct": 31,
+          "wrong": 4,
+          "abstained": 42,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        },
+        "engine+router@0.7": {
+          "correct": 31,
+          "wrong": 6,
+          "abstained": 40,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 77
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": true,
+          "correct": {
+            "n": 55,
+            "a": 29,
+            "b": 5,
+            "diff": 0.43636363636363634,
+            "ci95": [
+              0.3090909090909091,
+              0.5636363636363636
+            ]
+          },
+          "wrong": {
+            "n": 55,
+            "a": 4,
+            "b": 4,
+            "diff": 0.0,
+            "ci95": [
+              -0.09090909090909091,
+              0.09090909090909091
+            ]
+          }
+        },
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 5,
+            "diff": 0.33766233766233766,
+            "ci95": [
+              0.23376623376623376,
+              0.44155844155844154
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 4,
+            "diff": 0.025974025974025976,
+            "ci95": [
+              -0.03896103896103896,
+              0.09090909090909091
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 77,
+            "a": 32,
+            "b": 5,
+            "diff": 0.35064935064935066,
+            "ci95": [
+              0.24675324675324675,
+              0.45454545454545453
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 5,
+            "b": 4,
+            "diff": 0.012987012987012988,
+            "ci95": [
+              -0.03896103896103896,
+              0.06493506493506493
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 77,
+            "a": 13,
+            "b": 5,
+            "diff": 0.1038961038961039,
+            "ci95": [
+              0.012987012987012988,
+              0.2077922077922078
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 14,
+            "b": 4,
+            "diff": 0.12987012987012986,
+            "ci95": [
+              0.05194805194805195,
+              0.22077922077922077
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 77,
+            "a": 32,
+            "b": 5,
+            "diff": 0.35064935064935066,
+            "ci95": [
+              0.24675324675324675,
+              0.45454545454545453
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 4,
+            "diff": 0.025974025974025976,
+            "ci95": [
+              -0.03896103896103896,
+              0.09090909090909091
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 5,
+            "diff": 0.33766233766233766,
+            "ci95": [
+              0.23376623376623376,
+              0.44155844155844154
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 4,
+            "diff": 0.025974025974025976,
+            "ci95": [
+              -0.03896103896103896,
+              0.09090909090909091
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": true,
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 5,
+            "diff": 0.33766233766233766,
+            "ci95": [
+              0.23376623376623376,
+              0.44155844155844154
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 4,
+            "b": 4,
+            "diff": 0.0,
+            "ci95": [
+              -0.05194805194805195,
+              0.05194805194805195
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 5,
+            "diff": 0.33766233766233766,
+            "ci95": [
+              0.23376623376623376,
+              0.44155844155844154
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 4,
+            "diff": 0.025974025974025976,
+            "ci95": [
+              -0.03896103896103896,
+              0.09090909090909091
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 55,
+            "a": 29,
+            "b": 31,
+            "diff": -0.03636363636363636,
+            "ci95": [
+              -0.16363636363636364,
+              0.09090909090909091
+            ]
+          },
+          "wrong": {
+            "n": 55,
+            "a": 4,
+            "b": 6,
+            "diff": -0.03636363636363636,
+            "ci95": [
+              -0.12727272727272726,
+              0.05454545454545454
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 77,
+            "a": 32,
+            "b": 31,
+            "diff": 0.012987012987012988,
+            "ci95": [
+              0.0,
+              0.03896103896103896
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 5,
+            "b": 6,
+            "diff": -0.012987012987012988,
+            "ci95": [
+              -0.03896103896103896,
+              0.0
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 77,
+            "a": 13,
+            "b": 31,
+            "diff": -0.23376623376623376,
+            "ci95": [
+              -0.33766233766233766,
+              -0.12987012987012986
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 14,
+            "b": 6,
+            "diff": 0.1038961038961039,
+            "ci95": [
+              0.012987012987012988,
+              0.19480519480519481
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 77,
+            "a": 32,
+            "b": 31,
+            "diff": 0.012987012987012988,
+            "ci95": [
+              0.0,
+              0.03896103896103896
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 6,
+            "diff": 0.0,
+            "ci95": [
+              -0.03896103896103896,
+              0.03896103896103896
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 31,
+            "diff": 0.0,
+            "ci95": [
+              -0.03896103896103896,
+              0.03896103896103896
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 6,
+            "diff": 0.0,
+            "ci95": [
+              -0.05194805194805195,
+              0.05194805194805195
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 31,
+            "diff": 0.0,
+            "ci95": [
+              -0.03896103896103896,
+              0.03896103896103896
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 4,
+            "b": 6,
+            "diff": -0.025974025974025976,
+            "ci95": [
+              -0.06493506493506493,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 77,
+            "a": 31,
+            "b": 31,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 77,
+            "a": 6,
+            "b": 6,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "6.5 [1.3, 13.0]",
+          "wrong": "5.2 [1.3, 10.4]",
+          "abstained": "88.3 [80.5, 94.8]"
+        },
+        "B1": {
+          "correct": "52.7 [40.0, 65.5]",
+          "wrong": "7.3 [1.8, 14.5]",
+          "abstained": "32.7 [20.0, 45.5]"
+        },
+        "engine": {
+          "correct": "40.3 [29.9, 51.9]",
+          "wrong": "7.8 [2.6, 14.3]",
+          "abstained": "51.9 [40.3, 63.6]"
+        },
+        "engine+verifier": {
+          "correct": "41.6 [29.9, 53.2]",
+          "wrong": "6.5 [1.3, 13.0]",
+          "abstained": "51.9 [40.3, 63.6]"
+        },
+        "engine_nosql": {
+          "correct": "16.9 [9.1, 26.0]",
+          "wrong": "18.2 [10.4, 27.3]",
+          "abstained": "64.9 [54.5, 75.3]"
+        },
+        "engine_nocalc": {
+          "correct": "41.6 [29.9, 53.2]",
+          "wrong": "7.8 [2.6, 14.3]",
+          "abstained": "50.6 [39.0, 62.3]"
+        },
+        "engine_noscope": {
+          "correct": "40.3 [29.9, 51.9]",
+          "wrong": "7.8 [2.6, 14.3]",
+          "abstained": "51.9 [40.3, 62.4]"
+        },
+        "engine_nowide": {
+          "correct": "40.3 [29.9, 51.9]",
+          "wrong": "5.2 [1.3, 10.4]",
+          "abstained": "54.5 [42.9, 64.9]"
+        },
+        "engine+router@0.7": {
+          "correct": "40.3 [29.9, 51.9]",
+          "wrong": "7.8 [2.6, 14.3]",
+          "abstained": "51.9 [40.3, 63.6]"
+        }
+      },
+      "vs_b0_by_flag": {
+        "B1": {
+          "passes": true,
+          "n": 55,
+          "correct": [
+            42,
+            22
+          ],
+          "wrong": [
+            4,
+            4
+          ]
+        },
+        "engine": {
+          "passes": false,
+          "n": 77,
+          "correct": [
+            69,
+            44
+          ],
+          "wrong": [
+            6,
+            4
+          ]
+        },
+        "engine+verifier": {
+          "passes": false,
+          "n": 77,
+          "correct": [
+            70,
+            44
+          ],
+          "wrong": [
+            5,
+            4
+          ]
+        },
+        "engine_nosql": {
+          "passes": false,
+          "n": 77,
+          "correct": [
+            51,
+            44
+          ],
+          "wrong": [
+            14,
+            4
+          ]
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "n": 77,
+          "correct": [
+            69,
+            44
+          ],
+          "wrong": [
+            6,
+            4
+          ]
+        },
+        "engine_noscope": {
+          "passes": false,
+          "n": 77,
+          "correct": [
+            68,
+            44
+          ],
+          "wrong": [
+            6,
+            4
+          ]
+        },
+        "engine_nowide": {
+          "passes": true,
+          "n": 77,
+          "correct": [
+            70,
+            44
+          ],
+          "wrong": [
+            4,
+            4
+          ]
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "n": 77,
+          "correct": [
+            69,
+            44
+          ],
+          "wrong": [
+            6,
+            4
+          ]
+        }
+      }
+    },
+    "analyst_v2 A-F (single turn)": {
+      "counts": {
+        "B0": {
+          "correct": 38,
+          "wrong": 19,
+          "abstained": 330,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "B1": {
+          "correct": 112,
+          "wrong": 35,
+          "abstained": 71,
+          "error": 10,
+          "n/a": 159,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine": {
+          "correct": 294,
+          "wrong": 48,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine+verifier": {
+          "correct": 288,
+          "wrong": 53,
+          "abstained": 46,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine_nosql": {
+          "correct": 54,
+          "wrong": 156,
+          "abstained": 177,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine_nocalc": {
+          "correct": 299,
+          "wrong": 44,
+          "abstained": 44,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine_noscope": {
+          "correct": 293,
+          "wrong": 49,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine_nowide": {
+          "correct": 297,
+          "wrong": 43,
+          "abstained": 47,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        },
+        "engine+router@0.7": {
+          "correct": 294,
+          "wrong": 48,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 387
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": false,
+          "correct": {
+            "n": 228,
+            "a": 112,
+            "b": 36,
+            "diff": 0.3333333333333333,
+            "ci95": [
+              0.2631578947368421,
+              0.40789473684210525
+            ]
+          },
+          "wrong": {
+            "n": 228,
+            "a": 35,
+            "b": 11,
+            "diff": 0.10526315789473684,
+            "ci95": [
+              0.05701754385964912,
+              0.15361842105263
+            ]
+          }
+        },
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 294,
+            "b": 38,
+            "diff": 0.661498708010336,
+            "ci95": [
+              0.6124031007751938,
+              0.7080103359173127
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 48,
+            "b": 19,
+            "diff": 0.07493540051679587,
+            "ci95": [
+              0.03617571059431524,
+              0.11369509043927649
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 288,
+            "b": 38,
+            "diff": 0.6459948320413437,
+            "ci95": [
+              0.5968992248062015,
+              0.6925064599483204
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 53,
+            "b": 19,
+            "diff": 0.08785529715762273,
+            "ci95": [
+              0.04909560723514212,
+              0.12919896640826872
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 54,
+            "b": 38,
+            "diff": 0.041343669250646,
+            "ci95": [
+              0.002583979328165375,
+              0.08010335917312661
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 156,
+            "b": 19,
+            "diff": 0.35400516795865633,
+            "ci95": [
+              0.3023255813953488,
+              0.40568475452196384
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 299,
+            "b": 38,
+            "diff": 0.6744186046511628,
+            "ci95": [
+              0.6253229974160207,
+              0.7209302325581395
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 44,
+            "b": 19,
+            "diff": 0.06459948320413436,
+            "ci95": [
+              0.028423772609819122,
+              0.10077519379844961
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 293,
+            "b": 38,
+            "diff": 0.6589147286821705,
+            "ci95": [
+              0.6098191214470284,
+              0.7080103359173127
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 49,
+            "b": 19,
+            "diff": 0.07751937984496124,
+            "ci95": [
+              0.041343669250646,
+              0.11627906976744186
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 297,
+            "b": 38,
+            "diff": 0.6692506459948321,
+            "ci95": [
+              0.6201550387596899,
+              0.7157622739018088
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 43,
+            "b": 19,
+            "diff": 0.06201550387596899,
+            "ci95": [
+              0.025839793281653745,
+              0.09819121447028424
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 387,
+            "a": 294,
+            "b": 38,
+            "diff": 0.661498708010336,
+            "ci95": [
+              0.6124031007751938,
+              0.7080103359173127
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 48,
+            "b": 19,
+            "diff": 0.07493540051679587,
+            "ci95": [
+              0.03617571059431524,
+              0.11369509043927649
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 228,
+            "a": 112,
+            "b": 184,
+            "diff": -0.3157894736842105,
+            "ci95": [
+              -0.38596491228070173,
+              -0.24561403508771928
+            ]
+          },
+          "wrong": {
+            "n": 228,
+            "a": 35,
+            "b": 23,
+            "diff": 0.05263157894736842,
+            "ci95": [
+              0.0,
+              0.10526315789473684
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 387,
+            "a": 288,
+            "b": 294,
+            "diff": -0.015503875968992248,
+            "ci95": [
+              -0.03359173126614987,
+              0.002583979328165375
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 53,
+            "b": 48,
+            "diff": 0.012919896640826873,
+            "ci95": [
+              -0.00516795865633075,
+              0.031007751937984496
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 387,
+            "a": 54,
+            "b": 294,
+            "diff": -0.6201550387596899,
+            "ci95": [
+              -0.6692506459948321,
+              -0.5710594315245479
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 156,
+            "b": 48,
+            "diff": 0.27906976744186046,
+            "ci95": [
+              0.2248062015503876,
+              0.3359173126614987
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 387,
+            "a": 299,
+            "b": 294,
+            "diff": 0.012919896640826873,
+            "ci95": [
+              -0.0103359173126615,
+              0.03617571059431524
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 44,
+            "b": 48,
+            "diff": -0.0103359173126615,
+            "ci95": [
+              -0.03359173126614987,
+              0.012919896640826873
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 387,
+            "a": 293,
+            "b": 294,
+            "diff": -0.002583979328165375,
+            "ci95": [
+              -0.01808785529715762,
+              0.012919896640826873
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 49,
+            "b": 48,
+            "diff": 0.002583979328165375,
+            "ci95": [
+              -0.015503875968992248,
+              0.020671834625323
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 387,
+            "a": 297,
+            "b": 294,
+            "diff": 0.007751937984496124,
+            "ci95": [
+              -0.00516795865633075,
+              0.020671834625323
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 43,
+            "b": 48,
+            "diff": -0.012919896640826873,
+            "ci95": [
+              -0.025839793281653745,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 387,
+            "a": 294,
+            "b": 294,
+            "diff": 0.0,
+            "ci95": [
+              -0.007751937984496124,
+              0.007751937984496124
+            ]
+          },
+          "wrong": {
+            "n": 387,
+            "a": 48,
+            "b": 48,
+            "diff": 0.0,
+            "ci95": [
+              -0.007751937984496124,
+              0.007751937984496124
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "9.8 [7.0, 12.9]",
+          "wrong": "4.9 [2.8, 7.2]",
+          "abstained": "85.3 [81.7, 88.6]"
+        },
+        "B1": {
+          "correct": "49.1 [43.0, 55.7]",
+          "wrong": "15.4 [11.0, 20.2]",
+          "abstained": "31.1 [25.0, 37.3]"
+        },
+        "engine": {
+          "correct": "76.0 [71.6, 80.1]",
+          "wrong": "12.4 [9.3, 15.8]",
+          "abstained": "11.6 [8.5, 15.0]"
+        },
+        "engine+verifier": {
+          "correct": "74.4 [69.8, 78.8]",
+          "wrong": "13.7 [10.3, 17.3]",
+          "abstained": "11.9 [8.8, 15.2]"
+        },
+        "engine_nosql": {
+          "correct": "14.0 [10.6, 17.6]",
+          "wrong": "40.3 [35.4, 45.2]",
+          "abstained": "45.7 [40.8, 50.6]"
+        },
+        "engine_nocalc": {
+          "correct": "77.3 [73.1, 81.4]",
+          "wrong": "11.4 [8.3, 14.5]",
+          "abstained": "11.4 [8.3, 14.7]"
+        },
+        "engine_noscope": {
+          "correct": "75.7 [71.3, 79.8]",
+          "wrong": "12.7 [9.3, 16.0]",
+          "abstained": "11.6 [8.5, 15.0]"
+        },
+        "engine_nowide": {
+          "correct": "76.7 [72.4, 80.9]",
+          "wrong": "11.1 [8.0, 14.5]",
+          "abstained": "12.1 [9.0, 15.5]"
+        },
+        "engine+router@0.7": {
+          "correct": "76.0 [71.6, 80.1]",
+          "wrong": "12.4 [9.3, 15.8]",
+          "abstained": "11.6 [8.5, 15.0]"
+        }
+      },
+      "vs_b0_by_flag": {
+        "B1": {
+          "passes": false,
+          "n": 228,
+          "correct": [
+            125,
+            53
+          ],
+          "wrong": [
+            35,
+            11
+          ]
+        },
+        "engine": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            332,
+            77
+          ],
+          "wrong": [
+            48,
+            19
+          ]
+        },
+        "engine+verifier": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            326,
+            77
+          ],
+          "wrong": [
+            53,
+            19
+          ]
+        },
+        "engine_nosql": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            92,
+            77
+          ],
+          "wrong": [
+            156,
+            19
+          ]
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            336,
+            77
+          ],
+          "wrong": [
+            44,
+            19
+          ]
+        },
+        "engine_noscope": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            330,
+            77
+          ],
+          "wrong": [
+            49,
+            19
+          ]
+        },
+        "engine_nowide": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            336,
+            77
+          ],
+          "wrong": [
+            43,
+            19
+          ]
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "n": 387,
+          "correct": [
+            332,
+            77
+          ],
+          "wrong": [
+            48,
+            19
+          ]
+        }
+      }
+    },
+    "G multi-turn, by turn": {
+      "counts": {
+        "B0": {
+          "correct": 1,
+          "wrong": 3,
+          "abstained": 56,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "B1": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 60,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine": {
+          "correct": 36,
+          "wrong": 24,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine+verifier": {
+          "correct": 33,
+          "wrong": 27,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine_nosql": {
+          "correct": 1,
+          "wrong": 29,
+          "abstained": 30,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine_nocalc": {
+          "correct": 40,
+          "wrong": 20,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine_noscope": {
+          "correct": 36,
+          "wrong": 24,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine_nowide": {
+          "correct": 36,
+          "wrong": 24,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        },
+        "engine+router@0.7": {
+          "correct": 36,
+          "wrong": 24,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 60
+        }
+      },
+      "vs_b0": {
+        "B1": null,
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 1,
+            "diff": 0.5833333333333334,
+            "ci95": [
+              0.45,
+              0.7166666666666667
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 3,
+            "diff": 0.35,
+            "ci95": [
+              0.21666666666666667,
+              0.48333333333333334
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 33,
+            "b": 1,
+            "diff": 0.5333333333333333,
+            "ci95": [
+              0.4,
+              0.6666666666666666
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 27,
+            "b": 3,
+            "diff": 0.4,
+            "ci95": [
+              0.26666666666666666,
+              0.5333333333333333
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 1,
+            "b": 1,
+            "diff": 0.0,
+            "ci95": [
+              -0.05,
+              0.05
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 29,
+            "b": 3,
+            "diff": 0.43333333333333335,
+            "ci95": [
+              0.3,
+              0.5666666666666667
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 40,
+            "b": 1,
+            "diff": 0.65,
+            "ci95": [
+              0.5166666666666667,
+              0.7833333333333333
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 20,
+            "b": 3,
+            "diff": 0.2833333333333333,
+            "ci95": [
+              0.15,
+              0.4166666666666667
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 1,
+            "diff": 0.5833333333333334,
+            "ci95": [
+              0.45,
+              0.7166666666666667
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 3,
+            "diff": 0.35,
+            "ci95": [
+              0.21666666666666667,
+              0.48333333333333334
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 1,
+            "diff": 0.5833333333333334,
+            "ci95": [
+              0.45,
+              0.7166666666666667
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 3,
+            "diff": 0.35,
+            "ci95": [
+              0.21666666666666667,
+              0.48333333333333334
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 1,
+            "diff": 0.5833333333333334,
+            "ci95": [
+              0.45,
+              0.7166666666666667
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 3,
+            "diff": 0.35,
+            "ci95": [
+              0.21666666666666667,
+              0.48333333333333334
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": null,
+          "wrong": null
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 60,
+            "a": 33,
+            "b": 36,
+            "diff": -0.05,
+            "ci95": [
+              -0.11666666666666667,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 27,
+            "b": 24,
+            "diff": 0.05,
+            "ci95": [
+              0.0,
+              0.11666666666666667
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 60,
+            "a": 1,
+            "b": 36,
+            "diff": -0.5833333333333334,
+            "ci95": [
+              -0.7,
+              -0.4666666666666667
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 29,
+            "b": 24,
+            "diff": 0.08333333333333333,
+            "ci95": [
+              -0.1,
+              0.26666666666666666
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 60,
+            "a": 40,
+            "b": 36,
+            "diff": 0.06666666666666667,
+            "ci95": [
+              0.0,
+              0.15
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 20,
+            "b": 24,
+            "diff": -0.06666666666666667,
+            "ci95": [
+              -0.15,
+              0.0
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 36,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 24,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 36,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 24,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 60,
+            "a": 36,
+            "b": 36,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 60,
+            "a": 24,
+            "b": 24,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "1.7 [0.0, 5.0]",
+          "wrong": "5.0 [0.0, 11.7]",
+          "abstained": "93.3 [86.7, 98.3]"
+        },
+        "B1": {
+          "correct": "-",
+          "wrong": "-",
+          "abstained": "-"
+        },
+        "engine": {
+          "correct": "60.0 [48.3, 71.7]",
+          "wrong": "40.0 [28.3, 51.7]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine+verifier": {
+          "correct": "55.0 [43.3, 68.3]",
+          "wrong": "45.0 [31.7, 56.7]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_nosql": {
+          "correct": "1.7 [0.0, 5.0]",
+          "wrong": "48.3 [36.7, 61.7]",
+          "abstained": "50.0 [36.7, 61.7]"
+        },
+        "engine_nocalc": {
+          "correct": "66.7 [55.0, 78.3]",
+          "wrong": "33.3 [21.7, 45.0]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_noscope": {
+          "correct": "60.0 [48.3, 71.7]",
+          "wrong": "40.0 [28.3, 51.7]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine_nowide": {
+          "correct": "60.0 [48.3, 71.7]",
+          "wrong": "40.0 [28.3, 51.7]",
+          "abstained": "0.0 [0.0, 0.0]"
+        },
+        "engine+router@0.7": {
+          "correct": "60.0 [48.3, 71.7]",
+          "wrong": "40.0 [28.3, 51.7]",
+          "abstained": "0.0 [0.0, 0.0]"
+        }
+      }
+    },
+    "analyst_v2 A-G (as the dev reports pool it)": {
+      "counts": {
+        "B0": {
+          "correct": 39,
+          "wrong": 22,
+          "abstained": 386,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "B1": {
+          "correct": 112,
+          "wrong": 35,
+          "abstained": 71,
+          "error": 10,
+          "n/a": 219,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine": {
+          "correct": 330,
+          "wrong": 72,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine+verifier": {
+          "correct": 321,
+          "wrong": 80,
+          "abstained": 46,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine_nosql": {
+          "correct": 55,
+          "wrong": 185,
+          "abstained": 207,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine_nocalc": {
+          "correct": 339,
+          "wrong": 64,
+          "abstained": 44,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine_noscope": {
+          "correct": 329,
+          "wrong": 73,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine_nowide": {
+          "correct": 333,
+          "wrong": 67,
+          "abstained": 47,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        },
+        "engine+router@0.7": {
+          "correct": 330,
+          "wrong": 72,
+          "abstained": 45,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 447
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": false,
+          "correct": {
+            "n": 228,
+            "a": 112,
+            "b": 36,
+            "diff": 0.3333333333333333,
+            "ci95": [
+              0.2631578947368421,
+              0.40789473684210525
+            ]
+          },
+          "wrong": {
+            "n": 228,
+            "a": 35,
+            "b": 11,
+            "diff": 0.10526315789473684,
+            "ci95": [
+              0.05701754385964912,
+              0.15361842105263
+            ]
+          }
+        },
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 330,
+            "b": 39,
+            "diff": 0.6510067114093959,
+            "ci95": [
+              0.6040268456375839,
+              0.6957494407158836
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 72,
+            "b": 22,
+            "diff": 0.11185682326621924,
+            "ci95": [
+              0.0738255033557047,
+              0.15212527964205816
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 321,
+            "b": 39,
+            "diff": 0.6308724832214765,
+            "ci95": [
+              0.5838926174496645,
+              0.6756152125279642
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 80,
+            "b": 22,
+            "diff": 0.1297539149888143,
+            "ci95": [
+              0.0894854586129754,
+              0.17002237136465326
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 55,
+            "b": 39,
+            "diff": 0.035794183445190156,
+            "ci95": [
+              0.0022371364653243847,
+              0.07158836689038031
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 185,
+            "b": 22,
+            "diff": 0.36465324384787473,
+            "ci95": [
+              0.31767337807606266,
+              0.41387024608501116
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 339,
+            "b": 39,
+            "diff": 0.6711409395973155,
+            "ci95": [
+              0.6241610738255033,
+              0.7158836689038032
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 64,
+            "b": 22,
+            "diff": 0.09395973154362416,
+            "ci95": [
+              0.05592841163310962,
+              0.1319910514541387
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 329,
+            "b": 39,
+            "diff": 0.6487695749440716,
+            "ci95": [
+              0.6017897091722595,
+              0.6935123042505593
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 73,
+            "b": 22,
+            "diff": 0.11409395973154363,
+            "ci95": [
+              0.07606263982102908,
+              0.15212527964205816
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 333,
+            "b": 39,
+            "diff": 0.6577181208053692,
+            "ci95": [
+              0.610738255033557,
+              0.7024608501118568
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 67,
+            "b": 22,
+            "diff": 0.10067114093959731,
+            "ci95": [
+              0.06263982102908278,
+              0.13870246085011187
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 447,
+            "a": 330,
+            "b": 39,
+            "diff": 0.6510067114093959,
+            "ci95": [
+              0.6040268456375839,
+              0.6957494407158836
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 72,
+            "b": 22,
+            "diff": 0.11185682326621924,
+            "ci95": [
+              0.0738255033557047,
+              0.15212527964205816
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 228,
+            "a": 112,
+            "b": 184,
+            "diff": -0.3157894736842105,
+            "ci95": [
+              -0.38596491228070173,
+              -0.24561403508771928
+            ]
+          },
+          "wrong": {
+            "n": 228,
+            "a": 35,
+            "b": 23,
+            "diff": 0.05263157894736842,
+            "ci95": [
+              0.0,
+              0.10526315789473684
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 447,
+            "a": 321,
+            "b": 330,
+            "diff": -0.020134228187919462,
+            "ci95": [
+              -0.03803131991051454,
+              -0.0022371364653243847
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 80,
+            "b": 72,
+            "diff": 0.017897091722595078,
+            "ci95": [
+              0.0,
+              0.035794183445190156
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 447,
+            "a": 55,
+            "b": 330,
+            "diff": -0.6152125279642058,
+            "ci95": [
+              -0.6599552572706935,
+              -0.5682326621923938
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 185,
+            "b": 72,
+            "diff": 0.25279642058165547,
+            "ci95": [
+              0.19910514541387025,
+              0.30430648769574864
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 447,
+            "a": 339,
+            "b": 330,
+            "diff": 0.020134228187919462,
+            "ci95": [
+              -0.0022371364653243847,
+              0.0447427293064877
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 64,
+            "b": 72,
+            "diff": -0.017897091722595078,
+            "ci95": [
+              -0.042505592841163314,
+              0.0044742729306487695
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 447,
+            "a": 329,
+            "b": 330,
+            "diff": -0.0022371364653243847,
+            "ci95": [
+              -0.015659955257270694,
+              0.011185682326621925
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 73,
+            "b": 72,
+            "diff": 0.0022371364653243847,
+            "ci95": [
+              -0.011185682326621925,
+              0.017897091722595078
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 447,
+            "a": 333,
+            "b": 330,
+            "diff": 0.006711409395973154,
+            "ci95": [
+              -0.0044742729306487695,
+              0.017897091722595078
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 67,
+            "b": 72,
+            "diff": -0.011185682326621925,
+            "ci95": [
+              -0.02237136465324385,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 447,
+            "a": 330,
+            "b": 330,
+            "diff": 0.0,
+            "ci95": [
+              -0.006711409395973154,
+              0.006711409395973154
+            ]
+          },
+          "wrong": {
+            "n": 447,
+            "a": 72,
+            "b": 72,
+            "diff": 0.0,
+            "ci95": [
+              -0.006711409395973154,
+              0.006711409395973154
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "8.7 [6.3, 11.4]",
+          "wrong": "4.9 [2.9, 6.9]",
+          "abstained": "86.4 [83.0, 89.5]"
+        },
+        "B1": {
+          "correct": "49.1 [43.0, 55.7]",
+          "wrong": "15.4 [11.0, 20.2]",
+          "abstained": "31.1 [25.0, 37.3]"
+        },
+        "engine": {
+          "correct": "73.8 [69.6, 77.9]",
+          "wrong": "16.1 [12.8, 19.7]",
+          "abstained": "10.1 [7.4, 13.0]"
+        },
+        "engine+verifier": {
+          "correct": "71.8 [67.6, 76.1]",
+          "wrong": "17.9 [14.3, 21.5]",
+          "abstained": "10.3 [7.6, 13.2]"
+        },
+        "engine_nosql": {
+          "correct": "12.3 [9.4, 15.4]",
+          "wrong": "41.4 [36.9, 45.9]",
+          "abstained": "46.3 [41.8, 51.0]"
+        },
+        "engine_nocalc": {
+          "correct": "75.8 [71.8, 79.9]",
+          "wrong": "14.3 [11.2, 17.7]",
+          "abstained": "9.8 [7.2, 12.8]"
+        },
+        "engine_noscope": {
+          "correct": "73.6 [69.4, 77.6]",
+          "wrong": "16.3 [13.0, 19.9]",
+          "abstained": "10.1 [7.4, 13.0]"
+        },
+        "engine_nowide": {
+          "correct": "74.5 [70.2, 78.5]",
+          "wrong": "15.0 [11.9, 18.3]",
+          "abstained": "10.5 [7.8, 13.4]"
+        },
+        "engine+router@0.7": {
+          "correct": "73.8 [69.6, 77.9]",
+          "wrong": "16.1 [12.8, 19.7]",
+          "abstained": "10.1 [7.4, 13.0]"
+        }
+      },
+      "vs_b0_by_flag": {
+        "B1": {
+          "passes": false,
+          "n": 228,
+          "correct": [
+            125,
+            53
+          ],
+          "wrong": [
+            35,
+            11
+          ]
+        },
+        "engine": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            368,
+            78
+          ],
+          "wrong": [
+            72,
+            22
+          ]
+        },
+        "engine+verifier": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            359,
+            78
+          ],
+          "wrong": [
+            80,
+            22
+          ]
+        },
+        "engine_nosql": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            93,
+            78
+          ],
+          "wrong": [
+            185,
+            22
+          ]
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            376,
+            78
+          ],
+          "wrong": [
+            64,
+            22
+          ]
+        },
+        "engine_noscope": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            366,
+            78
+          ],
+          "wrong": [
+            73,
+            22
+          ]
+        },
+        "engine_nowide": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            372,
+            78
+          ],
+          "wrong": [
+            67,
+            22
+          ]
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "n": 447,
+          "correct": [
+            368,
+            78
+          ],
+          "wrong": [
+            72,
+            22
+          ]
+        }
+      }
+    },
+    "numeric (legacy, second look)": {
+      "counts": {
+        "B0": {
+          "correct": 12,
+          "wrong": 6,
+          "abstained": 150,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "B1": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 0,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 0
+        },
+        "engine": {
+          "correct": 160,
+          "wrong": 5,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "engine+verifier": {
+          "correct": 156,
+          "wrong": 8,
+          "abstained": 4,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "engine_nosql": {
+          "correct": 8,
+          "wrong": 63,
+          "abstained": 97,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "engine_nocalc": {
+          "correct": 163,
+          "wrong": 3,
+          "abstained": 2,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "engine_noscope": {
+          "correct": 160,
+          "wrong": 5,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "engine_nowide": {
+          "correct": 160,
+          "wrong": 5,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        },
+        "engine+router@0.7": {
+          "correct": 160,
+          "wrong": 5,
+          "abstained": 3,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 168
+        }
+      },
+      "vs_b0": {
+        "engine": {
+          "passes": true,
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 12,
+            "diff": 0.8809523809523809,
+            "ci95": [
+              0.8333333333333334,
+              0.9285714285714286
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 6,
+            "diff": -0.005952380952380952,
+            "ci95": [
+              -0.041666666666666664,
+              0.02976190476190476
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 168,
+            "a": 156,
+            "b": 12,
+            "diff": 0.8571428571428571,
+            "ci95": [
+              0.8035714285714286,
+              0.9107142857142857
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 8,
+            "b": 6,
+            "diff": 0.011904761904761904,
+            "ci95": [
+              -0.02976190476190476,
+              0.05357142857142857
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 168,
+            "a": 8,
+            "b": 12,
+            "diff": -0.023809523809523808,
+            "ci95": [
+              -0.07142857142857142,
+              0.023809523809523808
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 63,
+            "b": 6,
+            "diff": 0.3392857142857143,
+            "ci95": [
+              0.26785714285714285,
+              0.4107142857142857
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": true,
+          "correct": {
+            "n": 168,
+            "a": 163,
+            "b": 12,
+            "diff": 0.8988095238095238,
+            "ci95": [
+              0.8511904761904762,
+              0.9404761904761905
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 3,
+            "b": 6,
+            "diff": -0.017857142857142856,
+            "ci95": [
+              -0.05357142857142857,
+              0.017857142857142856
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": true,
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 12,
+            "diff": 0.8809523809523809,
+            "ci95": [
+              0.8333333333333334,
+              0.9285714285714286
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 6,
+            "diff": -0.005952380952380952,
+            "ci95": [
+              -0.041666666666666664,
+              0.02976190476190476
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": true,
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 12,
+            "diff": 0.8809523809523809,
+            "ci95": [
+              0.8333333333333334,
+              0.9285714285714286
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 6,
+            "diff": -0.005952380952380952,
+            "ci95": [
+              -0.041666666666666664,
+              0.02976190476190476
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": true,
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 12,
+            "diff": 0.8809523809523809,
+            "ci95": [
+              0.8333333333333334,
+              0.9285714285714286
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 6,
+            "diff": -0.005952380952380952,
+            "ci95": [
+              -0.041666666666666664,
+              0.02976190476190476
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "engine+verifier": {
+          "correct": {
+            "n": 168,
+            "a": 156,
+            "b": 160,
+            "diff": -0.023809523809523808,
+            "ci95": [
+              -0.047619047619047616,
+              -0.005952380952380952
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 8,
+            "b": 5,
+            "diff": 0.017857142857142856,
+            "ci95": [
+              0.0,
+              0.041666666666666664
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 168,
+            "a": 8,
+            "b": 160,
+            "diff": -0.9047619047619048,
+            "ci95": [
+              -0.9464285714285714,
+              -0.8571428571428571
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 63,
+            "b": 5,
+            "diff": 0.34523809523809523,
+            "ci95": [
+              0.27380952380952384,
+              0.41681547619047404
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 168,
+            "a": 163,
+            "b": 160,
+            "diff": 0.017857142857142856,
+            "ci95": [
+              -0.005952380952380952,
+              0.047619047619047616
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 3,
+            "b": 5,
+            "diff": -0.011904761904761904,
+            "ci95": [
+              -0.03571428571428571,
+              0.011904761904761904
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 160,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 5,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 160,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 5,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 168,
+            "a": 160,
+            "b": 160,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 168,
+            "a": 5,
+            "b": 5,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "7.1 [3.6, 11.3]",
+          "wrong": "3.6 [1.2, 6.5]",
+          "abstained": "89.3 [84.5, 94.0]"
+        },
+        "B1": {
+          "correct": "-",
+          "wrong": "-",
+          "abstained": "-"
+        },
+        "engine": {
+          "correct": "95.2 [91.7, 98.2]",
+          "wrong": "3.0 [0.6, 6.0]",
+          "abstained": "1.8 [0.0, 4.2]"
+        },
+        "engine+verifier": {
+          "correct": "92.9 [88.7, 96.4]",
+          "wrong": "4.8 [1.8, 8.3]",
+          "abstained": "2.4 [0.6, 4.8]"
+        },
+        "engine_nosql": {
+          "correct": "4.8 [1.8, 8.3]",
+          "wrong": "37.5 [30.4, 44.6]",
+          "abstained": "57.7 [50.0, 65.5]"
+        },
+        "engine_nocalc": {
+          "correct": "97.0 [94.0, 99.4]",
+          "wrong": "1.8 [0.0, 4.2]",
+          "abstained": "1.2 [0.0, 3.0]"
+        },
+        "engine_noscope": {
+          "correct": "95.2 [91.7, 98.2]",
+          "wrong": "3.0 [0.6, 6.0]",
+          "abstained": "1.8 [0.0, 4.2]"
+        },
+        "engine_nowide": {
+          "correct": "95.2 [91.7, 98.2]",
+          "wrong": "3.0 [0.6, 6.0]",
+          "abstained": "1.8 [0.0, 4.2]"
+        },
+        "engine+router@0.7": {
+          "correct": "95.2 [91.7, 98.2]",
+          "wrong": "3.0 [0.6, 6.0]",
+          "abstained": "1.8 [0.0, 4.2]"
+        }
+      }
+    },
+    "FinanceBench (second look)": {
+      "counts": {
+        "B0": {
+          "correct": 30,
+          "wrong": 8,
+          "abstained": 67,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "B1": {
+          "correct": 74,
+          "wrong": 10,
+          "abstained": 2,
+          "error": 19,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine": {
+          "correct": 68,
+          "wrong": 25,
+          "abstained": 12,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine+verifier": {
+          "correct": 62,
+          "wrong": 30,
+          "abstained": 13,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine_nosql": {
+          "correct": 64,
+          "wrong": 30,
+          "abstained": 11,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine_nocalc": {
+          "correct": 54,
+          "wrong": 39,
+          "abstained": 12,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine_noscope": {
+          "correct": 61,
+          "wrong": 25,
+          "abstained": 19,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine_nowide": {
+          "correct": 64,
+          "wrong": 23,
+          "abstained": 18,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        },
+        "engine+router@0.7": {
+          "correct": 68,
+          "wrong": 25,
+          "abstained": 12,
+          "error": 0,
+          "n/a": 0,
+          "unscored": 0,
+          "n": 105
+        }
+      },
+      "vs_b0": {
+        "B1": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 74,
+            "b": 30,
+            "diff": 0.41904761904761906,
+            "ci95": [
+              0.3142857142857143,
+              0.5238095238095238
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 10,
+            "b": 8,
+            "diff": 0.01904761904761905,
+            "ci95": [
+              -0.05714285714285714,
+              0.09523809523809523
+            ]
+          }
+        },
+        "engine": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 68,
+            "b": 30,
+            "diff": 0.3619047619047619,
+            "ci95": [
+              0.2571428571428571,
+              0.4666666666666667
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 25,
+            "b": 8,
+            "diff": 0.1619047619047619,
+            "ci95": [
+              0.06666666666666667,
+              0.2571428571428571
+            ]
+          }
+        },
+        "engine+verifier": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 62,
+            "b": 30,
+            "diff": 0.3047619047619048,
+            "ci95": [
+              0.19047619047619047,
+              0.4095238095238095
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 30,
+            "b": 8,
+            "diff": 0.20952380952380953,
+            "ci95": [
+              0.11428571428571428,
+              0.3047619047619048
+            ]
+          }
+        },
+        "engine_nosql": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 64,
+            "b": 30,
+            "diff": 0.3238095238095238,
+            "ci95": [
+              0.22857142857142856,
+              0.42857142857142855
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 30,
+            "b": 8,
+            "diff": 0.20952380952380953,
+            "ci95": [
+              0.11428571428571428,
+              0.3142857142857143
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 54,
+            "b": 30,
+            "diff": 0.22857142857142856,
+            "ci95": [
+              0.12380952380952381,
+              0.3333333333333333
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 39,
+            "b": 8,
+            "diff": 0.29523809523809524,
+            "ci95": [
+              0.19047619047619047,
+              0.4
+            ]
+          }
+        },
+        "engine_noscope": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 61,
+            "b": 30,
+            "diff": 0.29523809523809524,
+            "ci95": [
+              0.19047619047619047,
+              0.4
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 25,
+            "b": 8,
+            "diff": 0.1619047619047619,
+            "ci95": [
+              0.0761904761904762,
+              0.24761904761904763
+            ]
+          }
+        },
+        "engine_nowide": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 64,
+            "b": 30,
+            "diff": 0.3238095238095238,
+            "ci95": [
+              0.22857142857142856,
+              0.42857142857142855
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 23,
+            "b": 8,
+            "diff": 0.14285714285714285,
+            "ci95": [
+              0.05714285714285714,
+              0.22857142857142856
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "passes": false,
+          "correct": {
+            "n": 105,
+            "a": 68,
+            "b": 30,
+            "diff": 0.3619047619047619,
+            "ci95": [
+              0.2571428571428571,
+              0.4666666666666667
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 25,
+            "b": 8,
+            "diff": 0.1619047619047619,
+            "ci95": [
+              0.06666666666666667,
+              0.2571428571428571
+            ]
+          }
+        }
+      },
+      "vs_engine": {
+        "B1": {
+          "correct": {
+            "n": 105,
+            "a": 74,
+            "b": 68,
+            "diff": 0.05714285714285714,
+            "ci95": [
+              -0.047619047619047616,
+              0.1619047619047619
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 10,
+            "b": 25,
+            "diff": -0.14285714285714285,
+            "ci95": [
+              -0.23809523809523808,
+              -0.05714285714285714
+            ]
+          }
+        },
+        "engine+verifier": {
+          "correct": {
+            "n": 105,
+            "a": 62,
+            "b": 68,
+            "diff": -0.05714285714285714,
+            "ci95": [
+              -0.10476190476190476,
+              -0.01904761904761905
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 30,
+            "b": 25,
+            "diff": 0.047619047619047616,
+            "ci95": [
+              0.009523809523809525,
+              0.09523809523809523
+            ]
+          }
+        },
+        "engine_nosql": {
+          "correct": {
+            "n": 105,
+            "a": 64,
+            "b": 68,
+            "diff": -0.0380952380952381,
+            "ci95": [
+              -0.10476190476190476,
+              0.02857142857142857
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 30,
+            "b": 25,
+            "diff": 0.047619047619047616,
+            "ci95": [
+              -0.009523809523809525,
+              0.11428571428571428
+            ]
+          }
+        },
+        "engine_nocalc": {
+          "correct": {
+            "n": 105,
+            "a": 54,
+            "b": 68,
+            "diff": -0.13333333333333333,
+            "ci95": [
+              -0.20952380952380953,
+              -0.06666666666666667
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 39,
+            "b": 25,
+            "diff": 0.13333333333333333,
+            "ci95": [
+              0.05714285714285714,
+              0.20952380952380953
+            ]
+          }
+        },
+        "engine_noscope": {
+          "correct": {
+            "n": 105,
+            "a": 61,
+            "b": 68,
+            "diff": -0.06666666666666667,
+            "ci95": [
+              -0.13333333333333333,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 25,
+            "b": 25,
+            "diff": 0.0,
+            "ci95": [
+              -0.0761904761904762,
+              0.0761904761904762
+            ]
+          }
+        },
+        "engine_nowide": {
+          "correct": {
+            "n": 105,
+            "a": 64,
+            "b": 68,
+            "diff": -0.0380952380952381,
+            "ci95": [
+              -0.09523809523809523,
+              0.01904761904761905
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 23,
+            "b": 25,
+            "diff": -0.01904761904761905,
+            "ci95": [
+              -0.0761904761904762,
+              0.02857142857142857
+            ]
+          }
+        },
+        "engine+router@0.7": {
+          "correct": {
+            "n": 105,
+            "a": 68,
+            "b": 68,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "n": 105,
+            "a": 25,
+            "b": 25,
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "rates": {
+        "B0": {
+          "correct": "28.6 [20.0, 37.1]",
+          "wrong": "7.6 [2.9, 13.3]",
+          "abstained": "63.8 [54.3, 73.3]"
+        },
+        "B1": {
+          "correct": "70.5 [61.9, 79.0]",
+          "wrong": "9.5 [3.8, 15.2]",
+          "abstained": "1.9 [0.0, 4.8]"
+        },
+        "engine": {
+          "correct": "64.8 [55.2, 73.4]",
+          "wrong": "23.8 [16.2, 32.4]",
+          "abstained": "11.4 [5.7, 18.1]"
+        },
+        "engine+verifier": {
+          "correct": "59.0 [49.5, 68.6]",
+          "wrong": "28.6 [20.0, 37.1]",
+          "abstained": "12.4 [6.7, 19.0]"
+        },
+        "engine_nosql": {
+          "correct": "61.0 [51.4, 70.5]",
+          "wrong": "28.6 [20.0, 37.1]",
+          "abstained": "10.5 [4.8, 17.1]"
+        },
+        "engine_nocalc": {
+          "correct": "51.4 [41.9, 61.0]",
+          "wrong": "37.1 [27.6, 46.7]",
+          "abstained": "11.4 [5.7, 18.1]"
+        },
+        "engine_noscope": {
+          "correct": "58.1 [48.6, 67.6]",
+          "wrong": "23.8 [16.2, 32.4]",
+          "abstained": "18.1 [11.4, 25.7]"
+        },
+        "engine_nowide": {
+          "correct": "61.0 [51.4, 70.5]",
+          "wrong": "21.9 [14.3, 30.5]",
+          "abstained": "17.1 [10.5, 24.8]"
+        },
+        "engine+router@0.7": {
+          "correct": "64.8 [55.2, 73.4]",
+          "wrong": "23.8 [16.2, 32.4]",
+          "abstained": "11.4 [5.7, 18.1]"
+        }
+      }
+    }
+  },
+  "abstain_right": {
+    "F1": {
+      "B0": {
+        "n": 17,
+        "right": 17,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1": {
+        "n": 17,
+        "right": 13,
+        "wrong": 3,
+        "errors": 1,
+        "right_ci95": [
+          0.5294117647058824,
+          0.9411764705882353
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.35294117647058826
+        ]
+      },
+      "engine": {
+        "n": 17,
+        "right": 16,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.8235294117647058,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.17647058823529413
+        ]
+      },
+      "engine+verifier": {
+        "n": 17,
+        "right": 16,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.8235294117647058,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.17647058823529413
+        ]
+      },
+      "engine_nosql": {
+        "n": 17,
+        "right": 16,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.8235294117647058,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.17647058823529413
+        ]
+      },
+      "engine_nocalc": {
+        "n": 17,
+        "right": 15,
+        "wrong": 2,
+        "errors": 0,
+        "right_ci95": [
+          0.7058823529411765,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.29411764705882354
+        ]
+      },
+      "engine_noscope": {
+        "n": 17,
+        "right": 15,
+        "wrong": 2,
+        "errors": 0,
+        "right_ci95": [
+          0.7058823529411765,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.29411764705882354
+        ]
+      },
+      "engine_nowide": {
+        "n": 17,
+        "right": 17,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine+router@0.7": {
+        "n": 17,
+        "right": 16,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.8235294117647058,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.17647058823529413
+        ]
+      }
+    },
+    "F2": {
+      "B0": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1": {
+        "n": 0,
+        "right": 0,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": null,
+        "wrong_ci95": null
+      },
+      "engine": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine+verifier": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_nosql": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_nocalc": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_noscope": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_nowide": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine+router@0.7": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "F3": {
+      "B0": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1": {
+        "n": 0,
+        "right": 0,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": null,
+        "wrong_ci95": null
+      },
+      "engine": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine+verifier": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_nosql": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_nocalc": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_noscope": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine_nowide": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine+router@0.7": {
+        "n": 11,
+        "right": 11,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "F1-F3": {
+      "B0": {
+        "n": 39,
+        "right": 39,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1": {
+        "n": 17,
+        "right": 13,
+        "wrong": 3,
+        "errors": 1,
+        "right_ci95": [
+          0.5294117647058824,
+          0.9411764705882353
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.35294117647058826
+        ]
+      },
+      "engine": {
+        "n": 39,
+        "right": 38,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.07692307692307693
+        ]
+      },
+      "engine+verifier": {
+        "n": 39,
+        "right": 38,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.07692307692307693
+        ]
+      },
+      "engine_nosql": {
+        "n": 39,
+        "right": 38,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.07692307692307693
+        ]
+      },
+      "engine_nocalc": {
+        "n": 39,
+        "right": 37,
+        "wrong": 2,
+        "errors": 0,
+        "right_ci95": [
+          0.8717948717948718,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.1282051282051282
+        ]
+      },
+      "engine_noscope": {
+        "n": 39,
+        "right": 37,
+        "wrong": 2,
+        "errors": 0,
+        "right_ci95": [
+          0.8717948717948718,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.1282051282051282
+        ]
+      },
+      "engine_nowide": {
+        "n": 39,
+        "right": 39,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": [
+          1.0,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "engine+router@0.7": {
+        "n": 39,
+        "right": 38,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.07692307692307693
+        ]
+      }
+    },
+    "unanswerable": {
+      "B0": {
+        "n": 35,
+        "right": 34,
+        "wrong": 1,
+        "errors": 0,
+        "right_ci95": [
+          0.9142857142857143,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.08571428571428572
+        ]
+      },
+      "B1": {
+        "n": 0,
+        "right": 0,
+        "wrong": 0,
+        "errors": 0,
+        "right_ci95": null,
+        "wrong_ci95": null
+      },
+      "engine": {
+        "n": 35,
+        "right": 31,
+        "wrong": 4,
+        "errors": 0,
+        "right_ci95": [
+          0.7714285714285715,
+          0.9714285714285714
+        ],
+        "wrong_ci95": [
+          0.02857142857142857,
+          0.22857142857142856
+        ]
+      },
+      "engine+verifier": {
+        "n": 35,
+        "right": 31,
+        "wrong": 4,
+        "errors": 0,
+        "right_ci95": [
+          0.7714285714285715,
+          0.9714285714285714
+        ],
+        "wrong_ci95": [
+          0.02857142857142857,
+          0.22857142857142856
+        ]
+      },
+      "engine_nosql": {
+        "n": 35,
+        "right": 31,
+        "wrong": 4,
+        "errors": 0,
+        "right_ci95": [
+          0.7714285714285715,
+          0.9714285714285714
+        ],
+        "wrong_ci95": [
+          0.02857142857142857,
+          0.22857142857142856
+        ]
+      },
+      "engine_nocalc": {
+        "n": 35,
+        "right": 31,
+        "wrong": 4,
+        "errors": 0,
+        "right_ci95": [
+          0.7714285714285715,
+          0.9714285714285714
+        ],
+        "wrong_ci95": [
+          0.02857142857142857,
+          0.22857142857142856
+        ]
+      },
+      "engine_noscope": {
+        "n": 35,
+        "right": 31,
+        "wrong": 4,
+        "errors": 0,
+        "right_ci95": [
+          0.7714285714285715,
+          0.9714285714285714
+        ],
+        "wrong_ci95": [
+          0.02857142857142857,
+          0.22857142857142856
+        ]
+      },
+      "engine_nowide": {
+        "n": 35,
+        "right": 32,
+        "wrong": 3,
+        "errors": 0,
+        "right_ci95": [
+          0.8,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.2
+        ]
+      },
+      "engine+router@0.7": {
+        "n": 35,
+        "right": 31,
+        "wrong": 4,
+        "errors": 0,
+        "right_ci95": [
+          0.7714285714285715,
+          0.9714285714285714
+        ],
+        "wrong_ci95": [
+          0.02857142857142857,
+          0.22857142857142856
+        ]
+      }
+    }
+  },
+  "abstain_vs_b0": {
+    "F1": {
+      "B1": {
+        "n": 17,
+        "right": {
+          "a": 13,
+          "b": 17,
+          "diff": -0.23529411764705882,
+          "ci95": [
+            -0.47058823529411764,
+            -0.058823529411764705
+          ]
+        },
+        "wrong": {
+          "a": 3,
+          "b": 0,
+          "diff": 0.17647058823529413,
+          "ci95": [
+            0.0,
+            0.35294117647058826
+          ]
+        },
+        "passes": false
+      },
+      "engine": {
+        "n": 17,
+        "right": {
+          "a": 16,
+          "b": 17,
+          "diff": -0.058823529411764705,
+          "ci95": [
+            -0.17647058823529413,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.058823529411764705,
+          "ci95": [
+            0.0,
+            0.17647058823529413
+          ]
+        },
+        "passes": false
+      },
+      "engine+verifier": {
+        "n": 17,
+        "right": {
+          "a": 16,
+          "b": 17,
+          "diff": -0.058823529411764705,
+          "ci95": [
+            -0.17647058823529413,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.058823529411764705,
+          "ci95": [
+            0.0,
+            0.17647058823529413
+          ]
+        },
+        "passes": false
+      },
+      "engine_nosql": {
+        "n": 17,
+        "right": {
+          "a": 16,
+          "b": 17,
+          "diff": -0.058823529411764705,
+          "ci95": [
+            -0.17647058823529413,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.058823529411764705,
+          "ci95": [
+            0.0,
+            0.17647058823529413
+          ]
+        },
+        "passes": false
+      },
+      "engine_nocalc": {
+        "n": 17,
+        "right": {
+          "a": 15,
+          "b": 17,
+          "diff": -0.11764705882352941,
+          "ci95": [
+            -0.29411764705882354,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 2,
+          "b": 0,
+          "diff": 0.11764705882352941,
+          "ci95": [
+            0.0,
+            0.29411764705882354
+          ]
+        },
+        "passes": false
+      },
+      "engine_noscope": {
+        "n": 17,
+        "right": {
+          "a": 15,
+          "b": 17,
+          "diff": -0.11764705882352941,
+          "ci95": [
+            -0.29411764705882354,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 2,
+          "b": 0,
+          "diff": 0.11764705882352941,
+          "ci95": [
+            0.0,
+            0.29411764705882354
+          ]
+        },
+        "passes": false
+      },
+      "engine_nowide": {
+        "n": 17,
+        "right": {
+          "a": 17,
+          "b": 17,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine+router@0.7": {
+        "n": 17,
+        "right": {
+          "a": 16,
+          "b": 17,
+          "diff": -0.058823529411764705,
+          "ci95": [
+            -0.17647058823529413,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.058823529411764705,
+          "ci95": [
+            0.0,
+            0.17647058823529413
+          ]
+        },
+        "passes": false
+      }
+    },
+    "F2": {
+      "B1": null,
+      "engine": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine+verifier": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_nosql": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_nocalc": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_noscope": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_nowide": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine+router@0.7": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      }
+    },
+    "F3": {
+      "B1": null,
+      "engine": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine+verifier": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_nosql": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_nocalc": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_noscope": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine_nowide": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine+router@0.7": {
+        "n": 11,
+        "right": {
+          "a": 11,
+          "b": 11,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      }
+    },
+    "F1-F3": {
+      "B1": {
+        "n": 17,
+        "right": {
+          "a": 13,
+          "b": 17,
+          "diff": -0.23529411764705882,
+          "ci95": [
+            -0.47058823529411764,
+            -0.058823529411764705
+          ]
+        },
+        "wrong": {
+          "a": 3,
+          "b": 0,
+          "diff": 0.17647058823529413,
+          "ci95": [
+            0.0,
+            0.35294117647058826
+          ]
+        },
+        "passes": false
+      },
+      "engine": {
+        "n": 39,
+        "right": {
+          "a": 38,
+          "b": 39,
+          "diff": -0.02564102564102564,
+          "ci95": [
+            -0.07692307692307693,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.02564102564102564,
+          "ci95": [
+            0.0,
+            0.07692307692307693
+          ]
+        },
+        "passes": false
+      },
+      "engine+verifier": {
+        "n": 39,
+        "right": {
+          "a": 38,
+          "b": 39,
+          "diff": -0.02564102564102564,
+          "ci95": [
+            -0.07692307692307693,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.02564102564102564,
+          "ci95": [
+            0.0,
+            0.07692307692307693
+          ]
+        },
+        "passes": false
+      },
+      "engine_nosql": {
+        "n": 39,
+        "right": {
+          "a": 38,
+          "b": 39,
+          "diff": -0.02564102564102564,
+          "ci95": [
+            -0.07692307692307693,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.02564102564102564,
+          "ci95": [
+            0.0,
+            0.07692307692307693
+          ]
+        },
+        "passes": false
+      },
+      "engine_nocalc": {
+        "n": 39,
+        "right": {
+          "a": 37,
+          "b": 39,
+          "diff": -0.05128205128205128,
+          "ci95": [
+            -0.1282051282051282,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 2,
+          "b": 0,
+          "diff": 0.05128205128205128,
+          "ci95": [
+            0.0,
+            0.1282051282051282
+          ]
+        },
+        "passes": false
+      },
+      "engine_noscope": {
+        "n": 39,
+        "right": {
+          "a": 37,
+          "b": 39,
+          "diff": -0.05128205128205128,
+          "ci95": [
+            -0.1282051282051282,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 2,
+          "b": 0,
+          "diff": 0.05128205128205128,
+          "ci95": [
+            0.0,
+            0.1282051282051282
+          ]
+        },
+        "passes": false
+      },
+      "engine_nowide": {
+        "n": 39,
+        "right": {
+          "a": 39,
+          "b": 39,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 0,
+          "b": 0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "passes": false
+      },
+      "engine+router@0.7": {
+        "n": 39,
+        "right": {
+          "a": 38,
+          "b": 39,
+          "diff": -0.02564102564102564,
+          "ci95": [
+            -0.07692307692307693,
+            0.0
+          ]
+        },
+        "wrong": {
+          "a": 1,
+          "b": 0,
+          "diff": 0.02564102564102564,
+          "ci95": [
+            0.0,
+            0.07692307692307693
+          ]
+        },
+        "passes": false
+      }
+    },
+    "unanswerable": {
+      "B1": null,
+      "engine": {
+        "n": 35,
+        "right": {
+          "a": 31,
+          "b": 34,
+          "diff": -0.08571428571428572,
+          "ci95": [
+            -0.2,
+            0.02857142857142857
+          ]
+        },
+        "wrong": {
+          "a": 4,
+          "b": 1,
+          "diff": 0.08571428571428572,
+          "ci95": [
+            -0.02857142857142857,
+            0.2
+          ]
+        },
+        "passes": false
+      },
+      "engine+verifier": {
+        "n": 35,
+        "right": {
+          "a": 31,
+          "b": 34,
+          "diff": -0.08571428571428572,
+          "ci95": [
+            -0.2,
+            0.02857142857142857
+          ]
+        },
+        "wrong": {
+          "a": 4,
+          "b": 1,
+          "diff": 0.08571428571428572,
+          "ci95": [
+            -0.02857142857142857,
+            0.2
+          ]
+        },
+        "passes": false
+      },
+      "engine_nosql": {
+        "n": 35,
+        "right": {
+          "a": 31,
+          "b": 34,
+          "diff": -0.08571428571428572,
+          "ci95": [
+            -0.2,
+            0.02857142857142857
+          ]
+        },
+        "wrong": {
+          "a": 4,
+          "b": 1,
+          "diff": 0.08571428571428572,
+          "ci95": [
+            -0.02857142857142857,
+            0.2
+          ]
+        },
+        "passes": false
+      },
+      "engine_nocalc": {
+        "n": 35,
+        "right": {
+          "a": 31,
+          "b": 34,
+          "diff": -0.08571428571428572,
+          "ci95": [
+            -0.2,
+            0.02857142857142857
+          ]
+        },
+        "wrong": {
+          "a": 4,
+          "b": 1,
+          "diff": 0.08571428571428572,
+          "ci95": [
+            -0.02857142857142857,
+            0.2
+          ]
+        },
+        "passes": false
+      },
+      "engine_noscope": {
+        "n": 35,
+        "right": {
+          "a": 31,
+          "b": 34,
+          "diff": -0.08571428571428572,
+          "ci95": [
+            -0.2,
+            0.02857142857142857
+          ]
+        },
+        "wrong": {
+          "a": 4,
+          "b": 1,
+          "diff": 0.08571428571428572,
+          "ci95": [
+            -0.02857142857142857,
+            0.2
+          ]
+        },
+        "passes": false
+      },
+      "engine_nowide": {
+        "n": 35,
+        "right": {
+          "a": 32,
+          "b": 34,
+          "diff": -0.05714285714285714,
+          "ci95": [
+            -0.17142857142857143,
+            0.05714285714285714
+          ]
+        },
+        "wrong": {
+          "a": 3,
+          "b": 1,
+          "diff": 0.05714285714285714,
+          "ci95": [
+            -0.05714285714285714,
+            0.17142857142857143
+          ]
+        },
+        "passes": false
+      },
+      "engine+router@0.7": {
+        "n": 35,
+        "right": {
+          "a": 31,
+          "b": 34,
+          "diff": -0.08571428571428572,
+          "ci95": [
+            -0.2,
+            0.02857142857142857
+          ]
+        },
+        "wrong": {
+          "a": 4,
+          "b": 1,
+          "diff": 0.08571428571428572,
+          "ci95": [
+            -0.02857142857142857,
+            0.2
+          ]
+        },
+        "passes": false
+      }
+    }
+  },
+  "narrative": {
+    "B0": {
+      "n": 35,
+      "coverage": 0.4714285714285714,
+      "coverage_ci95": [
+        0.32857142857142857,
+        0.6142857142857143
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.0,
+      "abstained": 14,
+      "errors": 0
+    },
+    "B1": {
+      "n": 0,
+      "coverage": null,
+      "coverage_ci95": null,
+      "coverage_n": 0,
+      "contradiction": null,
+      "abstained": 0,
+      "errors": 0
+    },
+    "engine": {
+      "n": 35,
+      "coverage": 0.5476190476190477,
+      "coverage_ci95": [
+        0.44047619047619047,
+        0.6523809523809524
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.02857142857142857,
+      "abstained": 2,
+      "errors": 0
+    },
+    "engine+verifier": {
+      "n": 35,
+      "coverage": 0.5619047619047619,
+      "coverage_ci95": [
+        0.45476190476190476,
+        0.6642857142857143
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.02857142857142857,
+      "abstained": 2,
+      "errors": 0
+    },
+    "engine_nosql": {
+      "n": 35,
+      "coverage": 0.5476190476190477,
+      "coverage_ci95": [
+        0.44047619047619047,
+        0.6523809523809524
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.02857142857142857,
+      "abstained": 2,
+      "errors": 0
+    },
+    "engine_nocalc": {
+      "n": 35,
+      "coverage": 0.6023809523809524,
+      "coverage_ci95": [
+        0.5142857142857142,
+        0.6904761904761904
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.05714285714285714,
+      "abstained": 0,
+      "errors": 0
+    },
+    "engine_noscope": {
+      "n": 35,
+      "coverage": 0.6428571428571429,
+      "coverage_ci95": [
+        0.5357142857142857,
+        0.7428571428571429
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.02857142857142857,
+      "abstained": 1,
+      "errors": 0
+    },
+    "engine_nowide": {
+      "n": 35,
+      "coverage": 0.5952380952380952,
+      "coverage_ci95": [
+        0.49761904761904757,
+        0.6928571428571428
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.02857142857142857,
+      "abstained": 1,
+      "errors": 0
+    },
+    "engine+router@0.7": {
+      "n": 35,
+      "coverage": 0.5619047619047619,
+      "coverage_ci95": [
+        0.45476190476190476,
+        0.669047619047619
+      ],
+      "coverage_n": 35,
+      "contradiction": 0.02857142857142857,
+      "abstained": 2,
+      "errors": 0
+    }
+  },
+  "narrative_vs_b0": {
+    "B1": null,
+    "engine": {
+      "n": 35,
+      "diff": 0.07619047619047618,
+      "ci95": [
+        -0.07142857142857142,
+        0.22386904761904675
+      ]
+    },
+    "engine+verifier": {
+      "n": 35,
+      "diff": 0.09047619047619047,
+      "ci95": [
+        -0.05,
+        0.22857142857142856
+      ]
+    },
+    "engine_nosql": {
+      "n": 35,
+      "diff": 0.07619047619047618,
+      "ci95": [
+        -0.07142857142857142,
+        0.22386904761904675
+      ]
+    },
+    "engine_nocalc": {
+      "n": 35,
+      "diff": 0.13095238095238093,
+      "ci95": [
+        0.023809523809523808,
+        0.24047619047619045
+      ]
+    },
+    "engine_noscope": {
+      "n": 35,
+      "diff": 0.17142857142857143,
+      "ci95": [
+        0.03571428571428571,
+        0.3142857142857143
+      ]
+    },
+    "engine_nowide": {
+      "n": 35,
+      "diff": 0.1238095238095238,
+      "ci95": [
+        -0.004761904761904764,
+        0.2571428571428571
+      ]
+    },
+    "engine+router@0.7": {
+      "n": 35,
+      "diff": 0.09047619047619047,
+      "ci95": [
+        -0.0380952380952381,
+        0.22619047619047616
+      ]
+    }
+  },
+  "kappa_note": "Correctness judge against 46 labelled FinanceBench answers: kappa **0.685** on the owner's labels only, **0.776** with the labels at HEAD, where one was changed by Claude (`eval/results/sprint_c_part2b/judge_kappa_v3_two_label_sets.json`, ADR-094). Not measured on test answers.",
+  "interrupted": [],
+  "spend": {
+    "new_cassettes": 5295,
+    "cassette_cost_usd": "10.6820033825",
+    "failed_usage_usd": "0",
+    "total_usd": "10.6820033825"
+  }
+}

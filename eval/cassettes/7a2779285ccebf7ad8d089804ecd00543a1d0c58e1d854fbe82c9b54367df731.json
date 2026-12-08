@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Cintas Corp's total current debt was higher at the end of FY2022. It was {c1} against Albemarle Corp's {c2}, a difference of {c3} [3].\n\n[1] Cintas Corp total current debt, FY2022: {c1}\n[2] Albemarle Corp total current debt, FY2022: {c2}\n[3] Difference, Cintas minus Albemarle: {c3}",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$311.6 million",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7002640889898047923",
+          "fact_ids": [
+            7002640889898047923
+          ],
+          "type": "expr"
+        },
+        "text": "Cintas Corp's total current debt at the end of FY2022 was {c1}.",
+        "unit": "USD",
+        "value": "311574000.0000"
+      },
+      {
+        "display": "$2.1 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:8397307154626590054",
+          "fact_ids": [
+            8397307154626590054
+          ],
+          "type": "expr"
+        },
+        "text": "Albemarle Corp's total current debt at the end of FY2022 was {c2}.",
+        "unit": "USD",
+        "value": "2128000.0000"
+      },
+      {
+        "display": "$309.4 million",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:7002640889898047923 - f:8397307154626590054",
+          "fact_ids": [
+            7002640889898047923,
+            8397307154626590054
+          ],
+          "type": "expr"
+        },
+        "text": "Cintas Corp's total current debt exceeded Albemarle Corp's by {c3} at the end of FY2022.",
+        "unit": "USD",
+        "value": "309446000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "7a2779285ccebf7ad8d089804ecd00543a1d0c58e1d854fbe82c9b54367df731",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000309680",
+    "input_tokens": 687,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1014
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain Emend sales figures for 2021 or 2020, so I cannot say how Emend performed or what drove any decline. The Merck FY2021 passage [15] reports overall worldwide sales growth of 17% in 2021 and U.S. sales growth of 14%, but it does not mention Emend.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Merck FY2021 10-K [15]: worldwide sales grew 17% in 2021, driven mainly by oncology (Keytruda), vaccines, and virology (molnupiravir), with COVID-19 disruptions having a smaller unfavorable effect than in 2020.",
+        "Merck FY2021 10-K [15]: U.S. sales grew 14% in 2021, with lower sales of Pneumovax 23, Januvia/Janumet and Zerbaxa partially offsetting growth."
+      ],
+      "missing": [
+        "Emend net sales for 2021 and 2020 from Merck's FY2021 10-K, typically in the product-level sales table.",
+        "The stated reasons for any change in Emend sales between 2020 and 2021."
+      ],
+      "reason": "None of the passages mention Emend. The only Merck FY2021 10-K passage [15] covers total worldwide and U.S. sales, not product-level sales for Emend."
+    }
+  },
+  "request_key": "016abd5494e9f85d96f05d3d0fe7e67987c51022ad5fab51239a2f70ef9b0248",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000765435",
+    "input_tokens": 11607,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 671
+  }
+}

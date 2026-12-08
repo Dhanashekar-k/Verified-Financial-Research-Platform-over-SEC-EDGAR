@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Yes, slightly. Net earnings were 20.1 percent of sales in Q2 2023 [1], compared with 20.0 percent in Q2 2022 [2]. These figures are read from the filing text, not from XBRL, and are rounded to one decimal place.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "percent of sales figures are rounded to one decimal place, so the difference is small"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p10#0000",
+          "quote": "Net earnings | $ | 5,144 | 20.1 | $ | 4,814 | 20.0 | 6.9",
+          "type": "chunk"
+        },
+        "text": "Q2 2023 net earnings were 20.1 percent of sales.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:JOHNSON_JOHNSON_2023Q2_EARNINGS#p10#0000",
+          "quote": "Net earnings | $ | 5,144 | 20.1 | $ | 4,814 | 20.0 | 6.9",
+          "type": "chunk"
+        },
+        "text": "Q2 2022 net earnings were 20.0 percent of sales.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "58c5aba2121edf1e41b8a8965061e9d8f57789ab020411bd3692ad5daf312e45",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001277930",
+    "input_tokens": 15412,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1942
+  }
+}

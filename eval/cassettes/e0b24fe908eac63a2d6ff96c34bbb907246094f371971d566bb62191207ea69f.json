@@ -1,0 +1,64 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The FY2019 fixed asset turnover ratio is {c1}x, computed as FY2019 total net revenues divided by the average of net property and equipment at December 31, 2018 and 2019 [1]. The figures were read from the filing text, not from XBRL.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Average PP&E is the simple average of net property and equipment at December 31, 2018 ($282 million) and December 31, 2019 ($253 million)"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "multiple",
+          "expr": "x1 / ((x2 + x3) / 2)",
+          "inputs": [
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p70#0000",
+              "fact_id": null,
+              "number": "6,489",
+              "quote": "Total net revenues | 6,489 | 7,500 | 7,017",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p69#0000",
+              "fact_id": null,
+              "number": "253",
+              "quote": "Property and equipment, net | 253 | 282",
+              "ref": "x2",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "fb:ACTIVISIONBLIZZARD_2019_10K#p69#0000",
+              "fact_id": null,
+              "number": "282",
+              "quote": "Property and equipment, net | 253 | 282",
+              "ref": "x3",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "FY2019 fixed asset turnover ratio: {c1}x",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "e0b24fe908eac63a2d6ff96c34bbb907246094f371971d566bb62191207ea69f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001403430",
+    "input_tokens": 19632,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1600
+  }
+}

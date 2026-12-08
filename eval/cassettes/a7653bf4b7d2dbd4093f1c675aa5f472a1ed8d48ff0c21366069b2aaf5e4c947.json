@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Seagate Technology Holdings plc's return on assets for fiscal year 2023 was -6.4% [1].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "-6.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:5282787296406975773 / ((f:3752617436919693736 + f:6663522358027204942) / 2)",
+          "fact_ids": [
+            5282787296406975773,
+            3752617436919693736,
+            6663522358027204942
+          ],
+          "type": "expr"
+        },
+        "text": "Seagate Technology Holdings plc's return on assets for fiscal year 2023 was -6.4%.",
+        "unit": "ratio",
+        "value": "-0.06412121212121212121212121212"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a7653bf4b7d2dbd4093f1c675aa5f472a1ed8d48ff0c21366069b2aaf5e4c947",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000160085",
+    "input_tokens": 296,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 506
+  }
+}

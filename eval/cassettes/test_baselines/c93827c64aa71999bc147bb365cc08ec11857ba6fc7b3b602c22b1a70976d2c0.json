@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not support the premise that net income fell in fiscal 2021. GAAP net income attributable to Apollo Global Management, Inc. rose to $1,802 million in 2021 from $120 million in 2020 [1][7]. The passages also do not explain what drove the 2021 change, so the reason cannot be determined from them. The passages show a decline in 2022, when net income attributable to Apollo was $(1,961) million [2].",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "GAAP net income attributable to Apollo Global Management, Inc. common stockholders was $1,802 million in 2021 versus $120 million in 2020 [1][7].",
+        "Net income attributable to Apollo Global Management, Inc. common stockholders was $(1,961) million in 2022 [2]."
+      ],
+      "missing": [
+        "Management discussion explaining the drivers of the 2021 change in net income compared with 2020, such as the MD&A results-of-operations section for FY2021.",
+        "Confirmation of the premise that net income fell in 2021, which the passages contradict."
+      ],
+      "reason": "The passages show net income increased in 2021 rather than fell, and they do not give drivers for the 2021 change."
+    }
+  },
+  "request_key": "c93827c64aa71999bc147bb365cc08ec11857ba6fc7b3b602c22b1a70976d2c0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000708435",
+    "input_tokens": 8987,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 967
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Rollins' total revenue did not decline in fiscal 2020. It rose 7.2% [1]. The only decline in the filing material is in commercial pest control, which fell 0.5% because COVID-19 government-driven shutdowns hurt that business [2].",
+    "caveats": [
+      "The question assumes revenue declined, but the filing shows total 2020 revenue increased 7.2%.",
+      "Read from the filing text, not from XBRL."
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Revenues for the year ended December 31, 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+          "type": "chunk"
+        },
+        "text": "Rollins' revenues for 2020 were $2.161 billion, an increase of $145.7 million, or 7.2%, from 2019 revenues of $2.015 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001171200-21-000076#7#0004",
+          "quote": "Year over year commercial revenues were down 0.5% as commercial pest control was negatively impacted by the COVID-19 virus due to various levels of government-driven shutdowns.",
+          "type": "chunk"
+        },
+        "text": "Commercial pest control revenue was down 0.5% in 2020 because the COVID-19 virus negatively impacted commercial pest control through government-driven shutdowns.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "dd6c2ac7b82a23b3b390135019000c2bb9508f5062273555de3ad8ad96f4ff01",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001124180",
+    "input_tokens": 14137,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1582
+  }
+}

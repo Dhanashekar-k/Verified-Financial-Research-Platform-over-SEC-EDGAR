@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "S&P Global Inc.'s diluted earnings per share from net income for fiscal 2021 was $12.51 [4]. Basic EPS was $12.56 [100].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$12.51",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000064040-22-000055#7#0003",
+          "quote": "Diluted earnings per share from net income | $12.51",
+          "type": "chunk"
+        },
+        "text": "S&P Global's diluted earnings per share from net income for fiscal 2021 was $12.51.",
+        "unit": "USD/shares",
+        "value": "12.51"
+      },
+      {
+        "display": "$12.56",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000064040-22-000055#8#0007",
+          "quote": "Basic | $12.56 | $9.71 | $8.65",
+          "type": "chunk"
+        },
+        "text": "S&P Global's basic earnings per share attributable to common shareholders for fiscal 2021 was $12.56.",
+        "unit": "USD/shares",
+        "value": "12.56"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "ec24e5a44c20e1a8f60b867ac3db8f19271e5909de8819c41a979e9db1c373e3",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.028466425",
+    "input_tokens": 111614,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 381
+  }
+}

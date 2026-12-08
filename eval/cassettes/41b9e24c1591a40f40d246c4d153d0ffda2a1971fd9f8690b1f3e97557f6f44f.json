@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "General Mills paid dividends totaling $1.2 billion in fiscal 2022 [1], and net earnings attributable to General Mills were $2,707.3 million in fiscal 2022 [2]. The retention ratio is not stated because the material does not give a computed or precise dividends-paid figure to divide by.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "No XBRL fact exists for dividends paid (PaymentsOfDividendsCommonStock), so the cash flow statement line could not be used",
+      "The $1.2 billion dividends figure is a rounded narrative total, which is too imprecise to compute a retention ratio to two decimal places",
+      "Retention ratio not computed: the material does not support a two-decimal result"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2022_10K#p18#0000",
+          "quote": "dividends totaling $1.2 billion",
+          "type": "chunk"
+        },
+        "text": "General Mills paid dividends totaling $1.2 billion in fiscal 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:GENERALMILLS_2022_10K#p45#0001",
+          "quote": "Net earnings attributable to General Mills | $ | 2,707.3",
+          "type": "chunk"
+        },
+        "text": "Net earnings attributable to General Mills were 2,707.3 million in fiscal 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "41b9e24c1591a40f40d246c4d153d0ffda2a1971fd9f8690b1f3e97557f6f44f",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002206535",
+    "input_tokens": 31240,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2503
+  }
+}

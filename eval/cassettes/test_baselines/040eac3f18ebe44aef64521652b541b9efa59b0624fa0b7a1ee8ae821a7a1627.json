@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not contain the figures needed to compute Henry Schein's FY2022 quick ratio. They lack FY2022 current assets, inventories and current liabilities. The FY2022 filing index [12] lists the balance sheet but gives no amounts, and the FY2021 balance sheet excerpt [8] does not show current assets or current liabilities.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 10-K index lists a balance sheet as of December 31, 2022 but gives no amounts [12].",
+        "An FY2021 balance sheet excerpt shows total liabilities of 3,804,587 and total stockholders' equity of 4,063,192 (USD thousands), but no current asset or current liability lines [8]."
+      ],
+      "missing": [
+        "FY2022 total current assets",
+        "FY2022 inventories, net",
+        "FY2022 total current liabilities (balance sheet as of December 31, 2022)"
+      ],
+      "reason": "The passages do not include Henry Schein's FY2022 current assets, inventories or total current liabilities, which are needed to compute the quick ratio."
+    }
+  },
+  "request_key": "040eac3f18ebe44aef64521652b541b9efa59b0624fa0b7a1ee8ae821a7a1627",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001031485",
+    "input_tokens": 16858,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 685
+  }
+}

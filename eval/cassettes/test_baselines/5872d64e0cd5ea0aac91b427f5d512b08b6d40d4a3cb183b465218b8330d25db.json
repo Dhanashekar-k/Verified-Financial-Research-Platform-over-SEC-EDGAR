@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not report Ulta Beauty's wages expense for FY2023 or any year, so the direction of the change cannot be determined from them. They give SG&A as a percentage of net sales, which includes payroll but is not a wages figure: 23.5% in fiscal 2022 versus 23.9% in fiscal 2021 [2]. They also note deleverage of store payroll and benefits due to wage investments [2]. The FY2023 outlook gives an operating margin of 14.7% to 15.0% [3], which is not a wages measure.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "SG&A expenses decreased to 23.5% of net sales in fiscal 2022 compared to 23.9% in fiscal 2021, with deleverage of store payroll and benefits due to wage investments noted as a partial offset [2]",
+        "FY23 outlook: operating margin of 14.7% to 15.0% [3]"
+      ],
+      "missing": [
+        "Wages or store payroll expense broken out from SG&A for FY2023 and FY2022",
+        "Actual FY2023 net sales and wages expense to compute the percentage"
+      ],
+      "reason": "The passages do not disclose wages expense, or any payroll-specific expense, as a percent of net sales for FY2023 or FY2022. The only related figures are total SG&A as a percent of net sales and the FY2023 operating margin outlook."
+    }
+  },
+  "request_key": "5872d64e0cd5ea0aac91b427f5d512b08b6d40d4a3cb183b465218b8330d25db",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000670585",
+    "input_tokens": 9420,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 729
+  }
+}

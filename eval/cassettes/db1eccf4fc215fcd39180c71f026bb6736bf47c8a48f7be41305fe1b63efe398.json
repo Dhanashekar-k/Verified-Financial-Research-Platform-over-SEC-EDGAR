@@ -1,0 +1,69 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "American Express's effective tax rate fell by {c2} percentage points between FY2021 and FY2022 [2]. The filing states the rate was 21.6 percent in 2022 and 24.6 percent in 2021 [1].",
+    "caveats": [
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p49#0001",
+          "quote": "The effective tax rate was 21.6 percent and 24.6 percent for 2022 and 2021, respectively.",
+          "type": "chunk"
+        },
+        "text": "The effective tax rate was 21.6 percent for 2022 and 24.6 percent for 2021.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p49#0001",
+              "fact_id": null,
+              "number": "21.6",
+              "quote": "21.6 percent",
+              "ref": "x1",
+              "scale": "percent"
+            },
+            {
+              "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p49#0001",
+              "fact_id": null,
+              "number": "24.6",
+              "quote": "24.6 percent",
+              "ref": "x2",
+              "scale": "percent"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "The effective tax rate changed by {c2} percentage points from FY2021 to FY2022.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "db1eccf4fc215fcd39180c71f026bb6736bf47c8a48f7be41305fe1b63efe398",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002686780",
+    "input_tokens": 44604,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1739
+  }
+}

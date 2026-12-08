@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'total current debt' as current debt: the current portion of long-term debt plus short-term borrowings, commercial paper and notes or loans payable.",
+      "Take the operating cash flow of the company with the lowest current debt."
+    ],
+    "companies": [
+      {
+        "cik": null,
+        "mention": "BOSTON SCIENTIFIC CORP"
+      },
+      {
+        "cik": null,
+        "mention": "NORDSON CORP"
+      },
+      {
+        "cik": null,
+        "mention": "SKYWORKS SOLUTIONS, INC."
+      },
+      {
+        "cik": null,
+        "mention": "ROCKWELL AUTOMATION, INC"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "current_debt",
+      "operating_cash_flow"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "compare",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2022
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "9a7ad134775d2a71bdfde8dac44bb59a17b9f85d3d819788d411a57dd5838b5c",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6059,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000202045",
+    "input_tokens": 175,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 652
+  }
+}

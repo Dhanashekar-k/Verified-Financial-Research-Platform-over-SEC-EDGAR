@@ -1,0 +1,48 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "assumptions": [
+      "Read 'ordered by total assets' as ranking the same three companies on total assets for fiscal 2021."
+    ],
+    "companies": [
+      {
+        "cik": 1539838,
+        "mention": "Diamondback Energy, Inc."
+      },
+      {
+        "cik": 797468,
+        "mention": "OCCIDENTAL PETROLEUM CORP /DE/"
+      },
+      {
+        "cik": 1841666,
+        "mention": "APA Corp"
+      }
+    ],
+    "intent": "numeric",
+    "metrics": [
+      "total_assets"
+    ],
+    "narrative_topics": [],
+    "needs_clarification": null,
+    "operation": "rank",
+    "period_text": null,
+    "periods": [
+      {
+        "fiscal_period": "FY",
+        "fiscal_year": 2021
+      }
+    ],
+    "section_hints": []
+  },
+  "request_key": "e982e26a3da4cc93752db06e632f76ed96d8401a69ea6342cf4a6aa7030ac2de",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 6274,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000089820",
+    "input_tokens": 274,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 179
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The gap in noncurrent long-term debt between Hasbro and 3M for FY2021 is $12.2 billion, with 3M higher [3]. Hasbro's long-term debt was $3.8 billion [1] and 3M's was $16.1 billion [2].",
+    "caveats": [
+      "The gap is computed as 3M CO minus HASBRO, INC."
+    ],
+    "claims": [
+      {
+        "display": "$3.8 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3610135475860816909",
+          "fact_ids": [
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "Hasbro's long-term debt in FY2021 was $3.8 billion.",
+        "unit": "USD",
+        "value": "3824200000.0000"
+      },
+      {
+        "display": "$16.1 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3595434410673625867",
+          "fact_ids": [
+            -3595434410673625867
+          ],
+          "type": "expr"
+        },
+        "text": "3M's long-term debt in FY2021 was $16.1 billion.",
+        "unit": "USD",
+        "value": "16056000000.0000"
+      },
+      {
+        "display": "$12.2 billion",
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3595434410673625867 - f:-3610135475860816909",
+          "fact_ids": [
+            -3595434410673625867,
+            -3610135475860816909
+          ],
+          "type": "expr"
+        },
+        "text": "The gap in FY2021 long-term debt between 3M and Hasbro was $12.2 billion.",
+        "unit": "USD",
+        "value": "12231800000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "17c653415e3f7c761c593b3e8df3a0b1cc3f0dfd49114e8af3cc9de36dcd78c8",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000301435",
+    "input_tokens": 728,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 985
+  }
+}

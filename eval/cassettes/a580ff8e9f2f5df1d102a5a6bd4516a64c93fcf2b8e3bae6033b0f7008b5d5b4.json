@@ -1,0 +1,56 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Westinghouse Air Brake Technologies' capital expenditure intensity for 2023 was {c1} [1], calculated as purchases of property, plant and equipment divided by total net sales for the year ended December 31, 2023.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Capital expenditures taken as purchase of property, plant and equipment from the 2023 cash flow statement; revenue taken as total net sales for 2023"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "percent",
+          "expr": "-x1/x2*100",
+          "inputs": [
+            {
+              "chunk_id": "0001628280-24-004774#8#0016",
+              "fact_id": null,
+              "number": "(186)",
+              "quote": "Purchase of property, plant and equipment | (186) | (149) | (130)",
+              "ref": "x1",
+              "scale": "millions"
+            },
+            {
+              "chunk_id": "0001628280-24-004774#8#0011",
+              "fact_id": null,
+              "number": "9,677",
+              "quote": "Total net sales | 9,677 | 8,362 | 7,822",
+              "ref": "x2",
+              "scale": "millions"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "Capital expenditure intensity in 2023 was {c1}.",
+        "unit": "ratio",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "a580ff8e9f2f5df1d102a5a6bd4516a64c93fcf2b8e3bae6033b0f7008b5d5b4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001378680",
+    "input_tokens": 18087,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1810
+  }
+}

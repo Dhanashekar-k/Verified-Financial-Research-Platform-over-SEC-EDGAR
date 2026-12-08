@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "From FY2020 to FY2021, Union Pacific's revenue rose by $2.3 billion [1]. Measured from FY2020, that is an increase of 11.6% [2].",
+    "caveats": [
+      "Growth is measured from FY2020."
+    ],
+    "claims": [
+      {
+        "display": "$2.3 billion",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "f:-3740565887352380251 - f:-7484858892873738047",
+          "fact_ids": [
+            -3740565887352380251,
+            -7484858892873738047
+          ],
+          "type": "expr"
+        },
+        "text": "Union Pacific's revenue changed by $2.3 billion from FY2020 to FY2021.",
+        "unit": "USD",
+        "value": "2271000000.0000"
+      },
+      {
+        "display": "11.6%",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "(f:-3740565887352380251 - f:-7484858892873738047) / f:-7484858892873738047",
+          "fact_ids": [
+            -3740565887352380251,
+            -7484858892873738047
+          ],
+          "type": "expr"
+        },
+        "text": "Union Pacific's revenue grew 11.6% in FY2021 from FY2020.",
+        "unit": "ratio",
+        "value": "0.1162647826754722776839195208"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "9e14b83219b3de9195d639b04b2d19dbe2b829f551b1b8d710bd69a2bb88514e",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3757,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000254685",
+    "input_tokens": 643,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 815
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Airbnb's free cash flow for 2020 was $(667.1) million, as originally reported [1]. This reflects net cash used in operating activities of $629.7 million [2] and purchases of property and equipment of 37,371 thousand, shown as (37,371) in thousands [3]. A later revision says 2020 operating cash flows were overstated by $111.0 million, so the restated free cash flow would be lower; the material does not state a restated figure [4].",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Figures are as originally reported in the FY2021 filing; the 2020 operating cash flow was later revised down by $111.0 million, and no restated free cash flow is stated in the material",
+      "Free cash flow is operating cash flow less purchases of property and equipment, as the company defines it"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001559720-22-000006#7#0013",
+          "quote": "Free Cash Flow was $2.2 billion compared to $(667.1) million in 2020",
+          "type": "chunk"
+        },
+        "text": "Free Cash Flow was $(667.1) million in 2020.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001559720-22-000006#7#0060",
+          "quote": "Net cash used in operating activities in 2020 was $629.7 million.",
+          "type": "chunk"
+        },
+        "text": "Net cash used in operating activities in 2020 was $629.7 million.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001559720-22-000006#8#0025",
+          "quote": "Purchases of property and equipment | (125,452) | (37,371) | (25,322)",
+          "type": "chunk"
+        },
+        "text": "Purchases of property and equipment in 2020 were 37,371 thousand, shown as (37,371) in thousands.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001559720-23-000003#8#0053",
+          "quote": "The errors overstated cash flows from operating activities by $111.0 million",
+          "type": "chunk"
+        },
+        "text": "The 2020 operating cash flow was overstated by $111.0 million, as later revised.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f1f0dbbc425030d4e3a7b4f39c3b4fdfdb7ff5802b8ce9b974ed1455b728f9c4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001505230",
+    "input_tokens": 13288,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3276
+  }
+}

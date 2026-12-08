@@ -1,0 +1,88 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Carvana's SG&A did not jump in fiscal 2023; it fell. Growth from FY2022 was {c1} [1], a change of {c2} [2]. The material provided does not state the reason for the change. Advertising expense was $228 million in 2023 against $490 million in 2022 [3], and logistics costs in SG&A were $119 million against $235 million [4]. Both are lower, but the filings given do not attribute the decline to them.",
+    "caveats": [
+      "The question's premise is incorrect: SG&A decreased in FY2023 rather than jumping.",
+      "No passage in the material states the reason for the FY2023 change in SG&A.",
+      "Advertising and logistics figures were read from the filing text, not from XBRL.",
+      "Growth is measured from FY2022."
+    ],
+    "claims": [
+      {
+        "display": "-34.4%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "expr": "(f:-2566407993492528672 - f:1934514604457502078) / f:1934514604457502078",
+          "fact_ids": [
+            -2566407993492528672,
+            1934514604457502078
+          ],
+          "type": "expr"
+        },
+        "text": "Selling, general and administrative expense growth from FY2022 to FY2023 was {c1}.",
+        "unit": "ratio",
+        "value": "-0.3435672514619883040935672515"
+      },
+      {
+        "display": "-$940.0 million",
+        "id": "c2",
+        "kind": "numeric_derived",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-2566407993492528672 - f:1934514604457502078",
+          "fact_ids": [
+            -2566407993492528672,
+            1934514604457502078
+          ],
+          "type": "expr"
+        },
+        "text": "Selling, general and administrative expense fell by {c2} between FY2022 and FY2023.",
+        "unit": "USD",
+        "value": "-940000000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#8#0038",
+          "quote": "Advertising expenses were $228 million, $490 million, and $479 million during the years ended December 31, 2023, 2022, and 2021, respectively.",
+          "type": "chunk"
+        },
+        "text": "Advertising expenses were $228 million in 2023 and $490 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c4",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001690820-24-000093#8#0040",
+          "quote": "were $119 million, $235 million, and $148 million during the years ended December 31, 2023, 2022, and 2021, respectively",
+          "type": "chunk"
+        },
+        "text": "Logistics costs in SG&A, excluding compensation and benefits, were $119 million in 2023 and $235 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "70f5c5ccc202db5caaa78897bb52f49836e4417be65d381b115c1ba4cd643eb4",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.002778030",
+    "input_tokens": 33334,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 4358
+  }
+}

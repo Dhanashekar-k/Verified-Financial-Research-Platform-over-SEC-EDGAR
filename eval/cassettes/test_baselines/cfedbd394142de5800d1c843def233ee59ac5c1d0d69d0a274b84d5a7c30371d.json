@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The passages do not give Jacobs' capital expenditures for fiscal 2022, so free cash flow cannot be calculated. They do report operating cash flow of $474.7 million [37], and cash used for investing activities of $538.42 million [38], but investing activities include acquisitions and disposals, not capex alone.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Cash flow provided by operations was $474.7 million in fiscal 2022 [37].",
+        "Cash used for investing activities was $538.42 million in fiscal 2022, driven mainly by the StreetLight and BlackLynx acquisitions [38]."
+      ],
+      "missing": [
+        "Capital expenditures (purchases of property, equipment and software) for fiscal 2022, from the consolidated statement of cash flows."
+      ],
+      "reason": "Free cash flow requires capital expenditures, which are not stated in the passages. Operating cash flow is available, but the only investing figure given ($538.42 million) is total investing cash use, which includes acquisitions and investment proceeds."
+    }
+  },
+  "request_key": "cfedbd394142de5800d1c843def233ee59ac5c1d0d69d0a274b84d5a7c30371d",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001330135",
+    "input_tokens": 23301,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 591
+  }
+}

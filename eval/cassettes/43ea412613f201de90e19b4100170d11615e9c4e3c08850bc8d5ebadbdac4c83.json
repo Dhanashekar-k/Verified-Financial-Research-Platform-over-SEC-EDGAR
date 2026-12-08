@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not give fiscal 2020 SG&A expense for either company, so the difference cannot be determined.",
+    "caveats": [],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "TE Connectivity's SG&A decreased $98 million in fiscal 2020 compared with fiscal 2019 (read from the filing text, not from XBRL)."
+      ],
+      "missing": [
+        "Cencora's fiscal 2020 SG&A expense (Distribution, Selling, and Administrative expenses).",
+        "TE Connectivity's fiscal 2020 SG&A expense as an absolute amount."
+      ],
+      "reason": "No passage states Cencora's or TE Connectivity's fiscal 2020 SG&A expense amount, so the difference cannot be computed."
+    }
+  },
+  "request_key": "43ea412613f201de90e19b4100170d11615e9c4e3c08850bc8d5ebadbdac4c83",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000748830",
+    "input_tokens": 9705,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 967
+  }
+}

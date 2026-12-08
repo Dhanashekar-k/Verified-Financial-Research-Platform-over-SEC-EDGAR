@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "CBRE GROUP, INC. had the highest FY2022 cost of revenue at {c1} [1], and Cboe Global Markets, Inc. had the lowest at {c2} [2], so the gap between them is {c3} [3].",
+    "caveats": [],
+    "claims": [
+      {
+        "display": "$24.2 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4285744482135404738",
+          "fact_ids": [
+            4285744482135404738
+          ],
+          "type": "expr"
+        },
+        "text": "CBRE GROUP, INC. FY2022 cost of revenue was {c1}.",
+        "unit": "USD",
+        "value": "24239488000.0000"
+      },
+      {
+        "display": "$2.2 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:738402256452733026",
+          "fact_ids": [
+            738402256452733026
+          ],
+          "type": "expr"
+        },
+        "text": "Cboe Global Markets, Inc. FY2022 cost of revenue was {c2}.",
+        "unit": "USD",
+        "value": "2216800000.0000"
+      },
+      {
+        "display": null,
+        "id": "c3",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "display_unit": "usd",
+          "expr": "x1 - x2",
+          "inputs": [
+            {
+              "chunk_id": null,
+              "fact_id": 4285744482135404738,
+              "number": null,
+              "quote": null,
+              "ref": "x1",
+              "scale": "units"
+            },
+            {
+              "chunk_id": null,
+              "fact_id": 738402256452733026,
+              "number": null,
+              "quote": null,
+              "ref": "x2",
+              "scale": "units"
+            }
+          ],
+          "type": "calc"
+        },
+        "text": "CBRE GROUP, INC. FY2022 cost of revenue exceeded Cboe Global Markets, Inc.'s by {c3}.",
+        "unit": "USD",
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "68a5dbffb46c29ceae28328afd059b8b8a8bf7cea29457009b5e708a3ffdcc71",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000399380",
+    "input_tokens": 876,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1335
+  }
+}

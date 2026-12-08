@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Of the four companies, only Occidental Petroleum and Expand Energy have a 2023 capital expenditure figure in the passages. Occidental's 2023 oil and gas capital expenditures were approximately $5.0 billion [1], and Expand Energy's 2023 capital expenditures were $1,782 million [2], so Occidental ranks above Expand Energy.",
+    "caveats": [
+      "read from the filing text, not from XBRL",
+      "Vulcan Materials' 2023 capital expenditures are not stated in the passages, so it cannot be ranked",
+      "EQT's 2023 capital expenditures are not stated in the passages, so it cannot be ranked",
+      "Occidental's figure covers oil and gas capital expenditures only, while Expand Energy's figure is its reported capital expenditures, so the two may not be directly comparable"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000797468-24-000034#7#0010",
+          "quote": "In 2023, oil and gas capital expenditures were approximately $5.0 billion",
+          "type": "chunk"
+        },
+        "text": "Occidental's 2023 oil and gas capital expenditures were approximately $5.0 billion.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000895126-25-000021#8#0128",
+          "quote": "our capital expenditures were $1,529 million, $1,782 million and $1,936 million, respectively",
+          "type": "chunk"
+        },
+        "text": "Expand Energy's 2023 capital expenditures were $1,782 million.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "aab9c3d738130b619bc4ad81688e5c48072d00813041e7d977e2c56f9b4d9507",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001476430",
+    "input_tokens": 15642,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 2690
+  }
+}

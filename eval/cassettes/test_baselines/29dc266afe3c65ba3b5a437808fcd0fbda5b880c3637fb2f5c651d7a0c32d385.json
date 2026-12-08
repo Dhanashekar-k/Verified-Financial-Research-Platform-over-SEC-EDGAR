@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "EOG Resources' net cash provided by operating activities rose about 75.5% from fiscal 2020 to fiscal 2021, from $5,008 million to $8,791 million [1][6]. The 2020 figure comes from the FY2020 10-K. The 2021 figure comes from the FY2022 10-K's comparison, not the original FY2021 filing, so it may differ from the amount originally reported.",
+    "caveats": [
+      "The 2021 operating cash flow figure is taken from the FY2022 10-K, not the FY2021 10-K as originally filed. The original FY2021 figure was not in the passages and may differ if it was later revised.",
+      "The 75.5% change is computed as (8,791 - 5,008) / 5,008."
+    ],
+    "claims": [
+      {
+        "display": "75.5%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0000821189-21-000017#7#0030",
+          "quote": "Net cash provided by operating activities of $5,008 million in 2020",
+          "type": "chunk"
+        },
+        "text": "EOG's net cash provided by operating activities increased about 75.5% from 2020 to 2021, as originally reported.",
+        "unit": "percent",
+        "value": "75.5"
+      },
+      {
+        "display": "$5,008 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000821189-21-000017#7#0030",
+          "quote": "Net cash provided by operating activities of $5,008 million in 2020",
+          "type": "chunk"
+        },
+        "text": "EOG's net cash provided by operating activities was $5,008 million in 2020.",
+        "unit": "USD millions",
+        "value": "5008"
+      },
+      {
+        "display": "$8,791 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0000821189-23-000015#7#0032",
+          "quote": "from $8,791 million in 2021",
+          "type": "chunk"
+        },
+        "text": "EOG's net cash provided by operating activities was $8,791 million in 2021, as reported in the FY2022 10-K.",
+        "unit": "USD millions",
+        "value": "8791"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "29dc266afe3c65ba3b5a437808fcd0fbda5b880c3637fb2f5c651d7a0c32d385",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000997535",
+    "input_tokens": 10869,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1747
+  }
+}

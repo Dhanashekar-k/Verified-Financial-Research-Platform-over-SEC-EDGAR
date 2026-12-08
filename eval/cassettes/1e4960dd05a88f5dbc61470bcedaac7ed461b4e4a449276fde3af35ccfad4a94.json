@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Net cash provided by operating activities was mixed over FY2020 to FY2023: it rose from {c1} in FY2020 to {c2} in FY2021 and {c3} in FY2022, then fell to {c4} in FY2023 [1][2][3][4]. The peak was FY2022 at {c3} [3]. It increased in FY2021 and FY2022 and decreased in FY2023 [2][3][4].",
+    "caveats": [
+      "The direction is mixed: the series rose through FY2022 and fell in FY2023, so the overall FY2020 to FY2023 comparison is not one-directional."
+    ],
+    "claims": [
+      {
+        "display": "$1.4 billion",
+        "id": "c1",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:-3061513410685441628",
+          "fact_ids": [
+            -3061513410685441628
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2020 was {c1}.",
+        "unit": "USD",
+        "value": "1388000000.0000"
+      },
+      {
+        "display": "$3.5 billion",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:7715062260125240817",
+          "fact_ids": [
+            7715062260125240817
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2021 was {c2}.",
+        "unit": "USD",
+        "value": "3496000000.0000"
+      },
+      {
+        "display": "$4.9 billion",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": true,
+        "provenance": {
+          "expr": "f:869197023383671544",
+          "fact_ids": [
+            869197023383671544
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2022 was {c3}, the highest of the four years.",
+        "unit": "USD",
+        "value": "4943000000.0000"
+      },
+      {
+        "display": "$3.1 billion",
+        "id": "c4",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "expr": "f:4763819195162411867",
+          "fact_ids": [
+            4763819195162411867
+          ],
+          "type": "expr"
+        },
+        "text": "Operating cash flow for FY2023 was {c4}.",
+        "unit": "USD",
+        "value": "3129000000.0000"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "1e4960dd05a88f5dbc61470bcedaac7ed461b4e4a449276fde3af35ccfad4a94",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.000523880",
+    "input_tokens": 791,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1850
+  }
+}

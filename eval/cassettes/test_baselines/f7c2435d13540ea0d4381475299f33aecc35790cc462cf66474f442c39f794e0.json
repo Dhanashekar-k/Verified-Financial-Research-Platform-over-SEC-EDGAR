@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "Newmont's FY2021 net profit margin was about 9.54%: net income attributable to Newmont stockholders of $1,166 million [22] divided by sales of $12,222 million [21]. Using total net income of $233 million (before noncontrolling interests) instead would give about 1.9%.",
+    "caveats": [
+      "The margin uses net income attributable to Newmont stockholders. Total net income including noncontrolling interests was $233 million, which would give a margin of about 1.9%.",
+      "Net income attributable to stockholders in 2021 was affected by a large noncontrolling interest loss allocation, so it is not a clean measure of operating profitability."
+    ],
+    "claims": [
+      {
+        "display": "9.54%",
+        "id": "c1",
+        "kind": "numeric_derived",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "0001164727-22-000007#8#0015",
+          "quote": "Net income (loss) attributable to Newmont stockholders | $1,166",
+          "type": "chunk"
+        },
+        "text": "Newmont's FY2021 net profit margin was about 9.54%, calculated as net income attributable to Newmont stockholders ($1,166 million) divided by sales ($12,222 million).",
+        "unit": "percent",
+        "value": "9.54"
+      },
+      {
+        "display": "$1,166 million",
+        "id": "c2",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001164727-22-000007#8#0015",
+          "quote": "Net income (loss) attributable to Newmont stockholders | $1,166",
+          "type": "chunk"
+        },
+        "text": "Newmont's FY2021 net income attributable to Newmont stockholders was $1,166 million.",
+        "unit": "USD millions",
+        "value": "1166"
+      },
+      {
+        "display": "$12,222 million",
+        "id": "c3",
+        "kind": "numeric",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "0001164727-22-000007#8#0014",
+          "quote": "Sales (Note 5) | $12,222",
+          "type": "chunk"
+        },
+        "text": "Newmont's FY2021 sales (revenue) were $12,222 million.",
+        "unit": "USD millions",
+        "value": "12222"
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "f7c2435d13540ea0d4381475299f33aecc35790cc462cf66474f442c39f794e0",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 3467,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.057458675",
+    "input_tokens": 222708,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 1356
+  }
+}

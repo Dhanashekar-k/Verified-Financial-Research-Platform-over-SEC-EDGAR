@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The filing material does not give a FY2022 gross margin for American Express, and no passage explains what drove a FY2022 change in margin [1]. The FY2022 income statement lists expenses by nature, including Card Member rewards, and its top-line subtotal is total revenues net of interest expense [1][2]. Gross margin is a weak fit for a card issuer and network like this: revenue is stated net of interest expense and provisions for credit losses, and costs are not split into a cost-of-revenue line, so a gross margin figure would not isolate the drivers of profitability. This explanation is general and is not a reported figure.",
+    "caveats": [
+      "Gross margin could not be computed from XBRL facts: no revenue or cost of revenue fact was found for FY2022.",
+      "No passage explains the drivers of a FY2022 gross margin change; the driver discussions in the passages relate to 2021 compared with 2020.",
+      "read from the filing text, not from XBRL"
+    ],
+    "claims": [
+      {
+        "display": null,
+        "id": "c1",
+        "kind": "text",
+        "primary": true,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p96#0000",
+          "quote": "Card Member rewards | 14,002 | 11,007 | 8,041",
+          "type": "chunk"
+        },
+        "text": "Card Member rewards expense was 14,002 million in 2022.",
+        "unit": null,
+        "value": null
+      },
+      {
+        "display": null,
+        "id": "c2",
+        "kind": "text",
+        "primary": false,
+        "provenance": {
+          "chunk_id": "fb:AMERICANEXPRESS_2022_10K#p96#0000",
+          "quote": "Total revenues net of interest expense | 52,862 | 42,380 | 36,087",
+          "type": "chunk"
+        },
+        "text": "Total revenues net of interest expense were 52,862 million in 2022.",
+        "unit": null,
+        "value": null
+      }
+    ],
+    "refusal": null
+  },
+  "request_key": "fdeb60c905f892025e7fb64a41137383e5d2ae347c1d7d0b12c163cd7f774b29",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.003170580",
+    "input_tokens": 45340,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 3527
+  }
+}

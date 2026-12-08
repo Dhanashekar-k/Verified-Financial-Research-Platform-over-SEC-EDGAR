@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "I could not find a quick ratio for Henry Schein's fiscal year 2022 in the material provided. The passages include balance sheet line items, but their dollar amounts are not present, so the ratio cannot be calculated from them.",
+    "caveats": [
+      "No quick ratio figure was available from XBRL facts or readable passage text."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "The FY2022 annual report contains a consolidated balance sheet as of December 31, 2022 with line items for cash and cash equivalents, accounts receivable, inventories, prepaid expenses and total current liabilities, but the amounts are missing from the passage text."
+      ],
+      "missing": [
+        "The December 31, 2022 values for cash and cash equivalents, accounts receivable, net, inventories, net, and total current liabilities, or a quick ratio computed from XBRL facts."
+      ],
+      "reason": "The passages do not give the figures needed to compute Henry Schein's fiscal 2022 quick ratio, and no quick ratio appears in them."
+    }
+  },
+  "request_key": "64e6fcc14ab6c8407a44cf8e57bd473364126d3400c040eeaf9669a7d6d8b7f5",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001705580",
+    "input_tokens": 29135,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 908
+  }
+}

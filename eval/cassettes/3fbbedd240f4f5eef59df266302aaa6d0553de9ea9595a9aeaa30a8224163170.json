@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "answer_markdown": "The material does not report research and development expense for Royal Caribbean in fiscal 2023.",
+    "caveats": [
+      "Refusal: no R&D figure appears in the supplied material; the figures listed in found are other expense lines and are not R&D."
+    ],
+    "claims": [],
+    "refusal": {
+      "found": [
+        "Total cruise operating expenses for 2023 were $7,775 million, and marketing, selling and administrative expenses were $1,792 million (2023 income statement table).",
+        "Gross Cruise Costs for 2023 were $9,567 million (Gross Cruise Costs table)."
+      ],
+      "missing": [
+        "A reported research and development expense line or disclosure for fiscal year 2023 in the company's filings."
+      ],
+      "reason": "None of the passages or numeric results mention research and development expense, and no ResearchAndDevelopmentExpense fact exists for FY2023."
+    }
+  },
+  "request_key": "3fbbedd240f4f5eef59df266302aaa6d0553de9ea9595a9aeaa30a8224163170",
+  "usage": {
+    "batch": true,
+    "cache_read_tokens": 4366,
+    "cache_write_tokens": 0,
+    "cost_usd": "0.001089080",
+    "input_tokens": 18250,
+    "latency_ms": 0,
+    "model": "claude-haiku-5-5",
+    "output_tokens": 619
+  }
+}
