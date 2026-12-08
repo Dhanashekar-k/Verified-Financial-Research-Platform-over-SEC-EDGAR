@@ -347,3 +347,10 @@ the day-to-day calls and progress. Append one dated entry at the end of each wor
 - Next: ship v0.4.0 by pull request and tag; the General Mills dividends tag and the minus-sign phrasings are left.
 - Shipped v0.4.0: PR #1 (admin-merged past the self-review rule, Shekar's choice), tag deploy, cache expired, browser smoke saved one rating. Box left running.
 
+## 2026-12-07/08: Sprint D, the test split once
+- **Done:** gates clean; ten arms on test, one run each, $10.68 of $15; nothing changed after the first result and nothing rerun. Report `docs/review/18_test_results.md`, bullets `docs/resume_bullets.md`, README table.
+- **Result:** the pre-registered rule fails on `analyst_v2` (294 / 48 against B0 38 / 19) and FinanceBench (68 / 25 against 30 / 8), passes on numeric (160 / 5 against 12 / 6). B1 beats the engine on FinanceBench.
+- **Found, not fixed:** many of the cross-company "wrong" answers are scorer misses (short names, primary claim only); follow-ups do not resolve "its" or "first and last"; day-count claims carry unit `ratio`; with scope off one claim lacked provenance.
+- **Decisions:** the optional list was read as a priority list, so the router arm ran though the Sonnet arm before it did not fit.
+- **Next:** wrap (Sprint E); any fix from the list above makes `analyst_v2` test a second look.
+
