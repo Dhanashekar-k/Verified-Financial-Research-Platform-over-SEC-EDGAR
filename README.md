@@ -2,7 +2,7 @@
 
 Question answering over SEC filings that **shows its sources and refuses when the filings do not support an answer.**
 
-> **Status: draft for Shekar to edit (Sprint E).** Every number below names the file it came from. `NOT MEASURED` means no run has produced it yet; the final test-split numbers come from Sprint D and are not in this draft.
+> **Status: draft for Shekar to edit (Sprint E).** Every number below names the file it came from. `NOT MEASURED` means no run has produced it yet.
 
 ## What it is
 
@@ -13,7 +13,7 @@ You ask a question about a listed company ("What was Apple's revenue in fiscal 2
 - **Refusal is an answer.** Out-of-scope questions (forecasts, prices) and questions the material cannot answer get one refusal shape: reason, what was found, what is missing (ADR-041).
 - **A verifier exists and is off by default.** On the injected-error set it caught 229 of 253 errors; the 24 it misses are numbers in prose that no claim carries. That set is mechanical (mutations of known shapes, written by the author of the checks), so 229 of 253 is an upper bound on unseen errors, not a detection rate on real ones (`eval/results/sprint_c_part2b/verifier_injected_promoted.json`, ADR-096). On dev it costs correct answers through its re-render, so v0.2.0 ships with it off (ADR-096).
 
-Live alpha (invite code only): `https://d32m8s2vnowo3s.cloudfront.net`, version 0.2.0 (`eval/results/sprint_c_part2b/smoke_2026-12-07.json`). It runs on one EC2 box and may be stopped; see "Cost and teardown".
+Live alpha (invite code only): `https://d32m8s2vnowo3s.cloudfront.net`, version 0.4.0 (`eval/results/sprint_u_round2b/smoke_2026-12-07_v0.4.0.json`). It runs on one EC2 box and may be stopped; see "Cost and teardown".
 
 ## Architecture
 
@@ -87,20 +87,24 @@ The router (a learned classifier in front of the planner, ADR-074) is trained an
 
 ## Results
 
-All numbers are on the **dev** split unless a column says test. **The test split has not been run** (Sprint D runs it once). Dev rows are the ones the system was tuned on, so read them as development evidence, not as a held-out score.
+**Test split, run once** (2026-12-08 UTC, writer Haiku, verifier and router off). Counts are correct / wrong / abstained. Source: `eval/results/test/tables.md`; discussion and disclosures: `docs/review/18_test_results.md`. The pre-registered rule is "more correct and no more wrong than B0".
 
-**FinanceBench dev (45 questions)**, correct / wrong / abstained. Files: `eval/results/sprint_c_part2b/rescored/*` and the 2026-12-05 B0 and B1 runs; counts from `eval/results/sprint_c_part2b/tables.json`; paired intervals from `eval/results/sprint_c_part2b/paired.json`.
+| set (n) | B0 | B1 | engine | rule |
+|---|---|---|---|---|
+| `analyst_v2` single-turn, A-F (387) | 38 / 19 / 330 | 112 / 35 / 71 (on 228; 10 errors) | **294 / 48 / 45** | **fails** (more wrong) |
+| `analyst_v2` conversations, by turn (60) | 1 / 3 / 56 | not applicable | **36 / 24 / 0** | **fails** |
+| FinanceBench (105, second look) | 30 / 8 / 67 | **74 / 10 / 2** (19 over size cap) | 68 / 25 / 12 | **fails** |
+| numeric (168, second look) | 12 / 6 / 150 | not applicable | **160 / 5 / 3** | passes |
+| unanswerable (35, second look; refused / answered) | 34 / 1 | not applicable | 31 / 4 | **fails** |
+| narrative (35, second look; gold-point coverage, judge uncalibrated) | 47.1% | not applicable | 54.8% | cannot be applied |
 
-| system | correct / wrong / abstained | test split |
-|---|---|---|
-| B0 (naive RAG: top 24 chunks by cosine over all filings, no filter, no reranker, the same Haiku writer; ADR-056) | 13 / 6 / 26 | NOT MEASURED |
-| B1 (told which filing, then the gold filing's Items 7, 7A and 8 in context; flatters it, ADR-056) | 30 / 6 / 2, plus 7 documents over the size cap | NOT MEASURED |
-| engine | 24 / 13 / 8 | NOT MEASURED |
-| engine + verifier | 23 / 14 / 8 | NOT MEASURED |
+- **What it means:** the engine answers far more questions than naive RAG (B0). On `analyst_v2`, FinanceBench and the unanswerable set it also gets more wrong, because B0 mostly abstains. B1 is told which filing to read, and on FinanceBench it beats the engine.
+- Engine minus B0, correct: `analyst_v2` A-F +66.1 points (95% CI +61.2 to +70.8), FinanceBench +36.2 (+25.7 to +46.7); wrong: +7.5 (+3.6 to +11.4) and +16.2 (+6.7 to +25.7).
+- Answered precision, correct / answered (**post hoc**, not pre-registered): engine 86.0% on A-F, 73.1% on FinanceBench; B0 66.7% and 78.9%; B1 76.2% and 88.1%.
+- Without the SQL path (`engine_nosql`) A-F falls to 54 / 156; with the verifier on, FinanceBench is 62 / 30.
+- "Second look": these legacy sets were also scored in milestone M5. Family E (text) is LLM-drafted and Claude-reviewed, not human-verified (ADR-094). `analyst_v2` questions are generated; none was written by a person.
 
-The pre-registered rule for the engine against B0 on FinanceBench dev ("more correct and no more wrong") **fails**: correct +0.244 (95% CI 0.089 to 0.400) but wrong +0.156 (CI 0.022 to 0.289) (`paired.json`, `docs/review/14_sprint_c_part2b.md`). B1, which is handed the right filing, answers more questions correctly than the engine does here.
-
-**`analyst_v2` dev (199 items, families A to G)**, correct and wrong counts (`paired.json`): engine **135 / 41**, B0 **16 / 8**, engine + verifier 130 / 44. Engine minus B0, correct: +0.598 (CI 0.523 to 0.668). B1 applies to 107 of the 199 items and is not in this row. Test split: NOT MEASURED. Per-family counts are in `docs/review/14_sprint_c_part2b.md` section 1; the largest losses are family B (10 of 24 wrong: "dollar change and percent change" gets one of the two because a plan holds one operation) and D (15 of 37 wrong).
+**Testers (2026-12-07, before the test run):** 9 external testers, 106 questions, plus 12 of the author's own. Latency p50 4.4 s, p95 13.0 s. Helpful rate NOT MEASURED (`docs/review/18_test_results.md` section 6).
 
 **Judge agreement.** Cohen's kappa of the correctness judge against 46 labelled FinanceBench answers is **0.685** against the labels before one relabel and **0.776** against the labels at HEAD; the target is 0.70 and the higher number must not be quoted alone (`eval/results/sprint_c_part2b/judge_kappa_v3_two_label_sets.json`, ADR-094).
 
@@ -157,7 +161,7 @@ The serving box bills while it runs; the disk and the Elastic IP bill while it i
 
 ## Decisions: ADR index
 
-The full text is `docs/decisions.md` (73 entries numbered up to 099, with gaps; ADR-010 is a "not needed" stub). The ones to read first:
+The full text is `docs/decisions.md` (83 entries numbered up to 109, with gaps; ADR-010 is a "not needed" stub). The ones to read first:
 
 | ADR | Decision |
 |---|---|
@@ -181,7 +185,7 @@ The rest (data-quality rules, parser edge cases, the M3 serving decisions, the i
 
 ## Limits
 
-Dev numbers only until Sprint D. The `analyst_v2` text family is LLM-drafted and Claude-reviewed, and its judge is uncalibrated. The fiscal range is 2020q1 to 2026q1, not the full history. The router's held-out labels are synthetic. Alpha usage and feedback are NOT MEASURED (Sprint U).
+The test split was run once, and nothing in the system was changed in response to it. The `analyst_v2` text family is LLM-drafted and Claude-reviewed, and the judge's agreement with human labels was not measured on it. The fiscal range is 2020q1 to 2026q1, not the full history. The router's held-out labels are synthetic. Tester ratings are NOT MEASURED. Known gaps found on test are listed in `docs/review/18_test_results.md` section 5.
 
 ## Reference data snapshots
 
