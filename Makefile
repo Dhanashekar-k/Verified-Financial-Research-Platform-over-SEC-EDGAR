@@ -141,8 +141,9 @@ bench: ## Eval harness, e.g. make bench SYSTEM=baseline SPLIT=dev MODE=replay (D
 	$(PY) python -m eval.run --system $(SYSTEM) --sets $(SETS) --split $(SPLIT) --mode $(MODE) $(if $(COMPOSER),--composer $(COMPOSER),) --ef-search $(EF_SEARCH) --out eval/results/ $(if $(CORPUS_VERSION),--corpus-version $(CORPUS_VERSION),)
 splits: ## Stratified dev/test splits -> eval/sets/drafts/splits.json (M4; Shekar promotes)
 	$(PY) python -m eval.splits
-report: ## Regenerate docs/results.md auto tables
+report: ## Regenerate docs/results.md auto tables (dev/milestone runs, then the test-split tables)
 	$(PY) python -m eval.report
+	$(PY) python -m eval.final_report
 router-label: ## M7: the planner labels the router pool (batch; prints the estimate, spends only with CONFIRM=1)
 	$(PY) python -m ml.router.label_job $(if $(CONFIRM),--confirm-spend,)
 router-train: ## Train the router (M7), e.g. make router-train SEED=13 (STUB=1: planted data, a code check)
