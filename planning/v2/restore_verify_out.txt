@@ -1,0 +1,47 @@
+== 1a. which corpus version is live ==
+ live_version | previous_version |          swapped_at           
+--------------+------------------+-------------------------------
+            1 |                  | 2026-12-12 01:46:21.471251+00
+(1 row)
+
+== 1b. row counts: the live views and the unversioned companies table ==
+          relation           |    n    
+-----------------------------+---------
+ companies (table)           |   12321
+ facts (view, live version)  | 1909504
+ chunks (view, live version) | 1081461
+(3 rows)
+
+== 1c. row counts of every versioned table (facts_v<N>, chunks_v<N>, companies_v<N>) ==
+  table_name  |    n    
+--------------+---------
+ chunks_v1    | 1081461
+ companies_v1 |   12321
+ facts_v1     | 1909504
+(3 rows)
+
+== 1d. chunks without an embedding or without searchable text (both should be 0) ==
+ chunks_without_embedding | chunks_without_tsv 
+--------------------------+--------------------
+                        0 |                  0
+(1 row)
+
+== 1e. the indexes the engine relies on exist (HNSW, GIN, fact lookups) ==
+      indexname       
+----------------------
+ chunks_v1_cik_fy_idx
+ chunks_v1_hnsw
+ chunks_v1_tsv_gin
+ facts_v1_key_idx
+ facts_v1_orig_idx
+ facts_v1_tag_idx
+(6 rows)
+
+== 2. three known answers, by gold id (expect PASS on each line) ==
+  gold_id   | expected_value |   found_value    |   cik   |                    tag                     | fiscal_year | fiscal_period | is_original | verdict 
+------------+----------------+------------------+---------+--------------------------------------------+-------------+---------------+-------------+---------
+ av2-A1-010 |      768000000 |   768000000.0000 | 1385157 | PaymentsToAcquirePropertyPlantAndEquipment |        2022 | FY            | t           | PASS
+ num-0001   |       11800000 |    11800000.0000 |   79282 | PaymentsToAcquirePropertyPlantAndEquipment |        2023 | Q1            | t           | PASS
+ num-0002   |    12955000000 | 12955000000.0000 |  874766 | StockholdersEquity                         |        2022 | Q3            | t           | PASS
+(3 rows)
+

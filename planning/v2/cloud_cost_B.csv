@@ -1,0 +1,31 @@
+id,project,batch,category,item,formula,low_usd,base_usd,high_usd,credit_eligible,recurrence,rate_basis
+C-P1-01,P1,P1-B00,cloud,Serving box started to dump facts for the local restore,3-8 h x $0.112/h (box $0.0958 + disk and address),0,1,2,likely,one-time,m7i-flex.large $0.0958/h (secondary listing 2026-12-11; verify)
+C-P1-02,P1,P1-B01,llm,Judge calibration and repeat runs,about 150 judge calls and cassette misses on 3 x 150 replays,1,3,5,no,one-time,Sonnet 5.5 $2/$10 and Haiku 5.5 $0.10/$0.50 per MTok (repo prices.py checked 2026-11-16; docs page 2026-12-11)
+C-P1-03,P1,P1-B02,llm,Result-echo development and one test read,about 300-600 planner and composer calls,1,4,8,no,one-time,same
+C-P1-04,P1,P1-B02,people,Thank-you gift cards for discovery and acceptance,5-8 participants x $20 (optional),0,100,160,no,one-time,owner choice
+C-P1-05,P1,P1-B03,llm,Agent slice development (recorded once then replayed),about 150 Haiku runs x $0.01 + about 50 Sonnet runs x $0.19,5,12,25,no,one-time,per-run estimate: 8 steps x 10K input tokens
+C-P1-06,P1,P1-B04,cloud,Serving box for the acceptance window,120-240 h x $0.112/h,13,20,27,likely,one-time,same as C-P1-01
+C-P1-07,P1,P1-B04,llm,Participants' questions,100-300 asks x $0.003-0.01,1,2,4,no,one-time,V1 measured about $0.003 per numeric ask
+C-P1-08,P1,P1-B05,llm,Harness development,as C-P1-05,5,12,25,no,one-time,same
+C-P1-09,P1,P1-B06,llm,Planner prompt rounds,2 rounds x about 400 dev items,5,10,18,no,one-time,same
+C-P1-10,P1,P1-B07,llm,Sufficiency pairs and judge arm,about 600 Haiku calls + about 300 Sonnet judge calls,3,8,15,no,one-time,same
+C-P1-11,P1,P1-B08,llm,Security runs,about 1200 Haiku agent runs x $0.01 + about 150 Sonnet runs x $0.19,15,40,65,no,one-time,same
+C-P1-12,P1,P1-B09,llm,Final evaluation,arms once + 5 repeats on 30 tasks x 2 model tiers + budget sweep + long-context arm,30,60,110,no,one-time,same
+C-P1-13,P1,P1-B10,cloud,App box and database box for the integrated run,2 boxes x 60-120 h x $0.112/h,13,20,27,likely,one-time,same as C-P1-01
+C-P1-14,P1,P1-B10,cloud,Logs metrics and alarms,2-5 GB logs x $0.50 + about 10 metrics x $0.30 + 4 alarms x $0.10,1,3,6,likely,one-time,CloudWatch list rates from memory; verify
+C-P1-15,P1,P1-B10,llm,Uncached load ladder and reliability drills,about 2200 fast-path asks x $0.003-0.01 + 150-250 research runs x $0.05-0.15,15,30,50,no,one-time,same
+C-P1-16,P1,P1-B11,cloud,Box for the retest and demo recording,24-72 h x $0.112/h,3,5,8,likely,one-time,same as C-P1-01
+C-P1-17,P1,P1-B11,llm,Retest and demo questions,small,1,3,5,no,one-time,same
+C-P1-R1,P1,idle,cloud,Serving volume kept while the box is stopped,60 GB (Terraform default; verify actual) x $0.08/GB-month,4.8,4.8,8,likely,monthly,gp3 list rate from memory; verify
+C-P1-R2,P1,idle,cloud,Elastic IP held while the box is stopped,$0.005/h x 730 h,3.65,3.65,3.65,likely,monthly,public IPv4 list rate from memory; verify
+C-P1-R3,P1,idle,cloud,Lake and images in S3 and ECR,GB x $0.023/GB-month (50-150 GB assumed),1,2.5,4,likely,monthly,S3 list rate from memory; verify
+C-P2-01,P2,P2-B04,cloud,EKS session A: control plane + 6 nodes + addresses + volumes,8-14 h x $0.725/h ($0.10 + 6 x $0.0958 + 6 x $0.005 + about $0.02),6,8,10,likely,one-time,EKS $0.10 per cluster-hour (AWS pricing page 2026-12-11); node rate as C-P1-01
+C-P2-02,P2,P2-B04,cloud,Images checkpoints and transfer,ECR + S3 requests + egress,1,2,4,likely,one-time,estimate
+C-P2-03,P2,P2-B04,cloud,Contingency: one repeat session,0-10 h x $0.725/h,0,4,8,likely,one-time,same as C-P2-01
+C-P2-04,P2,P2-B05,llm,Existing assistant re-run on mutation cases,small,0,1,2,no,one-time,Sonnet 5.5 rates
+C-P2-05,P2,P2-B06,llm,Proposer arms on known formats,300-800 Sonnet calls x about 10K input tokens,5,12,25,no,one-time,same
+C-P2-06,P2,P2-B08,llm,Proposer and question phrasing on new formats,small,3,8,15,no,one-time,same
+C-P2-07,P2,P2-B08,people,Thank-you gift cards for authors and integrators,7-9 participants x $20 (optional),0,100,150,no,one-time,owner choice
+C-P2-08,P2,P2-B09,cloud,EKS session B: end-to-end demo with identity,6-10 h x $0.725/h + transfer,5,8,11,likely,one-time,same as C-P2-01
+C-P2-09,P2,P2-B09,llm,Draft-summary limit tests and demo drafts,$0.50 cap per session + tests,1,2,4,no,one-time,same
+C-P2-R1,P2,idle,cloud,State bucket and any kept Glue warehouse,verify with make teardown-check STACK=all,0,1,5,likely,monthly,unknown until checked

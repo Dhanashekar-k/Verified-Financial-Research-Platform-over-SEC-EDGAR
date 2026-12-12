@@ -1,0 +1,76 @@
+# smoke60: ids for a replay smoke test (P1-B00.5). One id per line; # lines are comments.
+# Drawn by planning/v2/tools/make_smoke60.py, seed 13, from eval/results/test/2026-12-08T01-21-56Z_engine-0.7.0_haiku.json
+# (test split rows only). Family G is listed by conversation id: every turn runs.
+# 60 ids: analyst_a 5, analyst_b 5, analyst_c 6, analyst_d 6, analyst_e 4, analyst_f 6, analyst_g 4, financebench 8, numeric 6, narrative 5, unanswerable 5
+# Use: python -m eval.run --system engine --sets analyst,financebench,numeric,narrative,unanswerable --split test --mode replay --ids-file eval/smoke/smoke60.txt
+# analyst_a
+av2-A1-015
+av2-A1-018
+av2-A2-012
+av2-A2-020
+av2-A4-014
+# analyst_b
+av2-B1-033
+av2-B2-024
+av2-B3-006
+av2-B3-012
+av2-B3-013
+# analyst_c
+av2-C1-012
+av2-C2-006
+av2-C3-008
+av2-C3-019
+av2-C4-010
+av2-C4-024
+# analyst_d
+av2-D2-022
+av2-D2-038
+av2-D2-043
+av2-D2-044
+av2-D3-016
+av2-D3-034
+# analyst_e
+av2-E2-014
+av2-E2-016
+av2-E2-018
+av2-E2-021
+# analyst_f
+av2-F1-020
+av2-F2-013
+av2-F3-005
+av2-F4-016
+av2-F4-030
+av2-F5-011
+# analyst_g
+av2-G-016
+av2-G-018
+av2-G-026
+av2-G-027
+# financebench
+fb-00882
+fb-01079
+fb-01484
+fb-01935
+fb-03471
+fb-04660
+fb-07966
+fb-09724
+# numeric
+num-0072
+num-0078
+num-0090
+num-0104
+num-0145
+num-0190
+# narrative
+nar-007
+nar-020
+nar-027
+nar-031
+nar-047
+# unanswerable
+un-002
+un-012
+un-027
+un-038
+un-048

@@ -259,3 +259,12 @@ infra/terraform/modules/**/.terraform.lock.hcl
 # Tester questions and their labels stay on this machine (never committed)
 eval/results/users/*_questions.jsonl
 eval/results/users/*_triage.jsonl
+
+# Planning tree copied/connected into the repo root (amended Scenario B source docs).
+# Not part of the codebase; excluded from git and tooling. The in-repo plan lives in planning/v2/.
+Portfolio_Consolidation/
+
+# Local serving snapshot download (large parquet; restore artifact, never committed)
+exports/
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json

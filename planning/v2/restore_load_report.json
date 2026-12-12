@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "rows": {
+  "companies": 12321,
+  "facts": 1909504,
+  "chunks": 1081461
+ },
+ "seconds": {
+  "copy_companies": 0.24456604104489088,
+  "copy_facts": 6.096811833092943,
+  "copy_chunks": 267.38470475003123,
+  "index_facts_orig": 1.8138229160103947,
+  "index_facts_key": 0.3870327090844512,
+  "index_facts_tag": 1.3363683330826461,
+  "index_chunks_cik_fy": 2.439851874951273,
+  "index_chunks_gin": 32.597447250038385,
+  "index_chunks_hnsw": 1506.7753420840017,
+  "swap": 0.06504100002348423
+ },
+ "sizes_bytes": {
+  "companies_v1": 1507328,
+  "facts_v1": 612179968,
+  "chunks_v1": 5492178944,
+  "index:facts_v1_pkey": 57049088,
+  "index:chunks_v1_pkey": 70885376,
+  "index:facts_v1_orig_idx": 147021824,
+  "index:facts_v1_key_idx": 42647552,
+  "index:facts_v1_tag_idx": 20086784,
+  "index:chunks_v1_cik_fy_idx": 7774208,
+  "index:chunks_v1_tsv_gin": 264937472,
+  "index:chunks_v1_hnsw": 1357660160
+ },
+ "validation": {
+  "companies_rows": 12321,
+  "facts_rows": 1909504,
+  "chunks_rows": 1081461,
+  "fact_lookups_ok": 20,
+  "text_searches_ok": 20,
+  "server_notices": [
+   "table \"companies_v1\" does not exist, skipping",
+   "table \"facts_v1\" does not exist, skipping",
+   "table \"chunks_v1\" does not exist, skipping",
+   "hnsw graph no longer fits into maintenance_work_mem after 545431 tuples",
+   "text-search query contains only stop words or doesn't contain lexemes, ignored"
+  ],
+  "nul_characters_removed": {
+   "chunks.text": {
+    "rows": 4,
+    "chars": 7
+   }
+  }
+ }
+}

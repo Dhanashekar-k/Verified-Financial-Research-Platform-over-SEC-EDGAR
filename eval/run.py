@@ -566,6 +566,41 @@ def _load_rows(
     return out
 
 
+def read_ids_file(path: Path) -> list[str]:
+    """Question ids from a text file: one per line, blank lines and ``#`` comments ignored."""
+    ids = [
+        line.strip()
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    if not ids:
+        raise SystemExit(f"--ids-file {path} holds no ids")
+    return ids
+
+
+def filter_by_ids(
+    items: list[tuple[str, BaseModel, str | None]], ids: Collection[str]
+) -> list[tuple[str, BaseModel, str | None]]:
+    """Keep the items whose id is listed. Applied after the sets and the split are loaded, so it
+    can only narrow them. A family G conversation is listed by its conversation id and keeps all
+    its turns. An id that matches nothing is an error: a smoke run that silently dropped a
+    question would still print "all identical"."""
+    want = set(ids)
+    kept = [
+        i
+        for i in items
+        if i[1].id in want or getattr(i[1], "conversation_id", None) in want  # type: ignore[attr-defined]
+    ]
+    found = {i[1].id for i in kept} | {
+        c for i in kept if (c := getattr(i[1], "conversation_id", None))
+    }
+    missing = sorted(want - found)
+    if missing:
+        shown = ", ".join(missing[:10])
+        raise SystemExit(f"--ids-file: {len(missing)} id(s) not in the loaded sets/split: {shown}")
+    return kept
+
+
 def sample_items(
     items: list[tuple[str, BaseModel, str | None]], n: int, seed: int
 ) -> list[tuple[str, BaseModel, str | None]]:
@@ -933,6 +968,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--sample-seed", type=int, default=13)
     ap.add_argument(
+        "--ids-file",
+        type=Path,
+        default=None,
+        help="run only the question ids listed in this file (one per line, # comments); "
+        "applied after set and split loading, before --sample (e.g. eval/smoke/smoke60.txt)",
+    )
+    ap.add_argument(
         "--request-timeout",
         type=float,
         default=None,
@@ -997,6 +1039,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.gold_chunks.exists():
         gold_chunks = json.loads(args.gold_chunks.read_text()).get("gold_chunk_ids", {})
     items = _load_rows(set_names, args.split, args.sets_dir, args.splits)
+    if args.ids_file is not None:
+        items = filter_by_ids(items, read_ids_file(args.ids_file))
     corpus_version = resolve_corpus_version(system, args.dsn, args.corpus_version)
     cfg.corpus_version = corpus_version
     if args.sample is not None:
